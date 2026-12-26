@@ -72,7 +72,7 @@ par des composants simples (modèle : `src/features/itinerary/PointPickerSheet.t
 src/app/         Routes Expo Router. Fichiers FINS : ils importent un écran depuis src/features et l'exportent.
 src/features/    Un dossier par fonctionnalité (écrans, composants, hooks) : home, trip, checklists, expenses,
                  albums, share, chat, planning, tickets, onboarding, settings, itinerary, postcards, montage, discover, transport,
-                 offline, calls, memories, profile (fiche personnelle, « Mon profil »), airport (« Aller à l'aéroport »), arrival (« Je suis arrivé »), partners (mention « Partenaire », page de transparence), live (« En direct » : bus et trams d'une ville), payments (Rembourser : PayPal, Wero), launch (animation d'ouverture BagaGang, couleurs de marque dans `src/ui/brand.ts`).
+                 offline, calls, memories, profile (fiche personnelle, « Mon profil »), airport (« Aller à l'aéroport »), arrival (« Je suis arrivé »), partners (mention « Partenaire », page de transparence), live (« En direct » : bus et trams d'une ville, et « Plan des lignes » en 3D), payments (Rembourser : PayPal, Wero), launch (animation d'ouverture BagaGang, couleurs de marque dans `src/ui/brand.ts`).
 src/domain/      Logique métier PURE (aucun import React/Expo) + types. Tout y est testé (fichiers *.test.ts à côté).
 src/data/        Base locale : db.ts (tables + hooks de lecture), session.ts (identité, préférences), ids.ts.
 src/services/    Seul endroit qui ÉCRIT dans la base et qui parle aux API du téléphone (fichiers, médias,
@@ -493,7 +493,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   toucher une ligne déroule son plan. Deux demandes : tout sauf les bus (15 km), puis les bus (10 km) ; si les
   bus échouent, le reste est gardé (`busMissing`). Téléchargés aussi tout seuls avec le catalogue du séjour
   (`downloadMissingTransitLines` dans `useStayCatalog`, une fois les lieux arrivés). 5 villes gardées au plus.
-  Pas de trains de grandes lignes, pas de tracé sur carte, pas de plan officiel (droits d'auteur).
+  Pas de trains de grandes lignes, pas de tracé ici (il est dans « Plan des lignes », en 3D), pas de plan officiel (droits d'auteur).
   Serveurs Overpass : trois (`OVERPASS_URLS`). Essai RÉEL du catalogue du séjour le 24/12 depuis le cloud (Lyon, Strasbourg :
   les 7 parties arrivées, ~25 s par ville, par `overpass.openstreetmap.fr` ; les deux autres serveurs ne répondaient pas d'ici).
   Les plans des lignes n'ont pas été essayés ce jour-là.
@@ -567,6 +567,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   l'arrêt touché. Moteur : `src/earth/vehicles/` (`EarthOptions.vehicles`, `stops`, commande `follow`). Repli sans 3D : `LiveSketch`. Entrées : `LiveCard` dans
   Transports (à la place du bandeau de la ville), ligne dans Explorer › Pratique, bouton sur la fiche de ville du globe. Images de la carte d'accès :
   `scripts/earth/affiches.cjs`.
+- **« Plan des lignes » en 3D** (`PlanScreen`, mêmes adresses et mêmes entrées ; 26/12) : les villes sans direct. Métros, trams, funiculaires,
+  téléphériques et bateaux sur la Terre en 3D, SANS véhicules et sans bus, et c'est écrit : ne jamais y dessiner un véhicule. Fichiers
+  `public/transit/<ville>.json` et `src/data/transport/linePlans.ts` GÉNÉRÉS par `docs/transports/direct/osm.py` depuis OpenStreetMap (villes :
+  `villes.json` ; plans dérivés sous ODbL ; ligne fausse → `REJECTED`, on écarte, on ne corrige pas). `cityNetworkOf` / `cityNetworkAt` (`planNetworks.ts`)
+  donnent le direct d'une ville, sinon son plan. Toucher une ligne, encore pour la suivante au même endroit (`touchedLine`) ; `LiveScreen` et
+  `PlanScreen` partagent `TransitFrame` et `useTransitStage`. Carte d'accès `PlanCard` : le vrai réseau dessiné (`networkArt.ts`), pas une photo.
+  Les lignes restent visibles derrière les immeubles (`src/earth/trace.ts`, toutes les cartes à trajets).
 - **« Le globe »** (`src/features/globe/`, `src/domain/globe.ts`, `/globe`, entrée sur l'accueil) : ouvre DIRECTEMENT la Terre en 3D, plein
   écran (`GlobeEarth`) ; repli : l'ancien globe dessiné (`GlobeView`, SVG). « On va où ? » (`GlobeSearch`) cherche d'abord dans l'app, puis le monde entier
   (`services/worldPlaces.ts`, Open-Meteo : seul le mot tapé part) ; le vol monte, traverse les nuages et pose le nom en lettres géantes.

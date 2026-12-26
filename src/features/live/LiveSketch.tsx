@@ -12,7 +12,7 @@ import { LineBadge } from './LineBadge';
 
 const DEGREE = 111_320;
 /** Mètres par pixel : du plus près au plus loin. */
-const SCALES = [1.5, 3, 6, 12, 24];
+const SCALES = [1.5, 3, 6, 12, 24, 48];
 const MOST = 90;
 
 interface LiveSketchProps {
@@ -22,16 +22,19 @@ interface LiveSketchProps {
   vehicles: readonly EarthVehicle[];
   vehicleId: string | null;
   padding: EarthPadding;
-  onVehicle: (id: string) => void;
+  /** S'ouvre sur toute la ville plutôt que sur un quartier. */
+  wide?: boolean;
+  onVehicle?: (id: string) => void;
   onStop: (id: string) => void;
+  onLine?: (id: string) => void;
   style?: StyleProp<ViewStyle>;
 }
 
 /** Sans 3D (vieux téléphone, cartes injoignables) : les lignes, les arrêts et les véhicules à plat, dessinés par l'app. */
-export function LiveSketch({ center, lines, stops, vehicles, vehicleId, padding, onVehicle, onStop, style }: LiveSketchProps) {
+export function LiveSketch({ center, lines, stops, vehicles, vehicleId, padding, wide = false, onVehicle, onStop, onLine, style }: LiveSketchProps) {
   const { colors, radius, spacing } = useTheme();
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const [scale, setScale] = useState(2);
+  const [scale, setScale] = useState(wide ? 4 : 2);
   // Ce qu'on a fait glisser, en mètres depuis le centre.
   const [moved, setMoved] = useState({ x: 0, y: 0 });
   const [drag, setDrag] = useState({ x: 0, y: 0 });
@@ -67,7 +70,7 @@ export function LiveSketch({ center, lines, stops, vehicles, vehicleId, padding,
   const inside = ({ x, y }: { x: number; y: number }) => x + left > -20 && x + left < size.width + 20 && y + top > -20 && y + top < size.height + 20;
   const shown = vehicles.map((vehicle) => ({ vehicle, ...flat.at(vehicle.lon, vehicle.lat) })).filter(inside).slice(0, MOST);
   const spots = stops
-    .filter((stop) => stop.rank || scale < 2)
+    .filter((stop) => (stop.rank === 1 ? scale < 4 : stop.rank === 2 || scale < 2))
     .map((stop) => ({ stop, ...flat.at(stop.lon, stop.lat) }))
     .filter(inside);
 
@@ -82,6 +85,10 @@ export function LiveSketch({ center, lines, stops, vehicles, vehicleId, padding,
           {flat.lines.map((line) => (
             <Polyline key={line.id} points={line.points} fill="none" stroke={line.color} strokeWidth={line.width} strokeLinejoin="round" strokeLinecap="round" />
           ))}
+          {onLine
+            ? // Un trait invisible, plus large : assez pour un doigt.
+              flat.lines.map((line) => <Polyline key={line.id} points={line.points} fill="none" stroke="transparent" strokeWidth={24} onPress={() => onLine(line.id)} />)
+            : null}
           {spots.map(({ stop, x, y }) => (
             <Circle key={stop.id} cx={x} cy={y} r={stop.rank === 2 ? 6 : 4} fill={colors.surface} stroke={stop.color ?? colors.textTertiary} strokeWidth={2} onPress={() => onStop(stop.id)} />
           ))}
@@ -90,7 +97,7 @@ export function LiveSketch({ center, lines, stops, vehicles, vehicleId, padding,
       {shown.map(({ vehicle, x, y }) => (
         <View key={vehicle.id} style={[styles.vehicle, { left: x + left - 24, top: y + top - 22, zIndex: vehicle.id === vehicleId ? 2 : 1 }]} pointerEvents="box-none">
           <PressableScale
-            onPress={() => onVehicle(vehicle.id)}
+            onPress={() => onVehicle?.(vehicle.id)}
             haptic="selection"
             hitSlop={8}
             accessibilityRole="button"

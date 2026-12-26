@@ -31,7 +31,9 @@ pour l'application. Les données cartographiques des lieux hors sélection vienn
 d'OpenStreetMap ; © IGN (Licence Ouverte) ; relief © Mapterhorn ; photos de la Terre et de ses lumières : NASA ; photos du
 ciel : EOxCloudless (https://cloudless.eox.at), EOX IT Services GmbH, données Copernicus Sentinel 2016 modifiées,
 CC BY 4.0 ; contours et fonds marins : Natural Earth (domaine public). « En direct » à Bordeaux : lignes, arrêts, horaires et
-positions des véhicules publiés par Bordeaux Métropole et TBM (Licence Ouverte), sur transport.data.gouv.fr. Les photos des lieux viennent de Wikimedia Commons ;
+positions des véhicules publiés par Bordeaux Métropole et TBM (Licence Ouverte), sur transport.data.gouv.fr. « Plan des
+lignes » des autres villes : fichiers tirés d'OpenStreetMap (© ses contributeurs), mis à disposition sous la même licence
+ODbL 1.0 (https://opendatacommons.org/licenses/odbl/). Les photos des lieux viennent de Wikimedia Commons ;
 leur auteur et leur licence (Creative Commons ou domaine public) sont affichés sous chaque photo, sur la fiche du lieu.
 
 ## Partenaires et classement

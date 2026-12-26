@@ -20,6 +20,7 @@ import { Puffs } from './puffs';
 import { Governor, LEVELS, type Quality } from './quality';
 import { paintStars } from './stars';
 import { earthStyle, FONT, IGN_BOUNDS } from './style';
+import { TraceLayer } from './trace';
 import { Fleet, latOf, lonOf } from './vehicles/fleet';
 import { TrafficLayer } from './vehicles/layer';
 import { PlateLayer } from './vehicles/plates';
@@ -68,6 +69,7 @@ export class EarthView {
   private readonly haze = new HazeLayer();
   private readonly clouds: CloudLayer;
   private readonly letters = new LetterLayer();
+  private readonly trace = new TraceLayer();
   private readonly fleet = new Fleet();
   private readonly traffic = new TrafficLayer(this.fleet);
   private readonly plates: PlateLayer;
@@ -183,6 +185,7 @@ export class EarthView {
     this.fleet.update(options.vehicles, performance.now());
     this.choose(options.vehicleId);
     this.applyQuality(this.governor.quality);
+    this.trace.setLines(options.lines);
     this.applyTheme();
     this.applyMoves();
     this.listen();
@@ -258,7 +261,10 @@ export class EarthView {
       this.restyle(this.styleFor(next));
     }
     if (next.theme !== before.theme) this.applyTheme();
-    if (next.lines !== before.lines) (map.getSource('over-lines') as GeoJSONSource | undefined)?.setData(lineFeatures(next.lines) as never);
+    if (next.lines !== before.lines) {
+      (map.getSource('over-lines') as GeoJSONSource | undefined)?.setData(lineFeatures(next.lines) as never);
+      this.trace.setLines(next.lines);
+    }
     if (next.circles !== before.circles) (map.getSource('over-circles') as GeoJSONSource | undefined)?.setData(circleFeatures(next.circles) as never);
     if (next.stops !== before.stops) (map.getSource('over-stops') as GeoJSONSource | undefined)?.setData(stopFeatures(next.stops) as never);
     if (next.vehicles !== before.vehicles) this.fleet.update(next.vehicles, performance.now(), next.calm);
@@ -302,6 +308,7 @@ export class EarthView {
     this.haze.setTheme(theme);
     this.clouds.setTheme(theme);
     this.letters.setTheme(theme);
+    this.trace.setTheme(theme);
     this.traffic.setTheme(theme);
     this.plates.setTheme(theme);
     if (this.map.hasImage(STOP_PILL)) this.map.updateImage(STOP_PILL, stopPill(theme).data);
@@ -317,7 +324,7 @@ export class EarthView {
     this.traffic.calm = calm;
     this.plates.calm = calm;
     // Sur les vraies photos, des immeubles dessinés seraient de trop.
-    this.city.enabled = buildings && this.look === 'drawn';
+    this.city.enabled = this.trace.enabled = buildings && this.look === 'drawn';
     this.clouds.drift = !calm;
     this.clouds.enabled = decor;
     this.paintSky();
@@ -371,7 +378,7 @@ export class EarthView {
   private decorate() {
     const { map } = this;
     const names = this.style.layers.find((layer) => layer.id.startsWith('name-'))?.id;
-    for (const layer of [this.haze, this.city, this.traffic, this.clouds]) if (!map.getLayer(layer.id)) map.addLayer(layer, names);
+    for (const layer of [this.haze, this.city, this.trace, this.traffic, this.clouds]) if (!map.getLayer(layer.id)) map.addLayer(layer, names);
     for (const layer of [this.letters, this.projector, this.plates]) {
       if (!map.getLayer(layer.id)) map.addLayer(layer);
       // Un habillage changé ajoute ses noms à la fin : nos dessins repassent devant.
@@ -665,10 +672,12 @@ export class EarthView {
     return this.map.getTerrain() ? (this.map.queryTerrainElevation([lon, lat]) ?? 0) : 0;
   }
 
-  /** Le relief a changé : immeubles et véhicules se reposent dessus. */
+  /** Le relief a changé : immeubles, traits et véhicules se reposent dessus. */
   private groundChanged() {
+    const ground = this.map.getTerrain() ? (lon: number, lat: number) => this.groundAt(lon, lat) : null;
     this.city.groundChanged();
-    this.fleet.setGround(this.map.getTerrain() ? (lon, lat) => this.groundAt(lon, lat) : null);
+    this.trace.setGround(ground);
+    this.fleet.setGround(ground);
   }
 
   private tell(settled: boolean) {

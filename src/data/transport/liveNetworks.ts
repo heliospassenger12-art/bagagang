@@ -8,19 +8,24 @@
 import { knownDestination } from '@/data/destinations';
 import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
 
-export interface LiveNetwork {
+/** Une ville dont l'app a le plan des lignes. */
+export interface CityNetwork {
   /** Nom du plan des lignes (`public/transit/<id>.json`) et de l'adresse (`/live/<id>`). */
   id: string;
-  /** Clé de la ville dans `DESTINATIONS`. */
-  cityKey: string;
+  /** Clé de la ville dans `DESTINATIONS` (`null` : ville que l'app ne propose pas d'elle-même). */
+  cityKey: string | null;
   city: string;
-  /** Le nom que le réseau se donne. */
-  brand: string;
   center: GeoPoint;
-  /** Fuseau des horaires. */
-  timezone: string;
   /** Au-delà, on n'est plus sur le réseau. */
   radiusKm: number;
+}
+
+export interface LiveNetwork extends CityNetwork {
+  cityKey: string;
+  /** Le nom que le réseau se donne. */
+  brand: string;
+  /** Fuseau des horaires. */
+  timezone: string;
   /** Positions des véhicules (format GTFS-RT). */
   vehicles: string;
   /** Prochains passages à un quai (format SIRI) ; `null` si le réseau ne les donne pas. */

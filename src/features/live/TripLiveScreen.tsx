@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { liveNetworkById, liveNetworkOfCity } from '@/data/transport/liveNetworks';
+import { cityNetworkById, cityNetworkOf, isLive } from '@/data/transport/planNetworks';
 import { haversineMeters } from '@/domain/itinerary';
 import { canView } from '@/domain/permissions';
 import { dailySpotFor } from '@/domain/tripCatalog';
@@ -12,8 +12,9 @@ import { TripUnavailable } from '@/features/trip';
 
 import { LiveScreen } from './LiveScreen';
 import { NoLiveScreen } from './NoLiveScreen';
+import { PlanScreen } from './PlanScreen';
 
-/** « En direct » depuis un voyage : la ville regardée (ou `?network=`), et le logement s'il est placé. */
+/** « En direct » ou plan des lignes depuis un voyage : la ville regardée (ou `?network=`), et le logement s'il est placé. */
 export function TripLiveScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable />;
@@ -24,7 +25,7 @@ function TripLive({ ctx }: { ctx: TripContext }) {
   const { trip, tripId, me } = ctx;
   const { network: asked } = useLocalSearchParams<{ network?: string }>();
   const city = useFocusDestination(trip);
-  const network = (typeof asked === 'string' && liveNetworkById(asked)) || liveNetworkOfCity(city);
+  const network = (typeof asked === 'string' && cityNetworkById(asked)) || cityNetworkOf(city);
   const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
   const lodging = useMemo(() => {
     if (!network) return null;
@@ -34,5 +35,5 @@ function TripLive({ ctx }: { ctx: TripContext }) {
   }, [network, events, me.id, trip]);
 
   if (!network) return <NoLiveScreen onPick={(id) => router.setParams({ network: id })} />;
-  return <LiveScreen key={network.id} network={network} lodging={lodging} />;
+  return isLive(network) ? <LiveScreen key={network.id} network={network} lodging={lodging} /> : <PlanScreen key={network.id} network={network} lodging={lodging} />;
 }

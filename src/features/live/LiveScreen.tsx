@@ -1,21 +1,17 @@
-import { router } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import { StyleSheet, useWindowDimensions } from 'react-native';
 
 import type { LiveNetwork } from '@/data/transport/liveNetworks';
 import { formatDayLong } from '@/domain/dates';
-import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
-import { ageOf, destinationOf, freshnessOf, kindsOf, linesAt, lookOf, placesNear, progressOf, samePlace, type LiveLine, type LonLat } from '@/domain/liveTransit';
-import type { EarthPadding, EarthPin } from '@/earth/protocol';
+import type { GeoPoint } from '@/domain/itinerary';
+import { ageOf, destinationOf, freshnessOf, kindsOf, linesHere, lookOf, placesNear, progressOf, samePlace, type LiveLine, type LonLat } from '@/domain/liveTransit';
+import type { EarthPin } from '@/earth/protocol';
 import { EarthMap } from '@/features/earth/EarthMap';
 import type { EarthMapHandle, EarthMapProps } from '@/features/earth/earthMapTypes';
 import { MapBoundary } from '@/features/earth/MapBoundary';
-import { MapButtons } from '@/features/earth/MapButtons';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { getCurrentPosition } from '@/services/places';
-import { CategoryTiles, elevation, globeColors, IconButton, useSafeInsets, useTheme, useToast, type CategoryTileOption } from '@/ui';
+import { CategoryTiles, globeColors, type CategoryTileOption } from '@/ui';
 
 import { IdleCard } from './IdleCard';
 import { LineCard } from './LineCard';
@@ -25,11 +21,10 @@ import { cellOf, departures, drawnLines, drawnStops, earthVehicle, lineTraffic, 
 import { LiveSketch } from './LiveSketch';
 import { LiveStatus } from './LiveStatus';
 import { StopCard } from './StopCard';
+import { TransitFrame } from './TransitFrame';
 import { useLiveTransit, useNow, useStopBoard, useWatching } from './useLiveTransit';
+import { useTransitStage } from './useTransitStage';
 import { VehicleCard } from './VehicleCard';
-
-/** Jour ou nuit : gardé tant que l'app est ouverte ; `null` = comme le thème de l'app. */
-const last: { night: boolean | null } = { night: null };
 
 const TICK_MS = 15_000;
 /** Un relevé plus vieux que ça se dit à l'écran. */
@@ -48,12 +43,10 @@ interface LiveScreenProps {
 
 /** « En direct » : la ville en 3D et ses bus, trams et bateaux là où ils sont vraiment. */
 export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
-  const theme = useTheme();
-  const { colors, spacing, dark } = theme;
-  const insets = useSafeInsets();
   const window = useWindowDimensions();
-  const toast = useToast();
   const map = useRef<EarthMapHandle>(null);
+  const stage = useTransitStage(network);
+  const { night, flat, padding, here } = stage;
 
   const { watching, offline } = useWatching();
   const { plan, fleet, gone, feedAt, receivedAt, failing } = useLiveTransit(network, watching);
@@ -65,12 +58,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
   const [stopIndex, setStopIndex] = useState<number | null>(null);
   const [vehicleId, setVehicleId] = useState<string | null>(null);
   const [following, setFollowing] = useState(false);
-  const [here, setHere] = useState<GeoPoint | null>(null);
-  const [night, setNight] = useState(last.night ?? dark);
   const [linesOpen, setLinesOpen] = useState(false);
-  const [flat, setFlat] = useState(false);
-  const [topHeight, setTopHeight] = useState(insets.top + 116);
-  const [cardHeight, setCardHeight] = useState(120);
   const home = lodging ?? network.center;
   const [near, setNear] = useState(() => cellOf(lonLat(home)));
 
@@ -209,16 +197,10 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
     map.current?.fly({ lon: home.longitude, lat: home.latitude, ...CITY }, { ms: 1400 });
   };
   const locate = async () => {
-    const found = await getCurrentPosition();
-    if (found.status !== 'ok') return toast.show(t('live.noPosition'), { tone: 'danger' });
-    if (haversineMeters(found.point, network.center) > network.radiusKm * 1000) return toast.show(t('live.farAway', { city: network.city }));
-    setHere(found.point);
+    const me = await stage.locate();
+    if (!me) return;
     if (vehicleId !== null) leave();
-    map.current?.fly({ lon: found.point.longitude, lat: found.point.latitude, zoom: 16.2, pitch: CITY.pitch }, { ms: 1400 });
-  };
-  const toggleNight = () => {
-    last.night = !night;
-    setNight(!night);
+    map.current?.fly({ lon: me.longitude, lat: me.latitude, zoom: 16.2, pitch: CITY.pitch }, { ms: 1400 });
   };
 
   const onCamera = useCallback<NonNullable<EarthMapProps['onCamera']>>((camera, { settled, byUser }) => {
@@ -233,7 +215,8 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
   let status = t('live.connecting');
   if (feedAt === null) status = offline ? t('live.offline') : failing ? t('live.silent') : status;
   else if (!live) status = t('live.since', { time: waited < 90 ? `${Math.round(waited / 15) * 15} s` : t('live.minutes', { count: Math.round(waited / 60) }) });
-  else status = running.length > 0 ? tn('live.running', running.length) : t('live.nothing');
+  // Le réseau n'est nommé que quand il parle : sinon, toute la place va à ce qui ne va pas.
+  else status = t('live.network', { status: running.length > 0 ? tn('live.running', running.length) : t('live.nothing'), brand: network.brand });
 
   const base = here ?? lodging;
   const nearby = useMemo(() => (plan ? placesNear(plan, base ? lonLat(base) : near, NEAR_STOPS.count, NEAR_STOPS.metres) : []), [plan, base, near]);
@@ -258,11 +241,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
     [network, plan],
   );
 
-  // --- Place ------------------------------------------------------------------
-  const padding = useMemo<EarthPadding>(() => ({ top: topHeight, right: 0, bottom: cardHeight + spacing.lg + insets.bottom, left: 0 }), [topHeight, cardHeight, spacing.lg, insets.bottom]);
-  const onTopLayout = useCallback((event: LayoutChangeEvent) => setTopHeight(Math.round(event.nativeEvent.layout.height)), []);
-  const onCardLayout = useCallback((event: LayoutChangeEvent) => setCardHeight(Math.round(event.nativeEvent.layout.height)), []);
-
+  // --- Fiches -----------------------------------------------------------------
   let card = <IdleCard place={t(here ? 'live.nearMe' : lodging ? 'live.nearLodging' : 'live.nearHere')} near={nearby} ride={closest} info={info} onStop={showStop} onRide={ride} />;
   let shown = 'idle';
   if (plan && vehicle) {
@@ -289,7 +268,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
     card = (
       <StopCard
         stop={stop}
-        lines={plan.lines.filter((one) => place.some((index) => linesAt(plan, index).includes(one)))}
+        lines={linesHere(plan, stop.index)}
         departures={nextOnes}
         failing={board.failing || offline}
         timezone={network.timezone}
@@ -320,77 +299,43 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
   );
 
   return (
-    <View style={[styles.fill, { backgroundColor: colors.background }]} testID="live-screen">
-      <MapBoundary fallback={sketch}>
-        <EarthMap
-          ref={map}
-          initial={{ lon: home.longitude, lat: home.latitude, ...CITY }}
-          poster="plain"
-          theme={night ? 'night' : 'day'}
-          padding={padding}
-          pins={pins}
-          clusterRadius={0}
-          lines={lines}
-          stops={stops}
-          vehicles={vehicles}
-          vehicleId={present ? vehicleId : null}
-          onVehicle={pickVehicle}
-          onStop={pressStop}
-          onPress={pressGround}
-          onCamera={onCamera}
-          onFallback={setFlat}
-          fallback={sketch}
-          style={StyleSheet.absoluteFill}
-          testID="live-map"
-        />
-      </MapBoundary>
-      {flat ? null : (
-        <View style={[styles.tools, { right: spacing.md, top: topHeight + spacing.xs, gap: spacing.sm }]} pointerEvents="box-none">
-          <MapButtons
-            buttons={[
-              { icon: 'add', label: t('live.zoomIn'), onPress: () => zoomBy(2), testID: 'live-zoom-in' },
-              { icon: 'remove', label: t('live.zoomOut'), onPress: () => zoomBy(1 / 2), testID: 'live-zoom-out' },
-              { icon: lodging ? 'home-outline' : 'business-outline', label: t(lodging ? 'live.home' : 'live.center'), onPress: goHome, testID: 'live-home' },
-            ]}
+    <TransitFrame
+      stage={stage}
+      onZoom={zoomBy}
+      onHome={goHome}
+      hasLodging={lodging !== null}
+      onLocate={() => void locate()}
+      status={<LiveStatus title={t('live.cityTitle', { city: network.city })} status={status} live={live} onLines={plan ? () => setLinesOpen(true) : undefined} />}
+      filters={<CategoryTiles options={tiles} value={filter} onChange={pickFilter} accessibilityLabel={t('live.filtersLabel')} testID="live-filters" />}
+      card={card}
+      shown={shown}
+      testID="live-screen"
+      map={
+        <MapBoundary fallback={sketch}>
+          <EarthMap
+            ref={map}
+            initial={{ lon: home.longitude, lat: home.latitude, ...CITY }}
+            poster="plain"
+            theme={night ? 'night' : 'day'}
+            padding={padding}
+            pins={pins}
+            clusterRadius={0}
+            lines={lines}
+            stops={stops}
+            vehicles={vehicles}
+            vehicleId={present ? vehicleId : null}
+            onVehicle={pickVehicle}
+            onStop={pressStop}
+            onPress={pressGround}
+            onCamera={onCamera}
+            onFallback={stage.setFlat}
+            fallback={sketch}
+            style={StyleSheet.absoluteFill}
+            testID="live-map"
           />
-          <MapButtons
-            buttons={[
-              { icon: 'locate', label: t('live.locate'), onPress: () => void locate(), testID: 'live-locate' },
-              { icon: night ? 'sunny' : 'moon', label: t(night ? 'live.toDay' : 'live.toNight'), onPress: toggleNight, testID: 'live-night' },
-            ]}
-          />
-        </View>
-      )}
-      <View style={[styles.card, { left: spacing.md, right: spacing.md, bottom: spacing.sm + insets.bottom }]} onLayout={onCardLayout} pointerEvents="box-none">
-        <Animated.View key={shown} entering={FadeInDown.duration(200)}>
-          {card}
-        </Animated.View>
-      </View>
-      <View style={[styles.top, { paddingTop: insets.top + spacing.sm, paddingHorizontal: spacing.lg }]} onLayout={onTopLayout} pointerEvents="box-none">
-        <View style={[styles.row, { gap: spacing.sm }]} pointerEvents="box-none">
-          <IconButton
-            icon="chevron-back"
-            size="lg"
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-            accessibilityLabel={t('common.back')}
-            style={[elevation(theme, 'md'), { backgroundColor: colors.surface }]}
-            testID="live-back"
-          />
-          <LiveStatus network={network} status={status} live={live} onLines={plan ? () => setLinesOpen(true) : undefined} />
-        </View>
-        <View style={{ paddingVertical: spacing.sm }}>
-          <CategoryTiles options={tiles} value={filter} onChange={pickFilter} accessibilityLabel={t('live.filtersLabel')} testID="live-filters" />
-        </View>
-      </View>
+        </MapBoundary>
+      }>
       {plan ? <LinesSheet visible={linesOpen} plan={plan} fleet={fleet} onPick={pickLine} onClose={() => setLinesOpen(false)} /> : null}
-    </View>
+    </TransitFrame>
   );
 }
-
-const styles = StyleSheet.create({
-  fill: { flex: 1, overflow: 'hidden' },
-  top: { position: 'absolute', top: 0, left: 0, right: 0 },
-  row: { flexDirection: 'row', alignItems: 'center' },
-  tools: { position: 'absolute' },
-  card: { position: 'absolute' },
-});

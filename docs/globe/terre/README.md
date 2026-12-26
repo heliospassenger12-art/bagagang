@@ -18,6 +18,9 @@ Rien ici ne demande de clé ni de compte.
 Ce qui est DESSINÉ, donc à ne jamais présenter comme vrai : arbres, couleurs des toits et des façades, volets, clochers.
 Une hauteur d'immeuble absente d'OpenStreetMap est estimée d'après les voisins.
 
+Un trajet ou une ligne de tram ne doit jamais disparaître derrière un immeuble : `src/earth/trace.ts` le redessine, léger, par-dessus
+la ville (à moins de 7 km de l'endroit regardé, posé sur le relief).
+
 ## Fichiers fabriqués (ne pas les modifier à la main)
 
 - `src/earth/city/france.ts` : contour de la France pour savoir où l'IGN répond (`france.py`).

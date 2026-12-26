@@ -205,7 +205,7 @@ export const offline = {
     intro: 'Tout le reste marche sans réseau.',
     map: 'Cartes et globe en 3D',
     mapHint: 'Rues, immeubles et relief se chargent en ligne. Sans réseau, un plan simplifié prend leur place.',
-    liveTransit: 'Bus et trams en direct',
+    liveTransit: 'Bus et trams en direct, plan des lignes en 3D',
     liveTransitHint: 'Les positions et les prochains départs arrivent du réseau de transport, à l’instant.',
     geocoding: 'Recherche d’une adresse',
     geocodingHint:

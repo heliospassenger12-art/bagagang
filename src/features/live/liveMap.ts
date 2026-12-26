@@ -1,9 +1,9 @@
 /**
- * Ce que montre la carte « En direct », calculé à part de l'écran (aucun composant ici, tout est testé) :
- * quels véhicules, quelles lignes, quels arrêts, et les prochains départs rangés par destination.
+ * Ce que montrent la carte « En direct » et le plan des lignes, calculé à part des écrans (aucun composant ici, tout
+ * est testé) : quels véhicules, quelles lignes, quels arrêts, et les prochains départs rangés par destination.
  */
 import {
-  ageOf, destinationOf, freshnessOf, lookOf, mainWays, metresBetween, samePlace, sameText, stopsNear, trackOf,
+  ageOf, destinationOf, freshnessOf, locate, lookOf, mainWays, metresBetween, samePlace, sameText, stopsNear, tracksOf,
   type LineLook, type LiveFleet, type LiveKind, type LiveLine, type LivePlan, type LiveVehicle, type LiveWay, type LonLat,
 } from '@/domain/liveTransit';
 import { minutesUntil, type StopCall } from '@/domain/stopTimes';
@@ -33,6 +33,9 @@ export function shownVehicles(fleet: LiveFleet, filter: LiveFilter, line: LiveLi
   });
 }
 
+/** Ce que le moteur sait dessiner : un funiculaire y a la forme d'un tram. */
+const SHAPES: Record<LiveKind, EarthVehicle['kind']> = { bus: 'bus', tram: 'tram', metro: 'metro', train: 'train', funicular: 'tram', cable: 'tram', boat: 'boat' };
+
 /** Un véhicule, comme la carte veut le recevoir. `note` : « en direct », ou l'âge de sa position. */
 export function earthVehicle(plan: LivePlan, vehicle: LiveVehicle, clock: FeedClock, note: (age: number | null) => { text: string; live: boolean }): EarthVehicle {
   const { report, path } = vehicle;
@@ -45,7 +48,7 @@ export function earthVehicle(plan: LivePlan, vehicle: LiveVehicle, clock: FeedCl
     lon,
     lat,
     heading: vehicle.heading,
-    kind: look.kind,
+    kind: SHAPES[look.kind],
     line: look.name,
     color: look.color,
     textColor: look.textColor,
@@ -61,12 +64,37 @@ export function earthVehicle(plan: LivePlan, vehicle: LiveVehicle, clock: FeedCl
 /** Sans rien de choisi : trams, métros et bateaux. Des lignes de bus, il y en a trop. */
 const usualLines = (plan: LivePlan, filter: LiveFilter) => plan.lines.filter((line) => line.kind !== 'bus' && (filter === 'all' || line.kind === filter));
 
-/** Les lignes à dessiner. La nuit, tout le réseau s'allume ; le jour, seule la ligne choisie brille. */
-export function drawnLines(plan: LivePlan, filter: LiveFilter, focus: LiveFocus | null, night: boolean): EarthLine[] {
-  const lines = focus ? [focus.line] : usualLines(plan, filter);
-  return lines.flatMap((line) =>
-    (focus?.way ? [focus.way] : mainWays(line)).map((way) => ({ id: way.id, points: trackOf(way).points, color: line.color, width: focus ? 6 : 3.5, glow: night || !!focus })),
-  );
+/**
+ * Les lignes à dessiner. La nuit, tout le réseau s'allume ; le jour, seule la ligne choisie brille.
+ * `others` (plan des lignes) : quand une ligne est choisie, les autres restent, en traits fins.
+ */
+export function drawnLines(plan: LivePlan, filter: LiveFilter, focus: LiveFocus | null, night: boolean, others = false): EarthLine[] {
+  const draw = (line: LiveLine, ways: readonly LiveWay[], width: number, glow: boolean) =>
+    ways.flatMap((way) => tracksOf(way).map(({ points }, i) => ({ id: i ? `${way.id}+${i}` : way.id, points, color: line.color, width, glow })));
+  const usual = usualLines(plan, filter);
+  if (!focus) return usual.flatMap((line) => draw(line, mainWays(line), others ? 4.5 : 3.5, night));
+  // La ligne choisie en dernier : elle passe au-dessus des autres.
+  const around = others ? usual.filter((line) => line !== focus.line).flatMap((line) => draw(line, mainWays(line), 2.2, night)) : [];
+  return [...around, ...draw(focus.line, focus.way ? [focus.way] : mainWays(focus.line), 6, true)];
+}
+
+/** Sur un écran, un doigt vise à peu près à cette distance (points). */
+const REACH = 18;
+/** Mètres par point d'écran, à ce zoom et cette latitude. */
+const metresPerPoint = (zoom: number, lat: number) => (40_075_017 * Math.cos((lat * Math.PI) / 180)) / (512 * 2 ** zoom);
+
+/**
+ * La ligne que l'on vient de toucher, la plus proche du doigt. Plusieurs lignes partagent souvent la même voie :
+ * toucher encore au même endroit passe à la suivante.
+ */
+export function touchedLine(lines: readonly LiveLine[], at: { lon: number; lat: number; zoom: number }, chosen: LiveLine | null): LiveLine | null {
+  const reach = Math.max(12, REACH * metresPerPoint(at.zoom, at.lat));
+  const near = lines
+    .map((line) => ({ line, away: Math.min(...mainWays(line).flatMap((way) => tracksOf(way).map((track) => locate(track, [at.lon, at.lat]).away))) }))
+    .filter(({ away }) => away <= reach);
+  const place = near.findIndex(({ line }) => line === chosen);
+  if (place >= 0) return near[(place + 1) % near.length].line;
+  return near.reduce<(typeof near)[number] | null>((best, one) => (!best || one.away < best.away - 1 ? one : best), null)?.line ?? null;
 }
 
 const stopId = (index: number) => String(index);
@@ -85,7 +113,7 @@ export function drawnStops(plan: LivePlan, filter: LiveFilter, focus: LiveFocus 
   for (const line of focus ? [focus.line] : usualLines(plan, filter)) {
     const ways = focus?.way ? [focus.way] : mainWays(line);
     // Les terminus d'une ligne choisie s'écrivent en premier.
-    const ends = new Set(focus ? ways.slice(0, 2).flatMap(({ stops }) => [stops[0], stops[stops.length - 1]]) : []);
+    const ends = new Set(focus ? ways.slice(0, 2).flatMap(({ stops }) => (stops.length ? [stops[0], stops[stops.length - 1]] : [])) : []);
     for (const index of new Set(ways.flatMap((way) => way.stops))) add(index, ends.has(index) ? 2 : 1, line.color);
   }
   for (const { stop } of stopsNear(plan, near, NEAR.count, NEAR.metres)) if (!out.has(stop.index)) add(stop.index, 0);

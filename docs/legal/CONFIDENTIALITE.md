@@ -84,6 +84,8 @@ l'iPhone).
   serveur de données ouvertes de **Bordeaux Métropole**, tenu par la société Mecatran. Il voit votre adresse IP et, si
   vous touchez un arrêt, le nom de cet arrêt ; jamais votre nom, votre voyage ni la page d'où vient la demande. Si vous
   touchez « Me situer », votre position sert à centrer la carte sur votre appareil : elle n'est ni envoyée ni gardée.
+  Dans les autres villes, le « Plan des lignes » est un fichier de notre propre site : aucun réseau de transport n'est
+  contacté.
 - **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire.
 - **Anthropic (Claude)**, l'IA de « Affiner avec l'IA » : seulement si vous touchez ce bouton. Partent le nom de la
   destination, le mois du voyage et le titre des envies, jamais votre nom, votre numéro ou votre position. Les

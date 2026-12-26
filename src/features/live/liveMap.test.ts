@@ -1,7 +1,7 @@
 import type { ReportedVehicle } from '@/domain/gtfsRealtime';
 import { advanceFleet, readPlan, type LiveFleet, type LonLat } from '@/domain/liveTransit';
 
-import { cellOf, departures, drawnLines, drawnStops, earthVehicle, lineTraffic, nearestVehicle, shownVehicles, vehicleOfTrip } from './liveMap';
+import { cellOf, departures, drawnLines, drawnStops, earthVehicle, lineTraffic, nearestVehicle, shownVehicles, touchedLine, vehicleOfTrip } from './liveMap';
 
 /** Un degré de longitude à l'équateur : les distances du test se lisent en kilomètres. */
 const KM = 1 / 111.32;
@@ -35,6 +35,16 @@ const plan = readPlan({
   ],
 });
 const [tram, bus] = plan.lines;
+/** Une autre ville, sans véhicules : un bateau dont la source donne deux morceaux et aucun arrêt. */
+const city = readPlan({
+  version: 1, network: 'ville', date: '2026-12-26', until: '',
+  stops: [stop('Gare', 0, ''), stop('Plage', 2, '')],
+  lines: [
+    { id: 'T1', name: 'T1', kind: 'tram', color: '#831F82', text: null, ways: [{ dir: 0, to: 'Plage', shape: encode([at(0), at(2)]), stops: [0, 1] }] },
+    { id: 'F', name: '', title: 'Navette', kind: 'boat', color: null, text: null, ways: [{ dir: 0, to: '', shape: encode([at(5), at(6)]), more: [encode([at(8), at(9)])], stops: [] }] },
+    { id: 'M', name: 'M', kind: 'metro', color: null, text: null, ways: [{ dir: 0, to: 'Plage', shape: encode([at(0), at(2)]), stops: [0, 1] }] },
+  ],
+});
 const seen = (id: string, km: number, over: Partial<ReportedVehicle> = {}): ReportedVehicle => ({
   id, lat: 0, lon: at(km)[0], bearing: null, at: 1000, routeId: 'A', tripId: `t-${id}`, direction: 0, stopId: null, status: 'moving', label: null, ...over,
 });
@@ -80,6 +90,31 @@ describe('dessin des lignes et des arrêts', () => {
     expect(drawnLines(plan, 'all', null, true)[0].glow).toBe(true);
     expect(drawnLines(plan, 'bus', null, false)).toEqual([]);
     expect(drawnLines(plan, 'all', { line: bus, way: bus.ways[0] }, false)).toEqual([expect.objectContaining({ id: '7/0', color: '#00B1EB', glow: true })]);
+  });
+
+  it('plan des lignes : la ligne choisie par-dessus, les autres en traits fins', () => {
+    const all = drawnLines(city, 'all', null, false, true);
+    expect(all.map(({ id }) => id)).toEqual(['T1/0', 'F/0', 'F/0+1', 'M/0']);
+    const chosen = drawnLines(city, 'all', { line: city.lines[0], way: null }, false, true);
+    expect(chosen.map(({ id }) => id)).toEqual(['F/0', 'F/0+1', 'M/0', 'T1/0']);
+    expect(chosen[3]).toMatchObject({ glow: true });
+    expect(chosen[0].width).toBeLessThan(all[1].width!);
+    expect(all[1].width).toBeLessThan(chosen[3].width!);
+    // « En direct », les autres lignes s'effacent.
+    expect(drawnLines(city, 'all', { line: city.lines[0], way: null }, false).map(({ id }) => id)).toEqual(['T1/0']);
+  });
+
+  it('trouve la ligne sous le doigt, puis la suivante si l’on touche encore', () => {
+    const near = (km: number, chosen = null as (typeof city.lines)[number] | null, zoom = 15) => touchedLine(city.lines, { lon: at(km)[0], lat: 0, zoom }, chosen)?.id ?? null;
+    // Le tram et le métro partagent la voie entre 0 et 2 km ; le bateau est en deux morceaux, à 5 et 8 km.
+    expect(near(1)).toBe('T1');
+    expect(near(1, city.lines[0])).toBe('M');
+    expect(near(1, city.lines[2])).toBe('T1');
+    expect(near(5.5)).toBe('F');
+    expect(near(8.5)).toBe('F');
+    expect(near(6.5)).toBeNull();
+    // De plus loin, le doigt couvre plus de terrain.
+    expect(near(6.2, null, 11)).toBe('F');
   });
 
   it('écrit une seule fois le nom d’une place', () => {

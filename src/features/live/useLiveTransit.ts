@@ -2,7 +2,7 @@ import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 
-import type { LiveNetwork } from '@/data/transport/liveNetworks';
+import type { CityNetwork, LiveNetwork } from '@/data/transport/liveNetworks';
 import { advanceFleet, type LiveFleet, type LivePlan, type LiveVehicle } from '@/domain/liveTransit';
 import { mergeBoards, type StopBoard, type StopCall } from '@/domain/stopTimes';
 import { fetchLiveVehicles, fetchStopBoards, loadLivePlan } from '@/services/liveTransit';
@@ -108,6 +108,21 @@ export function useLiveTransit(network: LiveNetwork, active: boolean): LiveTrans
     [network],
   );
   useTurns(active, EVERY_MS, turn);
+  return state;
+}
+
+/** Le plan seul, pour une ville sans direct ; redemandé tant qu'il n'est pas arrivé. */
+export function useCityPlan(network: CityNetwork, active: boolean): { plan: LivePlan | null; failing: boolean } {
+  const [state, setState] = useState<{ plan: LivePlan | null; failing: boolean }>({ plan: null, failing: false });
+  const turn = useMemo(
+    () => async (signal: AbortSignal) => {
+      const plan = await loadLivePlan(network, signal);
+      if (!signal.aborted) setState({ plan, failing: !plan });
+      return !!plan;
+    },
+    [network],
+  );
+  useTurns(active && state.plan === null, EVERY_MS, turn);
   return state;
 }
 

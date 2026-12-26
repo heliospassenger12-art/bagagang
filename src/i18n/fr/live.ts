@@ -21,8 +21,8 @@ export const live = {
   since: 'Positions d’il y a {time}',
 
   filtersLabel: 'Ce que montre la carte',
-  filters: { all: 'Tout', metro: 'Métros', tram: 'Trams', train: 'Trains', bus: 'Bus', boat: 'Bateaux' },
-  kind: { metro: 'Métro', tram: 'Tram', train: 'Train', bus: 'Bus', boat: 'Bateau' },
+  filters: { all: 'Tout', metro: 'Métros', tram: 'Trams', train: 'Trains', funicular: 'Funiculaires', cable: 'Téléphériques', bus: 'Bus', boat: 'Bateaux' },
+  kind: { metro: 'Métro', tram: 'Tram', train: 'Train', funicular: 'Funiculaire', cable: 'Téléphérique', bus: 'Bus', boat: 'Bateau' },
   lines: 'Lignes',
   linesTitle: 'Toutes les lignes',
   linesIdle: { one: '{count} autre ligne, sans véhicule en route', other: '{count} autres lignes, sans véhicule en route' },
@@ -84,8 +84,8 @@ export const live = {
   towards: 'Voir un véhicule vers {name}, {count} en route',
   noneOnLine: 'Aucun véhicule sur cette ligne en ce moment',
 
-  notHere: 'Pas encore de direct ici',
-  notHereHint: 'Pour l’instant : {cities}.',
+  notHere: 'Pas encore de plan ici',
+  notHereHint: 'BagaGang connaît les lignes de {count} villes, pas encore celle-ci.',
   seeCity: 'Voir {city}',
   flat: 'Plan simple : la ville en 3D ne peut pas s’afficher ici.',
 } as const;

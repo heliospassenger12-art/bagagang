@@ -12,7 +12,7 @@ import { balancedPicks, brandsOf, DEFAULT_RADIUS_KM, hasBrand, normalizeSearch, 
 import { farParksNear } from '@/domain/farParks';
 import { areaPlaces } from '@/domain/tripCatalog';
 import { FAR_PARKS } from '@/data/catalog';
-import { liveNetworkOfCity } from '@/data/transport/liveNetworks';
+import { cityNetworkOf, isLive } from '@/data/transport/planNetworks';
 import type { InterestTheme } from '@/domain/types';
 import { INTEREST_THEMES } from '@/domain/interests';
 import { fittingThemes, isGuidedTheme, kindFits, offeredThemes, tripStyle } from '@/domain/themeGroups';
@@ -591,7 +591,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   );
 
   // --- Pratique : la vie sur place ---------------------------------------------------------------
-  const live = liveNetworkOfCity(placeName ?? '');
+  const network = cityNetworkOf(placeName ?? '');
   const practical = (
     <>
       {resort ? <SkiResortCard resort={resort} stayStart={stay?.start ?? null} /> : null}
@@ -606,12 +606,12 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
           chevron
           testID="discover-transport"
         />
-        {live ? (
+        {network ? (
           <ListRow
-            title={t('live.entryTitle')}
-            subtitle={t('live.cityTitle', { city: live.city })}
-            left={<Icon name="bus-outline" tone="primary" />}
-            onPress={() => router.push(`/trip/${tripId}/live?network=${live.id}`)}
+            title={t(isLive(network) ? 'live.entryTitle' : 'linePlan.title')}
+            subtitle={isLive(network) ? t('live.cityTitle', { city: network.city }) : t('linePlan.cityIn3d', { city: network.city })}
+            left={<Icon name={isLive(network) ? 'bus-outline' : 'git-branch-outline'} tone="primary" />}
+            onPress={() => router.push(`/trip/${tripId}/live?network=${network.id}`)}
             chevron
             testID="discover-live"
           />

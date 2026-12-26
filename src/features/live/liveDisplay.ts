@@ -1,12 +1,15 @@
 import { formatTime } from '@/domain/dates';
-import { LIVE_SECONDS, type LiveKind } from '@/domain/liveTransit';
+import { LIVE_SECONDS, type LiveKind, type LiveLine, type LivePlan, type LiveWay } from '@/domain/liveTransit';
 import { t } from '@/i18n';
 import type { IconName } from '@/ui';
 
 import type { DepartureTime, LiveFilter } from './liveMap';
 
-export const KIND_ICONS: Record<LiveKind, IconName> = { metro: 'subway', tram: 'train', train: 'train', bus: 'bus', boat: 'boat' };
-export const FILTER_ICONS: Record<LiveFilter, IconName> = { all: 'apps-outline', metro: 'subway-outline', tram: 'train-outline', train: 'train-outline', bus: 'bus-outline', boat: 'boat-outline' };
+/** Funiculaire : une pente. Téléphérique : une cabine sur son câble. */
+export const KIND_ICONS: Record<LiveKind, IconName> = { metro: 'subway', tram: 'train', train: 'train', funicular: 'trending-up', cable: 'git-commit', bus: 'bus', boat: 'boat' };
+export const FILTER_ICONS: Record<LiveFilter, IconName> = {
+  all: 'apps-outline', metro: 'subway-outline', tram: 'train-outline', train: 'train-outline', funicular: 'trending-up-outline', cable: 'git-commit-outline', bus: 'bus-outline', boat: 'boat-outline',
+};
 
 /** « en direct », ou l'âge de la position : on ne fait jamais passer une vieille position pour du direct. */
 export function ageNote(age: number | null): { text: string; live: boolean } {
@@ -31,4 +34,24 @@ export function thenLabel(times: readonly DepartureTime[], timezone: string): st
     ? t('live.minutes', { count: rest.map((time) => time.minutes).join(and) })
     : rest.map((time) => timeLabel(time, timezone)).join(and);
   return t('live.then', { list });
+}
+
+/** D'un bout à l'autre : « Perrache ↔ Vaulx-en-Velin », « Boucle · Nation » ; vide si la source ne donne pas les arrêts. */
+export function endsLabel(plan: LivePlan, { stops }: LiveWay): string {
+  if (stops.length < 2) return '';
+  const from = plan.stops[stops[0]].name;
+  const to = plan.stops[stops[stops.length - 1]].name;
+  return from === to ? t('linePlan.loop', { name: from }) : t('linePlan.ends', { from, to });
+}
+
+/** « Métro A », « Funiculaire de Montmartre » : une ligne sans numéro prend son nom, sinon ses deux bouts. */
+export function lineTitle(plan: LivePlan, line: LiveLine): string {
+  const kind = t(`live.kind.${line.kind}`);
+  return line.name ? `${kind} ${line.name}` : line.title || endsLabel(plan, line.ways[0]) || kind;
+}
+
+/** « Métro, tram et funiculaire ». */
+export function kindsLabel(kinds: readonly LiveKind[]): string {
+  const names = kinds.map((kind, i) => (i ? t(`live.kind.${kind}`).toLowerCase() : t(`live.kind.${kind}`)));
+  return names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} ${t('linePlan.kindsAnd')} ${names[names.length - 1]}`;
 }

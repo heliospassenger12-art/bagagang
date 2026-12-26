@@ -15,6 +15,7 @@ import { feedback } from './feedback';
 import { home } from './home';
 import { itinerary } from './itinerary';
 import { launch } from './launch';
+import { linePlan } from './linePlan';
 import { live } from './live';
 import { memories } from './memories';
 import { montage } from './montage';
@@ -57,6 +58,7 @@ export const fr = {
   postcards,
   montage,
   live,
+  linePlan,
   memories,
   offline,
   calls,

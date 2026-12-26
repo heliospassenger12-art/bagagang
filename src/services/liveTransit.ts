@@ -5,7 +5,7 @@
  */
 import { Platform } from 'react-native';
 
-import type { LiveNetwork } from '@/data/transport/liveNetworks';
+import type { CityNetwork, LiveNetwork } from '@/data/transport/liveNetworks';
 import { readVehicleFeed, type VehicleFeed } from '@/domain/gtfsRealtime';
 import { readPlan, type LivePlan } from '@/domain/liveTransit';
 import { readStopBoard, type StopBoard } from '@/domain/stopTimes';
@@ -37,8 +37,8 @@ async function read<T>(url: string, ms: number, cache: 'default' | 'no-store', t
 
 const plans = new Map<string, LivePlan>();
 
-/** Le plan des lignes, gardé tant que l'app est ouverte (150 Ko, hébergé avec le site). */
-export async function loadLivePlan(network: LiveNetwork, signal?: AbortSignal): Promise<LivePlan | null> {
+/** Le plan des lignes, gardé tant que l'app est ouverte (10 à 150 Ko, hébergé avec le site). */
+export async function loadLivePlan(network: Pick<CityNetwork, 'id'>, signal?: AbortSignal): Promise<LivePlan | null> {
   const known = plans.get(network.id);
   if (known) return known;
   const path = `transit/${network.id}.json`;

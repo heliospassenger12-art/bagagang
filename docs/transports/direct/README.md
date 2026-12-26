@@ -1,4 +1,9 @@
-# « En direct » : les bus, trams et bateaux d'une ville
+# Les transports sur la carte en 3D
+
+- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (Bordeaux). Fabriqué par `gen.py`.
+- **« Plan des lignes »** : les lignes et les arrêts des autres villes, sans véhicules. Fabriqué par `osm.py` (plus bas).
+
+## « En direct » : les bus, trams et bateaux d'une ville
 
 Deux sources par réseau, toujours publiées par le réseau lui-même en données ouvertes :
 
@@ -15,7 +20,7 @@ La clé de Bordeaux n'est pas un secret : c'est la clé publique imprimée dans 
 [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/offres-de-services-bus-tram-et-scolaire-au-format-gtfs-netex-gtfs-rt-siri-lite)
 (`src/data/transport/liveNetworks.ts`).
 
-## Refaire un plan
+### Refaire un plan
 
 À faire quand le réseau change ses lignes, au plus tard à la date de fin ci-dessus. Après cette date, les véhicules restent
 visibles, mais une ligne nouvelle n'aurait ni nom ni couleur.
@@ -25,7 +30,7 @@ python3 -I docs/transports/direct/gen.py bordeaux chemin/vers/gtfs.zip
 npx jest src/data/transport src/domain/liveTransit.test.ts
 ```
 
-## Ajouter une ville
+### Ajouter une ville
 
 1. Vérifier dans le catalogue national : positions des véhicules publiées, SANS compte, licence qui permet l'usage commercial.
    Un plan sous ODbL oblige à publier le plan allégé sous ODbL : le dire dans le tableau.
@@ -33,14 +38,35 @@ npx jest src/data/transport src/domain/liveTransit.test.ts
 3. Fabriquer le plan, ajouter le réseau à `LIVE_NETWORKS`, son hôte à `scripts/web-security.mjs`, son nom à la page
    confidentialité et aux mentions légales. Le test `liveNetworks.test.ts` vérifie le reste.
 
-## Ce qu'on ne fait pas
+### Ce qu'on ne fait pas
 
 - Inventer : un véhicule est dessiné entre deux positions REÇUES, jamais plus loin que la dernière. Une position de plus de
   100 secondes n'est plus dite « en direct » ; au-delà de dix minutes, le véhicule disparaît.
 - Dire « temps réel » pour un horaire de papier : chaque départ précise « temps réel » ou « horaire prévu ».
 - Reprendre des positions CALCULÉES d'après les horaires (Transitous…) en les présentant comme vraies.
 
-## Les deux images de la carte d'accès
+### Les deux images de la carte d'accès
 
 `assets/images/earth/direct-{jour,nuit}.webp` : notre propre carte, le tram C place de la Bourse, à une position donnée par
 le réseau le 26 décembre 2026. Refaites par `node scripts/earth/affiches.cjs direct`.
+
+## « Plan des lignes » : les villes sans direct
+
+Métros, trams, trains légers, funiculaires, téléphériques et bateaux de ligne d'une ville, avec leurs arrêts, leurs
+couleurs et leurs correspondances. Source : OpenStreetMap (relations « route »). Pas de bus : il y en a trop pour un plan
+lisible, leurs lignes sont dans l'écran « Transports ». Pas de trains de banlieue (RER, S-Bahn) : à dire.
+
+```bash
+python3 -I docs/transports/direct/osm.py relever <dossier>          # une ville toutes les 40 s : deux heures pour toutes
+python3 -I docs/transports/direct/osm.py fabriquer <dossier>        # tous les plans et la liste des villes
+python3 -I docs/transports/direct/osm.py fabriquer <dossier> lyon   # un seul plan, pour regarder
+npx jest src/data/transport src/features/live
+```
+
+- `villes.json` : les villes, leur centre (Open-Meteo ou le catalogue de l'app), le rayon, `open` = l'arrêt où s'ouvre la carte.
+- Rien n'est complété : ligne sans numéro, sans couleur ou sans arrêts → elle reste ainsi, l'app le dit. Un tracé troué garde
+  son trou (`more`).
+- Une ligne fausse ou disparue s'écarte dans `REJECTED` avec sa raison. La vraie correction se fait dans OpenStreetMap.
+- **Licence** : ces fichiers sont une base dérivée d'OpenStreetMap, donc sous **ODbL 1.0** (écrit dans chaque fichier, dans
+  l'aide de l'écran et dans les mentions légales).
+- Quand une ville passe « en direct », l'ajouter à `LIVE_NETWORKS` et la retirer de `villes.json`.

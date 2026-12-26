@@ -3,7 +3,8 @@ import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-nati
 
 import { catalogPlacesOf } from '@/data/catalog';
 import { DESTINATION_COUNTRIES } from '@/data/destinations';
-import { LIVE_NETWORKS } from '@/data/transport/liveNetworks';
+import type { LiveNetwork } from '@/data/transport/liveNetworks';
+import { cityNetworkAt, cityNetworkOf, isLive, type PlanNetwork } from '@/data/transport/planNetworks';
 import { PLACE_FAMILIES, type PlaceFamily } from '@/domain/globe';
 import { skiAltitudeLabel } from '@/features/discover/skiDisplay';
 import { kindLabel } from '@/features/discover/discoverDisplay';
@@ -27,7 +28,7 @@ interface GlobeCardProps {
   onCreateTrip: (destination: string) => void;
   onToggleLike: (marker: GlobeMarker) => void;
   onPickFamily: (family: PlaceFamily) => void;
-  /** Ses bus et ses trams, là où ils roulent. */
+  /** Ses bus et ses trams, là où ils roulent, ou le plan de ses lignes. */
   onLive: (networkId: string) => void;
   onLayout: (event: LayoutChangeEvent) => void;
 }
@@ -60,11 +61,22 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
   /** Le grand voyage vers cet endroit : l'espace, les nuages, puis son nom en grand. */
   const fly = <IconButton icon="airplane" tone="primary" filled onPress={() => onSeePlaces(marker)} accessibilityLabel={t('globe.flyTo', { name: marker.label })} testID="globe-fly" />;
   const close = <IconButton icon="close" size="sm" onPress={onClose} accessibilityLabel={t('globe.close')} testID="globe-card-close" />;
+  const seeLines = (network: LiveNetwork | PlanNetwork | null) =>
+    network ? (
+      <Button
+        title={t(isLive(network) ? 'live.entryShort' : 'linePlan.entryShort')}
+        icon={isLive(network) ? 'bus' : 'git-branch'}
+        size="sm"
+        variant="tonal"
+        onPress={() => onLive(network.id)}
+        accessibilityLabel={t(isLive(network) ? 'live.entryA11y' : 'linePlan.entryA11y', { city: network.city })}
+        testID="globe-live"
+      />
+    ) : null;
 
   if (marker.kind === 'city' && marker.city) {
     const city = marker.city;
     const counts = familyCounts(city.key);
-    const network = LIVE_NETWORKS.find((one) => one.cityKey === city.key);
     return (
       <View style={frame} onLayout={onLayout} testID="globe-card-city">
         <View style={[styles.row, { gap: spacing.sm }]}>
@@ -76,9 +88,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
               {tn('globe.cityPlaces', catalogPlacesOf(city.key).length)}
             </Text>
           </View>
-          {network ? (
-            <Button title={t('live.entryShort')} icon="bus" size="sm" variant="tonal" onPress={() => onLive(network.id)} accessibilityLabel={t('live.entryA11y', { city: city.name })} testID="globe-live" />
-          ) : null}
+          {seeLines(cityNetworkOf(city.name))}
           {close}
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.xs }}>
@@ -226,6 +236,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
               </Text>
             ) : null}
           </View>
+          {seeLines(cityNetworkAt({ latitude: marker.lat, longitude: marker.lon }))}
           {fly}
           {close}
         </View>

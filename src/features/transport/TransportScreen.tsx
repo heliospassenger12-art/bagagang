@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { genericTransportCity, TRANSPORT_CITIES } from '@/data/transport';
-import { liveNetworkOfCity } from '@/data/transport/liveNetworks';
+import { cityNetworkOf, isLive } from '@/data/transport/planNetworks';
 import { useRows } from '@/data/db';
 import { useTripContext } from '@/data/hooks';
 import { formatTime } from '@/domain/dates';
@@ -24,6 +24,7 @@ import {
   type TransportOption,
 } from '@/domain/transport';
 import { LiveCard } from '@/features/live/LiveCard';
+import { PlanCard } from '@/features/live/PlanCard';
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
@@ -175,11 +176,13 @@ export default function TransportScreen() {
     </View>
   );
 
-  // Le réseau de cette ville dit où sont ses bus : on les montre à la place de l'illustration.
-  const live = liveNetworkOfCity(city.name);
+  // La ville sur la carte en 3D, à la place de son illustration : ses bus en direct si son réseau les donne, sinon ses lignes.
+  const network = cityNetworkOf(city.name);
+  const banner = <CityBanner name={city.name} />;
+  const seeNetwork = () => network && router.push(`/trip/${tripId}/live?network=${network.id}`);
   const place = (
     <>
-      {live ? <LiveCard network={live} onPress={() => router.push(`/trip/${tripId}/live?network=${live.id}`)} /> : <CityBanner name={city.name} />}
+      {!network ? banner : isLive(network) ? <LiveCard network={network} onPress={seeNetwork} /> : <PlanCard key={network.id} network={network} fallback={banner} onPress={seeNetwork} />}
       {/* Un menu : une ligne par famille, repliée. On touche pour dérouler ses options (une seule à la fois). */}
       <View style={{ gap: spacing.sm }} accessibilityLabel={t('transport.filters')}>
         {sections.map((section) => {

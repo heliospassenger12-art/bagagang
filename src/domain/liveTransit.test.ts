@@ -1,7 +1,7 @@
 import type { ReportedVehicle, VehicleFeed } from './gtfsRealtime';
 import {
-  advanceFleet, ageOf, decodeShape, destinationOf, freshnessOf, headingOf, kindsOf, linesAt, locate, lookOf, mainWays, matchVehicle, measure, metresBetween,
-  placeBetweenStops, placesNear, pointAt, progressOf, readable, readPlan, samePlace, section, speller, stopsAlong, stopsNear, stopsUntil, trackOf, type LiveFleet, type LonLat,
+  advanceFleet, ageOf, decodeShape, destinationOf, freshnessOf, headingOf, kindsOf, linesAt, linesHere, locate, lookOf, mainWays, matchVehicle, measure, metresBetween,
+  placeBetweenStops, placesNear, pointAt, progressOf, readable, readPlan, samePlace, section, speller, stopsAlong, stopsNear, stopsUntil, trackOf, tracksOf, type LiveFleet, type LonLat,
 } from './liveTransit';
 
 /** Un petit réseau : la ligne A va d'ouest en est sur 4 km, avec un arrêt tous les kilomètres. */
@@ -129,6 +129,48 @@ describe('plan du réseau', () => {
     expect(readable('#831F82', '#FFFFFF')).toBe('#FFFFFF');
     expect(readable('#FFE000', '#FFFFFF')).toBe('#17343D');
     expect(readable('#111111', '#000000')).toBe('#FFFFFF');
+    // Blanc sur orange : choisi par le réseau, on le garde ; choisi par nous, on préfère ce qui se lit bien.
+    expect(readable('#F29400', '#FFFFFF')).toBe('#FFFFFF');
+    expect(readable('#F29400', '#FFFFFF', 3)).toBe('#17343D');
+  });
+});
+
+describe('plan d’une ville sans véhicules', () => {
+  const city = readPlan({
+    version: 1, network: 'ville', date: '2026-12-26', until: '', source: '© OpenStreetMap contributors', licence: 'ODbL 1.0',
+    stops: [stop('Gare', 0), stop('Mairie', 1), stop('Port', 2), ['Port', 0, Math.round(2.05 * KM * 1e5), []]],
+    lines: [
+      { id: 'A', name: 'A', title: '', kind: 'metro', color: null, text: null, ways: [{ dir: 0, to: 'Port', shape: encode([at(0), at(2)]), stops: [0, 1, 2] }] },
+      { id: 'T6', name: 'T6', title: '', kind: 'tram', color: '#F191A3', text: null, ways: [{ dir: 0, to: 'Port', shape: encode([at(0, 1), at(2.05)]), stops: [3] }] },
+      { id: 'F', name: '', title: 'Funiculaire de la Colline', kind: 'funicular', color: null, text: null, ways: [{ dir: 0, to: '', shape: encode([at(3), at(4)]), more: [encode([at(5), at(6)])], stops: [] }] },
+      { id: 'C', name: '', title: '', kind: 'cable', color: null, text: null, ways: [{ dir: 0, to: '', shape: encode([at(3), at(4)]), stops: [] }] },
+    ],
+  });
+
+  it('donne à une ligne sans couleur celle de son genre, avec un numéro lisible', () => {
+    expect(new Set(city.lines.map(({ color }) => color)).size).toBe(4);
+    for (const { color } of city.lines) expect(color).toMatch(/^#[0-9A-F]{6}$/);
+    expect(city.lines.map(({ textColor }) => textColor)).toEqual(['#FFFFFF', '#17343D', '#FFFFFF', '#FFFFFF']);
+    expect(kindsOf(city)).toEqual(['metro', 'tram', 'funicular', 'cable']);
+  });
+
+  it('dessine tous les morceaux d’un tracé troué, sans combler le trou', () => {
+    const [way] = city.lines[2].ways;
+    expect(tracksOf(way)).toHaveLength(2);
+    expect(tracksOf(way)[0]).toBe(trackOf(way));
+    expect(trackOf(way).along.at(-1)).toBeCloseTo(1000, -1);
+    expect(tracksOf(city.lines[0].ways[0])).toHaveLength(1);
+  });
+
+  it('garde une ligne dont la source ne donne pas les arrêts', () => {
+    expect(mainWays(city.lines[2])).toHaveLength(1);
+    expect(mainWays(city.lines[3])).toHaveLength(1);
+  });
+
+  it('dit toutes les lignes d’une place, même à des quais différents', () => {
+    expect(linesHere(city, 2).map(({ id }) => id)).toEqual(['A', 'T6']);
+    expect(linesHere(city, 3).map(({ id }) => id)).toEqual(['A', 'T6']);
+    expect(linesHere(city, 0).map(({ id }) => id)).toEqual(['A']);
   });
 });
 

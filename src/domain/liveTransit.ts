@@ -1,13 +1,13 @@
 /**
- * « En direct » : où sont les bus, trams et bateaux d'un réseau, d'après ce que le réseau publie.
+ * Les lignes d'une ville, et « En direct » : où sont ses bus, trams et bateaux, d'après ce que le réseau publie.
  *
- * Deux sources seulement : le PLAN du réseau (lignes, tracés, arrêts ; fichier officiel mis en forme par
- * `docs/transports/direct/gen.py`) et le flux de POSITIONS. On ne devance jamais un véhicule : entre deux
- * positions reçues, il avance le long de son tracé, puis il attend la suivante.
+ * Deux sources seulement : le PLAN (lignes, tracés, arrêts ; fichier du réseau mis en forme par
+ * `docs/transports/direct/gen.py`, ou OpenStreetMap par `osm.py`) et le flux de POSITIONS. On ne devance jamais un
+ * véhicule : entre deux positions reçues, il avance le long de son tracé, puis il attend la suivante.
  */
 import type { ReportedVehicle, VehicleFeed } from './gtfsRealtime';
 
-export type LiveKind = 'bus' | 'tram' | 'metro' | 'train' | 'boat';
+export type LiveKind = 'bus' | 'tram' | 'metro' | 'train' | 'funicular' | 'cable' | 'boat';
 export type LonLat = readonly [number, number];
 
 export interface LiveStop {
@@ -26,8 +26,11 @@ export interface LiveWay {
   dir: 0 | 1;
   /** Destination affichée. */
   to: string;
+  /** Vide si la source dessine le trajet sans donner ses arrêts. */
   stops: readonly number[];
   shape: string;
+  /** Les autres morceaux d'un tracé que la source laisse troué : le trou reste un trou. */
+  more?: readonly string[];
 }
 
 export interface LiveLine {
@@ -55,9 +58,10 @@ export interface LivePlan {
   spell: (text: string) => string;
 }
 
-/** Couleur d'une ligne que le réseau n'a pas coloriée (gris-bleu, texte blanc). */
-const PLAIN = '#4A6572';
-const KINDS: readonly LiveKind[] = ['bus', 'tram', 'metro', 'train', 'boat'];
+/** Tous les genres de transport, dans l'ordre où on les cherche. */
+export const LIVE_KINDS: readonly LiveKind[] = ['metro', 'tram', 'train', 'funicular', 'cable', 'bus', 'boat'];
+/** Couleur d'une ligne que son réseau n'a pas coloriée : une par genre (texte blanc). */
+const PLAIN: Record<LiveKind, string> = { metro: '#6A4C93', tram: '#0A7583', train: '#4A6572', funicular: '#B0413E', cable: '#96560F', bus: '#4A6572', boat: '#2563A8' };
 const hex = (value: unknown, fallback: string) => (typeof value === 'string' && /^#[0-9A-F]{6}$/i.test(value) ? value : fallback);
 
 /** Un mot : lettres (accents compris) et chiffres. */
@@ -100,15 +104,24 @@ export function readPlan(file: unknown): LivePlan {
   const spell = speller(stops.map((stop) => stop.name));
   const lines = (raw.lines as Record<string, unknown>[]).map((line): LiveLine => {
     const id = String(line.id);
-    const color = hex(line.color, PLAIN);
+    const kind = LIVE_KINDS.find((one) => one === line.kind) ?? 'bus';
+    const color = hex(line.color, PLAIN[kind]);
     return {
       id,
       name: String(line.name),
       title: spell(String(line.title ?? '')),
-      kind: KINDS.find((kind) => kind === line.kind) ?? 'bus',
+      kind,
       color,
-      textColor: readable(color, hex(line.text, '#FFFFFF')),
-      ways: (line.ways as { dir: number; to: string; shape: string; stops: number[] }[]).map((way, i) => ({ id: `${id}/${i}`, dir: way.dir === 1 ? 1 : 0, to: spell(way.to), stops: way.stops, shape: way.shape })),
+      // Couleur du texte donnée par le réseau : on la garde tant qu'elle se lit. Sinon, blanc si le contraste est franc.
+      textColor: line.text ? readable(color, hex(line.text, '#FFFFFF')) : readable(color, '#FFFFFF', 3),
+      ways: (line.ways as { dir: number; to: string; shape: string; stops: number[]; more?: string[] }[]).map(({ dir, to, stops: calls, shape, more }, i) => ({
+        id: `${id}/${i}`,
+        dir: dir === 1 ? 1 : 0,
+        to: spell(to),
+        stops: calls,
+        shape,
+        ...(more ? { more } : {}),
+      })),
     };
   });
   const until = typeof raw.until === 'string' && /^\d{8}$/.test(raw.until) ? raw.until.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3') : null;
@@ -125,7 +138,7 @@ export function readPlan(file: unknown): LivePlan {
 }
 
 /** Le texte du réseau, sauf s'il ne se lirait pas sur la couleur de la ligne. */
-export function readable(color: string, text: string): string {
+export function readable(color: string, text: string, least = 2.2): string {
   const light = (value: string) => {
     const part = (at: number) => {
       const c = parseInt(value.slice(at, at + 2), 16) / 255;
@@ -135,17 +148,16 @@ export function readable(color: string, text: string): string {
   };
   const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   const back = light(color);
-  if (contrast(back, light(text)) >= 2.2) return text;
+  if (contrast(back, light(text)) >= least) return text;
   return contrast(back, 1) >= contrast(back, light('#17343D')) ? '#FFFFFF' : '#17343D';
 }
 
 /** Ce qui est peint sur un véhicule : le numéro et les couleurs de sa ligne. */
 export type LineLook = Pick<LiveLine, 'name' | 'color' | 'textColor' | 'kind'>;
 /** Une ligne absente du plan (renfort, navette) garde le numéro donné par le réseau, sans couleur inventée. */
-export const lookOf = (line: LiveLine | null, name?: string | null): LineLook => line ?? { name: name || '?', color: PLAIN, textColor: '#FFFFFF', kind: 'bus' };
+export const lookOf = (line: LiveLine | null, name?: string | null): LineLook => line ?? { name: name || '?', color: PLAIN.bus, textColor: '#FFFFFF', kind: 'bus' };
 
-/** Les genres de transport du réseau, dans l'ordre où on les cherche. */
-export const LIVE_KINDS: readonly LiveKind[] = ['metro', 'tram', 'train', 'bus', 'boat'];
+/** Les genres de transport de cette ville. */
 export const kindsOf = (plan: LivePlan): LiveKind[] => LIVE_KINDS.filter((kind) => plan.lines.some((line) => line.kind === kind));
 
 const mains = new WeakMap<LiveLine, readonly LiveWay[]>();
@@ -164,7 +176,7 @@ export function mainWays(line: LiveLine): readonly LiveWay[] {
       if (!linked.has(key)) fresh++;
       linked.add(key);
     }
-    return fresh > 0;
+    return fresh > 0 || stops.length < 2;
   });
   mains.set(line, ways);
   return ways;
@@ -230,6 +242,14 @@ export function trackOf(way: LiveWay): Track {
   let track = tracks.get(way);
   if (!track) tracks.set(way, (track = measure(decodeShape(way.shape))));
   return track;
+}
+
+const pieces = new WeakMap<LiveWay, readonly Track[]>();
+/** Tout ce qui se dessine d'un chemin : son tracé, et les morceaux que la source n'a pas reliés. */
+export function tracksOf(way: LiveWay): readonly Track[] {
+  let all = pieces.get(way);
+  if (!all) pieces.set(way, (all = [trackOf(way), ...(way.more ?? []).map((shape) => measure(decodeShape(shape)))]));
+  return all;
 }
 
 export interface Located {
@@ -376,7 +396,7 @@ export type LiveFleet = ReadonlyMap<string, LiveVehicle>;
 /** Plus loin de tous ses tracés, il est sur une déviation : on ne le force pas dans une rue. */
 const OFF_ROUTE = 130;
 /** Longueur gardée derrière le véhicule, pour que les rames suivent la courbe. */
-const TRAIL: Record<LiveKind, number> = { bus: 70, tram: 180, metro: 180, train: 260, boat: 90 };
+const TRAIL: Record<LiveKind, number> = { bus: 70, tram: 180, metro: 180, train: 260, funicular: 60, cable: 60, boat: 90 };
 const MOVE_MS = { min: 9000, usual: 15000, max: 26000 };
 
 interface Match {
@@ -545,6 +565,12 @@ export function samePlace(plan: LivePlan, index: number): readonly number[] {
   if (others.length === 0) return [index];
   const rail = new Set(others.filter((one) => linesAt(plan, one.index).some((line) => line.kind !== 'bus')));
   return [index, ...others.sort((a, b) => Number(rail.has(b)) - Number(rail.has(a))).map((one) => one.index)];
+}
+
+/** Toutes les lignes qui passent à cet endroit, dans l'ordre du plan. */
+export function linesHere(plan: LivePlan, index: number): LiveLine[] {
+  const here = new Set(samePlace(plan, index).flatMap((one) => linesAt(plan, one)));
+  return plan.lines.filter((line) => here.has(line));
 }
 
 /** Les endroits les plus proches, chacun une seule fois. */
