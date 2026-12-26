@@ -14,6 +14,7 @@ import { CatalogSetting } from '@/features/stay/CatalogSetting';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
+import { confirmHidden } from '@/features/position/confirmHidden';
 import { resetApp } from '@/services/users';
 import { sounds } from '@/services/sounds';
 import {
@@ -80,7 +81,7 @@ export function SettingsScreen() {
       confirmLabel: t('settings.data.resetConfirm'),
       destructive: true,
     });
-    if (!confirmed) return;
+    if (!confirmed || !(await confirmHidden())) return;
     // Une fois la session effacée, l'app revient d'elle-même à l'accueil (voir src/app/_layout.tsx).
     await resetApp();
     toast.show(t('settings.data.resetDone'), { tone: 'success' });

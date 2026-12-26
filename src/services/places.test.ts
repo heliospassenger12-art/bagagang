@@ -7,6 +7,7 @@ import * as Location from 'expo-location';
 import { Linking, Platform } from 'react-native';
 
 import {
+  followPosition,
   formatAddress,
   geocodeAddress,
   getCurrentPosition,
@@ -16,7 +17,8 @@ import {
 } from './places';
 
 jest.mock('expo-location', () => ({
-  Accuracy: { Balanced: 3 },
+  Accuracy: { Balanced: 3, High: 4 },
+  watchPositionAsync: jest.fn(),
   requestForegroundPermissionsAsync: jest.fn(),
   getForegroundPermissionsAsync: jest.fn(),
   hasServicesEnabledAsync: jest.fn(),
@@ -44,7 +46,7 @@ function permission(granted: boolean, canAskAgain = true): Location.LocationPerm
 
 function position(latitude: number, longitude: number, accuracy: number | null = 12.4): Location.LocationObject {
   return {
-    timestamp: 0,
+    timestamp: 1_800_000_000_000,
     coords: { latitude, longitude, accuracy, altitude: null, altitudeAccuracy: null, heading: null, speed: null },
   };
 }
@@ -68,6 +70,55 @@ afterAll(() => {
   setPlatform(originalOS);
 });
 
+describe('suivre la position (partage en cours)', () => {
+  afterEach(() => setPlatform(originalOS));
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+  it('donne chaque position, puis plus rien une fois arrêté', async () => {
+    const remove = jest.fn();
+    let tell: (value: Location.LocationObject) => void = () => {};
+    location.getForegroundPermissionsAsync.mockResolvedValue(permission(true));
+    location.watchPositionAsync.mockImplementation(async (_options, callback) => {
+      tell = callback;
+      return { remove };
+    });
+    const seen = jest.fn();
+    const stop = followPosition(seen, jest.fn());
+    await settle();
+    tell(position(48.58, 7.75));
+    expect(seen).toHaveBeenCalledWith({ point: { latitude: 48.58, longitude: 7.75 }, accuracyMeters: 12, at: 1_800_000_000_000 });
+    stop();
+    expect(remove).toHaveBeenCalledTimes(1);
+    tell(position(48.6, 7.75));
+    expect(seen).toHaveBeenCalledTimes(1);
+  });
+  it('arrêté pendant que le téléphone se prépare : la surveillance est quand même coupée', async () => {
+    const remove = jest.fn();
+    location.getForegroundPermissionsAsync.mockResolvedValue(permission(true));
+    let ready: (watch: { remove: () => void }) => void = () => {};
+    location.watchPositionAsync.mockImplementation(() => new Promise((resolve) => (ready = resolve)));
+    const stop = followPosition(jest.fn(), jest.fn());
+    await settle();
+    stop();
+    ready({ remove });
+    await settle();
+    expect(remove).toHaveBeenCalledTimes(1);
+    // Arrêté encore plus tôt : elle ne commence même pas.
+    location.watchPositionAsync.mockClear();
+    followPosition(jest.fn(), jest.fn())();
+    await settle();
+    expect(location.watchPositionAsync).not.toHaveBeenCalled();
+  });
+  it('sans autorisation : ne la redemande pas, le dit', async () => {
+    location.requestForegroundPermissionsAsync.mockClear();
+    location.getForegroundPermissionsAsync.mockResolvedValue(permission(false));
+    const trouble = jest.fn();
+    followPosition(jest.fn(), trouble);
+    await settle();
+    expect(trouble).toHaveBeenCalledWith('denied');
+    expect(location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
+  });
+});
+
 describe('position actuelle', () => {
   it('rend le point, arrondi, avec la précision annoncée', async () => {
     location.getCurrentPositionAsync.mockResolvedValue(position(41.89021234567, 12.49223456789));
@@ -75,6 +126,7 @@ describe('position actuelle', () => {
       status: 'ok',
       point: { latitude: 41.890212, longitude: 12.492235 },
       accuracyMeters: 12,
+      at: 1_800_000_000_000,
     });
     expect(location.requestForegroundPermissionsAsync).toHaveBeenCalledTimes(1);
   });
@@ -99,6 +151,7 @@ describe('position actuelle', () => {
       status: 'ok',
       point: { latitude: 48.8566, longitude: 2.3522 },
       accuracyMeters: null,
+      at: 1_800_000_000_000,
     });
   });
 
@@ -129,8 +182,8 @@ describe('position actuelle', () => {
     });
 
     it('trouvée, refusée, introuvable, ou absente', async () => {
-      browser({ getCurrentPosition: (ok: (value: unknown) => void) => ok({ coords: { latitude: 48.58, longitude: 7.75, accuracy: 24.4 } }) });
-      await expect(getCurrentPosition()).resolves.toEqual({ status: 'ok', point: { latitude: 48.58, longitude: 7.75 }, accuracyMeters: 24 });
+      browser({ getCurrentPosition: (ok: (value: unknown) => void) => ok({ timestamp: 5, coords: { latitude: 48.58, longitude: 7.75, accuracy: 24.4 } }) });
+      await expect(getCurrentPosition()).resolves.toEqual({ status: 'ok', point: { latitude: 48.58, longitude: 7.75 }, accuracyMeters: 24, at: 5 });
       browser({ getCurrentPosition: (_ok: unknown, fail: (value: unknown) => void) => fail({ code: 1 }) });
       await expect(getCurrentPosition()).resolves.toEqual({ status: 'denied', canAskAgain: true });
       browser({ getCurrentPosition: (_ok: unknown, fail: (value: unknown) => void) => fail({ code: 3 }) });

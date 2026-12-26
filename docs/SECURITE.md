@@ -123,6 +123,20 @@ Corrigé à la suite de cette relecture :
 - Une arrivée datée du futur laissait le trajet sur la carte pour toujours, et parlait à la place d'un autre voyageur du même
   vol. Une heure à venir ne compte plus : le trajet s'efface bien trois heures après l'arrivée.
 - Quelqu'un pouvait remplir la carte du gang de milliers de trajets : douze par personne, soixante en tout.
+
+### « Où est le gang ? » (partage de position) : relecture du 26 décembre
+
+Un lecteur indépendant a attaqué la fonction, avec de faux serveurs et une copie locale de la base. Aucune position donnée
+à quelqu'un de non choisi. Corrigé à la suite :
+
+- Se déconnecter arrête tous mes partages, même commencés sur un autre appareil ; sans réseau, l'app le dit avant.
+- Bloquer, arrêter ou se déconnecter PENDANT qu'un partage part : il ne commence pas.
+- L'âge affiché compte aussi l'âge qu'avait la position en partant.
+- Des chiffres absurdes venus de la base sont ignorés ; le GPS reste éteint quand rien ne pourrait partir.
+
+Limites connues : le serveur sait QUI partage avec QUI et jusqu'à quand, jamais où. Une position finie n'est plus donnée à
+personne, puis effacée au prochain partage ou à la prochaine lecture. Un participant qui aurait aussi la main sur le serveur
+pourrait inventer la position de quelqu'un, pas lire la vraie. Jamais essayé sur un vrai téléphone.
 - Une réponse tordue pouvait bloquer le téléphone une minute (route) ou remplir sa mémoire (fichier géant) : le travail et la
   taille sont maintenant bornés (`roadRoute.ts`, `openFiles.ts`).
 - Le numéro du vol ou du train n'est plus jamais lu dans la case « référence » d'un billet : c'est souvent celui du dossier.

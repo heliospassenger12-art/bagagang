@@ -9,7 +9,7 @@ import type { KeyStep } from '@/domain/keyBoxes';
 import { unsealedWritable } from '@/domain/sealing';
 import { isSharedFilePath, makeInviteCode, type RemoteRow } from '@/domain/sync';
 
-import { RemoteFailure, type InvitePreview, type Remote, type RemoteDeletion } from './remote';
+import { RemoteFailure, type InvitePreview, type PositionRow, type Remote, type RemoteDeletion } from './remote';
 import { setSealingRequiredForTests } from './vault';
 
 interface Member {
@@ -38,6 +38,11 @@ export interface FakeServer {
   keyStates: Map<string, { epoch: number; due: boolean }>;
   keySteps: (KeyStep & { trip_id: string })[];
   keyBoxes: { trip_id: string; epoch: number; user_id: string; box: string }[];
+  /** La base sait partager des positions (`mise-a-jour-2026-12-26-position.sql`). */
+  sharing: boolean;
+  /** L'heure du serveur pour les partages, avancée par les tests (secondes). */
+  seconds: number;
+  positions: (Omit<PositionRow, 'left_seconds' | 'age_seconds'> & { trip_id: string; ends: number; sent: number })[];
   /** Appareils connectés, par compte ; le premier est l'appareil du test. */
   devices: Record<string, { id: string; since: string; userAgent: string }[]>;
   cards: Map<string, RemoteRow>;
@@ -92,6 +97,9 @@ export function createFakeServer(): FakeServer {
     keyStates: new Map(),
     keySteps: [],
     keyBoxes: [],
+    sharing: true,
+    seconds: 0,
+    positions: [],
     devices: {},
     cards: new Map(),
     keyrings: new Map(),
@@ -105,6 +113,12 @@ export function createFakeServer(): FakeServer {
   const isMember = (tripId: unknown, userId: string) =>
     server.members.some((m) => m.trip_id === tripId && m.user_id === userId);
   const membersOf = (tripId: string) => server.members.filter((m) => m.trip_id === tripId).map((m) => m.user_id);
+
+  /** Partages en cours : une fin passée, ou un départ du voyage, les efface. */
+  const livePositions = (tripId: string) => {
+    server.positions = server.positions.filter((one) => one.ends > server.seconds && isMember(one.trip_id, one.user_id) && isMember(one.trip_id, one.viewer_id));
+    return server.positions.filter((one) => one.trip_id === tripId);
+  };
 
   function canSee(table: string, row: RemoteRow, me: string): boolean {
     switch (table) {
@@ -474,6 +488,42 @@ export function createFakeServer(): FakeServer {
       async myDevices() {
         guard();
         return server.devices[me]?.map((device, index) => ({ ...device, current: index === 0 })) ?? null;
+      },
+      async sharePosition(tripId, seconds, boxes) {
+        guard();
+        if (!server.sharing) return null;
+        const viewers = Object.keys(boxes);
+        if (!isMember(tripId, me) || viewers.some((id) => id === me || !isMember(tripId, id))) throw denied();
+        server.positions = server.positions.filter((one) => one.trip_id !== tripId || one.user_id !== me || !viewers.includes(one.viewer_id));
+        viewers.forEach((viewer_id) =>
+          server.positions.push({ trip_id: tripId, user_id: me, viewer_id, box: boxes[viewer_id], ends: server.seconds + seconds, sent: server.seconds }),
+        );
+        return new Date(Date.now() + seconds * 1000).toISOString();
+      },
+      async movePosition(tripId, boxes) {
+        guard();
+        if (!isMember(tripId, me)) throw denied();
+        const mine = livePositions(tripId).filter((one) => one.user_id === me);
+        mine.forEach((one) => {
+          if (boxes[one.viewer_id]) Object.assign(one, { box: boxes[one.viewer_id], sent: server.seconds });
+        });
+        return mine.map((one) => ({ viewer_id: one.viewer_id, left_seconds: one.ends - server.seconds }));
+      },
+      async tripPositions(tripId) {
+        guard();
+        if (!server.sharing) return null;
+        if (!isMember(tripId, me)) throw denied();
+        return livePositions(tripId)
+          .filter((one) => one.user_id === me || one.viewer_id === me)
+          .map(({ user_id, viewer_id, box, ends, sent }) => ({
+            user_id, viewer_id, left_seconds: ends - server.seconds, age_seconds: server.seconds - sent, box: viewer_id === me ? box : null,
+          }));
+      },
+      async stopPosition(tripId, viewers) {
+        guard();
+        server.positions = server.positions.filter(
+          (one) => one.user_id !== me || (tripId !== null && one.trip_id !== tripId) || (viewers !== null && !viewers.includes(one.viewer_id)),
+        );
       },
       async inviteExpiry() {
         return null;

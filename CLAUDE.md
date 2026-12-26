@@ -95,7 +95,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Les règles privé/partagé sont décrites par des tests : `src/services/dataServices.test.ts` pour les services historiques,
   et le fichier de test de chaque nouveau service (`postcards.test.ts`, `postcardDelivery.test.ts`, `montage.test.ts`,
   `calls.test.ts`, `offline.test.ts`, `tripBooklet.test.ts`, `planningPlaces.test.ts`, `planningGroups.test.ts`,
-  `discover.test.ts`, `transport.test.ts`, `payments.test.ts`, `profile.test.ts`, `airportAccess.test.ts`, `tripCatalog.test.ts`, `journeys.test.ts`). Compléter le bon fichier à chaque nouvelle règle.
+  `discover.test.ts`, `transport.test.ts`, `payments.test.ts`, `profile.test.ts`, `airportAccess.test.ts`, `tripCatalog.test.ts`, `journeys.test.ts`, `livePositions.test.ts`). Compléter le bon fichier à chaque nouvelle règle.
 - API du téléphone partagées : `src/services/capture.ts` (seul import autorisé de `react-native-view-shot`),
   `src/services/contacts.ts` (`pickContact()`, répertoire), `src/services/network.ts` (`useIsOffline()`),
   `src/services/places.ts` (position, adresses, ouverture de Plans / Google Maps ; aucune fonction ne lève d'erreur).
@@ -600,6 +600,14 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `sharedJourneys` : 12 trajets par personne, une heure à venir ne dit rien). Ciel : le soleil vrai de l'heure et du lieu, et la météo
   d'Open-Meteo (`journeySkies`, points arrondis à 10 km) ; sans réponse, ciel clair sans rien affirmer. Chemin : grand cercle, vrais rails (`rails.json`),
   route de l'IGN en France, sinon une ligne dessinée. Repli sans 3D : `SkyScene` et les portraits d'`assets/images/vehicles/`.
+- **« Où est le gang ? »** (`src/features/position/`, `/trip/<id>/where` ; 26/12) : partager SA position, avec des personnes choisies et pour une durée
+  choisie (1 heure, la journée, le voyage). RIEN par défaut, personne n'est coché d'avance, et on ne peut PAS demander la position de quelqu'un
+  (« je ne veux pas que les gens aient la sensation d'être fliqué »). Règles pures `src/domain/livePosition.ts` ; service `src/services/livePositions.ts`
+  (tests à côté) ; table `live_positions` et ses quatre fonctions (`supabase/mise-a-jour-2026-12-26-position.sql`), attaques `10-position.sql`. Une ligne PAR
+  PERSONNE choisie, avec sa fin tenue par le serveur ; la position est scellée pour elle seule (`sealLetter` : son adresse, puis la clé du voyage), donc
+  seulement dans un voyage chiffré et en ligne. Que la DERNIÈRE position, jamais d'historique ; reçue, elle reste en mémoire. Seul l'appareil où le partage
+  a commencé envoie, seulement app ouverte (`PositionSender`, à la racine) : jamais de position en arrière-plan. Toujours montrer l'ÂGE d'une position.
+  Bloquer, se déconnecter ou réinitialiser arrête le partage, où qu'il ait commencé ; sans réseau, on le DIT avant (`confirmHidden`). Partages et arrêts partent dans l'ordre (`inLine`). Tant que la base en ligne n'a pas la mise à jour (`positionsReady`), l'entrée reste cachée.
 - **Les véhicules en 3D** (`src/earth/travellers/` ; formes `public/earth/vehicles/`, portraits) : GÉNÉRÉS par `docs/vehicules/` (Higgsfield, puis nos
   couleurs). Des dessins : ni livrée ni logo d'une compagnie.
 - **Le radar** (`src/features/radar/`, filtres « Avions » et « Trains » du globe ; sources et règles : `docs/radar/README.md`) : ÉTEINT par défaut, un seul à

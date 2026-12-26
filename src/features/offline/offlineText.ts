@@ -61,6 +61,8 @@ export const NETWORK_NEEDS: readonly NetworkNeed[] = [
   { id: 'radar', icon: 'navigate-circle-outline', title: 'offline.needsNetwork.radar', hint: 'offline.needsNetwork.radarHint' },
   // « Qui est en route ? » : le trajet et l'heure sont dans le téléphone ; la carte, la météo et la route viennent d'Internet.
   { id: 'journeys', icon: 'airplane-outline', title: 'offline.needsNetwork.journeys', hint: 'offline.needsNetwork.journeysHint' },
+  // « Où est le gang ? » : les positions partagées passent par le serveur, chiffrées.
+  { id: 'positions', icon: 'location-outline', title: 'offline.needsNetwork.positions', hint: 'offline.needsNetwork.positionsHint' },
   {
     id: 'geocoding',
     icon: 'search-outline',

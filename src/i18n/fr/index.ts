@@ -25,6 +25,7 @@ import { onboarding } from './onboarding';
 import { partners } from './partners';
 import { payments } from './payments';
 import { planning } from './planning';
+import { position } from './position';
 import { postcards } from './postcards';
 import { profile } from './profile';
 import { radar } from './radar';
@@ -58,6 +59,7 @@ export const fr = {
   tickets,
   itinerary,
   journey,
+  position,
   postcards,
   montage,
   live,

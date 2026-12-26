@@ -10,6 +10,7 @@ import type { Visibility } from '@/domain/types';
 import { MustSeeStrip } from '@/features/discover/MustSeeStrip';
 import { ArrivalsCard } from '@/features/account/ArrivalsCard';
 import { JourneyTripCard } from '@/features/journey/JourneyTripCard';
+import { PositionTripCard } from '@/features/position/PositionTripCard';
 import { OfflineBanner } from '@/features/offline';
 import { t, tn } from '@/i18n';
 import {
@@ -139,6 +140,8 @@ export function TripOverviewScreen() {
           <OfflineBanner />
           {/* --- Seulement quand quelqu'un voyage, ou part dans la journée -- */}
           <JourneyTripCard key={`journey-${me.id}`} ctx={context} />
+          {/* --- Seulement quand quelqu'un me montre sa position, ou que je montre la mienne -- */}
+          <PositionTripCard key={`position-${me.id}`} ctx={context} />
           {/* --- Avant le départ : le fil « Préparer le voyage ». Ensuite : les nouvelles, sinon UNE suggestion -- */}
           {status === 'upcoming' ? <PrepCard key={`prep-${me.id}`} ctx={context} /> : null}
           <ArrivalsCard tripId={tripId} />

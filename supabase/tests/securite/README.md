@@ -18,7 +18,7 @@ psql -X -q -d essai -f supabase/tests/securite/02-attaques.sql 2>&1 | grep -c "o
 psql -X -q -d essai -f supabase/tests/securite/02-attaques.sql 2>&1 | grep -c "ECHEC\|ERROR"  # attendu : 0
 ```
 
-Les scénarios `03` à `08` se lancent chacun sur une base neuve (mêmes trois premiers fichiers) :
+Les scénarios `03` à `10` se lancent chacun sur une base neuve (mêmes trois premiers fichiers) :
 
 | Fichier | Ce qu'il vérifie |
 |---|---|
@@ -29,5 +29,7 @@ Les scénarios `03` à `08` se lancent chacun sur une base neuve (mêmes trois p
 | `04` à `06` | L'usage normal marche toujours (créer, inviter, partager, envoyer des fichiers). |
 | `07-chiffrement.sql` | Voyages chiffrés : rien en clair accepté, trousseau, cartes, signalement (58 vérifications). |
 | `08-lignes-chiffrees.sql` | Une vraie ligne chiffrée par l'app, pour chaque table (16 vérifications). |
+| `09-cles.sql` | Changer la clé d'un voyage au départ de quelqu'un, appareils connectés (37 vérifications). |
+| `10-position.sql` | Partager sa position : personne d'autre ne la voit, l'heure de fin, l'arrêt, le départ (38 vérifications). |
 
 À rejouer après TOUT changement de `supabase/schema.sql` (nouvelle table, règle ou fonction).

@@ -15,6 +15,7 @@ import { storagePathOf } from '@/domain/sync';
 import type { ChatMessage, ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
+import { stopSharing } from './livePositions';
 import { supabaseClient } from './sync/client';
 
 export type ReportReason = ReportDraft['reason'];
@@ -112,6 +113,8 @@ export async function blockUser(actorId: ID, targetId: ID): Promise<void> {
   const current = blockedBy(actorId);
   if (current.includes(targetId)) return;
   session.set({ blockedByUser: { ...session.get().blockedByUser, [actorId]: [...current, targetId] } });
+  // Il ne voit plus ma position non plus.
+  if (syncState.get().accountUserId === actorId) await stopSharing(null, [targetId], actorId);
 }
 
 /** Débloque un participant. */

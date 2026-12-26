@@ -13,6 +13,7 @@ import { AppLockGate } from '@/features/common/AppLockGate';
 import { WebLockGate } from '@/features/common/WebLockGate';
 import { StorageLockedScreen } from '@/features/common/StorageLockedScreen';
 import { useBackgroundTasks } from '@/features/common/useBackgroundTasks';
+import { PositionSender } from '@/features/position/usePositions';
 import { LaunchVideo } from '@/features/launch/LaunchVideo';
 import { shouldPlayLaunch } from '@/features/launch/shouldPlayLaunch';
 import { StartVeil } from '@/features/start/StartVeil';
@@ -56,6 +57,7 @@ function RootNavigator() {
   return (
     <ThemeProvider value={navigationTheme(theme)}>
       <ToastProvider>
+        <PositionSender />
         <Stack
           screenOptions={{
             // Chaque écran affiche son propre en-tête (`ScreenHeader`).

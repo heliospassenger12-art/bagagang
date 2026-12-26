@@ -55,6 +55,29 @@ function sharedKey(secret: Uint8Array, theirs: Uint8Array, once: Uint8Array, add
   return hkdf(sha256, x25519.getSharedSecret(secret, theirs), salt, utf8Encode('bagagang/enveloppe/v1'), KEY_BYTES);
 }
 
+/** Un texte que SEULE la personne de cette boîte peut lire, et que seul quelqu'un qui a la clé du voyage a pu écrire. */
+function sealFor(text: string, current: Uint8Array, address: string, context: string, random: RandomBytes): string {
+  const theirs = keyFromText(address);
+  if (!theirs) throw new Error('adresse de boîte illisible');
+  const onceSecret = drawBytes(random, KEY_BYTES);
+  const once = x25519.getPublicKey(onceSecret);
+  const inner = sealText(text, sharedKey(onceSecret, theirs, once, theirs), context, random);
+  return sealText(`${keyToText(once)}${inner}`, current, context, random);
+}
+
+function openFor(box: unknown, current: Uint8Array, selfKey: Uint8Array, context: string): string | null {
+  const outer = openText(box, current, context)?.trimEnd();
+  const once = keyFromText(outer?.slice(0, 43));
+  if (!outer || !once) return null;
+  try {
+    const secret = boxSecret(selfKey);
+    const key = sharedKey(secret, once, once, x25519.getPublicKey(secret));
+    return openText(outer.slice(43), key, context)?.trimEnd() ?? null;
+  } catch {
+    return null; // adresse piégée : la bibliothèque refuse le calcul
+  }
+}
+
 export function sealBox(
   next: Uint8Array,
   current: Uint8Array,
@@ -62,13 +85,7 @@ export function sealBox(
   where: { tripId: string; epoch: number; userId: string },
   random: RandomBytes,
 ): string {
-  const theirs = keyFromText(address);
-  if (!theirs) throw new Error('adresse de boîte illisible');
-  const context = boxContext(where.tripId, where.epoch, where.userId);
-  const onceSecret = drawBytes(random, KEY_BYTES);
-  const once = x25519.getPublicKey(onceSecret);
-  const inner = sealText(keyToText(next), sharedKey(onceSecret, theirs, once, theirs), context, random);
-  return sealText(`${keyToText(once)}${inner}`, current, context, random);
+  return sealFor(keyToText(next), current, address, boxContext(where.tripId, where.epoch, where.userId), random);
 }
 
 export function openBox(
@@ -77,17 +94,27 @@ export function openBox(
   selfKey: Uint8Array,
   where: { tripId: string; epoch: number; userId: string },
 ): Uint8Array | null {
-  const context = boxContext(where.tripId, where.epoch, where.userId);
-  const outer = openText(box, current, context)?.trimEnd();
-  const once = keyFromText(outer?.slice(0, 43));
-  if (!outer || !once) return null;
-  try {
-    const secret = boxSecret(selfKey);
-    const key = sharedKey(secret, once, once, x25519.getPublicKey(secret));
-    return keyFromText(openText(outer.slice(43), key, context)?.trimEnd());
-  } catch {
-    return null; // adresse piégée : la bibliothèque refuse le calcul
-  }
+  return keyFromText(openFor(box, current, selfKey, boxContext(where.tripId, where.epoch, where.userId)));
+}
+
+/**
+ * De qui à qui : le serveur ne peut pas présenter une enveloppe comme venant de quelqu'un d'autre. Limite connue : un
+ * participant qui aurait AUSSI la main sur le serveur pourrait en fabriquer une fausse (jamais en ouvrir une vraie).
+ */
+export interface LetterRoute {
+  tripId: string;
+  from: string;
+  to: string;
+}
+const letterContext = ({ tripId, from, to }: LetterRoute) => sealContext('live_position', `${from}/${to}`, tripId);
+
+/** Une position, pour UNE personne : ni le serveur ni les autres participants ne peuvent l'ouvrir. */
+export function sealLetter(text: string, current: Uint8Array, address: string, route: LetterRoute, random: RandomBytes): string {
+  return sealFor(text, current, address, letterContext(route), random);
+}
+
+export function openLetter(box: unknown, current: Uint8Array, selfKey: Uint8Array, route: LetterRoute): string | null {
+  return openFor(box, current, selfKey, letterContext(route));
 }
 
 export function sealPrevious(current: Uint8Array, next: Uint8Array, tripId: string, epoch: number, random: RandomBytes): string {

@@ -20,6 +20,7 @@ import type { AccountDevice } from '@/domain/devices';
 import type { ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
+import { hideMyPosition, stopElsewhere } from './livePositions';
 import { isBackendConfigured, supabaseClient } from './sync/client';
 import { currentRemote, noteChange, startSync, stopSync } from './sync/engine';
 import { clearPendingLink, linkRedirectUrl, pendingLink } from './sync/linkSignIn';
@@ -154,6 +155,7 @@ export async function signOutOthers(): Promise<void> {
   const { error } = await requireClient().auth.signOut({ scope: 'others' });
   if (error) throw new ServiceError('network', error.message);
   trustNewDevices();
+  await stopElsewhere();
 }
 
 /** Efface la session gardée sur cet appareil (sans dépendre du réseau). */
@@ -231,6 +233,7 @@ function pickTables() {
  * est quand même effacée (sinon elle resterait utilisable par qui trouverait le téléphone).
  */
 export async function signOut(): Promise<void> {
+  await hideMyPosition();
   const client = supabaseClient();
   if (client) {
     let closed = false;
@@ -242,7 +245,7 @@ export async function signOut(): Promise<void> {
     }
     if (!closed) await dropLocalSession();
   }
-  syncState.set({ accountUserId: null, accountEmail: null, pendingLogin: null, status: 'off' });
+  syncState.set({ accountUserId: null, accountEmail: null, pendingLogin: null, positionShares: {}, status: 'off' });
   stopSync();
   startSync();
 }
@@ -296,6 +299,7 @@ async function eraseMyFiles(): Promise<void> {
  * ligne, lui, n'est pas supprimé.
  */
 export async function forgetAccountOnReset(): Promise<void> {
+  await hideMyPosition();
   stopSync();
   await dropLocalSession();
   syncState.reset();
@@ -348,7 +352,7 @@ export async function checkAccountSession(): Promise<void> {
     if (data.session?.user.id === expected) return;
     // Session d'un AUTRE compte que celui relié à ce téléphone : elle ne doit jamais servir.
     if (data.session) await dropLocalSession();
-    syncState.set({ accountUserId: null, accountEmail: null, status: 'off' });
+    syncState.set({ accountUserId: null, accountEmail: null, positionShares: {}, status: 'off' });
   } catch (error) {
     console.warn('[account] session illisible', error);
   }

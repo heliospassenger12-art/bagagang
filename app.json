@@ -16,7 +16,7 @@
         "NSCameraUsageDescription": "BagaGang utilise l’appareil photo pour prendre des photos et vidéos du voyage et scanner les QR codes de vos billets.",
         "NSMicrophoneUsageDescription": "BagaGang utilise le micro pour enregistrer le son de vos vidéos.",
         "NSContactsUsageDescription": "BagaGang ouvre votre répertoire pour choisir à qui envoyer une carte postale ou retrouver le numéro d’un voyageur. Aucun contact n’est copié sans votre choix.",
-        "NSLocationWhenInUseUsageDescription": "BagaGang utilise votre position pour placer une étape de l’itinéraire à l’endroit où vous êtes et vous situer sur la carte.",
+        "NSLocationWhenInUseUsageDescription": "BagaGang utilise votre position pour placer une étape de l’itinéraire à l’endroit où vous êtes et vous situer sur la carte. Elle n’est montrée qu’aux personnes que vous choisissez, pendant la durée que vous choisissez.",
         "LSApplicationQueriesSchemes": [
           "capcut",
           "whatsapp",

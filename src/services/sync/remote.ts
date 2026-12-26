@@ -53,6 +53,15 @@ export interface KeyState {
   due: boolean;
 }
 
+/** Un partage de position : qui montre, à qui, et la position fermée si elle est pour moi. */
+export interface PositionRow {
+  user_id: string;
+  viewer_id: string;
+  left_seconds: number;
+  age_seconds: number;
+  box: string | null;
+}
+
 export interface Remote {
   /**
    * La session gardée sur l'appareil est-elle bien celle de ce compte ? `gone` : plus de session, ou
@@ -117,6 +126,14 @@ export interface Remote {
   rotateTripKey(tripId: string, epoch: number, previous: string, boxes: Record<string, string>): Promise<boolean>;
   /** Appareils connectés à mon compte ; `null` si la base n'est pas encore à jour. */
   myDevices(): Promise<(AccountDevice & { current: boolean })[] | null>;
+  /** Partage ma position avec ces personnes (une enveloppe chacune) ; heure de fin, ou `null` si la base n'est pas à jour. */
+  sharePosition(tripId: string, seconds: number, boxes: Record<string, string>): Promise<string | null>;
+  /** Ma nouvelle position. Ne rouvre jamais un partage arrêté ; renvoie ceux qui restent. */
+  movePosition(tripId: string, boxes: Record<string, string>): Promise<{ viewer_id: string; left_seconds: number }[]>;
+  /** Les positions que je vois et mes partages ; `null` si la base n'est pas encore à jour. */
+  tripPositions(tripId: string): Promise<PositionRow[] | null>;
+  /** Arrête mes partages (`tripId` vide : partout ; `viewers` vide : avec tous) et efface ma position. */
+  stopPosition(tripId: string | null, viewers: string[] | null): Promise<void>;
   /** Fin de validité d'un code d'invitation. */
   inviteExpiry(code: string): Promise<string | null>;
   /** Chemins (dans le stockage en ligne) de tous les fichiers que J'AI déposés. */
@@ -376,6 +393,28 @@ export function supabaseRemote(client: SupabaseClient): Remote {
         userAgent: row.user_agent ?? '',
         current: row.id === mine,
       }));
+    },
+    async sharePosition(tripId, seconds, boxes) {
+      const { data, error, status } = await client.rpc('share_position', { p_trip_id: tripId, p_seconds: seconds, p_boxes: boxes });
+      if (isAbsent(error)) return null;
+      fail(error, status);
+      return data as string;
+    },
+    async movePosition(tripId, boxes) {
+      const { data, error, status } = await client.rpc('move_position', { p_trip_id: tripId, p_boxes: boxes });
+      fail(error, status);
+      return (data ?? []) as { viewer_id: string; left_seconds: number }[];
+    },
+    async tripPositions(tripId) {
+      const { data, error, status } = await client.rpc('trip_positions', { p_trip_id: tripId });
+      if (isAbsent(error)) return null;
+      fail(error, status);
+      return (data ?? []) as PositionRow[];
+    },
+    async stopPosition(tripId, viewers) {
+      const { error, status } = await client.rpc('stop_position', { p_trip_id: tripId, p_viewers: viewers });
+      if (isAbsent(error)) return;
+      fail(error, status);
     },
     async inviteExpiry(code) {
       const { data, error, status } = await client.from('trip_invites').select('expires_at').eq('code', code).maybeSingle();

@@ -5,6 +5,7 @@ import { Platform, Pressable, View } from 'react-native';
 import { useSession } from '@/data/session';
 import { syncState, useSyncState } from '@/data/syncState';
 import { errorMessage } from '@/features/common/errorMessage';
+import { confirmHidden } from '@/features/position/confirmHidden';
 import { t } from '@/i18n';
 import { deleteAccount, isAccountAvailable, sendLoginCode, signOut, verifyLoginCode } from '@/services/account';
 import { syncNow } from '@/services/sync/engine';
@@ -208,7 +209,7 @@ function SignedIn({ email }: { email: string }) {
       confirmLabel: t('account.signOut'),
       destructive: true,
     });
-    if (ok) await signOut();
+    if (ok && (await confirmHidden())) await signOut();
   };
 
   // Suppression du compte (exigée par Apple) : deux confirmations, car c'est définitif.

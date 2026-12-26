@@ -63,6 +63,12 @@ export interface SyncState {
   knownDeviceIds: string[] | null;
   /** Appareils connectés depuis, à montrer. */
   newDevices: AccountDevice[];
+  /** Mes partages de position en cours DEPUIS CET APPAREIL : voyage → personne → heure de fin. */
+  positionShares: Record<ID, Record<ID, ISODateTime>>;
+  /** Partages arrêtés sans réseau : à effacer du serveur dès que possible (`null` : partout, ou avec tous). */
+  positionStops: { tripId: ID | null; viewerId: ID | null }[];
+  /** La base en ligne sait partager des positions (vu au moins une fois). */
+  positionsReady: boolean;
   /** Voyages vus chiffrés un jour. Sans leur clé, on attend : rien n'en part et rien n'y est lu en clair. */
   sealedTripIds: ID[];
   /** Voyages chiffrés déjà relus en entier avec leur clé sur cet appareil (ou créés ici). */
@@ -155,12 +161,15 @@ const initialState: SyncState = {
   arrivals: [],
   knownDeviceIds: null,
   newDevices: [],
+  positionShares: {},
+  positionStops: [],
   selfKey: null,
   selfPending: false,
   selfFirst: false,
   sealedTripIds: [],
   openedTripIds: [],
   clearTripIds: [],
+  positionsReady: false,
   pulledOnce: false,
   recoveryCode: null,
   pendingRecoveryCode: null,
@@ -214,6 +223,8 @@ export const syncState = {
       delete knownMembers[tripId];
       const sentCards = { ...state.sentCards };
       delete sentCards[tripId];
+      const positionShares = { ...state.positionShares };
+      delete positionShares[tripId];
       return {
         onlineTripIds: state.onlineTripIds.filter((id) => id !== tripId),
         lockedTripIds: state.lockedTripIds.filter((id) => id !== tripId),
@@ -224,6 +235,7 @@ export const syncState = {
         clearTripIds: state.clearTripIds.filter((id) => id !== tripId),
         knownMembers,
         sentCards,
+        positionShares,
       };
     });
   },
@@ -247,6 +259,8 @@ export const NO_KEYS = {
   arrivals: [],
   knownDeviceIds: null,
   newDevices: [],
+  positionShares: {},
+  positionStops: [],
   selfKey: null,
   selfPending: false,
   selfFirst: false,

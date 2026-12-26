@@ -211,6 +211,8 @@ export const offline = {
     radarHint: 'Ce qui vole ou roule en ce moment arrive d’Internet, minute par minute.',
     journeys: 'Météo et route de « Qui est en route ? »',
     journeysHint: 'Sans réseau, le véhicule avance quand même, d’après les horaires déjà reçus.',
+    positions: '« Où est le gang ? »',
+    positionsHint: 'Sans réseau, ni votre position ni celle des autres ne se met à jour.',
     geocoding: 'Recherche d’une adresse',
     geocodingHint:
       'Trouver un lieu par son nom. Sans réseau, utilisez « Ma position actuelle » ou saisissez ses coordonnées : le fond de carte peut manquer pour viser un lieu.',

@@ -23,7 +23,7 @@ import { toGeoPoint, type GeoPoint } from '@/domain/itinerary';
 export const ADDRESS_SEARCH_AVAILABLE = Platform.OS !== 'web';
 
 export type CurrentPositionResult =
-  | { status: 'ok'; point: GeoPoint; /** Précision annoncée par le téléphone, en mètres. */ accuracyMeters: number | null }
+  | { status: 'ok'; point: GeoPoint; /** Précision annoncée par le téléphone, en mètres. */ accuracyMeters: number | null; /** Quand le téléphone l'a obtenue (ms) : elle peut dater un peu. */ at: number }
   /** Autorisation refusée. `canAskAgain` faux : il faut passer par les Réglages du téléphone. */
   | { status: 'denied'; canAskAgain: boolean }
   /** Le service de localisation du téléphone est coupé. */
@@ -54,12 +54,12 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
   });
 }
 
-function pointFrom(position: Location.LocationObject | null): { point: GeoPoint; accuracyMeters: number | null } | null {
+function pointFrom(position: Location.LocationObject | null): { point: GeoPoint; accuracyMeters: number | null; at: number } | null {
   if (!position) return null;
   const point = toGeoPoint(position.coords.latitude, position.coords.longitude);
   if (!point) return null;
   const accuracy = position.coords.accuracy;
-  return { point, accuracyMeters: typeof accuracy === 'number' && Number.isFinite(accuracy) ? Math.round(accuracy) : null };
+  return { point, accuracyMeters: typeof accuracy === 'number' && Number.isFinite(accuracy) ? Math.round(accuracy) : null, at: position.timestamp || Date.now() };
 }
 
 /** Position donnée par le navigateur (Safari demande lui-même l'autorisation). */
@@ -68,9 +68,13 @@ function browserPosition(): Promise<CurrentPositionResult> {
   if (!geolocation) return Promise.resolve({ status: 'unavailable' });
   return new Promise((resolve) => {
     geolocation.getCurrentPosition(
-      ({ coords }) => {
+      ({ coords, timestamp }) => {
         const point = toGeoPoint(coords.latitude, coords.longitude);
-        resolve(point ? { status: 'ok', point, accuracyMeters: Number.isFinite(coords.accuracy) ? Math.round(coords.accuracy) : null } : { status: 'unavailable' });
+        resolve(
+          point
+            ? { status: 'ok', point, accuracyMeters: Number.isFinite(coords.accuracy) ? Math.round(coords.accuracy) : null, at: timestamp || Date.now() }
+            : { status: 'unavailable' },
+        );
       },
       // 1 : refusée (par la personne, ou par les réglages de Safari).
       (error) => resolve(error.code === 1 ? { status: 'denied', canAskAgain: true } : { status: 'unavailable' }),
@@ -81,12 +85,13 @@ function browserPosition(): Promise<CurrentPositionResult> {
 
 /**
  * Position actuelle du téléphone. Demande l'autorisation la première fois (« pendant l'utilisation »).
+ * `ask: false` : ne fait jamais apparaître la question du téléphone (rien n'a été touché).
  * Ne lève jamais d'erreur : voir `CurrentPositionResult`.
  */
-export async function getCurrentPosition(): Promise<CurrentPositionResult> {
+export async function getCurrentPosition({ ask = true }: { ask?: boolean } = {}): Promise<CurrentPositionResult> {
   if (Platform.OS === 'web') return browserPosition();
   try {
-    const permission = await Location.requestForegroundPermissionsAsync();
+    const permission = ask ? await Location.requestForegroundPermissionsAsync() : await Location.getForegroundPermissionsAsync();
     if (!permission.granted) return { status: 'denied', canAskAgain: permission.canAskAgain !== false };
     if (!(await Location.hasServicesEnabledAsync())) return { status: 'disabled' };
 
@@ -100,6 +105,58 @@ export async function getCurrentPosition(): Promise<CurrentPositionResult> {
   } catch {
     return { status: 'unavailable' };
   }
+}
+
+/** Ce qui empêche de connaître la position, une fois le partage commencé. */
+export type PositionTrouble = 'denied' | 'unavailable';
+
+/**
+ * Suit la position tant que l'app est ouverte (jamais en arrière-plan). L'autorisation a déjà été demandée par
+ * `getCurrentPosition` : celle-ci n'est pas redemandée. Renvoie de quoi arrêter.
+ */
+export function followPosition(onPoint: (place: { point: GeoPoint; accuracyMeters: number | null; at: number }) => void, onTrouble: (why: PositionTrouble) => void): () => void {
+  let stopped = false;
+  let stop = () => {};
+  if (Platform.OS === 'web') {
+    const geolocation = typeof navigator === 'undefined' ? undefined : navigator.geolocation;
+    if (!geolocation) {
+      onTrouble('unavailable');
+      return stop;
+    }
+    const id = geolocation.watchPosition(
+      ({ coords, timestamp }) => {
+        const point = toGeoPoint(coords.latitude, coords.longitude);
+        if (point && !stopped) onPoint({ point, accuracyMeters: Number.isFinite(coords.accuracy) ? Math.round(coords.accuracy) : null, at: timestamp || Date.now() });
+      },
+      (error) => {
+        if (!stopped) onTrouble(error.code === 1 ? 'denied' : 'unavailable');
+      },
+      { enableHighAccuracy: true, maximumAge: 10_000 },
+    );
+    stop = () => geolocation.clearWatch(id);
+  } else {
+    const start = async () => {
+      if (!(await Location.getForegroundPermissionsAsync()).granted) {
+        if (!stopped) onTrouble('denied');
+        return;
+      }
+      if (stopped) return;
+      const watch = await Location.watchPositionAsync({ accuracy: Location.Accuracy.High, distanceInterval: 10, timeInterval: 10_000 }, (position) => {
+        const place = pointFrom(position);
+        if (place && !stopped) onPoint(place);
+      });
+      // Arrêté pendant que le téléphone se préparait.
+      if (stopped) watch.remove();
+      else stop = () => watch.remove();
+    };
+    start().catch(() => {
+      if (!stopped) onTrouble('unavailable');
+    });
+  }
+  return () => {
+    stopped = true;
+    stop();
+  };
 }
 
 /** Android exige l'autorisation de position pour chercher une adresse ; l'iPhone non. */
