@@ -3,19 +3,14 @@
  * passages à un arrêt. Lecture seule : rien sur la personne ne part, seulement la ville (et l'arrêt touché).
  * Aucune fonction ne lève d'erreur : `null` = pas de réponse, l'écran le dit et on réessaie.
  */
-import { Platform } from 'react-native';
-
 import type { CityNetwork, LiveNetwork } from '@/data/transport/liveNetworks';
 import { readCallFeed, readVehicleFeed, type CallFeed, type VehicleFeed } from '@/domain/gtfsRealtime';
 import { readPlan, tripEnds, withLine, type LivePlan, type TripEnds } from '@/domain/liveTransit';
 import { boardOfCalls, readStopBoard, type StopBoard } from '@/domain/stopTimes';
 
-import { siteUrl } from './siteUrl';
+import { readOpen, siteFile } from './openFiles';
 
-const SITE = process.env.EXPO_PUBLIC_WEB_URL?.trim().replace(/\/+$/, '');
 const PLAN_MS = 20_000;
-/** Au-delà, ce n'est ni un plan ni un relevé : on ne le télécharge pas (taille annoncée par le serveur). */
-const MAX_DOWNLOAD = 6_000_000;
 const FEED_MS = 10_000;
 /** Un arrêt a un quai par sens ; un pôle d'échange en a beaucoup plus (dix à la gare de Bordeaux). */
 const MOST_QUAYS = 10;
@@ -25,36 +20,14 @@ const ENDS_MS = 300_000;
 /** Le fichier est refait chaque minute. Plus vieux que ça, il est figé : ses heures ne valent plus rien. */
 const STALE_MS = 300_000;
 
-async function read<T>(url: string, ms: number, cache: 'default' | 'no-store', take: (response: Response) => Promise<T>, signal?: AbortSignal): Promise<T | null> {
-  const controller = new AbortController();
-  const stop = () => controller.abort();
-  const timer = setTimeout(stop, ms);
-  signal?.addEventListener('abort', stop);
-  try {
-    // Ni cookie, ni adresse de la page : le réseau de transport ne sait pas d'où vient la demande.
-    const response = await fetch(url, { signal: controller.signal, cache, credentials: 'omit', referrerPolicy: 'no-referrer' });
-    if (!response.ok || Number(response.headers.get('content-length')) > MAX_DOWNLOAD) {
-      stop();
-      return null;
-    }
-    return await take(response);
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-    signal?.removeEventListener('abort', stop);
-  }
-}
-
 const plans = new Map<string, LivePlan>();
 
 /** Le plan des lignes, gardé tant que l'app est ouverte (10 à 450 Ko, hébergé avec le site). */
 export async function loadLivePlan(network: Pick<CityNetwork, 'id'>, signal?: AbortSignal): Promise<LivePlan | null> {
   const known = plans.get(network.id);
   if (known) return known;
-  const path = `transit/${network.id}.json`;
-  const url = Platform.OS === 'web' ? siteUrl(path) : SITE ? `${SITE}/${path}` : null;
-  const plan = url && (await read(url, PLAN_MS, 'default', async (response) => readPlan(await response.json()), signal));
+  const url = siteFile(`transit/${network.id}.json`);
+  const plan = url && (await readOpen(url, PLAN_MS, 'default', async (response) => readPlan(await response.json()), signal));
   if (plan) plans.set(network.id, plan);
   return plan || null;
 }
@@ -70,7 +43,7 @@ export function fetchLiveVehicles(network: LiveNetwork, signal?: AbortSignal): P
     // Le numéro du véhicule n'est pas sa destination.
     return { ...feed, vehicles: network.headsigns ? vehicles : vehicles.map((vehicle) => ({ ...vehicle, label: null })) };
   };
-  return read(network.vehicles, FEED_MS, 'no-store', take, signal);
+  return readOpen(network.vehicles, FEED_MS, 'no-store', take, signal);
 }
 
 const timesFiles = new Map<string, { bytes: Uint8Array; at: number }>();
@@ -81,7 +54,7 @@ async function readTimes(network: LiveNetwork, plan: LivePlan, quays: readonly s
   const kept = timesFiles.get(network.id);
   let bytes = kept && Date.now() - kept.at < maxAge ? kept.bytes : null;
   if (!bytes) {
-    bytes = await read(network.times, PLAN_MS, 'no-store', async (response) => new Uint8Array(await response.arrayBuffer()), signal);
+    bytes = await readOpen(network.times, PLAN_MS, 'no-store', async (response) => new Uint8Array(await response.arrayBuffer()), signal);
     if (bytes) timesFiles.set(network.id, { bytes, at: Date.now() });
   }
   try {
@@ -124,7 +97,7 @@ export async function fetchStopBoards(network: LiveNetwork, plan: LivePlan, quay
     return [{ at: null, calls: boardOfCalls({ ...times, calls: times.calls.filter(withoutBooking(network)).map((call) => withLine(plan, call)) }).calls }];
   }
   if (!board || quays.length === 0) return null;
-  const answers = await Promise.all(quays.slice(0, MOST_QUAYS).map((quay) => read(board(quay), FEED_MS, 'no-store', async (response) => readStopBoard(await response.json()), signal)));
+  const answers = await Promise.all(quays.slice(0, MOST_QUAYS).map((quay) => readOpen(board(quay), FEED_MS, 'no-store', async (response) => readStopBoard(await response.json()), signal)));
   const boards = answers.filter((answer) => answer !== null);
   return boards.length > 0 ? boards : null;
 }

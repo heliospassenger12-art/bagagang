@@ -67,6 +67,22 @@ describe('ligne reçue du serveur', () => {
     });
   });
 
+  it('ne garde d’un trajet que ce qui se montre, et rien s’il ne tient pas debout', () => {
+    const from = { name: 'Paris', latitude: 48.86, longitude: 2.35, timezone: 'Europe/Paris' };
+    const journey = { vehicle: 'train', from, to: { ...from, name: 'Lyon', latitude: 45.76 }, departsAt: '2027-05-12T08:00:00.000Z', arrivesAt: '2027-05-12T10:00:00.000Z' };
+    const source = { startsAt: '2027-05-12T08:00:00.000Z', endsAt: null };
+    const read = (attachment: unknown) => fromRemoteRow('messages', { id: 'z', attachment }).attachment;
+    expect(read({ type: 'journey', refId: 'e1', journey: { ...journey, seat: '12A', from: { ...from, address: 'rue des Lilas' } }, source, pnr: 'QX4T8P' })).toEqual({
+      type: 'journey',
+      refId: 'e1',
+      journey,
+      source,
+    });
+    expect(read({ type: 'journey', refId: 'e1', journey, source: 'oups' })).toEqual({ type: 'journey', refId: 'e1', journey });
+    expect(read({ type: 'journey', refId: 'e1', journey: { ...journey, arrivesAt: '2028-05-12T10:00:00.000Z' } })).toBeNull();
+    expect(read({ type: 'journey', journey })).toBeNull();
+  });
+
   it('retire d’une carte postale la photo qui désigne autre chose qu’un fichier partagé', () => {
     const postcard = fromRemoteRow('postcards', {
       id: 'p',

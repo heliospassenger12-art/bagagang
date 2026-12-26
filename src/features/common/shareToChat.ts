@@ -5,7 +5,7 @@
  * élément que le groupe ne peut pas voir. Si l'élément n'est pas partagé au
  * groupe, on propose à son propriétaire de le partager d'abord.
  */
-import type { ChatAttachment, ID, Shareable, User } from '@/domain/types';
+import type { ID, ItemAttachment, Shareable, User } from '@/domain/types';
 import { t } from '@/i18n';
 import { sendAttachmentToChat } from '@/services/chatShare';
 import { confirm } from '@/ui';
@@ -18,7 +18,7 @@ export interface ShareToChatParams {
   me: User;
   /** L'élément à envoyer (sert à lire son partage actuel). */
   item: Shareable & { id: ID };
-  type: ChatAttachment['type'];
+  type: ItemAttachment['type'];
   /** Nom du propriétaire, pour le message affiché quand on n'a pas le droit de partager. */
   ownerName: string;
   /** Passe l'élément en « partagé avec le groupe » (appelle le service de la fonctionnalité). */

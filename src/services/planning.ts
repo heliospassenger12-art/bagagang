@@ -14,6 +14,7 @@ import type { ID, ISODateTime, PlanEvent, PlanEventType, Reminder, Ticket, TimeZ
 
 import { ServiceError } from './errors';
 import { applyShare, requireCanManage, requireRow, requireText, requireTripMember } from './guards';
+import { releaseJourneys, syncJourneysForCurrentUser } from './journeys';
 import { resolveAttendance } from './planningGroups';
 import { syncRemindersForCurrentUser } from './reminderSync';
 
@@ -209,6 +210,7 @@ export async function updatePlanEvent(
     if (Object.keys(mirror).length > 0) db.update('tickets', ticket.id, mirror);
   }
 
+  syncJourneysForCurrentUser();
   void syncRemindersForCurrentUser();
   return updated;
 }
@@ -225,8 +227,9 @@ export async function deletePlanEvent(eventId: ID, actorId: ID): Promise<void> {
   requireCanManage(event, actorId);
   db.remove('planEvents', eventId);
   // Le billet d'origine, s'il existe, n'est pas supprimé : on retire seulement le lien.
-  db.list('tickets', (ticket) => ticket.planEventId === eventId).forEach((ticket) =>
-    db.update('tickets', ticket.id, { planEventId: null }),
-  );
+  const tickets = db.list('tickets', (ticket) => ticket.planEventId === eventId);
+  tickets.forEach((ticket) => db.update('tickets', ticket.id, { planEventId: null }));
+  // Le trajet montré au gang suit ce billet, sinon il disparaît avec l'événement.
+  releaseJourneys(eventId, tickets.find((ticket) => ticket.ownerId === actorId && ticket.startsAt)?.id ?? null, actorId);
   void syncRemindersForCurrentUser();
 }

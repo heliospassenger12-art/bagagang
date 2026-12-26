@@ -24,6 +24,7 @@ import type {
 import { ServiceError } from './errors';
 import { deleteFile } from './files';
 import { applyShare, requireCanManage, requireRow, requireText, requireTripMember } from './guards';
+import { releaseJourneys, syncJourneysForCurrentUser } from './journeys';
 import { createPlanEvent, deletePlanEvent, setPlanEventShare, updatePlanEvent } from './planning';
 
 export interface TicketInput {
@@ -201,6 +202,8 @@ export async function updateTicket(
   }
 
   const updated = db.update('tickets', ticketId, next) ?? ticket;
+  if (!updated.startsAt) releaseJourneys(ticketId, null, actorId);
+  else syncJourneysForCurrentUser();
   if (next.file !== undefined) await deleteFile(ticket.file);
 
   // Plus de date sur le billet : l'événement n'a plus de sens. Une excursion, si : elle a son propre rendez-vous.
@@ -246,6 +249,7 @@ export async function deleteTicket(
   db.remove('tickets', ticketId);
   await deleteFile(ticket.file);
   const event = ticket.planEventId ? db.get('planEvents', ticket.planEventId) : undefined;
+  releaseJourneys(ticketId, (options.keepPlanEvent && event?.id) || null, actorId);
   if (!event) return;
   if (options.keepPlanEvent || event.ownerId !== actorId) {
     db.update('planEvents', event.id, { ticketId: null });

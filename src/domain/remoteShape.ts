@@ -6,6 +6,7 @@
  *
  * Fichier PUR (aucun import React/Expo).
  */
+import { readJourney, readSource } from './journey';
 
 /** Dossiers de fichiers partagés en ligne. « Mes papiers » (`papers`) et `exports` n'en font JAMAIS partie. */
 export const SHARED_FILE_PATH = /^(media|thumbnails|tickets|chat|postcards|montages)\/[A-Za-z0-9._-]{1,120}$/;
@@ -59,6 +60,11 @@ function safeReactions(value: unknown): Record<string, string[]> {
 
 function safeAttachment(value: unknown): Row | null {
   if (!isRecord(value) || typeof value.refId !== 'string' || typeof value.type !== 'string') return null;
+  if (value.type === 'journey') {
+    const journey = readJourney(value.journey);
+    const source = readSource(value.source);
+    return journey && { type: 'journey', refId: value.refId, journey, ...(source ? { source } : null) };
+  }
   return ATTACHMENT_TYPES.includes(value.type) ? { type: value.type, refId: value.refId } : null;
 }
 

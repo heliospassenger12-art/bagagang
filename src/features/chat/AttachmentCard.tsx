@@ -3,14 +3,14 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useRow } from '@/data/db';
 import { canView } from '@/domain/permissions';
-import type { ChatAttachment, ID, Shareable, Trip } from '@/domain/types';
+import type { ID, ItemAttachment, Shareable, Trip } from '@/domain/types';
 import { t, type TKey } from '@/i18n';
 import { Icon, Text, useTheme, useToast, type IconName } from '@/ui';
 
 import { attachmentPath } from './chatModel';
 
 export interface AttachmentCardProps {
-  attachment: ChatAttachment;
+  attachment: ItemAttachment;
   trip: Trip;
   /** Identité affichée : c'est POUR ELLE qu'on vérifie le droit de voir. */
   currentUserId: ID;
@@ -21,7 +21,7 @@ export interface AttachmentCardProps {
   onLongPress: () => void;
 }
 
-const META: Record<ChatAttachment['type'], { icon: IconName; label: TKey }> = {
+const META: Record<ItemAttachment['type'], { icon: IconName; label: TKey }> = {
   expense: { icon: 'wallet-outline', label: 'chat.attachment.expense' },
   ticket: { icon: 'ticket-outline', label: 'chat.attachment.ticket' },
   checklist: { icon: 'checkbox-outline', label: 'chat.attachment.checklist' },

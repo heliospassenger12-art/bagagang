@@ -5,13 +5,13 @@
  */
 import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
-import type { ChatAttachment, ChatMessage, ID } from '@/domain/types';
+import type { ChatMessage, ID, ItemAttachment } from '@/domain/types';
 
 import { ServiceError } from './errors';
 import { requireRow, requireTripMember, type ShareableTable } from './guards';
 
 /** Table où se trouve l'élément désigné par chaque type de pièce jointe. */
-const ATTACHMENT_TABLES: Record<ChatAttachment['type'], ShareableTable> = {
+const ATTACHMENT_TABLES: Record<ItemAttachment['type'], ShareableTable> = {
   expense: 'expenses',
   ticket: 'tickets',
   checklist: 'checklists',
@@ -22,7 +22,7 @@ const ATTACHMENT_TABLES: Record<ChatAttachment['type'], ShareableTable> = {
 export async function sendAttachmentToChat(
   tripId: ID,
   senderId: ID,
-  attachment: ChatAttachment,
+  attachment: ItemAttachment,
   text = '',
 ): Promise<ChatMessage> {
   // Le chat est lu par tout le groupe : seul un participant y écrit, et seulement

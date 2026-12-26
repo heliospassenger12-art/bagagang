@@ -152,6 +152,9 @@ describe('attachmentPath', () => {
     expect(attachmentPath('t1', { type: 'album', refId: 'a1' })).toBe('/trip/t1/album/a1');
     expect(attachmentPath('t1', { type: 'ticket', refId: 'k1' })).toBe('/trip/t1/tickets/k1');
     expect(attachmentPath('t1', { type: 'planEvent', refId: 'p1' })).toBe('/trip/t1/planning/p1');
+    const from = { name: 'Paris', latitude: 48.86, longitude: 2.35, timezone: 'Europe/Paris' };
+    const journey = { vehicle: 'train' as const, from, to: { ...from, name: 'Lyon', latitude: 45.76 }, departsAt: '2027-05-12T08:00:00.000Z', arrivesAt: '2027-05-12T10:00:00.000Z' };
+    expect(attachmentPath('t1', { type: 'journey', refId: 'p1', journey })).toBe('/trip/t1/journey');
   });
 });
 

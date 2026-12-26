@@ -3,7 +3,9 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { messagePreview } from '@/domain/chat';
 import { deviceTimeZone, formatTime } from '@/domain/dates';
+import { journeyIn } from '@/domain/onTheWay';
 import type { ChatMessage, ID, Trip, User } from '@/domain/types';
+import { JourneyMessageCard } from '@/features/journey/JourneyMessageCard';
 import { t } from '@/i18n';
 import { Avatar, hairline, Icon, Text, useTheme, type IconName } from '@/ui';
 
@@ -72,7 +74,9 @@ function MessageBubbleBase({
   const isMedia = message.kind === 'photo' || message.kind === 'video';
   // Photo, vidéo ou carte d'un élément partagé : le contenu va presque jusqu'au bord de la bulle.
   const framed = isMedia || (message.kind === 'attachment' && !!message.attachment);
-  const text = message.text.trim();
+  const journey = journeyIn(message);
+  // Un trajet se montre par sa carte ; son texte n'est là que pour une ancienne version de l'app.
+  const text = journey ? '' : message.text.trim();
   const time = formatTime(message.createdAt, deviceTimeZone());
   const reactions = reactionEntries(message.reactions, currentUserId);
   const longPress = () => onLongPress(message);
@@ -157,7 +161,17 @@ function MessageBubbleBase({
             />
           ) : null}
 
-          {message.kind === 'attachment' && message.attachment ? (
+          {journey ? (
+            <JourneyMessageCard
+              attachment={journey}
+              tripId={trip.id}
+              messageId={message.id}
+              name={mine ? t('journey.you') : senderName}
+              width={maxMediaWidth}
+              onPrimary={mine}
+              onLongPress={longPress}
+            />
+          ) : message.kind === 'attachment' && message.attachment && message.attachment.type !== 'journey' ? (
             <AttachmentCard
               attachment={message.attachment}
               trip={trip}

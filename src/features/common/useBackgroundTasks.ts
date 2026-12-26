@@ -4,6 +4,7 @@
  * - prépare les notifications locales ;
  * - garde les rappels du téléphone alignés sur le planning de l'identité
  *   affichée (au démarrage, au retour dans l'app) ;
+ * - garde les trajets montrés au gang à l'heure de leur billet ;
  * - renvoie les messages du chat restés en attente ;
  * - ouvre le bon événement quand on touche une notification de rappel ;
  * - lance la synchronisation entre téléphones (si un compte est connecté) ;
@@ -17,10 +18,12 @@ import { AppState } from 'react-native';
 
 import { useStoresHydrated } from '@/data/hydration';
 import { useCurrentUserId, useSession } from '@/data/session';
+import { useSyncStore } from '@/data/syncState';
 import { t } from '@/i18n';
 import { checkAccountSession, completeLinkSignIn } from '@/services/account';
 import { cancelSimulatedReplies, flushPendingMessages } from '@/services/chat';
 import { flushFeedback } from '@/services/feedback';
+import { syncJourneysForCurrentUser } from '@/services/journeys';
 import { flushReports } from '@/services/moderation';
 import { addNotificationResponseListener, configureNotifications } from '@/services/notifications';
 import { sealStoredPapers } from '@/services/paperVault';
@@ -65,10 +68,19 @@ export function useBackgroundTasks(): void {
   useEffect(() => {
     if (!hydrated) return undefined;
     void syncRemindersForCurrentUser();
+    syncJourneysForCurrentUser();
     void flushPendingMessages();
     // Les réponses simulées prévues pour l'identité précédente n'ont plus lieu d'être.
     return () => cancelSimulatedReplies();
   }, [hydrated, currentUserId]);
+
+  // Un vol déplacé sur un autre téléphone (le mien, ou celui de la personne qui l'a mis au programme) : le trajet suit.
+  useEffect(() => {
+    if (!hydrated) return undefined;
+    return useSyncStore.subscribe((state, before) => {
+      if (state.lastSyncAt !== before.lastSyncAt) syncJourneysForCurrentUser();
+    });
+  }, [hydrated]);
 
   // Au retour dans l'app : iOS ne garde que 64 notifications, on complète la file.
   useEffect(() => {
@@ -76,6 +88,7 @@ export function useBackgroundTasks(): void {
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
         void syncRemindersForCurrentUser();
+        syncJourneysForCurrentUser();
         void flushPendingMessages();
         void flushFeedback();
         void flushReports();

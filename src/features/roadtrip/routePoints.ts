@@ -4,6 +4,7 @@ import { areaFor } from '@/data/aroundAreas';
 import { catalogCityFor } from '@/data/catalog';
 import { INSPIRATION } from '@/data/inspirationThemes';
 import { skiResortFor } from '@/data/ski';
+import { townPoint } from '@/data/townPoints';
 import { normalizeDestination } from '@/domain/destinations';
 import type { GeoPoint } from '@/domain/itinerary';
 import { findPlace } from '@/services/weather';
@@ -14,6 +15,8 @@ let ideaPoints: Map<string, GeoPoint> | null = null;
 export function knownStopPoint(name: string): GeoPoint | null {
   const city = catalogCityFor(name);
   if (city) return city.center;
+  const town = townPoint(name);
+  if (town) return town;
   if (!ideaPoints) {
     ideaPoints = new Map();
     for (const theme of INSPIRATION) {

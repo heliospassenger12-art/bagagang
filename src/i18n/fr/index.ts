@@ -14,6 +14,7 @@ import { expenses } from './expenses';
 import { feedback } from './feedback';
 import { home } from './home';
 import { itinerary } from './itinerary';
+import { journey } from './journey';
 import { launch } from './launch';
 import { linePlan } from './linePlan';
 import { live } from './live';
@@ -55,6 +56,7 @@ export const fr = {
   planning,
   tickets,
   itinerary,
+  journey,
   postcards,
   montage,
   live,

@@ -4,7 +4,9 @@
  * Le service (Open-Meteo, base GeoNames) ne reçoit que le mot tapé. On ne garde que ce qu'il
  * écrit : un nom, un pays, un point. Tout ce qui est bizarre est écarté.
  */
+import { isValidTimeZone } from './dates';
 import { normalizeDestination } from './destinations';
+import type { TimeZone } from './types';
 
 /** Ce que l'endroit est : règle la hauteur d'où on le regarde. */
 export type WorldPlaceKind = 'country' | 'region' | 'city' | 'nature';
@@ -17,6 +19,8 @@ export interface WorldPlace {
   lon: number;
   lat: number;
   kind: WorldPlaceKind;
+  /** Son fuseau horaire, si le service le donne. */
+  timezone?: TimeZone;
 }
 
 function kindOf(code: string): WorldPlaceKind | null {
@@ -48,7 +52,8 @@ export function sanitizeWorldPlaces(json: unknown, limit = 6, isOurs: (name: str
     const twin = `${normalizeDestination(name)}|${detail}`;
     if (seen.has(twin)) continue;
     seen.add(twin);
-    const place = { id: `world:${String(row.id ?? twin)}`, name, detail, lon, lat, kind };
+    const timezone = text(row.timezone, 60);
+    const place: WorldPlace = { id: `world:${String(row.id ?? twin)}`, name, detail, lon, lat, kind, ...(timezone && isValidTimeZone(timezone) ? { timezone } : null) };
     if (kind === 'city' && ours.length === 0 && isOurs(name, text(row.country_code, 2))) ours.push(place);
     else out.push(place);
   }

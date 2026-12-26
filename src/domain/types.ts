@@ -14,6 +14,7 @@
  *   de l'app : le chemin absolu change à chaque réinstallation sur iOS.
  */
 
+import type { Journey, JourneySource } from './journey';
 import type { PostcardDesign } from './postcards';
 
 export type ID = string;
@@ -273,11 +274,22 @@ export interface MediaItem extends BaseEntity {
 export type MessageKind = 'text' | 'photo' | 'video' | 'attachment' | 'system';
 export type MessageStatus = 'pending' | 'sent' | 'failed';
 
-/** Élément de l'app partagé dans le chat. */
-export interface ChatAttachment {
+/** Élément de l'app partagé dans le chat : une RÉFÉRENCE, relue à chaque affichage. */
+export interface ItemAttachment {
   type: 'expense' | 'ticket' | 'checklist' | 'album' | 'planEvent';
   refId: ID;
 }
+
+/** Trajet montré au gang (« Qui est en route ? », voir `journey.ts`). */
+export interface JourneyAttachment {
+  type: 'journey';
+  /** L'événement ou le billet d'où il vient ; un identifiant neuf pour un trajet en voiture. */
+  refId: ID;
+  journey: Journey;
+  source?: JourneySource;
+}
+
+export type ChatAttachment = ItemAttachment | JourneyAttachment;
 
 export interface ChatMessage extends BaseEntity {
   tripId: ID;

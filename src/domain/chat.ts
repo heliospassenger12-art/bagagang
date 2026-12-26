@@ -1,6 +1,7 @@
 /** Logique du chat : réactions, regroupement par jour, non-lus, aperçus. */
 import { deviceTimeZone, groupByDay } from './dates';
-import type { ChatMessage, ID, ISODate, TimeZone } from './types';
+import { journeyTitle } from './journey';
+import type { ChatMessage, ID, ISODate, ItemAttachment, TimeZone } from './types';
 
 export const QUICK_REACTIONS: string[] = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 
@@ -54,7 +55,7 @@ export function markReadPatch(message: Pick<ChatMessage, 'readBy'>, userId: ID):
   return { readBy: [...message.readBy, userId] };
 }
 
-const ATTACHMENT_LABEL: Record<NonNullable<ChatMessage['attachment']>['type'], string> = {
+const ATTACHMENT_LABEL: Record<ItemAttachment['type'], string> = {
   expense: '💶 Dépense',
   ticket: '🎫 Billet',
   checklist: '✅ Liste',
@@ -67,7 +68,10 @@ export function messagePreview(message: ChatMessage, senderName: string): string
   let content: string;
   if (message.kind === 'photo') content = '📷 Photo';
   else if (message.kind === 'video') content = '🎬 Vidéo';
-  else if (message.kind === 'attachment' && message.attachment) content = ATTACHMENT_LABEL[message.attachment.type];
+  else if (message.kind === 'attachment' && message.attachment) {
+    const { attachment } = message;
+    content = attachment.type === 'journey' ? journeyTitle(attachment.journey) : ATTACHMENT_LABEL[attachment.type];
+  }
   else content = message.text.trim();
   if (message.kind === 'system') return content;
   if ((message.kind === 'photo' || message.kind === 'video') && message.text.trim()) {

@@ -5,7 +5,7 @@
  */
 import { groupMessagesByDay, isGroupedWithPrevious, messagePreview, QUICK_REACTIONS } from '@/domain/chat';
 import { deviceTimeZone } from '@/domain/dates';
-import type { ChatAttachment, ChatMessage, ID, ISODate, TimeZone } from '@/domain/types';
+import type { ChatAttachment, ChatMessage, ID, ISODate, ItemAttachment, TimeZone } from '@/domain/types';
 
 // ---------------------------------------------------------------------------
 // Lignes de la liste
@@ -137,7 +137,7 @@ export function formatDuration(durationMs: number | null | undefined): string {
   return hours > 0 ? `${hours}:${two(minutes)}:${two(seconds)}` : `${minutes}:${two(seconds)}`;
 }
 
-const ATTACHMENT_SEGMENT: Record<ChatAttachment['type'], string> = {
+const ATTACHMENT_SEGMENT: Record<ItemAttachment['type'], string> = {
   expense: 'expense',
   checklist: 'list',
   album: 'album',
@@ -147,6 +147,7 @@ const ATTACHMENT_SEGMENT: Record<ChatAttachment['type'], string> = {
 
 /** Adresse de l'écran de détail d'un élément partagé dans le chat. */
 export function attachmentPath(tripId: ID, attachment: ChatAttachment): string {
+  if (attachment.type === 'journey') return `/trip/${tripId}/journey`;
   return `/trip/${tripId}/${ATTACHMENT_SEGMENT[attachment.type]}/${attachment.refId}`;
 }
 

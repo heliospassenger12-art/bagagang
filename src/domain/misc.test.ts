@@ -322,6 +322,11 @@ describe('chat', () => {
     expect(
       messagePreview(makeMessage({ kind: 'attachment', text: '', attachment: { type: 'expense', refId: 'e1' } }), 'Malik'),
     ).toBe('Malik : 💶 Dépense');
+    const from = { name: 'Paris', latitude: 48.86, longitude: 2.35, timezone: 'Europe/Paris' };
+    const journey = { vehicle: 'train' as const, from, to: { ...from, name: 'Lyon', latitude: 45.76 }, departsAt: '2027-05-12T08:00:00.000Z', arrivesAt: '2027-05-12T10:00:00.000Z' };
+    expect(
+      messagePreview(makeMessage({ kind: 'attachment', text: '🚆 Paris → Lyon · mer. 12 mai · 10:00', attachment: { type: 'journey', refId: 'j1', journey } }), 'Malik'),
+    ).toBe('Malik : 🚆 Paris → Lyon');
     expect(messagePreview(makeMessage({ kind: 'system', text: 'Léa a rejoint le voyage' }), 'Léa')).toBe(
       'Léa a rejoint le voyage',
     );
