@@ -121,7 +121,8 @@ export class EarthView {
     setWorkerUrl(assetUrl(assets, 'map-worker.js', version));
     this.lastZoom = start.zoom;
     this.leaning = start.pitch > 5;
-    this.governor = new Governor((quality) => this.applyQuality(quality), setup.level);
+    // Il décide pendant qu'une image se dessine : changer là sa taille ou le relief la ferait planter. Juste après, donc.
+    this.governor = new Governor((quality) => window.setTimeout(() => this.alive && this.applyQuality(quality)), setup.level);
     this.map = new MapLibreMap({
       container: stage,
       style: this.style,
