@@ -15,18 +15,14 @@ import { startPhoneCall } from '@/services/calls';
 import { useCompanions } from '@/services/companions';
 import { openEventLink } from '@/services/localEvents';
 import { openMapLink } from '@/services/places';
-import { Button, Card, Chip, Divider, EmptyState, Icon, IconButton, InfoButton, Screen, ScreenHeader, Text, useTheme, useToast, type IconName } from '@/ui';
+import { Button, Card, Chip, Divider, EmptyState, Icon, IconButton, InfoButton, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
 import { CatalogStatus } from './CatalogStatus';
+import { DAILY_LOOK } from './dailyLook';
+import { DailyMap } from './DailyMap';
 import { hoursLabel, onCallSearchQuery, placeTitle } from './stayDisplay';
 import { useStayCatalog } from './useStayCatalog';
 
-const GROUP_ICONS: Record<DailyGroup, IconName> = {
-  groceries: 'cart-outline',
-  bakery: 'storefront-outline',
-  pharmacy: 'medkit-outline',
-  pets: 'paw-outline',
-};
 /** Adresses montrées d'abord par famille (les plus proches). */
 const FIRST = 4;
 /** Au-delà, on y va plutôt en voiture qu'à pied. */
@@ -53,6 +49,9 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
     () => dailyGroupsFor(withPet).map((group) => ({ group, items: dailyPlaces(daily, group, origin) })),
     [daily, origin, withPet],
   );
+  const lodging = !!focus?.spot?.lodging;
+  const city = focus?.name ?? '';
+  const start = useMemo(() => origin && { point: origin, label: lodging ? t('stay.daily.home') : city, lodging }, [origin, lodging, city]);
   const [open, setOpen] = useState<Partial<Record<DailyGroup, boolean>>>({});
 
   const fail = () => toast.show(t('stay.daily.cannotOpen'), { tone: 'danger' });
@@ -82,12 +81,13 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
           <EmptyState icon="basket-outline" title={t('stay.daily.empty')} message={t('stay.daily.emptyHint')} testID="daily-empty" />
         ) : (
           <>
+            <DailyMap groups={groups} start={start} onGo={(item) => void go(item)} />
             {groups.map(({ group, items }) => {
               const shown = open[group] ? items : items.slice(0, FIRST);
               return (
                 <View key={group} style={{ gap: spacing.sm }} testID={`daily-group-${group}`}>
                   <View style={[styles.row, { gap: spacing.sm }]}>
-                    <Icon name={GROUP_ICONS[group]} size={20} tone="primary" />
+                    <Icon name={DAILY_LOOK[group].icon} size={20} color={DAILY_LOOK[group].color} />
                     <Text variant="title2" accessibilityRole="header" style={styles.flex}>
                       {t(`stay.daily.groups.${group}`)}
                     </Text>

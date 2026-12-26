@@ -6,7 +6,7 @@ import type { EarthCamera, EarthCommand, EarthEvent } from '@/earth/protocol';
 
 import type { EarthMapHandle, EarthMapProps } from './earthMapTypes';
 import { EarthPoster } from './EarthPoster';
-import { passEvent, useEarthSettings, useSettingsSync } from './earthSettings';
+import { passEvent, pictureOrder, STILL, useEarthSettings, useSettingsSync } from './earthSettings';
 import { useEarthLife } from './useEarthLife';
 
 import build from '../../../public/earth/version.json';
@@ -38,7 +38,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
     },
     [order],
   );
-  const { awake, ready, still, failed, onPicture, onReady, onBroken } = useEarthLife(() => send({ type: 'snapshot', key: 'still' }));
+  const { awake, ready, still, failed, onPicture, onReady, onBroken } = useEarthLife(() => send({ type: 'snapshot', key: STILL }));
   const unavailable = failed || !FOLDER;
 
   useSettingsSync(settings, send);
@@ -77,12 +77,15 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
         return;
       }
       if (news.type === 'camera') camera.current = news.camera;
-      if (news.type === 'ready') onReady();
-      else if (news.type === 'snapshot') onPicture(news.data);
+      if (news.type === 'ready') {
+        onReady();
+        const next = pictureOrder(latest.current.props);
+        if (next) send(next);
+      } else if (news.type === 'snapshot' && news.key === STILL) onPicture(news.data);
       else if (news.type === 'failed') onBroken(news.reason);
       else passEvent(news, latest.current.props);
     },
-    [onBroken, onPicture, onReady, order],
+    [onBroken, onPicture, onReady, order, send],
   );
 
   useEffect(() => {

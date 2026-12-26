@@ -6,7 +6,7 @@ import { Image as RNImage, ScrollView, StyleSheet, useWindowDimensions, View } f
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { formatDateRange } from '@/domain/dates';
-import { recapPhotoChoices, tripRecap, type RecapPicture } from '@/domain/recap';
+import { recapPhotoChoices, tripRecap, type RecapEarth, type RecapPicture } from '@/domain/recap';
 import type { MediaItem } from '@/domain/types';
 import { useLocalFileUri } from '@/features/common/useLocalFileUri';
 import { TripUnavailable } from '@/features/trip';
@@ -20,6 +20,7 @@ import { Button, Icon, PressableScale, Screen, ScreenHeader, Text, useTheme, use
 import { routeLabel } from '@/domain/roadTrip';
 
 import { RecapMap } from './RecapMap';
+import type { RecapView } from './recapView';
 import { useRecapMap } from './useRecapMap';
 
 /** Format de l'image : portrait 4:5, celui qui passe le mieux dans Messages et sur les réseaux. */
@@ -62,28 +63,34 @@ function RecapContent({ ctx }: { ctx: TripContext }) {
     { value: recap.photos, label: tn('recap.photos', recap.photos) },
   ].filter((stat) => stat.value > 0);
 
-  const map = useRecapMap(ctx, events, Math.round(cardWidth * 0.44), Math.round(cardWidth * 0.4));
+  const plan = useRecapMap(ctx, events, Math.round(cardWidth * 0.44), Math.round(cardWidth * 0.4));
+  // La Terre en 3D dessine la même carte ; son image remplace le dessin dès qu'elle est finie.
+  const [seen, setSeen] = useState<{ view: RecapView; earth: RecapEarth | null } | null>(null);
+  const answered = seen !== null && seen.view === plan?.view;
+  const map = plan && { ...plan.drawing, earth: answered ? seen.earth : null };
   const subtitle = [routeLabel(trip.destination), formatDateRange(trip.startDate, trip.endDate)].filter(Boolean).join(' · ');
 
   // Navigateur : l'image est dessinée d'avance, car Safari n'ouvre le partage que dans l'instant qui suit le toucher.
-  const [drawn, setDrawn] = useState<string | null>(null);
+  const [ready, setReady] = useState<{ uri: string; background: string } | null>(null);
   const cover = Asset.fromModule(tripCover(trip) as number).uri;
-  const picture = drawsRecap ? JSON.stringify({ width: cardWidth, height: cardHeight, background: photoUri ?? cover, title: trip.name, subtitle, stats, map } satisfies RecapPicture) : null;
+  const background = photoUri ?? cover;
+  const picture = drawsRecap ? JSON.stringify({ width: cardWidth, height: cardHeight, background, title: trip.name, subtitle, stats, map } satisfies RecapPicture) : null;
   useEffect(() => {
     if (!picture) return undefined;
     let alive = true;
-    let uri: string | null = null;
-    void drawRecap(JSON.parse(picture) as RecapPicture).then((next) => {
-      uri = next;
-      if (alive) setDrawn(next);
-      else if (next) URL.revokeObjectURL(next);
+    void drawRecap(JSON.parse(picture) as RecapPicture).then((uri) => {
+      if (!uri) return;
+      if (alive) setReady({ uri, background });
+      else URL.revokeObjectURL(uri);
     });
     return () => {
       alive = false;
-      setDrawn(null);
-      if (uri) URL.revokeObjectURL(uri);
     };
-  }, [picture]);
+  }, [picture, background]);
+  // Une image est libérée quand la suivante la remplace.
+  useEffect(() => (ready ? () => URL.revokeObjectURL(ready.uri) : undefined), [ready]);
+  // Autre fond choisi : l'ancienne image ne se partage plus. Carte plus belle : elle reste partageable en attendant.
+  const drawn = ready?.background === background ? ready.uri : null;
 
   const shareDrawn = async () => {
     if (!drawn || busy) return;
@@ -155,7 +162,7 @@ function RecapContent({ ctx }: { ctx: TripContext }) {
           </View>
           {map ? (
             <View style={[styles.map, { top: spacing.lg, right: spacing.lg }]}>
-              <RecapMap map={map} />
+              <RecapMap map={map} view={answered ? null : plan.view} onEarth={(earth) => setSeen({ view: plan.view, earth })} />
             </View>
           ) : null}
           <View style={[styles.bottom, { padding: spacing.lg, gap: spacing.sm, backgroundColor: colors.overlay }]}>

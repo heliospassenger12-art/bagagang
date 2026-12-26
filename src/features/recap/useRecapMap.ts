@@ -8,12 +8,21 @@ import type { GeoPoint } from '@/domain/itinerary';
 import { recapDeparture, recapMap, type RecapMapDrawing } from '@/domain/recap';
 import { parseRoute } from '@/domain/roadTrip';
 import type { PlanEvent } from '@/domain/types';
+import { catalogCityFor } from '@/data/catalog';
 import { useRoutePoints } from '@/features/roadtrip/routePoints';
+
+import { recapView, type RecapView } from './recapView';
 
 let cached: GlobeLayer | null = null;
 
+/** Le dessin fait par l'app, et ce qu'il faut demander à la Terre en 3D pour le remplacer. */
+export interface RecapMapPlan {
+  drawing: RecapMapDrawing;
+  view: RecapView;
+}
+
 /** La carte du trajet : mon départ, puis les étapes de la destination. `null` tant qu'aucun lieu n'est connu. */
-export function useRecapMap(ctx: TripContext, events: readonly PlanEvent[], width: number, height: number): RecapMapDrawing | null {
+export function useRecapMap(ctx: TripContext, events: readonly PlanEvent[], width: number, height: number): RecapMapPlan | null {
   const { trip, me } = ctx;
   const names = useMemo(() => {
     const stops = parseRoute(trip.destination).map((stop) => stop.name);
@@ -36,6 +45,8 @@ export function useRecapMap(ctx: TripContext, events: readonly PlanEvent[], widt
     const firstStop = stops[0];
     if (!layer || !firstStop) return null;
     const departure = recapDeparture({ trip, viewerId: me.id, events, subgroups, firstStop });
-    return recapMap(departure ? [departure, ...stops] : stops, layer, width, height);
-  }, [found, layer, trip, me.id, events, subgroups, width, height]);
+    const points = departure ? [departure, ...stops] : stops;
+    const drawing = recapMap(points, layer, width, height);
+    return drawing && { drawing, view: recapView(points, catalogCityFor(names[0] ?? '') !== null) };
+  }, [found, names, layer, trip, me.id, events, subgroups, width, height]);
 }

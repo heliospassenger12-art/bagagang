@@ -1,6 +1,6 @@
 import { useIsFocused } from 'expo-router';
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ReactNode } from 'react';
-import { Modal, StyleSheet, View } from 'react-native';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { Dimensions, Modal, StyleSheet, View } from 'react-native';
 
 import type { EarthCamera, EarthPadding } from '@/earth/protocol';
 import { t } from '@/i18n';
@@ -15,6 +15,9 @@ import { MapButtons, type MapButton } from './MapButtons';
 
 /** Le temps que la carte en grand se referme (un téléphone n'ouvre pas une feuille pendant ce temps). */
 const CLOSING_MS = 420;
+/** `lazy` : la carte se charge quand son cadre est à moins de cette distance de l'écran, en points. */
+const NEAR = 120;
+const LOOK_MS = 350;
 
 export interface EarthCardProps extends Omit<EarthMapProps, 'style' | 'padding' | 'gestures' | 'initial' | 'poster'> {
   height: number;
@@ -22,6 +25,8 @@ export interface EarthCardProps extends Omit<EarthMapProps, 'style' | 'padding' 
   initial?: EarthCamera;
   /** Dans une page qui défile : un doigt fait défiler, deux doigts bougent la carte. */
   shared?: boolean;
+  /** Bas de page : la carte ne se charge que si l'on descend jusqu'à elle. */
+  lazy?: boolean;
   /** Bouton « Carte en grand » (oui par défaut). */
   expandable?: boolean;
   /** Boutons + et − même en petit ; en grand, ils y sont toujours. */
@@ -38,7 +43,7 @@ export interface EarthCardProps extends Omit<EarthMapProps, 'style' | 'padding' 
  */
 export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function EarthCard(
   {
-    height, initial = EUROPE, frame, shared = false, expandable = true, zoomButtons = false, card, cardWhen = 'always', accessibilityLabel,
+    height, initial = EUROPE, frame, shared = false, lazy = false, expandable = true, zoomButtons = false, card, cardWhen = 'always', accessibilityLabel,
     interactive = true, onCamera, onFallback, onHold, fallback, testID, ...map
   },
   ref,
@@ -54,6 +59,17 @@ export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function Ear
   /** L'endroit où la personne a mené la carte : gardé en passant du petit au grand. */
   const [spot, setSpot] = useState<EarthCamera | null>(null);
   const moved = useRef(false);
+  const holder = useRef<ComponentRef<typeof View>>(null);
+  const [near, setNear] = useState(!lazy);
+  useEffect(() => {
+    if (near) return undefined;
+    const timer = setInterval(() => {
+      holder.current?.measureInWindow((_x, y, _width, tall) => {
+        if (tall > 0 && y < Dimensions.get('window').height + NEAR && y + tall > -NEAR) setNear(true);
+      });
+    }, LOOK_MS);
+    return () => clearInterval(timer);
+  }, [near]);
 
   useImperativeHandle(
     ref,
@@ -153,8 +169,8 @@ export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function Ear
 
   const box = [styles.box, { height, borderRadius: radius.lg, borderColor: colors.border, backgroundColor: earthColors[dark ? 'night' : 'day'].ground }];
   return (
-    <View style={failed && !wide ? undefined : box} role="group" accessibilityLabel={accessibilityLabel} testID={testID}>
-      {wide ? null : content}
+    <View ref={holder} style={!failed || wide ? box : fallback ? undefined : styles.none} role="group" accessibilityLabel={accessibilityLabel} testID={testID}>
+      {wide || !near ? null : content}
       <Modal visible={wide && focused} animationType="fade" statusBarTranslucent navigationBarTranslucent onRequestClose={() => resize(false)}>
         <View style={[styles.wide, { backgroundColor: colors.background, paddingTop: failed ? insets.top + 60 : 0 }]} testID={testID && `${testID}-wide`}>
           {wide ? content : null}
@@ -166,6 +182,8 @@ export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function Ear
 
 const styles = StyleSheet.create({
   box: { overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth },
+  // Sans 3D et sans dessin de secours : le cadre disparaît, la page se referme.
+  none: { display: 'none' },
   wide: { flex: 1 },
   tools: { position: 'absolute', alignItems: 'flex-end' },
   card: { position: 'absolute' },

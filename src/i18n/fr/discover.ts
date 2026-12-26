@@ -533,6 +533,7 @@ export const discover = {
     wishRemoved: 'Retiré de vos envies',
     directions: 'Itinéraire',
     directionsFailed: 'Impossible d’ouvrir l’app de cartes.',
+    mapA11y: 'Carte : {name}',
     nearby: 'Activités proches de celle-ci',
     nearbyHint: 'Lieux du même genre dans un rayon de {km} km',
     mealsTitle: 'Où manger à côté ?',

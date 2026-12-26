@@ -55,6 +55,7 @@ import {
 } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { MealRow } from './MealRow';
+import { PlaceMap } from './PlaceMap';
 import { PlacePhotoHeader } from './PlacePhotoHeader';
 import { clearSlotTarget, slotTargetLabel, useSlotTarget } from './slotTarget';
 import { useDiscoverData } from './useDiscoverData';
@@ -305,6 +306,8 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
             </View>
           ) : null}
         </View>
+
+        <PlaceMap place={place} />
 
         {/* --- Thèmes et goûts du groupe ------------------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>

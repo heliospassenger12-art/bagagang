@@ -355,7 +355,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - **« Résumé du voyage »** (`src/features/recap/`, `src/domain/recap.ts`, `/trip/<id>/recap`, entrée dans Souvenirs et sur
   la page d'un voyage terminé) : UNE image 4:5 à partager. Seulement des NOMBRES (jours, voyageurs, étapes, souvenirs)
   comptés sur ce que la personne voit : jamais de prénom, de montant ni de titre. Fond = illustration du voyage ou une
-  de SES photos (jamais celle d'un autre). Petite carte du trajet (`useRecapMap`, `recapMap`) : les étapes de la
+  de SES photos (jamais celle d'un autre). Petite carte du trajet (`useRecapMap`, `recapMap`) : le dessin d'abord, remplacé par une
+  image de la Terre en 3D dès qu'elle est prête (`recapView.ts`, `EarthMap onPicture` ; ville connue = vue de biais, plusieurs
+  étapes = le trajet, région = le pays autour) ; crédits des cartes écrits dessus. Les étapes de la
   destination, plus MON point de départ (`recapDeparture` : premier trajet que je vois ET où je vais, arrondi à ~10 km) ;
   jamais un logement ni une adresse. Téléphone : `captureView` ; site : dessinée d'avance dans un canvas
   (`recapImage.web.ts`, à garder pareil que `RecapMap`), car Safari n'ouvre le partage que juste après le toucher.
@@ -549,7 +551,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - **Mettre une carte dans un écran** (26/12) : toujours `EarthCard` (`src/features/earth/`), jamais une autre carte. Une petite carte dans son
   cadre, « Carte en grand » (même endroit gardé), boutons `MapButtons`, bulle du bas `MapCallout`, cadrages `frames.ts` (de près, la ville est vue de
   biais ; `flat` = du dessus), épingle d'un lieu `placePin` (mêmes icônes et couleurs que le globe). Une NOUVELLE `frame` recadre, la même ne bouge
-  rien : la mémoriser. `shared` si la page défile et que la carte est grande. Obligatoire : un `fallback` dessiné par l'app. Branchés : itinéraire
+  rien : la mémoriser. `shared` si la page défile et que la carte est grande ; `lazy` en bas de page (chargée si l'on descend jusqu'à elle).
+  Obligatoire : un `fallback` dessiné par l'app (`null` seulement si l'écran dit déjà la même chose en liste : le cadre se referme). Branchés :
+  fiche d'un lieu (`PlaceMap`), « Sur place » (`DailyMap`, icônes de `dailyLook.ts`), itinéraire
   (`ItineraryMap`, repli `RouteSchema`), aperçus, « Placer sur la carte » (`PointPickerMap`, repli `FlatPointPicker`), Explorer (`DiscoverMap`,
   repli `DiscoverSchema` et ses numéros), road trip (`RouteScreen`, repli `GlobeView`). Numéros regroupés : « 2–5 », jamais un total qui
   ressemblerait à une étape (`groupText`). Essais : pas de WebGL dans Jest ; parcours Playwright avec le vrai site exporté.

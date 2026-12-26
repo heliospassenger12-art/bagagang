@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 
-import type { EarthCamera, EarthFrame, EarthOptions } from '@/earth/protocol';
+import type { EarthCamera, EarthFrame, EarthOptions, EarthSpot } from '@/earth/protocol';
 
 /** Les ordres qu'un écran donne à la carte. */
 export interface EarthMapHandle {
@@ -25,6 +25,14 @@ export interface EarthMapNews {
   byUser: boolean;
 }
 
+/** Une image finie de la carte, avec la mention à écrire dessus. */
+export interface EarthPicture {
+  uri: string;
+  /** Où tombent les points demandés (`spots`), en pixels de la carte. */
+  spots: readonly (EarthSpot | null)[];
+  credit: string;
+}
+
 export interface EarthMapProps extends EarthMapSettings {
   /** Où la carte s'ouvre. */
   initial: EarthCamera;
@@ -40,6 +48,10 @@ export interface EarthMapProps extends EarthMapSettings {
   onCamera?: (camera: Required<EarthCamera>, news: EarthMapNews) => void;
   /** Fin d'un voyage. */
   onArrived?: () => void;
+  /** Demande une image finie dès que tout est chargé (`null` : le navigateur l'a refusée). */
+  onPicture?: (picture: EarthPicture | null) => void;
+  /** Les points à situer sur cette image. */
+  spots?: readonly (readonly [number, number])[];
   /** Vrai : la Terre en 3D ne peut pas s'afficher ici, `fallback` la remplace. */
   onFallback?: (shown: boolean) => void;
   /** Ce qu'on montre à la place (vieux téléphone, pas de réseau). */

@@ -2,7 +2,7 @@
  * Image du « Résumé du voyage », dessinée dans le navigateur (un `<canvas>`), avec les mêmes éléments que la
  * carte à l'écran (`RecapScreen`, `RecapMap`). Tout se passe sur l'appareil : rien n'est envoyé.
  */
-import type { RecapPicture } from '@/domain/recap';
+import { RECAP_BORDER, RECAP_CREDIT, type RecapEarth, type RecapPicture } from '@/domain/recap';
 import { globeColors } from '@/ui/globeColors';
 import { lightTheme } from '@/ui/theme';
 
@@ -43,8 +43,36 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, width: number, maxLin
   return [...lines, fit(line)];
 }
 
-function drawMap(ctx: CanvasRenderingContext2D, map: NonNullable<RecapPicture['map']>, x: number, y: number): void {
-  const border = 4;
+function drawStops(ctx: CanvasRenderingContext2D, stops: readonly { x: number; y: number }[]): void {
+  stops.forEach((stop, index) => {
+    const last = index === stops.length - 1;
+    ctx.beginPath();
+    ctx.arc(stop.x, stop.y, last ? 6 : 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = last ? globeColors.pins.city : globeColors.route;
+    ctx.fill();
+    ctx.strokeStyle = globeColors.pinBorder;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+}
+
+/** L'image de la Terre en 3D, ses étapes et sa mention. */
+function drawEarth(ctx: CanvasRenderingContext2D, image: HTMLImageElement, earth: RecapEarth, width: number, height: number): void {
+  ctx.drawImage(image, 0, 0, width, height);
+  drawStops(ctx, earth.stops);
+  ctx.globalAlpha = 0.8;
+  ctx.fillStyle = globeColors.routeCasing;
+  ctx.fillRect(0, height - RECAP_CREDIT.height, width, RECAP_CREDIT.height);
+  ctx.fillStyle = globeColors.route;
+  ctx.font = `400 ${RECAP_CREDIT.size}px ${FONT}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(earth.credit, width / 2, height - RECAP_CREDIT.height / 2);
+  ctx.globalAlpha = 1;
+}
+
+function drawMap(ctx: CanvasRenderingContext2D, map: NonNullable<RecapPicture['map']>, earth: HTMLImageElement | null, x: number, y: number): void {
+  const border = RECAP_BORDER;
   const { width, height } = map;
   ctx.save();
   ctx.translate(x + width / 2, y + height / 2);
@@ -58,6 +86,11 @@ function drawMap(ctx: CanvasRenderingContext2D, map: NonNullable<RecapPicture['m
   ctx.roundRect(border, border, width - 2 * border, height - 2 * border, 10);
   ctx.clip();
   ctx.translate(border, border);
+  if (earth && map.earth) {
+    drawEarth(ctx, earth, map.earth, width - 2 * border, height - 2 * border);
+    ctx.restore();
+    return;
+  }
   ctx.fillStyle = globeColors.oceanLight;
   ctx.fillRect(0, 0, width, height);
   map.lands.forEach((d, index) => {
@@ -80,16 +113,7 @@ function drawMap(ctx: CanvasRenderingContext2D, map: NonNullable<RecapPicture['m
   stroke(map.coast, globeColors.coast, 0.8, 0.55);
   stroke(map.route, globeColors.routeCasing, 5);
   stroke(map.route, globeColors.route, 2, 1, [1, 5]);
-  map.stops.forEach((stop, index) => {
-    const last = index === map.stops.length - 1;
-    ctx.beginPath();
-    ctx.arc(stop.x, stop.y, last ? 6 : 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = last ? globeColors.pins.city : globeColors.route;
-    ctx.fill();
-    ctx.strokeStyle = globeColors.pinBorder;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  });
+  drawStops(ctx, map.stops);
   ctx.restore();
 }
 
@@ -97,6 +121,7 @@ function drawMap(ctx: CanvasRenderingContext2D, map: NonNullable<RecapPicture['m
 export async function drawRecap(picture: RecapPicture): Promise<string | null> {
   try {
     const background = await loadImage(picture.background);
+    const earth = picture.map?.earth ? await loadImage(picture.map.earth.uri).catch(() => null) : null;
     const { width, height } = picture;
     const canvas = document.createElement('canvas');
     canvas.width = OUTPUT_WIDTH;
@@ -151,7 +176,7 @@ export async function drawRecap(picture: RecapPicture): Promise<string | null> {
       ctx.fillText(stat.label, x, y + 60);
     });
 
-    if (picture.map) drawMap(ctx, picture.map, width - picture.map.width - pad, pad);
+    if (picture.map) drawMap(ctx, picture.map, earth, width - picture.map.width - pad, pad);
 
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
     return blob ? URL.createObjectURL(blob) : null;

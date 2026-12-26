@@ -181,8 +181,11 @@ export type EarthCommand =
   | ({ type: 'fit'; ms?: number } & EarthFrame)
   /** Suit un véhicule (`null` : ne suit plus). Avec `zoom` ou `pitch`, la carte vole d'abord jusqu'à lui. */
   | { type: 'follow'; id: string | null; zoom?: number; pitch?: number }
-  /** Demande une image de la carte (réponse : `snapshot`). */
-  | { type: 'snapshot'; key: string };
+  /**
+   * Demande une image de la carte (réponse : `snapshot`), sans les épingles. `whole` : une image finie, on attend que tout
+   * soit arrivé. `spots` : des points dont on veut savoir où ils tombent sur l'image.
+   */
+  | { type: 'snapshot'; key: string; whole?: boolean; spots?: readonly (readonly [number, number])[] };
 
 export type EarthFailure = 'webgl' | 'script' | 'network';
 
@@ -199,7 +202,13 @@ export type EarthEvent =
   | { type: 'hold'; lon: number; lat: number }
   /** L'arrivée d'un vol. */
   | { type: 'arrived' }
-  | { type: 'snapshot'; key: string; data: string | null };
+  | { type: 'snapshot'; key: string; data: string | null; spots?: readonly (EarthSpot | null)[]; credit?: string };
+
+/** Un point sur l'image, en pixels de la carte ; `null` : derrière la Terre. */
+export interface EarthSpot {
+  x: number;
+  y: number;
+}
 
 export const DEFAULT_OPTIONS: EarthOptions = {
   theme: 'day',

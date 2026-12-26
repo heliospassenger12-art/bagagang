@@ -87,7 +87,22 @@ export function recapDeparture(input: {
   return { latitude: roundTo(from.latitude), longitude: roundTo(from.longitude) };
 }
 
-/** Une petite carte prête à dessiner : des chemins SVG, les mêmes sur téléphone et dans un navigateur. */
+/** Bordure blanche du timbre, et taille des mentions écrites sur sa carte. */
+export const RECAP_BORDER = 4;
+export const RECAP_CREDIT = { size: 5.5, height: 9 };
+
+/** La carte vue sur la Terre en 3D : une image finie, à la taille de l'intérieur du timbre. */
+export interface RecapEarth {
+  uri: string;
+  stops: { x: number; y: number }[];
+  /** Mention obligatoire des cartes ouvertes. */
+  credit: string;
+}
+
+/**
+ * Une petite carte prête à dessiner : des chemins SVG, les mêmes sur téléphone et dans un navigateur. `earth` la
+ * remplace dès que la Terre en 3D a pu se dessiner.
+ */
 export interface RecapMapDrawing {
   width: number;
   height: number;
@@ -98,6 +113,7 @@ export interface RecapMapDrawing {
   /** Vide pour un seul lieu. */
   route: string;
   stops: { x: number; y: number }[];
+  earth?: RecapEarth | null;
 }
 
 export function recapMap(points: readonly GeoPoint[], layer: GlobeLayer, width: number, height: number): RecapMapDrawing | null {

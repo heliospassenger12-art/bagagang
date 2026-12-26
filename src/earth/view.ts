@@ -5,7 +5,7 @@ import { earthColors } from '@/ui/earthColors';
 
 import { CityLayer } from './city/layer';
 import { CloudLayer } from './clouds';
-import { Credits } from './credits';
+import { creditLine, Credits } from './credits';
 import { assetUrl, installStyle, make } from './dom';
 import type { FullCamera } from './flight';
 import { frameFor, worldZoom, type Frame } from './framing';
@@ -30,6 +30,8 @@ declare const BENCH: boolean;
 
 const EARTH_KM = 40075.017;
 const MAX_PITCH = 76;
+/** La carte naît à plat et ne devient un globe qu'avec son style : d'ici là, pas de limite de recul (celle du globe suit la latitude). */
+const NO_MIN_ZOOM = -2;
 /** Sans une seule tuile après ce délai, on considère qu'il n'y a pas de réseau. */
 const PATIENCE = 14000;
 /** On montre la carte dès qu'elle a de quoi remplir l'écran, sans attendre les derniers détails. */
@@ -42,6 +44,8 @@ const STOP_TOUCH = 24;
 /** Véhicules : un pas d'image fait au plus ce nombre de points, sans dépasser ces délais entre deux images (ms). */
 const STEP_PX = 0.4;
 const REDRAW = { fast: 33, slow: 240 };
+/** Image finie : tout doit être arrivé et immobile pendant `quiet` vérifications de suite ; au bout de `most`, on prend ce qu'il y a. */
+const PICTURE = { every: 250, quiet: 5, most: 60 };
 
 export interface ViewSetup {
   assets: string;
@@ -54,6 +58,7 @@ export interface ViewSetup {
 }
 
 type OwnEvent = { own?: boolean; originalEvent?: unknown };
+type PictureOrder = Extract<EarthCommand, { type: 'snapshot' }>;
 
 export class EarthView {
   private readonly root: HTMLDivElement;
@@ -79,6 +84,8 @@ export class EarthView {
   private shown = false;
   private alive = true;
   private tiles = 0;
+  /** Où s'ouvrir : redit au globe dès qu'il est là, car la carte à plat ne peut pas viser le grand Nord de loin. */
+  private opening: FullCamera | null;
   /** Inclinaison réglée à la main : on ne la corrige plus. */
   private leaning = false;
   private lastZoom = 0;
@@ -87,6 +94,7 @@ export class EarthView {
   private groundTimer = 0;
   private holdTimer = 0;
   private redrawTimer = 0;
+  private pictureTimer = 0;
   /** L'appui long a déjà répondu : le toucher qui suit ne compte pas. */
   private held = false;
   /** Véhicule à suivre dès que le vol qui mène à lui est fini. */
@@ -106,6 +114,7 @@ export class EarthView {
     const framed = setup.frame && frameFor(setup.frame.points, this.frameSize(), setup.frame.maxZoom, setup.frame.pitch);
     const start = this.full(framed || setup.camera, this.size());
     this.look = this.lookAt(start);
+    this.opening = start;
     this.style = this.styleFor(options);
     setWorkerUrl(assetUrl(assets, 'map-worker.js', version));
     this.lastZoom = start.zoom;
@@ -118,7 +127,7 @@ export class EarthView {
       zoom: start.zoom,
       pitch: start.pitch,
       bearing: start.bearing,
-      minZoom: this.minZoom(),
+      minZoom: NO_MIN_ZOOM,
       maxZoom: options.maxZoom,
       maxPitch: MAX_PITCH,
       attributionControl: false,
@@ -195,7 +204,7 @@ export class EarthView {
     else if (command.type === 'tilt') this.tilt(command.pitch);
     else if (command.type === 'fit') this.fit(command.points, command.maxZoom, command.ms, command.pitch);
     else if (command.type === 'follow') this.follow(command);
-    else if (command.type === 'snapshot') this.snapshot(command.key);
+    else if (command.type === 'snapshot') this.snapshot(command);
   }
 
   resize() {
@@ -213,6 +222,7 @@ export class EarthView {
     clearTimeout(this.groundTimer);
     clearTimeout(this.holdTimer);
     clearTimeout(this.redrawTimer);
+    clearTimeout(this.pictureTimer);
     document.removeEventListener('visibilitychange', this.wake);
     this.motion.destroy();
     this.pins.destroy();
@@ -258,7 +268,7 @@ export class EarthView {
       map.setPadding(next.padding, OWN);
       this.fitWorld(whole);
     }
-    if (next.minZoom !== before.minZoom) map.setMinZoom(this.minZoom());
+    if (next.minZoom !== before.minZoom) this.limitZoom();
     if (next.maxZoom !== before.maxZoom) map.setMaxZoom(next.maxZoom);
     if (next.decor !== before.decor || next.buildings !== before.buildings || next.look !== before.look || next.spin !== before.spin || next.calm !== before.calm) this.applyMoves();
     this.pins.update(next);
@@ -386,13 +396,17 @@ export class EarthView {
     return minZoom === WORLD ? worldZoom(this.frameSize(), 0) - 0.12 : minZoom;
   }
 
+  private limitZoom() {
+    if (this.loaded) this.map.setMinZoom(this.minZoom());
+  }
+
   private wholeWorld(): boolean {
     return this.map.getZoom() < worldZoom(this.frameSize(), this.map.getCenter().lat) + 0.25;
   }
 
   /** La place a changé : la Terre entière reste entière. */
   private fitWorld(whole = this.wholeWorld()) {
-    this.map.setMinZoom(this.minZoom());
+    this.limitZoom();
     if (whole && !this.motion.travelling) this.map.jumpTo({ zoom: worldZoom(this.frameSize(), this.map.getCenter().lat) }, OWN);
   }
 
@@ -404,7 +418,7 @@ export class EarthView {
 
   private fly({ camera, ms, voyage, name }: Extract<EarthCommand, { type: 'fly' }>) {
     const to = this.full(camera, this.size());
-    this.landing = null;
+    this.opening = this.landing = null;
     this.letters.hide();
     this.pins.hush(null);
     this.byUser = false;
@@ -441,7 +455,7 @@ export class EarthView {
   }
 
   private ease(camera: { center?: [number, number]; zoom?: number; pitch?: number; bearing?: number }, ms: number) {
-    this.landing = null;
+    this.opening = this.landing = null;
     this.motion.stop();
     this.motion.touched = true;
     this.map.easeTo({ ...camera, duration: this.options.calm ? 0 : ms, essential: true });
@@ -500,6 +514,10 @@ export class EarthView {
     if (this.options.interactive) this.listenHold(map.getCanvasContainer());
     map.on('style.load', () => {
       this.loaded = true;
+      const { opening } = this;
+      if (opening) map.jumpTo({ center: [opening.lon, opening.lat], zoom: opening.zoom, pitch: opening.pitch, bearing: opening.bearing }, OWN);
+      this.opening = null;
+      this.limitZoom();
       for (const [id, width, height] of PIN_BLOCKS) if (!map.hasImage(id)) map.addImage(id, { width, height, data: new Uint8Array(width * height * 4) });
       const pill = stopPill(this.options.theme);
       if (!map.hasImage(STOP_PILL)) map.addImage(STOP_PILL, pill.data, pill.options);
@@ -679,18 +697,41 @@ export class EarthView {
     this.groundChanged();
   }
 
-  private snapshot(key: string) {
+  private snapshot(order: PictureOrder, checks = 0, quiet = 0) {
     const { map } = this;
+    if (order.whole && quiet < PICTURE.quiet && checks < PICTURE.most) {
+      const whole = this.shown && map.loaded() && !map.isMoving() && this.city.settled;
+      this.pictureTimer = window.setTimeout(() => this.snapshot(order, checks + 1, whole ? quiet + 1 : 0), PICTURE.every);
+      map.triggerRepaint();
+      return;
+    }
     map.once('render', () => {
-      let data: string | null = null;
-      try {
-        data = map.getCanvas().toDataURL('image/jpeg', 0.9);
-      } catch {
-        // Image refusée par le navigateur : l'app se débrouille sans.
-      }
-      this.onEvent({ type: 'snapshot', key, data });
+      const spots = order.spots?.map(([lon, lat]) => {
+        const spot = this.projector.project(lon, lat, this.groundAt(lon, lat));
+        return spot && { x: spot.x, y: spot.y };
+      });
+      this.onEvent({ type: 'snapshot', key: order.key, data: this.picture(), spots, credit: creditLine(this.options.look === 'photo') });
     });
     map.triggerRepaint();
+  }
+
+  /** La carte telle qu'on la voit : le ciel derrière, la Terre devant. À appeler pendant qu'une image se dessine. */
+  private picture(): string | null {
+    const canvas = this.map.getCanvas();
+    try {
+      const sheet = document.createElement('canvas');
+      sheet.width = canvas.width;
+      sheet.height = canvas.height;
+      const pen = sheet.getContext('2d')!;
+      pen.fillStyle = earthColors[this.options.theme].space[1];
+      pen.fillRect(0, 0, sheet.width, sheet.height);
+      if (this.options.decor) pen.drawImage(this.sky, 0, 0, sheet.width, sheet.height);
+      pen.drawImage(canvas, 0, 0);
+      return sheet.toDataURL('image/jpeg', 0.9);
+    } catch {
+      // Image refusée par le navigateur : l'app se débrouille sans.
+      return null;
+    }
   }
 }
 

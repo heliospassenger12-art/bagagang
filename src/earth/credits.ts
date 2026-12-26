@@ -12,6 +12,9 @@ function credits(photo: boolean): { short: string; full: string } {
   return { short: photo ? '© OpenStreetMap · IGN · EOX · NASA' : '© OpenStreetMap · OpenFreeMap · IGN', full: common.join(' · ') };
 }
 
+/** La mention à écrire sur une image tirée de la carte. */
+export const creditLine = (photo: boolean): string => credits(photo).short;
+
 export class Credits {
   private readonly box: HTMLDivElement;
   private open = false;

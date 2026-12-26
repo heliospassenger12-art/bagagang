@@ -43,6 +43,15 @@ export function useSettingsSync(settings: Partial<EarthOptions>, send: (command:
   });
 }
 
+/** Demandes d'images : la dernière vue avant de fermer la carte, ou une image finie pour l'écran. */
+export const STILL = 'still';
+const PICTURE = 'picture';
+
+/** La carte est prête : l'écran veut-il son image ? */
+export function pictureOrder({ onPicture, spots }: EarthMapProps): EarthCommand | null {
+  return onPicture ? { type: 'snapshot', key: PICTURE, whole: true, spots } : null;
+}
+
 /** Une nouvelle de la carte, transmise au bon rappel de l'écran. */
 export function passEvent(event: EarthEvent, props: EarthMapProps) {
   if (event.type === 'pin') props.onPin?.(event.id);
@@ -52,4 +61,5 @@ export function passEvent(event: EarthEvent, props: EarthMapProps) {
   else if (event.type === 'hold') props.onHold?.({ lon: event.lon, lat: event.lat });
   else if (event.type === 'camera') props.onCamera?.(event.camera, { spanKm: event.spanKm, settled: event.settled, byUser: event.byUser });
   else if (event.type === 'arrived') props.onArrived?.();
+  else if (event.type === 'snapshot') props.onPicture?.(event.data ? { uri: event.data, spots: event.spots ?? [], credit: event.credit ?? '' } : null);
 }

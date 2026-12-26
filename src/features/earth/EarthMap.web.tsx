@@ -6,7 +6,7 @@ import type { EarthCamera, EarthCommand, EarthEvent } from '@/earth/protocol';
 
 import type { EarthMapHandle, EarthMapProps } from './earthMapTypes';
 import { EarthPoster } from './EarthPoster';
-import { passEvent, useEarthSettings, useSettingsSync } from './earthSettings';
+import { passEvent, pictureOrder, STILL, useEarthSettings, useSettingsSync } from './earthSettings';
 import { EARTH_VERSION, earthFolder, earthWorks, loadEarth } from './loadEarth';
 import { useEarthLife } from './useEarthLife';
 
@@ -28,7 +28,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
     if (earth.current) earth.current.send(command);
     else if (command.type === 'fly' || command.type === 'fit') waiting.current = [command];
   }, []);
-  const { awake, ready, still, failed, onPicture, onReady, onBroken } = useEarthLife(() => send({ type: 'snapshot', key: 'still' }));
+  const { awake, ready, still, failed, onPicture, onReady, onBroken } = useEarthLife(() => send({ type: 'snapshot', key: STILL }));
   const open = awake && !failed;
 
   useSettingsSync(settings, send);
@@ -52,8 +52,11 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
     const hear = (event: EarthEvent) => {
       if (gone) return;
       if (event.type === 'camera') camera.current = event.camera;
-      if (event.type === 'ready') onReady();
-      else if (event.type === 'snapshot') onPicture(event.data);
+      if (event.type === 'ready') {
+        onReady();
+        const order = pictureOrder(latest.current.props);
+        if (order) send(order);
+      } else if (event.type === 'snapshot' && event.key === STILL) onPicture(event.data);
       else if (event.type === 'failed') onBroken(event.reason);
       else passEvent(event, latest.current.props);
     };
@@ -88,7 +91,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
       earth.current?.destroy();
       earth.current = null;
     };
-  }, [open, onBroken, onPicture, onReady]);
+  }, [open, onBroken, onPicture, onReady, send]);
 
   // La carte n'est pas encore ouverte et l'écran change d'endroit : on s'ouvre directement au bon.
   useEffect(() => {

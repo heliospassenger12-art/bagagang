@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
-import { elevation, Icon, IconButton, PressableScale, Text, useTheme } from '@/ui';
+import { elevation, Icon, IconButton, PressableScale, Text, useTheme, type IconName } from '@/ui';
 
 export interface MapCalloutProps {
   /** Photo, numéro ou icône. */
@@ -11,13 +11,15 @@ export interface MapCalloutProps {
   subtitle?: string;
   /** Ouvre la fiche. Sans lui, la bulle ne fait qu'informer. */
   onPress?: () => void;
+  /** Ce que fait le toucher : un chevron ouvre une fiche, une flèche l'itinéraire. */
+  icon?: IconName;
   onClose?: () => void;
   accessibilityLabel?: string;
   testID?: string;
 }
 
 /** La bulle en bas d'une carte : ce qu'on vient de toucher, et le chemin vers sa fiche. */
-export function MapCallout({ left, title, subtitle, onPress, onClose, accessibilityLabel, testID }: MapCalloutProps) {
+export function MapCallout({ left, title, subtitle, onPress, icon = 'chevron-forward', onClose, accessibilityLabel, testID }: MapCalloutProps) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
   return (
@@ -42,7 +44,7 @@ export function MapCallout({ left, title, subtitle, onPress, onClose, accessibil
             </Text>
           ) : null}
         </View>
-        {onPress ? <Icon name="chevron-forward" size={20} tone="tertiary" /> : null}
+        {onPress ? <Icon name={icon} size={20} tone={icon === 'chevron-forward' ? 'tertiary' : 'primary'} /> : null}
       </PressableScale>
       {onClose ? <IconButton icon="close" size="sm" onPress={onClose} accessibilityLabel={t('common.close')} testID={testID && `${testID}-close`} /> : null}
     </View>
