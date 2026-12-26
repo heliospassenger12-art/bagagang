@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 
-import type { LiveNetwork } from '@/data/transport/liveNetworks';
+import { tellsDepartures, type LiveNetwork } from '@/data/transport/liveNetworks';
 import { formatDayLong, todayISO } from '@/domain/dates';
 import type { GeoPoint } from '@/domain/itinerary';
 import { ageOf, destinationOf, freshnessOf, isPlanOver, kindsOf, linesHere, lookOf, placesNear, progressOf, samePlace, type LiveLine, type LonLat } from '@/domain/liveTransit';
@@ -96,7 +96,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
     return plan && place.length > 0 ? place.flatMap((index) => plan.stops[index].quays) : null;
   }, [vehicleId, mine, plan, place]);
   const board = useStopBoard(network, plan, quays, watching, now);
-  const running = network.times ? fleet : null;
+  const running = network.times && !network.planner ? fleet : null;
   const nextOnes = useMemo(() => (plan && board.calls ? departures(plan, board.calls, board.now, running) : null), [plan, board.calls, board.now, running]);
   const passage = useMemo(() => {
     const trip = present?.report.tripId;
@@ -239,7 +239,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
       lines: [
         t(network.dated ? 'live.help' : 'live.helpUndated', { brand: network.brand }),
         ...(network.silent?.includes('metro') ? [t('live.noMetro', { brand: network.brand })] : []),
-        t(network.delaysOnly ? 'live.helpTouchOnly' : 'live.helpTouch'),
+        t(tellsDepartures(network) ? 'live.helpTouch' : 'live.helpTouchOnly'),
         t('live.helpPrivate'),
         ...(plan ? [t('live.helpSource', { credit: network.credit, licence: network.licence, date: formatDayLong(plan.date) })] : []),
       ],
@@ -276,7 +276,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
         stop={stop}
         lines={linesHere(plan, stop.index)}
         departures={nextOnes}
-        untold={network.delaysOnly}
+        untold={!tellsDepartures(network)}
         failing={board.failing || offline}
         brand={network.brand}
         silentMetro={!!network.silent?.includes('metro') && linesHere(plan, stop.index).some(({ kind }) => kind === 'metro')}

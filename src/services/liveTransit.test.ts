@@ -70,6 +70,26 @@ describe('positions et passages', () => {
     expect(fetchMock).toHaveBeenCalledWith(network.vehicles, expect.objectContaining({ credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' }));
   });
 
+  it('donne le nom de l’app au service qui le demande, et à lui seul', async () => {
+    const { fetchLiveVehicles } = service('https://exemple.test');
+    const headers = { 'ET-Client-Name': 'essai' };
+    fetchMock.mockResolvedValue(answer([]));
+    await fetchLiveVehicles({ ...network, headers });
+    await fetchLiveVehicles(network);
+    expect(fetchMock.mock.calls[0][1]).toEqual(expect.objectContaining({ headers, credentials: 'omit' }));
+    expect(fetchMock.mock.calls[1][1]).not.toHaveProperty('headers');
+  });
+
+  it('pose une seule question pour tout l’arrêt au planificateur, qui l’emporte sur un fichier de retards', async () => {
+    const { fetchStopBoards } = service('https://exemple.test');
+    const asked: LiveNetwork = { ...network, board: null, times: 'https://exemple.test/retards', delaysOnly: true, planner: 'https://exemple.test/departs', headers: { 'ET-Client-Name': 'essai' } };
+    fetchMock.mockResolvedValueOnce(answer({ data: { quays: [] } })).mockResolvedValueOnce(answer({ errors: [] }));
+    expect(await fetchStopBoards(asked, readPlanOf(), ['1', '9'])).toEqual([{ at: null, calls: [] }]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0]).toEqual([asked.planner, expect.objectContaining({ method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json', 'ET-Client-Name': 'essai' } })]);
+    expect(await fetchStopBoards(asked, readPlanOf(), ['1'])).toBeNull();
+  });
+
   it('un fichier annoncé énorme n’est pas lu', async () => {
     const { loadLivePlan } = service('https://exemple.test');
     fetchMock.mockResolvedValueOnce(answer(PLAN, true, 50_000_000)).mockResolvedValueOnce(answer(PLAN, true, 50_000));

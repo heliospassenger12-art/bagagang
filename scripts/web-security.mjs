@@ -65,9 +65,10 @@ const connect = [
   // … et ceux qui publient à leur propre adresse : Avignon (Orizo), puis les stations de ski (Zenbus)
   'https://api.maas-fr.cityway.fr',
   'https://zenbus.net',
-  // … et hors de France : Prague (PID, par Golemio), Sofia
+  // … et hors de France : Prague (PID, par Golemio), Sofia, la Norvège (Entur)
   'https://api.golemio.cz',
   'https://gtfs.sofiatraffic.bg',
+  'https://api.entur.io',
   // Radar des avions : le trajet habituel d'un numéro de vol (les positions, elles, passent par notre relais, chez Supabase)
   'https://vrs-standing-data.adsb.lol',
 ];

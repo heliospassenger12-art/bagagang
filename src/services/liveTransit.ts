@@ -6,7 +6,7 @@
 import type { CityNetwork, LiveNetwork } from '@/data/transport/liveNetworks';
 import { readCallFeed, readVehicleFeed, type CallFeed, type VehicleFeed } from '@/domain/gtfsRealtime';
 import { readPlan, tripEnds, withLine, type LivePlan, type TripEnds } from '@/domain/liveTransit';
-import { boardOfCalls, readStopBoard, type StopBoard } from '@/domain/stopTimes';
+import { boardOfCalls, departuresQuestion, readDepartures, readStopBoard, type StopBoard } from '@/domain/stopTimes';
 
 import { readOpen, siteFile, type OpenAnswer } from './openFiles';
 
@@ -14,6 +14,8 @@ const PLAN_MS = 20_000;
 const FEED_MS = 10_000;
 /** Un arrêt a un quai par sens ; un pôle d'échange en a beaucoup plus (dix à la gare de Bordeaux). */
 const MOST_QUAYS = 10;
+/** Quand une seule question les réunit tous. */
+const MOST_ASKED = 60;
 /** Le fichier des passages vaut pour tous les arrêts, et il est lourd : le même sert pendant ce temps. */
 const TIMES_MS = 45_000;
 const ENDS_MS = 300_000;
@@ -32,6 +34,9 @@ export async function loadLivePlan(network: Pick<CityNetwork, 'id'>, signal?: Ab
   return plan || null;
 }
 
+/** Le nom de l'app, pour les services qui le demandent. */
+const asked = ({ headers }: LiveNetwork) => headers && { headers };
+
 /** Garde les lignes où l'on monte sans avoir réservé. */
 const withoutBooking = ({ onDemand }: LiveNetwork) => ({ routeId }: { routeId: string | null }) => !onDemand || routeId === null || !onDemand.test(routeId);
 
@@ -43,7 +48,7 @@ export function fetchLiveVehicles(network: LiveNetwork, signal?: AbortSignal): P
     // Le numéro du véhicule n'est pas sa destination.
     return { ...feed, vehicles: network.headsigns ? vehicles : vehicles.map((vehicle) => ({ ...vehicle, label: null })) };
   };
-  return readOpen(network.vehicles, FEED_MS, 'no-store', take, signal);
+  return readOpen(network.vehicles, FEED_MS, 'no-store', take, signal, null, asked(network));
 }
 
 const timesFiles = new Map<string, { bytes: Uint8Array; at: number }>();
@@ -54,7 +59,7 @@ async function readTimes(network: LiveNetwork, plan: LivePlan, quays: readonly s
   const kept = timesFiles.get(network.id);
   let bytes = kept && Date.now() - kept.at < maxAge ? kept.bytes : null;
   if (!bytes) {
-    bytes = await readOpen(network.times, PLAN_MS, 'no-store', async (response) => new Uint8Array(await response.arrayBuffer()), signal);
+    bytes = await readOpen(network.times, PLAN_MS, 'no-store', async (response) => new Uint8Array(await response.arrayBuffer()), signal, null, asked(network));
     if (bytes) timesFiles.set(network.id, { bytes, at: Date.now() });
   }
   try {
@@ -90,6 +95,11 @@ export async function fetchTripEnds(network: LiveNetwork, plan: LivePlan, feed: 
 /** Les prochains passages, quai par quai ; `null` si aucun quai n'a répondu. */
 export async function fetchStopBoards(network: LiveNetwork, plan: LivePlan, quays: readonly string[], signal?: AbortSignal): Promise<StopBoard[] | null> {
   const { board } = network;
+  if (network.planner && quays.length > 0) {
+    const question = { method: 'POST' as const, headers: { 'Content-Type': 'application/json', ...network.headers }, body: departuresQuestion(quays.slice(0, MOST_ASKED)) };
+    const answer = await readOpen(network.planner, FEED_MS, 'no-store', async (response) => readDepartures(await response.json()), signal, null, question);
+    return answer && [answer];
+  }
   if (network.delaysOnly) return null;
   if (network.times && quays.length > 0) {
     const times = await readTimes(network, plan, quays, TIMES_MS, signal);

@@ -48,9 +48,22 @@ TRIPS_ONLY = {'bourg-en-bresse'}
 # Seuls les pôles y réunissent leurs quais : les autres arrêts se réunissent par leur nom.
 HALF_GROUPED = {'prague', 'sofia'}
 # Un fichier pour toute une région : les lignes de la ville seulement. Prague : les trains « S » de la banlieue proche restent.
-CITY_ONLY = {'prague': lambda route: route['is_regional'] == '0' or re.fullmatch(r'S[1-9]', route['route_short_name'])}
+# Norvège : pas les cars scolaires (type 712), qu'un voyageur ne prend pas.
+NORWAY = ('tromso', 'trondheim', 'stavanger', 'kristiansand', 'alesund')
+CITY_ONLY = {
+    'prague': lambda route: route['is_regional'] == '0' or re.fullmatch(r'S[1-9]', route['route_short_name']),
+    **{city: lambda route: route['route_type'] != '712' for city in NORWAY},
+}
 # Et pas les bus qui s'en éloignent plus que ça (centre, kilomètres) : le fichier compte aussi ceux des villes voisines.
 CITY_BUSES = {'prague': ((50.0875, 14.4213), 20)}
+# Pareil pour toutes les lignes, bateaux compris : un fichier norvégien couvre tout un comté.
+CITY_LINES = {
+    'tromso': ((69.6489, 18.95508), 30),
+    'trondheim': ((63.43049, 10.39506), 25),
+    'stavanger': ((58.97005, 5.73332), 30),
+    'kristiansand': ((58.14671, 7.9956), 25),
+    'alesund': ((62.47225, 6.15492), 25),
+}
 # Tracés moins fins (mètres) pour un réseau immense : le plan se télécharge sur un téléphone.
 COARSER = {'prague': 6}
 # Chaque arrêt y est suivi de sa commune en capitales : « Campus (LONGUENESSE) ».
@@ -409,7 +422,8 @@ def main():
                 straight.append(route['route_short_name'].strip())
             if len(points) < 2:
                 continue
-            if network in CITY_BUSES and kind_of(route['route_type']) == 'bus' and any(metres(place, CITY_BUSES[network][0]) > CITY_BUSES[network][1] * 1000 for place in places):
+            zone = CITY_LINES.get(network) or (CITY_BUSES.get(network) if kind_of(route['route_type']) == 'bus' else None)
+            if zone and any(metres(place, zone[0]) > zone[1] * 1000 for place in places):
                 out = []
                 break
             to = latin('trip_headsign', collections.Counter(t.get('trip_headsign') or '' for t in list_).most_common(1)[0][0])
@@ -424,13 +438,15 @@ def main():
             dropped.append(route['route_short_name'])
             continue
         look = route if (route.get('route_color') or '').strip() else spare.routes.get(route['route_short_name'].strip(), route)
+        # Kristiansand : noir partout où aucune couleur n'a été choisie.
+        plain = network in NORWAY and look.get('route_color') == '000000'
         lines.append({
             'id': words['line'](route) if words else route_id,
             'name': name_of(route, kind_of(route['route_type'])),
             'title': title_of(look.get('route_long_name') or '', route['route_short_name'].strip()),
             'kind': kind_of(route['route_type']),
-            'color': color(look.get('route_color')),
-            'text': color(look.get('route_text_color')),
+            'color': None if plain else color(look.get('route_color')),
+            'text': None if plain else color(look.get('route_text_color')),
             'trips': total,
             'ways': out,
             **({'runs': sorted(t['trip_id'] for t in rows(archive, 'trips.txt') if t['route_id'] == route_id)} if network in TRIPS_ONLY else {}),

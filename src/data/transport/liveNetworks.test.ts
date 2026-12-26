@@ -10,7 +10,7 @@ const root = join(__dirname, '../../..');
 const csp = readFileSync(join(root, 'scripts/web-security.mjs'), 'utf8');
 
 /** Les réseaux hors de France, et leur pays. */
-const ABROAD: Record<string, string> = { prague: 'Tchéquie', sofia: 'Bulgarie' };
+const ABROAD: Record<string, string> = { prague: 'Tchéquie', sofia: 'Bulgarie', tromso: 'Norvège', trondheim: 'Norvège', stavanger: 'Norvège', kristiansand: 'Norvège', alesund: 'Norvège' };
 
 describe.each(LIVE_NETWORKS.map((network) => [network.id, network] as const))('réseau en direct : %s', (_, network) => {
   const path = join(root, 'public/transit', `${network.id}.json`);
@@ -47,7 +47,7 @@ describe.each(LIVE_NETWORKS.map((network) => [network.id, network] as const))('r
   it('est lu en sécurité, depuis un site autorisé, avec son crédit', () => {
     // Les prochains passages viennent de l'arrêt demandé, ou d'un fichier de tout le réseau : jamais des deux.
     expect(network.board !== null && network.times !== null).toBe(false);
-    for (const url of [network.vehicles, network.board?.('1 2'), network.times].filter((one) => typeof one === 'string')) {
+    for (const url of [network.vehicles, network.board?.('1 2'), network.times, network.planner].filter((one) => typeof one === 'string')) {
       expect(url).toMatch(/^https:\/\//);
       expect(url).not.toContain(' ');
       expect(csp).toContain(`'${new URL(url).origin}'`);

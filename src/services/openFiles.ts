@@ -44,7 +44,7 @@ async function measured(response: Response): Promise<OpenAnswer> {
 
 /**
  * Ne lève jamais d'erreur : `null` = pas de réponse, ou pas la bonne. `take` reçoit aussi l'heure où la réponse a commencé.
- * `absent` : ce que veut dire « ce fichier n'existe pas ».
+ * `absent` : ce que veut dire « ce fichier n'existe pas ». `ask` : la question posée à un service, et le nom de l'app s'il le demande ; jamais rien sur la personne.
  */
 export async function readOpen<T>(
   url: string,
@@ -53,13 +53,14 @@ export async function readOpen<T>(
   take: (answer: OpenAnswer, received: number) => Promise<T>,
   signal?: AbortSignal,
   absent: T | null = null,
+  ask?: { method?: 'POST'; headers?: Readonly<Record<string, string>>; body?: string },
 ): Promise<T | null> {
   const controller = new AbortController();
   const stop = () => controller.abort();
   const timer = setTimeout(stop, ms);
   signal?.addEventListener('abort', stop);
   try {
-    const response = await fetch(url, { signal: controller.signal, cache, credentials: 'omit', referrerPolicy: 'no-referrer' });
+    const response = await fetch(url, { signal: controller.signal, cache, credentials: 'omit', referrerPolicy: 'no-referrer', ...ask });
     const received = Date.now();
     if (!response.ok || Number(response.headers.get('content-length')) > MAX_DOWNLOAD) {
       stop();

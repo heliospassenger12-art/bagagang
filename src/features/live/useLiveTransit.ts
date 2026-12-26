@@ -2,7 +2,7 @@ import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 
-import type { CityNetwork, LiveNetwork } from '@/data/transport/liveNetworks';
+import { tellsDepartures, type CityNetwork, type LiveNetwork } from '@/data/transport/liveNetworks';
 import { NO_FEED, takeFeed, withTripEnds, type FeedState } from '@/domain/liveFeed';
 import type { LivePlan } from '@/domain/liveTransit';
 import { mergeBoards, type StopBoard, type StopCall } from '@/domain/stopTimes';
@@ -144,7 +144,7 @@ const KEEP_MS = 120_000;
 
 /** Les prochains passages à ces quais (liste à mémoriser). `calls` : `null` tant que le réseau n'a rien dit. */
 export function useStopBoard(network: LiveNetwork, plan: LivePlan | null, quays: readonly string[] | null, active: boolean, now: number): { calls: readonly StopCall[] | null; now: number; failing: boolean } {
-  const key = plan && quays && (network.board || network.times) && !network.delaysOnly ? `${network.id}/${quays.join()}` : null;
+  const key = plan && quays && tellsDepartures(network) ? `${network.id}/${quays.join()}` : null;
   /** Le dernier arrêt demandé, et ce qu'il en est : `null`, le réseau n'a pas répondu. */
   const [answer, setAnswer] = useState<{ key: string; board: LiveBoard | null } | null>(null);
   const turn = useMemo(
@@ -160,7 +160,7 @@ export function useStopBoard(network: LiveNetwork, plan: LivePlan | null, quays:
     },
     [key, network, plan, quays],
   );
-  useTurns(active && key !== null, network.times ? TIMES_MS : BOARD_MS, turn);
+  useTurns(active && key !== null, network.times && !network.planner ? TIMES_MS : BOARD_MS, turn);
 
   const mine = answer?.key === key ? answer : null;
   const last = mine?.board ?? (key ? kept.get(key) : undefined);

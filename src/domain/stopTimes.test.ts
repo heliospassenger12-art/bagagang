@@ -1,4 +1,4 @@
-import { mergeBoards, minutesUntil, readStopBoard } from './stopTimes';
+import { departuresQuestion, mergeBoards, minutesUntil, readDepartures, readStopBoard } from './stopTimes';
 
 const visit = (line: string, trip: string, to: string, call: object) => ({
   MonitoredVehicleJourney: {
@@ -39,5 +39,28 @@ describe('prochains passages (SIRI)', () => {
 
   it('ne plante pas sur une réponse inattendue', () => {
     for (const odd of [null, 'x', [], {}, { Siri: 3 }, answer([{ MonitoredVehicleJourney: null }])]) expect(readStopBoard(odd).calls).toEqual([]);
+  });
+});
+
+describe('le planificateur norvégien', () => {
+  const call = (id: string, expected: string, more: object = {}) => ({ expectedDepartureTime: expected, aimedDepartureTime: expected, realtime: true, cancellation: false, destinationDisplay: { frontText: 'Lian' }, serviceJourney: { id, line: { id: 'ATB:Line:2_9' } }, ...more });
+
+  it('demande tous les quais en une fois', () => {
+    expect(JSON.parse(departuresQuestion(['NSR:Quay:1', 'a"b'])).variables).toEqual({ q: ['NSR:Quay:1', 'a"b'] });
+  });
+
+  it('garde les départs, sans les supprimés, et dit lesquels sont en temps réel', () => {
+    const { calls } = readDepartures({
+      data: { quays: [null, { id: 'q', estimatedCalls: [call('t2', '2026-12-26T23:40:00+01:00', { realtime: false }), call('t1', '2026-12-26T23:30:00+01:00'), call('t3', '2026-12-26T23:35:00+01:00', { cancellation: true }), { realtime: true }] }] },
+    });
+    expect(calls).toEqual([
+      { lineId: 'ATB:Line:2_9', tripId: 't1', destination: 'Lian', quay: 'q', at: Date.parse('2026-12-26T22:30:00Z'), live: true },
+      { lineId: 'ATB:Line:2_9', tripId: 't2', destination: 'Lian', quay: 'q', at: Date.parse('2026-12-26T22:40:00Z'), live: false },
+    ]);
+  });
+
+  it('une erreur n’est pas « aucun départ »', () => {
+    expect(() => readDepartures({ errors: [{ message: 'non' }] })).toThrow();
+    expect(readDepartures({ data: { quays: [] } }).calls).toEqual([]);
   });
 });

@@ -30,7 +30,8 @@ export function networkArt(plan: LivePlan, [lon, lat]: LonLat, width: number, he
   };
   const out: ArtLine[] = [];
   const rails = plan.lines.filter(({ kind }) => kind !== 'bus');
-  const onlyBuses = rails.length === 0;
+  // Quelques bateaux ne disent pas une ville : à Kristiansand, ils partent même d'ailleurs. Ses bus les accompagnent alors.
+  const onlyBuses = !rails.some(({ kind }) => kind !== 'boat') && rails.length < plan.lines.length;
   const crowded = rails.reduce((sum, line) => sum + mainWays(line).length, 0) > CROWDED;
   // La plus fréquente en dernier : elle passe par-dessus les autres.
   for (const line of onlyBuses ? plan.lines.slice(0, BUSES.lines).reverse() : rails) {

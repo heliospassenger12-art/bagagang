@@ -1,6 +1,6 @@
 /**
  * Prochains passages à un arrêt : réponse d'un quai au format « SIRI » (norme européenne des transports en commun), ou
- * fichier de tout le réseau (`gtfsRealtime.ts`).
+ * fichier de tout le réseau (`gtfsRealtime.ts`), ou réponse du planificateur norvégien.
  * On distingue toujours une heure calculée d'après la position du véhicule d'un simple horaire prévu.
  */
 import type { CallFeed } from './gtfsRealtime';
@@ -62,6 +62,31 @@ export function readStopBoard(json: unknown): StopBoard {
     }
   }
   return { at: time(service.ResponseTimestamp), calls: calls.sort((a, b) => a.at - b.at) };
+}
+
+/** Au planificateur norvégien (Entur) : les prochains départs de ces quais, dans les deux heures. */
+export const departuresQuestion = (quays: readonly string[]) =>
+  JSON.stringify({
+    query:
+      'query($q:[String]!){quays(ids:$q){id estimatedCalls(numberOfDepartures:8,timeRange:7200){expectedDepartureTime aimedDepartureTime realtime cancellation destinationDisplay{frontText} serviceJourney{id line{id}}}}}',
+    variables: { q: quays },
+  });
+
+/** Sa réponse. Il garde un départ prévu quand il ne sait rien de plus : `realtime` dit si l'heure vient du véhicule. */
+export function readDepartures(json: unknown): StopBoard {
+  const quays = bag(bag(json).data).quays;
+  if (!Array.isArray(quays)) throw new Error('no answer');
+  const calls: StopCall[] = [];
+  for (const quay of quays.map(bag)) {
+    for (const call of list(quay.estimatedCalls).map(bag)) {
+      const live = call.realtime === true;
+      const at = time(call.expectedDepartureTime) ?? time(call.aimedDepartureTime);
+      if (at === null || call.cancellation === true) continue;
+      const journey = bag(call.serviceJourney);
+      calls.push({ lineId: text(bag(journey.line).id), tripId: text(journey.id), destination: text(bag(call.destinationDisplay).frontText), quay: text(quay.id) ?? undefined, at, live });
+    }
+  }
+  return { at: null, calls: calls.sort((a, b) => a.at - b.at) };
 }
 
 /**

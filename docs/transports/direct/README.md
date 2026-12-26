@@ -1,6 +1,6 @@
 # Les transports sur la carte en 3D
 
-- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (trente-quatre villes et stations de France, Prague et Sofia). Fabriqué par `gen.py`.
+- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (trente-quatre villes et stations de France, Prague, Sofia et cinq villes de Norvège). Fabriqué par `gen.py`.
 - **« Plan des lignes »** : les lignes et les arrêts des autres villes, sans véhicules. Fabriqué par `osm.py` (plus bas).
 
 ## « En direct » : les bus, trams et bateaux d'une ville
@@ -51,6 +51,11 @@ Deux sources par réseau, toujours publiées par le réseau lui-même en donnée
 | `valmorel` (Valmobus) | `https://zenbus.net/gtfs/static/download.zip?dataset=valmorel` | `https://zenbus.net/gtfs/rt/poll.proto?dataset=valmorel` (tout en un) | **ODbL**, « Zenbus, Valmobus » | **10 avril 2027** |
 | `prague` (PID) | `https://data.pid.cz/PID_GTFS.zip` | `https://api.golemio.cz/v2/vehiclepositions/gtfsrt/vehicle_positions.pb` et `…/trip_updates.pb` | CC BY 4.0, « Pražská integrovaná doprava (PID), Golemio » | **8 janvier 2027** (toujours publié deux semaines à l'avance) |
 | `sofia` (Sofia Traffic) | `https://gtfs.sofiatraffic.bg/api/v1/static` | `https://gtfs.sofiatraffic.bg/api/v1/vehicle-positions` et `…/trip-updates` | CC BY 4.0, « Център за градска мобилност, Sofia Traffic » | **26 décembre 2027** |
+| `tromso` (Svipper) | `https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_tro-aggregated-gtfs.zip` | `https://api.entur.io/realtime/v1/gtfs-rt/vehicle-positions?datasource=TRO` et `…/trip-updates?datasource=TRO` | NLOD 1.0, « Svipper, Entur » | **20 juin 2027** |
+| `trondheim` (AtB) | `https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_atb-aggregated-gtfs.zip` | `https://api.entur.io/realtime/v1/gtfs-rt/vehicle-positions?datasource=ATB` et `…/trip-updates?datasource=ATB` | NLOD 1.0, « AtB, Entur » | **25 avril 2027** |
+| `stavanger` (Kolumbus) | `https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_kol-aggregated-gtfs.zip` | `https://api.entur.io/realtime/v1/gtfs-rt/vehicle-positions?datasource=KOL` et `…/trip-updates?datasource=KOL` | NLOD 1.0, « Kolumbus, Entur » | **31 décembre 2027** |
+| `kristiansand` (AKT) | `https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_akt-aggregated-gtfs.zip` | `https://api.entur.io/realtime/v1/gtfs-rt/vehicle-positions?datasource=AKT` et `…/trip-updates?datasource=AKT` | NLOD 1.0, « Agder Kollektivtrafikk, Entur » | **21 mai 2027** |
+| `alesund` (FRAM) | `https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_mor-aggregated-gtfs.zip` | `https://api.entur.io/realtime/v1/gtfs-rt/vehicle-positions?datasource=MOR` et `…/trip-updates?datasource=MOR` | NLOD 1.0, « FRAM, Entur » | **28 mai 2027** |
 
 Pour les 20 réseaux de `metz` à `saint-pierre-reunion`, « … » remplace `https://proxy.transport.data.gouv.fr/resource`.
 
@@ -113,6 +118,16 @@ Les deux premiers hors de France, ajoutés le 26/12/2026 au soir. Leurs pièges 
   mêlées (`LOOKALIKES`). Rien sur le métro (`silent`). Ni sens ni direction : la destination vient des passages ;
 - les quais n'y sont réunis que dans les pôles : les autres arrêts se réunissent par leur nom (`HALF_GROUPED`).
 
+La Norvège, le même soir, par Entur (service public national) :
+
+- un fichier par comté : le plan garde les lignes dont tous les arrêts sont à moins de 25 ou 30 km (`CITY_LINES`), sans les cars scolaires ;
+- le flux garde des positions vieilles de plusieurs heures (307 véhicules à Trondheim, 85 à jour) : l'app écarte déjà les vieilles ;
+- leurs passages ne disent que des retards (`delaysOnly`) : les départs d'un arrêt viennent du planificateur d'Entur (`planner`, une question
+  pour tous les quais), en temps réel et avec la destination ;
+- Entur demande à chaque app de dire son nom (`ET-Client-Name`, champ `headers` du réseau) ; son serveur l'accepte d'un site web ;
+- **Oslo (RUT) et Bergen (SKY) n'y donnent aucune position** : leur plan des lignes reste. Le Finnmark (Alta, Kirkenes) n'avait que de vieilles
+  positions, Bodø six véhicules, Drammen et Fredrikstad une vingtaine : à revoir un jour de semaine.
+
 **À reprendre** (essayés le 26/12/2026, positions fraîches) :
 
 | Réseau | Ce qui manque |
@@ -122,6 +137,8 @@ Les deux premiers hors de France, ajoutés le 26/12/2026 au soir. Leurs pièges 
 | Lisbonne | Lisible, mais Carris n'a que ses bus et trams, sans les distinguer, sans destination ni passages : on y perdrait le métro, les trains et les bateaux du plan |
 | Szczecin | Lisible, mais ne dit que la course, pas la ligne ; ville pas encore proposée par l'app |
 | Kaunas | Relevé vide ce soir-là |
+| Malaga, Bucarest, Poznań, Gdańsk, Bilbao, Pays-Bas, Boston, Toronto, Brisbane, Adélaïde | Positions fraîches (36 à 85 s), mais lecture refusée à un site web : il faut notre relais. Bilbao : le métro seulement (huit rames), les bus n'avaient rien ce soir-là |
+| Kuala Lumpur, Penang | Lisibles, sans clé, mais sans passages ni destination. À Kuala Lumpur, les bus sont en deux flux et le métro n'a pas de positions ; à Penang, le direct nomme les lignes autrement que le plan |
 | Rouen | Lisible, mais le plan officiel n'a pas de vrais tracés (303 sur 354 vont tout droit d'un arrêt à l'autre) : le plan d'OpenStreetMap reste |
 | Orléans, Dunkerque, Agen, Arras, Fréjus | Des passages, mais aucune position ce soir-là |
 | Tours | « Trop de demandes » (429) dès la première |

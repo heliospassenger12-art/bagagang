@@ -43,6 +43,8 @@ export interface LiveNetwork extends CityNetwork {
   times: string | null;
   /** Vrai : ce fichier ne dit que des retards, sans aucune heure (Prague). Il sert à savoir où va chaque course, pas à annoncer un départ. */
   delaysOnly?: boolean;
+  /** Le service qui donne alors les prochains départs d'un arrêt, tous quais ensemble (Entur, en Norvège). */
+  planner?: string;
   /** Genres de lignes dont le réseau ne donne ni les positions ni les passages (le métro de Rennes) : on le dit. */
   silent?: readonly LiveKind[];
   /**
@@ -50,9 +52,11 @@ export interface LiveNetwork extends CityNetwork {
    * à des heures de façade. Ni montrées, ni annoncées.
    */
   onDemand?: RegExp;
+  /** Le service demande à chaque app de dire son nom (Entur, en Norvège). Rien sur la personne. */
+  headers?: Readonly<Record<string, string>>;
   /** À citer partout où ces données se voient, avec leur licence. */
   credit: string;
-  licence: 'Licence Ouverte' | 'ODbL' | 'CC BY 4.0';
+  licence: 'Licence Ouverte' | 'ODbL' | 'CC BY 4.0' | 'NLOD 1.0';
   /** La page officielle des données. */
   source: string;
 }
@@ -87,6 +91,19 @@ const national = (feed: string, network: Named) =>
 /** Le portail ouvert de Prague (Golemio) : ces deux fichiers se lisent sans clé. */
 const PRAGUE = 'https://api.golemio.cz/v2/vehiclepositions/gtfsrt';
 const SOFIA = 'https://gtfs.sofiatraffic.bg/api/v1';
+
+/** Entur, le service public norvégien : un fichier par comté, sans clé. Oslo et Bergen n'y donnent aucune position. */
+const ENTUR = 'https://api.entur.io/realtime/v1/gtfs-rt';
+const norway = (county: string, network: Named) =>
+  direct(`${ENTUR}/vehicle-positions?datasource=${county}`, `${ENTUR}/trip-updates?datasource=${county}`, {
+    timezone: 'Europe/Oslo',
+    headers: { 'ET-Client-Name': 'bagagang-app' },
+    delaysOnly: true,
+    planner: 'https://api.entur.io/journey-planner/v3/graphql',
+    licence: 'NLOD 1.0',
+    ...network,
+    credit: `${network.credit}, Entur`,
+  });
 
 const AVIGNON = 'https://api.maas-fr.cityway.fr/dataflow';
 
@@ -480,7 +497,57 @@ export const LIVE_NETWORKS: readonly LiveNetwork[] = [
     licence: 'CC BY 4.0',
     source: 'https://www.sofiatraffic.bg/',
   }),
+  norway('TRO', {
+    id: 'tromso',
+    cityKey: 'tromso',
+    city: 'Tromsø',
+    brand: 'Svipper',
+    center: { latitude: 69.6489, longitude: 18.95508 },
+    radiusKm: 30,
+    credit: 'Svipper',
+    source: 'https://developer.entur.org/stops-and-timetable-data',
+  }),
+  norway('ATB', {
+    id: 'trondheim',
+    city: 'Trondheim',
+    brand: 'AtB',
+    center: { latitude: 63.43049, longitude: 10.39506 },
+    radiusKm: 25,
+    credit: 'AtB',
+    source: 'https://developer.entur.org/stops-and-timetable-data',
+  }),
+  norway('KOL', {
+    id: 'stavanger',
+    city: 'Stavanger',
+    also: ['Sandnes'],
+    brand: 'Kolumbus',
+    center: { latitude: 58.97005, longitude: 5.73332 },
+    radiusKm: 30,
+    credit: 'Kolumbus',
+    source: 'https://developer.entur.org/stops-and-timetable-data',
+  }),
+  norway('AKT', {
+    id: 'kristiansand',
+    city: 'Kristiansand',
+    brand: 'AKT',
+    center: { latitude: 58.14671, longitude: 7.9956 },
+    radiusKm: 25,
+    credit: 'Agder Kollektivtrafikk',
+    source: 'https://developer.entur.org/stops-and-timetable-data',
+  }),
+  norway('MOR', {
+    id: 'alesund',
+    city: 'Ålesund',
+    brand: 'FRAM',
+    center: { latitude: 62.47225, longitude: 6.15492 },
+    radiusKm: 25,
+    credit: 'FRAM',
+    source: 'https://developer.entur.org/stops-and-timetable-data',
+  }),
 ];
+
+/** Ce réseau annonce-t-il ses prochains départs ? */
+export const tellsDepartures = ({ board, planner, times, delaysOnly }: LiveNetwork) => !!(board || planner || (times && !delaysOnly));
 
 export const liveNetworkById = (id: string): LiveNetwork | null => LIVE_NETWORKS.find((network) => network.id === id) ?? null;
 
