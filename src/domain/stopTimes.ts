@@ -11,6 +11,9 @@ export interface StopCall {
   destination: string | null;
   /** Le dernier quai de la course, quand le réseau ne dit que ça de sa destination. */
   end?: string | null;
+  /** Le quai et le sens, quand le réseau les dit : ils départagent les destinations possibles. */
+  quay?: string;
+  direction?: number | null;
   /** Heure de passage, en millisecondes. */
   at: number;
   /** Vrai : calculée en temps réel par le réseau ; faux : horaire prévu. */
@@ -68,7 +71,7 @@ export function readStopBoard(json: unknown): StopBoard {
 export function boardOfCalls({ at, calls }: CallFeed): StopBoard {
   return {
     at: at === null ? null : at * 1000,
-    calls: calls.map((call) => ({ lineId: call.routeId, tripId: call.tripId, destination: null, end: call.end, at: call.at * 1000, live: false })).sort((a, b) => a.at - b.at),
+    calls: calls.map((call) => ({ lineId: call.routeId, tripId: call.tripId, destination: null, end: call.end, quay: call.quay, direction: call.direction, at: call.at * 1000, live: false })).sort((a, b) => a.at - b.at),
   };
 }
 

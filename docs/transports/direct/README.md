@@ -1,6 +1,6 @@
 # Les transports sur la carte en 3D
 
-- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (Bordeaux, Brest). Fabriqué par `gen.py`.
+- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (neuf villes de France). Fabriqué par `gen.py`.
 - **« Plan des lignes »** : les lignes et les arrêts des autres villes, sans véhicules. Fabriqué par `osm.py` (plus bas).
 
 ## « En direct » : les bus, trams et bateaux d'une ville
@@ -17,8 +17,15 @@ Deux sources par réseau, toujours publiées par le réseau lui-même en donnée
 |---|---|---|---|---|
 | `bordeaux` (TBM) | `https://bdx.mecatran.com/utw/ws/gtfsfeed/static/bordeaux?apiKey=…` | `…/gtfsfeed/vehicles/bordeaux`, `…/siri/2.0/bordeaux/stop-monitoring.json` | Licence Ouverte, « Bordeaux Métropole, TBM » | **25 mars 2027** |
 | `brest` (Bibus) | `https://www.data.gouv.fr/api/1/datasets/r/583d1419-058b-481b-b378-449cab744c82` | `https://proxy.transport.data.gouv.fr/resource/bibus-brest-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Brest métropole, Bibus » | **4 juillet 2027** |
+| `rennes` (STAR) | `https://eu.ftp.opendatasoft.com/star/gtfs/GTFS_STAR_BUS_METRO_EN_COURS.zip` | `https://proxy.transport.data.gouv.fr/resource/star-rennes-integration-gtfs-rt-vehicle-position` et `…-trip-update` | **ODbL** : plan allégé sous la même licence, « Rennes Métropole, STAR » | **31 janvier 2027** |
+| `dijon` (Divia) | `https://www.data.gouv.fr/api/1/datasets/r/e0dbd217-15cd-4e28-9459-211a27511a34` | `https://proxy.transport.data.gouv.fr/resource/divia-dijon-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Dijon métropole, Divia Mobilités » | **14 février 2027** |
+| `le-mans` (Setram) | `https://eur.mecatran.com/utw/ws/gtfsfeed/static/lemans?apiKey=…&type=gtfs_setram_urbsco` | `https://proxy.transport.data.gouv.fr/resource/setram-lemans-gtfs-rt-vehicle-position` et `https://eur.mecatran.com/utw/ws/gtfsfeed/realtime/lemans?apiKey=…` | Licence Ouverte, « Le Mans Métropole, Setram » | **10 janvier 2027** |
+| `amiens` (Ametis) | `https://www.data.gouv.fr/api/1/datasets/r/5bc8b7dc-0d4e-48e7-b2ec-eccfe3702c19` et, pour les tracés, `https://www.data.gouv.fr/api/1/datasets/r/571e3014-066d-4bd6-9f73-fb8065c928c6` | `https://proxy.transport.data.gouv.fr/resource/ametis-amiens-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Amiens Métropole, Ametis » | **2 juillet 2027** |
+| `cannes` (Palmbus) | `https://www.data.gouv.fr/api/1/datasets/r/47bc8088-6c72-43ad-a959-a5bbdd1aa14f` | `https://proxy.transport.data.gouv.fr/resource/palmbus-cannes-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Cannes Pays de Lérins, Palmbus » | **31 décembre 2027** |
+| `valence-drome` (Citéa) | `https://www.data.gouv.fr/api/1/datasets/r/46bf6b5c-68c1-4198-a982-caeee88540a3` | `https://proxy.transport.data.gouv.fr/resource/citea-valence-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Valence Romans Mobilités, Citéa » | **27 juin 2027** |
+| `vannes` (Kicéo) | `https://www.data.gouv.fr/api/1/datasets/r/565533c0-64ae-44d6-9dfa-169be5b805c6` | `https://proxy.transport.data.gouv.fr/resource/kiceo-vannes-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Golfe du Morbihan - Vannes agglomération, Kicéo » | **2 juillet 2027** |
 
-La clé de Bordeaux n'est pas un secret : c'est la clé publique imprimée dans le catalogue national,
+Les clés de Bordeaux et du Mans ne sont pas des secrets : ce sont les clés publiques imprimées dans le catalogue national,
 [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/offres-de-services-bus-tram-et-scolaire-au-format-gtfs-netex-gtfs-rt-siri-lite)
 (`src/data/transport/liveNetworks.ts`).
 
@@ -34,6 +41,19 @@ heures sont calculées en temps réel. L'app ne complète pas, elle déduit seul
 - **en route ou garé** : la nuit, le relevé cite encore des véhicules rentrés au dépôt (treize, une à trois heures après la fin
   de leur course). Course finie depuis cinq minutes et véhicule immobile : ni montré ni compté (`parked`).
 
+Les sept réseaux ajoutés le 26/12/2026 (positions datées, sens donné) ont leurs propres pièges :
+
+- **le texte joint au véhicule est son NUMÉRO**, pas sa destination (`headsigns: false`) : on n'en tient pas compte ;
+- **une course pas encore partie ne cite que son premier arrêt** (Cannes, Dijon, Valence) : ce n'est pas son terminus. Un bout
+  de course n'est cru que s'il finit un chemin de la ligne dans le même sens (`endsThere`, `headingFrom`) ;
+- **ni ligne ni course** : véhicule qui ne transporte personne (onze à Amiens un samedi matin), pas montré ;
+- **Valence** écrit ses arrêts en capitales sans accents : simples majuscules, les accents manquent. « Valence » écrit seul reste
+  la ville d'Espagne ; « Valence, France » est celle de la Drôme (`valence-drome`) ;
+- **Amiens** publie deux fichiers : l'un parle la langue du direct mais n'a ni tracés ni couleurs, l'autre les a. `--traces`
+  les réunit par numéro de ligne ; ce qui ne se retrouve pas reste en ligne droite d'arrêt en arrêt ;
+- **Rennes** ne donne rien de son métro, ni positions ni passages (`silent`) : l'écran le dit ;
+- **le Mans, Rennes, Dijon** ne publient leurs horaires que quelques semaines à l'avance : plans à refaire souvent.
+
 ### Refaire un plan
 
 À faire quand le réseau change ses lignes, au plus tard à la date de fin ci-dessus. Après cette date, les véhicules restent
@@ -41,6 +61,8 @@ visibles, mais une ligne nouvelle n'aurait ni nom ni couleur.
 
 ```bash
 python3 -I docs/transports/direct/gen.py bordeaux chemin/vers/gtfs.zip
+python3 -I docs/transports/direct/gen.py rennes chemin/vers/gtfs.zip --licence "ODbL 1.0"
+python3 -I docs/transports/direct/gen.py amiens chemin/vers/gtfs.zip --traces chemin/vers/second.zip
 npx jest src/data/transport src/domain/liveTransit.test.ts
 ```
 

@@ -3,21 +3,25 @@
 Prépare le plan d'un réseau pour « En direct » : lignes, couleurs, tracés et arrêts.
 
     python3 -I docs/transports/direct/gen.py bordeaux chemin/vers/gtfs.zip
+    … --traces autre.zip    un second fichier officiel du même réseau, pour ce qui manque au premier (Amiens) : tracés,
+                            couleurs et noms des lignes, retrouvés par leur numéro
+    … --licence "ODbL 1.0"  écrite dans le plan, quand la source l'impose (Rennes)
 
 Source : le fichier d'horaires officiel du réseau (GTFS), publié en données ouvertes ; l'adresse de chaque réseau est
 dans README.md. Rien n'est inventé : noms, couleurs, tracés et arrêts sont ceux du fichier. Le résultat,
 public/transit/<réseau>.json, est FABRIQUÉ : ne pas le modifier à la main. À refaire quand le réseau change ses lignes
 (la date de fin est dans le fichier).
 """
+import argparse
 import collections
 import csv
 import datetime
 import io
+import itertools
 import json
 import math
 import os
 import re
-import sys
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -102,6 +106,11 @@ def encode(points):
     return ''.join(out)
 
 
+def stop_name(text):
+    """« Gare du Nord quai C » (Amiens) : le quai n'est pas le nom de l'arrêt, et les quais d'un même nom sont réunis."""
+    return re.sub(r' quai( [A-Z0-9])?$', '', ' '.join(text.split()))
+
+
 def color(value):
     value = (value or '').strip().lstrip('#').upper()
     return f'#{value}' if len(value) == 6 and all(c in '0123456789ABCDEF' for c in value) else None
@@ -121,9 +130,85 @@ def services_in_use(archive, first, last):
     return used
 
 
+def last_day(archive):
+    """Dernier jour où roule au moins une course : certains fichiers annoncent une fin bien plus lointaine (ou aucune)."""
+    trips = collections.Counter(t['service_id'] for t in rows(archive, 'trips.txt'))
+    names = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
+    count = collections.Counter()
+    for row in rows(archive, 'calendar.txt') or []:
+        day, end = (datetime.datetime.strptime(row[k], '%Y%m%d').date() for k in ('start_date', 'end_date'))
+        while day <= end:
+            if row[names[day.weekday()]] == '1':
+                count[day.strftime('%Y%m%d')] += trips[row['service_id']]
+            day += datetime.timedelta(days=1)
+    for row in rows(archive, 'calendar_dates.txt') or []:
+        count[row['date']] += trips[row['service_id']] * (1 if row['exception_type'] == '1' else -1)
+    return max((day for day, many in count.items() if many > 0), default='')
+
+
+class Spare:
+    """Le second fichier : les lignes par numéro, et leurs tracés."""
+    # Un tracé convient s'il passe à moins de 60 m de chaque arrêt, dans l'ordre.
+    NEAR = 60
+
+    def __init__(self, path):
+        self.routes, self.shapes = {}, collections.defaultdict(list)
+        if not path:
+            return
+        archive = zipfile.ZipFile(path)
+        self.routes = {r['route_short_name'].strip(): r for r in rows(archive, 'routes.txt')}
+        number = {r['route_id']: name for name, r in self.routes.items()}
+        points = collections.defaultdict(list)
+        for row in rows(archive, 'shapes.txt') or []:
+            points[row['shape_id']].append((int(row['shape_pt_sequence']), float(row['shape_pt_lat']), float(row['shape_pt_lon'])))
+        for name, shape in sorted({(number[t['route_id']], t['shape_id']) for t in rows(archive, 'trips.txt') if t['route_id'] in number and t.get('shape_id') in points}):
+            self.shapes[name].append([(lat, lon) for _, lat, lon in sorted(points[shape])])
+
+    def trace(self, name, stops):
+        """Le tracé de cette ligne qui passe le mieux par ces arrêts, coupé à ses deux bouts ; `None` s'il n'y en a pas."""
+        found = []
+        for shape in self.shapes.get(name, []):
+            at, worst, places = 0.0, 0.0, []
+            for stop in stops:
+                best = None
+                # Le premier passage près de l'arrêt, en avançant : une boucle repasse plus loin au même endroit.
+                for i in range(int(at), len(shape) - 1):
+                    a, b = shape[i], shape[i + 1]
+                    k = math.cos(math.radians(a[0]))
+                    dx, dy = (b[1] - a[1]) * k, b[0] - a[0]
+                    size = dx * dx + dy * dy
+                    t = max(0, min(1, (((stop[1] - a[1]) * k) * dx + (stop[0] - a[0]) * dy) / size)) if size else 0
+                    if i + t < at:
+                        t = at - i
+                    away = metres(stop, (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+                    if best is None or away < best[0]:
+                        best = (away, i + t)
+                    elif best[0] < 25 and away > 250:
+                        break
+                if best is None or best[0] > self.NEAR:
+                    break
+                worst, at = max(worst, best[0]), best[1]
+                places.append(at)
+            else:
+                found.append((worst, len(found), shape, places[0], places[-1]))
+        if not found:
+            return None
+        _, _, shape, first, last = min(found)
+        spot = lambda p: tuple(shape[int(p)][j] + (shape[min(int(p) + 1, len(shape) - 1)][j] - shape[int(p)][j]) * (p - int(p)) for j in (0, 1))
+        return [spot(first), *shape[int(first) + 1:int(last) + 1], spot(last)]
+
+
 def main():
-    network, path = sys.argv[1], sys.argv[2]
-    archive = zipfile.ZipFile(path)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('network')
+    parser.add_argument('gtfs')
+    parser.add_argument('--traces')
+    parser.add_argument('--licence')
+    options = parser.parse_args()
+    network = options.network
+    archive = zipfile.ZipFile(options.gtfs)
+    spare = Spare(options.traces)
+    straight = []
     info = next(iter(rows(archive, 'feed_info.txt') or []), {})
     today = datetime.date.today()
     active = services_in_use(archive, today - datetime.timedelta(days=1), today + datetime.timedelta(days=120))
@@ -166,7 +251,7 @@ def main():
         home = parent if parent in stops else stop_id
         if home not in area_of or home == stop_id:
             base = stops[home]
-            name, place = ' '.join(base['stop_name'].split()), (float(base['stop_lat']), float(base['stop_lon']))
+            name, place = stop_name(base['stop_name']), (float(base['stop_lat']), float(base['stop_lon']))
             twin = next((at for at in namesakes[name] if metres((areas[at]['lat'], areas[at]['lon']), place) <= SAME_STOP), None) if alone else None
             if twin is None:
                 twin = len(areas)
@@ -191,21 +276,26 @@ def main():
             order = [stop_id for _, stop_id in sorted(best) if stop_id in stops]
             points = [(lat, lon) for _, lat, lon in sorted(shapes.get(shape_id, []))]
             if len(points) < 2:
-                points = [(float(stops[s]['stop_lat']), float(stops[s]['stop_lon'])) for s in order]
+                places = [(float(stops[s]['stop_lat']), float(stops[s]['stop_lon'])) for s in order]
+                points = spare.trace(route['route_short_name'], places)
+                if not points:
+                    straight.append(route['route_short_name'])
+                    points = places
             if len(points) < 2:
                 continue
             to = collections.Counter(t.get('trip_headsign') or '' for t in list_).most_common(1)[0][0]
-            out.append({'dir': int(direction), 'to': ' '.join(to.split()), 'shape': encode(simplify(points, TOLERANCE)), 'stops': [area(s) for s in order]})
+            out.append({'dir': int(direction), 'to': ' '.join(to.split()), 'shape': encode(simplify(points, TOLERANCE)), 'stops': [at for at, _ in itertools.groupby(area(s) for s in order)]})
         if not out:
             dropped.append(route['route_short_name'])
             continue
+        look = spare.routes.get(route['route_short_name'].strip(), route)
         lines.append({
             'id': route_id,
             'name': name_of(route, kind_of(route['route_type'])),
-            'title': ' '.join((route.get('route_long_name') or '').split()),
+            'title': ' '.join((look.get('route_long_name') or '').split()),
             'kind': kind_of(route['route_type']),
-            'color': color(route.get('route_color')),
-            'text': color(route.get('route_text_color')),
+            'color': color(look.get('route_color')),
+            'text': color(look.get('route_text_color')),
             'trips': total,
             'ways': out,
         })
@@ -214,7 +304,8 @@ def main():
         'version': 1,
         'network': network,
         'date': today.isoformat(),
-        'until': info.get('feed_end_date', ''),
+        'until': min(day for day in (info.get('feed_end_date'), last_day(archive)) if day),
+        **({'licence': options.licence} if options.licence else {}),
         'stops': [[a['name'], round(a['lat'] * 1e5), round(a['lon'] * 1e5), a['quays']] for a in areas],
         'lines': lines,
     }
@@ -224,7 +315,8 @@ def main():
         json.dump(result, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')
     kinds = collections.Counter(line['kind'] for line in lines)
-    print(f"{network} : {len(lines)} lignes {dict(kinds)}, {sum(len(line['ways']) for line in lines)} tracés, {len(areas)} arrêts, {os.path.getsize(target) // 1024} Ko ; sans course prévue : {', '.join(dropped) or 'aucune'}")
+    print(f"{network} : {len(lines)} lignes {dict(kinds)}, {sum(len(line['ways']) for line in lines)} tracés, {len(areas)} arrêts, {os.path.getsize(target) // 1024} Ko ; sans course prévue : {', '.join(dropped) or 'aucune'} ; jusqu'au {result['until']}"
+          + (f" ; en ligne droite d'arrêt en arrêt : {', '.join(straight)}" if straight else ''))
 
 
 if __name__ == '__main__':

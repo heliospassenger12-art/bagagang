@@ -29,9 +29,9 @@ describe.each(LIVE_NETWORKS.map((network) => [network.id, network] as const))('r
   });
 
   it('est reconnu par sa ville, son adresse et sa position', () => {
-    expect(knownDestination(network.city)?.key).toBe(network.cityKey);
+    if (network.cityKey) expect(knownDestination(network.city)?.key).toBe(network.cityKey);
     expect(liveNetworkById(network.id)).toBe(network);
-    expect(liveNetworkOfCity(network.city)).toBe(network);
+    expect(liveNetworkOfCity(`${network.city}, France`)).toBe(network);
     expect(liveNetworkAt(network.center)).toBe(network);
   });
 
@@ -45,11 +45,17 @@ describe.each(LIVE_NETWORKS.map((network) => [network.id, network] as const))('r
     }
     expect(network.credit).not.toBe('');
     expect(network.source).toMatch(/^https:\/\//);
+    // Une source sous ODbL oblige à publier le plan qu'on en tire sous la même licence : il le dit lui-même.
+    const { licence } = JSON.parse(readFileSync(path, 'utf8')) as { licence?: string };
+    expect(licence).toBe(network.licence === 'ODbL' ? 'ODbL 1.0' : undefined);
   });
 });
 
 it('ne se trompe pas de ville', () => {
   expect(liveNetworkOfCity('Bordeaux, France')?.id).toBe('bordeaux');
+  expect(['Rennes', 'le mans', 'CANNES, France', 'Vannes'].map((name) => liveNetworkOfCity(name)?.id)).toEqual(['rennes', 'le-mans', 'cannes', 'vannes']);
+  // Deux Valence : écrit seul, c'est celle d'Espagne, que l'app propose.
+  expect(['Valence', 'Valence, Espagne', 'Valence, France', 'Valence (Drôme)'].map((name) => liveNetworkOfCity(name)?.id ?? null)).toEqual([null, null, 'valence-drome', null]);
   expect(liveNetworkOfCity('Lisbonne')).toBeNull();
   expect(liveNetworkOfCity('')).toBeNull();
   expect(liveNetworkById('atlantide')).toBeNull();

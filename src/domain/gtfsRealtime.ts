@@ -227,8 +227,10 @@ export interface ReportedCall {
   quay: string;
   /** Heure du passage, en secondes (heure Unix). */
   at: number;
-  /** Dernier quai de la course : c'est là qu'elle va. */
+  /** Dernier quai cité de la course : c'est là qu'elle va, si le réseau la cite en entier. */
   end: string | null;
+  /** Son sens (0 ou 1), si le réseau le dit. */
+  direction: number | null;
 }
 
 /** Le bout d'une course : son dernier quai, et l'heure à laquelle elle doit y arriver (secondes). */
@@ -278,7 +280,9 @@ interface Quays {
 function readTripCalls(reader: Reader, quays: Quays, open: Quays, into: ReportedCall[], ends: Map<string, ReportedEnd>) {
   let tripId: string | null = null;
   let routeId: string | null = null;
+  let direction: number | null = null;
   let gone = false;
+  let cited = 0;
   let end: string | null = null;
   let last: (Reader | null)[] = [];
   const mine: { quay: string; at: number }[] = [];
@@ -291,6 +295,7 @@ function readTripCalls(reader: Reader, quays: Quays, open: Quays, into: Reported
         if (inside.field === 1 && inside.wire === 2) tripId = trip.text() || null;
         else if (inside.field === 5 && inside.wire === 2) routeId = trip.text() || null;
         else if (inside.field === 4 && inside.wire === 0) gone = GONE_TRIPS.has(trip.varint());
+        else if (inside.field === 6 && inside.wire === 0) direction = trip.varint() === 1 ? 1 : 0;
         else trip.skip(inside.wire);
       }
     } else if (field === 2 && wire === 2) {
@@ -308,6 +313,7 @@ function readTripCalls(reader: Reader, quays: Quays, open: Quays, into: Reported
         else call.skip(inside.wire);
       }
       if (!skipped && open.has(quay)) {
+        cited += 1;
         end = quay;
         last = [arrival, departure];
       }
@@ -319,8 +325,10 @@ function readTripCalls(reader: Reader, quays: Quays, open: Quays, into: Reported
   }
   if (gone) return;
   if (tripId !== null && end !== null) ends.set(tripId, { quay: end, at: timeOf(last) });
-  // Au bout de la ligne, on descend : ce n'est pas un départ.
-  for (const { quay, at } of mine) if (quay !== end) into.push({ tripId, routeId, quay, at, end });
+  // Au bout de la ligne, on descend : ce n'est pas un départ. Mais une course dont on ne cite qu'un arrêt n'est souvent pas
+  // encore partie : c'est son sens qui dira si elle y commence ou si elle y finit.
+  const alone = cited === 1 && direction !== null;
+  for (const { quay, at } of mine) if (quay !== end || alone) into.push({ tripId, routeId, quay, at, end: alone ? null : end, direction });
 }
 
 /**

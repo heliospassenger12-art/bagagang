@@ -48,7 +48,7 @@ async function read<T>(url: string, ms: number, cache: 'default' | 'no-store', t
 
 const plans = new Map<string, LivePlan>();
 
-/** Le plan des lignes, gardé tant que l'app est ouverte (10 à 150 Ko, hébergé avec le site). */
+/** Le plan des lignes, gardé tant que l'app est ouverte (10 à 450 Ko, hébergé avec le site). */
 export async function loadLivePlan(network: Pick<CityNetwork, 'id'>, signal?: AbortSignal): Promise<LivePlan | null> {
   const known = plans.get(network.id);
   if (known) return known;
@@ -61,7 +61,12 @@ export async function loadLivePlan(network: Pick<CityNetwork, 'id'>, signal?: Ab
 
 /** Où sont les véhicules, à l'instant. */
 export function fetchLiveVehicles(network: LiveNetwork, signal?: AbortSignal): Promise<VehicleFeed | null> {
-  return read(network.vehicles, FEED_MS, 'no-store', async (response) => readVehicleFeed(new Uint8Array(await response.arrayBuffer())), signal);
+  const take = async (response: Response) => {
+    const feed = readVehicleFeed(new Uint8Array(await response.arrayBuffer()));
+    // Le numéro du véhicule n'est pas sa destination.
+    return network.headsigns ? feed : { ...feed, vehicles: feed.vehicles.map((vehicle) => ({ ...vehicle, label: null })) };
+  };
+  return read(network.vehicles, FEED_MS, 'no-store', take, signal);
 }
 
 const timesFiles = new Map<string, { bytes: Uint8Array; at: number }>();

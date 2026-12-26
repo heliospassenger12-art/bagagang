@@ -67,6 +67,8 @@ const hex = (value: unknown, fallback: string) => (typeof value === 'string' && 
 /** Un mot : lettres (accents compris) et chiffres. */
 const WORD = /[A-Za-zÀ-ÖØ-öø-ÿŒœ0-9]+/g;
 const SMALL = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'au', 'aux', 'en', 'sur', 'sous']);
+/** Sigles qu'un réseau tout en capitales ne distingue pas des mots. */
+const INITIALS = new Set(['SNCF', 'TGV', 'ZA', 'ZI', 'ZAC', 'CHU', 'CHR', 'IUT', 'CFA', 'INRA', 'EDF', 'MJC', 'II', 'III', 'IV', 'VI', 'VII', 'VIII', 'XIII', 'XXIII']);
 const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 export const sameText = (a: string, b: string) => plain(a) === plain(b);
 
@@ -92,7 +94,7 @@ export function speller(names: readonly string[]): (text: string) => string {
       if (word.length === 1) return at > 0 && /^[DL]['’]/.test(text.slice(at)) ? word.toLowerCase() : word;
       const small = word.toLowerCase();
       if (SMALL.has(small)) return at > 0 ? small : word[0] + small.slice(1);
-      return known.get(plain(word)) ?? word[0] + small.slice(1);
+      return known.get(plain(word)) ?? (INITIALS.has(word) ? word : word[0] + small.slice(1));
     });
 }
 
@@ -100,8 +102,11 @@ export function speller(names: readonly string[]): (text: string) => string {
 export function readPlan(file: unknown): LivePlan {
   const raw = file as { version?: unknown; network?: unknown; source?: unknown; date?: unknown; until?: unknown; stops?: unknown; lines?: unknown } | null;
   if (!raw || raw.version !== 1 || !Array.isArray(raw.stops) || !Array.isArray(raw.lines)) throw new Error('plan: fichier inattendu');
-  const stops = (raw.stops as [string, number, number, string[]][]).map(([name, lat, lon, quays], index) => ({ index, name, lat: lat / 1e5, lon: lon / 1e5, quays }));
-  const spell = speller(stops.map((stop) => stop.name));
+  const named = raw.stops as [string, number, number, string[]][];
+  // Un réseau qui écrit TOUS ses arrêts en capitales (Valence) n'apprend rien sur l'écriture d'un mot : simples majuscules.
+  const shouted = !raw.source && named.filter(([name]) => name === name.toUpperCase()).length > named.length * 0.7;
+  const spell = speller(shouted ? [] : named.map(([name]) => name));
+  const stops = named.map(([name, lat, lon, quays], index) => ({ index, name: shouted ? spell(name) : name, lat: lat / 1e5, lon: lon / 1e5, quays }));
   // Un plan venu d'OpenStreetMap est déjà bien écrit : « RER A » et « TGM » sont des sigles, pas des cris.
   const written = raw.source ? (text: string) => text : spell;
   const lines = (raw.lines as Record<string, unknown>[]).map((line): LiveLine => {
@@ -534,16 +539,26 @@ function isParked(report: ReportedVehicle, feedAt: number | null, trip: TripEnd 
   return !trip || (trip.at !== null && feedAt !== null && feedAt - trip.at > OVER_SECONDS);
 }
 
+/**
+ * Certains réseaux (Cannes, Dijon, Valence) ne citent que le premier arrêt d'une course pas encore partie : ce n'est pas là
+ * qu'elle va. Quand on sait son sens, son bout doit être celui d'un chemin de ce sens.
+ */
+const endsThere = (line: LiveLine | null, direction: number | null, end: number) =>
+  direction === null || !line?.ways.some(({ dir }) => dir === direction) || line.ways.some(({ dir, stops }) => dir === direction && stops[stops.length - 1] === end);
+
 /** Range un nouveau relevé. Un véhicule qui n'a pas donné de nouvelle position garde le même objet. */
 export function advanceFleet(plan: LivePlan, before: LiveFleet, feed: VehicleFeed, ends?: TripEnds): LiveFleet {
   const out = new Map<string, LiveVehicle>();
   for (const said of feed.vehicles) {
+    // Ni ligne ni course : il roule, mais pour personne (retour au dépôt, essai).
+    if (said.routeId === null && said.tripId === null) continue;
     const known = before.get(said.id);
     const still = !!known && known.report.lat === said.lat && known.report.lon === said.lon;
     const report = dated(said, feed.at, still, known);
     if (freshnessOf(ageOf(report, feed.at)) === null) continue;
     const trip = report.tripId === null ? undefined : ends?.get(report.tripId);
-    const end = trip?.stop ?? null;
+    const line = (report.routeId !== null && plan.lineById.get(report.routeId)) || null;
+    const end = trip && endsThere(line, report.direction, trip.stop) ? trip.stop : null;
     const parked = isParked(report, feed.at, trip, ends);
     const same = still && known.report.at === report.at && known.report.tripId === report.tripId && known.end === end && known.parked === parked;
     // Même position, mais l'arrêt visé a pu changer.
@@ -572,6 +587,21 @@ export function tripEnds(plan: LivePlan, ends: ReadonlyMap<string, ReportedEnd>)
 /** Où va une course de cette ligne qui finit là : ce que le réseau écrit pour ce bout de ligne, sinon le nom de l'arrêt. */
 export function headingTo(plan: LivePlan, line: LiveLine | null, end: number): string {
   return line?.ways.find(({ stops }) => stops[stops.length - 1] === end)?.to || plan.stops[end].name;
+}
+
+/**
+ * Où va un départ de cet arrêt. `''` : on hésite, ou le réseau ne le dit pas ; `null` : la course finit ici, on n'y monte pas.
+ */
+export function headingFrom(plan: LivePlan, line: LiveLine | null, { quay, end, direction }: { quay?: string; end?: string | null; direction?: number | null }): string | null {
+  const last = end ? plan.stopByQuay.get(end) : undefined;
+  if (last !== undefined && endsThere(line, direction ?? null, last)) return headingTo(plan, line, last);
+  const here = quay === undefined ? undefined : plan.stopByQuay.get(quay);
+  if (here === undefined || direction === null || direction === undefined) return '';
+  const through = line?.ways.filter(({ dir, stops }) => dir === direction && stops.includes(here)) ?? [];
+  if (through.length === 0) return '';
+  const onward = through.filter(({ stops }) => stops.indexOf(here) < stops.length - 1);
+  if (onward.length === 0) return null;
+  return onward.every(({ to }) => sameText(to, onward[0].to)) ? onward[0].to : '';
 }
 
 // ---------------------------------------------------------------------------

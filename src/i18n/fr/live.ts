@@ -11,7 +11,7 @@ export const live = {
   helpUndated: 'Chaque véhicule est à sa dernière position donnée par {brand}, qui n’en dit pas l’heure. « En direct » veut dire qu’il vient de bouger.',
   helpTouch: 'Touchez un véhicule pour le suivre, puis votre arrêt sur sa ligne : on compte les arrêts pour vous. Touchez un arrêt pour ses prochains départs.',
   helpPrivate: 'Votre position et votre logement restent sur votre téléphone. Les serveurs de cartes voient seulement le quartier affiché.',
-  helpSource: 'Positions, lignes et horaires : {credit} (Licence Ouverte). Plan des lignes du {date}.',
+  helpSource: 'Positions, lignes et horaires : {credit} ({licence}). Plan des lignes du {date}.',
   oldPlan: 'Plan valable jusqu’au {date} : des lignes ont pu changer.',
 
   connecting: 'Connexion au réseau…',
@@ -77,6 +77,7 @@ export const live = {
   andThen: 'et',
   departures: 'Prochains départs',
   noDepartures: '{brand} n’annonce aucun passage ici pour l’instant.',
+  noMetro: 'Le métro n’est pas suivi en direct : {brand} ne donne que ses bus.',
   boardSilent: 'Horaires indisponibles pour l’instant.',
   realTime: 'temps réel',
   planned: 'horaire prévu',

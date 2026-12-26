@@ -1,6 +1,6 @@
 import type { ReportedVehicle, VehicleFeed } from './gtfsRealtime';
 import {
-  advanceFleet, ageOf, branchesOf, decodeShape, destinationOf, freshnessOf, headingOf, headingTo, isPlanOver, kindsOf, linesAt, linesHere, locate, lookOf, mainWays, matchVehicle, measure, metresBetween,
+  advanceFleet, ageOf, branchesOf, decodeShape, destinationOf, freshnessOf, headingFrom, headingOf, headingTo, isPlanOver, kindsOf, linesAt, linesHere, locate, lookOf, mainWays, matchVehicle, measure, metresBetween,
   placeBetweenStops, placesNear, pointAt, progressOf, readable, readPlan, samePlace, section, speller, stopsAlong, stopsNear, stopsUntil, trackOf, tracksOf, tripEnds, type LiveFleet, type LonLat, type TripEnds,
 } from './liveTransit';
 
@@ -308,6 +308,31 @@ describe('un réseau qui en dit moins : ni l’heure, ni le sens, ni la destinat
     // Un bout de course absent de cette ligne : son nom, sans l'inventer sur le trajet.
     expect(destinationOf(plan, turn(none, 1000, 1.5, {}, new Map([['t', { stop: 3, at: null }]])).get('T1')!)).toBe('Parc');
     expect([headingTo(plan, tram, 2), headingTo(plan, tram, 3), headingTo(plan, null, 0)]).toEqual(['Port', 'Parc', 'Gare']);
+  });
+
+  it('ne croit pas un bout de course qui contredit son sens', () => {
+    // Le réseau ne cite que l'arrêt de départ d'une course vers la plage : elle ne finit pas à la gare.
+    const wrong = turn(none, 1000, 2.5, { direction: 0 }, new Map([['t', { stop: 0, at: null }]])).get('T1')!;
+    expect([wrong.end, wrong.way!.to, destinationOf(plan, wrong)]).toEqual([null, 'Plage', 'Plage']);
+    expect(turn(none, 1000, 1.5, { direction: 0 }, new Map([['t', { stop: 2, at: null }]])).get('T1')!.way!.to).toBe('Port');
+  });
+
+  it('dit où va un départ, ou qu’il hésite, ou que l’on descend', () => {
+    const from = (quay: string, direction: number | null, end: string | null = null) => headingFrom(plan, tram, { quay, direction, end });
+    expect([from('Gare-aller', 0, 'Port-aller'), from('Parc-aller', 0), from('Port-aller', 0), from('Plage-retour', 1)]).toEqual(['Port', 'Plage', 'Plage', 'Gare']);
+    // Deux branches ; sens inconnu ; ligne inconnue.
+    expect([from('Gare-aller', 0), from('Gare-aller', null), headingFrom(plan, null, { quay: 'Gare-aller', direction: 0 })]).toEqual(['', '', '']);
+    expect(from('Plage-aller', 0)).toBeNull();
+  });
+
+  it('ne montre pas un véhicule sans ligne ni course', () => {
+    expect(advanceFleet(plan, none, feed(1000, placed(1, { routeId: null, tripId: null }))).size).toBe(0);
+    expect(advanceFleet(plan, none, feed(1000, placed(1, { routeId: null }))).size).toBe(1);
+  });
+
+  it('réécrit les arrêts d’un réseau tout en capitales', () => {
+    const { stops } = readPlan({ version: 1, network: 'x', date: '', until: '', stops: [stop('GARE SNCF', 0), stop('PLACE DE LA LIBERTE', 1)], lines: [] });
+    expect(stops.map(({ name }) => name)).toEqual(['Gare SNCF', 'Place de la Liberte']);
   });
 
   it('ne prend pas un véhicule rentré au dépôt pour un véhicule en route', () => {

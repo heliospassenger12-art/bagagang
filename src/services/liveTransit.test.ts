@@ -103,7 +103,7 @@ describe('un réseau dont tous les passages sont dans un seul fichier', () => {
     const { fetchStopBoards, fetchTripEnds, knownTripEnds } = service('https://exemple.test');
     fetchMock.mockResolvedValue(answer(TIMES));
     // `at: null` : l'âge du fichier ne doit pas passer pour une horloge déréglée.
-    expect(await fetchStopBoards(heavy, readPlanOf(), ['1'])).toEqual([{ at: null, calls: [{ lineId: 'A', tripId: 't', destination: null, end: '9', at: 2_000_000, live: false }] }]);
+    expect(await fetchStopBoards(heavy, readPlanOf(), ['1'])).toEqual([{ at: null, calls: [{ lineId: 'A', tripId: 't', destination: null, end: '9', quay: '1', direction: null, at: 2_000_000, live: false }] }]);
     // Au bout de la ligne, plus de départ.
     expect(await fetchStopBoards(heavy, readPlanOf(), ['9'])).toEqual([{ at: null, calls: [] }]);
     expect(knownTripEnds(heavy)).toBeUndefined();

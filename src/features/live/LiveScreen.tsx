@@ -238,9 +238,10 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
       title: t('live.cityTitle', { city: network.city }),
       lines: [
         t(network.dated ? 'live.help' : 'live.helpUndated', { brand: network.brand }),
+        ...(network.silent?.includes('metro') ? [t('live.noMetro', { brand: network.brand })] : []),
         t('live.helpTouch'),
         t('live.helpPrivate'),
-        ...(plan ? [t('live.helpSource', { credit: network.credit, date: formatDayLong(plan.date) })] : []),
+        ...(plan ? [t('live.helpSource', { credit: network.credit, licence: network.licence, date: formatDayLong(plan.date) })] : []),
       ],
     }),
     [network, plan],
@@ -277,6 +278,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
         departures={nextOnes}
         failing={board.failing || offline}
         brand={network.brand}
+        silentMetro={!!network.silent?.includes('metro') && linesHere(plan, stop.index).some(({ kind }) => kind === 'metro')}
         timezone={network.timezone}
         maxHeight={Math.round(Math.min(300, window.height * 0.32))}
         onMap={(tripId) => vehicleOfTrip(fleet, tripId) !== null}

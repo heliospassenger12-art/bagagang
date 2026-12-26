@@ -16,7 +16,7 @@ export interface PlanNetwork extends CityNetwork {
 }
 
 /** Sans celles que l'on voit rouler : leur plan est déjà dans « En direct ». */
-export const PLAN_NETWORKS: readonly PlanNetwork[] = LINE_PLANS.filter(({ cityKey }) => !LIVE_NETWORKS.some((live) => live.cityKey === cityKey)).map(
+export const PLAN_NETWORKS: readonly PlanNetwork[] = LINE_PLANS.filter(({ id }) => !liveNetworkById(id)).map(
   ({ id, cityKey, city, at: [latitude, longitude], radiusKm, lines }) => ({ id, cityKey, city, center: { latitude, longitude }, radiusKm, lines }),
 );
 

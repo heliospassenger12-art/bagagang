@@ -96,8 +96,16 @@ describe('passages de tout un réseau (GTFS-Realtime)', () => {
       ...trip('retard', [...call('Q', 0), ...call('Z', 6300)]),
     ]);
     const { calls, ends } = readCallFeed(feed, new Set(['Q']), ANY);
-    expect(calls).toEqual([{ tripId: 'bonne', routeId: null, quay: 'Q', at: 5000, end: 'Z' }]);
+    expect(calls).toEqual([{ tripId: 'bonne', routeId: null, quay: 'Q', at: 5000, end: 'Z', direction: null }]);
     expect([...ends]).toEqual([['bonne', { quay: 'Z', at: 6000 }], ['saute', { quay: 'Z', at: 6200 }], ['retard', { quay: 'Z', at: 6300 }]]);
+  });
+
+  it('une course dont on ne cite qu’un arrêt : on ne dit pas qu’elle y finit, si son sens est connu', () => {
+    const call = (quay: string, time: number) => block(2, [...block(2, number(2, time)), ...text(4, quay)]);
+    const trip = (id: string, way: number[]) => block(2, [...text(1, id), ...block(3, [...block(1, [...text(1, id), ...way]), ...call('Q', 5000)])]);
+    const { calls, ends } = readCallFeed(Uint8Array.from([...HEADER, ...trip('avec', number(6, 1)), ...trip('sans', [])]), new Set(['Q']), ANY);
+    expect(calls).toEqual([{ tripId: 'avec', routeId: null, quay: 'Q', at: 5000, end: null, direction: 1 }]);
+    expect([...ends.keys()]).toEqual(['avec', 'sans']);
   });
 
   it('refuse un fichier coupé ou inattendu', () => {

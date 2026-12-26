@@ -560,15 +560,16 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   repli `DiscoverSchema` et ses numéros), road trip (`RouteScreen`, repli `GlobeView`). Numéros regroupés : « 2–5 », jamais un total qui
   ressemblerait à une étape (`groupText`). Essais : pas de WebGL dans Jest ; parcours Playwright avec le vrai site exporté.
 - **« En direct »** (`src/features/live/`, `/live/<réseau>`, `/trip/<id>/live` ; 26/12) : les bus, trams et bateaux d'une ville sur la Terre en 3D :
-  Bordeaux et Brest. Réseaux : `LIVE_NETWORKS` (`src/data/transport/liveNetworks.ts`), données OUVERTES du réseau lui-même, sans compte, lues
+  Bordeaux, Brest, Rennes, Dijon, Le Mans, Amiens, Cannes, Valence (Drôme, `valence-drome`) et Vannes. Réseaux : `LIVE_NETWORKS` (`src/data/transport/liveNetworks.ts`), données OUVERTES du réseau lui-même, sans compte, lues
   directement (aucun relais) ; ajouter une ville : `docs/transports/direct/README.md`. Plan des lignes `public/transit/<réseau>.json` GÉNÉRÉ par
-  `docs/transports/direct/gen.py` (à refaire avant le 25 mars 2027 pour Bordeaux, le 4 juillet 2027 pour Brest). Règles pures : `src/domain/gtfsRealtime.ts` (lecteur), `liveTransit.ts`
+  `docs/transports/direct/gen.py` (à refaire avant sa date de fin, tableau du README : Le Mans 10 janvier 2027, Rennes 31 janvier, Dijon 14 février, Bordeaux 25 mars). Règles pures : `src/domain/gtfsRealtime.ts` (lecteur), `liveTransit.ts`
   (véhicule recalé sur son tracé, arrêts, places), `stopTimes.ts` (passages). Jamais de position inventée : le véhicule avance entre deux positions
   REÇUES, jamais au-delà de la dernière ; « en direct » jusqu'à 100 s, puis « vu il y a… », puis il disparaît (10 min) ; chaque départ dit « temps
   réel » ou « horaire prévu ». Un réseau peut en dire moins (Brest : ni heure des positions, ni sens, ni destination ; `dated`, `times`, `sure`) : on déduit ce
-  qui est sûr, sinon on le dit (« position non datée », « Destination non annoncée »), on ne complète jamais ; un véhicule rentré au dépôt que son
+  qui est sûr, sinon on le dit (« position non datée », « Destination non annoncée »), on ne complète jamais ; le texte joint au véhicule est souvent son numéro (`headsigns`) et un
+  bout de course qui contredit le sens est ignoré (`endsThere`) ; un véhicule rentré au dépôt que son
   réseau cite encore (`parked` : course finie, immobile) n'est ni montré ni compté. Demandes seulement écran regardé, app ouverte et réseau présent (`useWatching`), toutes les 15 s, espacées si le réseau se tait. Ne part que
-  l'arrêt touché (à Brest, rien : un seul fichier pour tout le réseau). Moteur : `src/earth/vehicles/` (`EarthOptions.vehicles`, `stops`, commande `follow`). Repli sans 3D : `LiveSketch`. Entrées : `LiveCard` dans
+  l'arrêt touché (hors Bordeaux, rien : un seul fichier pour tout le réseau). Moteur : `src/earth/vehicles/` (`EarthOptions.vehicles`, `stops`, commande `follow`). Repli sans 3D : `LiveSketch`. Entrées : `LiveCard` dans
   Transports (à la place du bandeau de la ville), ligne dans Explorer › Pratique, bouton sur la fiche de ville du globe. Carte d'accès : une image de
   notre carte (`scripts/earth/affiches.cjs`, Bordeaux), sinon le réseau dessiné (`NetworkPicture`).
 - **« Plan des lignes » en 3D** (`PlanScreen`, mêmes adresses et mêmes entrées ; 26/12) : les villes sans direct. Métros, trams, trains de

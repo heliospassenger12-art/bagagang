@@ -3,7 +3,7 @@
  * est testé) : quels véhicules, quelles lignes, quels arrêts, et les prochains départs rangés par destination.
  */
 import {
-  ageOf, destinationOf, freshnessOf, headingTo, locate, lookOf, mainWays, metresBetween, samePlace, sameText, stopsNear, tracksOf,
+  ageOf, destinationOf, freshnessOf, headingFrom, locate, lookOf, mainWays, metresBetween, samePlace, sameText, stopsNear, tracksOf,
   type LineLook, type LiveFleet, type LiveKind, type LiveLine, type LivePlan, type LiveVehicle, type LiveWay, type LonLat,
 } from '@/domain/liveTransit';
 import { minutesUntil, type StopCall } from '@/domain/stopTimes';
@@ -164,8 +164,8 @@ export function departures(plan: LivePlan, calls: readonly StopCall[], now: numb
   const out: Departure[] = [];
   for (const call of calls) {
     const line = (call.lineId !== null && plan.lineById.get(call.lineId)) || null;
-    const end = call.end ? plan.stopByQuay.get(call.end) : undefined;
-    const said = call.destination ?? (end === undefined ? '' : headingTo(plan, line, end));
+    const said = call.destination ?? headingFrom(plan, line, call);
+    if (said === null) continue;
     // La destination écrite proprement par le plan, quand c'est la même.
     const to = line?.ways.find((way) => sameText(way.to, said))?.to ?? plan.spell(said);
     const key = `${call.lineId}/${to}`;

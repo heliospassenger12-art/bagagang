@@ -48,7 +48,7 @@ describe('plans des lignes', () => {
   });
 
   it('une ville que l’on voit en direct n’a pas aussi un simple plan', () => {
-    for (const { cityKey } of LIVE_NETWORKS) expect(PLAN_NETWORKS.some((plan) => plan.cityKey === cityKey)).toBe(false);
+    for (const live of LIVE_NETWORKS) expect(PLAN_NETWORKS.some((plan) => plan.id === live.id || (plan.cityKey !== null && plan.cityKey === live.cityKey))).toBe(false);
   });
 });
 
@@ -64,7 +64,9 @@ describe('la ville d’un voyage', () => {
     expect(cityNetworkOf('Rovaniemi')).toBeNull();
     expect(cityNetworkById('atlantide')).toBeNull();
     // Un endroit cherché sur le globe : son nom ne suffit pas. Valence, dans la Drôme, n'est pas Valence en Espagne.
-    expect(cityNetworkAt({ latitude: 44.9333, longitude: 4.8917 })).toBeNull();
+    expect(cityNetworkAt({ latitude: 44.9333, longitude: 4.8917 })?.id).toBe('valence-drome');
+    expect(cityNetworkAt({ latitude: 39.4699, longitude: -0.3763 })?.id).toBe('valence');
+    expect([cityNetworkOf('Valence')?.id, cityNetworkOf('Valence, France')?.id]).toEqual(['valence', 'valence-drome']);
   });
 
   it('préfère les véhicules en direct au simple plan', () => {

@@ -58,8 +58,10 @@ const connect = [
   'https://data.geopf.fr',
   // « En direct » : positions et prochains passages, publiés par le réseau lui-même (Bordeaux Métropole, TBM)
   'https://bdx.mecatran.com',
-  // … ou redonnés par le portail national des transports (Brest métropole, Bibus)
+  // … ou redonnés par le portail national des transports (Brest, Rennes, Dijon, Le Mans, Amiens, Cannes, Valence, Vannes)
   'https://proxy.transport.data.gouv.fr',
+  // … et les passages du Mans (Setram), que le portail ne redonne pas
+  'https://eur.mecatran.com',
 ];
 
 export const POLICY = [
