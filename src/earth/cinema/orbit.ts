@@ -57,7 +57,8 @@ export function openingView(vehicle: VehicleKind, sun: number, sunSide: number):
   for (const yaw of nice) if (Math.abs(turnTo(yaw, wanted)) < Math.abs(turnTo(best, wanted))) best = yaw;
   // On se rapproche du soleil sans perdre le trois quarts.
   const pull = turnTo(best, wanted);
-  return { yaw: best + Math.max(-14, Math.min(14, pull)), pitch: PITCHES[vehicle], zoom: 1 };
+  const most = vehicle === 'train' ? 5 : 14;
+  return { yaw: best + Math.max(-most, Math.min(most, pull)), pitch: PITCHES[vehicle], zoom: 1 };
 }
 
 export class Orbit {

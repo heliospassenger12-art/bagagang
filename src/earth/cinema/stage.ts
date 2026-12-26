@@ -22,6 +22,8 @@ const PACES: Record<VehicleKind, number> = { plane: 95, train: 38, coach: 19, ca
 const FOV = 50 * RAD;
 /** Part de la demi-image laissée en plus au-dessus du véhicule. */
 const SKY_ROOM = 0.2;
+/** Durée de la plongée, en secondes. */
+const ARRIVE = 2.4;
 /** En mode calme, l'image se pose après quelques passes puis ne bouge plus. */
 const CALM_FRAMES = 26;
 
@@ -56,6 +58,8 @@ export class Stage {
   private frame = 0;
   private quiet = 0;
   private shown = 0;
+  /** La plongée : on arrive de plus loin et de plus haut (0 à 1). */
+  private arrived = 0;
   private yaw = 0;
   private readonly governor: CinemaGovernor;
   private ready = false;
@@ -86,7 +90,7 @@ export class Stage {
   }
 
   async load() {
-    await this.ride.load(`${this.assets.folder}/vehicles`, this.assets.version);
+    await this.ride.load(this.assets.folder, this.assets.version, this.options.name);
     this.ready = true;
   }
 
@@ -209,11 +213,13 @@ export class Stage {
     const wide = this.image.width / this.image.height;
     const tall = Math.tan(FOV / 2);
     const open = Math.min(tall * wide, tall * (1 - options.bottom) * 0.82);
-    const away = ((body.size * body.span) / 2 / open) * orbit.zoom;
+    this.arrived = calm ? 1 : Math.min(1, this.arrived + dt / ARRIVE);
+    const dive = Math.pow(1 - this.arrived, 3);
+    const away = ((body.size * body.span) / 2 / open) * orbit.zoom * (1 + dive * 1.5);
     const target: Vec3 = [at[0], at[1] + body.size * body.middle, at[2]];
     if (this.land) target[0] -= Math.cos(spot.yaw) * body.size * this.land.back;
     if (this.land) target[2] -= Math.sin(spot.yaw) * body.size * this.land.back;
-    let place = add(target, heading(orbit.yaw + this.yaw / RAD, orbit.pitch), away);
+    let place = add(target, heading(orbit.yaw - dive * 26 + this.yaw / RAD, orbit.pitch + dive * (this.sky.sea ? 14 : 20)), away);
     if (!calm && scene.moving) {
       // Une caméra tenue à la main, à peine.
       const k = body.size * 0.0016;
@@ -308,7 +314,9 @@ export class Stage {
     this.breath(shot);
     ride.shine(shot, this.puffs);
     this.puffs.draw(shot);
-    this.fall.draw(shot);
+    const flow = this.land ? { fast: 0, way: 0 } : { fast: this.speed, way: this.way };
+    const ground = scene.vehicle === 'plane' ? null : this.land ? this.land.wetPlace(shot) : { at: [0, 0.1, 0] as Vec3, along: body.size * 2.4, across: body.size * 2.4 };
+    this.fall.draw(shot, flow, ground, this.land?.light(shot, ride) ?? null);
     this.image.close();
     this.shown = Math.min(1, this.shown + (calm ? 1 : dt * 1.8));
     this.lens.finish(shot, this.image.picture, this.canvas, smooth(0, 1, this.shown));

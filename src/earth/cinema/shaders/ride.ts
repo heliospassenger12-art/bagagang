@@ -48,6 +48,7 @@ out vec3 v_world;
 out vec3 v_normal;
 out vec2 v_paint;
 out float v_open;
+out float v_flank;
 void main() {
   // Le modèle a son avant en x, sa droite en y et son haut en z.
   v_place = a_place * u_reach;
@@ -55,6 +56,7 @@ void main() {
   v_world = at.xyz;
   v_normal = mat3(u_model) * a_normal.xzy;
   v_paint = a_paint;
+  v_flank = a_normal.y;
   v_open = a_open;
   gl_Position = u_look * at;
 }`;
@@ -65,8 +67,13 @@ in vec3 v_world;
 in vec3 v_normal;
 in vec2 v_paint;
 in float v_open;
+/** De quel côté regarde cette tôle : 1 = à droite, −1 = à gauche. */
+in float v_flank;
 out vec4 color;
 uniform sampler2D u_image;
+/** Le nom, projeté à plat sur chaque flanc : milieu (avant, haut), largeur, hauteur ; largeur nulle : pas de nom. */
+uniform sampler2D u_plate;
+uniform vec4 u_plateAt;
 uniform sampler2D u_detail;
 uniform vec3 u_eye;
 uniform vec3 u_light;
@@ -95,6 +102,16 @@ void main() {
   vec3 paint = texture(u_image, v_paint).rgb;
   float glass = is(paint, GLASS), lamp = is(paint, LAMP), tail = is(paint, TAIL), metal = is(paint, METAL), rubber = is(paint, RUBBER);
   vec3 base = pow(paint, vec3(2.2));
+  if (u_plateAt.z > 0.0 && abs(v_flank) > 0.12) {
+    // Lu dans le bon sens des deux côtés : à droite l'avant est à droite du mot, à gauche il est à sa gauche.
+    vec2 at = vec2((v_place.x - u_plateAt.x) / u_plateAt.z * sign(v_flank), -(v_place.z - u_plateAt.y) / u_plateAt.w) + 0.5;
+    if (all(greaterThan(at, vec2(0.0))) && all(lessThan(at, vec2(1.0)))) {
+      vec4 ink = texture(u_plate, at);
+      float on = ink.a * smoothstep(0.12, 0.3, abs(v_flank)) * (1.0 - max(max(lamp, tail), rubber));
+      base = mix(base, pow(ink.rgb / max(ink.a, 0.01), vec3(2.2)), on);
+      glass *= 1.0 - on; metal *= 1.0 - on;
+    }
+  }
   vec3 n = normalize(v_normal);
   vec3 to = u_eye - v_world;
   float far = length(to);

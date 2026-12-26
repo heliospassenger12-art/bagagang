@@ -357,7 +357,13 @@ export class Land {
     return (x - eye.at[0]) * ax + half * Math.abs(ax) + wide * Math.abs(az) + Math.abs(ay) * 60 < 0;
   }
 
-  private light(shot: Shot, ride: Ride): Values {
+  /** La chaussée sous le véhicule, là où les gouttes éclatent. */
+  wetPlace({ at, yaw, size }: Shot): { at: Vec3; along: number; across: number } | null {
+    if (this.rails) return null;
+    return { at: [at[0] + Math.sin(yaw) * this.off, at[1] + 0.01, at[2] - Math.cos(yaw) * this.off], along: size * 4.5, across: this.lane * 2 };
+  }
+
+  light(shot: Shot, ride: Ride): Values {
     const { mood, size, at, yaw } = shot;
     const force = mood.lit[0];
     const beam = scale(lin(cinemaColors.beam), 5.5 * force * (1 + mood.dark * 0.3));

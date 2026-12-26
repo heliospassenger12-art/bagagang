@@ -6,6 +6,7 @@ import { loadOne, type VehicleKind, type VehicleModel } from '../travellers/mode
 import { Pass, type GL, type Picture, type Values } from './gfx';
 import { lin } from './look';
 import { multiply, place, poseOf, type Mat4, type Vec3 } from './math';
+import { makePlate, PLATES } from './nameplate';
 import type { Puffs } from './puffs';
 import { DARK_FRAGMENT, DARK_VERTEX, RIDE_FRAGMENT, RIDE_VERTEX } from './shaders/ride';
 import type { Shot } from './shot';
@@ -37,12 +38,15 @@ export interface Pose {
   turned: boolean;
 }
 
+const GLOWS: Record<VehicleKind, number> = { plane: 1, train: 0.8, coach: 0.5, car: 0.14, boat: 0.9 };
+
 export const trainParts = TRAIN;
 
 export class Ride {
   private readonly body: Pass;
   private readonly dark: Pass;
   private model: VehicleModel | null = null;
+  private plate: Picture | null = null;
   poses: Pose[] = [];
   private matrices: Mat4[] = [];
 
@@ -51,8 +55,9 @@ export class Ride {
     this.dark = new Pass(gl, DARK_VERTEX, DARK_FRAGMENT);
   }
 
-  async load(folder: string, version: string) {
-    this.model = await loadOne(this.gl, folder, this.kind, version);
+  async load(assets: string, version: string, name: string) {
+    const { finish } = PLATES[this.kind];
+    [this.model, this.plate] = await Promise.all([loadOne(this.gl, `${assets}/vehicles`, this.kind, version), name ? makePlate(this.gl, finish, name, assets, version) : null]);
   }
 
   get size() {
@@ -89,8 +94,11 @@ export class Ride {
     this.body.use(common, extra, {
       u_image: { texture: this.model.image, target: this.gl.TEXTURE_2D },
       u_detail: this.detail,
+      u_plate: this.plate ?? this.detail,
+      u_plateAt: this.plate ? PLATES[this.kind].at : [0, 0, 0, 0],
       u_reach: this.model.reach,
-      u_lit: mood.lit,
+      // Les grandes vitres de la voiture feraient une lanterne : on n'y laisse qu'une petite lumière.
+      u_lit: [mood.lit[0], mood.lit[1] * GLOWS[this.kind]],
       u_fall: [mood.fall[0], mood.snowy],
       u_size: size,
       u_time: shot.time,
@@ -132,6 +140,7 @@ export class Ride {
   destroy() {
     this.body.destroy();
     this.dark.destroy();
+    if (this.plate) this.gl.deleteTexture(this.plate.texture);
     if (this.model) {
       this.gl.deleteTexture(this.model.image);
       this.gl.deleteVertexArray(this.model.vao);

@@ -123,7 +123,7 @@ vec3 beads(vec2 at, float cells, float share, float slide) {
   vec2 off = (vec2(hash(id + 2.0), hash(id + 5.0)) - 0.5) * 0.5;
   vec2 d = (f - off) * vec2(1.0, 0.82);
   float life = 0.65 + 0.35 * sin(u_time * (0.25 + pick) + pick * 60.0);
-  float size = (0.10 + 0.20 * fract(pick * 57.0)) * life;
+  float size = (0.09 + 0.15 * fract(pick * 57.0)) * life;
   float r = length(d) / size;
   float body = smoothstep(1.0, 0.72, r);
   return vec3(d / size * body * (0.35 + 0.65 * r * r), body);
@@ -144,7 +144,7 @@ void main() {
   float bead = 0.0;
   if (u_drops > 0.0) {
     vec2 p = vec2(v_spot.x * u_wide, v_spot.y);
-    vec3 a = beads(p, 7.0, 0.30 * u_drops, 0.05), b = beads(p + 3.7, 15.0, 0.34 * u_drops, 0.0), c = beads(p + 8.1, 31.0, 0.22 * u_drops, 0.0);
+    vec3 a = beads(p, 6.0, 0.13 * u_drops, 0.06), b = beads(p + 3.7, 14.0, 0.15 * u_drops, 0.0), c = beads(p + 8.1, 29.0, 0.13 * u_drops, 0.0);
     vec2 push = a.xy + b.xy * 0.6 + c.xy * 0.4;
     bead = clamp(a.z + b.z + c.z, 0.0, 1.0);
     at = clamp(at - push * vec2(1.0 / u_wide, 1.0) * 0.085, 0.001, 0.999);

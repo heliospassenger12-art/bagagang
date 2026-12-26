@@ -84,12 +84,14 @@ export function lookOf({ sun, sunSide, sky, above, vehicle }: CinemaScene): Look
   const middle = grey(mood.middle, 0.84);
   const horizon = grey(mood.horizon, 0.74);
   const glow = scale(grey(mood.glow, 0.80), 1 + 0.35 * low);
+  // Un ciel de neige reste clair : seules la pluie et l'orage noircissent les nuages.
   const wet = Math.max(weather.rain, weather.storm * 0.8);
+  const pale = 1 + 0.55 * Math.min(1, weather.snow * 1.4) * (1 - dark);
   const skyLight = grey(mood.sky, 0.45);
   const high = scale(mix3(skyLight, middle, 0.42), mix(0.84, 0.66, low) * mix(1, vehicle === 'plane' ? 0.5 : 0.8, dark));
   // Des creux bleus le jour, lavande au couchant : jamais gris.
   const night = mix(1, vehicle === 'plane' ? 0.42 : 0.72, dark);
-  const deep = scale(mix3(mix3(zenith, middle, mix(0.40, 0.26, low)), skyLight, 0.3), (mix(0.62, 0.72, low) - 0.16 * wet) * night);
+  const deep = scale(mix3(mix3(zenith, middle, mix(0.40, 0.26, low)), skyLight, 0.3), pale * (mix(0.62, 0.72, low) - 0.16 * wet) * night);
   const visible = (1 - cover * 0.96) * (1 - fog * 0.9);
   const grade = cinemaColors.grade;
   const tint = (name: 'shade' | 'light') => {

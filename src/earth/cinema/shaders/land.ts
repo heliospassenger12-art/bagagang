@@ -145,7 +145,11 @@ void main() {
   vec3 seen = lit(base, n, shade, v_world);
   // L'herbe laisse passer la lumière quand on regarde vers le soleil.
   seen += base * u_lightColor * pow(max(0.0, dot(-eye, u_light)), 4.0) * 0.55 * shade * (1.0 - white * 0.7);
-  if (white > 0.0) seen += u_lightColor * step(0.985, hash(mod(floor(at * 9.0), 2048.0) + floor(eye.xz * 40.0))) * near * white * 1.4 * shade;
+  if (white > 0.0) {
+    vec2 g = at * 26.0;
+    float flake = step(0.988, hash(mod(floor(g), 4096.0) + floor(eye.xz * 30.0))) * (1.0 - smoothstep(0.1, 0.45, length(fract(g) - 0.5)));
+    seen += u_lightColor * flake * exp(-far / 14.0) * white * 1.6 * shade;
+  }
   if (v_more.z > 0.0) seen = mix(seen, lake(v_world, eye, far, base * 0.6, v_more.z, shade), smoothstep(0.0, 0.35, v_more.z));
   color = vec4(hazed(seen, -eye, far, v_world.y), 0.0);
 }`;
@@ -282,6 +286,7 @@ void main() {
   else base = u_wood * (0.75 + 0.5 * v_tint);
   base *= 1.0 - 0.28 * u_fall.x * (1.0 - glass);
   float cap = u_fall.y * smoothstep(0.30, 0.72, n.y + (texture(u_detail, v_world.xz * 0.7).a - 0.5) * 0.8) * mix(1.0, smoothstep(0.45, 0.8, open), leaf) * (1.0 - glass);
+  if (u_grass > 0.5) cap = u_fall.y * (0.55 + 0.4 * open);
   base = mix(base, u_snowColor, cap * 0.95);
   float shade = shadeAt(v_world, n) * cloudShade(v_world);
   float facing = dot(n, u_light);
@@ -344,7 +349,7 @@ void main() {
     float dash = (1.0 - smoothstep(-edge, edge, side - 0.075)) * smoothstep(0.0, 0.03, abs(fract(at.x / 8.0) - 0.5) - 0.17);
     float mark = max(line, dash) * smoothstep(0.24, 0.42, grain.a + 0.10);
     base = mix(base, u_mark, mark * 0.88);
-    base = mix(base, u_verge, smoothstep(u_lane + 0.10, u_lane + 0.42, side + (grain.a - 0.5) * 0.4));
+    base = mix(base, u_verge, smoothstep(u_lane + 0.10, u_lane + 0.42, side + (fine.a - 0.5) * 0.22));
     gloss = 0.5;
     puddle = smoothstep(0.50, 0.62, big.a * 0.75 + texture(u_detail, at / 5.12 + 0.4).a * 0.28 + worn * 0.03) * (1.0 - smoothstep(u_lane - 0.5, u_lane + 0.3, side));
   } else if (matter < 1.5) {
