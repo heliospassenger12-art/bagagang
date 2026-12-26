@@ -6,7 +6,7 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 import type { LiveNetwork } from '@/data/transport/liveNetworks';
 import { formatDayLong } from '@/domain/dates';
 import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
-import { ageOf, freshnessOf, kindsOf, linesAt, samePlace, placesNear, progressOf, type LiveLine, type LonLat } from '@/domain/liveTransit';
+import { ageOf, destinationOf, freshnessOf, kindsOf, linesAt, lookOf, placesNear, progressOf, samePlace, type LiveLine, type LonLat } from '@/domain/liveTransit';
 import type { EarthPadding, EarthPin } from '@/earth/protocol';
 import { EarthMap } from '@/features/earth/EarthMap';
 import type { EarthMapHandle, EarthMapProps } from '@/features/earth/earthMapTypes';
@@ -21,7 +21,7 @@ import { IdleCard } from './IdleCard';
 import { LineCard } from './LineCard';
 import { LinesSheet } from './LinesSheet';
 import { ageNote, FILTER_ICONS } from './liveDisplay';
-import { cellOf, departures, drawnLines, drawnStops, earthVehicle, lineTraffic, shownVehicles, vehicleOfTrip, type Departure, type LiveFilter, type LiveFocus } from './liveMap';
+import { cellOf, departures, drawnLines, drawnStops, earthVehicle, lineTraffic, nearestVehicle, shownVehicles, vehicleOfTrip, type Departure, type LiveFilter, type LiveFocus } from './liveMap';
 import { LiveSketch } from './LiveSketch';
 import { LiveStatus } from './LiveStatus';
 import { StopCard } from './StopCard';
@@ -237,6 +237,10 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
 
   const base = here ?? lodging;
   const nearby = useMemo(() => (plan ? placesNear(plan, base ? lonLat(base) : near, NEAR_STOPS.count, NEAR_STOPS.metres) : []), [plan, base, near]);
+  const closest = useMemo(() => {
+    const found = plan && nearestVehicle(shownVehicles(fleet, filter, null, null, clock), base ? lonLat(base) : near);
+    return found ? { id: found.vehicle.id, line: lookOf(found.vehicle.line, found.vehicle.report.routeId), to: destinationOf(plan, found.vehicle), metres: found.metres } : null;
+  }, [plan, fleet, filter, clock, base, near]);
   const tiles = useMemo<CategoryTileOption<LiveFilter>[]>(
     () => (['all', ...(plan ? kindsOf(plan) : [])] as const).map((value) => ({ value, label: t(`live.filters.${value}`), icon: FILTER_ICONS[value], testID: `live-filter-${value}` })),
     [plan],
@@ -259,7 +263,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
   const onTopLayout = useCallback((event: LayoutChangeEvent) => setTopHeight(Math.round(event.nativeEvent.layout.height)), []);
   const onCardLayout = useCallback((event: LayoutChangeEvent) => setCardHeight(Math.round(event.nativeEvent.layout.height)), []);
 
-  let card = <IdleCard place={t(here ? 'live.nearMe' : lodging ? 'live.nearLodging' : 'live.nearHere')} near={nearby} info={info} onStop={showStop} />;
+  let card = <IdleCard place={t(here ? 'live.nearMe' : lodging ? 'live.nearLodging' : 'live.nearHere')} near={nearby} ride={closest} info={info} onStop={showStop} onRide={ride} />;
   let shown = 'idle';
   if (plan && vehicle) {
     shown = `vehicle-${vehicle.id}`;

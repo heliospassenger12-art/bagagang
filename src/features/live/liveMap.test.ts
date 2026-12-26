@@ -1,7 +1,7 @@
 import type { ReportedVehicle } from '@/domain/gtfsRealtime';
 import { advanceFleet, readPlan, type LiveFleet, type LonLat } from '@/domain/liveTransit';
 
-import { cellOf, departures, drawnLines, drawnStops, earthVehicle, lineTraffic, shownVehicles, vehicleOfTrip } from './liveMap';
+import { cellOf, departures, drawnLines, drawnStops, earthVehicle, lineTraffic, nearestVehicle, shownVehicles, vehicleOfTrip } from './liveMap';
 
 /** Un degré de longitude à l'équateur : les distances du test se lisent en kilomètres. */
 const KM = 1 / 111.32;
@@ -51,6 +51,14 @@ describe('véhicules montrés', () => {
     expect(ids(shownVehicles(fleet, 'tram', null, null, clock))).toEqual(['t1', 't2', 't3']);
     expect(ids(shownVehicles(fleet, 'tram', null, 'b1', clock))).toEqual(['b1', 't1', 't2', 't3']);
     expect(ids(shownVehicles(fleet, 'all', bus, null, clock))).toEqual(['b1']);
+  });
+
+  it('trouve le véhicule le plus proche, du genre choisi', () => {
+    const near = (filter: 'all' | 'tram', km: number) => nearestVehicle(shownVehicles(fleet, filter, null, null, clock), at(km));
+    expect(near('all', 3.9)?.vehicle.id).toBe('b1');
+    expect(near('all', 3.9)?.metres).toBeCloseTo(100, -1);
+    expect(near('tram', 3.9)?.vehicle.id).toBe('t2');
+    expect(nearestVehicle([], at(0))).toBeNull();
   });
 
   it('ne montre plus une position de plus de dix minutes', () => {

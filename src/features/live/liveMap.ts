@@ -145,6 +145,16 @@ export function vehicleOfTrip(fleet: LiveFleet, tripId: string | null): LiveVehi
   return null;
 }
 
+/** Le véhicule le plus proche d'un endroit, et sa distance : la nuit, il n'y en a souvent aucun à l'écran. */
+export function nearestVehicle(vehicles: readonly LiveVehicle[], from: LonLat): { vehicle: LiveVehicle; metres: number } | null {
+  let best: { vehicle: LiveVehicle; metres: number } | null = null;
+  for (const vehicle of vehicles) {
+    const metres = metresBetween(from, [vehicle.report.lon, vehicle.report.lat]);
+    if (!best || metres < best.metres) best = { vehicle, metres };
+  }
+  return best;
+}
+
 export interface LineTraffic {
   to: string;
   vehicles: LiveVehicle[];

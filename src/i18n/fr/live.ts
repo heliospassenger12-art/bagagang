@@ -45,6 +45,7 @@ export const live = {
   nearLodging: 'Près du logement',
   nearHere: 'Dans ce quartier',
   stopA11y: 'Arrêt {name}, à {distance}',
+  rideA11y: '{kind} {name} vers {to}, à {distance}. Toucher pour le suivre.',
 
   live: 'en direct',
   seen: 'vu il y a {count} min',
