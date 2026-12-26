@@ -4,7 +4,7 @@ import type { MyPosition } from '@/domain/expenseStats';
 import { formatMoney } from '@/domain/money';
 import type { CurrencyCode, ID, User } from '@/domain/types';
 import { t } from '@/i18n';
-import { Avatar, Button, Card, Icon, MoreOptions, Text, tonePalette, useTheme, type IconName, type Tone } from '@/ui';
+import { Avatar, Button, Card, CountUp, Icon, MoreOptions, Text, tonePalette, useTheme, type IconName, type Tone } from '@/ui';
 
 import { nameOf } from '../expenseDisplay';
 import { balanceKind } from '../expenseModel';
@@ -83,7 +83,7 @@ export function MyTab({ position, cost, usersById, meId, currency, onSettle }: M
               {kind === 'owed' ? t('expenses.me.heroOwed') : kind === 'owes' ? t('expenses.me.heroOwes') : t('expenses.me.settledTitle')}
             </Text>
             <Text variant="largeTitle" style={{ color: kind === 'even' ? colors.text : palette.fg }} numberOfLines={1} adjustsFontSizeToFit testID="me-net">
-              {amount}
+              <CountUp value={Math.abs(position.netMinor)}>{(shown) => money(shown)}</CountUp>
             </Text>
           </View>
           <View style={[styles.heroIcon, { backgroundColor: colors.surface }]}>

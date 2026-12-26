@@ -4,7 +4,7 @@ import type { TripCost } from '@/domain/expenseStats';
 import { formatMoney } from '@/domain/money';
 import type { CurrencyCode, Expense, ID, User } from '@/domain/types';
 import { t, tn } from '@/i18n';
-import { Card, Icon, SectionHeader, Text, useTheme } from '@/ui';
+import { Card, CountUp, Icon, SectionHeader, Text, useTheme } from '@/ui';
 
 import { CategoryBubble } from '../CategoryBubble';
 import { dayLabel, nameOf } from '../expenseDisplay';
@@ -33,7 +33,7 @@ export function TripTab({ cost, usersById, currency, onOpenExpense }: TripTabPro
             {t('expenses.trip.totalTitle')}
           </Text>
           <Text variant="largeTitle" testID="expenses-total">
-            {money(cost.totalMinor)}
+            <CountUp value={cost.totalMinor}>{(shown) => money(shown)}</CountUp>
           </Text>
           <Text variant="footnote" tone="tertiary">
             {t('expenses.trip.totalHint')}

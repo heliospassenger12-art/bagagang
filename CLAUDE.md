@@ -703,6 +703,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Identité visuelle : couleurs de marque (`src/ui/brand.ts` : lagon, corail, soleil, sable), police Fredoka (`BrandTitle`,
   `Wordmark`), voyageurs illustrés, avion en papier (`PlaneTrail`). Réservée aux moments de marque : ouverture,
   bienvenue, haut de l'accueil, les trois questions de la création (« Où allez-vous ? »…). Ailleurs, le thème.
+- Typographies EN COMPARAISON (27/12, `src/ui/typeface.ts`) : tout le monde garde celle d'aujourd'hui (« a ») ; sur le site, `?typo=b`, `c` ou `d`
+  montre les autres sur ce navigateur (`?typo=a` revient). Au choix du propriétaire : ne garder que la gagnante, retirer les autres polices.
+- Titres de marque : `KineticTitle` (mot à mot) ; montants principaux des Dépenses : `CountUp` (compte jusqu'à la vraie valeur).
 - Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant.
 - Un seul mot par chose à l'écran : « Programme » (jamais « planning » ; « itinéraire » = seulement le chemin à suivre dans
   Plans), « Envies », « Papiers ». « Nouvelle liste » ne montre d'abord que le modèle du voyage, ceux de « Qui vient ? » et

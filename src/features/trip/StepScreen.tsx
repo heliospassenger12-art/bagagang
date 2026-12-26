@@ -3,7 +3,7 @@ import { BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import { t } from '@/i18n';
-import { BrandTitle, Icon, PlaneTrail, PressableScale, Screen, Text, useSafeInsets, useTheme } from '@/ui';
+import { Icon, KineticTitle, PlaneTrail, PressableScale, Screen, Text, useSafeInsets, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
 
 /** « Où et quand ? », « Qui vient ? », « Quel budget ? ». */
@@ -53,7 +53,7 @@ export function StepScreen({ step, title, caption, onBack, closing = false, onSk
           {/* Prolonge la couleur au-dessus quand on tire l'écran vers le bas. */}
           <View style={styles.above} />
           <View style={[styles.plane, { top: insets.top + (hero ? 14 : 58) }]} pointerEvents="none">
-            <PlaneTrail width={hero ? 104 : 92} />
+            <PlaneTrail width={hero ? 88 : 92} />
           </View>
           <View style={styles.bar}>
             <PressableScale
@@ -89,9 +89,9 @@ export function StepScreen({ step, title, caption, onBack, closing = false, onSk
                 {caption}
               </Text>
             ) : null}
-            <BrandTitle size={34} color={brand.colors.sable}>
+            <KineticTitle key={title} size={34} color={brand.colors.sable} delay={120}>
               {title}
-            </BrandTitle>
+            </KineticTitle>
           </View>
           {hero ? <View style={{ marginTop: spacing.lg, gap: spacing.md }}>{hero}</View> : null}
         </View>

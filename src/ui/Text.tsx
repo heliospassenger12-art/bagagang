@@ -39,7 +39,8 @@ export function Text({ variant = 'body', tone = 'default', weight, align, strike
       style={[
         theme.typography[variant],
         { color: textToneColor(theme, tone) },
-        weight ? { fontWeight: WEIGHTS[weight] } : null,
+        // Une police de marque n'a qu'une graisse : la forcer donnerait un faux gras.
+        weight && !('fontFamily' in theme.typography[variant]) ? { fontWeight: WEIGHTS[weight] } : null,
         align ? { textAlign: align } : null,
         strike ? { textDecorationLine: 'line-through' } : null,
         style,

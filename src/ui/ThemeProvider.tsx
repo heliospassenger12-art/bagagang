@@ -1,11 +1,16 @@
 import { DarkTheme, DefaultTheme, type Theme as NavigationTheme } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
 import { createContext, useContext, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 
 import { useSession } from '@/data/session';
 
 import { darkTheme, lightTheme, type Theme } from './theme';
+import { face, HEADLINE_FONT, TITLE_FONT, withFace } from './typeface';
+
+const DRESSED = { light: withFace(lightTheme, face), dark: withFace(darkTheme, face) };
+const FONTS = { ...(face.title ? { [TITLE_FONT]: face.title } : null), ...(face.headline ? { [HEADLINE_FONT]: face.headline } : null) };
 
 const ThemeContext = createContext<Theme>(lightTheme);
 
@@ -22,7 +27,9 @@ export function AppThemeProvider({ children }: AppThemeProviderProps) {
   const systemScheme = useColorScheme();
   const preference = useSession((state) => state.themePreference);
   const scheme = preference === 'system' ? (systemScheme === 'dark' ? 'dark' : 'light') : preference;
-  const theme = scheme === 'dark' ? darkTheme : lightTheme;
+  // La police des titres arrive juste après : en attendant, celle du téléphone.
+  const [ready] = useFonts(FONTS);
+  const theme = ready ? DRESSED[scheme] : scheme === 'dark' ? darkTheme : lightTheme;
 
   return (
     <ThemeContext.Provider value={theme}>

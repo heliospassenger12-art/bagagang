@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { Gang } from '@/features/start/StartArt';
 import { CurrentUserChip } from '@/features/trip/CurrentUserChip';
 import { t } from '@/i18n';
-import { BrandTitle, Icon, PlaneTrail, PressableScale, Text, useSafeInsets, useTheme, Wordmark } from '@/ui';
+import { Icon, KineticTitle, PlaneTrail, PressableScale, Text, useSafeInsets, useTheme, Wordmark } from '@/ui';
 import { brand } from '@/ui/brand';
 
 export interface HomeHeroProps {
@@ -39,9 +39,9 @@ export function HomeHero({ name, first = false, onNewTrip }: HomeHeroProps) {
         <Text variant="callout" weight="medium" style={{ color: brand.colors.sable }}>
           {name ? t('home.hello', { name }) : t('home.helloAnyone')}
         </Text>
-        <BrandTitle size={34} color={brand.colors.sable}>
+        <KineticTitle size={34} color={brand.colors.sable} delay={150}>
           {t('home.go')}
-        </BrandTitle>
+        </KineticTitle>
       </View>
         {first ? <Gang height={104} /> : null}
       </View>

@@ -16,7 +16,7 @@ import { deviceCurrency } from '@/services/device';
 import { haptics } from '@/services/haptics';
 import { setHomeCurrency } from '@/services/profile';
 import { completeOnboarding } from '@/services/users';
-import { BrandTitle, Button, ONBOARDING_IMAGES, PressableScale, Text, TextField, type TextFieldRef, useSafeInsets, useTheme, useToast, Wordmark } from '@/ui';
+import { Button, KineticTitle, ONBOARDING_IMAGES, PressableScale, Text, TextField, type TextFieldRef, useSafeInsets, useTheme, useToast, Wordmark } from '@/ui';
 import { brand } from '@/ui/brand';
 
 /**
@@ -106,9 +106,9 @@ export function OnboardingScreen() {
         <Animated.View
           entering={FadeInDown.duration(420)}
           style={[styles.panel, { padding: spacing.xl, paddingBottom: Math.max(insets.bottom, spacing.xl), gap: spacing.lg }]}>
-          <BrandTitle size={28} color={brand.colors.sable} style={styles.center}>
+          <KineticTitle size={28} color={brand.colors.sable} align="center" delay={260}>
             {t('onboarding.title')}
-          </BrandTitle>
+          </KineticTitle>
           <TextField
             ref={field}
             value={name}
@@ -158,6 +158,5 @@ const styles = StyleSheet.create({
   picture: { flex: 1, width: '100%', maxWidth: 520, minHeight: 180, marginBottom: -36, overflow: 'hidden' },
   image: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   panel: { backgroundColor: brand.colors.lagon, borderTopLeftRadius: 36, borderTopRightRadius: 36 },
-  center: { textAlign: 'center' },
   skip: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
 });
