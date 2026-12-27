@@ -60,6 +60,11 @@ export const useTransitLines = create<TransitState>()(
   }),
 );
 
+/** Oublie les lignes gardées (réinitialisation, déconnexion) : elles disent dans quelles villes la personne va. */
+export function clearTransitLines(): void {
+  useTransitLines.setState({ entries: {} });
+}
+
 /** Ce qui est gardé pour ce centre, ou `null`. */
 export function storedTransitLines(state: TransitState, center: GeoPoint | null): TransitEntry | null {
   const key = center ? transitKey(center) : null;

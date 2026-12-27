@@ -57,6 +57,7 @@ export const account = {
     code: 'Code incorrect ou expiré.',
     notSent: 'L’e-mail n’a pas pu partir. Le problème vient de BagaGang, pas de votre adresse. Réessayez plus tard.',
     serverDown: 'Le problème vient de BagaGang. Réessayez dans quelques minutes.',
+    noRoom: 'Vos voyages sont là, mais l’appareil manque de place pour les rouvrir. Libérez de la place, puis réessayez.',
     otherAccount: 'Cet appareil est relié à un autre compte. Cachez d’abord ses voyages, avec le bouton du bas.',
     tooMany: 'Trop d’essais. Réessayez dans quelques minutes.',
   },

@@ -23,7 +23,7 @@ import { pickTables, shelveAccount, unshelveAccount } from './accountShelf';
 import { ServiceError } from './errors';
 import { hideMyPosition, stopElsewhere } from './livePositions';
 import { isBackendConfigured, supabaseClient } from './sync/client';
-import { currentRemote, noteChange, quietSync, startSync, stopSync } from './sync/engine';
+import { currentRemote, noteChange, quietSync, sendBeforeLeaving, startSync, stopSync, whenSyncEnds } from './sync/engine';
 import { clearPendingLink, linkRedirectUrl, pendingLink } from './sync/linkSignIn';
 import { RemoteFailure } from './sync/remote';
 
@@ -211,8 +211,9 @@ export async function linkAccount(userId: ID, email: string): Promise<void> {
   try {
     back = await unshelveAccount(userId, email);
   } catch (error) {
-    // Rangé mais illisible pour l'instant (coffre muet) : on ne relie rien, il faudra réessayer.
+    // Rangé mais illisible pour l'instant (coffre muet), ou plus de place : on ne relie rien, il faudra réessayer.
     startSync();
+    if (error instanceof ServiceError) throw error;
     throw new ServiceError('network', error instanceof Error ? error.message : 'shelf');
   }
   if (back) {
@@ -241,6 +242,7 @@ export async function linkAccount(userId: ID, email: string): Promise<void> {
  */
 export async function signOut(): Promise<boolean> {
   await hideMyPosition();
+  await sendBeforeLeaving();
   const client = supabaseClient();
   if (client) {
     let closed = false;
@@ -258,7 +260,17 @@ export async function signOut(): Promise<boolean> {
 
 /** Déjà déconnecté, voyages encore affichés (session expirée, ancienne version) : les met à l'abri. */
 export async function hideAccountData(): Promise<boolean> {
-  const hidden = (await quietSync()) && (await shelveAccount());
+  if (!(await quietSync())) {
+    // Un gros envoi n'en finit pas : on cachera dès qu'il s'arrête, si la personne ne s'est pas reconnectée d'ici là.
+    void whenSyncEnds().then(async () => {
+      if (syncState.get().accountUserId) return;
+      stopSync();
+      await shelveAccount();
+      startSync();
+    });
+    return true;
+  }
+  const hidden = await shelveAccount();
   startSync();
   return hidden;
 }

@@ -998,6 +998,24 @@ export async function quietSync(timeoutMs = 12_000): Promise<boolean> {
   return ended;
 }
 
+/** Fin du passage en cours, quelle que soit sa durée. */
+export async function whenSyncEnds(): Promise<void> {
+  await running?.catch(() => undefined);
+}
+
+/** Avant de se déconnecter : envoie ce qui attend encore, sans faire patienter plus que `timeoutMs`. */
+export async function sendBeforeLeaving(timeoutMs = 8_000): Promise<void> {
+  if (!syncState.get().accountUserId || syncState.get().outbox.length === 0) return;
+  let late: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([
+    syncNow().catch(() => undefined),
+    new Promise<void>((resolve) => {
+      late = setTimeout(resolve, timeoutMs);
+    }),
+  ]);
+  clearTimeout(late);
+}
+
 /** Tests : attend la fin de la synchro en cours et annule les envois programmés. */
 export async function settleForTests(): Promise<void> {
   failedDownloads.clear();

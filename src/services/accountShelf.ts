@@ -16,7 +16,9 @@ import { cancelSimulatedReplies } from './chat';
 import { clearOsmCache } from './discoverOsm';
 import { cancelAllReminders } from './notifications';
 import { clearPlacePhotoCache } from './placePhotos';
-import { clearTripCatalog } from './tripCatalog';
+import { ServiceError } from './errors';
+import { clearTransitLines } from './transitLines';
+import { dropTripCatalog } from './tripCatalog';
 
 interface Shelf {
   tables: TableState;
@@ -34,6 +36,15 @@ export function pickTables(): TableState {
   return tables;
 }
 
+/** Lieux, photos et lignes publics, retéléchargés au besoin : ils disent où la personne va, et leur place sert à la copie. */
+async function dropPublicCaches(): Promise<void> {
+  clearOsmCache();
+  clearPlacePhotoCache();
+  clearTransitLines();
+  await dropTripCatalog();
+  await flushStorage();
+}
+
 /** Vrai si les données de ce compte sont affichées sur l'appareil. */
 function isHere(userId: ID): boolean {
   return syncState.get().linkedUserId === userId && session.get().deviceUserId === userId && !!db.get('users', userId);
@@ -47,10 +58,7 @@ export async function shelveAccount(): Promise<boolean> {
   const userId = syncState.get().linkedUserId;
   if (!userId || !isHere(userId) || lockedStorageKeys().length > 0) return false;
   cancelSimulatedReplies();
-  // Lieux et photos publics, retéléchargés au besoin : ils disent où la personne va, et la place sert à la copie.
-  clearOsmCache();
-  clearTripCatalog();
-  clearPlacePhotoCache();
+  await dropPublicCaches();
   const before = { session: session.get(), sync: syncState.get(), tables: pickTables() };
   if (!(await writeShelf(userId, JSON.stringify(before satisfies Shelf)))) return false;
   try {
@@ -92,7 +100,7 @@ export function mergeShelf(shelf: Shelf, visitor: Shelf, userId: ID): Shelf {
   }
   const papers = visitor.session.papersByUser[userId] ?? [];
   if (papers.length > 0) {
-    merged.papersByUser = { ...(merged.papersByUser as object), [userId]: [...(shelf.session.papersByUser[userId] ?? []), ...papers] };
+    merged.papersByUser = { ...(merged.papersByUser as object), [userId]: [...(shelf.session.papersByUser?.[userId] ?? []), ...papers] };
   }
   const { themePreference, sounds, vibrations } = visitor.session;
   const now = visitor.sync;
@@ -115,8 +123,9 @@ export function mergeShelf(shelf: Shelf, visitor: Shelf, userId: ID): Shelf {
       pendingLogin: now.pendingLogin,
       pendingInviteCode: now.pendingInviteCode,
       pendingInviteKey: now.pendingInviteKey,
-      pendingFeedback: [...shelf.sync.pendingFeedback, ...now.pendingFeedback],
-      pendingReports: [...shelf.sync.pendingReports, ...now.pendingReports],
+      // `?? []` : copie rangée par une version plus ancienne.
+      pendingFeedback: [...(shelf.sync.pendingFeedback ?? []), ...now.pendingFeedback],
+      pendingReports: [...(shelf.sync.pendingReports ?? []), ...now.pendingReports],
       status: 'idle',
     },
   };
@@ -135,7 +144,8 @@ async function allStored(): Promise<boolean> {
 
 /**
  * Connexion au compte `userId` : remet en place ce qui était à l'abri, avec ce que le visiteur a fait entre-temps.
- * `false` : rien n'était rangé. Lève une erreur si c'est rangé mais illisible pour l'instant (rien ne bouge).
+ * `false` : rien n'était rangé. Lève une erreur, sans rien changer, si c'est rangé mais illisible pour l'instant ou si
+ * l'appareil n'a plus la place.
  */
 export async function unshelveAccount(userId: ID, email: string): Promise<boolean> {
   if (isHere(userId)) {
@@ -145,6 +155,7 @@ export async function unshelveAccount(userId: ID, email: string): Promise<boolea
   }
   const raw = await readShelf(userId);
   if (raw === null) return false;
+  await dropPublicCaches();
   const visitorId = session.get().deviceUserId;
   const now: Shelf = { tables: pickTables(), session: session.get(), sync: syncState.get() };
   const next = mergeShelf(JSON.parse(raw) as Shelf, visitorId ? replaceIdEverywhere(now, visitorId, userId) : now, userId);
@@ -155,11 +166,17 @@ export async function unshelveAccount(userId: ID, email: string): Promise<boolea
     await removeShelf(userId).catch(() => undefined);
     return true;
   }
-  // Pas la place pour les deux : la copie s'efface, on réécrit, et elle revient si cela échoue encore.
+  // Pas la place pour les deux : la copie s'efface et on réécrit.
   await removeShelf(userId).catch(() => undefined);
   useDbStore.setState({});
   session.set({});
   syncState.set({});
-  if (!(await allStored())) await writeShelf(userId, raw);
-  return true;
+  if (await allStored()) return true;
+  // Toujours pas : on revient au visiteur, dont les données tenaient, et la copie reprend sa place.
+  db.replaceAll(now.tables);
+  session.set(now.session);
+  syncState.set(now.sync);
+  await flushStorage();
+  await writeShelf(userId, raw);
+  throw new ServiceError('forbidden', 'no-room');
 }

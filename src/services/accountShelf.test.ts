@@ -51,11 +51,18 @@ function start(id: ID, name: string): void {
 const setItem = AsyncStorage.setItem as unknown as jest.Mock;
 const write = setItem.getMockImplementation() as (key: string, value: string) => Promise<void>;
 
+const multiSet = AsyncStorage.multiSet as unknown as jest.Mock;
+const writeMany = multiSet.getMockImplementation() as (pairs: [string, string][]) => Promise<void>;
+
 /** Plus de place sur l'appareil, pour certaines clés. */
 function refuseWrites(refused: (key: string) => boolean): void {
   setItem.mockImplementation(async (key: string, value: string) => {
     if (refused(key)) throw new Error('quota');
     return write(key, value);
+  });
+  multiSet.mockImplementation(async (pairs: [string, string][]) => {
+    if (pairs.some(([key]) => refused(key))) throw new Error('quota');
+    return writeMany(pairs);
   });
 }
 
@@ -75,6 +82,7 @@ beforeAll(() => {
 
 beforeEach(async () => {
   setItem.mockImplementation(write);
+  multiSet.mockImplementation(writeMany);
   mockVault.answer = 'ok';
   db.reset();
   session.reset();
@@ -159,9 +167,15 @@ it('pas la place d’écrire au retour : la copie n’est pas perdue', async () 
   start(VISITOR, 'Zoé');
   await flushStorage();
   refuseWrites((key) => key === 'escale.db.v1');
+  await expect(linkAccount(ALICE, 'a@example.com')).rejects.toThrow('no-room');
+  expect(session.get().deviceUserId).toBe(VISITOR);
+  expect(db.list('trips')).toEqual([]);
+  expect(await hasShelves()).toBe(true);
+  setItem.mockImplementation(write);
+  multiSet.mockImplementation(writeMany);
   await linkAccount(ALICE, 'a@example.com');
   expect(db.get('trips', 'trip-a')?.name).toBe('Lyon');
-  expect(await hasShelves()).toBe(true);
+  expect(await hasShelves()).toBe(false);
 });
 
 it('réinitialiser efface aussi ce qui était à l’abri', async () => {

@@ -101,12 +101,18 @@ async function readStored(key: string): Promise<string | null> {
 
 async function writeAll(entries: [string, string][]): Promise<void> {
   try {
-    await Promise.all(
-      entries.map(async ([key, value]) => {
-        if (locked.has(key)) return;
-        await AsyncStorage.setItem(key, await sealIfNeeded(key, value));
-      }),
+    const ready = await Promise.all(
+      entries.filter(([key]) => !locked.has(key)).map(async ([key, value]): Promise<[string, string]> => [key, await sealIfNeeded(key, value)]),
     );
+    // Ensemble : une app fermée au milieu ne doit pas laisser les voyages de l'un avec le réglage de l'autre.
+    // Si l'une ne passe pas (plus de place), les autres s'écrivent quand même.
+    try {
+      await AsyncStorage.multiSet(ready);
+    } catch {
+      const results = await Promise.allSettled(ready.map(([key, value]) => AsyncStorage.setItem(key, value)));
+      const refused = results.find((result) => result.status === 'rejected');
+      if (refused) throw refused.reason;
+    }
   } catch (error) {
     console.warn('[storage] écriture impossible', error);
   } finally {

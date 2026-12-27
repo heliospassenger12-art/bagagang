@@ -310,6 +310,12 @@ export async function setCatalogAuto(on: boolean): Promise<void> {
   session.set({ catalogAutoOff: !on });
 }
 
+/** Oublie tout le catalogue et libère sa place tout de suite. */
+export async function dropTripCatalog(): Promise<void> {
+  clearTripCatalog();
+  await flushCatalog();
+}
+
 /** Oublie tout le catalogue (réinitialisation). */
 export function clearTripCatalog(): void {
   failures = 0;
