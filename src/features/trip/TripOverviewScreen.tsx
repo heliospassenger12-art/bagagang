@@ -33,6 +33,7 @@ import { NewsCard } from './NewsCard';
 import { NextStepCard } from './NextStepCard';
 import { PrepCard } from './PrepCard';
 import { tripCover } from './tripCover';
+import { TodayCard } from './TodayCard';
 import { TripMenu } from './TripMenu';
 import { TripUnavailable } from './TripUnavailable';
 import { routeLabel } from '@/domain/roadTrip';
@@ -142,6 +143,8 @@ export function TripOverviewScreen() {
           <JourneyTripCard key={`journey-${me.id}`} ctx={context} />
           {/* --- Seulement quand quelqu'un me montre sa position, ou que je montre la mienne -- */}
           <PositionTripCard key={`position-${me.id}`} ctx={context} />
+          {/* --- Pendant le voyage : ce qui se passe maintenant, et ensuite -- */}
+          {status === 'ongoing' ? <TodayCard key={`today-${me.id}`} ctx={context} /> : null}
           {/* --- Avant le départ : le fil « Préparer le voyage ». Ensuite : les nouvelles, sinon UNE suggestion -- */}
           {status === 'upcoming' ? <PrepCard key={`prep-${me.id}`} ctx={context} /> : null}
           <ArrivalsCard tripId={tripId} />

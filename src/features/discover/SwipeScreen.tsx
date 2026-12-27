@@ -341,9 +341,13 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const peopleWithThemes = data.profiles.filter((profile) => profile.themes.length > 0).length;
   const reason =
     mustBy.length > 0
-      ? t('discover.screen.mustOf', { names: joinNames(mustBy.map(nameOf)) })
+      ? mustBy.length === 1 && mustBy[0] === me.id
+        ? t('discover.screen.mustMine')
+        : t('discover.screen.mustOf', { names: joinNames(mustBy.map(nameOf)) })
       : wishedBy.length > 0
-      ? t('discover.screen.wishOf', { names: joinNames(wishedBy.map(nameOf)) })
+      ? wishedBy.length === 1 && wishedBy[0] === me.id
+        ? t('discover.screen.wishMine')
+        : t('discover.screen.wishOf', { names: joinNames(wishedBy.map(nameOf)) })
       : likedBy.length > 0
         ? likedBy.length === peopleWithThemes && peopleWithThemes > 1
           ? t('discover.screen.matchEveryone')

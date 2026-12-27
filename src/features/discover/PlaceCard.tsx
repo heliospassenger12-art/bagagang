@@ -51,9 +51,13 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
 
   const reason =
     mustBy.length > 0
-      ? t('discover.screen.mustOf', { names: joinNames(mustBy.map(name)) })
+      ? mustBy.length === 1 && mustBy[0] === meId
+        ? t('discover.screen.mustMine')
+        : t('discover.screen.mustOf', { names: joinNames(mustBy.map(name)) })
       : wishedBy.length > 0
-      ? t('discover.screen.wishOf', { names: joinNames(wishedBy.map(name)) })
+      ? wishedBy.length === 1 && wishedBy[0] === meId
+        ? t('discover.screen.wishMine')
+        : t('discover.screen.wishOf', { names: joinNames(wishedBy.map(name)) })
       : likedBy.length > 0
         ? likedBy.length === peopleWithThemes && peopleWithThemes > 1
           ? t('discover.screen.matchEveryone')

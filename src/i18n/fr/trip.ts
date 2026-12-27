@@ -472,6 +472,13 @@ export const trip = {
     photo: { one: '{name} a ajouté une photo', other: '{name} a ajouté {count} photos' },
     ticket: { one: '{name} a ajouté un billet', other: '{name} a ajouté {count} billets' },
   },
+  today: {
+    now: 'Maintenant',
+    until: 'jusqu’à {time}',
+    next: 'Ensuite',
+    first: 'Aujourd’hui',
+    tomorrow: 'Demain',
+  },
   nextStep: {
     label: 'À faire maintenant',
     close: 'Masquer cette suggestion',
