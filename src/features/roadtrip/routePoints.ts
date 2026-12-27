@@ -8,6 +8,7 @@ import { townPoint } from '@/data/townPoints';
 import { normalizeDestination } from '@/domain/destinations';
 import type { GeoPoint } from '@/domain/itinerary';
 import type { TransportCity } from '@/domain/transport';
+import { findTown } from '@/services/towns';
 import { findPlace } from '@/services/weather';
 
 let ideaPoints: Map<string, GeoPoint> | null = null;
@@ -37,7 +38,7 @@ export function knownStopPoint(name: string): GeoPoint | null {
 export type StopPoint = GeoPoint | null | 'searching';
 
 /**
- * Le point de chaque étape : tout de suite pour un lieu connu, sinon cherché par son nom (Open-Meteo,
+ * Le point de chaque étape : tout de suite pour un lieu connu, sinon dans nos villes, sinon par son nom (Open-Meteo,
  * comme la météo : seul le nom part). `null` : introuvable ou pas de réseau.
  */
 export function useRoutePoints(names: readonly string[]): StopPoint[] {
@@ -48,9 +49,12 @@ export function useRoutePoints(names: readonly string[]): StopPoint[] {
     let alive = true;
     for (const name of key === '' ? [] : key.split('\n')) {
       if (knownStopPoint(name)) continue;
-      void findPlace(name).then((point) => {
-        if (alive) setFound((current) => (name in current ? current : { ...current, [name]: point }));
-      });
+      // Nos villes d'abord (rien ne part) ; Open-Meteo seulement pour un nom que nous n'avons pas.
+      void findTown(name)
+        .then((town) => town?.point ?? findPlace(name))
+        .then((point) => {
+          if (alive) setFound((current) => (name in current ? current : { ...current, [name]: point }));
+        });
     }
     return () => {
       alive = false;

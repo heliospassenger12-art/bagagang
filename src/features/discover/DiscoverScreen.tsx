@@ -13,6 +13,9 @@ import { farParksNear } from '@/domain/farParks';
 import { areaPlaces } from '@/domain/tripCatalog';
 import { FAR_PARKS } from '@/data/catalog';
 import { cityNetworkOf, isLive } from '@/data/transport/planNetworks';
+import { fitsShelf, isShelf, shelvesOf, type ShelfKey } from '@/domain/shelves';
+import { SIGHT_KM } from '@/domain/sights';
+import { knownPlacePhoto } from '@/services/placePhotos';
 import type { InterestTheme } from '@/domain/types';
 import { INTEREST_THEMES } from '@/domain/interests';
 import { fittingThemes, isGuidedTheme, kindFits, offeredThemes, tripStyle } from '@/domain/themeGroups';
@@ -49,13 +52,14 @@ import {
 } from '@/ui';
 
 import { FarParksSheet } from './FarParksSheet';
-import { findPlace, placePath, swipePath, THEME_ICONS, THEME_TONES, themeLabel } from './discoverDisplay';
+import { findPlace, placePath, SHELF_LOOKS, shelfLabel, swipePath, THEME_ICONS, THEME_TONES, themeLabel } from './discoverDisplay';
 import { DiscoverMap } from './DiscoverMap';
 import { GroupSummaryCard } from './GroupSummaryCard';
 import { IdeasActions } from './IdeasActions';
 import { LiveSearchCard } from './LiveSearchCard';
 import { OsmCard } from './OsmCard';
 import { PlaceCard } from './PlaceCard';
+import { PlaceShelf } from './PlaceShelf';
 import { RadiusPicker } from './RadiusPicker';
 import { SeasonalEventsBlock } from './SeasonalEventsBlock';
 import { SkiResortCard } from './SkiResortCard';
@@ -63,6 +67,7 @@ import { StayHomeCard } from '@/features/stay/StayHomeCard';
 import { clearSlotTarget, slotTargetLabel, useSlotTarget } from './slotTarget';
 import { ThemeFilterSheet } from './ThemeFilterSheet';
 import { useDiscoverData } from './useDiscoverData';
+import { withStayPlaces } from './useShelves';
 import { levelLabel, useTripBudget } from './useTripBudget';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
 
@@ -151,6 +156,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     [profiles, style],
   );
   const [filter, setFilter] = useState<ThemeFilter>(groupThemes.length > 0 ? 'group' : 'all');
+  // Un rayon ouvert en entier (« Bien manger ») ; `null` : tous les rayons, ou le thème choisi.
+  const [shelf, setShelf] = useState<ShelfKey | null>(null);
   // Bébé, enfant, animal du voyage (dit sur ce téléphone) : leurs pastilles passent devant.
   const counts = useCompanions(tripId, me.id);
   const companions = companionFilters(counts);
@@ -196,6 +203,15 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   if (panelParam !== lastPanel) {
     setLastPanel(panelParam);
     if (panelParam?.startsWith('agenda')) setPanel('agenda');
+    // « Que faire à Annecy ? » (page du voyage) ouvre un rayon (`shelfPath`).
+    const wanted = panelParam?.startsWith('rayon-') ? panelParam.split('-')[1] : null;
+    if (isShelf(wanted)) {
+      setPanel('ideas');
+      setView('list');
+      setFilter('all');
+      setShelf(wanted);
+      setLimit(PAGE);
+    }
   }
   // L'onglet reste ouvert : « Activités proches de celle-ci » lui arrive par l'adresse, après coup.
   const [lastAround, setLastAround] = useState(aroundParam);
@@ -219,16 +235,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
 
   // --- Lieux : catalogue + catalogue du séjour + recherche OpenStreetMap (sans doublon) --------
   const candidates = useMemo(() => {
-    const known = new Set(places.map((place) => normalizeSearch(place.name)));
-    const ids = new Set<string>();
-    const extra: Place[] = [];
-    for (const place of [...stayPlaces, ...osmPlaces]) {
-      const name = normalizeSearch(place.name);
-      if (known.has(name) || ids.has(place.id)) continue;
-      ids.add(place.id);
-      extra.push(place);
-    }
-    return [...places, ...extra];
+    return withStayPlaces(places, [...stayPlaces, ...osmPlaces]);
   }, [places, stayPlaces, osmPlaces]);
   // Aires de jeux et parcs à chiens : seulement sous leur pastille « Avec… » (ils noieraient les autres idées).
   const pool = useMemo(
@@ -236,10 +243,12 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     [candidates, withFilter, noDog, style],
   );
 
-  const themes: InterestTheme[] = filter === 'all' || withFilter ? [] : filter === 'group' ? groupThemes : [filter as InterestTheme];
+  const themes: InterestTheme[] = filter === 'all' || withFilter || shelf ? [] : filter === 'group' ? groupThemes : [filter as InterestTheme];
   // Sensations fortes : souvent hors des villes, on regarde jusqu'à 25 km quel que soit le rayon réglé.
   // Destination hors catalogue (Laponie) : les lieux connus sont loin les uns des autres, on les montre tous depuis le centre.
-  const wideKm = anchor?.key === 'city' ? Math.max(radiusKm, aroundKm ?? 0) : radiusKm;
+  // Les rayons regardent toujours aux environs : un lac ou une grotte n'est pas au centre-ville.
+  const browsing = view === 'list' && !withFilter && (filter === 'all' || filter === 'group');
+  const wideKm = anchor?.key === 'city' ? Math.max(radiusKm, aroundKm ?? 0, browsing ? SIGHT_KM : 0) : radiusKm;
   const reachKm = filter === 'thrills' ? Math.max(wideKm, THRILL_RADIUS_KM) : wideKm;
   // Budget : ce qui dépasse est mis de côté (même repère pour tous les lieux, partenaires compris).
   const budget = useTripBudget(ctx);
@@ -258,7 +267,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
       ),
     // `themes` est recalculé à partir de `filter` et `groupThemes`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [pool, profiles, anchor, reachKm, filter, groupThemes],
+    [pool, profiles, anchor, reachKm, filter, groupThemes, shelf],
   );
   const budgeted = useMemo(
     () => applyBudget(rankedByTaste, budget.levels, showAllPrices),
@@ -271,9 +280,11 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   );
   const activeBrand = brand && brands.some((item) => item.brand === brand) ? brand : null;
   const ranked = useMemo(
-    () => (activeBrand ? budgeted.list.filter((entry) => hasBrand(entry.place, activeBrand)) : budgeted.list),
-    [budgeted.list, activeBrand],
+    () => budgeted.list.filter((entry) => (!activeBrand || hasBrand(entry.place, activeBrand)) && (!shelf || fitsShelf(shelf, entry.place))),
+    [budgeted.list, activeBrand, shelf],
   );
+  // Sans thème précis : des rayons, pas une longue liste.
+  const shelves = useMemo(() => (browsing && !shelf ? shelvesOf(ranked, style, (place) => !!knownPlacePhoto(place)) : []), [browsing, shelf, ranked, style]);
   const budgetMax = budget.levels.max;
   // « Un peu pour chacun » mélange les goûts de tout le groupe : seulement avec « Goûts du groupe »,
   // jamais quand un thème précis est choisi (on n'y proposerait pas que des musées, par exemple).
@@ -290,7 +301,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
 
   const open = (placeId: string) => router.push(placePath(tripId, placeId, anchor?.key));
   const farParks = useMemo(() => farParksNear(FAR_PARKS, anchor, candidates), [anchor, candidates]);
-  const subtitle = city ? t('discover.screen.subtitleCity', { city: city.name }) : resort ? resort.name : t('discover.screen.subtitleNoCity');
+  const subtitle = city ? t('discover.screen.subtitleCity', { city: city.name }) : resort ? resort.name : placeName ? t('discover.screen.subtitleAround', { city: placeName }) : t('discover.screen.subtitleNoCity');
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
 
   const groupCards = (
@@ -334,6 +345,10 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     ...companions.map((companion) => COMPANION_TILES[companion]),
     ...offered.flatMap((theme) => THEME_TILES.filter((tile) => tile.value === theme)),
   ];
+  const openShelf = (next: ShelfKey | null) => {
+    setShelf(next);
+    setLimit(PAGE);
+  };
   // Une ligne sous les pastilles : ce que le filtre regroupe, sans rien promettre sur les lieux.
   const filterHint = withFilter
     ? t(withFilter === 'pet' && noDog ? 'discover.screen.withoutDogHint' : COMPANION_HINTS[withFilter])
@@ -376,7 +391,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
             {/* --- Une seule rangée d'actions : les photos passent d'abord -------------------- */}
             <IdeasActions
               onSwipe={view === 'list' && places.length > 0 ? openSwipe : undefined}
-              theme={themeTiles.find((tile) => tile.value === filter) ?? ALL_TILE}
+              theme={shelf ? { label: shelfLabel(shelf), icon: SHELF_LOOKS[shelf].icon } : (themeTiles.find((tile) => tile.value === filter) ?? ALL_TILE)}
               onThemes={() => setSheet('themes')}
               onFilters={() => setSheet('filters')}
               activeFilters={activeFilters}
@@ -396,7 +411,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               value={filter}
               onChange={(next) => {
                 setFilter(next);
-                setLimit(PAGE);
+                openShelf(null);
               }}
             />
             <FarParksSheet visible={sheet === 'farParks'} onClose={() => setSheet(null)} items={farParks} onOpen={open} />
@@ -510,11 +525,32 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               </View>
             ) : null}
 
-            {/* --- Suggestions ------------------------------------------------------------ */}
+            {/* --- Les rayons : chacun sa rangée de photos ------------------------------ */}
+            {shelves.length > 0 ? (
+              <View style={{ gap: spacing.lg, marginHorizontal: -spacing.lg }} testID="discover-shelves">
+                {shelves.map((item) => (
+                  <PlaceShelf
+                    key={item.key}
+                    title={shelfLabel(item.key)}
+                    places={item.places}
+                    onOpen={open}
+                    onAll={() => openShelf(item.key)}
+                    allLabel={t('discover.shelves.allA11y', { shelf: shelfLabel(item.key), count: item.total })}
+                    testID={`shelf-${item.key}`}
+                  />
+                ))}
+              </View>
+            ) : null}
+            {shelf ? (
+              <Button title={t('discover.shelves.back')} variant="secondary" size="sm" icon="chevron-back" onPress={() => openShelf(null)} testID="shelf-back" />
+            ) : null}
+
+            {/* --- Suggestions : un rayon ou un thème en entier, ou la carte ------------- */}
+            {shelves.length > 0 ? null : (
             <View style={{ gap: spacing.sm }}>
               <View style={styles.between}>
                 <Text variant="title2" accessibilityRole="header" testID="discover-suggestions-title">
-                  {t('discover.screen.suggestions')}
+                  {shelf ? shelfLabel(shelf) : t('discover.screen.suggestions')}
                 </Text>
                 <Text variant="footnote" tone="secondary" testID="discover-count">
                   {tn('discover.screen.suggestionsCount', ranked.length)}
@@ -551,6 +587,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                 />
               ) : null}
             </View>
+            )}
 
             <CatalogStatus stay={stayCatalog} when="pending" compact />
             <OsmCard center={anchor} radiusKm={radiusKm} snow={resort !== null || ctx.trip.type === 'ski' || filter === 'snow'} />

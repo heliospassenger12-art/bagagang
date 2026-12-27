@@ -9,6 +9,7 @@ import { formatTripDates } from '@/domain/oneWay';
 import { getCurrency } from '@/domain/money';
 import type { Visibility } from '@/domain/types';
 import { MustSeeStrip } from '@/features/discover/MustSeeStrip';
+import { WhatToDo } from '@/features/discover/WhatToDo';
 import { ArrivalsCard } from '@/features/account/ArrivalsCard';
 import { JourneyTripCard } from '@/features/journey/JourneyTripCard';
 import { PositionTripCard } from '@/features/position/PositionTripCard';
@@ -138,6 +139,8 @@ export function TripOverviewScreen() {
           </View>
         </View>
 
+        {/* --- Que faire sur place : visible sans descendre -- */}
+        {status !== 'past' ? <WhatToDo key={`todo-${me.id}`} ctx={context} /> : null}
         <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, gap: spacing.lg }}>
           <OfflineBanner />
           {/* --- Seulement quand quelqu'un voyage, ou part dans la journée -- */}

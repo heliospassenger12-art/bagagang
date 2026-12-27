@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 
-import { DESTINATION_COUNTRIES, knownDestination } from '@/data/destinations';
+import { ALL_COUNTRIES, knownDestination } from '@/data/destinations';
 import { destinationDefaults, type Destination } from '@/domain/destinations';
 import { isRoadTrip, mainDestination } from '@/domain/roadTrip';
 import { isSkiDestinationKey, isSkiSeason } from '@/domain/skiResorts';
@@ -59,7 +59,7 @@ export function NewTripForm({ initialValues, onClose, autoFocus = false, extra, 
   };
 
   const recognize = (destination: Destination) => {
-    const { timezone, currency } = destinationDefaults(destination, DESTINATION_COUNTRIES);
+    const { timezone, currency } = destinationDefaults(destination, ALL_COUNTRIES);
     patch({ ...(timezone ? { timezone } : {}), ...(currency ? { baseCurrency: currency } : {}) });
   };
 

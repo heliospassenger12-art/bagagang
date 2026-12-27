@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""
+Toutes les villes que l'app reconnaît pendant la saisie, hors réseau de tiers : public/villes/<deux lettres>.json + src/data/townCountries.ts.
+Sources : communes de France (découpage administratif d'Etalab, Licence Ouverte ; INSEE), villes de plus de 1 000 habitants (GeoNames, CC BY 4.0),
+points des communes et noms français (Wikidata, CC0). Fuseaux : bibliothèque tz-lookup, relevés par fuseaux.js.
+    VILLES_CACHE=… python3 -Iu docs/villes/villes.py
+Attend dans le dossier de travail : communes.json, departements.json, geonames.json, fuseaux.json, pays.json (voir README.md).
+"""
+import importlib.util
+import json
+import math
+import re
+import shutil
+import unicodedata
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+spec = importlib.util.spec_from_file_location('lieux', HERE / 'lieux.py')
+lieux = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(lieux)
+CACHE, ask, short = lieux.CACHE, lieux.ask, lieux.short
+read = lambda name: json.loads((CACHE / name).read_text(encoding='utf-8'))
+# Départements d'outre-mer : code du pays chez GeoNames, et fuseau.
+OUTRE_MER = {'971': ('GP', 'America/Guadeloupe'), '972': ('MQ', 'America/Martinique'), '973': ('GF', 'America/Cayenne'), '974': ('RE', 'Indian/Reunion'), '976': ('YT', 'Indian/Mayotte')}
+ARTICLE = re.compile(r'^(le|la|les|l|los|las|el|the) ')
+
+
+def norm(text):
+    """La même règle que `normalizeDestination` (src/domain/destinations.ts)."""
+    text = ''.join(c for c in unicodedata.normalize('NFD', text) if not '\u0300' <= c <= '\u036f').lower()
+    return re.sub(r'\s+', ' ', re.sub(r"[’'`\-_.()]", ' ', text)).strip()
+
+
+def shard(name):
+    """Les deux premières lettres ou chiffres ; un caractère que l'on ne sait pas mettre dans une adresse devient « _ »."""
+    return ''.join(c if re.match('[a-z0-9]', c) else '_' for c in norm(name)[:2])
+
+
+def km(a, b):
+    return math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 111 * math.cos(math.radians(a[0])))
+
+
+def france():
+    points = {}
+    for r in ask('SELECT ?c ?p ?n WHERE { ?i wdt:P374 ?c ; wdt:P625 ?p ; wikibase:sitelinks ?n }'):
+        if r['p'].startswith('Point('):
+            lon, lat = map(float, r['p'][6:-1].split())
+            if r['c'] not in points or int(r['n']) > points[r['c']][2]:
+                points[r['c']] = (lat, lon, int(r['n']))
+    names = {d['code']: d['nom'] for d in read('departements.json')}
+    out, missing = [], []
+    for c in read('communes.json'):
+        if c['type'] != 'commune-actuelle':
+            continue
+        point = points.get(c['code'])
+        if not point:
+            missing.append(c['nom'])
+            continue
+        out.append({'name': c['nom'], 'c': 'FR', 'r': names.get(c['departement'], ''), 'lat': point[0], 'lon': point[1], 'pop': c.get('population', 0), 'code': c['code'], 'zone': OUTRE_MER.get(c['departement'], ('', ''))[1], 'alias': []})
+    print(len(out), 'communes de France,', len(missing), 'sans point :', missing[:12], flush=True)
+    return out
+
+
+def world():
+    rows = [r for r in read('geonames.json') if r[2] != 'FR' and r[2] not in {code for code, _ in OUTRE_MER.values()} and r[7] != 'PPLX']
+    big = [r for r in rows if r[4] >= 8000 or r[7].startswith('PPLA') or r[7] == 'PPLC']
+    labels = {}
+    def names(chunk):
+        return ask("""SELECT ?g ?p ?fr ?en ?own ?n WHERE { VALUES ?g { %s } ?i wdt:P1566 ?g ; wdt:P625 ?p ; wikibase:sitelinks ?n .
+          OPTIONAL { ?i rdfs:label ?fr . FILTER(LANG(?fr) = "fr") } OPTIONAL { ?i rdfs:label ?en . FILTER(LANG(?en) = "en") } OPTIONAL { ?i wdt:P1705 ?own } }""" % ' '.join(f'"{r[0]}"' for r in chunk)) or []
+    chunks = [big[i:i + 300] for i in range(0, len(big), 300)]
+    with ThreadPoolExecutor(2) as pool:
+        for number, found in enumerate(pool.map(names, chunks), 1):
+            for r in found:
+                labels.setdefault(int(r['g']), []).append(r)
+            if number % 25 == 0:
+                print(number, '/', len(chunks), 'noms français', flush=True)
+    states = read('etats.json') if (CACHE / 'etats.json').exists() else {}
+    out = []
+    for gid, name, country, admin, pop, lat, lon, _ in rows:
+        french, alias = None, set()
+        for r in labels.get(gid, []):
+            if not r['p'].startswith('Point('):
+                continue
+            plon, plat = map(float, r['p'][6:-1].split())
+            if km((lat, lon), (plat, plon)) > 40:
+                continue
+            clean = lambda text: re.sub(r'\s*\(.*\)$', '', text or '')
+            french = french or clean(r.get('fr'))
+            alias |= {clean(r.get('en')), clean(r.get('own'))}
+        # Un nom français écrit dans un autre alphabet, ou très long, n'aide personne.
+        shown = french if french and len(french) <= 40 and re.search('[A-Za-z]', french) else name
+        alias |= {name}
+        out.append({'name': shown, 'c': country, 'r': states.get(f'{country}-{admin}', ''), 'lat': lat, 'lon': lon, 'pop': pop, 'code': gid,
+                    'alias': sorted({a for a in alias if a and len(a) <= 40 and norm(a) != norm(shown) and re.search('[A-Za-z]', a)})[:3]})
+    print(len(out), 'villes hors de France', flush=True)
+    return out
+
+
+def main():
+    zones = read('fuseaux.json')
+    countries = read('pays.json')
+    towns = france() + [t for t in world() if t['c'] in countries]
+    # Le texte gardé dans le voyage doit désigner UNE ville : la plus peuplée garde son nom seul, les autres le complètent.
+    same = defaultdict(list)
+    for t in towns:
+        same[norm(t['name'])].append(t)
+    kept, dropped = [], 0
+    for group in same.values():
+        group.sort(key=lambda t: (-t['pop'], t['c'], t['r'], str(t['code'])))
+        seen = set()
+        for index, t in enumerate(group):
+            text = t['name'] if index == 0 else f"{t['name']} ({t['r'] or countries[t['c']][0]})"
+            if norm(text) in seen:
+                dropped += 1
+                continue
+            seen.add(norm(text))
+            t['text'] = text
+            kept.append(t)
+    files = defaultdict(list)
+    for t in kept:
+        zone = t.get('zone') or (zones.get(str(t['code'])) if t['c'] != 'FR' else None) or countries[t['c']][1]
+        row = [t['text'], t['c'], t['r'], round(t['lat'], 3), round(t['lon'], 3), t['pop'], '' if zone == countries[t['c']][1] else zone, *t['alias']]
+        for key in {shard(name) for name in [t['text'], *t['alias']] for name in (name, ARTICLE.sub('', norm(name)))}:
+            files[key].append(row)
+    out = ROOT / 'public' / 'villes'
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    dump = lambda value: json.dumps(value, ensure_ascii=False, separators=(',', ':'))
+    sizes = []
+    for key, rows in files.items():
+        rows.sort(key=lambda r: (-r[5], r[0]))
+        text = dump(rows)
+        sizes.append((len(text.encode()), key))
+        (out / f'{key}.json').write_text(text, encoding='utf-8')
+    (ROOT / 'src/data/townCountries.ts').write_text(
+        '// GÉNÉRÉ par docs/villes/villes.py : ne pas modifier à la main. Nom français, fuseau le plus courant et monnaie de chaque pays.\n'
+        '// prettier-ignore\nexport const TOWN_COUNTRIES: Readonly<Record<string, readonly [name: string, timezone: string, currency: string]>> = {\n'
+        + ''.join(f'  {code}: {dump(value)},\n' for code, value in sorted(countries.items())) + '};\n', encoding='utf-8')
+    (CACHE / 'villes.json').write_text(dump([[t['text'], t['c'], t['lat'], t['lon'], t['pop']] for t in kept]), encoding='utf-8')
+    print(len(kept), 'villes,', dropped, 'homonymes sans rien pour les distinguer,', len(files), 'fichiers,', sum(s for s, _ in sizes) // 1000, 'ko, les plus gros', sorted(sizes)[-4:], flush=True)
+
+
+if __name__ == '__main__':
+    main()

@@ -69,7 +69,7 @@ export function countriesNear(point: GeoPoint, centers: Readonly<Record<string, 
 
 const SIGHTS: readonly InterestTheme[] = ['nature', 'viewpoints', 'photo'];
 const HERITAGE: readonly InterestTheme[] = ['monuments', 'history'];
-const KINDS: Partial<Record<TopKind, readonly [PlaceKind, readonly InterestTheme[]]>> = {
+export const TOP_AS_PLACE: Partial<Record<TopKind, readonly [PlaceKind, readonly InterestTheme[]]>> = {
   nationalpark: ['park', SIGHTS],
   waterfall: ['viewpoint', SIGHTS],
   volcano: ['viewpoint', SIGHTS],
@@ -100,7 +100,7 @@ const KINDS: Partial<Record<TopKind, readonly [PlaceKind, readonly InterestTheme
 };
 
 /** Notoriété → étoiles : mêmes seuils que la sélection des villes (`stars_of` de docs/destinations/gen.py). */
-const starsOf = (fame: number): 2 | 3 | 4 | 5 => (fame >= 90 ? 5 : fame >= 55 ? 4 : fame >= 30 ? 3 : 2);
+export const starsOf = (fame: number): 2 | 3 | 4 | 5 => (fame >= 90 ? 5 : fame >= 55 ? 4 : fame >= 30 ? 3 : 2);
 
 export interface AroundPlace {
   place: Place;
@@ -112,7 +112,7 @@ export const AROUND_ID = 'top-';
 
 export function aroundPlace(row: AroundRow): AroundPlace | null {
   const [topKind, id, name, town, where, latitude, longitude, fame, photo] = row;
-  const known = KINDS[topKind];
+  const known = TOP_AS_PLACE[topKind];
   if (!known) return null;
   return {
     areas: where.split('|'),
@@ -131,6 +131,7 @@ export function aroundPlace(row: AroundRow): AroundPlace | null {
       description: '',
       address: town,
       escaleStars: starsOf(fame),
+      fame,
       bookingAdvised: false,
       source: 'catalog',
       wikidata: id,
@@ -140,7 +141,10 @@ export function aroundPlace(row: AroundRow): AroundPlace | null {
   };
 }
 
-/** Les lieux d'une région ou d'un pays, sinon ceux à moins de `AROUND_KM` du point ; et jusqu'où ils vont (km). */
+/**
+ * Les lieux d'une région ou d'un pays, sinon ceux à moins de `AROUND_KM` du point ; et jusqu'où ils vont (km). Autour d'une ville, une
+ * AUTRE ville n'est pas une activité : Genève n'est pas « à ne pas manquer à Annecy ».
+ */
 export function placesAround(all: readonly AroundPlace[], area: AroundArea | null, center: GeoPoint): { places: Place[]; reachKm: number } {
   const ids = new Set<string>();
   const places: Place[] = [];
@@ -148,7 +152,7 @@ export function placesAround(all: readonly AroundPlace[], area: AroundArea | nul
   for (const { place, areas } of all) {
     const km = haversineMeters(center, place) / 1000;
     const inside = area ? areas.some((key) => key === area.key || (area.key.length === 2 && key.startsWith(area.key))) : km <= AROUND_KM;
-    if (!inside || ids.has(place.id)) continue;
+    if (!inside || ids.has(place.id) || (!area && place.topKind === 'city')) continue;
     ids.add(place.id);
     places.push(place);
     far = Math.max(far, Math.ceil(km));

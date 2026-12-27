@@ -1,12 +1,14 @@
 /** Libellés, icônes et adresses de « Découvrir » (le domaine reste sans texte d'interface). */
 import { catalogPlace } from '@/data/catalog';
 import type { PlaceKind, Place, PriceLevel } from '@/domain/places';
+import type { ShelfKey } from '@/domain/shelves';
 import type { EventTaste } from '@/domain/themeGroups';
 import type { ID, InterestTheme } from '@/domain/types';
 import type { TopKind } from '@/domain/tops';
 import { worshipKindOf } from '@/domain/worship';
 import { t, type TKey } from '@/i18n';
 import { findAroundPlace } from '@/services/aroundPlaces';
+import { findSight } from '@/services/sights';
 import { useOsmCache } from '@/services/discoverOsm';
 import { tripCatalogPlace } from '@/services/tripCatalog';
 import type { IconName, Tone } from '@/ui';
@@ -198,6 +200,26 @@ export function agendaPath(tripId: ID): string {
   return `/trip/${tripId}/discover?panel=agenda-${Date.now()}`;
 }
 
+/** Explorer ouvert sur un rayon (« Bien manger ») ; même numéro changeant. */
+export function shelfPath(tripId: ID, shelf: ShelfKey): string {
+  return `/trip/${tripId}/discover?panel=rayon-${shelf}-${Date.now()}`;
+}
+
+export const SHELF_LOOKS: Readonly<Record<ShelfKey, { icon: IconName; tone: Tone }>> = {
+  see: { icon: 'star', tone: 'accent' },
+  nature: { icon: 'leaf', tone: 'success' },
+  eat: { icon: 'restaurant', tone: 'warning' },
+  thrills: { icon: 'flash', tone: 'accent' },
+  family: { icon: 'balloon', tone: 'primary' },
+  culture: { icon: 'business', tone: 'warning' },
+  snow: { icon: 'snow', tone: 'primary' },
+  evening: { icon: 'wine', tone: 'accent' },
+  relax: { icon: 'flower', tone: 'success' },
+  shops: { icon: 'bag-handle', tone: 'primary' },
+};
+
+export const shelfLabel = (shelf: ShelfKey): string => t(`discover.shelves.${shelf}` as TKey);
+
 /** « Proposition de séjour » : la suite quand l'app connaît peu d'idées ici. */
 export function programPath(tripId: ID): string {
   return `/trip/${tripId}/wishes/organize`;
@@ -230,7 +252,7 @@ export function groupPath(tripId: ID): string {
 export function findPlace(id: string): Place | undefined {
   const fromCatalog = catalogPlace(id);
   if (fromCatalog) return fromCatalog;
-  const fromAround = findAroundPlace(id);
+  const fromAround = findAroundPlace(id) ?? findSight(id);
   if (fromAround) return fromAround;
   const fromStay = tripCatalogPlace(id);
   if (fromStay) return fromStay;

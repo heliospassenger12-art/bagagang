@@ -316,11 +316,19 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   de l'adresse ; c'est `TripIdProvider`, posé dans les mises en page `src/app/trip/[tripId]/`, qui le lui transmet.
 
 - **Explorer, en quatre volets** (`DiscoverScreen` ; « Activités » / « Découvrir » dans ce document = cet onglet) :
-  « Idées » (les lieux, photo EN GRAND dans `PlaceCard`, petite vignette sans photo ou en `compact` ; au-dessus, UNE SEULE
+  « Idées » : par défaut des RAYONS (`PlaceShelf`, `src/domain/shelves.ts` : « À ne pas manquer », « Nature et vues », « Bien manger »…,
+  dix photos à faire défiler et « Tout voir »), jamais une longue liste ; un rayon ou un thème ouvert donne la liste (les lieux, photo EN GRAND dans `PlaceCard`, petite vignette sans photo ou en `compact` ; au-dessus, UNE SEULE
   rangée de pastilles, `IdeasActions` : « Ça vous tente ? », le thème choisi (`ThemeFilterSheet`, rangé par catégories),
   « Filtres » et « À une journée », tout en feuilles : rien d'autre avant les suggestions ; liste / carte par l'icône en haut), « Agenda » (nombre sur l'onglet ; rendez-vous éphémères, matchs, recherches du moment),
   « Pratique » (station de ski, « Sur place », transports, catalogue du séjour en détail), « Envies » (les miennes,
   celles du groupe, l'accord). Un ajout va dans UN volet, jamais dans tous.
+
+- **« Que faire à Annecy ? »** (28/12, `WhatToDo`) : juste sous la couverture du voyage, avant « Préparer le voyage », des raccourcis vers les
+  rayons qui ont vraiment des lieux ici (`shelfPath`). Les activités doivent se voir SANS descendre ni chercher.
+- **Toutes les villes** (28/12, `docs/villes/README.md`) : `public/villes/` (toutes les communes de France, villes du monde de plus de 1 000
+  habitants ; `src/domain/towns.ts`, `src/services/towns.ts`, retenues dans `src/data/townBook.ts` pour que `knownDestination` les trouve) et
+  `public/lieux/` (lieux connus avec photo, `src/domain/sights.ts`, `useAround`). GÉNÉRÉS : ne pas les éditer. Autour d'une ville on montre
+  30 km, et une AUTRE ville n'est jamais une activité (Genève n'est pas « à ne pas manquer » à Annecy).
 
 - **« Ça vous tente ? »** (`SwipeScreen`, `/trip/<id>/discover/swipe`, `src/domain/swipe.ts`) : les idées une par une, en
   grand (paquet de 20 lieux, ceux avec photo d'abord, tiré à l'ouverture ; petite ville : complété par le catalogue du séjour

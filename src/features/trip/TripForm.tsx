@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
-import { DESTINATION_COUNTRIES } from '@/data/destinations';
+import { ALL_COUNTRIES } from '@/data/destinations';
 import { COMMON_TIMEZONES, deviceTimeZone, timeZoneLabel } from '@/domain/dates';
 import { destinationDefaults } from '@/domain/destinations';
 import { CURRENCY_CODES, getCurrency } from '@/domain/money';
@@ -257,7 +257,7 @@ export function TripForm({
           }}
           // Ville reconnue : fuseau et devise réglés d'office (on peut les changer dans « Plus d'options »).
           onRecognized={(destination) => {
-            const { timezone, currency } = destinationDefaults(destination, DESTINATION_COUNTRIES);
+            const { timezone, currency } = destinationDefaults(destination, ALL_COUNTRIES);
             patch({
               ...(timezone ? { timezone } : {}),
               ...(currency && !currencyLocked ? { baseCurrency: currency } : {}),

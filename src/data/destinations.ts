@@ -10,6 +10,8 @@
 import { findDestination, type Destination, type DestinationCountry } from '@/domain/destinations';
 
 import { skiDestinations } from './ski';
+import { townInBook } from './townBook';
+import { TOWN_COUNTRIES } from './townCountries';
 
 export const DESTINATION_COUNTRIES: Readonly<Record<string, DestinationCountry>> = {
   FR: { name: 'France', timezone: 'Europe/Paris', currency: 'EUR' },
@@ -248,11 +250,17 @@ export const DESTINATIONS: readonly Destination[] = [
   city('tuscany', 'Toscane', 'IT', ['toscana', 'tuscany']),
 ];
 
+/** Tous les pays du monde (nom, fuseau, monnaie) : ceux d'au-dessus, puis ceux de toutes les villes (`docs/villes/`). */
+export const ALL_COUNTRIES: Readonly<Record<string, DestinationCountry>> = {
+  ...Object.fromEntries(Object.entries(TOWN_COUNTRIES).map(([code, [name, timezone, currency]]) => [code, { name, timezone, ...(currency ? { currency } : null) }])),
+  ...DESTINATION_COUNTRIES,
+};
+
 /**
  * La destination d'un voyage écrite EN ENTIER : une ville connue, sinon une station de ski
- * (`src/data/ski/`). Sert à retrouver son pays (fuseau, devise, papiers d'entrée, valise).
+ * (`src/data/ski/`), sinon une ville déjà lue (`townBook.ts`). Sert à retrouver son pays (fuseau, devise, papiers d'entrée, valise).
  * Jamais pour chercher un nom au milieu d'un texte : des stations portent des noms très courts.
  */
 export function knownDestination(text: string): Destination | null {
-  return findDestination(text, DESTINATIONS) ?? findDestination(text, skiDestinations());
+  return findDestination(text, DESTINATIONS) ?? findDestination(text, skiDestinations()) ?? townInBook(text);
 }

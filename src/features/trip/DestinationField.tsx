@@ -1,20 +1,23 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AIRPORTS } from '@/data/airports';
 import { catalogCityFor } from '@/data/catalog';
 import { destinationArt } from '@/data/destinationArt';
-import { DESTINATIONS, DESTINATION_COUNTRIES, knownDestination } from '@/data/destinations';
+import { DESTINATIONS, ALL_COUNTRIES, knownDestination } from '@/data/destinations';
 import { skiResorts } from '@/data/ski';
 import { TRANSPORT_CITIES } from '@/data/transport';
 import { cityTransitFor } from '@/data/transport/generic';
 import { airportInText } from '@/domain/airportAccess';
-import { destinationLabel, searchDestinations, type Destination } from '@/domain/destinations';
+import { destinationLabel, normalizeDestination, searchDestinations, type Destination } from '@/domain/destinations';
 import { isSkiDestinationKey, searchSkiResorts, skiResortAsDestination } from '@/domain/skiResorts';
 import { thumbUrl } from '@/domain/placePhotos';
 import { cityFromText } from '@/domain/transport';
 import { t } from '@/i18n';
+import { rememberTown, useTownBook } from '@/data/townBook';
+import type { Town } from '@/domain/towns';
 import { catalogPhoto } from '@/services/placePhotos';
+import { useTownSearch } from '@/services/towns';
 import { Icon, IconButton, PressableScale, RemoteImage, Text, TextField, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
 
@@ -37,12 +40,17 @@ export interface DestinationFieldProps {
   hero?: boolean;
 }
 
-/** Propositions : les villes connues, puis les stations de ski (les plus connues d'abord). */
-function suggest(text: string): Destination[] {
-  if (knownDestination(text)) return [];
+/** Propositions : les villes que l'app connaît le mieux, les stations de ski, puis toutes les autres villes. */
+const SHOWN = 6;
+function suggest(text: string, towns: readonly Town[]): Destination[] {
+  // Écrite en entier : il ne reste que ses homonymes (« Saint-Denis »).
+  if (knownDestination(text)) return towns.slice(0, 3);
   const cities = searchDestinations(text, DESTINATIONS, 4);
-  const resorts = searchSkiResorts(text, skiResorts(), 6 - cities.length).map(skiResortAsDestination);
-  return [...cities, ...resorts];
+  const resorts = searchSkiResorts(text, skiResorts(), 2).map(skiResortAsDestination);
+  const names = new Set([...cities, ...resorts].map((one) => normalizeDestination(one.name)));
+  const others = towns.filter((town) => !names.has(normalizeDestination(town.name)));
+  // Une grande ville passe avant une petite station au nom voisin.
+  return [...cities, ...others.slice(0, SHOWN - cities.length - resorts.length), ...resorts];
 }
 
 /** Ce que l'app a déjà de prêt pour cette ville (transports, aéroport, activités). */
@@ -73,8 +81,21 @@ export function DestinationField({
   hero = false,
 }: DestinationFieldProps) {
   const { colors, spacing, radius, shadow, typography } = useTheme();
-  const recognized = useMemo(() => knownDestination(value), [value]);
-  const suggestions = useMemo(() => suggest(value), [value]);
+  const { exact, suggestions: towns } = useTownSearch(value);
+  // Le livre des villes grandit après la saisie : on relit quand il change.
+  const book = useTownBook((state) => state.byName);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const recognized = useMemo(() => knownDestination(value), [value, book]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const suggestions = useMemo(() => suggest(value, towns), [value, towns, book]);
+  // Ville écrite en entier sans toucher la liste : reconnue dès que son fichier est lu.
+  const typed = exact && recognized === null ? exact : null;
+  useEffect(() => {
+    if (!typed) return;
+    rememberTown(value, typed);
+    onRecognized(typed);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [typed]);
   const ski = recognized !== null && isSkiDestinationKey(recognized.key);
   const ready = useMemo(() => {
     if (!recognized) return [];
@@ -136,12 +157,13 @@ export function DestinationField({
             <PressableScale
               key={destination.key}
               onPress={() => {
+                if ('point' in destination) rememberTown(destination.name, destination as Town);
                 onChangeText(destination.name);
                 onRecognized(destination);
               }}
               haptic="selection"
               accessibilityRole="button"
-              accessibilityLabel={[destinationLabel(destination, DESTINATION_COUNTRIES), isSkiDestinationKey(destination.key) ? t('trip.form.destinationReady.ski') : null]
+              accessibilityLabel={[destinationLabel(destination, ALL_COUNTRIES), isSkiDestinationKey(destination.key) ? t('trip.form.destinationReady.ski') : null]
                 .filter(Boolean)
                 .join(', ')}
               testID={`destination-${destination.key}`}
@@ -155,7 +177,7 @@ export function DestinationField({
                 {destination.name}
               </Text>
               <Text variant="footnote" tone="secondary" numberOfLines={1} style={styles.flexShrink}>
-                {[DESTINATION_COUNTRIES[destination.country]?.name, isSkiDestinationKey(destination.key) ? t('trip.form.destinationReady.ski') : null]
+                {[regionOf(destination), ALL_COUNTRIES[destination.country]?.name, isSkiDestinationKey(destination.key) ? t('trip.form.destinationReady.ski') : null]
                   .filter(Boolean)
                   .join(' · ')}
               </Text>
@@ -171,19 +193,25 @@ export function DestinationField({
           accessibilityLiveRegion="polite"
           accessibilityLabel={[
             t(ski ? 'trip.form.destinationRecognizedSki' : 'trip.form.destinationRecognized', {
-              place: destinationLabel(recognized, DESTINATION_COUNTRIES),
+              place: destinationLabel(recognized, ALL_COUNTRIES),
             }),
             ...ready,
           ].join(', ')}
           testID="destination-recognized">
           <Icon name={ski ? 'snow' : 'checkmark-circle'} size={16} {...(hero ? { color: brand.colors.soleil } : { tone: 'success' as const })} />
           <Text variant="footnote" tone="secondary" style={[styles.flexShrink, hero ? { color: brand.colors.sable } : null]}>
-            {[destinationLabel(recognized, DESTINATION_COUNTRIES), ...ready].join(' · ')}
+            {[destinationLabel(recognized, ALL_COUNTRIES), ...ready].join(' · ')}
           </Text>
         </View>
       ) : null}
     </View>
   );
+}
+
+/** « Haute-Savoie », sauf quand le nom le dit déjà (« Saint-Denis (La Réunion) »). */
+function regionOf(destination: Destination): string | null {
+  const region = (destination as Partial<Town>).region;
+  return region && !destination.name.includes(`(${region})`) ? region : null;
 }
 
 /** Vignette d'une proposition : photo de la station de ski, dessin BagaGang de la ville, sinon une icône. */

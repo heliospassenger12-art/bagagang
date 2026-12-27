@@ -20,6 +20,7 @@ import { knownStopPoint } from '@/features/roadtrip/routePoints';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 
 import { useAround } from './useAround';
+import { withStayPlaces } from './useShelves';
 
 export interface PlacedStep {
   event: PlanEvent;
@@ -48,7 +49,8 @@ export function useDiscoverData(ctx: TripContext) {
     const rows = withProfileThemes(storedRows, tripId, me.id, profile, profile?.updatedAt ?? trip.createdAt);
     const city = catalogCityFor(focus);
     // Hors catalogue (Laponie, Islande…) : les lieux les plus connus de la région, jamais un écran vide.
-    const places = city ? catalogPlacesOf(city.key) : (around?.places ?? []);
+    // Une ville du catalogue qui a peu de lieux est complétée par ceux des environs.
+    const places = city ? withStayPlaces(catalogPlacesOf(city.key), around?.places ?? []) : (around?.places ?? []);
     const reachKm = city ? null : (around?.reachKm ?? null);
     const profiles = profilesForViewer(rows, trip, me.id);
     const agreement = groupAgreement(rows, trip, me.id);

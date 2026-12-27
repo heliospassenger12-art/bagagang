@@ -5,6 +5,7 @@
 import type { GeoPoint } from '@/domain/itinerary';
 
 import { knownDestination } from './destinations';
+import { townInBook } from './townBook';
 
 const POINTS: Readonly<Record<string, readonly [latitude: number, longitude: number]>> = {
   toulon: [43.12, 5.93],
@@ -47,5 +48,5 @@ const POINTS: Readonly<Record<string, readonly [latitude: number, longitude: num
 
 export function townPoint(name: string): GeoPoint | null {
   const point = POINTS[knownDestination(name)?.key ?? ''];
-  return point ? { latitude: point[0], longitude: point[1] } : null;
+  return point ? { latitude: point[0], longitude: point[1] } : (townInBook(name)?.point ?? null);
 }

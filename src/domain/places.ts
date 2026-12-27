@@ -120,6 +120,8 @@ export interface Place extends GeoPoint {
   capacity?: number | null;
   /** Coup de cœur Escale (sélection éditoriale), `null` pour OpenStreetMap. */
   escaleStars: 1 | 2 | 3 | 4 | 5 | null;
+  /** Nombre d'articles Wikipédia (ou Wikimedia) sur le lieu, quand on l'a relevé : départage deux lieux. */
+  fame?: number;
   /** Réservation conseillée. */
   bookingAdvised: boolean;
   source: PlaceSource;
@@ -262,7 +264,8 @@ export function scorePlace(
   const matchPart = people.length > 0 ? likedBy.length / people.length : 0.5;
   // Un lieu d'OpenStreetMap n'a pas de note : il passe APRÈS tout lieu noté à distance comparable (une statue sans nom
   // au pied du centre ne doit pas devancer un lieu célèbre à dix minutes). 5 étoiles = 1 ; 1 étoile = 0,35 ; sans note = 0,15.
-  const starPart = place.escaleStars ? 0.35 + (0.65 * (place.escaleStars - 1)) / 4 : 0.15;
+  // Notoriété relevée : plus fine que les étoiles (le château d'une petite ville a peu d'articles, mais plus que ses voisins).
+  const starPart = place.fame !== undefined ? 0.35 + 0.65 * Math.min(1, Math.log2(1 + place.fame) / 6.5) : place.escaleStars ? 0.35 + (0.65 * (place.escaleStars - 1)) / 4 : 0.15;
   const distancePart = distanceMeters === null ? 0.5 : Math.max(0, 1 - distanceMeters / (radiusKm * 1000));
   const score = Math.round(55 * matchPart + 25 * starPart + 10 * distancePart + (wishedBy.length > 0 ? 10 : 0) + (mustBy.length > 0 ? 5 : 0));
   return { score: Math.min(100, Math.max(0, score)), likedBy, matchedThemes, wishedBy, mustBy, maybeBy };

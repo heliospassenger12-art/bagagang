@@ -274,6 +274,7 @@ export const discover = {
   },
   screen: {
     subtitleCity: '{city} · sélection BagaGang',
+    subtitleAround: '{city} et alentours',
     subtitleNoCity: 'Autour de vos étapes',
     groupCardTitle: 'Nos envies communes',
     groupCardEmpty: 'Personne n’a encore partagé ses goûts.',
@@ -417,6 +418,22 @@ export const discover = {
   mustSee: {
     title: 'À ne pas manquer',
     all: 'Tout voir',
+  },
+  shelves: {
+    question: 'Que faire à {city} ?',
+    questionHere: 'Que faire sur place ?',
+    back: 'Toutes les idées',
+    allA11y: 'Tout voir : {shelf}, {count} lieux',
+    see: 'À ne pas manquer',
+    nature: 'Nature et vues',
+    eat: 'Bien manger',
+    thrills: 'Sensations',
+    family: 'En famille',
+    culture: 'Culture',
+    snow: 'Neige',
+    evening: 'Le soir',
+    relax: 'Se détendre',
+    shops: 'Marchés et boutiques',
   },
   swipe: {
     title: 'Ça vous tente ?',
