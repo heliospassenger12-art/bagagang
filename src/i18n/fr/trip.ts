@@ -330,8 +330,8 @@ export const trip = {
     solo: 'Je pars en solo',
     budgetTitle: 'Quel budget ?',
     finish: 'Lancer le voyage',
-    launched: '{place}, c’est lancé !',
-    launchedRoad: 'Road trip lancé !',
+    launched: '{place}, c’est lancé\u00a0!',
+    launchedRoad: 'Road trip lancé\u00a0!',
     roadTag: 'Road trip',
   },
   /** « Le fil » : les six étapes pour préparer le voyage, et la valise qui se couvre d'autocollants. */

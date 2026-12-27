@@ -472,6 +472,11 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Réglages › « Catalogue du séjour » coupe le téléchargement automatique (`session.catalogAutoOff` ; un bouton
   « Télécharger » reste). Si la place manque, le catalogue cède la sienne, jamais les voyages. Les réponses
   d'Overpass ne se testent pas depuis le cloud (hôte fermé) : tests avec de fausses réponses seulement, à dire.
+- **Destinations préparées d'avance** (27/12) : `public/stay/<centre>.json` (les 7 parties du catalogue) et `public/stay/lignes/<centre>.json`
+  (lignes de « Transports »), avec `src/data/stayPacks.ts` et `transitPacks.ts` : GÉNÉRÉS par `node scripts/stay/preparer.mjs` et
+  `node scripts/stay/lignes.mjs` (code même de l'app, serveur d'OpenStreetMap France, une ville écrite seulement si tout est arrivé).
+  L'app lit d'abord ce fichier (`src/domain/stayPack.ts`) : rien n'est demandé à Overpass, sauf « Mettre à jour », un séjour au ski,
+  un logement à plus de 4 km du centre ou une destination hors liste. À refaire de temps en temps (rien d'automatique).
 - **« Sur place »** (`DailyScreen`, `/trip/<id>/discover/daily`) : supermarchés et épiceries, boulangeries, pharmacies
   dans un rayon de 15 km (`DAILY_RADIUS_KM`, cercles de 2, 5 puis 15 km tant qu'une famille a moins de trois
   adresses), du plus proche au plus loin, depuis le logement placé sinon le centre (c'est écrit). Horaires
@@ -493,6 +498,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   toucher une ligne déroule son plan. Deux demandes : tout sauf les bus (15 km), puis les bus (10 km) ; si les
   bus échouent, le reste est gardé (`busMissing`). Téléchargés aussi tout seuls avec le catalogue du séjour
   (`downloadMissingTransitLines` dans `useStayCatalog`, une fois les lieux arrivés). 5 villes gardées au plus.
+  Une ville hors catalogue a pour centre (0, 0) dans `genericTransportCity` : passer par `useTransportCenters`, jamais `city.center`.
   Pas de trains de grandes lignes, pas de tracé ici (il est dans « Plan des lignes », en 3D), pas de plan officiel (droits d'auteur).
   Serveurs Overpass : trois (`OVERPASS_URLS`). Essai RÉEL du catalogue du séjour le 24/12 depuis le cloud (Lyon, Strasbourg :
   les 7 parties arrivées, ~25 s par ville, par `overpass.openstreetmap.fr` ; les deux autres serveurs ne répondaient pas d'ici).

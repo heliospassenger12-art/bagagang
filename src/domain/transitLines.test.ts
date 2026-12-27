@@ -28,11 +28,13 @@ describe('lignes de métro et de tram (OpenStreetMap)', () => {
   });
 
   it('ne garde jamais une couleur ou un texte abîmés', () => {
-    const [line] = transitLinesFromOverpass({ elements: [rel({ route: 'tram', name: 'Ligne  verte', colour: 'javascript:alert(1)' })] });
+    const [line] = transitLinesFromOverpass({ elements: [rel({ route: 'tram', ref: 'V', name: 'Ligne  verte', colour: 'javascript:alert(1)' })] });
     expect(line).toMatchObject({ name: 'Ligne verte', colour: null, from: '', to: '' });
     expect(transitLineRoute(line!)).toBe('Ligne verte');
     expect(transitLineRoute({ ...line!, from: 'Gare', to: 'Gare' })).toBe('Gare');
     expect(transitLinesFromOverpass(null)).toEqual([]);
+    // Ligne disparue : ni numéro ni arrêt.
+    expect(transitLinesFromOverpass({ elements: [rel({ route: 'tram', name: 'Ancienne ligne' })] })).toEqual([]);
     expect(transitLinesFromOverpass({ elements: 'x' })).toEqual([]);
     expect(sanitizeTransitLines([{ mode: 'train', ref: '1' }, { mode: 'tram', ref: 'x'.repeat(40) }, 3])).toHaveLength(1);
   });

@@ -118,7 +118,8 @@ export function transitLinesFromOverpass(json: unknown): TransitLine[] {
     const byStop = named(/^stop/);
     const stops = byStop.some(Boolean) ? byStop : named(/^platform/);
     const line = sanitizeTransitLine({ mode: tags.route, ref: tags.ref, name: tags.name, from: tags.from, to: tags.to, network: tags.network, colour: tags.colour, stops });
-    if (!line) continue;
+    // Ni numéro ni arrêt : le plus souvent une ligne disparue, gardée sur la carte pour l'histoire. On ne peut pas la prendre.
+    if (!line || (!line.ref && line.stops.length === 0)) continue;
     const key = `${line.mode}|${line.network.toLowerCase()}|${(line.ref || line.name).toLowerCase()}`;
     const known = byKey.get(key);
     if (!known) byKey.set(key, line);
@@ -140,8 +141,9 @@ export function transitLineRoute(line: TransitLine): string {
   return line.name;
 }
 
-/** Clé de rangement : le même centre pour deux voyages dans la même ville. */
+/** Clé de rangement : le même centre pour deux voyages dans la même ville. `null` : pas de vrai point (0, 0 veut dire « inconnu »). */
 export function transitKey(center: GeoPoint): string | null {
+  if (center.latitude === 0 && center.longitude === 0) return null;
   if (!isValidLatitude(center.latitude) || !isValidLongitude(center.longitude)) return null;
   return `${center.latitude.toFixed(2)},${center.longitude.toFixed(2)}`;
 }

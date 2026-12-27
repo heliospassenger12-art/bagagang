@@ -37,7 +37,7 @@ const FIRST = 12;
  * le téléphone (elles se relisent sans réseau). Numéro, terminus et couleur seulement : ni horaires
  * ni prix. Seul le centre de la ville part.
  */
-export function TransitLinesCard({ center, city }: { center: GeoPoint; city: string }) {
+export function TransitLinesCard({ center, city }: { /** `null` : ville pas encore trouvée, ou introuvable. */ center: GeoPoint | null; city: string }) {
   const { colors, spacing } = useTheme();
   const toast = useToast();
   const offline = useIsOffline();
@@ -47,6 +47,7 @@ export function TransitLinesCard({ center, city }: { center: GeoPoint; city: str
   const [mode, setMode] = useState<TransitMode | 'all'>('all');
 
   const download = async () => {
+    if (!center) return;
     setBusy(true);
     const status = await downloadTransitLines(center);
     setBusy(false);
@@ -82,7 +83,7 @@ export function TransitLinesCard({ center, city }: { center: GeoPoint; city: str
               icon="download-outline"
               variant="secondary"
               loading={busy}
-              disabled={offline}
+              disabled={offline || !center}
               onPress={() => void download()}
               testID="transit-lines-download"
             />

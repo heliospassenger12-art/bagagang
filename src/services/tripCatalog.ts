@@ -7,6 +7,9 @@
  * entre deux, et après un échec on attend avant de recommencer. Ce qui est arrivé reste ; le reste
  * est repris à la prochaine ouverture (« Revenez plus tard… »).
  *
+ * Les destinations connues sont préparées d'avance et livrées avec le site (`public/stay/`, voir `scripts/stay/preparer.mjs`) :
+ * pour elles, rien n'est demandé à ce serveur, sauf une mise à jour ou un logement éloigné du centre.
+ *
  * Ce qui part du téléphone : le centre de l'étape (une ville : rien de personnel) et, pour les
  * commerces utiles, le point du logement ARRONDI à ~1 km. Rien d'autre, rien sur la personne.
  * Aucune fonction de ce fichier ne lève d'erreur.
@@ -17,7 +20,9 @@ import { create } from 'zustand';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 
 import { session } from '@/data/session';
+import { STAY_PACKS } from '@/data/stayPacks';
 import { mergePlaces, overpassBlocksQuery, type Place } from '@/domain/places';
+import { packKeyFor, packPlaces, readStayPack, type StayPack } from '@/domain/stayPack';
 import {
   catalogBlocks,
   catalogKey,
@@ -35,6 +40,7 @@ import {
 } from '@/domain/tripCatalog';
 
 import { askOverpass, defaultOsmFetcher, type Fetcher } from './discoverOsm';
+import { readOpen, siteFile } from './openFiles';
 
 const STORAGE_KEY = 'escale.trip-catalog.v1';
 /** Le serveur a 25 s pour répondre (écrit dans la demande) : on attend un peu plus avant d'abandonner. */
@@ -160,6 +166,9 @@ let failures = 0;
 let retryAt = 0;
 
 const sleep = (ms: number) => (ms > 0 ? new Promise<void>((resolve) => setTimeout(resolve, ms)) : Promise.resolve());
+/** Fichiers déjà lus pendant ce téléchargement (les sept parties d'une étape sont dans le même). `null` : illisible. */
+const packs = new Map<string, StayPack | null>();
+const PACK_MS = 20_000;
 const taskId = (task: CatalogTask) => `${task.job}|${task.key}`;
 
 interface TaskResult {
@@ -168,6 +177,21 @@ interface TaskResult {
   /** Le premier cercle a répondu, pas le suivant. */
   partial: boolean;
   failure: 'offline' | 'error' | null;
+}
+
+/** Fichier préparé d'avance pour ces lieux, livré avec le site : rien n'est demandé à OpenStreetMap. `null` : pas de fichier. */
+async function fromPack(task: CatalogTask): Promise<{ places: Place[]; at: string } | null> {
+  const key = packKeyFor(task, STAY_PACKS);
+  const url = key && siteFile(`stay/${key}.json`);
+  if (!key || !url) return null;
+  let pack = packs.get(key);
+  if (pack === undefined) {
+    pack = await readOpen(url, PACK_MS, 'default', async (response) => readStayPack(key, await response.json()));
+    packs.set(key, pack);
+  }
+  if (!pack) return null;
+  const places = packPlaces(pack, task);
+  return places && { places, at: pack.at };
 }
 
 /** Une partie : une ou plusieurs demandes (cercles de plus en plus larges tant qu'il en manque). */
@@ -186,8 +210,7 @@ async function runTask(task: CatalogTask, fetcher: Fetcher, pauseMs: number): Pr
   }
 }
 
-function save(task: CatalogTask, places: readonly Place[], partial: boolean, keep: ReadonlySet<string>, nowMs: number): void {
-  const nowISO = new Date(nowMs).toISOString();
+function save(task: CatalogTask, places: readonly Place[], partial: boolean, keep: ReadonlySet<string>, nowISO: string): void {
   useTripCatalogStore.setState((store) => {
     const existing = task.job === 'daily' ? store.catalog.daily[task.key] : store.catalog.areas[task.key]?.parts[task.job];
     // Un rafraîchissement incomplet ne remplace pas une version complète.
@@ -225,6 +248,7 @@ export async function downloadTripCatalog(targets: readonly CatalogTarget[], opt
   const done = new Set<string>();
   let status: CatalogRunStatus = 'idle';
   let failed = 0;
+  let asked = false;
   try {
     await whenHydrated();
     // Ces étapes servent : elles seront oubliées en dernier si la place vient à manquer.
@@ -237,9 +261,16 @@ export async function downloadTripCatalog(targets: readonly CatalogTarget[], opt
       if (!task) break;
       done.add(taskId(task));
       useCatalogRun.setState({ status: 'running' });
-      if (step > 0) await sleep(pauseMs);
+      // Ce qui MANQUE vient du fichier préparé s'il existe ; une mise à jour demande toujours à OpenStreetMap.
+      const ready = task.refresh ? null : await fromPack(task);
+      if (ready) {
+        save(task, ready.places, false, keysOf(current.targets), ready.at);
+        continue;
+      }
+      if (asked) await sleep(pauseMs);
+      asked = true;
       const result = await runTask(task, fetcher, pauseMs);
-      if (result.places) save(task, result.places, result.partial, keysOf(current.targets), now());
+      if (result.places) save(task, result.places, result.partial, keysOf(current.targets), new Date(now()).toISOString());
       if (result.failure) {
         // Un rafraîchissement raté ne manque à personne : la version d'avant est toujours là.
         if (!task.refresh) status = result.failure;
@@ -263,6 +294,7 @@ export async function downloadTripCatalog(targets: readonly CatalogTarget[], opt
   } finally {
     running = false;
     request = null;
+    packs.clear();
     useCatalogRun.setState({ status });
   }
   return status;

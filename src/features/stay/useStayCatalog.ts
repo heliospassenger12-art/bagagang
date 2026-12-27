@@ -24,7 +24,7 @@ import {
   type CatalogTarget,
   type DailySpot,
 } from '@/domain/tripCatalog';
-import { useRoutePoints } from '@/features/roadtrip/routePoints';
+import { useRoutePoints, useTransportCenters } from '@/features/roadtrip/routePoints';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 import { useIsOffline } from '@/services/network';
 import { downloadMissingTransitLines } from '@/services/transitLines';
@@ -144,10 +144,11 @@ export function useStayCatalog(ctx: TripContext, options: { auto?: boolean } = {
 
   // Les plans des réseaux (métro, tram, bus, bateau…) font partie du catalogue : ils partent une fois
   // les lieux arrivés, pour ne pas charger deux fois le serveur. Seul le centre de la VILLE est envoyé.
-  const transitCenters = useMemo(
-    () => (wantsTransportIdeas(trip) ? tripTransportCities(trip.destination, events.filter((event) => canView(event, me.id, trip)), TRANSPORT_CITIES, genericTransportCity).map((city) => city.center) : []),
+  const transitCities = useMemo(
+    () => (wantsTransportIdeas(trip) ? tripTransportCities(trip.destination, events.filter((event) => canView(event, me.id, trip)), TRANSPORT_CITIES, genericTransportCity) : []),
     [trip, events, me.id],
   );
+  const transitCenters = useTransportCenters(transitCities).filter((center) => center !== null);
   const transitKeys = transitCenters.map((center) => catalogKey(center)).join(';');
   const latestTransit = useRef(transitCenters);
   useEffect(() => {

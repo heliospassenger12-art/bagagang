@@ -25,6 +25,7 @@ import {
 } from '@/domain/transport';
 import { LiveCard } from '@/features/live/LiveCard';
 import { PlanCard } from '@/features/live/PlanCard';
+import { useTransportCenters } from '@/features/roadtrip/routePoints';
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
@@ -85,6 +86,7 @@ export default function TransportScreen() {
     [trip, visible],
   );
   const arrivals = useMemo(() => tripArrivals(visible, cities), [visible, cities]);
+  const centers = useTransportCenters(cities);
 
   if (!ctx || !trip) return <TripUnavailable />;
 
@@ -356,7 +358,7 @@ export default function TransportScreen() {
         ) : tab === 'arrival' ? (
           arrivalPanel
         ) : tab === 'lines' ? (
-          <TransitLinesCard key={city.key} center={city.center} city={city.name} />
+          <TransitLinesCard key={city.key} center={centers[cities.indexOf(city)] ?? null} city={city.name} />
         ) : (
           place
         )}

@@ -1,0 +1,10 @@
+/** Ce que `preparer.mjs` et `lignes.mjs` prennent dans l'app : les mêmes demandes, la même lecture, les mêmes centres. */
+export { DESTINATIONS } from '@/data/destinations';
+export { INSPIRATION } from '@/data/inspirationThemes';
+export { knownStopPoint } from '@/features/roadtrip/routePoints';
+export { DAILY_FILTERS, DAILY_GROUPS, mergePlaces, overpassBlocksQuery, placesFromOverpass, dailyGroupOf } from '@/domain/places';
+export { CATALOG_PARTS, catalogBlocks, catalogKey, catalogPoint, encodeCatalogPlace, JOB_MODE } from '@/domain/tripCatalog';
+export { PACK_DAILY_KM } from '@/domain/stayPack';
+export { genericTransportCity, TRANSPORT_CITIES } from '@/data/transport';
+export { tripTransportCities } from '@/domain/transport';
+export { BUS_MODES, BUS_RADIUS_KM, RAIL_MODES, sanitizeTransitLines, TRANSIT_RADIUS_KM, transitKey, transitLinesFromOverpass, transitLinesQuery } from '@/domain/transitLines';

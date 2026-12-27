@@ -23,7 +23,8 @@ export function KineticTitle({ children, size = 32, color, align = 'left', delay
   testID?: string;
 }) {
   const reduced = useReducedMotion();
-  const lines = children.split('\n').map((line) => line.split(' '));
+  // « ! » et « ? » restent collés au mot d'avant : jamais seuls au début d'une ligne.
+  const lines = children.split('\n').map((line) => line.split(/ (?![!?:;»])/));
   const count = lines.reduce((sum, words) => sum + words.length, 0);
   const total = RISE + STEP * (count - 1);
   const clock = useSharedValue(reduced ? total : 0);

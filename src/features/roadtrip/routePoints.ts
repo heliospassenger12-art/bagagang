@@ -7,6 +7,7 @@ import { skiResortFor } from '@/data/ski';
 import { townPoint } from '@/data/townPoints';
 import { normalizeDestination } from '@/domain/destinations';
 import type { GeoPoint } from '@/domain/itinerary';
+import type { TransportCity } from '@/domain/transport';
 import { findPlace } from '@/services/weather';
 
 let ideaPoints: Map<string, GeoPoint> | null = null;
@@ -60,6 +61,18 @@ export function useRoutePoints(names: readonly string[]): StopPoint[] {
     () => (key === '' ? [] : key.split('\n')).map((name) => knownStopPoint(name) ?? (name in found ? (found[name] ?? null) : 'searching')),
     [key, found],
   );
+}
+
+/**
+ * Centre de chaque ville de « Transports ». Une ville hors catalogue (`generic`) n'a pas de point dans les données : il est retrouvé
+ * par son nom, comme une étape. `null` : pas encore trouvé, ou introuvable.
+ */
+export function useTransportCenters(cities: readonly Pick<TransportCity, 'name' | 'center' | 'generic'>[]): (GeoPoint | null)[] {
+  const points = useRoutePoints(cities.map((city) => city.name));
+  return cities.map((city, index) => {
+    const point = city.generic ? points[index] : city.center;
+    return point === 'searching' ? null : (point ?? null);
+  });
 }
 
 /** Seulement les points trouvés (`null` pour une étape cherchée ou introuvable). */
