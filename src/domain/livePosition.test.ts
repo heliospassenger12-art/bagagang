@@ -71,15 +71,17 @@ describe('enveloppe', () => {
   const random = (count: number) => new Uint8Array(count).map(() => Math.floor(Math.random() * 256));
   const [trip, lea, tom] = [random(32), random(32), random(32)];
   const route = { tripId: 't', from: 'me', to: 'lea' };
-  const box = sealLetter('ici', trip, boxAddress(lea), route, random);
+  // Assez long pour ne jamais apparaître par hasard dans du texte chiffré (« ici » y tombait une fois sur mille).
+  const secret = 'ici, devant la gare';
+  const box = sealLetter(secret, trip, boxAddress(lea), route, random);
   it('ne s’ouvre qu’avec la clé personnelle du destinataire ET celle du voyage', () => {
-    expect(openLetter(box, trip, lea, route)).toBe('ici');
+    expect(openLetter(box, trip, lea, route)).toBe(secret);
     expect(openLetter(box, trip, tom, route)).toBeNull();
     expect(openLetter(box, random(32), lea, route)).toBeNull();
   });
   it('ne se fait pas passer pour celle d’un autre, ni d’un autre voyage', () => {
     expect(openLetter(box, trip, lea, { ...route, from: 'tom' })).toBeNull();
     expect(openLetter(box, trip, lea, { ...route, tripId: 'u' })).toBeNull();
-    expect(box).not.toContain('ici');
+    expect(box).not.toContain(secret);
   });
 });
