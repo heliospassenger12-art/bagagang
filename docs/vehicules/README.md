@@ -31,9 +31,21 @@ node portraits.cjs plane                                      # les images de la
 
 Puis relancer l'app et REGARDER le véhicule de jour, de nuit et de tout près.
 
+## « BagaGang » sur les flancs
+
+Le nom n'est PAS dans les modèles : la vue « À bord » (`src/earth/cinema/`) l'écrit elle-même, des deux côtés, toujours dans le bon
+sens. Tout est dans `src/earth/cinema/nameplate.ts` :
+
+- **changer la police** : poser le fichier dans `public/earth/fonts/`, puis corriger `FONT` (fichier et graisse) ;
+- **changer la place, la taille ou la finition** (`light` : lettres pour fond clair ; `dark` : pour fond Lagon ; `sticker` : bordées de clair) : `PLATES`, une
+  ligne par véhicule (avant, hauteur, largeur, hauteur de la plaque ; la longueur du véhicule vaut 1).
+
+Les couleurs des lettres viennent de `src/ui/brand.ts`. Ensuite : `npm run earth`, regarder les deux flancs de chaque véhicule,
+committer `public/earth/` et `assets/earth/`. Aucun modèle à refaire.
+
 ## Règles
 
-- Ce sont des **dessins** : ni la vraie livrée d'une compagnie, ni son logo.
+- Ce sont des **dessins** : ni la vraie livrée d'une compagnie, ni son logo. « BagaGang » est le nom de l'app.
 - Trois couleurs ont un rôle : la vitre (`glass`), le phare (`lamp`) et le feu arrière (`tail`) s'allument la nuit. Ne pas les
   employer ailleurs.
 - Un véhicule regarde vers l'avant (`f`), sa longueur vaut 1, le sol est à zéro.
