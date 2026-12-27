@@ -50,6 +50,9 @@ export const brand = {
     dawnBottom: '#FEE3CB',
     dayTop: '#2FA3AF',
     nightMiddle: '#12283D',
+    sunDeep: '#E09A1F',
+    sandLight: '#F3DDBD',
+    sandDeep: '#C79A62',
     gloss: '#FFFFFF',
   },
   /** Police du logo (chargée par `useBrandFont`). */

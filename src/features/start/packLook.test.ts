@@ -1,7 +1,7 @@
 import { onboarding } from '@/i18n/fr/onboarding';
 
 import { PACKS } from './packLook';
-import { START_PATHS, START_WAYS } from './startPaths';
+import { FIRST_WAYS, START_PATHS, START_WAYS } from './startPaths';
 
 describe('les pochettes du premier choix', () => {
   it('chaque façon de commencer a sa pochette, ses textes et son écran', () => {
@@ -12,6 +12,11 @@ describe('les pochettes du premier choix', () => {
       // Une seule ligne sous la pochette, sur le plus petit iPhone.
       expect(onboarding.ways[way].title.length).toBeLessThanOrEqual(22);
     }
+  });
+
+  it('trois pochettes à la première ouverture, ses voyages en plus ensuite', () => {
+    expect(FIRST_WAYS).toEqual(['organize', 'import', 'ideas']);
+    expect(START_WAYS).toEqual([...FIRST_WAYS, 'future', 'past']);
   });
 
   it('ce qui jaillit d’une pochette est à chaque fois différent', () => {

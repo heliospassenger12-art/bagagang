@@ -10,7 +10,7 @@ import { knownCurrency } from '@/domain/profile';
 import { errorMessage } from '@/features/common/errorMessage';
 import { PackPreload } from '@/features/start/Pack';
 import { StartChoice } from '@/features/start/StartChoice';
-import { START_PATHS } from '@/features/start/startPaths';
+import { FIRST_WAYS, START_PATHS } from '@/features/start/startPaths';
 import { t } from '@/i18n';
 import { deviceCurrency } from '@/services/device';
 import { haptics } from '@/services/haptics';
@@ -73,6 +73,7 @@ export function OnboardingScreen() {
       <>
         <StatusBar style="light" />
         <StartChoice
+          ways={FIRST_WAYS}
           greeting={name.trim() ? t('onboarding.welcomeName', { name: name.trim() }) : t('onboarding.welcome')}
           laterLabel={t('onboarding.later')}
           onChoose={(way) => leave('/start', START_PATHS[way])}

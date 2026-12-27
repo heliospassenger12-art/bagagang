@@ -17,32 +17,35 @@ import { Pack, PACK_RATIO } from './Pack';
 import { PACKS } from './packLook';
 import { Rays } from './Rays';
 import { frontOf, nearest, poseAt, ringOffset, settle } from './ring';
-import { START_WAYS, type StartWay } from './startPaths';
+import type { StartWay } from './startPaths';
 import { openStartVeil } from './veilStore';
 
 /**
- * Première ouverture, après le prénom : trois pochettes en grand, qui tournent sur un manège sans fin. On
+ * Le carrousel (première ouverture, puis `/start`) : des pochettes en grand, qui tournent sur un manège sans fin. On
  * glisse, ou on touche une voisine ; toucher la pochette de devant (ou « Ouvrir ») la fait exploser vers nous (`StartVeil`).
  *
  * Deux valeurs mènent tout : `position` (où en est le manège, 0 = première pochette) et `time` (les secondes, pour ce qui
  * vit au repos : rayons, reflet, avion). Transform et opacité seulement. « Réduire les animations » : rien ne tourne
  * tout seul, et la pochette s'ouvre directement.
  */
-const COUNT = START_WAYS.length;
 const SPRING = { damping: 19, stiffness: 170, mass: 0.9 } as const;
 
 export interface StartChoiceProps {
+  /** Les pochettes du manège : trois à la première ouverture, cinq quand on a des voyages. */
+  ways: readonly StartWay[];
   /** La petite phrase du haut : « Bienvenue Léa ! », « Bonjour Léa ». */
   greeting: string;
   /** Le mot du bouton qui mène à l'accueil. */
   laterLabel: string;
   onChoose: (way: StartWay) => void;
-  onTutorial: () => void;
+  /** Le tutoriel, proposé tant qu'on n'a pas de voyage (ensuite : « Mon compte »). */
+  onTutorial?: () => void;
   /** « Plus tard » : l'accueil, sans rien commencer. */
   onLater: () => void;
 }
 
-export function StartChoice({ greeting, laterLabel, onChoose, onTutorial, onLater }: StartChoiceProps) {
+export function StartChoice({ ways, greeting, laterLabel, onChoose, onTutorial, onLater }: StartChoiceProps) {
+  const count = ways.length;
   const { spacing, radius } = useTheme();
   const insets = useSafeInsets();
   const reduced = useReducedMotion();
@@ -51,7 +54,7 @@ export function StartChoice({ greeting, laterLabel, onChoose, onTutorial, onLate
   const [stage, setStage] = useState(0);
   const [front, setFront] = useState(0);
 
-  // Il arrive en tournant : on voit d'emblée qu'il y a trois pochettes et qu'elles défilent.
+  // Il arrive en tournant : on voit d'emblée qu'il y a plusieurs pochettes et qu'elles défilent.
   const position = useSharedValue(reduced ? 0 : -2.4);
   const from = useSharedValue(0);
   const time = useSharedValue(0);
@@ -77,7 +80,7 @@ export function StartChoice({ greeting, laterLabel, onChoose, onTutorial, onLate
     if (byHand) haptics.selection();
   };
   useAnimatedReaction(
-    () => frontOf(position.get(), COUNT),
+    () => frontOf(position.get(), count),
     (now, before) => {
       if (before !== null && now !== before) scheduleOnRN(seen, now, settled.get());
     },
@@ -127,17 +130,17 @@ export function StartChoice({ greeting, laterLabel, onChoose, onTutorial, onLate
   };
   const touch = (index: number) => {
     if (dragged.current) return;
-    if (index === front) open(START_WAYS[index] as StartWay);
-    else position.set(withSpring(nearest(index, position.get(), COUNT), SPRING));
+    if (index === front) open(ways[index] as StartWay);
+    else position.set(withSpring(nearest(index, position.get(), count), SPRING));
   };
 
-  const way = START_WAYS[front] as StartWay;
+  const way = ways[front] as StartWay;
   const look = PACKS[way];
   useBarColor(focused ? look.sky[0] : null);
   return (
     <View style={styles.screen} testID="onboarding-choice">
-      {START_WAYS.map((key, index) => (
-        <Sky key={key} way={key} index={index} position={position} />
+      {ways.map((key, index) => (
+        <Sky key={key} way={key} index={index} count={count} position={position} />
       ))}
       <Halo position={position} time={time} size={Math.max(width * 1.9, 640)} top={insets.top + 110 + stage / 2} />
 
@@ -162,15 +165,15 @@ export function StartChoice({ greeting, laterLabel, onChoose, onTutorial, onLate
           {ready ? (
             <>
               <View ref={slot} collapsable={false} pointerEvents="none" style={{ width: packWidth, height: packWidth * PACK_RATIO }} />
-              {START_WAYS.map((key, index) => (
-                <Turning key={key} index={index} position={position} time={time} width={packWidth} reach={reach} left={(width - packWidth) / 2} top={(stage - packWidth * PACK_RATIO) / 2}>
+              {ways.map((key, index) => (
+                <Turning key={key} index={index} count={count} position={position} time={time} width={packWidth} reach={reach} left={(width - packWidth) / 2} top={(stage - packWidth * PACK_RATIO) / 2}>
                   {(offset) => (
                     <Pressable
                       onPress={() => touch(index)}
                       accessibilityRole="button"
                       accessibilityLabel={
                         index === front
-                          ? t('onboarding.packA11y', { title: t(`onboarding.ways.${key}.title`), hint: t(`onboarding.ways.${key}.hint`), page: index + 1, total: COUNT })
+                          ? t('onboarding.packA11y', { title: t(`onboarding.ways.${key}.title`), hint: t(`onboarding.ways.${key}.hint`), page: index + 1, total: count })
                           : t('onboarding.showPackA11y', { title: t(`onboarding.ways.${key}.title`) })
                       }
                       testID={`onboarding-${key}`}>
@@ -195,8 +198,8 @@ export function StartChoice({ greeting, laterLabel, onChoose, onTutorial, onLate
           </Text>
         </View>
         <View style={styles.dots}>
-          {START_WAYS.map((key, index) => (
-            <Dot key={key} index={index} position={position} color={look.ink} />
+          {ways.map((key, index) => (
+            <Dot key={key} index={index} count={count} position={position} color={look.ink} />
           ))}
         </View>
         <PressableScale
@@ -209,19 +212,23 @@ export function StartChoice({ greeting, laterLabel, onChoose, onTutorial, onLate
             {t('onboarding.open')}
           </Text>
         </PressableScale>
-        <PressableScale onPress={onTutorial} accessibilityRole="button" style={styles.tutorial} testID="onboarding-tutorial">
-          <Text variant="footnote" weight="semibold" style={{ color: look.ink }}>
-            {t('onboarding.tutorial')}
-          </Text>
-        </PressableScale>
+        {onTutorial ? (
+          <PressableScale onPress={onTutorial} accessibilityRole="button" style={styles.tutorial} testID="onboarding-tutorial">
+            <Text variant="footnote" weight="semibold" style={{ color: look.ink }}>
+              {t('onboarding.tutorial')}
+            </Text>
+          </PressableScale>
+        ) : (
+          <View style={{ height: spacing.md }} />
+        )}
       </View>
     </View>
   );
 }
 
 /** Le ciel d'une pochette. Deux ciels voisins se fondent sans jamais laisser voir le fond. */
-function Sky({ way, index, position }: { way: StartWay; index: number; position: SharedValue<number> }) {
-  const style = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, (1 - Math.abs(ringOffset(index, position.get(), COUNT))) * 2)) }));
+function Sky({ way, index, count, position }: { way: StartWay; index: number; count: number; position: SharedValue<number> }) {
+  const style = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, (1 - Math.abs(ringOffset(index, position.get(), count))) * 2)) }));
   return (
     <Animated.View style={[StyleSheet.absoluteFill, style]} pointerEvents="none">
       <LinearGradient colors={PACKS[way].sky} locations={[0, 0.55, 1]} style={StyleSheet.absoluteFill} />
@@ -239,8 +246,9 @@ function Halo({ position, time, size, top }: { position: SharedValue<number>; ti
   );
 }
 
-function Turning({ index, position, time, width, reach, left, top, children }: {
+function Turning({ index, count, position, time, width, reach, left, top, children }: {
   index: number;
+  count: number;
   position: SharedValue<number>;
   time: SharedValue<number>;
   width: number;
@@ -249,7 +257,7 @@ function Turning({ index, position, time, width, reach, left, top, children }: {
   top: number;
   children: (offset: SharedValue<number>) => React.ReactNode;
 }) {
-  const offset = useDerivedValue(() => ringOffset(index, position.get(), COUNT));
+  const offset = useDerivedValue(() => ringOffset(index, position.get(), count));
   const style = useAnimatedStyle(() => {
     const pose = poseAt(offset.get(), reach);
     const near = Math.max(0, 1 - Math.abs(offset.get()) * 2);
@@ -312,8 +320,8 @@ function Orbit({ time, width, center }: { time: SharedValue<number>; width: numb
 }
 
 /** Un point ; celui de la pochette de devant s'allonge en trait. */
-function Dot({ index, position, color }: { index: number; position: SharedValue<number>; color: string }) {
-  const near = useDerivedValue(() => Math.max(0, 1 - Math.abs(ringOffset(index, position.get(), COUNT))));
+function Dot({ index, count, position, color }: { index: number; count: number; position: SharedValue<number>; color: string }) {
+  const near = useDerivedValue(() => Math.max(0, 1 - Math.abs(ringOffset(index, position.get(), count))));
   const dot = useAnimatedStyle(() => ({ opacity: 0.4 * (1 - near.get()) }));
   const dash = useAnimatedStyle(() => ({ opacity: near.get() }));
   return (

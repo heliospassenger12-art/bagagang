@@ -1,4 +1,4 @@
-/** Le manège des pochettes : trois pochettes sur un cercle, on tourne sans jamais arriver au bout. Calculs purs. */
+/** Le manège des pochettes : des pochettes sur un cercle, on tourne sans jamais arriver au bout. Calculs purs. */
 
 /** Écart d'une pochette au centre, en pochettes : 0 = devant, −1 = à gauche, 1 = à droite. */
 export function ringOffset(index: number, position: number, count: number): number {

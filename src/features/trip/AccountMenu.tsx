@@ -102,6 +102,15 @@ export function AccountMenu({ me, tripId, onOpen, onRecovery }: AccountMenuProps
         />
         <Divider inset={56} />
         <ListRow
+          title={t('feedback.entry')}
+          left={<Icon name="chatbubble-ellipses-outline" tone="primary" />}
+          onPress={() => onOpen('/feedback')}
+          accessibilityLabel={t('feedback.entryA11y')}
+          chevron
+          testID="open-feedback"
+        />
+        <Divider inset={56} />
+        <ListRow
           title={t('trip.account.settings')}
           left={<Icon name="settings-outline" tone="secondary" />}
           onPress={() => onOpen('/settings')}

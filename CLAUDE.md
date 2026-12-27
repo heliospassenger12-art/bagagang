@@ -844,7 +844,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Le début, court : animation d'ouverture → le prénom, seul et FACULTATIF (`OnboardingScreen` ; pas d'e-mail) → TROIS
   façons de commencer (`src/features/start/StartChoice` : organiser, importer, chercher des idées) et, discret,
   « Découvrir l'app en 1 minute » (`/tutorial`, aussi dans « Mon compte »). Le carrousel se retrouve toujours (27/12, demande du
-  propriétaire) : `/start` (`StartScreen`), par le chevron en haut de l'accueil et par « retour » depuis l'écran d'une pochette ; « Mes voyages » ramène à l'accueil. Une seule fois (`onboardingDone`). Prénom passé :
+  propriétaire) : `/start` (`StartScreen`), par le chevron en haut de l'accueil et par « retour » depuis l'écran d'une pochette. Dès le
+  premier voyage il a CINQ pochettes (`START_WAYS`) : « Mes futurs voyages » (= l'accueil) et « Mes anciens voyages » (`/past`,
+  `PastTripsScreen`, avec Souvenirs) en plus. L'accueil reste ÉPURÉ : ne pas y remettre ce qui a sa pochette. Une seule fois (`onboardingDone`). Prénom passé :
   « Moi » (`UNNAMED`), redemandé avant d'inviter ou de rejoindre (`useNameGate`), et jamais envoyé par-dessus le prénom du
   compte. L'écran des choix (27/12, demande du propriétaire) = TROIS POCHETTES illustrées (coins ronds et cadre de la couleur du thème, jamais de bord dentelé), une par une en grand, sur un manège sans fin (`ring.ts` ; glisser, toucher une voisine, « Ouvrir ») ; dessin
   de la pochette `Pack.tsx`, images et couleurs `packLook.ts` (illustrations IA, consignes dans `docs/pochettes/`), jamais rien de
@@ -855,8 +857,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (`dragged`). Titres qui arrivent mot à mot : `KineticTitle` (`@/ui`), pour les moments de marque. Accueil : « Nouveau voyage » (`HomeHero` ; la destination n'est demandée qu'une fois, sur l'écran suivant),
   mes voyages (`TripList` ; par dates, du plus proche au plus lointain ; appui long comme sur l'iPhone : les cartes tremblent, on les glisse,
   on les épingle en haut, « − » supprime pour le créateur seul après « Êtes-vous sûr ? » ; ordre et épingles sur ce téléphone seulement :
-  `session.tripOrder`, `pinnedTripIds`, règles dans `tripOrder.ts`), deux tuiles (importer, « Où partir ? » : `StartTiles`), puis des lignes (rejoindre, exemple avant le premier
-  voyage, globe, souvenirs, avis) → TROIS QUESTIONS, une
+  `session.tripOrder`, `pinnedTripIds`, règles dans `tripOrder.ts`), puis des lignes (rejoindre, exemple avant le premier
+  voyage, tops, globe ; l'avis est dans « Mon compte ») → TROIS QUESTIONS, une
   par écran (`StepScreen` : bandeau Lagon, trois traits, un seul bouton, « Passer » si utile) : 1 « Où et quand ? »
   (`NewTripForm` : destination et dates, RIEN d'autre ; le nom est celui de la destination et se change dans « Modifier le
   voyage », seul usage de `TripForm` ; dates : UN calendrier pour les deux, `TripDatesCard` +

@@ -54,7 +54,7 @@ def main():
     big = max(max(b[2] - b[0], b[3] - b[1]) for b in boxes)
     scale = min(1, (CELL - 4) / big)
     rows = -(-len(kept) // COLS)
-    for way in ('organize', 'import', 'ideas'):
+    for way in ('organize', 'import', 'ideas', 'future', 'past'):
         scene = Image.open(os.path.join(ART, f'{way}-fond.webp')).convert('RGB')
         left, top = (scene.width - WIDE) // 2, (scene.height - TALL) // 2
         ink = np.asarray(scene.crop((left, top, left + WIDE, top + TALL)), float)

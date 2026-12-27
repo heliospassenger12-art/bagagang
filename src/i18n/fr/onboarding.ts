@@ -12,12 +12,14 @@ export const onboarding = {
   choiceTitle: 'On commence par quoi ?',
   later: 'Plus tard',
   /** Le carrousel retrouvé depuis l'accueil. */
-  myTrips: 'Mes voyages',
-  backA11y: 'Revenir au choix : organiser, importer, chercher des idées',
+  home: 'Accueil',
+  backA11y: 'Revenir au carrousel',
   ways: {
     organize: { title: 'Mon voyage de A\u00a0à\u00a0Z', hint: 'Trois questions, et c’est lancé' },
     import: { title: 'J’importe mon voyage', hint: 'Billets et réservations, l’app range tout' },
     ideas: { title: 'Je cherche des idées', hint: '100 idées en Europe' },
+    future: { title: 'Mes futurs voyages', hint: 'En cours et à venir' },
+    past: { title: 'Mes anciens voyages', hint: 'Pour s’en souvenir' },
   },
   open: 'Ouvrir',
   /** Pour VoiceOver : la pochette que l'on regarde. */

@@ -70,6 +70,7 @@ function RootNavigator() {
             <Stack.Screen name="tutorial" />
             {/* Vient de la gauche, comme un retour. Pas de geste du bord : glisser fait tourner le carrousel. */}
             <Stack.Screen name="start" options={{ animation: 'slide_from_left', gestureEnabled: false }} />
+            <Stack.Screen name="past" />
             <Stack.Screen name="profile" />
             <Stack.Screen name="memories" />
             <Stack.Screen name="suggestions" />
