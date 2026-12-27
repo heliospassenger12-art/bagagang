@@ -3,14 +3,15 @@
  *
  *   node scripts/web-app.mjs dist     (après `web-security.mjs`, avant la copie en 404.html)
  *
- * Les fichiers sont dans `public/app/` (icônes : `scripts/web-app/icones.py`). Pas de « service worker » : il garderait
- * une ancienne version de l'app sur les téléphones.
+ * Les fichiers sont dans `public/app/` (icônes : `scripts/web-app/icones.py`). `sw.js` (« service worker ») ouvre l'app
+ * sans réseau ; avec du réseau, la page vient toujours du site (voir `scripts/web-app/sw.js`).
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import process from 'node:process';
 
-const page = join(process.argv[2] ?? 'dist', 'index.html');
+const dist = process.argv[2] ?? 'dist';
+const page = join(dist, 'index.html');
 let html = readFileSync(page, 'utf8');
 if (html.includes('rel="manifest"')) {
   console.log('web-app : déjà en place');
@@ -36,9 +37,30 @@ const tags = [
   // Crème de l'ouverture ; ensuite, la couleur suit l'écran affiché (`src/ui/barColor.ts`).
   '<meta name="theme-color" content="#FEF3E7" />',
   `<script src="${app}/plein-ecran.js"></script>`,
+  `<script src="${app}/hors-ligne.js"></script>`,
 ].join('\n    ');
 
 // La page est en français (VoiceOver la lit avec la bonne voix, le navigateur ne propose pas de la traduire).
 html = html.replace(/<html lang="[^"]*"/, '<html lang="fr"').replace('</head>', `  ${tags}\n  </head>`);
 writeFileSync(page, html);
-console.log('web-app : site installable');
+
+// --- Ouvrir sans réseau : la liste des fichiers, rangée dans `sw.js` ---
+const files = (folder) =>
+  readdirSync(join(dist, folder), { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => `${script[1]}/${join(entry.parentPath, entry.name).slice(join(dist, '/').length).replaceAll('\\', '/')}`);
+const inPage = [...html.matchAll(/<script src="([^"]+)"/g)].map((match) => match[1]);
+const code = files('_expo').filter((path) => path.endsWith('.js'));
+const assets = files('assets').filter((path) => /\.(ttf|otf|woff2?|webp|png|jpe?g|svg)$/.test(path));
+// Lourd et rarement ouvert : les classements du monde (« Les tops ») se gardent seulement une fois lus.
+const tops = new Set(readdirSync(new URL('../src/data/catalog/tops/rows', import.meta.url)).map((name) => name.replace(/\.ts$/, '')));
+const isTop = (path) => tops.has(path.split('/').at(-1).replace(/-[0-9a-f]{32}\.js$/, ''));
+const core = [...inPage, ...assets.filter((path) => /\/(Ionicons|Fredoka_700Bold)\./.test(path))];
+const list = { base: script[1], core, more: code.filter((path) => !inPage.includes(path) && !isTop(path)), assets: [...assets, ...code.filter(isTop)] };
+if (inPage.length < 4 || core.length < inPage.length + 2) {
+  console.error('web-app : fichiers de base introuvables');
+  process.exit(1);
+}
+const worker = readFileSync(new URL('./web-app/sw.js', import.meta.url), 'utf8');
+writeFileSync(join(dist, 'sw.js'), `const FICHIERS = ${JSON.stringify(list)};\n${worker}`);
+console.log(`web-app : site installable, s'ouvre sans réseau (${core.length} fichiers de base, ${list.more.length} écrans)`);

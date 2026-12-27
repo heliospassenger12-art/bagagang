@@ -695,6 +695,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   a sa couleur. Mode d'emploi : `InstallRow` (accueil, navigateur d'un téléphone seulement ; `services/webApp.ts`). Sur iPhone, l'appli installée a son PROPRE
   stockage : elle démarre de zéro, et un lien (e-mail, invitation) s'ouvre dans Safari, pas dans elle. D'où le CODE dans l'e-mail
   (`supabase/emails/connexion.html`, à poser en ligne avec l'accord du propriétaire) et le lien d'invitation à coller dans « Rejoindre un voyage ».
+- **Site sans réseau** (27/12) : `scripts/web-app/sw.js` (posé à la racine par `web-app.mjs`, inscrit par `public/app/hors-ligne.js`) garde les fichiers
+  de l'app, jamais les données. La page vient toujours du réseau d'abord : ne pas inverser, sinon d'anciennes versions restent sur les téléphones.
+  Pour tout arrêter : publier un `sw.js` qui vide `caches` et appelle `self.registration.unregister()` (le supprimer ne suffit pas).
 - **Fichiers ouverts lus sur Internet** (direct, radar, trajets) : toujours par `readOpen` (`services/openFiles.ts` : ni cookie, ni adresse de
   page, délai et taille bornés) ; un calcul sur ces données a toujours une limite (`MOST_…`).
 - **Position cachée** des photos et vidéos : effacée avant tout envoi (`src/domain/hiddenLocation.ts`, appelée par
