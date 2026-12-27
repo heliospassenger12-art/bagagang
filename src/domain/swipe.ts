@@ -1,6 +1,6 @@
 import { INTEREST_THEMES, type InterestProfile } from './interests';
 import { haversineMeters, type GeoPoint } from './itinerary';
-import { rankPlaces, type Place, type PlaceKind, type RankedPlace } from './places';
+import { EATING_KINDS, normalizeSearch, rankPlaces, type Place, type PlaceKind, type RankedPlace } from './places';
 import type { ID, InterestTheme } from './types';
 
 /** Autour du logement : assez large pour toute une ville, les plus proches passant devant. */
@@ -47,6 +47,16 @@ export function swipePool(
     .sort((a, b) => b.score - a.score);
 }
 
+/**
+ * Restos, cafés et bars de chaîne (enseigne écrite par OpenStreetMap) : on les trouve partout, ce ne sont pas des idées de
+ * voyage. À Lyon, le McDonald's arrivait en deuxième carte. Ils restent dans Explorer. Même nom sans enseigne écrite : pareil.
+ */
+export function withoutFoodChains(places: readonly Place[]): Place[] {
+  const food = (place: Place) => EATING_KINDS.includes(place.kind);
+  const chains = new Set(places.filter((place) => food(place) && place.brand).flatMap((place) => [normalizeSearch(place.brand!), normalizeSearch(place.name)]));
+  return places.filter((place) => !food(place) || !(place.brand || (place.source === 'osm' && chains.has(normalizeSearch(place.name)))));
+}
+
 /** Nombre de cartes d'un paquet : assez pour choisir, pas assez pour se lasser. */
 export const SWIPE_DECK_SIZE = 20;
 
@@ -86,6 +96,8 @@ export function swipeDeck(ranked: readonly RankedPlace[], options: SwipeDeckOpti
   const belongs = [...themes.map((theme) => ({ place }: RankedPlace) => place.themes.includes(theme)), ...kinds.map((kind) => ({ place }: RankedPlace) => place.kind === kind)];
   const icons = options.iconOnly ? fresh.filter((entry) => !options.hasPhoto(entry) && !options.canShow?.(entry) && options.iconOnly!(entry)) : [];
   const lanes = belongs.map((mine) => [withPhoto, others, icons].map((list) => list.filter(mine)));
+  // À chaque tour, les thèmes qui ont de vraies photos parlent d'abord : la cathédrale ouvre le paquet, pas le dessin d'un resto.
+  lanes.sort((a, b) => Number(b[0]!.length > 0) - Number(a[0]!.length > 0));
   // Un lieu sans aucun de ces thèmes (élargissement) garde sa place, en dernier.
   lanes.push([withPhoto, others].map((list) => list.filter((entry) => !belongs.some((mine) => mine(entry)))));
 

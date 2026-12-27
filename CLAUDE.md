@@ -331,7 +331,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   jamais synchronisé : personne ne voit ce qu'un autre a refusé. Toujours deux boutons en plus du geste (web,
   accessibilité) et « Revenir ». Crédit de la photo affiché sur la carte. Le paquet sert CHAQUE thème choisi à son
   tour (`swipeDeck`), le genre le moins vu d'abord ; un thème sans photo (bars…) montre l'icône du lieu (`iconOnly`), un thème sans aucun
-  lieu est dit à la fin (`themesWithoutIdeas`). On y revient par « Continuer les idées » (Envies). Grand Nord : `polarIdeas.ts` (activités,
+  lieu est dit à la fin (`themesWithoutIdeas`). Jamais un resto de chaîne (`withoutFoodChains`). On y revient par « Continuer les idées » (Envies). Grand Nord : `polarIdeas.ts` (activités,
   jamais un lieu ni une agence), photos `polarPhotos.ts` marquées « Illustration ». Hors catalogue (Laponie, Islande…) : lieux de
   `catalog/tops/around/`, GÉNÉRÉ par `docs/tops/autour.py`. « Mes envies » liste aussi ses lieux.
   La photo prend tout l'écran ; nom, infos et crédit posés dessus (`colors.overlay`, texte `colors.onMedia`).

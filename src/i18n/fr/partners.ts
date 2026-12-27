@@ -49,7 +49,7 @@ export const partners = {
       'Les rendez-vous « Éphémère » viennent de Wikipédia. Ils sont rangés par date, à part des lieux. Personne ne paie pour y figurer. Les périodes suivent la règle habituelle : vérifiez toujours les dates.',
     brandsTitle: 'Les enseignes',
     brands:
-      'Bowlings, spas, salles de sport ou boutiques à thème viennent d’OpenStreetMap, avec leur enseigne quand elle y est écrite. Aucune enseigne ne paie pour apparaître, ni pour passer devant une autre.',
+      'Bowlings, spas, salles de sport ou boutiques à thème viennent d’OpenStreetMap, avec leur enseigne quand elle y est écrite. Aucune enseigne ne paie pour apparaître, ni pour passer devant une autre. « Ça vous tente ? » laisse de côté les restos de chaîne ; ils restent dans Explorer.',
     dailyTitle: 'Commerces, stades, matchs',
     daily:
       'Supermarchés, boulangeries, pharmacies, stades et salles viennent d’OpenStreetMap : les commerces du plus proche au plus loin, les stades du plus grand au plus petit. Personne ne paie pour y figurer. « Matchs à voir » ouvre des recherches web neutres ; l’app n’invente aucun match.',

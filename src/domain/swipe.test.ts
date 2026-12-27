@@ -1,5 +1,5 @@
-import type { Place, RankedPlace } from './places';
-import { swipeCenter, swipeDeck, swipeKey, swipePool, themesWithoutIdeas } from './swipe';
+import type { Place, PlaceKind, RankedPlace } from './places';
+import { swipeCenter, swipeDeck, swipeKey, swipePool, themesWithoutIdeas, withoutFoodChains } from './swipe';
 
 const entry = (id: string, themes: string[] = [], kind = 'monument'): RankedPlace =>
   ({ place: { id, name: id, themes, kind }, distanceMeters: null, score: 50, likedBy: [], matchedThemes: [], wishedBy: [] }) as unknown as RankedPlace;
@@ -93,4 +93,21 @@ describe('« Ça vous tente ? » : mes thèmes, autour du logement', () => {
     const pool = swipePool(all, { themes: ['food'] as never, profiles, center: { point: home, kind: 'lodging' }, wide: true });
     expect(ids(pool).sort()).toEqual(['essai-centre', 'essai-loin', 'essai-maison', 'essai-musee']);
   });
+});
+
+it('« Ça vous tente ? » laisse de côté les restos de chaîne, pas les autres enseignes', () => {
+  const osm = (id: string, name: string, kind: PlaceKind, brand: string | null) => ({ id, name, kind, brand, source: 'osm' }) as Place;
+  const kept = withoutFoodChains([
+    osm('1', 'McDonald’s Bellecour', 'streetFood', 'McDonald’s'),
+    osm('2', 'McDonald’s', 'streetFood', null),
+    osm('3', 'Chez Paulette', 'restaurant', null),
+    osm('4', 'Bad Bowl', 'bowling', 'Bad Bowl'),
+  ]);
+  expect(kept.map((place) => place.id)).toEqual(['3', '4']);
+});
+
+it('à chaque tour, un thème qui a de vraies photos passe avant un thème qui n’en a pas', () => {
+  const ranked = [entry('bistrot', ['localFood'], 'restaurant'), entry('cathédrale', ['history']), entry('café', ['localFood'], 'cafe'), entry('musée', ['history'], 'museum')];
+  const deck = swipeDeck(ranked, { wishedIds: [], skippedIds: [], hasPhoto: ({ place }) => place.themes.includes('history'), canShow: () => true, themes: ['localFood', 'history'] });
+  expect(deck.map(({ place }) => place.id)).toEqual(['cathédrale', 'bistrot', 'musée', 'café']);
 });
