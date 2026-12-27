@@ -39,7 +39,8 @@ export async function loadApp() {
 export async function ask(query) {
   let last = '';
   for (let attempt = 0; attempt < 4; attempt += 1) {
-    await sleep(attempt === 0 ? PAUSE_MS : attempt * 8000);
+    // 429 : le serveur demande de ralentir, on lui laisse une vraie pause.
+    await sleep(attempt === 0 ? PAUSE_MS : attempt * (last === '429' ? 60_000 : 8000));
     try {
       const response = await fetch(SERVER, {
         method: 'POST',
