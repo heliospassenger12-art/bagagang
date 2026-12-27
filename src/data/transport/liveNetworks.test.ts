@@ -60,6 +60,17 @@ describe.each(LIVE_NETWORKS.map((network) => [network.id, network] as const))('r
   });
 });
 
+it('sait où refaire chaque plan avant sa date de fin', () => {
+  // `docs/transports/direct/renouveler.py` s'en sert à chaque mise en ligne.
+  const sources = JSON.parse(readFileSync(join(root, 'docs/transports/direct/plans.json'), 'utf8')) as Record<string, { plan: string; traces?: string; licence?: string }>;
+  expect(Object.keys(sources).sort()).toEqual(LIVE_NETWORKS.map(({ id }) => id).sort());
+  for (const network of LIVE_NETWORKS) {
+    const { plan, traces, licence } = sources[network.id];
+    for (const url of [plan, traces ?? plan]) expect(url).toMatch(/^https:\/\//);
+    expect(licence).toBe(network.licence === 'ODbL' ? 'ODbL 1.0' : undefined);
+  }
+});
+
 it('ne se trompe pas de ville', () => {
   expect(liveNetworkOfCity('Bordeaux, France')?.id).toBe('bordeaux');
   expect(['Rennes', 'le mans', 'CANNES, France', 'Vannes'].map((name) => liveNetworkOfCity(name)?.id)).toEqual(['rennes', 'le-mans', 'cannes', 'vannes']);

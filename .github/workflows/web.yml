@@ -11,6 +11,9 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  # Deux fois par semaine, pour refaire les plans de bus qui vont finir (étape « Renouveler les plans de lignes »).
+  schedule:
+    - cron: '17 3 * * 1,4'
 
 # Par défaut, lecture seule. Seule l'étape de mise en ligne reçoit le droit de publier : le code
 # téléchargé pendant la construction (dépendances) ne peut donc rien publier lui-même.
@@ -41,6 +44,18 @@ jobs:
       - id: pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - run: npm ci
+      # Les horaires des réseaux ont une date de fin. Le plan refait part avec le site, rien n'est écrit dans le dépôt. Une panne
+      # d'un réseau garde l'ancien plan ; un plan refait qui ne passe pas les essais aussi. Rien n'empêche la mise en ligne.
+      - name: Renouveler les plans de lignes
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          SITE: https://${{ steps.pages.outputs.host }}${{ steps.pages.outputs.base_path }}
+        run: python3 -I docs/transports/direct/renouveler.py --site "$SITE"
+      - name: Vérifier les plans refaits
+        continue-on-error: true
+        timeout-minutes: 5
+        run: git diff --quiet -- public/transit || npx jest src/data/transport --silent || git checkout -- public/transit
       - name: Construire la version web
         env:
           EXPO_BASE_URL: ${{ steps.pages.outputs.base_path }}

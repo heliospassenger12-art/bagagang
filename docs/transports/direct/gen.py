@@ -6,6 +6,7 @@ Prépare le plan d'un réseau pour « En direct » : lignes, couleurs, tracés e
     … --traces autre.zip    un second fichier officiel du même réseau, pour ce qui manque au premier (Amiens) : tracés,
                             couleurs et noms des lignes, retrouvés par leur numéro
     … --licence "ODbL 1.0"  écrite dans le plan, quand la source l'impose (Rennes)
+    … --vers dossier        où ranger le plan, au lieu de public/transit (`renouveler.py` le vérifie avant de s'en servir)
 
 Source : le fichier d'horaires officiel du réseau (GTFS), publié en données ouvertes ; l'adresse de chaque réseau est
 dans README.md. Rien n'est inventé : noms, couleurs, tracés et arrêts sont ceux du fichier. Le résultat,
@@ -330,6 +331,7 @@ def main():
     parser.add_argument('gtfs')
     parser.add_argument('--traces')
     parser.add_argument('--licence')
+    parser.add_argument('--vers', default=OUT)
     options = parser.parse_args()
     network = options.network
     words = WORDS.get(network, {})
@@ -462,8 +464,8 @@ def main():
         'stops': [[a['name'], round(a['lat'] * 1e5), round(a['lon'] * 1e5), a['quays']] for a in areas],
         'lines': lines,
     }
-    os.makedirs(OUT, exist_ok=True)
-    target = os.path.join(OUT, f'{network}.json')
+    os.makedirs(options.vers, exist_ok=True)
+    target = os.path.join(options.vers, f'{network}.json')
     with open(target, 'w', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')

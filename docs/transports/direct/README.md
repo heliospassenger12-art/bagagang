@@ -162,8 +162,15 @@ réseau lui-même.
 
 ### Refaire un plan
 
-À faire quand le réseau change ses lignes, au plus tard à la date de fin ci-dessus. Après cette date, les véhicules restent
-visibles, mais une ligne nouvelle n'aurait ni nom ni couleur.
+**Tout seul** (27/12/2026) : `renouveler.py`, lancé par `.github/workflows/web.yml` à chaque mise en ligne et deux fois par semaine, refait
+les plans qui finissent dans moins de trois semaines, depuis les adresses de `plans.json`. Le plan refait part avec le SITE, pas dans le dépôt
+(GitHub n'a pas le droit d'y écrire) : les dates du tableau sont donc celles du dépôt, le site peut être en avance. Un nouveau plan n'est pris
+que s'il finit plus tard, garde au moins la moitié des lignes et des arrêts, reste au même endroit, roule déjà et passe les essais ; sinon
+l'ancien reste. Ce qui s'est passé est écrit dans Actions › « Version web » › « Renouveler les plans de lignes ». À savoir : GitHub arrête
+les lancements programmés d'un dépôt où rien n'a bougé depuis 60 jours (un e-mail prévient, un bouton les relance).
+
+À la main, quand le réseau change ses lignes avant la date de fin : `renouveler.py --reseau metz`, ou bien les commandes
+ci-dessous. Après la date de fin, les véhicules restent visibles, mais une ligne nouvelle n'aurait ni nom ni couleur.
 
 ```bash
 python3 -I docs/transports/direct/gen.py bordeaux chemin/vers/gtfs.zip
@@ -180,7 +187,7 @@ hébergeur refusé ? Le catalogue national garde une copie de chaque plan (« hi
 1. Vérifier dans le catalogue national (hors de France : sur le portail du réseau lui-même) : positions des véhicules publiées, SANS compte, licence qui permet l'usage commercial.
    Un plan sous ODbL oblige à publier le plan allégé sous ODbL : le dire dans le tableau.
 2. Vérifier que le serveur laisse un site web le lire (en-tête `access-control-allow-origin`).
-3. Fabriquer le plan, ajouter le réseau à `LIVE_NETWORKS`, son hôte à `scripts/web-security.mjs`, son nom à la page
+3. Fabriquer le plan, ajouter le réseau à `LIVE_NETWORKS` et son adresse à `plans.json`, son hôte à `scripts/web-security.mjs`, son nom à la page
    confidentialité et aux mentions légales. Le test `liveNetworks.test.ts` vérifie le reste.
 
 ### Ce qu'on ne fait pas
