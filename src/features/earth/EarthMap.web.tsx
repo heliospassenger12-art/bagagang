@@ -32,7 +32,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
     if (earth.current) earth.current.send(command);
     else if (command.type === 'fly' || command.type === 'fit') waiting.current = [command];
   }, []);
-  const { awake, ready, still, failed, onPicture, onReady, onBroken } = useEarthLife(() => send({ type: 'snapshot', key: STILL }));
+  const { awake, ready, still, failed, onPicture, onReady, onBroken } = useEarthLife(() => send({ type: 'snapshot', key: STILL }), props.resting);
   const open = awake && !failed;
 
   useSettingsSync(settings, send);

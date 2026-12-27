@@ -3,7 +3,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { formatTime } from '@/domain/dates';
-import { journeyPhase, journeyTimes, type Journey } from '@/domain/journey';
+import { journeyPhase, journeyTimes, type Journey, type JourneyVehicle } from '@/domain/journey';
 import { journeyTrack, spotAt } from '@/domain/journeyPath';
 import type { JourneySky } from '@/domain/journeySky';
 import type { ID } from '@/domain/types';
@@ -19,6 +19,8 @@ import { haptics } from '@/services/haptics';
 import { openMapLink } from '@/services/places';
 import { Button, elevation, IconButton, Text, useSafeInsets, useTheme, useToast } from '@/ui';
 
+import { canBoard } from './aboard';
+import { AboardView } from './AboardView';
 import type { Scene } from './film';
 import { rideStatus } from './journeyDisplay';
 import { meetPlaceUrl } from './meetPlace';
@@ -81,12 +83,15 @@ export function RideStage({ kind, rides, skies, realNow, opens, filmFor, onBack,
   const [picked, setPicked] = useState<ID | null>(opens);
   /** Un doigt a bougé la carte : elle ne suit plus personne, jusqu'à « Recentrer ». */
   const [freed, setFreed] = useState(false);
+  /** « À bord » : le véhicule choisi, en grand. La carte se repose derrière. */
+  const [aboard, setAboard] = useState(false);
   // Un autre lien touché pendant que l'écran est ouvert (le trajet qu'on vient de montrer).
   const [asked, setAsked] = useState(opens);
   if (asked !== opens) {
     setAsked(opens);
     setPicked(opens);
     setFreed(false);
+    setAboard(false);
   }
 
   const selected = useMemo(() => findRide(rides, picked), [rides, picked]);
@@ -161,6 +166,27 @@ export function RideStage({ kind, rides, skies, realNow, opens, filmFor, onBack,
     if (kind === 'live') stop();
     else play(filmFor(ride));
   };
+  const boards = selected !== null && !flat && canBoard(selected.journey, realNow, film !== null);
+  const board = () => {
+    haptics.light();
+    // La carte plonge vers lui pendant que le ciel la recouvre.
+    map.current?.zoomBy(5);
+    setAboard(true);
+  };
+  const touch = (id: ID) => {
+    // Le premier toucher va le chercher, le suivant monte à bord.
+    if (selected?.id === id && boards) board();
+    else pick(findRide(rides, id));
+  };
+  const change = (vehicle: JourneyVehicle) => {
+    const other = rides.find(({ journey }) => journey.vehicle === vehicle);
+    if (other && other !== selected) pick(other);
+  };
+  const leaveBoard = () => {
+    haptics.light();
+    setAboard(false);
+    recenter();
+  };
   const replay = () => {
     recenter();
     play(filmFor(selected));
@@ -185,6 +211,18 @@ export function RideStage({ kind, rides, skies, realNow, opens, filmFor, onBack,
   if (film) plays.push({ icon: 'refresh', label: t('journey.example.again'), onPress: replay, testID: 'journey-replay' });
   if (film && kind === 'live') plays.push({ icon: 'close', label: t('journey.preview.stop'), onPress: stop, testID: 'journey-stop-preview' });
   if (!film && phase === 'moving') plays.push({ icon: 'play-forward', label: t('journey.preview.action'), onPress: replay, testID: 'journey-preview' });
+
+  // À bord, le film de l'exemple ou de l'aperçu reprend tout seul : on n'y attend pas à l'arrêt.
+  const rerun = useRef(replay);
+  useEffect(() => {
+    rerun.current = replay;
+  });
+  const looping = aboard && kind !== 'live' && film?.over === true;
+  useEffect(() => {
+    if (!looping) return undefined;
+    const timer = setTimeout(() => rerun.current(), 5000);
+    return () => clearTimeout(timer);
+  }, [looping]);
 
   // --- Les textes -----------------------------------------------------------------
   const moving = rides.filter(({ journey }) => journeyPhase(journey, realNow) === 'moving').length;
@@ -242,7 +280,8 @@ export function RideStage({ kind, rides, skies, realNow, opens, filmFor, onBack,
             lean={false}
             relief
             decor={false}
-            onTraveller={(id) => pick(findRide(rides, id))}
+            onTraveller={touch}
+            resting={aboard}
             onCamera={onCamera}
             onReady={() => setReady(true)}
             onFallback={setFlat}
@@ -260,6 +299,11 @@ export function RideStage({ kind, rides, skies, realNow, opens, filmFor, onBack,
         style={[styles.floating, { left: spacing.md, right: spacing.md, bottom: spacing.sm + insets.bottom }]}
         onLayout={(event) => setCardHeight(Math.round(event.nativeEvent.layout.height))}
         pointerEvents="box-none">
+        {boards ? (
+          <View style={[styles.board, { marginBottom: spacing.sm }]} pointerEvents="box-none">
+            <Button title={t('journey.aboard.open')} icon="videocam" variant="accent" onPress={board} accessibilityLabel={t('journey.aboard.openA11y')} style={elevation(theme, 'md')} testID="journey-aboard" />
+          </View>
+        ) : null}
         <Animated.View key={selected?.id ?? 'all'} entering={FadeInDown.duration(200)}>
           {selected && moment ? (
             <RideCard ride={selected} now={now} moment={moment} way={known?.way ?? null} note={note} onStep={rides.length > 1 ? step : undefined} actions={actions} />
@@ -293,6 +337,17 @@ export function RideStage({ kind, rides, skies, realNow, opens, filmFor, onBack,
         </View>
       </View>
       {children}
+      {aboard && selected && path && moment ? (
+        <AboardView
+          ride={selected}
+          track={path}
+          now={now}
+          moment={moment}
+          note={note}
+          onVehicle={kind === 'example' ? change : undefined}
+          onClose={leaveBoard}
+        />
+      ) : null}
     </View>
   );
 }
@@ -301,6 +356,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1, overflow: 'hidden' },
   flex: { flex: 1, minWidth: 0 },
   floating: { position: 'absolute' },
+  board: { alignItems: 'center' },
   top: { position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center' },
   pill: { flex: 1, minHeight: 48, flexDirection: 'row', alignItems: 'center', paddingVertical: 5 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },

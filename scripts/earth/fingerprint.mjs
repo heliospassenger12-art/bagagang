@@ -22,7 +22,7 @@ function files(folder) {
 
 export function fingerprint() {
   const hash = createHash('sha256');
-  for (const path of [...files(join(root, 'src/earth')), join(root, 'src/ui/earthColors.ts')]) hash.update(path.slice(root.length)).update(readFileSync(path));
+  for (const path of [...files(join(root, 'src/earth')), ...['earthColors', 'cinemaColors', 'brand'].map((name) => join(root, `src/ui/${name}.ts`))]) hash.update(path.slice(root.length)).update(readFileSync(path));
   const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8')).packages;
   for (const name of ['maplibre-gl', 'pbf', '@mapbox/vector-tile', 'earcut']) hash.update(`${name}@${lock[`node_modules/${name}`].version}`);
   return hash.digest('hex').slice(0, 16);

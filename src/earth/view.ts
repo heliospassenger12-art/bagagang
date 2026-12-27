@@ -24,7 +24,7 @@ import { earthStyle, FONT, IGN_BOUNDS } from './style';
 import { TraceLayer } from './trace';
 import { TravellerLayer } from './travellers/layer';
 import { NameBoard } from './travellers/names';
-import { Rides, shotOf } from './travellers/rides';
+import { bodyOf, Rides, shotOf } from './travellers/rides';
 import { Fleet, latOf, lonOf } from './vehicles/fleet';
 import { TrafficLayer } from './vehicles/layer';
 import { PlateLayer } from './vehicles/plates';
@@ -744,10 +744,12 @@ export class EarthView {
   /** Le voyageur dont on touche le véhicule. */
   private riderAt(x: number, y: number): string | null {
     let best: { id: string; away: number } | null = null;
-    for (const { traveller, lon, lat, lift } of this.rides.list) {
-      const spot = this.projector.project(lon, lat, lift);
-      const away = spot ? Math.hypot(spot.x - x, spot.y - y) : Infinity;
-      if (away < RIDER_TOUCH && (!best || away < best.away)) best = { id: traveller.id, away };
+    for (const ride of this.rides.list) {
+      for (const { lon, lat } of bodyOf(ride)) {
+        const spot = this.projector.project(lon, lat, ride.lift);
+        const away = spot ? Math.hypot(spot.x - x, spot.y - y) : Infinity;
+        if (away < RIDER_TOUCH && (!best || away < best.away)) best = { id: ride.traveller.id, away };
+      }
     }
     return best?.id ?? null;
   }

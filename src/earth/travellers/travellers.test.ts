@@ -1,7 +1,7 @@
 import type { EarthTraveller } from '../protocol';
 import { CLEAR, sceneLight, skyAt } from './light';
 import { Pile } from './pile';
-import { aboveClouds, LENGTH, Rides, shotOf, SMALL } from './rides';
+import { aboveClouds, bodyOf, LENGTH, Rides, shotOf, SMALL } from './rides';
 import { invert, leaned, type Base } from './space';
 import { distanceBetween, headingBetween, Track, type TrackPoint } from './track';
 
@@ -175,6 +175,16 @@ describe('voyageurs en route', () => {
     expect(shotOf(ride, T0 + 0.8 * HOUR, 0).zoom).toBeCloseTo(6.4);
     expect(aboveClouds({ ...ride, metres: 11000 })).toBe(1);
     expect(aboveClouds({ ...ride, metres: 500 })).toBe(0);
+  });
+
+  it('le doigt répond sur toute la longueur : la tête, et la queue du train', () => {
+    const long = (id: string) => {
+      const ride = rides.find(id)!;
+      const body = bodyOf(ride);
+      return distanceBetween(body[0], body[body.length - 1]) / ride.size;
+    };
+    expect(long('train')).toBeCloseTo(2.7, 1);
+    expect(long('ami')).toBeCloseTo(0.7, 1);
   });
 
   it('sur le radar, les petits rapetissent de loin, et plus jamais en dessous des deux tiers', () => {

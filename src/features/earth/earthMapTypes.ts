@@ -62,6 +62,8 @@ export interface EarthMapProps extends EarthMapSettings {
   onFallback?: (shown: boolean) => void;
   /** Ce qu'on montre à la place (vieux téléphone, pas de réseau). */
   fallback: ReactNode;
+  /** Une autre vue la cache : elle garde sa dernière image et rend sa mémoire. */
+  resting?: boolean;
   /** Pendant le chargement : la Terre immobile, ou un fond uni. */
   poster?: 'globe' | 'plain';
   style?: StyleProp<ViewStyle>;
