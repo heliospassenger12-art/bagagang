@@ -12,6 +12,7 @@ export * from './tileColors';
 export * from './globeColors';
 export { motion } from './motion';
 export { AppThemeProvider, navigationTheme, useTheme, type AppThemeProviderProps } from './ThemeProvider';
+export { useBarColor } from './barColor';
 export { useSafeInsets } from './useSafeInsets';
 export { a11yState, type A11yStateInput, type A11yStateProps } from './a11y';
 

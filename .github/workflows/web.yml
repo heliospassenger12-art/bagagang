@@ -70,6 +70,8 @@ jobs:
         env:
           EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL || 'https://rbwqwkvjhlbuampsxosh.supabase.co' }}
         run: node scripts/web-security.mjs dist
+      # Icône sur l'écran d'accueil et plein écran, sans la barre du navigateur.
+      - run: node scripts/web-app.mjs dist
       # Une adresse comme /rejoindre/ABCD2345 doit ouvrir l'app, pas une page « introuvable ».
       - run: cp dist/index.html dist/404.html
       # Politique de confidentialité (lien demandé par Apple) : publiée seulement une fois complétée.

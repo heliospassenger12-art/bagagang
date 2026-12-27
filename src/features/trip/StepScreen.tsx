@@ -1,9 +1,10 @@
+import { useIsFocused } from 'expo-router';
 import { useEffect, type ReactNode } from 'react';
 import { BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import { t } from '@/i18n';
-import { Icon, KineticTitle, PlaneTrail, PressableScale, Screen, Text, useSafeInsets, useTheme } from '@/ui';
+import { Icon, KineticTitle, PlaneTrail, PressableScale, Screen, Text, useBarColor, useSafeInsets, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
 
 /** « Où et quand ? », « Qui vient ? », « Quel budget ? ». */
@@ -30,6 +31,7 @@ export interface StepScreenProps {
 export function StepScreen({ step, title, caption, onBack, closing = false, onSkip, hero, footer, children, testID }: StepScreenProps) {
   const { spacing } = useTheme();
   const insets = useSafeInsets();
+  useBarColor(useIsFocused() ? brand.colors.lagon : null);
   // Bouton retour d'Android : la question d'avant, pas la sortie.
   useEffect(() => {
     if (Platform.OS !== 'android') return;

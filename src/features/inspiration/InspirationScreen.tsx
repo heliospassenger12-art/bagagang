@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Image, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -11,7 +11,7 @@ import { useSession } from '@/data/session';
 import { likedCount } from '@/domain/inspiration';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { a11yState, Icon, PressableScale, Sheet, Text, useSafeInsets } from '@/ui';
+import { a11yState, Icon, PressableScale, Sheet, Text, useBarColor, useSafeInsets } from '@/ui';
 import { brand } from '@/ui/brand';
 
 import { lookOf } from './envieLook';
@@ -64,6 +64,7 @@ export function InspirationScreen() {
 
   const theme = INSPIRATION[front]!;
   const look = lookOf(theme.key);
+  useBarColor(useIsFocused() ? look.deep : null);
   const go = (index: number) => {
     scheduleOnUI(() => {
       scrollTo(scroller, index * width, 0, !reduced);

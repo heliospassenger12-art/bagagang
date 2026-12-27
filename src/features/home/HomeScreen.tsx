@@ -19,10 +19,12 @@ import { createDemoTrip } from '@/services/demo';
 import { haptics } from '@/services/haptics';
 import { leaveTrip } from '@/services/onlineTrips';
 import { deleteTrip } from '@/services/trips';
-import { Button, Card, Divider, Icon, ListRow, Screen, SectionHeader, useTheme, useToast } from '@/ui';
+import { Button, Card, Divider, Icon, ListRow, Screen, SectionHeader, useBarColor, useTheme, useToast } from '@/ui';
+import { brand } from '@/ui/brand';
 import { useSafeInsets } from '@/ui/useSafeInsets';
 
 import { HomeHero } from './HomeHero';
+import { InstallRow } from './InstallRow';
 import { sortTrips } from './sortTrips';
 import { StartTiles } from './StartTiles';
 import { TopsThumb } from './TopsThumb';
@@ -38,6 +40,7 @@ export function HomeScreen() {
   const insets = useSafeInsets();
   const toast = useToast();
   const focused = useIsFocused();
+  useBarColor(focused ? brand.colors.lagon : null);
   const me = useCurrentUser();
   const deviceUserId = useSession((state) => state.deviceUserId);
   const usersById = useTable('users');
@@ -191,6 +194,7 @@ export function HomeScreen() {
           <StartTiles />
           <SectionHeader title={t('home.more')} />
           <Card padding="none">
+            <InstallRow hasTrips={!empty} />
             <ListRow
               title={t('account.join.entry')}
               subtitle={t('home.joinHint')}

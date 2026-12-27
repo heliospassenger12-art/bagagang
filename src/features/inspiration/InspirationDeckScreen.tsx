@@ -14,7 +14,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { setInspirationLiked } from '@/services/inspiration';
-import { BrandTitle, Button, EmptyState, Icon, KineticTitle, PressableScale, Screen, ScreenHeader, Text, useSafeInsets, useTheme, useToast, type IconName } from '@/ui';
+import { BrandTitle, Button, EmptyState, Icon, KineticTitle, PressableScale, Screen, ScreenHeader, Text, useBarColor, useSafeInsets, useTheme, useToast, type IconName } from '@/ui';
 import { brand } from '@/ui/brand';
 
 import { DeckCard } from './DeckCard';
@@ -48,6 +48,7 @@ function Deck({ theme, me }: { theme: InspirationTheme; me: User }) {
   const { width: window } = useWindowDimensions();
   const width = Math.min(window, 520);
   const look = lookOf(theme.key);
+  useBarColor(look.deep);
   const liked = useSession((state) => state.inspirationLikedByUser?.[me.id]) ?? NONE;
   // Paquet tiré une fois : une destination aimée ne disparaît pas sous le doigt.
   const [round, setRound] = useState(0);

@@ -9,7 +9,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { KineticTitle, PressableScale, Text, useSafeInsets, useTheme } from '@/ui';
+import { KineticTitle, PressableScale, Text, useSafeInsets, useBarColor, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
 
 import { FlyingPlane } from './FlyingPlane';
@@ -127,6 +127,7 @@ export function StartChoice({ name, onChoose, onTutorial, onLater }: StartChoice
 
   const way = START_WAYS[front] as StartWay;
   const look = PACKS[way];
+  useBarColor(look.sky[0]);
   return (
     <View style={styles.screen} testID="onboarding-choice">
       {START_WAYS.map((key, index) => (

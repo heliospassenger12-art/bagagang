@@ -683,6 +683,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   de données personnelles s'ajoute à `SEALED_KEYS`. Limite à dire : sur le web, du code tournant DANS la page peut
   se servir de la clé (pas la lire) ; l'app native n'a été vérifiée que par tests simulés.
   Code d'ouverture du SITE : `services/webLock.ts` + `WebLockGate` (dans un `Modal`, au-dessus des feuilles), réglé par `WebLockSetting`.
+- **Site installable** (27/12) : icône sur l'écran d'accueil et plein écran. `scripts/web-app.mjs` (après `web-security.mjs`) ajoute les balises ;
+  fiche, icônes et `plein-ecran.js` dans `public/app/` ; chemins relatifs (même fiche sous `/bagagang` et sur bagagang.com). Pas de « service
+  worker » (il garderait une vieille version). La barre du haut suit l'écran : `useBarColor` (`src/ui/barColor.ts`), à poser sur tout écran dont le haut
+  a sa couleur. Mode d'emploi : `InstallRow` (accueil, navigateur d'un téléphone seulement ; `services/webApp.ts`). Sur iPhone, l'appli installée a son PROPRE
+  stockage : elle démarre de zéro, et un lien (e-mail, invitation) s'ouvre dans Safari, pas dans elle. D'où le CODE dans l'e-mail
+  (`supabase/emails/connexion.html`, à poser en ligne avec l'accord du propriétaire) et le lien d'invitation à coller dans « Rejoindre un voyage ».
 - **Fichiers ouverts lus sur Internet** (direct, radar, trajets) : toujours par `readOpen` (`services/openFiles.ts` : ni cookie, ni adresse de
   page, délai et taille bornés) ; un calcul sur ces données a toujours une limite (`MOST_…`).
 - **Position cachée** des photos et vidéos : effacée avant tout envoi (`src/domain/hiddenLocation.ts`, appelée par

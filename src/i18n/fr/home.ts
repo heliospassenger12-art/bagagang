@@ -16,6 +16,22 @@ export const home = {
   booked: 'J’ai déjà réservé',
   bookedHint: 'Vos mails et billets',
   joinHint: 'Avec le lien ou le code d’un ami',
+  install: {
+    title: 'Installer l’appli',
+    hint: 'Sur l’écran d’accueil, en plein écran',
+    iphone: {
+      one: 'Dans Safari, touchez « Partager » (le carré avec une flèche).',
+      two: 'Choisissez « Sur l’écran d’accueil », puis « Ajouter ».',
+      three: 'Ouvrez BagaGang avec sa nouvelle icône.',
+    },
+    android: {
+      one: 'Dans Chrome, touchez les trois points en haut.',
+      two: 'Choisissez « Ajouter à l’écran d’accueil ».',
+      three: 'Ouvrez BagaGang avec sa nouvelle icône.',
+    },
+    before: 'Faites-le avant de créer un voyage : l’appli installée démarre de zéro.',
+    trips: 'L’appli installée démarre de zéro. Vos voyages partagés en ligne reviennent avec votre compte et votre code de secours, pas les autres.',
+  },
   memoriesHint: 'Vos voyages passés',
   pastTrips: 'Voyages terminés',
   openTrip: 'Ouvrir le voyage {name}',

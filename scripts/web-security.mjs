@@ -85,6 +85,8 @@ export const POLICY = [
   "font-src 'self' data:",
   `connect-src ${connect.join(' ')}`,
   "worker-src 'self' blob:",
+  // Fiche du site installé sur l'écran d'accueil (`scripts/web-app.mjs`).
+  "manifest-src 'self'",
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",

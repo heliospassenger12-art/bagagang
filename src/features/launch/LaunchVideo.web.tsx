@@ -2,6 +2,7 @@ import { Asset } from 'expo-asset';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useReducedMotion } from 'react-native-reanimated';
 
+import { useBarColor } from '@/ui/barColor';
 import { brand } from '@/ui/brand';
 
 import { LaunchAnimation } from './LaunchAnimation';
@@ -86,6 +87,7 @@ export function LaunchVideo({ onDone }: LaunchVideoProps) {
   const reduced = useReducedMotion();
   const [failed, setFailed] = useState(false);
   const fail = useCallback(() => setFailed(true), []);
+  useBarColor(reduced || failed ? brand.colors.lagon : brand.colors.creme, true);
   if (reduced || failed) return <LaunchAnimation onDone={onDone} />;
   return <Video onDone={onDone} onFail={fail} />;
 }

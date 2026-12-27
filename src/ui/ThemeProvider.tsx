@@ -5,6 +5,7 @@ import { useColorScheme } from 'react-native';
 
 import { useSession } from '@/data/session';
 
+import { useBaseBarColor } from './barColor';
 import { darkTheme, lightTheme, type Theme } from './theme';
 
 const ThemeContext = createContext<Theme>(lightTheme);
@@ -23,6 +24,7 @@ export function AppThemeProvider({ children }: AppThemeProviderProps) {
   const preference = useSession((state) => state.themePreference);
   const scheme = preference === 'system' ? (systemScheme === 'dark' ? 'dark' : 'light') : preference;
   const theme = scheme === 'dark' ? darkTheme : lightTheme;
+  useBaseBarColor(theme.colors.background);
 
   return (
     <ThemeContext.Provider value={theme}>

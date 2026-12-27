@@ -13,6 +13,8 @@ export const account = {
   sendCode: 'Recevoir l’e-mail',
   codeSent: 'Code envoyé à {email}',
   linkSent: 'E-mail envoyé à {email}. Ouvrez-le et touchez le lien : vous serez connecté. S’il contient un code, tapez-le ici.',
+  /** Site installé sur l'écran d'accueil : le lien de l'e-mail s'ouvrirait ailleurs, dans Safari. */
+  codeOnly: 'E-mail envoyé à {email}. Tapez ici le code qu’il contient, sans toucher le lien.',
   linkExpired: 'Ce lien ne marche plus (trop vieux ou déjà utilisé). Demandez-en un nouveau.',
   linkFailed: 'La connexion par le lien n’a pas marché. Réessayez.',
   linkConfirm: 'Ce lien de connexion n’a pas été demandé depuis ce navigateur.\n\nSe connecter au compte {email} ?',

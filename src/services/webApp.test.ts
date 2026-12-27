@@ -1,0 +1,44 @@
+import { Platform } from 'react-native';
+
+import { installGuide, isInstalledSite } from './webApp';
+
+function browser(userAgent: string, more: { standalone?: boolean; maxTouchPoints?: number; matches?: boolean } = {}) {
+  const g = globalThis as Record<string, unknown>;
+  Object.defineProperty(g, 'navigator', { configurable: true, value: { userAgent, maxTouchPoints: 0, ...more } });
+  Object.defineProperty(g, 'window', { configurable: true, value: { matchMedia: () => ({ matches: more.matches ?? false }) } });
+}
+
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1';
+const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15';
+
+describe('site installé sur l’écran d’accueil', () => {
+  const os = Platform.OS;
+  beforeEach(() => {
+    Platform.OS = 'web';
+  });
+  afterAll(() => {
+    Platform.OS = os;
+  });
+
+  it('montre le mode d’emploi du bon téléphone, rien sur un ordinateur', () => {
+    browser(IPHONE);
+    expect(installGuide()).toBe('iphone');
+    browser(MAC, { maxTouchPoints: 5 });
+    expect(installGuide()).toBe('iphone');
+    browser('Mozilla/5.0 (Linux; Android 16) Chrome/140 Mobile');
+    expect(installGuide()).toBe('android');
+    browser(MAC);
+    expect(installGuide()).toBeNull();
+  });
+
+  it('ne propose plus rien une fois installé, ni dans l’app', () => {
+    browser(IPHONE, { standalone: true });
+    expect(isInstalledSite()).toBe(true);
+    expect(installGuide()).toBeNull();
+    browser('Android', { matches: true });
+    expect(installGuide()).toBeNull();
+    browser(IPHONE);
+    Platform.OS = 'ios';
+    expect(installGuide()).toBeNull();
+  });
+});
