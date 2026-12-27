@@ -79,8 +79,8 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
         {transport.length > 0 ? (
           <>
             {transport.map(card)}
-            {/* En toutes lettres, sous le dernier billet : un « + » seul n'était pas vu, et on repartait sans son retour. */}
-            <Button title={t(transport.length === 1 ? 'tickets.list.addReturn' : 'tickets.list.addOther')} icon="add" variant="accent" size="lg" fullWidth onPress={openNew} testID="tickets-add" />
+            {/* En toutes lettres, sous le dernier billet : un « + » seul n'était pas vu. Jamais « billet retour » : on peut ne prévoir que l'aller. */}
+            <Button title={t('tickets.list.addOther')} icon="add" variant="accent" size="lg" fullWidth onPress={openNew} testID="tickets-add" />
           </>
         ) : (
           <Card style={{ gap: spacing.md }} testID="tickets-empty">

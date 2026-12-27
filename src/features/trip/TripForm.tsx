@@ -147,8 +147,8 @@ export function TripForm({
     patch({ coverKey });
   };
 
-  const setDates = ({ start, end }: { start: ISODate; end: ISODate }) => {
-    patch({ startDate: start, endDate: end });
+  const setDates = ({ start, end }: { start: ISODate; end: ISODate | null }) => {
+    patch({ startDate: start, endDate: end, oneWay: end === null });
     clearError('startDate');
     clearError('endDate');
   };
@@ -269,6 +269,7 @@ export function TripForm({
         <TripDatesCard
           startDate={values.startDate}
           endDate={values.endDate}
+          oneWay={values.oneWay}
           startError={errors.startDate ? t(errors.startDate) : undefined}
           endError={errors.endDate ? t(errors.endDate) : undefined}
           onChange={setDates}

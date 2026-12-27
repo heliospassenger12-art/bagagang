@@ -37,7 +37,7 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
   useEffect(() => {
     onDraft?.(dirty ? { minMinor, maxMinor } : null);
   }, [onDraft, dirty, minMinor, maxMinor]);
-  const guide = maxMinor !== null && maxMinor > 0 ? budgetGuide(maxMinor, currency, days) : null;
+  const guide = !ctx.trip.oneWay && maxMinor !== null && maxMinor > 0 ? budgetGuide(maxMinor, currency, days) : null;
   const money = (minor: number) => formatMoney(minor, currency, { compact: true });
   const rangeText =
     minMinor !== null && maxMinor !== null

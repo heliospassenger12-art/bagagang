@@ -2,7 +2,7 @@
  * Partage vers les réseaux sociaux : formats prêts à publier, recadrage
  * centré et légende pré-remplie (toujours modifiable par l'utilisateur).
  */
-import { formatDateRange } from './dates';
+import { formatTripDates } from './oneWay';
 import type { Trip, TripType } from './types';
 import { mainDestination, routeLabel } from './roadTrip';
 
@@ -104,11 +104,11 @@ export function buildHashtags(trip: Pick<Trip, 'destination' | 'type'>, albumNam
  * « 📍 Rome · 12–15 mai 2027 » / nom de l'album / hashtags.
  */
 export function buildCaption(input: {
-  trip: Pick<Trip, 'destination' | 'type' | 'startDate' | 'endDate'>;
+  trip: Pick<Trip, 'destination' | 'type' | 'startDate' | 'endDate' | 'oneWay'>;
   albumName?: string;
 }): string {
   const { trip, albumName } = input;
-  const lines = [`📍 ${routeLabel(trip.destination)} · ${formatDateRange(trip.startDate, trip.endDate)}`];
+  const lines = [`📍 ${routeLabel(trip.destination)} · ${formatTripDates(trip)}`];
   if (albumName?.trim()) lines.push(albumName.trim());
   return `${lines.join('\n')}\n\n${buildHashtags(trip, albumName).join(' ')}`;
 }

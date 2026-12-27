@@ -31,6 +31,7 @@ import {
   tripDurationDays,
   zonedDayOf,
 } from '@/domain/dates';
+import { formatTripDates } from '@/domain/oneWay';
 import { buildItinerary, formatCoordinates, isTransport, type ItineraryDay, type ItineraryStep } from '@/domain/itinerary';
 import { formatMoney } from '@/domain/money';
 import { selectVisibleTripData, type TripRows, type VisibleTripData } from '@/domain/offline';
@@ -276,14 +277,14 @@ function coverHtml(input: BookletInput, viewerName: string): string {
   const { trip, labels, members } = input;
   const days = tripDurationDays(trip.startDate, trip.endDate);
   const duration = fill(days < 2 ? labels.durationDays.one : labels.durationDays.other, { count: days });
-  const dates = formatDateRange(trip.startDate, trip.endDate);
+  const dates = formatTripDates(trip);
   const notice =
     input.scope === 'mine' ? fill(e(labels.scopeMine), { name: e(viewerName) }) : e(labels.scopeGroup);
   return `<div class="cover">
 <p class="brand">${e(labels.appName)} · ${e(labels.documentTitle)}</p>
 <h1>${e(trip.name)}</h1>
 ${trip.destination.trim() ? `<p class="where">${e(routeLabel(trip.destination))}</p>` : ''}
-<p class="when">${e([dates, duration].filter(Boolean).join(' · '))}</p>
+<p class="when">${e([dates, trip.oneWay ? '' : duration].filter(Boolean).join(' · '))}</p>
 <div class="rule"></div>
 <p class="label">${e(labels.participants)}</p>
 <p class="people">${members.map((member) => e(member.name)).join(' · ')}</p>

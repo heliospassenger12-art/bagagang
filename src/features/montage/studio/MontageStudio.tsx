@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
-import { formatDateRange } from '@/domain/dates';
+import { formatTripDates, shownEnd } from '@/domain/oneWay';
 import { clockDuration, MONTAGE_INTRO_MAX, moveMediaId, sameMediaOrder } from '@/domain/montage';
 import {
   applyMontageStyle,
@@ -97,9 +97,9 @@ export function MontageStudio({ ctx, montage }: MontageStudioProps) {
       buildPlayback({
         montage: { title: montage.title, intro, mediaIds: order, edit },
         items,
-        credits: { names: members.map((member) => member.name), startDate: trip.startDate, endDate: trip.endDate },
+        credits: { names: members.map((member) => member.name), startDate: trip.startDate, endDate: shownEnd(trip) },
       }),
-    [montage.title, intro, order, edit, items, members, trip.startDate, trip.endDate],
+    [montage.title, intro, order, edit, items, members, trip],
   );
 
   const change = (patch: Partial<Omit<MontageEdit, 'styleId' | 'clips'>>) => setEdit((current) => changeMontageEdit(current, patch));
@@ -146,7 +146,7 @@ export function MontageStudio({ ctx, montage }: MontageStudioProps) {
     goBackOr(montagePath(tripId, montage.id));
   };
 
-  const credits = [montage.title, members.map((member) => member.name).join(' · '), formatDateRange(trip.startDate, trip.endDate)]
+  const credits = [montage.title, members.map((member) => member.name).join(' · '), formatTripDates(trip)]
     .filter(Boolean)
     .join('\n');
 

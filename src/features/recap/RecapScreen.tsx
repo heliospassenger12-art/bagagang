@@ -5,7 +5,7 @@ import { Image as RNImage, ScrollView, StyleSheet, useWindowDimensions, View } f
 
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { formatDateRange } from '@/domain/dates';
+import { formatTripDates } from '@/domain/oneWay';
 import { recapPhotoChoices, tripRecap, type RecapEarth, type RecapPicture } from '@/domain/recap';
 import type { MediaItem } from '@/domain/types';
 import { useLocalFileUri } from '@/features/common/useLocalFileUri';
@@ -68,7 +68,7 @@ function RecapContent({ ctx }: { ctx: TripContext }) {
   const [seen, setSeen] = useState<{ view: RecapView; earth: RecapEarth | null } | null>(null);
   const answered = seen !== null && seen.view === plan?.view;
   const map = plan && { ...plan.drawing, earth: answered ? seen.earth : null };
-  const subtitle = [routeLabel(trip.destination), formatDateRange(trip.startDate, trip.endDate)].filter(Boolean).join(' · ');
+  const subtitle = [routeLabel(trip.destination), formatTripDates(trip)].filter(Boolean).join(' · ');
 
   // Navigateur : l'image est dessinée d'avance, car Safari n'ouvre le partage que dans l'instant qui suit le toucher.
   const [ready, setReady] = useState<{ uri: string; background: string } | null>(null);

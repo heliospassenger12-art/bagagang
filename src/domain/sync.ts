@@ -10,6 +10,7 @@
  * Le moteur qui parle au serveur est dans `src/services/sync/`.
  */
 import { postcardDesignFiles, type PostcardDesign } from './postcards';
+import { OPEN_END, oneWaySpanEnd } from './oneWay';
 import { isSharedFilePath, sanitizeRemoteRow } from './remoteShape';
 import type { ID, Montage, MontageClipEdit, MontageEdit, TableName, Tables } from './types';
 
@@ -185,7 +186,8 @@ export function snakeToCamel(key: string): string {
 /** Champs de l'app qui n'existent pas comme colonne (gardés ailleurs dans la base). */
 const LOCAL_ONLY_FIELDS: Partial<Record<TableName, readonly string[]>> = {
   // `Trip.memberIds` vit dans la table trip_members.
-  trips: ['memberIds'],
+  // `Trip.oneWay` s'écrit dans `end_date` (`OPEN_END`).
+  trips: ['memberIds', 'oneWay'],
 };
 
 /** Colonnes numériques que la base peut renvoyer en texte (grands entiers, décimaux). */
@@ -207,6 +209,7 @@ export function toRemoteRow<K extends SyncedTable>(table: K, row: Tables[K]): Re
     if (skip.includes(key) || key === 'sealed') continue;
     out[camelToSnake(key)] = value === undefined ? null : value;
   }
+  if (table === 'trips' && (row as Tables['trips']).oneWay) out.end_date = OPEN_END;
   if (table === 'trips' && out.mobility == null) out.mobility = 'ideas';
   if (table === 'trips' && out.planned_guests == null) out.planned_guests = [];
   // Les lignes d'avant la « boîte à envies » n'ont pas d'envies en vrac : la colonne n'accepte pas le vide.
@@ -281,6 +284,10 @@ export function fromRemoteRow<K extends SyncedTable>(table: K, raw: RemoteRow, e
     if (key.endsWith('_at')) out[camel] = normalizeTimestamp(value);
     else if (numeric.includes(camel) && value !== null) out[camel] = Number(value);
     else out[camel] = value;
+  }
+  if (table === 'trips') {
+    out.oneWay = out.endDate === OPEN_END;
+    if (out.oneWay) out.endDate = oneWaySpanEnd(String(out.startDate), String(out.destination ?? ''));
   }
   // Champs libres et chemins de fichiers remis en forme : la ligne a pu être écrite hors de l'app.
   return { ...sanitizeRemoteRow(table, out), ...extra } as Tables[K];

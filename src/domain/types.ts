@@ -111,7 +111,10 @@ export interface Trip extends BaseEntity {
   name: string;
   destination: string;
   startDate: ISODate;
+  /** Dernier jour du voyage ; sans retour prévu (`oneWay`), fin de la période à organiser (voir src/domain/oneWay.ts). */
   endDate: ISODate;
+  /** Aller simple : pas de retour prévu. Ne jamais montrer `endDate` ni une durée. */
+  oneWay?: boolean;
   type: TripType;
   coverKey: CoverKey;
   baseCurrency: CurrencyCode;

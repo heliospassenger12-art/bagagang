@@ -84,6 +84,7 @@ export function NewTripScreen() {
           destination: values.destination,
           startDate: values.startDate ?? '',
           endDate: values.endDate ?? '',
+          oneWay: values.oneWay,
           type: values.type,
           coverKey: values.coverKey,
           baseCurrency: values.baseCurrency,

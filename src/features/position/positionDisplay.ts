@@ -40,7 +40,7 @@ export function untilText(endsAt: number, now: number): string {
 }
 
 /** L'heure de fin se compte depuis l'appui, pas depuis l'ouverture de la feuille. */
-export function endFromNow(length: ShareLength, trip: Pick<Trip, 'startDate' | 'endDate'>): number {
+export function endFromNow(length: ShareLength, trip: Pick<Trip, 'startDate' | 'endDate' | 'oneWay'>): number {
   const now = Date.now();
   return shareEnd(length, now, trip, deviceTimeZone()) ?? now + 60 * 60_000;
 }

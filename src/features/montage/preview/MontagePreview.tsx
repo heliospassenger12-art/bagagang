@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { buildPlayback } from '@/domain/montageEdit';
+import { shownEnd } from '@/domain/oneWay';
 import type { Montage } from '@/domain/types';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { t } from '@/i18n';
@@ -33,9 +34,9 @@ export function MontagePreview({ ctx, montage }: MontagePreviewProps) {
       buildPlayback({
         montage,
         items: selection.items,
-        credits: { names: members.map((member) => member.name), startDate: trip.startDate, endDate: trip.endDate },
+        credits: { names: members.map((member) => member.name), startDate: trip.startDate, endDate: shownEnd(trip) },
       }),
-    [montage, selection.items, members, trip.startDate, trip.endDate],
+    [montage, selection.items, members, trip],
   );
   const close = () => goBackOr(montagePath(tripId, montage.id));
 

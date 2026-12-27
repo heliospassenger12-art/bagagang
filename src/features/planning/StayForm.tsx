@@ -81,7 +81,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   // `thread=1` : le même renseignement, qui survit à un rechargement de la page.
   const { thread } = useLocalSearchParams<{ thread?: string }>();
   const fromThread = usePrepReturn()?.step === 'lodging' || thread === '1';
-  const nights = road && start ? { start: toISODate(start), end: end && end > start ? toISODate(end) : addDays(toISODate(start), 1) } : { start: trip.startDate, end: trip.endDate };
+  const nights = road && start ? { start: toISODate(start), end: end && end > start ? toISODate(end) : addDays(toISODate(start), 1) } : { start: trip.startDate, end: trip.oneWay ? trip.startDate : trip.endDate };
   const goNext = useNextPrepStep(ctx, 'lodging');
   const chooseWho = (next: StayWho) => {
     haptics.selection();
@@ -99,7 +99,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
       return;
     }
     const from = (road ? start : null) ?? dayAt(trip.startDate, 15) ?? new Date();
-    const to = (road ? end : null) ?? dayAt(trip.endDate, 11);
+    const to = (road ? end : null) ?? (trip.oneWay ? null : dayAt(trip.endDate, 11));
     if (to && to.getTime() <= from.getTime()) {
       setError(t('stay.where.datesWrong'));
       return;

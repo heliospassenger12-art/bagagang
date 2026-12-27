@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { fitFrame, titleCardText } from '@/domain/montage';
+import { shownEnd } from '@/domain/oneWay';
 import { buildPlayback } from '@/domain/montageEdit';
 import type { Montage } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -58,9 +59,9 @@ export function MontageDetail({ ctx, montage }: MontageDetailProps) {
       buildPlayback({
         montage,
         items: selection.items,
-        credits: { names: members.map((member) => member.name), startDate: trip.startDate, endDate: trip.endDate },
+        credits: { names: members.map((member) => member.name), startDate: trip.startDate, endDate: shownEnd(trip) },
       }),
-    [montage, selection.items, members, trip.startDate, trip.endDate],
+    [montage, selection.items, members, trip],
   );
 
   const hero = fitFrame(montage.format, { width: HERO_EDGE, height: HERO_EDGE });

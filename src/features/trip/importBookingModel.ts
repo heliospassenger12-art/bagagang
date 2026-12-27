@@ -326,7 +326,11 @@ export function formPatchFrom(pending: PendingImport, values: TripFormValues): P
   const range = tripDays(pending.items);
   if (range) {
     patch.startDate = range.start;
-    patch.endDate = range.end;
+    // Un seul billet d'aller : son jour n'est pas un retour. Un retour déjà choisi est gardé s'il tient encore.
+    const only = pending.items.length === 1 ? pending.items[0].booking : null;
+    const outbound = only !== null && !only.endDate && !['lodging', 'activity', 'excursion', 'other'].includes(only.kind);
+    if (!outbound) Object.assign(patch, { endDate: range.end, oneWay: false });
+    else if (!values.endDate || values.endDate <= range.start) Object.assign(patch, { endDate: null, oneWay: true });
   }
   return patch;
 }

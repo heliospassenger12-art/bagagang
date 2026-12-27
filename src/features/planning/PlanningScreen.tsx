@@ -6,7 +6,7 @@ import { ALL_CATALOG_PLACES } from '@/data/catalog';
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { session, useSession } from '@/data/session';
-import { addDays, deviceTimeZone, diffDays, formatRelativeDay, todayISO } from '@/domain/dates';
+import { addDays, deviceTimeZone, diffDays, formatRelativeDay, todayISO, zonedDayOf } from '@/domain/dates';
 import { canManage, canView } from '@/domain/permissions';
 import { placeOfEvent } from '@/domain/eventPlace';
 import { draftDays } from '@/domain/programDraft';
@@ -214,8 +214,12 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
     }, [view]),
   );
   const tripDays = useMemo(
-    () => Array.from({ length: Math.min(60, Math.max(1, diffDays(trip.startDate, trip.endDate) + 1)) }, (_, index) => addDays(trip.startDate, index)),
-    [trip.startDate, trip.endDate],
+    () => {
+      // Aller simple : l'agenda va aussi jusqu'au dernier événement placé.
+      const last = trip.oneWay ? shown.reduce((day, event) => (zonedDayOf(event.startsAt, trip.timezone) > day ? zonedDayOf(event.startsAt, trip.timezone) : day), trip.endDate) : trip.endDate;
+      return Array.from({ length: Math.min(60, Math.max(1, diffDays(trip.startDate, last) + 1)) }, (_, index) => addDays(trip.startDate, index));
+    },
+    [trip, shown],
   );
   const entries = useMemo(
     () =>

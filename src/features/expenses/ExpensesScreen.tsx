@@ -53,8 +53,8 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
   const cost = useMemo(() => myCost(visible, me.id, currency), [visible, me.id, currency]);
   const stats = useMemo(() => memberStats(group, trip.memberIds, currency), [group, trip.memberIds, currency]);
   const tripSummary = useMemo(
-    () => tripCost(group, { memberIds: trip.memberIds, startDate: trip.startDate, endDate: trip.endDate }, currency),
-    [group, trip.memberIds, trip.startDate, trip.endDate, currency],
+    () => tripCost(group, { memberIds: trip.memberIds, startDate: trip.startDate, endDate: trip.endDate, oneWay: trip.oneWay }, currency),
+    [group, trip.memberIds, trip.startDate, trip.endDate, trip.oneWay, currency],
   );
 
   const rows = useMemo<Row[]>(() => {

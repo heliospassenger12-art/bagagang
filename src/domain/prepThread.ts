@@ -19,6 +19,7 @@
  *   au programme sans billet ni numéro : commencée. Un concert n'y compte pas. « On se débrouille » (dit par la
  *   personne) : il n'y a pas de billet, l'étape est faite ;
  * - Logement : un hébergement avec un dernier jour, ou son bon de réservation. L'adresse aide, mais n'est pas exigée
+ *   Aller simple : le dernier jour n'est pas demandé non plus.
  *   (retour d'une testeuse, 25/12 : l'étape restait incomplète après l'import de sa réservation) ;
  * - Envies : ELLE a noté une envie (lieu aimé ou idée écrite). Ses thèmes seuls : commencée. Ni ses « pourquoi
  *   pas », ni les envies des autres ne comptent ;
@@ -71,9 +72,9 @@ export interface PrepInput {
 const TRIP_TYPES: readonly PlanEventType[] = ['flight', 'train', 'bus', 'boat', 'car'];
 const isTrip = (event: PlanEvent) => TRIP_TYPES.includes(event.type);
 
-/** Ce qu'il manque à un hébergement : son dernier jour. Ni le point sur la carte (24/12) ni l'adresse (25/12) ne sont exigés. */
-export function lodgingMissing(event: PlanEvent): LodgingPart[] {
-  return event.endsAt ? [] : ['end'];
+/** Ce qu'il manque à un hébergement : son dernier jour (sauf aller simple). Ni le point sur la carte (24/12) ni l'adresse (25/12) ne sont exigés. */
+export function lodgingMissing(event: PlanEvent, trip: Pick<Trip, 'oneWay'>): LodgingPart[] {
+  return event.endsAt || trip.oneWay ? [] : ['end'];
 }
 
 /** Ce que la personne voit dans CE voyage, rangé par étape. */
@@ -113,7 +114,7 @@ export function prepCounts(input: PrepInput): PrepCounts {
     gang: Math.max(tripHeadcount(input.trip), input.people ?? 0),
     bags: seen.bagItems.length > 0 && seen.bagsLeft === 0 ? seen.bags.length : 0,
     tickets: byCar ? 1 : booked,
-    lodging: seen.stays.filter((stay) => lodgingMissing(stay).length === 0).length || (seen.stays.length === 0 ? seen.hotelTickets.length : 0),
+    lodging: seen.stays.filter((stay) => lodgingMissing(stay, input.trip).length === 0).length || (seen.stays.length === 0 ? seen.hotelTickets.length : 0),
     wishes: seen.mine ? seen.mine.wishes.length + (seen.mine.ideas ?? []).length : 0,
     program: seen.outings.length,
   };
@@ -132,8 +133,8 @@ export function prepMissing(input: PrepInput): PrepMissing {
     if (bare) missing.tickets = { eventId: bare.id, title: bare.title };
   }
   if (counts.lodging === 0) {
-    const best = [...seen.stays].sort((a, b) => mineFirst(a, b) || lodgingMissing(a).length - lodgingMissing(b).length)[0];
-    if (best) missing.lodging = { eventId: best.id, parts: lodgingMissing(best) };
+    const best = [...seen.stays].sort((a, b) => mineFirst(a, b) || lodgingMissing(a, input.trip).length - lodgingMissing(b, input.trip).length)[0];
+    if (best) missing.lodging = { eventId: best.id, parts: lodgingMissing(best, input.trip) };
   }
   const themes = (seen.mine?.themes.length ?? 0) + (input.eventTastes ?? 0);
   if (counts.wishes === 0 && themes > 0) missing.wishes = { themes };

@@ -10,6 +10,7 @@ import { db } from '@/data/db';
 import { newEntity, newId } from '@/data/ids';
 import { session } from '@/data/session';
 import { deviceTimeZone, isValidISODate, isValidTimeZone } from '@/domain/dates';
+import { oneWaySpanEnd } from '@/domain/oneWay';
 import { audienceOf, normalizeShare } from '@/domain/permissions';
 import { normalizePlannedGuests, plannedGuestsOf } from '@/domain/plannedGuests';
 import { postcardDesignFiles } from '@/domain/postcards';
@@ -26,7 +27,10 @@ export interface TripInput {
   name: string;
   destination: string;
   startDate: ISODate;
+  /** Ignoré si `oneWay` : la période à organiser est calculée. */
   endDate: ISODate;
+  /** Aller simple, sans retour prévu. */
+  oneWay?: boolean;
   type: TripType;
   coverKey: CoverKey;
   baseCurrency: CurrencyCode;
@@ -167,13 +171,16 @@ function requireRemovable(tripId: ID, removedIds: readonly ID[]): void {
 
 export async function createTrip(input: TripInput, createdBy: ID): Promise<Trip> {
   if (!db.get('users', createdBy)) throw new ServiceError('not-found', `users/${createdBy}`);
-  checkDates(input.startDate, input.endDate);
+  if (!isValidISODate(input.startDate)) throw new ServiceError('invalid', 'startDate');
+  const endDate = input.oneWay ? oneWaySpanEnd(input.startDate, input.destination) : input.endDate;
+  checkDates(input.startDate, endDate);
   const trip: Trip = {
     ...newEntity(),
     name: requireName(input.name),
     destination: input.destination.replace(/\s+/g, ' ').trim(),
     startDate: input.startDate,
-    endDate: input.endDate,
+    endDate,
+    oneWay: input.oneWay === true,
     type: input.type,
     coverKey: input.coverKey,
     baseCurrency: cleanCurrency(input.baseCurrency),
@@ -215,12 +222,15 @@ export async function updateTrip(tripId: ID, patch: TripPatch, actorId: ID): Pro
   const next: Partial<Trip> = {};
   if (patch.name !== undefined) next.name = requireName(patch.name);
   if (patch.destination !== undefined) next.destination = patch.destination.replace(/\s+/g, ' ').trim();
-  if (patch.startDate !== undefined || patch.endDate !== undefined) {
+  const oneWay = patch.oneWay ?? current.oneWay === true;
+  if (patch.startDate !== undefined || patch.endDate !== undefined || patch.oneWay !== undefined || (oneWay && patch.destination !== undefined)) {
     const startDate = patch.startDate ?? current.startDate;
-    const endDate = patch.endDate ?? current.endDate;
+    if (!isValidISODate(startDate)) throw new ServiceError('invalid', 'startDate');
+    const endDate = oneWay ? oneWaySpanEnd(startDate, next.destination ?? current.destination) : (patch.endDate ?? current.endDate);
     checkDates(startDate, endDate);
     next.startDate = startDate;
     next.endDate = endDate;
+    next.oneWay = oneWay;
   }
   if (patch.type !== undefined) next.type = patch.type;
   if (patch.coverKey !== undefined) next.coverKey = patch.coverKey;

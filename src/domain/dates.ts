@@ -245,15 +245,18 @@ export function daysUntil(start: ISODate, today: ISODate = todayISO()): number {
   return diffDays(today, start);
 }
 
+/** Sans retour prévu, le voyage est rangé avec les anciens après ce nombre de jours. */
+export const ONE_WAY_LAST_DAY = 30;
+
 export type TripStatus = 'upcoming' | 'ongoing' | 'past';
 
 /** Où en est le voyage : à venir, en cours (premier et dernier jour compris) ou terminé. */
 export function tripStatus(
-  trip: { startDate: ISODate; endDate: ISODate },
+  trip: { startDate: ISODate; endDate: ISODate; oneWay?: boolean },
   today: ISODate = todayISO(),
 ): TripStatus {
   // Si la fin est avant le début (saisie incohérente), le voyage dure au moins son premier jour.
-  const end = trip.endDate < trip.startDate ? trip.startDate : trip.endDate;
+  const end = trip.oneWay ? addDays(trip.startDate, ONE_WAY_LAST_DAY) : trip.endDate < trip.startDate ? trip.startDate : trip.endDate;
   if (today < trip.startDate) return 'upcoming';
   if (today > end) return 'past';
   return 'ongoing';
@@ -265,7 +268,7 @@ export function tripStatus(
  * « En cours · jour 2/4 », « Terminé ».
  */
 export function countdownLabel(
-  trip: { startDate: ISODate; endDate: ISODate },
+  trip: { startDate: ISODate; endDate: ISODate; oneWay?: boolean },
   today: ISODate = todayISO(),
 ): string {
   const status = tripStatus(trip, today);
@@ -276,6 +279,7 @@ export function countdownLabel(
   }
   const dayIndex = diffDays(trip.startDate, today) + 1;
   if (dayIndex <= 1) return 'Aujourd’hui';
+  if (trip.oneWay) return `En cours · jour ${dayIndex}`;
   return `En cours · jour ${dayIndex}/${tripDurationDays(trip.startDate, trip.endDate)}`;
 }
 

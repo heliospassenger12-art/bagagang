@@ -129,7 +129,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
   const [buffer, setBuffer] = useState<number>(isPort ? DEFAULT_PORT_BUFFER : DEFAULT_AIRPORT_BUFFER);
   const [consumption, setConsumption] = useState(decimalText(profile?.carConsumptionL100 ?? DEFAULT_CONSUMPTION_L100));
   const [fuelPrice, setFuelPrice] = useState(decimalText((profile?.fuelPriceMinor ?? DEFAULT_FUEL_PRICE_MINOR) / 100));
-  const [days, setDays] = useState(String(parkingDays(zonedDayOf(flight.startsAt, tz), trip.endDate)));
+  const [days, setDays] = useState(String(parkingDays(zonedDayOf(flight.startsAt, tz), trip.oneWay ? null : trip.endDate)));
   const [parkingPrice, setParkingPrice] = useState(decimalText(DEFAULT_PARKING_DAY_MINOR / 100));
   const [saving, setSaving] = useState(false);
 

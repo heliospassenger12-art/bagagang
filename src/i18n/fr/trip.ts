@@ -135,6 +135,8 @@ export const trip = {
     },
     leave: 'Départ',
     comeBack: 'Retour',
+    noReturn: 'Pas prévu',
+    oneWay: 'Aller simple',
     datePlaceholder: 'Choisir',
     type: 'Type de voyage',
     types: {
@@ -280,6 +282,7 @@ export const trip = {
   dates: {
     title: 'Vos dates',
     toPick: 'À choisir',
+    noReturn: 'Sans date de retour',
     pickMonth: '{month}, changer de mois',
     previous: 'Mois précédent',
     next: 'Mois suivant',
@@ -399,7 +402,7 @@ export const trip = {
       tickets: {
         name: 'Billets',
         question: 'Déjà des billets ?',
-        hint: 'Aller et retour. Avion, train, bateau, bus.',
+        hint: 'L’aller suffit. Avion, train, bateau, bus.',
         action: 'Ajouter un billet',
         finish: 'Ajouter le billet',
         next: 'Ajouter mes billets',

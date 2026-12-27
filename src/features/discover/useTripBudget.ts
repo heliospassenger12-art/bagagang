@@ -23,7 +23,8 @@ export function useTripBudget(ctx: TripContext) {
     const group = groupBudget(rows, trip, me.id);
     const effective = effectiveBudget(mine, group);
     const days = tripDurationDays(trip.startDate, trip.endDate) || 1;
-    const levels = budgetLevels(effective, trip.baseCurrency, days);
+    // Sans retour prévu, on ne peut pas répartir le budget par jour : aucun prix n'est écarté.
+    const levels = budgetLevels(trip.oneWay ? null : effective, trip.baseCurrency, days);
     const team = teamEstimate(rows, trip, me.id, headcount);
     return { mine, group, effective, days, levels, headcount, team, currency: trip.baseCurrency };
   }, [rows, trip, tripId, me.id, headcount]);

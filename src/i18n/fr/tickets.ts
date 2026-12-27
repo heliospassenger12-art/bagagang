@@ -21,10 +21,9 @@ export const tickets = {
   },
   list: {
     add: 'Ajouter un billet',
-    addReturn: 'Ajouter le billet retour',
     addOther: 'Ajouter un autre billet',
     emptyTitle: 'Vos billets de transport',
-    emptyMessage: 'Aller et retour. Avion, train, bateau, bus.',
+    emptyMessage: 'L’aller suffit. Avion, train, bateau, bus.',
     papers: 'Papiers',
     others: 'Autres billets',
     othersHint: 'Concerts, musées, hôtels… Les prochains s’ajoutent depuis Programme.',

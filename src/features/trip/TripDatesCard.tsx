@@ -7,7 +7,7 @@ import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { Card, Text, useTheme } from '@/ui';
 
-import { closeRange, openRange, pickDay, type RangeSide } from './dateRange';
+import { closeRange, dropEnd, openRange, pickDay, type RangeDraft, type RangeSide } from './dateRange';
 import { TripDatesSheet } from './TripDatesSheet';
 
 export interface TripDatesCardProps {
@@ -15,16 +15,17 @@ export interface TripDatesCardProps {
   endDate: ISODate | null;
   startError?: string;
   endError?: string;
-  /** Le retour affiché a été choisi par la personne (et non proposé au lendemain). */
-  endChosen?: boolean;
-  onChange: (dates: { start: ISODate; end: ISODate; chosen: boolean }) => void;
+  /** Aller simple : « Retour » dit « Pas prévu ». */
+  oneWay?: boolean;
+  /** `end: null` : pas de retour prévu. */
+  onChange: (dates: { start: ISODate; end: ISODate | null }) => void;
 }
 
 /** Le temps de voir la plage dessinée avant que le calendrier se ferme. */
 const CLOSE_DELAY = 320;
 
 /** Départ, retour, et le nombre de nuits entre les deux, dans une seule carte. Un seul calendrier pour les deux. */
-export function TripDatesCard({ startDate, endDate, startError, endError, endChosen = true, onChange }: TripDatesCardProps) {
+export function TripDatesCard({ startDate, endDate, startError, endError, oneWay = false, onChange }: TripDatesCardProps) {
   const { colors, spacing } = useTheme();
   const nights = startDate && endDate ? diffDays(startDate, endDate) : 0;
   const [open, setOpen] = useState(false);
@@ -43,14 +44,15 @@ export function TripDatesCard({ startDate, endDate, startError, endError, endCho
     setSession((value) => value + 1);
     setOpen(true);
   };
-  const keep = (next = draft) => {
-    const dates = closeRange(next, endDate, endChosen);
+  const keep = (next: RangeDraft, previousEnd: ISODate | null = null) => {
+    const dates = closeRange(next, previousEnd);
     if (dates) onChange(dates);
   };
-  const close = () => {
+  /** `done` : le bouton du bas, qui dit « Sans date de retour ». La croix garde le retour déjà choisi. */
+  const close = (done: boolean) => {
     // Plage complète : déjà enregistrée, la fermeture est seulement avancée.
     if (closing.current) clearTimeout(closing.current);
-    else keep();
+    else keep(draft, done ? null : endDate);
     closing.current = null;
     setOpen(false);
   };
@@ -67,18 +69,18 @@ export function TripDatesCard({ startDate, endDate, startError, endError, endCho
     }, CLOSE_DELAY);
   };
 
-  const side = (which: RangeSide, label: string, date: ISODate | null, error: string | undefined) => (
+  const side = (which: RangeSide, label: string, date: ISODate | null, error: string | undefined, empty = t('trip.form.datePlaceholder')) => (
     <Pressable
       onPress={() => start(which)}
       accessibilityRole="button"
-      accessibilityLabel={`${label}, ${date ? formatDayLong(date) : t('trip.form.datePlaceholder')}`}
+      accessibilityLabel={`${label}, ${date ? formatDayLong(date) : empty}`}
       style={styles.side}
       testID={which === 'start' ? 'trip-start' : 'trip-end'}>
       <Text variant="subhead" weight="medium" tone="secondary">
         {label}
       </Text>
       <Text variant="headline" tone={date ? 'default' : 'primary'} numberOfLines={1}>
-        {date ? formatDayShort(date) : t('trip.form.datePlaceholder')}
+        {date ? formatDayShort(date) : empty}
       </Text>
       {error ? (
         <Text variant="footnote" tone="danger" accessibilityLiveRegion="polite">
@@ -103,9 +105,9 @@ export function TripDatesCard({ startDate, endDate, startError, endError, endCho
             <View style={[styles.line, { backgroundColor: colors.border }]} />
           )}
         </View>
-        {side('end', t('trip.form.comeBack'), endDate, endError)}
+        {side('end', t('trip.form.comeBack'), endDate, endError, oneWay ? t('trip.form.noReturn') : undefined)}
       </View>
-      <TripDatesSheet key={session} visible={open} draft={draft} onDay={touch} onSide={(picking) => setDraft({ ...draft, picking })} onClose={close} />
+      <TripDatesSheet key={session} visible={open} draft={draft} onDay={touch} onSide={(picking) => setDraft({ ...draft, picking })} onNoReturn={() => setDraft(dropEnd(draft))} onDone={() => close(true)} onClose={() => close(false)} />
     </Card>
   );
 }

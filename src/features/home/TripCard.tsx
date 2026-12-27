@@ -1,7 +1,8 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image, StyleSheet, View } from 'react-native';
 
-import { countdownLabel, formatDateRange, tripStatus } from '@/domain/dates';
+import { countdownLabel, tripStatus } from '@/domain/dates';
+import { formatTripDates } from '@/domain/oneWay';
 import { routeLabel } from '@/domain/roadTrip';
 import type { Trip, User } from '@/domain/types';
 import { tripCover } from '@/features/trip/tripCover';
@@ -32,7 +33,7 @@ export const TRIP_CARD_HEIGHT = 196;
 export function TripCard({ trip, members, onPress, accessibilityActions, onAccessibilityAction, pinned = false, editing = false, news = 0, testID }: TripCardProps) {
   const { colors, spacing, radius, shadow } = useTheme();
   const status = tripStatus(trip);
-  const dates = formatDateRange(trip.startDate, trip.endDate);
+  const dates = formatTripDates(trip);
   const countdown = countdownLabel(trip);
   const place = routeLabel(trip.destination);
   // Voyage nommé comme sa destination : on ne l'écrit pas deux fois.

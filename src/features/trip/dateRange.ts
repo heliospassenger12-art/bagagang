@@ -1,11 +1,10 @@
 /**
- * Dates du voyage en DEUX touchers sur le même calendrier : le départ, puis le retour (au moins un jour plus tard).
+ * Dates du voyage en DEUX touchers sur le même calendrier : le départ, puis le retour (au moins un jour plus tard),
+ * ou en UN seul : sans retour, c'est un aller simple. L'app n'invente jamais un retour (demande du propriétaire, 27/12).
  * Logique pure, testée dans dateRange.test.ts ; l'écran est `TripDatesSheet`, le même sur iPhone et sur le site.
  */
 import { addDays } from '@/domain/dates';
 import type { ISODate } from '@/domain/types';
-
-import { endAfterStart } from './tripFormModel';
 
 export type RangeSide = 'start' | 'end';
 
@@ -16,6 +15,8 @@ export interface RangeDraft {
   /** Ce que le prochain toucher fixera. */
   picking: RangeSide;
   touched: boolean;
+  /** La personne a retiré le retour. */
+  dropped?: boolean;
 }
 
 /** Ouverture du calendrier depuis « Départ » ou « Retour ». Sans départ, on commence toujours par lui. */
@@ -34,14 +35,19 @@ export function pickDay(draft: RangeDraft, day: ISODate): { draft: RangeDraft; d
   return { draft: { start: day, end: null, picking: 'end', touched: true }, done: false };
 }
 
+/** Le retour est retiré : aller simple. */
+export function dropEnd(draft: RangeDraft): RangeDraft {
+  return { ...draft, end: null, picking: 'end', touched: true, dropped: true };
+}
+
 /**
- * Dates gardées à la fermeture ; `null` : rien n'a changé. Fermé après un seul toucher, le retour est le lendemain,
- * ou le retour déjà choisi par la personne (`chosen`) s'il tient encore.
+ * Dates gardées à la fermeture ; `null` : rien n'a changé. `end: null` : pas de retour prévu. `previousEnd` : fermé par la
+ * croix après avoir changé le seul départ, le retour déjà choisi reste s'il tient encore.
  */
-export function closeRange(draft: RangeDraft, previousEnd: ISODate | null, chosen: boolean): { start: ISODate; end: ISODate; chosen: boolean } | null {
+export function closeRange(draft: RangeDraft, previousEnd: ISODate | null = null): { start: ISODate; end: ISODate | null } | null {
   if (!draft.touched || !draft.start) return null;
-  if (draft.end) return { start: draft.start, end: draft.end, chosen: true };
-  return { start: draft.start, end: endAfterStart(draft.start, previousEnd, chosen), chosen };
+  const kept = previousEnd && !draft.dropped && previousEnd > draft.start ? previousEnd : null;
+  return { start: draft.start, end: draft.end ?? kept };
 }
 
 /** Premier jour du mois d'une date, décalé de `months` mois. */

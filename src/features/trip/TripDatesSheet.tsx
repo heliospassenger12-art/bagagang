@@ -13,7 +13,11 @@ export interface TripDatesSheetProps {
   draft: RangeDraft;
   onDay: (day: ISODate) => void;
   onSide: (side: RangeSide) => void;
-  /** Croix, voile ou « Valider » : ce qui est choisi est gardé. */
+  /** Retire le retour choisi : aller simple. */
+  onNoReturn: () => void;
+  /** Le bouton du bas. */
+  onDone: () => void;
+  /** Croix ou voile : ce qui est choisi est gardé. */
   onClose: () => void;
 }
 
@@ -21,14 +25,15 @@ const WEEKDAYS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 const SIDES: readonly RangeSide[] = ['start', 'end'];
 
 /** Le calendrier du voyage : il reste ouvert entre le départ et le retour. Toucher le mois permet d'en changer vite. */
-export function TripDatesSheet({ visible, draft, onDay, onSide, onClose }: TripDatesSheetProps) {
+export function TripDatesSheet({ visible, draft, onDay, onSide, onNoReturn, onDone, onClose }: TripDatesSheetProps) {
   const { spacing } = useTheme();
   return (
     <Sheet
       visible={visible}
       onClose={onClose}
       title={t('trip.dates.title')}
-      footer={<Button title={t('common.ui.confirm')} onPress={onClose} disabled={!draft.start} fullWidth testID="trip-dates-done" />}
+      // Le départ suffit : le bouton le dit, sans rien inventer pour le retour.
+      footer={<Button title={t(draft.start && !draft.end ? 'trip.dates.noReturn' : 'common.ui.confirm')} onPress={onDone} disabled={!draft.start} fullWidth testID="trip-dates-done" />}
       testID="trip-dates">
       <View style={{ gap: spacing.md }}>
         <View style={[styles.row, { gap: spacing.sm }]}>
@@ -37,6 +42,7 @@ export function TripDatesSheet({ visible, draft, onDay, onSide, onClose }: TripD
           ))}
         </View>
         <Calendar draft={draft} onDay={onDay} />
+        {draft.end ? <Button title={t('trip.dates.noReturn')} variant="ghost" onPress={onNoReturn} fullWidth testID="trip-dates-no-return" /> : null}
       </View>
     </Sheet>
   );

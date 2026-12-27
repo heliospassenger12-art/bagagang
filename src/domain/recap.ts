@@ -21,7 +21,7 @@ export interface TripRecap {
 const NOT_A_STEP: readonly PlanEvent['type'][] = ['flight', 'train', 'bus', 'boat', 'car', 'lodging'];
 
 export function tripRecap(input: {
-  trip: Pick<Trip, 'id' | 'startDate' | 'endDate' | 'memberIds'>;
+  trip: Pick<Trip, 'id' | 'startDate' | 'endDate' | 'oneWay' | 'memberIds'>;
   viewerId: ID;
   events: readonly PlanEvent[];
   media: readonly MediaItem[];
@@ -30,7 +30,8 @@ export function tripRecap(input: {
   const { trip, viewerId } = input;
   const albumsById = new Map(input.albums.map((album) => [album.id, album]));
   return {
-    days: tripDurationDays(trip.startDate, trip.endDate),
+    // Sans retour prévu, on ne connaît pas la durée : 0, le chiffre n'est pas montré.
+    days: trip.oneWay ? 0 : tripDurationDays(trip.startDate, trip.endDate),
     travellers: trip.memberIds.length,
     steps: input.events.filter((event) => event.tripId === trip.id && !NOT_A_STEP.includes(event.type) && canView(event, viewerId, trip)).length,
     photos: input.media.filter((item) => item.tripId === trip.id && canViewMedia(item, albumsById.get(item.albumId), viewerId, trip)).length,

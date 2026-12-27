@@ -253,7 +253,7 @@ export function percentages(values: readonly number[]): number[] {
 /** Récapitulatif du coût du voyage, à partir des seules dépenses communes. */
 export function tripCost(
   expenses: readonly Expense[],
-  trip: { memberIds: readonly ID[]; startDate: ISODate; endDate: ISODate },
+  trip: { memberIds: readonly ID[]; startDate: ISODate; endDate: ISODate; oneWay?: boolean },
   baseCurrency: CurrencyCode,
 ): TripCost {
   const items = expenses.filter((expense) => isGroup(expense) && expense.kind === 'expense');
@@ -294,12 +294,13 @@ export function tripCost(
     }
   }
 
-  const tripDays = tripDurationDays(trip.startDate, trip.endDate);
+  // Sans retour prévu : durée inconnue, donc pas de « par jour » (0).
+  const tripDays = trip.oneWay ? 0 : tripDurationDays(trip.startDate, trip.endDate);
   return {
     totalMinor,
     expenseCount: items.length,
     perPersonMinor: divideMinor(totalMinor, trip.memberIds.length),
-    perDayMinor: divideMinor(totalMinor, tripDays),
+    perDayMinor: tripDays > 0 ? divideMinor(totalMinor, tripDays) : 0,
     tripDays,
     byCategory,
     byDay,

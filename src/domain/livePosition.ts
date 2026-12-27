@@ -8,7 +8,7 @@ import { addDays, isValidISODate, todayISO, zonedWallTimeToUtc } from './dates';
 import { haversineMeters, toGeoPoint, type GeoPoint } from './itinerary';
 import type { ISODate, TimeZone, Trip } from './types';
 
-type TripDates = Pick<Trip, 'startDate' | 'endDate'>;
+type TripDates = Pick<Trip, 'startDate' | 'endDate' | 'oneWay'>;
 
 export interface Fix extends GeoPoint {
   /** Précision annoncée par le téléphone, en mètres. */
@@ -86,6 +86,8 @@ function dayEnd(now: number, tz: TimeZone): number {
 export function shareEnd(length: ShareLength, now: number, trip: TripDates, tz: TimeZone): number | null {
   if (length === 'hour') return now + HOUR;
   if (length === 'day') return Math.max(dayEnd(now, tz), now + HOUR);
+  // Sans retour prévu, « tout le voyage » n'aurait pas de fin claire : on ne le propose pas.
+  if (trip.oneWay) return null;
   if (!isValidISODate(trip.startDate) || !isValidISODate(trip.endDate)) return null;
   const today = todayISO(new Date(now), tz);
   if (today < addDays(trip.startDate, -1) || today >= trip.endDate) return null;

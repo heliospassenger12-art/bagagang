@@ -5,7 +5,7 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { session } from '@/data/session';
-import { formatDateRange } from '@/domain/dates';
+import { formatTripDates } from '@/domain/oneWay';
 import { routeLabel } from '@/domain/roadTrip';
 import { errorMessage } from '@/features/common/errorMessage';
 import { CatalogAutoStart } from '@/features/stay/CatalogCard';
@@ -61,7 +61,7 @@ function StartSteps({ ctx }: { ctx: TripContext }) {
 
   if (launching) return <TripLaunch ctx={ctx} onDone={openTrip} />;
   if (step === 'where') return <WhereStep ctx={ctx} onNext={() => show('who')} />;
-  const caption = `${routeLabel(trip.destination)} · ${formatDateRange(trip.startDate, trip.endDate)}`;
+  const caption = `${routeLabel(trip.destination)} · ${formatTripDates(trip)}`;
   if (step === 'budget') return <BudgetStep ctx={ctx} caption={caption} onBack={() => show('who')} onNext={finish} />;
   return (
     <WhoStep
@@ -94,6 +94,7 @@ function WhereStep({ ctx, onNext }: { ctx: TripContext; onNext: () => void }) {
           destination: values.destination,
           startDate: values.startDate ?? trip.startDate,
           endDate: values.endDate ?? trip.endDate,
+          oneWay: values.oneWay,
           type: values.type,
           coverKey: values.coverKey,
           timezone: values.timezone,

@@ -41,12 +41,14 @@ export function TripTab({ cost, usersById, currency, onOpenExpense }: TripTabPro
         </View>
         <View style={[styles.tiles, { gap: spacing.sm }]}>
           <StatTile label={t('expenses.trip.perPerson')} value={money(cost.perPersonMinor)} testID="trip-per-person" />
-          <StatTile
-            label={t('expenses.trip.perDay')}
-            value={money(cost.perDayMinor)}
-            caption={tn('expenses.trip.perDayHint', cost.tripDays)}
-            testID="trip-per-day"
-          />
+          {cost.tripDays > 0 ? (
+            <StatTile
+              label={t('expenses.trip.perDay')}
+              value={money(cost.perDayMinor)}
+              caption={tn('expenses.trip.perDayHint', cost.tripDays)}
+              testID="trip-per-day"
+            />
+          ) : null}
           <StatTile label={t('expenses.trip.count')} value={String(cost.expenseCount)} testID="trip-count" />
         </View>
       </Card>

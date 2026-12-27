@@ -313,7 +313,7 @@ describe('retour depuis la base', () => {
   });
 
   it('aller-retour sans perte', () => {
-    const trip = makeTrip({ createdAt: '2026-12-16T10:00:00.000Z', updatedAt: '2026-12-16T10:00:00.000Z' });
+    const trip = makeTrip({ oneWay: false, createdAt: '2026-12-16T10:00:00.000Z', updatedAt: '2026-12-16T10:00:00.000Z' });
     expect(fromRemoteRow('trips', toRemoteRow('trips', trip), { memberIds: trip.memberIds })).toEqual({
       ...trip,
       mobility: 'ideas',

@@ -3,7 +3,8 @@ import { BackHandler, Platform, StyleSheet, useWindowDimensions, View } from 're
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
 import type { TripContext } from '@/data/hooks';
-import { countdownLabel, formatDateRange } from '@/domain/dates';
+import { countdownLabel } from '@/domain/dates';
+import { formatTripDates } from '@/domain/oneWay';
 import { isRoadTrip, routeLabel } from '@/domain/roadTrip';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
@@ -46,7 +47,7 @@ export function TripLaunch({ ctx, onDone }: { ctx: TripContext; onDone: () => vo
   const bagStyle = useAnimatedStyle(() => ({ opacity: arrive.get(), transform: [{ translateY: (1 - arrive.get()) * 60 }, { scale: 0.86 + arrive.get() * 0.14 }] }));
   const phraseStyle = useAnimatedStyle(() => ({ opacity: appear.get(), transform: [{ translateY: (1 - appear.get()) * 12 }] }));
 
-  const details = [road ? place : formatDateRange(trip.startDate, trip.endDate), countdownLabel(trip)].filter(Boolean).join(' · ');
+  const details = [road ? place : formatTripDates(trip), countdownLabel(trip)].filter(Boolean).join(' · ');
   return (
     <View style={styles.root} testID="trip-launch">
       <View style={[styles.center, { paddingTop: insets.top + spacing.lg, paddingHorizontal: spacing.lg, gap: spacing.xl }]}>

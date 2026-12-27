@@ -1,7 +1,8 @@
 import { Image as ExpoImage } from 'expo-image';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 
-import { countdownLabel, formatDateRange } from '@/domain/dates';
+import { countdownLabel } from '@/domain/dates';
+import { formatTripDates } from '@/domain/oneWay';
 import type { MemoryCounts, TripCover } from '@/domain/memories';
 import type { Trip } from '@/domain/types';
 import { tripCover } from '@/features/trip/tripCover';
@@ -31,7 +32,7 @@ const COVER_HEIGHT = 168;
  */
 export function TripFolderHero({ trip, finished, counts, cover, onOpenTrip, onOpenOffline }: TripFolderHeroProps) {
   const { colors, spacing, radius } = useTheme();
-  const dates = formatDateRange(trip.startDate, trip.endDate);
+  const dates = formatTripDates(trip);
   const status = countdownLabel(trip);
   // Photo qui ne se charge pas : on revient à l'illustration du voyage.
   const { uri: coverUri, onError: onCoverError } = useCoverUri(cover);

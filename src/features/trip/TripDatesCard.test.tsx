@@ -52,24 +52,32 @@ describe('TripDatesCard', () => {
     expect(onChange).not.toHaveBeenCalled();
     await press('day-2027-05-14');
     expect(onChange).toHaveBeenCalledTimes(1);
-    expect(onChange).toHaveBeenCalledWith({ start: '2027-05-10', end: '2027-05-14', chosen: true });
+    expect(onChange).toHaveBeenCalledWith({ start: '2027-05-10', end: '2027-05-14' });
     await act(async () => jest.advanceTimersByTime(1000));
     expect(find('trip-dates')).toBeUndefined();
   });
 
-  it('« Valider » après un seul toucher : retour le lendemain', async () => {
-    await show({ endChosen: false });
+  it('le bouton après un seul toucher : pas de retour', async () => {
+    await show();
     await press('trip-start');
     await press('day-2027-05-10');
     await press('trip-dates-done');
-    expect(onChange).toHaveBeenCalledWith({ start: '2027-05-10', end: '2027-05-11', chosen: false });
+    expect(onChange).toHaveBeenCalledWith({ start: '2027-05-10', end: null });
     expect(find('trip-dates')).toBeUndefined();
+  });
+
+  it('un retour déjà choisi se retire', async () => {
+    await show();
+    await press('trip-end');
+    await press('trip-dates-no-return');
+    await press('trip-dates-done');
+    expect(onChange).toHaveBeenCalledWith({ start: '2027-05-03', end: null });
   });
 
   it('« Retour » corrige la fin seule', async () => {
     await show();
     await press('trip-end');
     await press('day-2027-05-20');
-    expect(onChange).toHaveBeenCalledWith({ start: '2027-05-03', end: '2027-05-20', chosen: true });
+    expect(onChange).toHaveBeenCalledWith({ start: '2027-05-03', end: '2027-05-20' });
   });
 });

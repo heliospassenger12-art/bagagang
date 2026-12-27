@@ -6,6 +6,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { createContext, createElement, useContext, useMemo, type ReactNode } from 'react';
 
 import type { ID, Trip, User } from '@/domain/types';
+import { rollingTrip } from '@/domain/oneWay';
 
 import { useRow, useTable } from './db';
 import { useCurrentUserId } from './session';
@@ -82,7 +83,7 @@ export function useTripContext(): TripContext | null {
   const members = useTripMembers(tripId);
   const usersById = useUsersById();
   return useMemo(
-    () => (trip && me && trip.memberIds.includes(me.id) ? { tripId, trip, me, members, usersById } : null),
+    () => (trip && me && trip.memberIds.includes(me.id) ? { tripId, trip: rollingTrip(trip), me, members, usersById } : null),
     [tripId, trip, me, members, usersById],
   );
 }

@@ -41,8 +41,6 @@ export function NewTripForm({ initialValues, onClose, autoFocus = false, extra, 
   const [submitting, setSubmitting] = useState(false);
   // Road trip : plusieurs étapes, écrites dans la destination (« Lisbonne → Porto »).
   const [road, setRoad] = useState(() => isRoadTrip(initialValues.destination));
-  // Tant que la personne n'a pas choisi la fin elle-même, elle suit le début (le lendemain).
-  const [endChosen, setEndChosen] = useState(initialValues.endDate !== null);
 
   const patch = (changes: Partial<TripFormValues>) => {
     setValues((current) => ({ ...current, ...changes }));
@@ -56,7 +54,6 @@ export function NewTripForm({ initialValues, onClose, autoFocus = false, extra, 
 
   const fill = (changes: Partial<TripFormValues>) => {
     patch(changes);
-    if (changes.endDate) setEndChosen(true);
     // Import de plusieurs villes : le formulaire passe en road trip.
     if (changes.destination !== undefined) setRoad(isRoadTrip(changes.destination));
   };
@@ -152,11 +149,8 @@ export function NewTripForm({ initialValues, onClose, autoFocus = false, extra, 
           endDate={values.endDate}
           startError={errors.startDate ? t(errors.startDate) : undefined}
           endError={errors.endDate ? t(errors.endDate) : undefined}
-          endChosen={endChosen}
-          onChange={({ start, end, chosen }) => {
-            setEndChosen(chosen);
-            patch({ startDate: start, endDate: end });
-          }}
+          oneWay={values.oneWay}
+          onChange={({ start, end }) => patch({ startDate: start, endDate: end, oneWay: end === null })}
         />
         {extra ? <View style={{ marginTop: spacing.sm }}>{extra({ values, fill })}</View> : null}
       </View>

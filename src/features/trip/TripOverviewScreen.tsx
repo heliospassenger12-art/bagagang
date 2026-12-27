@@ -4,7 +4,8 @@ import { Image, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useTripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
-import { countdownLabel, formatDateRange, timeZoneLabel, todayISO, tripDurationDays, tripStatus } from '@/domain/dates';
+import { countdownLabel, timeZoneLabel, todayISO, tripDurationDays, tripStatus } from '@/domain/dates';
+import { formatTripDates } from '@/domain/oneWay';
 import { getCurrency } from '@/domain/money';
 import type { Visibility } from '@/domain/types';
 import { MustSeeStrip } from '@/features/discover/MustSeeStrip';
@@ -62,7 +63,7 @@ export function TripOverviewScreen() {
   const { trip, tripId, me, members } = context;
 
   const currency = getCurrency(trip.baseCurrency);
-  const days = tripDurationDays(trip.startDate, trip.endDate);
+  const duration = trip.oneWay ? t('trip.form.oneWay') : tn('trip.overview.durationDays', tripDurationDays(trip.startDate, trip.endDate));
 
   const backHome = () => router.dismissTo('/');
 
@@ -126,7 +127,7 @@ export function TripOverviewScreen() {
             ) : null}
             <View style={[styles.inline, { gap: spacing.sm, marginTop: spacing.xs }]}>
               <Text variant="subhead" tone="inverse" weight="medium">
-                {formatDateRange(trip.startDate, trip.endDate)}
+                {formatTripDates(trip)}
               </Text>
               <Badge text={countdownLabel(trip)} tone="accent" />
             </View>
@@ -182,10 +183,10 @@ export function TripOverviewScreen() {
         <View style={{ paddingHorizontal: spacing.lg }}>
           {/* --- Durée, devise, fuseau : une seule ligne -------------------- */}
           <View style={[styles.facts, { gap: spacing.md, marginTop: spacing.lg }]} testID="trip-facts">
-            <View style={[styles.inline, { gap: spacing.xs }]} accessible accessibilityLabel={`${t('trip.overview.duration')} : ${tn('trip.overview.durationDays', days)}`}>
-              <Icon name="hourglass-outline" size={16} tone="secondary" />
+            <View style={[styles.inline, { gap: spacing.xs }]} accessible accessibilityLabel={`${t('trip.overview.duration')} : ${duration}`}>
+              <Icon name={trip.oneWay ? 'arrow-forward-outline' : 'hourglass-outline'} size={16} tone="secondary" />
               <Text variant="footnote" tone="secondary">
-                {tn('trip.overview.durationDays', days)}
+                {duration}
               </Text>
             </View>
             <View style={[styles.inline, { gap: spacing.xs }]} accessible accessibilityLabel={`${t('trip.overview.currency')} : ${currency.code}`}>

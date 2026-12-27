@@ -57,6 +57,7 @@ export function EditTripScreen() {
           destination: values.destination,
           startDate: values.startDate ?? trip.startDate,
           endDate: values.endDate ?? trip.endDate,
+          oneWay: values.oneWay,
           type: values.type,
           coverKey: values.coverKey,
           baseCurrency: values.baseCurrency,

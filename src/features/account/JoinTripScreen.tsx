@@ -6,7 +6,7 @@ import { useCurrentUser } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { syncState, useSyncState } from '@/data/syncState';
 import { db } from '@/data/db';
-import { formatDateRange } from '@/domain/dates';
+import { formatTripDates, OPEN_END } from '@/domain/oneWay';
 import type { ISODate } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t, tn } from '@/i18n';
@@ -125,7 +125,7 @@ export function JoinTripScreen() {
                 </Text>
                 {preview.destination ? <Text tone="secondary">{preview.destination}</Text> : null}
                 <Text variant="footnote" tone="secondary">
-                  {formatDateRange(preview.start_date as ISODate, preview.end_date as ISODate)}
+                  {formatTripDates({ startDate: preview.start_date as ISODate, endDate: preview.end_date as ISODate, oneWay: preview.end_date === OPEN_END })}
                   {' · '}
                   {tn('account.join.participants', preview.member_count)}
                 </Text>
