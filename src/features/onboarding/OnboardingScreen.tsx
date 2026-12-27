@@ -12,6 +12,7 @@ import { PackPreload } from '@/features/start/Pack';
 import { StartChoice } from '@/features/start/StartChoice';
 import { FIRST_WAYS, START_PATHS } from '@/features/start/startPaths';
 import { t } from '@/i18n';
+import { isAccountAvailable } from '@/services/account';
 import { deviceCurrency } from '@/services/device';
 import { haptics } from '@/services/haptics';
 import { setHomeCurrency } from '@/services/profile';
@@ -52,7 +53,8 @@ export function OnboardingScreen() {
     if (onboardingDone && !busy && !choosing) leave(...(invited ? (['/join'] as const) : []));
   }, [onboardingDone, busy, choosing, invited]);
 
-  const submit = async (given: string | null) => {
+  /** `member` : la personne a déjà un compte (nouveau téléphone, retour après déconnexion), on va droit à la connexion. */
+  const submit = async (given: string | null, member = false) => {
     if (busy) return;
     setBusy(true);
     try {
@@ -60,7 +62,8 @@ export function OnboardingScreen() {
       // Devise devinée d'après le pays du téléphone (modifiable dans « Mon profil »).
       await setHomeCurrency(user.id, knownCurrency(deviceCurrency()), user.id);
       haptics.success();
-      if (!invited) setChoosing(true);
+      if (member) leave('/account');
+      else if (!invited) setChoosing(true);
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     } finally {
@@ -141,9 +144,13 @@ export function OnboardingScreen() {
               </Text>
             </PressableScale>
           </View>
-          <Text variant="footnote" align="center" style={{ color: brand.colors.sable }} testID="onboarding-later-line">
-            {t('onboarding.laterLine')}
-          </Text>
+          {isAccountAvailable() ? (
+            <PressableScale onPress={() => void submit(null, true)} disabled={busy} accessibilityRole="button" style={styles.skip} testID="onboarding-member">
+              <Text variant="footnote" style={{ color: brand.colors.sable }}>
+                {t('onboarding.member')}
+              </Text>
+            </PressableScale>
+          ) : null}
         </Animated.View>
       </ScrollView>
     </KeyboardAvoidingView>

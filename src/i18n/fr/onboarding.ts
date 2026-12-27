@@ -6,7 +6,7 @@ export const onboarding = {
   submit: 'Continuer',
   submitInvited: 'Rejoindre mes amis',
   skip: 'Passer',
-  laterLine: 'Le reste se complète plus tard.',
+  member: 'J’ai déjà un compte',
   later: 'Plus tard',
   /** Le carrousel retrouvé depuis l'accueil. */
   backA11y: 'Revenir au carrousel',

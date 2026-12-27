@@ -149,8 +149,9 @@ l'iPhone).
 ## Combien de temps
 
 Tant que vous gardez l'app ou le voyage. « Quitter le voyage » l'efface de votre téléphone ; ce que vous y aviez
-partagé reste au groupe. « Réinitialiser » dans les Réglages efface tout ce qui est sur le
-téléphone. « Supprimer mon compte » (Réglages > Compte) efface aussitôt du serveur votre compte, votre adresse,
+partagé reste au groupe. « Se déconnecter » cache vos données : elles restent sur l'appareil, chiffrées, et reviennent
+quand vous vous y reconnectez. « Réinitialiser » dans les Réglages efface tout ce qui est sur le téléphone, données
+cachées comprises. « Supprimer mon compte » (Réglages > Compte) efface aussitôt du serveur votre compte, votre adresse,
 vos photos et vidéos, vos éléments privés et les voyages où vous étiez seul. Les dépenses et messages d'un voyage
 partagé restent pour les autres participants (leurs comptes en dépendent), sous le nom « Compte supprimé ».
 

@@ -5,6 +5,8 @@ Cochez au fur et à mesure. ★ = seulement sur l'iPhone (impossible à vérifie
 ## 00. Première ouverture et nouveautés (nouveau)
 - [ ] Réglages → « Réinitialiser » (efface tout, à faire sur un téléphone d'essai) : animation, prénom, puis les trois cartes.
 - [ ] L'avion relie les cartes, la valise reçoit ses autocollants, les billets tombent dedans, le globe tourne : fluide ? ★
+- [ ] Écran du prénom : « J'ai déjà un compte » mène droit à la connexion.
+- [ ] Mon compte › « Se déconnecter » : l'app repart de zéro ; se reconnecter avec la même adresse : tout revient. ★ (quand l'e-mail marche)
 - [ ] Toucher une carte pendant l'animation : elle s'ouvre tout de suite.
 - [ ] « Passer » le prénom, puis inviter quelqu'un : le prénom est demandé à ce moment-là.
 - [ ] « Découvrir l'app en 1 minute » : cinq pages, « Passer » toujours visible ; à retrouver dans « Mon compte ».
