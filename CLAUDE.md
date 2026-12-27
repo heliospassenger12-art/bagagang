@@ -619,9 +619,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   a commencé envoie, seulement app ouverte (`PositionSender`, à la racine) : jamais de position en arrière-plan. Toujours montrer l'ÂGE d'une position.
   Bloquer, se déconnecter ou réinitialiser arrête le partage, où qu'il ait commencé ; sans réseau, on le DIT avant (`confirmHidden`). Partages et arrêts partent dans l'ordre (`inLine`). Base en ligne à jour depuis le 26/12. Entrées : l'épingle de l'onglet Groupe, et une carte sur la page du voyage quand quelqu'un partage.
 - **Les véhicules en 3D** (`src/earth/travellers/` ; formes `public/earth/vehicles/`, portraits) : GÉNÉRÉS par `docs/vehicules/` (Higgsfield, puis nos
-  couleurs). Des dessins : ni livrée ni logo d'une compagnie. « BagaGang » sur les flancs (`cinema/nameplate.ts`, le seul endroit : police,
-  taille, place), partout sauf sur le radar (vrais trains et avions). « BagaGang » sur leurs flancs (vue « À bord ») est le nom de l'APP, écrit à
-  l'affichage : police et place dans `src/earth/cinema/nameplate.ts`, seul endroit à changer (`docs/vehicules/README.md`).
+  couleurs). Des dessins : ni livrée ni logo d'une compagnie. « BagaGang » sur leurs flancs est le nom de l'APP, écrit à
+  l'affichage, partout sauf sur le radar (vrais trains et avions) : police et place dans `src/earth/cinema/nameplate.ts`, seul endroit à changer
+  (`docs/vehicules/README.md`).
 - **Le radar** (`src/features/radar/`, filtres « Avions » et « Trains » du globe ; sources et règles : `docs/radar/README.md`) : ÉTEINT par défaut, un seul à
   la fois ; toucher un véhicule = sa fiche, puis « Monter à bord ». `useGlobeRadar` tient la caméra et la météo ; `useTrainRadar` et `usePlaneRadar`, les
   véhicules. Trains : horaires en direct de la SNCF, position CALCULÉE, toujours dit. Avions : positions VRAIES d'adsb.lol, 75 s de retard, jamais au-delà
