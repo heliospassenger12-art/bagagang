@@ -74,8 +74,6 @@ export function OnboardingScreen() {
         <StatusBar style="light" />
         <StartChoice
           ways={FIRST_WAYS}
-          greeting={name.trim() ? t('onboarding.welcomeName', { name: name.trim() }) : t('onboarding.welcome')}
-          laterLabel={t('onboarding.later')}
           onChoose={(way) => leave('/start', START_PATHS[way])}
           onTutorial={() => router.push('/tutorial')}
           onLater={() => leave()}

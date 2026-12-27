@@ -4,9 +4,6 @@ import { StatusBar } from 'expo-status-bar';
 import { useRows } from '@/data/db';
 import { useCurrentUser } from '@/data/hooks';
 import { tripStatus } from '@/domain/dates';
-import { isUnnamed } from '@/domain/users';
-import { useUrgentNews } from '@/features/account/useUrgentNews';
-import { t } from '@/i18n';
 
 import { StartChoice } from './StartChoice';
 import { FIRST_WAYS, START_PATHS, START_WAYS, TRAVEL_WAYS } from './startPaths';
@@ -23,9 +20,7 @@ export function StartScreen() {
   const trips = useRows('trips', (trip) => !!myId && trip.memberIds.includes(myId), [myId]);
   const hasTrips = trips.length > 0;
   const travelling = trips.some((trip) => tripStatus(trip) === 'ongoing');
-  const urgent = useUrgentNews();
   const goHome = () => router.dismissTo('/');
-  const name = me && !isUnnamed(me) ? me.name : null;
   return (
     <>
       {focused ? <StatusBar style="light" /> : null}
@@ -33,12 +28,9 @@ export function StartScreen() {
         // Un manège par nombre de pochettes : il ne change pas de taille en tournant.
         key={travelling ? 'travel' : hasTrips ? 'all' : 'first'}
         ways={travelling ? TRAVEL_WAYS : hasTrips ? START_WAYS : FIRST_WAYS}
-        greeting={name ? t('home.hello', { name }) : t('home.helloAnyone')}
-        laterLabel={t('onboarding.home')}
-        laterAlert={urgent}
         onChoose={(way) => (way === 'future' ? goHome() : router.push(START_PATHS[way]))}
         onTutorial={hasTrips ? undefined : () => router.push('/tutorial')}
-        onLater={goHome}
+        onLater={hasTrips ? undefined : goHome}
       />
     </>
   );

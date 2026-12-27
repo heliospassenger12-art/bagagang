@@ -9,7 +9,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { AlertDot, KineticTitle, PressableScale, Text, useSafeInsets, useBarColor, useTheme } from '@/ui';
+import { KineticTitle, PressableScale, Text, useSafeInsets, useBarColor, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
 
 import { FlyingPlane } from './FlyingPlane';
@@ -33,20 +33,14 @@ const SPRING = { damping: 19, stiffness: 170, mass: 0.9 } as const;
 export interface StartChoiceProps {
   /** Les pochettes du manège : trois à la première ouverture, cinq quand on a des voyages. */
   ways: readonly StartWay[];
-  /** La petite phrase du haut : « Bienvenue Léa ! », « Bonjour Léa ». */
-  greeting: string;
-  /** Le mot du bouton qui mène à l'accueil. */
-  laterLabel: string;
-  /** Pastille rouge : l'accueil a une alerte à montrer. */
-  laterAlert?: boolean;
   onChoose: (way: StartWay) => void;
-  /** Le tutoriel, proposé tant qu'on n'a pas de voyage (ensuite : « Mon compte »). */
+  /** Tant qu'on n'a pas de voyage, tout en bas : le tutoriel (ensuite : « Mon compte »)… */
   onTutorial?: () => void;
-  /** « Plus tard » : l'accueil, sans rien commencer. */
-  onLater: () => void;
+  /** … et « Plus tard », l'accueil sans rien commencer (ensuite : la pochette « Mes futurs voyages »). */
+  onLater?: () => void;
 }
 
-export function StartChoice({ ways, greeting, laterLabel, laterAlert = false, onChoose, onTutorial, onLater }: StartChoiceProps) {
+export function StartChoice({ ways, onChoose, onTutorial, onLater }: StartChoiceProps) {
   const count = ways.length;
   const { spacing, radius } = useTheme();
   const insets = useSafeInsets();
@@ -144,28 +138,10 @@ export function StartChoice({ ways, greeting, laterLabel, laterAlert = false, on
       {ways.map((key, index) => (
         <Sky key={key} way={key} index={index} count={count} position={position} />
       ))}
-      <Halo position={position} time={time} size={Math.max(width * 1.9, 640)} top={insets.top + 110 + stage / 2} />
+      <Halo position={position} time={time} size={Math.max(width * 1.9, 640)} top={insets.top + spacing.sm + stage / 2} />
 
-      <View style={{ paddingTop: insets.top + spacing.xs, paddingHorizontal: spacing.xl }}>
-        <View style={styles.bar}>
-          <Text variant="callout" weight="medium" style={{ color: look.ink }}>
-            {greeting}
-          </Text>
-          <PressableScale
-            onPress={onLater}
-            accessibilityRole="button"
-            accessibilityLabel={laterAlert ? t('onboarding.homeAlert') : laterLabel}
-            style={styles.later} testID="onboarding-later">
-            <Text variant="callout" weight="semibold" style={{ color: look.ink }}>
-              {laterLabel}
-            </Text>
-            {laterAlert ? <AlertDot borderColor={look.sky[0]} style={styles.alert} testID="start-alert" /> : null}
-          </PressableScale>
-        </View>
-        <KineticTitle size={27} color={look.ink} align="center" delay={250}>
-          {t('onboarding.choiceTitle')}
-        </KineticTitle>
-      </View>
+      {/* Rien d'écrit au-dessus des pochettes (demande du propriétaire) : ni prénom, ni titre, ni « Accueil ». */}
+      <View style={{ height: insets.top + spacing.sm }} />
 
       <GestureDetector gesture={pan}>
         <View style={styles.stage} onLayout={({ nativeEvent }) => setStage(nativeEvent.layout.height)}>
@@ -219,12 +195,23 @@ export function StartChoice({ ways, greeting, laterLabel, laterAlert = false, on
             {t('onboarding.open')}
           </Text>
         </PressableScale>
-        {onTutorial ? (
-          <PressableScale onPress={onTutorial} accessibilityRole="button" style={styles.tutorial} testID="onboarding-tutorial">
-            <Text variant="footnote" weight="semibold" style={{ color: look.ink }}>
-              {t('onboarding.tutorial')}
-            </Text>
-          </PressableScale>
+        {onTutorial || onLater ? (
+          <View style={[styles.links, { gap: spacing.xl }]}>
+            {onTutorial ? (
+              <PressableScale onPress={onTutorial} accessibilityRole="button" style={styles.link} testID="onboarding-tutorial">
+                <Text variant="footnote" weight="semibold" style={{ color: look.ink }}>
+                  {t('onboarding.tutorial')}
+                </Text>
+              </PressableScale>
+            ) : null}
+            {onLater ? (
+              <PressableScale onPress={onLater} accessibilityRole="button" style={styles.link} testID="onboarding-later">
+                <Text variant="footnote" weight="semibold" style={{ color: look.ink }}>
+                  {t('onboarding.later')}
+                </Text>
+              </PressableScale>
+            ) : null}
+          </View>
         ) : (
           <View style={{ height: spacing.md }} />
         )}
@@ -342,9 +329,6 @@ function Dot({ index, count, position, color }: { index: number; count: number; 
 const styles = StyleSheet.create({
   // `clip` sur le site : `hidden` laisserait le navigateur faire glisser l'écran de côté vers une pochette voisine.
   screen: { flex: 1, overflow: Platform.select({ web: 'clip' as 'hidden', default: 'hidden' }), backgroundColor: brand.colors.nuit },
-  bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  alert: { position: 'absolute', right: -6, top: 6 },
-  later: { minHeight: 44, minWidth: 44, justifyContent: 'center' },
   stage: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   plane: { position: 'absolute', left: 0, top: 0 },
   words: { minHeight: 66, justifyContent: 'flex-start' },
@@ -352,5 +336,6 @@ const styles = StyleSheet.create({
   dot: { width: 22, height: 7, alignItems: 'center' },
   point: { width: 7, height: 7, borderRadius: 4 },
   button: { minHeight: 54, alignItems: 'center', justifyContent: 'center' },
-  tutorial: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  links: { flexDirection: 'row', justifyContent: 'center' },
+  link: { minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' },
 });
