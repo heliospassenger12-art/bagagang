@@ -21,6 +21,8 @@ export interface CloudShape {
   meet: number;
   /** Le véhicule projette son ombre sur les nuages. */
   shade: number;
+  /** Trouée que l'avion garde autour de lui quand il est dans la couche (0 à 1). */
+  open: number;
 }
 
 export class Sky {
@@ -69,7 +71,7 @@ export class Sky {
   }
 
   private values(shape: CloudShape, drift: Vec3): Values {
-    return { u_noise: this.textures.noise, u_drift: drift, u_slab: shape.slab, u_puff: shape.puff, u_reach: shape.reach, u_plane: shape.shade };
+    return { u_noise: this.textures.noise, u_drift: drift, u_slab: shape.slab, u_puff: shape.puff, u_reach: shape.reach, u_plane: shape.shade, u_open: shape.open };
   }
 
   private draw() {
@@ -154,7 +156,7 @@ export class Sky {
     gl.enable(gl.BLEND);
     // L'image des nuages porte leur lumière, et dans l'alpha ce qu'on voit encore à travers eux.
     gl.blendFuncSeparate(gl.ONE, gl.SRC_ALPHA, gl.ZERO, gl.SRC_ALPHA);
-    this.lay.use(shot.common, { u_clouds: canvas.pictures[which], u_dot: [1 / canvas.width, 1 / canvas.height], u_deep: 1 });
+    this.lay.use(shot.common, { u_clouds: canvas.pictures[which], u_dot: [1 / canvas.width, 1 / canvas.height], u_deep: 1, u_misty: this.sea ? 0 : 1 });
     this.draw();
     gl.disable(gl.BLEND);
   }

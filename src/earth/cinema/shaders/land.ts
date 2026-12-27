@@ -227,7 +227,7 @@ void main() {
   vec2 q = at.xz - u_eye.xz;
   float along = dot(q, u_clearWay.xy), off = length(q - u_clearWay.xy * along);
   float open = smoothstep(u_clearWay.w * 0.6, u_clearWay.w, off + max(0.0, along - u_clearWay.z) * 2.0 + max(0.0, -along) * 1.2);
-  p *= mix(open, 1.0, step(a_at.w, 1.06));
+  p *= mix(open, 1.0, step(a_at.w, 1.04));
   p.xz = vec2(c * p.x - s * p.z, s * p.x + c * p.z);
   float bend = u_sway * a_place.y * a_place.y * a_at.w * 0.02;
   p.x += sin(u_time * 1.4 + at.x * 0.11 + at.z * 0.07) * bend; p.z += cos(u_time * 1.1 + at.x * 0.09) * bend * 0.6;

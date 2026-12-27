@@ -17,6 +17,7 @@ uniform vec3 u_puff;
 vec4 noise(vec3 p) { return textureLod(u_noise, p, 0.0); }
 
 uniform vec3 u_eye;
+uniform float u_open;
 /** Creux entre deux bulles (0) ou sommet d'une bulle (1), au dernier endroit regardé. */
 float g_crest = 1.0;
 
@@ -34,6 +35,8 @@ float bodyAt(vec3 p, bool fine) {
   // Des masses rondes, séparées par de vrais creux.
   float mass = noise(vec3(q.x / 3300.0, q.y / 5200.0 + 0.2, q.z / 3300.0)).g;
   float s = (top - p.y) / 165.0 + (mass - 0.60) * mix(6.0, 1.6, calm);
+  // Dans la couche, l'avion garde une trouée autour de lui : on voit les murs de nuages, pas du gris partout.
+  s = min(s, 2.4) - u_open * 4.6 * (1.0 - smoothstep(420.0, 1500.0, length(p * vec3(0.62, 1.25, 1.0))));
   if (s < -2.2 || s > 2.6) { g_crest = 0.6; return s; }
 #else
   float wide = noise(vec3(q.xz / 21000.0, 0.31)).r;
@@ -84,7 +87,7 @@ vec3 litAt(vec3 p, float mu) {
   // Un liseré d'or au bord, là où la lumière traverse ; puis deux rebonds, de plus en plus doux.
   float sun = exp(-deep) * mix(0.80, min(lobe(mu, 0.56), 3.0), exp(-deep * 1.1)) + 0.27 * exp(-deep * 0.34) + 0.09 * exp(-deep * 0.10);
 #ifdef SEA
-  sun *= mix(1.12, 1.75, smoothstep(0.12, 0.45, u_light.y));
+  sun *= mix(1.12, 1.30, smoothstep(0.12, 0.45, u_light.y));
   float high = clamp((p.y - u_slab.x) / (u_slab.y - u_slab.x + u_puff.z * 0.5), 0.0, 1.0);
   if (u_plane > 0.0) {
     float back = dot(p, u_light);
@@ -96,6 +99,11 @@ vec3 litAt(vec3 p, float mu) {
 #endif
   // Les bords fins laissent passer la lumière, le cœur est plus dense.
   vec3 ambient = mix(u_deepColor, u_highColor, high * high * (3.0 - 2.0 * high)) * (0.52 + 0.48 * exp(-deep * 0.35)) * mix(0.50, 1.14, crest);
+#ifdef SEA
+  // Le soleil haut éclaire tout pareil : les creux entre les bulles redonnent leur rondeur aux masses.
+  float noon = smoothstep(0.30, 0.60, u_light.y);
+  sun *= mix(1.0, mix(0.50, 1.16, crest) * mix(0.70, 1.04, high), noon);
+#endif
   return u_lightColor * sun * 0.60 + ambient + vec3(0.72, 0.78, 1.0) * u_flash * exp(-length(p.xz - vec2(900.0, 500.0)) / 1500.0);
 }`;
 
@@ -179,20 +187,23 @@ uniform vec2 u_dot;
 uniform float u_keep;
 void main() {
   vec4 a = texture(u_far, v_spot), b = texture(u_near, v_spot);
-  vec4 lowA = a, highA = a, lowB = b, highB = b, midA = a, midB = b;
+  vec4 midA = a, midB = b, powA = a * a, powB = b * b;
+  // Au bord d'un nuage, on suit le nuage et non le vide derrière lui.
   float away = texture(u_away, v_spot).r;
   for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
     if (x == 0 && y == 0) continue;
     vec2 at = v_spot + vec2(float(x), float(y)) * u_dot;
-    vec4 s = texture(u_far, at); lowA = min(lowA, s); highA = max(highA, s); midA += s;
-    s = texture(u_near, at); lowB = min(lowB, s); highB = max(highB, s); midB += s;
+    vec4 s = texture(u_far, at); midA += s; powA += s * s;
+    s = texture(u_near, at); midB += s; powB += s * s;
+    away = min(away, texture(u_away, at).r);
   }
+  midA /= 9.0; midB /= 9.0;
   vec4 seen = u_old * vec4(u_eye + normalize(v_ray) * away + u_moved, 1.0);
   vec2 at = seen.xy / seen.w * 0.5 + 0.5;
   float keep = seen.w > 0.0 && all(greaterThan(at, vec2(0.0))) && all(lessThan(at, vec2(1.0))) ? u_keep : 0.0;
-  if (keep <= 0.0) { far_ = mix(a, midA / 9.0, 0.6); near_ = mix(b, midB / 9.0, 0.6); return; }
+  if (keep <= 0.0) { far_ = mix(a, midA, 0.6); near_ = mix(b, midB, 0.6); return; }
   // Une image trop différente de ses voisines n'est plus la même chose : on ne la garde pas.
-  vec4 wideA = (highA - lowA) * 0.35, wideB = (highB - lowB) * 0.35;
-  far_ = mix(a, clamp(texture(u_oldFar, at), lowA - wideA, highA + wideA), keep);
-  near_ = mix(b, clamp(texture(u_oldNear, at), lowB - wideB, highB + wideB), keep);
+  vec4 wideA = sqrt(max(powA / 9.0 - midA * midA, 0.0)) * 1.4 + 0.004, wideB = sqrt(max(powB / 9.0 - midB * midB, 0.0)) * 1.4 + 0.004;
+  far_ = mix(a, clamp(texture(u_oldFar, at), midA - wideA, midA + wideA), keep);
+  near_ = mix(b, clamp(texture(u_oldNear, at), midB - wideB, midB + wideB), keep);
 }`;

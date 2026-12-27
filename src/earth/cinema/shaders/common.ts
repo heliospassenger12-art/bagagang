@@ -148,6 +148,9 @@ uniform vec2 u_haze;
 vec3 hazed(vec3 seen, vec3 ray, float far, float up) {
   vec3 flatRay = normalize(vec3(ray.x, max(ray.y, 0.0) * 0.6 + 0.035, ray.z));
   float thick = 1.0 - exp(-pow(far / u_haze.x, 1.25));
-  float ground = 1.0 - exp(-far * u_haze.y * exp(-max(up, 0.0) / 42.0));
+  // Le brouillard est posé au sol : on compte ce qu'il y en a le long du regard, entre l'œil et la chose.
+  float a = max(up - ray.y * far, 0.0) / 70.0, b = max(up, 0.0) / 70.0;
+  float mean = abs(b - a) < 0.02 ? exp(-a) : (exp(-a) - exp(-b)) / (b - a);
+  float ground = 1.0 - exp(-far * u_haze.y * mean);
   return mix(seen, skyAt(flatRay), clamp(1.0 - (1.0 - thick) * (1.0 - ground), 0.0, 1.0));
 }`;

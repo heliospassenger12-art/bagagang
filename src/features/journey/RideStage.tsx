@@ -19,6 +19,7 @@ import { haptics } from '@/services/haptics';
 import { openMapLink } from '@/services/places';
 import { Button, elevation, IconButton, Text, useSafeInsets, useTheme, useToast } from '@/ui';
 
+import { canBoard } from './aboard';
 import { AboardView } from './AboardView';
 import type { Scene } from './film';
 import { rideStatus } from './journeyDisplay';
@@ -165,6 +166,7 @@ export function RideStage({ kind, rides, skies, realNow, opens, filmFor, onBack,
     if (kind === 'live') stop();
     else play(filmFor(ride));
   };
+  const boards = selected !== null && !flat && canBoard(selected.journey, realNow, film !== null);
   const board = () => {
     haptics.light();
     // La carte plonge vers lui pendant que le ciel la recouvre.
@@ -173,7 +175,7 @@ export function RideStage({ kind, rides, skies, realNow, opens, filmFor, onBack,
   };
   const touch = (id: ID) => {
     // Le premier toucher va le chercher, le suivant monte à bord.
-    if (selected?.id === id) board();
+    if (selected?.id === id && boards) board();
     else pick(findRide(rides, id));
   };
   const change = (vehicle: JourneyVehicle) => {
@@ -297,7 +299,7 @@ export function RideStage({ kind, rides, skies, realNow, opens, filmFor, onBack,
         style={[styles.floating, { left: spacing.md, right: spacing.md, bottom: spacing.sm + insets.bottom }]}
         onLayout={(event) => setCardHeight(Math.round(event.nativeEvent.layout.height))}
         pointerEvents="box-none">
-        {selected && !flat ? (
+        {boards ? (
           <View style={[styles.board, { marginBottom: spacing.sm }]} pointerEvents="box-none">
             <Button title={t('journey.aboard.open')} icon="videocam" variant="accent" onPress={board} accessibilityLabel={t('journey.aboard.openA11y')} style={elevation(theme, 'md')} testID="journey-aboard" />
           </View>

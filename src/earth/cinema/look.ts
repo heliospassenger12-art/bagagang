@@ -53,8 +53,8 @@ export interface Look {
   snowy: number;
 }
 
-/** La lune, quand il fait nuit : toujours du même côté du soleil, assez haute pour éclairer. */
-const MOON = { side: 148, height: 31 };
+/** La lune, quand il fait nuit : toujours du même côté du soleil, assez basse pour qu'on la voie et que la mer brille dessous. */
+export const MOON = { side: 148, height: 10.5 };
 
 export function lookOf({ sun, sunSide, sky, above, vehicle }: CinemaScene): Look {
   const weather = sky ?? DEFAULT_SKY;
@@ -82,11 +82,12 @@ export function lookOf({ sun, sunSide, sky, above, vehicle }: CinemaScene): Look
 
   const zenith = grey(mood.zenith, 0.86);
   const middle = grey(mood.middle, 0.84);
-  const horizon = grey(mood.horizon, 0.74);
+  // En plein jour, l'horizon reste bleu : trop pâle, il éteint les nuages.
+  const horizon = mix3(grey(mood.horizon, 0.74), scale(middle, 1.12), 0.5 * (1 - low) * (1 - dark) * (1 - cover));
   const glow = scale(grey(mood.glow, 0.80), 1 + 0.35 * low);
   // Un ciel de neige reste clair : seules la pluie et l'orage noircissent les nuages.
   const wet = Math.max(weather.rain, weather.storm * 0.8);
-  const pale = 1 + 0.55 * Math.min(1, weather.snow * 1.4) * (1 - dark);
+  const pale = 1 + 1.15 * Math.min(1, weather.snow * 1.4) * (1 - dark);
   const skyLight = grey(mood.sky, 0.45);
   const high = scale(mix3(skyLight, middle, 0.42), mix(0.84, 0.66, low) * mix(1, vehicle === 'plane' ? 0.5 : 0.8, dark));
   // Des creux bleus le jour, lavande au couchant : jamais gris.
@@ -120,8 +121,8 @@ export function lookOf({ sun, sunSide, sky, above, vehicle }: CinemaScene): Look
     lit: [Math.max(mood.lit, 0.75 * Math.max(falling, fog) * under), mood.lit * mix(0.18, 1, dark * dark)],
     fall: [weather.rain * under, weather.snow * under],
     storm: weather.storm,
-    haze: [mix(17000, 5200, Math.max(cover * 0.7, falling * under)), 0.00004 + low * 0.00016 + fog * 0.011 + falling * under * 0.00035],
-    exposure: mix(mix(1.02, 0.96, low), vehicle === 'plane' ? 1.05 : 1.22, dark),
+    haze: [mix(17000, 7600, Math.max(cover * 0.7, falling * under)), 0.00004 + low * 0.00016 + fog * fog * 0.012 + fog * 0.0008 + falling * under * 0.00018],
+    exposure: mix(mix(1.02, 0.96, low), vehicle === 'plane' ? 1.05 : 1.22, dark) * (1 + 0.24 * falling * under * (1 - dark)),
     bloom: mix(0.15, 0.4, dark),
     flare: scale(mix3(lin(cinemaColors.flare.high), lin(cinemaColors.flare.low), low), visible * smooth(-1.5, 2.5, sun)),
     rays: scale(mix3(lin(cinemaColors.flare.high), lin(mood.glow), low), mix(0.12, 0.30, low) * (1 - fog * 0.6) * (1 - cover * 0.45) * smooth(-4, 1, sun)),

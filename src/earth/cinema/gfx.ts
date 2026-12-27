@@ -109,7 +109,6 @@ export interface CanvasOptions {
   mips?: boolean;
   repeat?: boolean;
   inner?: number;
-  type?: number;
 }
 
 /** Une toile sur laquelle on dessine avant de la montrer. */
@@ -123,7 +122,6 @@ export class Canvas {
   constructor(private readonly gl: GL, depths: Depths, readonly width: number, readonly height: number, private readonly options: CanvasOptions = {}) {
     const { count = 1, depth = false, samples = 0, mips = false, repeat = false } = options;
     const inner = options.inner ?? depths.inner;
-    const type = options.type ?? depths.type;
     this.frame = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.frame);
     for (let i = 0; i < count; i++) {
@@ -138,7 +136,6 @@ export class Canvas {
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, texture, 0);
       this.pictures.push({ texture, target: gl.TEXTURE_2D });
     }
-    void type;
     if (count > 1) gl.drawBuffers(this.pictures.map((_, i) => gl.COLOR_ATTACHMENT0 + i));
     if (samples > 1) {
       this.smooth = gl.createFramebuffer();

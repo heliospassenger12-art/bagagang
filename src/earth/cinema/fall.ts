@@ -61,7 +61,7 @@ export class Fall {
       const many = mix(0.3, 1, Math.min(1, snow));
       run(1, FLAKES * many, FAST.snow * big, side, 0.042 * big, 0, 1.75);
       run(1, (FLAKES / 3) * many, FAST.snow * big * 0.9, side / 2, 0.022 * big, 0, 1.75);
-      run(2, LENS * many, FAST.snow * big * 0.6, side / 4, 0.06 * big, 0, 1.5);
+      run(2, LENS * many, FAST.snow * big * 0.6, side / 4, 0.024 * big, 0, 1.5);
     }
     gl.bindVertexArray(null);
     gl.depthMask(true);

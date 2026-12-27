@@ -118,6 +118,8 @@ vec3 beads(vec2 at, float cells, float share, float slide) {
   p.y += slide * u_time * (0.25 + 0.5 * hash(vec2(column, 3.0))) + hash(vec2(column, 1.0)) * 9.0;
   vec2 id = floor(p), f = fract(p) - 0.5;
   float pick = hash(id + 11.0);
+  // Le véhicule reste net : pas de goutte à sa hauteur.
+  share *= smoothstep(0.17, 0.27, abs(v_spot.y - 0.52));
   if (pick > share) return vec3(0.0);
   vec2 off = (vec2(hash(id + 2.0), hash(id + 5.0)) - 0.5) * 0.5;
   vec2 d = (f - off) * vec2(1.0, 0.82);
@@ -143,7 +145,7 @@ void main() {
   float bead = 0.0;
   if (u_drops > 0.0) {
     vec2 p = vec2(v_spot.x * u_wide, v_spot.y);
-    vec3 a = beads(p, 6.0, 0.13 * u_drops, 0.06), b = beads(p + 3.7, 14.0, 0.15 * u_drops, 0.0), c = beads(p + 8.1, 29.0, 0.13 * u_drops, 0.0);
+    vec3 a = beads(p, 11.0, 0.17 * u_drops, 0.06), b = beads(p + 3.7, 19.0, 0.15 * u_drops, 0.0), c = beads(p + 8.1, 34.0, 0.13 * u_drops, 0.0);
     vec2 push = a.xy + b.xy * 0.6 + c.xy * 0.4;
     bead = clamp(a.z + b.z + c.z, 0.0, 1.0);
     at = clamp(at - push * vec2(1.0 / u_wide, 1.0) * 0.085, 0.001, 0.999);

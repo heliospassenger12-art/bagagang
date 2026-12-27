@@ -137,7 +137,16 @@ export function scatter(clear: number, rails: boolean): Record<ThingKind, Thing[
       } else if (pick < 0.07 && far > clear + 6) put('round', at, d, 7.5 * (0.8 + 0.5 * chance(i, 8)), i, 0.2);
       else if (pick < 0.16) put('bush', at, d * (far < 90 ? 1 : 0.4), 1.3 + 1.5 * chance(i, 8), i, 0.15);
     }
-    for (let k = 0; k < 84; k++) {
+    // Au loin, la forêt monte sur les collines : des arbres plus gros, moins nombreux.
+    for (let k = 0; k < 7; k++) {
+      i++;
+      const d = (chance(i, 1) < 0.5 ? -1 : 1) * (300 + 720 * Math.pow(chance(i, 2), 1.25));
+      const at = x + (chance(i, 3) - 0.5) * 6;
+      if (at < 0 || at >= ROUND || chance(i, 4) > woodAt(at, d) * 0.96 + 0.015) continue;
+      const fir = bumps(at / 128, d / 128, ROUND / 128, 500) > 0.44;
+      put(fir ? 'fir' : 'round', at, d, (fir ? 15 : 12) * (0.8 + 0.5 * chance(i, 8)), i, 0.6);
+    }
+    for (let k = 0; k < 110; k++) {
       i++;
       const d = (chance(i, 1) < 0.5 ? -1 : 1) * (clear + 0.6 + Math.pow(chance(i, 2), 1.5) * 34);
       const at = x + (chance(i, 3) - 0.5) * 5;

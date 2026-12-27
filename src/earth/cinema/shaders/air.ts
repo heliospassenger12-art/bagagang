@@ -74,10 +74,14 @@ void main() {
 /** Pose les nuages sur l'image. L'alpha de l'image dit combien de ciel on voit encore : c'est de là que partent les rayons. */
 export const LAY_FRAGMENT = `${HEAD}
 in vec2 v_spot;
+in vec3 v_ray;
 out vec4 color;
 uniform sampler2D u_clouds;
 uniform vec2 u_dot;
-void main() {
+uniform vec2 u_haze;
+/** Le brouillard posé au sol passe aussi devant les nuages. */
+uniform float u_misty;
+${SKY}void main() {
   // Agrandie en gardant les bords nets : l'image des nuages est petite, ses pixels ne doivent pas se voir.
   vec2 at = v_spot / u_dot - 0.5, i = floor(at), f = at - i;
   vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f)), w1 = 1.0 + f * f * (-2.5 + 1.5 * f), w2 = f * (0.5 + f * (2.0 - 1.5 * f)), w3 = f * f * (-0.5 + 0.5 * f);
@@ -86,6 +90,11 @@ void main() {
     + texture(u_clouds, vec2(b.x, a.y)) * w12.x * w0.y + texture(u_clouds, vec2(b.x, c.y)) * w12.x * w3.y;
   color = max(all_ / (w12.x * w12.y + (w0.x + w3.x) * w12.y + w12.x * (w0.y + w3.y)), 0.0);
   color.a = min(color.a, 1.0);
+  if (u_misty > 0.0) {
+    vec3 ray = normalize(v_ray);
+    float veil = 1.0 - exp(-u_haze.y * 70.0 / (max(ray.y, 0.0) + 0.012));
+    color = vec4(mix(color.rgb, skyAt(normalize(vec3(ray.x, max(ray.y, 0.0) * 0.6 + 0.035, ray.z))), veil), color.a * (1.0 - veil));
+  }
 }`;
 
 /** Le ciel tout autour, rangé dans une image : reflets sur la carrosserie, l'eau et la route mouillée. */

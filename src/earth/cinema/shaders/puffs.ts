@@ -30,7 +30,9 @@ void main() {
     up = normalize(cross(eye, right) + 1e-5);
     right *= a_kind.z;
   }
-  gl_Position = u_look * vec4(a_place.xyz + (right * corner.x + up * corner.y) * size, 1.0);
+  // Une lueur se tient un peu en avant de son feu : la route ne la coupe pas en deux.
+  vec3 place = a_place.xyz + (a_kind.x < 0.5 ? normalize(u_eye - a_place.xyz) * size * 0.7 : vec3(0.0));
+  gl_Position = u_look * vec4(place + (right * corner.x + up * corner.y) * size, 1.0);
 }`;
 
 export const PUFF_FRAGMENT = `${HEAD}

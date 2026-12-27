@@ -1,11 +1,12 @@
 /** Le véhicule regardé : sa place, ses ombres, son reflet, ses feux. */
+import { cinemaColors } from '@/ui/cinemaColors';
 import { rideLights } from '@/ui/earthColors';
 
 import { LAMPS, TRAIN } from '../travellers/lamps';
 import { loadOne, type VehicleKind, type VehicleModel } from '../travellers/models';
 import { Pass, type GL, type Picture, type Values } from './gfx';
 import { lin } from './look';
-import { multiply, place, poseOf, type Mat4, type Vec3 } from './math';
+import { multiply, place, poseOf, scale, type Mat4, type Vec3 } from './math';
 import { makePlate, PLATES } from './nameplate';
 import type { Puffs } from './puffs';
 import { DARK_FRAGMENT, DARK_VERTEX, RIDE_FRAGMENT, RIDE_VERTEX } from './shaders/ride';
@@ -18,14 +19,18 @@ export interface Body {
   middle: number;
   /** Part de la longueur que l'on veut voir dans la largeur de l'image. */
   span: number;
+  /** Au-dessus de cette hauteur, ni vitre ni feu : ce sont des valises, ou la cheminée. */
+  top: number;
+  /** Ses phares sont peints sur sa forme ; ceux de l'avion et du bateau ne sont que des lueurs. */
+  lamps: boolean;
 }
 
 export const BODIES: Record<VehicleKind, Body> = {
-  plane: { size: 38, middle: 0.03, span: 1.24 },
-  train: { size: 24, middle: 0.13, span: 1.05 },
-  coach: { size: 11, middle: 0.27, span: 1.02 },
-  car: { size: 4.1, middle: 0.33, span: 1.12 },
-  boat: { size: 44, middle: 0.2, span: 1.1 },
+  plane: { size: 38, middle: 0.03, span: 1.24, top: 9, lamps: false },
+  train: { size: 24, middle: 0.13, span: 1.05, top: 9, lamps: true },
+  coach: { size: 11, middle: 0.27, span: 1.02, top: 0.462, lamps: true },
+  car: { size: 4.1, middle: 0.33, span: 1.12, top: 0.53, lamps: true },
+  boat: { size: 44, middle: 0.2, span: 1.1, top: 9, lamps: false },
 };
 
 /** Place d'un élément : centre, cap, nez, roulis (radians). */
@@ -98,9 +103,13 @@ export class Ride {
       u_plateAt: this.plate ? PLATES[this.kind].at : [0, 0, 0, 0],
       u_reach: this.model.reach,
       // Les grandes vitres de la voiture feraient une lanterne : on n'y laisse qu'une petite lumière.
+      // Dans la route mouillée, les phares s'étirent déjà : leur reflet net ferait deux pastilles.
       u_lit: [mood.lit[0], mood.lit[1] * GLOWS[this.kind]],
+      u_headed: mirrored ? 0 : 1,
       u_fall: [mood.fall[0], mood.snowy],
       u_size: size,
+      u_top: [BODIES[this.kind].top, BODIES[this.kind].lamps ? 1 : 0],
+      u_fill: scale(lin(cinemaColors.moonlight), 0.085 * mood.dark),
       u_time: shot.time,
       u_clip: mirrored ? mirrored.level : -1e6,
       u_solid: solid ? 1 : 0,

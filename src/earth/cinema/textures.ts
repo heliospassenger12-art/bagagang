@@ -4,11 +4,10 @@ import { DETAIL_FRAGMENT, FULL_VERTEX, NOISE_FRAGMENT } from './shaders/common';
 import type { Textures } from './shot';
 
 const SIZE = 64;
-const BYTES = { inner: 0, type: 0 };
 
 export function makeTextures(gl: GL): Textures {
   const depths = { wide: false, inner: gl.RGBA8, type: gl.UNSIGNED_BYTE, samples: 0 };
-  const options = { ...BYTES, inner: gl.RGBA8, type: gl.UNSIGNED_BYTE };
+  const options = { inner: gl.RGBA8 };
   const flat = { u_ahead: [0, 0, 1], u_side: [1, 0, 0], u_over: [0, 1, 0], u_deep: 0 };
   const draw = (fragment: string, canvas: Canvas) => {
     const pass = new Pass(gl, FULL_VERTEX, fragment);

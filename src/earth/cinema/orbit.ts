@@ -4,6 +4,7 @@
  */
 import { clamp01, smooth } from '../gl';
 import type { VehicleKind } from '../travellers/models';
+import { MOON } from './look';
 import { turnTo } from './math';
 
 export interface OrbitLimits {
@@ -47,12 +48,14 @@ const PITCHES: Record<VehicleKind, number> = { plane: 14, train: 8, coach: 8, ca
  * côté quand il est haut. `sunSide` : direction du soleil depuis l'avant du véhicule.
  */
 export function openingView(vehicle: VehicleKind, sun: number, sunSide: number): OrbitState {
-  const against = 1 - smooth(9, 24, sun);
-  // L'œil regarde vers l'opposé de sa place : pour voir le soleil devant soi, il se met de l'autre côté.
-  const wanted = against > 0.5 && sun > -5 ? sunSide + 180 : sunSide + 62;
-  // Jamais tout à fait de face ni de dos : c'est là que le véhicule est le moins beau.
-  // Le train se regarde toujours de l'avant : ses voitures filent derrière lui.
-  const nice = vehicle === 'train' ? [34, -34] : [38, 142, -142, -38];
+  const night = sun < -7;
+  const low = night || sun < 15;
+  // L'œil regarde vers l'opposé de sa place : pour voir le soleil ou la lune devant soi, il se met de l'autre côté.
+  const wanted = low ? sunSide + (night ? MOON.side : 0) + 180 + 5 : sunSide + (vehicle === 'plane' ? 120 : 62);
+  // Jamais tout à fait de face ni de dos : c'est là que le véhicule est le moins beau. En plein jour, toujours de l'avant.
+  // Le train aussi : ses voitures filent derrière lui.
+  // Vus avec le soleil dans le dos, les nuages perdent leur relief : l'avion se regarde presque à contre-jour.
+  const nice = vehicle === 'train' ? [34, -34] : low ? [38, 142, -142, -38] : [38, -38];
   let best = nice[0];
   for (const yaw of nice) if (Math.abs(turnTo(yaw, wanted)) < Math.abs(turnTo(best, wanted))) best = yaw;
   // On se rapproche du soleil sans perdre le trois quarts.

@@ -175,9 +175,9 @@ export class Stage {
     if (this.options.scene.vehicle === 'plane') {
       // Dans la couche, les sommets montent au-dessus de l'avion ; au-dessus, il la survole.
       const deep = 1 - this.above;
-      return { sea: true, slab: [mix(-1050, -620, deep), mix(-310, -40, deep), mix(0.62, 1, mood.cover), 0.05 * mood.thick], puff: [1050, 1, mix(270, 380, deep)], reach: 15000, meet, shade: this.ride.size * mood.shadow };
+      return { sea: true, slab: [mix(-1050, -760, deep), mix(-310, -130, deep), mix(0.62, 1, mood.cover), 0.05 * mood.thick], puff: [1050, 1, mix(270, 360, deep)], reach: 15000, meet, shade: this.ride.size * mood.shadow, open: deep };
     }
-    return { sea: false, slab: [1150, 3900, mood.cover, 0.0042 * mood.thick], puff: [5200, 1, 0], reach: 34000, meet: 1e6, shade: 0 };
+    return { sea: false, slab: [1150, 3900, mood.cover, 0.0042 * mood.thick], puff: [5200, 1, 0], reach: 34000, meet: 1e6, shade: 0, open: 0 };
   }
 
   /** `now` en millisecondes. Rend faux si rien n'a été dessiné. */

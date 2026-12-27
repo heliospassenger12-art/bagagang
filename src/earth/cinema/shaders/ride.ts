@@ -80,12 +80,16 @@ uniform vec3 u_light;
 uniform vec3 u_lightColor;
 /** Phares, vitres allumées. */
 uniform vec2 u_lit;
+uniform float u_headed;
 /** Pluie, neige. */
 uniform vec2 u_fall;
 uniform float u_time;
 uniform float u_back;
 /** Longueur du véhicule, en mètres. */
 uniform float u_size;
+uniform vec2 u_top;
+/** La nuit, une clarté venue de l'œil : on lit encore les couleurs du flanc à l'ombre de la lune. */
+uniform vec3 u_fill;
 uniform float u_clip;
 /** Dessiné à part pour un reflet : l'alpha dit où il est. */
 uniform float u_solid;
@@ -101,7 +105,10 @@ void main() {
   if (v_world.y < u_clip) discard;
   vec3 paint = texture(u_image, v_paint).rgb;
   float glass = is(paint, GLASS), lamp = is(paint, LAMP), tail = is(paint, TAIL), metal = is(paint, METAL), rubber = is(paint, RUBBER);
+  if (v_place.z > u_top.x) glass = lamp = tail = 0.0;
+  lamp *= u_top.y * u_headed;
   vec3 base = pow(paint, vec3(2.2));
+  float name = 0.0;
   if (u_plateAt.z > 0.0 && abs(v_flank) > 0.12) {
     // Lu dans le bon sens des deux côtés : à droite l'avant est à droite du mot, à gauche il est à sa gauche.
     vec2 at = vec2((v_place.x - u_plateAt.x) / u_plateAt.z * sign(v_flank), -(v_place.z - u_plateAt.y) / u_plateAt.w) + 0.5;
@@ -110,6 +117,7 @@ void main() {
       float on = ink.a * smoothstep(0.12, 0.3, abs(v_flank)) * (1.0 - max(max(lamp, tail), rubber));
       base = mix(base, pow(ink.rgb / max(ink.a, 0.01), vec3(2.2)), on);
       glass *= 1.0 - on; metal *= 1.0 - on;
+      name = on;
     }
   }
   vec3 n = normalize(v_normal);
@@ -128,7 +136,7 @@ void main() {
   rough = mix(rough, 0.34, metal);
   rough = mix(rough, rough * 0.6, wet);
   // La neige se pose sur ce qui regarde le ciel.
-  float cap = u_fall.y * smoothstep(0.42, 0.86, n.y + (texture(u_detail, v_place.xy * 5.0).a - 0.5) * 0.7) * (1.0 - glass * 0.7) * v_open;
+  float cap = u_fall.y * smoothstep(0.42, 0.86, n.y + (texture(u_detail, v_place.xy * 5.0).a - 0.5) * 0.7) * (1.0 - glass * 0.7) * v_open * (1.0 - name);
   base = mix(base, u_snowColor, cap * 0.92);
   glass *= 1.0 - cap; rough = mix(rough, 0.9, cap);
 
@@ -137,7 +145,7 @@ void main() {
   float facing = dot(n, u_light);
   float direct = smoothstep(-0.10, 1.0, facing) * mix(0.55, 1.0, v_open) * shade;
   vec3 ambient = aroundAt(normalize(n + vec3(0.0, 0.12, 0.0)), 5.4) * open;
-  vec3 seen = base * (u_lightColor * direct + ambient * 1.05);
+  vec3 seen = base * (u_lightColor * direct + ambient * 1.05 + u_fill * (0.35 + 0.65 * max(dot(n, eye), 0.0)) * (1.0 + 2.2 * name));
   // Laque : le ciel s'y reflète, surtout de biais.
   float ndv = max(dot(n, eye), 0.0);
   float edge = pow(1.0 - ndv, 5.0);
@@ -157,9 +165,11 @@ void main() {
 
   // La nuit : vitres chaudes, une par une un peu différentes ; phares et feux.
   float cell = floor(v_place.x * 29.0) + (v_place.z > 0.33 ? 40.0 : 0.0);
-  float mood = 0.55 + 0.45 * hash(vec2(cell, step(0.0, v_place.y)));
+  // Un pare-brise est d'un seul tenant, et moins éclairé que les places.
+  float front_ = 1.0 - smoothstep(0.35, 0.7, abs(v_flank));
+  float mood = mix(0.55 + 0.45 * hash(vec2(cell, step(0.0, v_place.y))), 0.35, front_);
   vec3 warm = mix(vec3(1.0, 0.44, 0.12), vec3(1.0, 0.70, 0.34), 0.5 + 0.5 * mood) * (0.9 + 0.9 * mood) * (0.78 + 0.22 * ndv);
-  seen += warm * glass * u_lit.y;
+  seen += warm * glass * u_lit.y * mix(1.0, 0.45, front_);
   vec3 front = u_back > 0.5 ? vec3(2.6, 0.10, 0.06) : vec3(5.0, 4.2, 2.7);
   seen = mix(seen, mix(base * 1.2, front, u_lit.x), lamp * (0.35 + 0.65 * u_lit.x));
   seen = mix(seen, vec3(2.4, 0.08, 0.05), tail * (0.18 + 0.82 * u_lit.x));
