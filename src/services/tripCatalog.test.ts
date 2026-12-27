@@ -140,7 +140,7 @@ describe('catalogue du séjour : téléchargement', () => {
     };
     expect(await run(refused)).toBe('error');
     expect(new Set(agents)).toEqual(new Set(['BagaGang/1.0']));
-    expect(lastOverpassIssue()).toBe('overpass-api.de : 406 · overpass.private.coffee : 504 · overpass.openstreetmap.fr : 504');
+    expect(lastOverpassIssue()).toBe('overpass-api.de : 406 · overpass.openstreetmap.fr : 504 · overpass.private.coffee : 504');
   });
 
   it('un serveur en panne : l’autre prend le relais, et les demandes suivantes commencent par lui', async () => {

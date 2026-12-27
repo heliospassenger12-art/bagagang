@@ -422,10 +422,10 @@ export const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
  */
 export const OVERPASS_URLS: readonly string[] = [
   OVERPASS_URL,
+  // Secours tenu par l'association OpenStreetMap France : le plus régulier (27/12/2026).
+  'https://overpass.openstreetmap.fr/api/interpreter',
   // Ancien nom : overpass.kumi.systems (déménagé, ne répond plus).
   'https://overpass.private.coffee/api/interpreter',
-  // Secours tenu par l'association OpenStreetMap France.
-  'https://overpass.openstreetmap.fr/api/interpreter',
 ];
 /** Au plus 25 km autour du point : au-delà, la réponse serait énorme. */
 const MAX_OSM_RADIUS_M = 25_000;
