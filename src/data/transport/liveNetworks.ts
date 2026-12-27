@@ -33,6 +33,12 @@ export interface LiveNetwork extends CityNetwork {
   timezone: string;
   /** Positions des véhicules (format GTFS-RT). */
   vehicles: string;
+  /** Un second fichier de positions, quand le réseau en sépare une partie (Kuala Lumpur : les navettes du métro). */
+  moreVehicles?: string;
+  /** Une demande au plus, par fichier, en ce temps (ms) : le service en limite le nombre. Sinon, toutes les quinze secondes. */
+  everyMs?: number;
+  /** Le direct ajoute quelque chose au nom de la ligne (« T155 Outbound ») : ce que l'on enlève. */
+  aside?: RegExp;
   /** Faux : le réseau ne dit pas l'heure de ses positions. « En direct » veut alors dire « vient de bouger ». */
   dated: boolean;
   /** Vrai : le texte joint à chaque véhicule est sa destination. Faux : c'est son numéro, ou rien ; on n'en tient pas compte. */
@@ -72,7 +78,7 @@ const LE_MANS_TIMES = 'https://eur.mecatran.com/utw/ws/gtfsfeed/realtime/lemans?
 type Named = Pick<LiveNetwork, 'id' | 'city' | 'brand' | 'center' | 'radiusKm' | 'credit' | 'source'> & Partial<LiveNetwork>;
 
 /** Un réseau ordinaire, français sauf mention contraire : il date ses positions et numérote ses véhicules. */
-const direct = (vehicles: string, times: string, network: Named): LiveNetwork => ({
+const direct = (vehicles: string, times: string | null, network: Named): LiveNetwork => ({
   cityKey: null,
   timezone: 'Europe/Paris',
   vehicles,
@@ -104,6 +110,14 @@ const norway = (county: string, network: Named) =>
     ...network,
     credit: `${network.credit}, Entur`,
   });
+
+/**
+ * Le portail de données du gouvernement malaisien : quatre demandes par minute au plus, positions refaites toutes les trente
+ * secondes. Ni passages ni destinations. La barre avant « ? » évite une redirection, donc une demande de plus.
+ */
+const MALAYSIA = 'https://api.data.gov.my/gtfs-realtime/vehicle-position/prasarana/?category=';
+const malaysia = (category: string, network: Named) =>
+  direct(`${MALAYSIA}${category}`, null, { timezone: 'Asia/Kuala_Lumpur', licence: 'CC BY 4.0', everyMs: 30_000, ...network });
 
 const AVIGNON = 'https://api.maas-fr.cityway.fr/dataflow';
 
@@ -543,6 +557,33 @@ export const LIVE_NETWORKS: readonly LiveNetwork[] = [
     radiusKm: 25,
     credit: 'FRAM',
     source: 'https://developer.entur.org/stops-and-timetable-data',
+  }),
+  malaysia('rapid-bus-kl', {
+    id: 'kuala-lumpur',
+    city: 'Kuala Lumpur',
+    also: ['Petaling Jaya', 'Shah Alam', 'Putrajaya'],
+    brand: 'Rapid KL',
+    center: { latitude: 3.1412, longitude: 101.68653 },
+    radiusKm: 40,
+    moreVehicles: `${MALAYSIA}rapid-bus-mrtfeeder`,
+    // Deux fichiers à chaque fois : un peu moins souvent, pour rester sous quatre demandes par minute.
+    everyMs: 35_000,
+    aside: / (Out|In)bound$/,
+    silent: ['metro'],
+    credit: 'Prasarana (Rapid KL), data.gov.my',
+    source: 'https://developer.data.gov.my/realtime-api/gtfs-realtime',
+  }),
+  malaysia('rapid-bus-penang', {
+    id: 'penang',
+    city: 'George Town',
+    // Il y a une George Town aux îles Caïmans, une autre aux Bahamas.
+    onlyIn: /malaisie|malaysia|penang/,
+    also: ['Penang', 'Batu Ferringhi', 'Butterworth'],
+    brand: 'Rapid Penang',
+    center: { latitude: 5.41123, longitude: 100.33543 },
+    radiusKm: 45,
+    credit: 'Prasarana (Rapid Penang), data.gov.my',
+    source: 'https://developer.data.gov.my/realtime-api/gtfs-realtime',
   }),
 ];
 

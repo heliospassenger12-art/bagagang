@@ -110,7 +110,7 @@ export function useLiveTransit(network: LiveNetwork, active: boolean): LiveTrans
     },
     [network],
   );
-  useTurns(active, EVERY_MS, turn);
+  useTurns(active, network.everyMs ?? EVERY_MS, turn);
   return state;
 }
 

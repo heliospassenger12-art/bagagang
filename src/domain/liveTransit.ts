@@ -74,7 +74,11 @@ const hex = (value: unknown, fallback: string) => (typeof value === 'string' && 
 const WORD = /[A-Za-zÀ-ÖØ-öø-ÿŒœ0-9]+/g;
 const SMALL = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'au', 'aux', 'en', 'sur', 'sous']);
 /** Sigles qu'un réseau tout en capitales ne distingue pas des mots. */
-const INITIALS = new Set(['SNCF', 'TGV', 'ZA', 'ZI', 'ZAC', 'CHU', 'CHR', 'IUT', 'CFA', 'INRA', 'EDF', 'MJC', 'II', 'III', 'IV', 'VI', 'VII', 'VIII', 'XIII', 'XXIII']);
+const INITIALS = new Set(['SNCF', 'TGV', 'ZA', 'ZI', 'ZAC', 'CHU', 'CHR', 'IUT', 'CFA', 'INRA', 'EDF', 'MJC', 'II', 'III', 'IV', 'VI', 'VII', 'VIII', 'XIII', 'XXIII',
+  // Malaisie : métros, écoles, quartiers, universités
+  'LRT', 'MRT', 'BRT', 'KTM', 'KL', 'KLCC', 'SK', 'SMK', 'SJK', 'PPR', 'USJ', 'UITM', 'UTAR', 'USM', 'TTDI']);
+/** Un quartier et son numéro (« SS22 », « USJ1 ») ; « 1ER » n'en est pas un. */
+const BLOCK = /^[A-Z]{1,4}\d+$/;
 const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 export const sameText = (a: string, b: string) => plain(a) === plain(b);
 
@@ -100,7 +104,7 @@ export function speller(names: readonly string[]): (text: string) => string {
       if (word.length === 1) return at > 0 && /^[DL]['’]/.test(text.slice(at)) ? word.toLowerCase() : word;
       const small = word.toLowerCase();
       if (SMALL.has(small)) return at > 0 ? small : word[0] + small.slice(1);
-      return known.get(plain(word)) ?? (INITIALS.has(word) ? word : word[0] + small.slice(1));
+      return known.get(plain(word)) ?? (INITIALS.has(word) || BLOCK.test(word) ? word : word[0] + small.slice(1));
     });
 }
 
@@ -442,7 +446,7 @@ export type LiveFleet = ReadonlyMap<string, LiveVehicle>;
 const OFF_ROUTE = 130;
 /** Longueur gardée derrière le véhicule, pour que les rames suivent la courbe. */
 const TRAIL: Record<LiveKind, number> = { bus: 70, tram: 180, metro: 180, train: 260, funicular: 60, cable: 60, boat: 90 };
-const MOVE_MS = { min: 9000, usual: 15000, max: 26000 };
+const MOVE_MS = { min: 9000, usual: 15000, max: 34000 };
 
 interface Match {
   way: LiveWay;
@@ -526,6 +530,8 @@ export function ageOf(report: ReportedVehicle, feedAt: number | null, sinceFeed 
 export const LIVE_SECONDS = 100;
 /** Au-delà, on ne montre plus le véhicule. */
 export const GONE_SECONDS = 600;
+/** Une horloge peut avancer un peu ; pas davantage. */
+const AHEAD_SECONDS = 300;
 
 /** 1 : fraîche ; de plus en plus pâle ensuite ; `null` : trop vieille pour être montrée. */
 export function freshnessOf(age: number | null): number | null {
@@ -582,6 +588,8 @@ export function advanceFleet(plan: LivePlan, before: LiveFleet, feed: VehicleFee
     if (said.routeId === null && said.tripId === null) continue;
     // Un car de la région, sur un plan qui n'a que la ville : on ne sait rien en dire.
     if (plan.partial && (said.routeId === null || !plan.lineById.has(said.routeId))) continue;
+    // Daté de plusieurs années en avance (Kuala Lumpur) : on ne sait pas de quand est cette position.
+    if (said.at !== null && feed.at !== null && said.at - feed.at > AHEAD_SECONDS) continue;
     const known = before.get(said.id);
     const still = !!known && known.report.lat === said.lat && known.report.lon === said.lon;
     const report = dated(said, feed.at, still, known);

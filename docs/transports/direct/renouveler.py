@@ -62,6 +62,10 @@ def refusal(old, new, size, today):
     for what, name in (('lines', 'lignes'), ('stops', 'arrêts')):
         if len(new[what]) < LEAST_KEPT * len(old[what]):
             return f"{len(new[what])} {name} au lieu de {len(old[what])}"
+    # Kuala Lumpur : trois fichiers. Si celui du métro est en retard, on ne le perd pas pour autant.
+    gone = {line['kind'] for line in old['lines']} - {line['kind'] for line in new['lines']}
+    if gone:
+        return f"il manque : {', '.join(sorted(gone))}"
     (lat, lon), (lat2, lon2) = middle(old), middle(new)
     if math.hypot((lon - lon2) * 111 * math.cos(math.radians(lat)), (lat - lat2) * 111) > MOVED:
         return 'pas au même endroit'
@@ -136,7 +140,11 @@ def renew(network, source, site, today, force):
             try:
                 gtfs = os.path.join(work, 'gtfs.zip')
                 fetch(with_key(source['plan'], network), gtfs, MOST_DOWNLOAD)
-                command = [sys.executable, '-I', os.path.join(HERE, 'gen.py'), network, gtfs, '--vers', work]
+                files = [gtfs]
+                for index, url in enumerate(source.get('aussi', [])):
+                    files.append(os.path.join(work, f'aussi-{index}.zip'))
+                    fetch(url, files[-1], MOST_DOWNLOAD)
+                command = [sys.executable, '-I', os.path.join(HERE, 'gen.py'), network, *files, '--vers', work]
                 if 'traces' in source:
                     fetch(with_key(source['traces'], network), os.path.join(work, 'traces.zip'), MOST_DOWNLOAD)
                     command += ['--traces', os.path.join(work, 'traces.zip')]

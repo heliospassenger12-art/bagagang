@@ -114,6 +114,41 @@ describe('positions et passages', () => {
     expect(await routes(network)).toEqual(['TAD_3', '7']);
   });
 
+  it('ne redemande pas trop tôt à un service qui limite les demandes, même en revenant sur l’écran', async () => {
+    const { fetchLiveVehicles } = service('https://exemple.test');
+    const slow = { ...network, everyMs: 30_000 };
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(1_000_000);
+    fetchMock.mockImplementation(async () => answer(vehiclesOf('A')));
+    const left = new AbortController();
+    const first = fetchLiveVehicles(slow, left.signal);
+    left.abort();
+    expect((await first)?.vehicles).toHaveLength(1);
+    clock.mockReturnValue(1_020_000);
+    await fetchLiveVehicles(slow);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    clock.mockReturnValue(1_030_000);
+    await fetchLiveVehicles(slow);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    clock.mockRestore();
+  });
+
+  it('réunit deux fichiers de positions ; si l’un manque, ses véhicules restent un moment', async () => {
+    const { fetchLiveVehicles } = service('https://exemple.test');
+    const two = { ...network, moreVehicles: 'https://exemple.test/navettes', aside: / (Out|In)bound$/ };
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(1_000_000);
+    const silent = new Set<string>();
+    fetchMock.mockImplementation(async (url: string) => (silent.has(url) ? answer({}, false) : answer(url === two.moreVehicles ? vehiclesOf('T1 Outbound') : vehiclesOf('U1'))));
+    const routes = async () => (await fetchLiveVehicles(two))?.vehicles.map(({ routeId }) => routeId) ?? null;
+    expect(await routes()).toEqual(['U1', 'T1']);
+    silent.add(two.moreVehicles);
+    expect(await routes()).toEqual(['U1', 'T1']);
+    clock.mockReturnValue(1_100_000);
+    expect(await routes()).toEqual(['U1']);
+    silent.add(two.vehicles);
+    expect(await routes()).toBeNull();
+    clock.mockRestore();
+  });
+
   it('demande dix quais au plus et garde ceux qui répondent', async () => {
     const { fetchStopBoards } = service('https://exemple.test');
     const board = { Siri: { ServiceDelivery: { ResponseTimestamp: '2026-12-26T00:34:20Z', StopMonitoringDelivery: [{ MonitoredStopVisit: [] }] } } };

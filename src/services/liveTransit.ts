@@ -40,15 +40,50 @@ const asked = ({ headers }: LiveNetwork) => headers && { headers };
 /** Garde les lignes où l'on monte sans avoir réservé. */
 const withoutBooking = ({ onDemand }: LiveNetwork) => ({ routeId }: { routeId: string | null }) => !onDemand || routeId === null || !onDemand.test(routeId);
 
+/** Dernière demande faite à un service qui en limite le nombre, et dernière vraie réponse de chaque fichier. */
+const lastAsked = new Map<string, { at: number; answer: Promise<VehicleFeed | null> }>();
+const lastFeeds = new Map<string, { at: number; feed: VehicleFeed }>();
+/** Un des deux fichiers manque : ses véhicules restent où on les a vus, mais pas longtemps. */
+const SPARE_MS = 90_000;
+
 /** Où sont les véhicules, à l'instant. */
-export function fetchLiveVehicles(network: LiveNetwork, signal?: AbortSignal): Promise<VehicleFeed | null> {
+export async function fetchLiveVehicles(network: LiveNetwork, signal?: AbortSignal): Promise<VehicleFeed | null> {
+  if (!network.moreVehicles) return askVehicles(network, network.vehicles, signal);
+  const urls = [network.vehicles, network.moreVehicles];
+  const answers = await Promise.all(urls.map((url) => askVehicles(network, url, signal)));
+  if (answers.every((answer) => answer === null)) return null;
+  const feeds = answers.map((answer, index) => {
+    if (answer) lastFeeds.set(urls[index], { at: Date.now(), feed: answer });
+    const kept = lastFeeds.get(urls[index]);
+    return kept && Date.now() - kept.at < SPARE_MS ? kept.feed : null;
+  });
+  const times = feeds.flatMap((feed) => (feed && feed.at !== null ? [feed.at] : []));
+  return { at: times.length > 0 ? Math.max(...times) : null, vehicles: feeds.flatMap((feed) => feed?.vehicles ?? []) };
+}
+
+/**
+ * Un service qui limite les demandes : revenir sur l'écran, ou en changer, ne le redemande pas plus tôt. La demande va alors
+ * au bout même si l'écran se ferme (elle est déjà comptée), et sa réponse sert à l'ouverture suivante.
+ */
+function askVehicles(network: LiveNetwork, url: string, signal?: AbortSignal): Promise<VehicleFeed | null> {
+  if (!network.everyMs) return readVehicles(network, url, signal);
+  const last = lastAsked.get(url);
+  if (last && Date.now() - last.at < network.everyMs * 0.9) return last.answer;
+  const answer = readVehicles(network, url);
+  lastAsked.set(url, { at: Date.now(), answer });
+  return answer;
+}
+
+function readVehicles(network: LiveNetwork, url: string, signal?: AbortSignal): Promise<VehicleFeed | null> {
   const take = async (response: OpenAnswer) => {
     const feed = readVehicleFeed(new Uint8Array(await response.arrayBuffer()));
     const vehicles = feed.vehicles.filter(withoutBooking(network));
+    const { aside, headsigns } = network;
+    const called = aside ? vehicles.map((vehicle) => ({ ...vehicle, routeId: vehicle.routeId && vehicle.routeId.replace(aside, '') })) : vehicles;
     // Le numéro du véhicule n'est pas sa destination.
-    return { ...feed, vehicles: network.headsigns ? vehicles : vehicles.map((vehicle) => ({ ...vehicle, label: null })) };
+    return { ...feed, vehicles: headsigns ? called : called.map((vehicle) => ({ ...vehicle, label: null })) };
   };
-  return readOpen(network.vehicles, FEED_MS, 'no-store', take, signal, null, asked(network));
+  return readOpen(url, FEED_MS, 'no-store', take, signal, null, asked(network));
 }
 
 const timesFiles = new Map<string, { bytes: Uint8Array; at: number }>();

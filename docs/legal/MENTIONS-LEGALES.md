@@ -45,7 +45,8 @@ Mobilité et Guingamp-Paimpol Mobilité, Fougères Agglomération et SURF, Zenbu
 l'application en tire est mis à disposition sous la même licence). À Prague : Pražská integrovaná doprava (PID) et Golemio
 (https://pid.cz/o-systemu/opendata/) ; à Sofia : Център за градска мобилност, Sofia Traffic (https://www.sofiatraffic.bg) ; en Norvège
 (Tromsø, Trondheim, Stavanger, Kristiansand, Ålesund) : données sous licence norvégienne ouverte NLOD, distribuées par
-Entur (https://developer.entur.org/stops-and-timetable-data)
+Entur (https://developer.entur.org/stops-and-timetable-data) ; à Kuala Lumpur et Penang : Prasarana (Rapid KL, Rapid Penang),
+distribué par data.gov.my (https://developer.data.gov.my/realtime-api/gtfs-realtime)
 (licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ ; plans des lignes allégés par l'application). « Plan des
 lignes » des autres villes : fichiers tirés d'OpenStreetMap (© ses contributeurs), mis à disposition sous la même licence
 ODbL 1.0 (https://opendatacommons.org/licenses/odbl/). « Trains » : horaires et retards publiés par SNCF Voyageurs sur

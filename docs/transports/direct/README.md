@@ -1,6 +1,6 @@
 # Les transports sur la carte en 3D
 
-- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (trente-quatre villes et stations de France, Prague, Sofia et cinq villes de Norvège). Fabriqué par `gen.py`.
+- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (trente-quatre villes et stations de France, Prague, Sofia, cinq villes de Norvège, Kuala Lumpur et Penang). Fabriqué par `gen.py`.
 - **« Plan des lignes »** : les lignes et les arrêts des autres villes, sans véhicules. Fabriqué par `osm.py` (plus bas).
 
 ## « En direct » : les bus, trams et bateaux d'une ville
@@ -56,6 +56,8 @@ Deux sources par réseau, toujours publiées par le réseau lui-même en donnée
 | `stavanger` (Kolumbus) | `https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_kol-aggregated-gtfs.zip` | `https://api.entur.io/realtime/v1/gtfs-rt/vehicle-positions?datasource=KOL` et `…/trip-updates?datasource=KOL` | NLOD 1.0, « Kolumbus, Entur » | **31 décembre 2027** |
 | `kristiansand` (AKT) | `https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_akt-aggregated-gtfs.zip` | `https://api.entur.io/realtime/v1/gtfs-rt/vehicle-positions?datasource=AKT` et `…/trip-updates?datasource=AKT` | NLOD 1.0, « Agder Kollektivtrafikk, Entur » | **21 mai 2027** |
 | `alesund` (FRAM) | `https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_mor-aggregated-gtfs.zip` | `https://api.entur.io/realtime/v1/gtfs-rt/vehicle-positions?datasource=MOR` et `…/trip-updates?datasource=MOR` | NLOD 1.0, « FRAM, Entur » | **28 mai 2027** |
+| `kuala-lumpur` (Rapid KL) | `https://api.data.gov.my/gtfs-static/prasarana/?category=` puis `rapid-bus-kl`, `rapid-bus-mrtfeeder`, `rapid-rail-kl` (trois fichiers, dans cet ordre) | `https://api.data.gov.my/gtfs-realtime/vehicle-position/prasarana/?category=` puis `rapid-bus-kl` et `rapid-bus-mrtfeeder` | CC BY 4.0, « Prasarana (Rapid KL), data.gov.my » | **24 janvier 2027** (les navettes du métro, publiées un mois à la fois) |
+| `penang` (Rapid Penang) | le même, `rapid-bus-penang` | le même, `rapid-bus-penang` | CC BY 4.0, « Prasarana (Rapid Penang), data.gov.my » | **7 février 2027** |
 
 Pour les 20 réseaux de `metz` à `saint-pierre-reunion`, « … » remplace `https://proxy.transport.data.gouv.fr/resource`.
 
@@ -128,6 +130,17 @@ La Norvège, le même soir, par Entur (service public national) :
 - **Oslo (RUT) et Bergen (SKY) n'y donnent aucune position** : leur plan des lignes reste. Le Finnmark (Alta, Kirkenes) n'avait que de vieilles
   positions, Bodø six véhicules, Drammen et Fredrikstad une vingtaine : à revoir un jour de semaine.
 
+La Malaisie, le 27/12/2026, par le portail de données du gouvernement ([documentation](https://developer.data.gov.my/realtime-api/gtfs-realtime)) :
+
+- **quatre demandes par minute au plus** : l'app en fait une toutes les 30 ou 35 s (`everyMs`), jamais plus tôt en revenant sur l'écran, et
+  l'adresse porte la barre qui évite une redirection ;
+- Kuala Lumpur a **deux fichiers de positions** (`moreVehicles`) et trois d'horaires, que `gen.py` réunit. Le métro n'a pas de positions
+  (`silent`) ; la date de fin est celle des bus, le métro se disant valable « jusqu'au 31 décembre » chaque année ;
+- le direct dit « T155 Outbound » pour la ligne T155 (`aside`), et des noms que le plan n'a pas partout (`WORDS`). À Penang, les lignes en
+  « T…B » roulent sans être dans le plan : le bus est montré, sans son trajet ;
+- une position y était datée de 2029 : l'app écarte ce qui a plus de cinq minutes d'avance ;
+- ni passages ni destination : l'écran le dit, et la destination vient du tracé suivi.
+
 **À reprendre** (essayés le 26/12/2026, positions fraîches) :
 
 | Réseau | Ce qui manque |
@@ -138,7 +151,6 @@ La Norvège, le même soir, par Entur (service public national) :
 | Szczecin | Lisible, mais ne dit que la course, pas la ligne ; ville pas encore proposée par l'app |
 | Kaunas | Relevé vide ce soir-là |
 | Malaga, Bucarest, Poznań, Gdańsk, Bilbao, Pays-Bas, Boston, Toronto, Brisbane, Adélaïde | Positions fraîches (36 à 85 s), mais lecture refusée à un site web : il faut notre relais. Bilbao : le métro seulement (huit rames), les bus n'avaient rien ce soir-là |
-| Kuala Lumpur, Penang | Lisibles, sans clé, mais sans passages ni destination. À Kuala Lumpur, les bus sont en deux flux et le métro n'a pas de positions ; à Penang, le direct nomme les lignes autrement que le plan |
 | Rouen | Lisible, mais le plan officiel n'a pas de vrais tracés (303 sur 354 vont tout droit d'un arrêt à l'autre) : le plan d'OpenStreetMap reste |
 | Orléans, Dunkerque, Agen, Arras, Fréjus | Des passages, mais aucune position ce soir-là |
 | Tours | « Trop de demandes » (429) dès la première |

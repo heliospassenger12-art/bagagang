@@ -39,5 +39,7 @@
   "trondheim": {"plan": "https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_atb-aggregated-gtfs.zip"},
   "stavanger": {"plan": "https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_kol-aggregated-gtfs.zip"},
   "kristiansand": {"plan": "https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_akt-aggregated-gtfs.zip"},
-  "alesund": {"plan": "https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_mor-aggregated-gtfs.zip"}
+  "alesund": {"plan": "https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_mor-aggregated-gtfs.zip"},
+  "kuala-lumpur": {"plan": "https://api.data.gov.my/gtfs-static/prasarana/?category=rapid-bus-kl", "aussi": ["https://api.data.gov.my/gtfs-static/prasarana/?category=rapid-bus-mrtfeeder", "https://api.data.gov.my/gtfs-static/prasarana/?category=rapid-rail-kl"], "avance": 8},
+  "penang": {"plan": "https://api.data.gov.my/gtfs-static/prasarana/?category=rapid-bus-penang"}
 }

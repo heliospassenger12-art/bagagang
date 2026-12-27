@@ -3,6 +3,8 @@
 Prépare le plan d'un réseau pour « En direct » : lignes, couleurs, tracés et arrêts.
 
     python3 -I docs/transports/direct/gen.py bordeaux chemin/vers/gtfs.zip
+    … un.zip deux.zip       plusieurs fichiers officiels pour une même ville (Kuala Lumpur : bus, navettes du métro, métro) ; le
+                            premier commande la date de fin avec les suivants, sauf un fichier sans aucun bus
     … --traces autre.zip    un second fichier officiel du même réseau, pour ce qui manque au premier (Amiens) : tracés,
                             couleurs et noms des lignes, retrouvés par leur numéro
     … --licence "ODbL 1.0"  écrite dans le plan, quand la source l'impose (Rennes)
@@ -43,6 +45,10 @@ WORDS = {
     'carcassonne': {'line': lambda route: route['route_short_name'].strip(), 'quay': lambda stop: f"0:{stop['stop_code']}"},
     # Barentin : quai « 30035 », écrit « FR:76057:ZE:30035:ATOUMOD041 » dans le plan.
     'barentin': {'line': lambda route: route['route_short_name'].strip(), 'quay': lambda stop: stop['stop_id'].split(':')[3]},
+    # Kuala Lumpur : les navettes du métro s'appellent « T810 » dans le direct, « 30000009 » dans le plan ; les autres bus, pareil des deux côtés.
+    'kuala-lumpur': {'line': lambda route: route['route_short_name'] if route['route_id'].isdigit() else route['route_id'], 'quay': lambda stop: stop['stop_id']},
+    # Penang : ligne « 101 » (son numéro).
+    'penang': {'line': lambda route: route['route_short_name'].strip(), 'quay': lambda stop: stop['stop_id']},
 }
 # Le direct n'y dit que la course, pas la ligne : le plan garde la liste des courses de chaque ligne.
 TRIPS_ONLY = {'bourg-en-bresse'}
@@ -55,6 +61,9 @@ CITY_ONLY = {
     'prague': lambda route: route['is_regional'] == '0' or re.fullmatch(r'S[1-9]', route['route_short_name']),
     **{city: lambda route: route['route_type'] != '712' for city in NORWAY},
 }
+MALAYSIA = ('kuala-lumpur', 'penang')
+# Kuala Lumpur cite deux fois sa ligne « BRT » (des bus sur voie réservée) : dans le fichier des bus et dans celui du métro.
+CITY_ONLY_TWICE = {'kuala-lumpur': {'BRT'}}
 # Et pas les bus qui s'en éloignent plus que ça (centre, kilomètres) : le fichier compte aussi ceux des villes voisines.
 CITY_BUSES = {'prague': ((50.0875, 14.4213), 20)}
 # Pareil pour toutes les lignes, bateaux compris : un fichier norvégien couvre tout un comté.
@@ -96,6 +105,11 @@ def metres(a, b):
 
 
 def rows(archive, name):
+    # Plusieurs fichiers pour une ville : l'un après l'autre.
+    if isinstance(archive, list):
+        for one in archive:
+            yield from rows(one, name) or []
+        return
     if name not in archive.namelist():
         return
     with archive.open(name) as raw:
@@ -207,6 +221,9 @@ def stop_name(text, network=''):
     # Chaque arrêt de l'Alpe d'Huez commence par le nom de la station : « ALPE D'HUEZ- LES BERGERS ».
     if network == 'alpe-dhuez':
         text = re.sub(r"^ALPE D'HUEZ- *", '', text)
+    # Malaisie : code du poteau devant (« (M1) KL2254 MINDEF SQUARE (OPP) »), quai ou côté de la rue derrière (« en face », « ouest »…).
+    if network in MALAYSIA:
+        text = re.sub(r'( ?\((PLATFORM [^)]*|OPP|BARAT|TIMUR|UTARA|SELATAN)\))+$', '', re.sub(r'^(\(M\d?\) )?((?!SS)[A-Z]{2,3}\d+ )?(?=\S)', '', ' '.join(text.split())))
     name = re.sub(r' quai( [A-Z0-9])?$', '', ' '.join(text.split()).lstrip('.'))
     name = re.sub(r'( -)? (Quai [A-Z0-9]{1,3}|\((?i:quai) [A-Z0-9]{1,3}\))$', '', name)
     return re.sub(r" \([A-ZÀ-Þ' -]+\)$", '', name) if network in WITH_TOWN else name
@@ -220,6 +237,18 @@ def heading(text, line, last):
     return last if not said or said in ('Aller', 'Retour') or CODE.fullmatch(said) else said
 
 
+def route_title(trips):
+    """Une ligne sans titre, mais dont la course dit les deux bouts : « MRT SEMANTAN - MONT KIARA »."""
+    text = ' '.join((trips[0].get('trip_headsign') or '').split())
+    return text if ' - ' in text else ''
+
+
+def malay_heading(text, loop):
+    """La Malaisie écrit « JETI - TELUK BAHANG » ou « From Ampang to Sentul Timur » : l'arrivée seule. Une boucle garde les deux bouts."""
+    text = re.sub(r' \(EKS\)$', '', ' '.join(text.split()))
+    return text if loop else re.split(r'\s+-\s*|\s*-\s+', re.sub(r'^From .+ to ', '', text))[-1]
+
+
 def is_list(names):
     """Des dizaines d'arrêts rangés par ordre alphabétique : la liste d'un minibus à la demande, pas son chemin (Pays de l'Or, 156 arrêts)."""
     names = [flat(name) for name in names]
@@ -229,7 +258,7 @@ def is_list(names):
 def title_of(text, line):
     """« Ligne 1 : Gare <> Campus », « 1- Gare <> Campus » : le numéro est déjà sur la pastille."""
     number = rf'(ligne )?({re.escape(line)}|{re.escape(line.lstrip("L") or line)})'
-    title = re.sub(rf'^{number}\s*[-:]\s*', '', ' '.join(text.split()), flags=re.I)
+    title = re.sub(rf'^{number}\s*[-:]\s*', '', ' '.join(text.split()).replace(' ~ ', ' - '), flags=re.I)
     # « Vitosha - Sofia Airport - Vitosha » : l'aller et le retour.
     there = re.fullmatch(r'(.+?) - (.+) - \1', title)
     title = f'{there[1]} - {there[2]}' if there else title
@@ -328,14 +357,15 @@ class Spare:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('network')
-    parser.add_argument('gtfs')
+    parser.add_argument('gtfs', nargs='+')
     parser.add_argument('--traces')
     parser.add_argument('--licence')
     parser.add_argument('--vers', default=OUT)
     options = parser.parse_args()
     network = options.network
     words = WORDS.get(network, {})
-    archive = zipfile.ZipFile(options.gtfs)
+    archives = [zipfile.ZipFile(path) for path in options.gtfs]
+    archive = archives if len(archives) > 1 else archives[0]
     spare = Spare(options.traces, network in TRIPS_ONLY)
     straight = []
     info = next(iter(rows(archive, 'feed_info.txt') or []), {})
@@ -343,7 +373,18 @@ def main():
     active = services_in_use(archive, today - datetime.timedelta(days=1), today + datetime.timedelta(days=120))
     latin = in_latin(archive) if network == 'sofia' else lambda field, text: text
     kept = CITY_ONLY.get(network, lambda route: True)
-    routes = {r['route_id']: {**r, 'route_long_name': latin('route_long_name', r.get('route_long_name') or '')} for r in rows(archive, 'routes.txt') if kept(r)}
+    routes = {r['route_id']: {**r, 'route_long_name': latin('route_long_name', r.get('route_long_name') or '')} for r in rows(archive, 'routes.txt') if kept(r) and r['route_id'] not in CITY_ONLY_TWICE.get(network, ())}
+    if network == 'kuala-lumpur':
+        for route in routes.values():
+            # Les navettes du métro n'ont qu'un nom, qui est leur numéro ; et « SUNWAY LINE » s'écrit « BRT » dans l'autre fichier.
+            if not route['route_short_name'].strip():
+                route.update(route_short_name=route['route_long_name'], route_long_name='')
+            elif route['route_short_name'] == 'SUNWAY LINE':
+                route.update(route_short_name='BRT')
+            # Une navette appelée « PAVILION BUKIT JALIL (PAVBJ) » : son sigle, sinon son code, tient sur la pastille.
+            elif len(route['route_short_name']) > 8:
+                sigle = re.search(r'\((\w+)\)$', route['route_short_name'])
+                route.update(route_short_name=sigle[1] if sigle else route['route_id'])
     trips = [t for t in rows(archive, 'trips.txt') if t['service_id'] in active and t['route_id'] in routes]
 
     # Chaque « chemin » d'une ligne : un sens et un tracé, avec sa course la plus fréquente.
@@ -431,6 +472,8 @@ def main():
             to = latin('trip_headsign', collections.Counter(t.get('trip_headsign') or '' for t in list_).most_common(1)[0][0])
             calls_at = [at for at, _ in itertools.groupby(area(s) for s in order)]
             last = areas[calls_at[-1]]['name'] if calls_at else ''
+            if network in MALAYSIA:
+                to = malay_heading(to, len(calls_at) > 2 and calls_at[0] == calls_at[-1])
             to = last if order and stops[order[-1]].get('stop_code') in spare.stops else heading(stop_name(to, network), route['route_short_name'].strip(), last)
             way = {'dir': int(direction), 'to': to, 'shape': encode(simplify(points, COARSER.get(network, TOLERANCE))), 'stops': calls_at, **({'straight': 1} if rough else {})}
             # Saint-Omer redonne un tracé par course, toujours le même : une seule fois suffit.
@@ -445,7 +488,7 @@ def main():
         lines.append({
             'id': words['line'](route) if words else route_id,
             'name': name_of(route, kind_of(route['route_type'])),
-            'title': title_of(look.get('route_long_name') or '', route['route_short_name'].strip()),
+            'title': title_of(look.get('route_long_name') or (route_title(mine[0][1]) if network in MALAYSIA else ''), route['route_short_name'].strip()),
             'kind': kind_of(route['route_type']),
             'color': None if plain else color(look.get('route_color')),
             'text': None if plain else color(look.get('route_text_color')),
@@ -453,12 +496,14 @@ def main():
             'ways': out,
             **({'runs': sorted(t['trip_id'] for t in rows(archive, 'trips.txt') if t['route_id'] == route_id)} if network in TRIPS_ONLY else {}),
         })
+    # Le métro de Kuala Lumpur se dit valable jusqu'à la fin de l'année, chaque année : les bus, eux, changent vraiment.
+    timed = [one for one in archives if len(archives) == 1 or any(kind_of(r['route_type']) == 'bus' for r in rows(one, 'routes.txt'))]
     lines.sort(key=lambda line: (ORDER.index(line['kind']), -line['trips']))
     result = {
         'version': 1,
         'network': network,
         'date': today.isoformat(),
-        'until': min(day for day in (info.get('feed_end_date'), last_day(archive)) if day),
+        'until': min(day for day in (info.get('feed_end_date'), *(last_day(one) for one in timed)) if day),
         **({'licence': options.licence} if options.licence else {}),
         **({'partial': 1} if network in CITY_ONLY else {}),
         'stops': [[a['name'], round(a['lat'] * 1e5), round(a['lon'] * 1e5), a['quays']] for a in areas],

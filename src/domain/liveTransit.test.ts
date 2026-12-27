@@ -242,6 +242,11 @@ describe('véhicules suivis', () => {
     expect(matchVehicle(plan, tram, report({ lon: at(1, 0.4)[0], lat: at(1, 0.4)[1] }))).toBeNull();
   });
 
+  it('écarte une position datée d’un avenir lointain', () => {
+    expect(advanceFleet(plan, none, feed(1010, placed(1, { at: 1100 }))).size).toBe(1);
+    expect(advanceFleet(plan, none, feed(1010, placed(1, { at: 90_000_000 }))).size).toBe(0);
+  });
+
   it('avance le long du tracé, au rythme des positions reçues', () => {
     const first = advanceFleet(plan, none, feed(1010, placed(1)));
     expect(first.get('T1')).toMatchObject({ along: expect.closeTo(1000, 0), heading: expect.closeTo(90, 0), ms: 15000 });

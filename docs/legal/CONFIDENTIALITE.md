@@ -96,7 +96,9 @@ l'iPhone).
   Valmorel, celui de **Zenbus**, qui équipe les navettes de ces stations. En Norvège, c'est **Entur**, le service public
   national : l'app lui donne son nom (« bagagang-app »), jamais le vôtre ; comme à
   Bordeaux, il voit l'arrêt que vous touchez. À Prague, c'est **Golemio**, le portail de
-  données ouvertes de la ville ; à Sofia, le serveur du réseau de la ville (**Sofia Traffic**). Chacun voit
+  données ouvertes de la ville ; à Sofia, le serveur du réseau de la ville (**Sofia Traffic**) ;
+  à Kuala Lumpur et à Penang, le portail de données ouvertes du gouvernement malaisien (**data.gov.my**), toutes les
+  trente secondes environ. Chacun voit
   votre adresse IP, mais, sauf Entur, pas l'arrêt que vous touchez : votre appareil reçoit les passages de tout le réseau et y
   cherche lui-même.
   Dans les autres villes, le « Plan des lignes » est un fichier de notre propre site : aucun réseau de transport n'est
