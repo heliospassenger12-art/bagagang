@@ -4,7 +4,7 @@ import { StyleSheet, useWindowDimensions } from 'react-native';
 import { tellsDepartures, type LiveNetwork } from '@/data/transport/liveNetworks';
 import { formatDayLong, todayISO } from '@/domain/dates';
 import type { GeoPoint } from '@/domain/itinerary';
-import { ageOf, destinationOf, freshnessOf, isPlanOver, kindsOf, linesHere, lookOf, placesNear, progressOf, samePlace, type LiveLine, type LonLat } from '@/domain/liveTransit';
+import { ageOf, destinationOf, freshnessOf, isPlanOver, kindsOf, linesHere, lookOf, placesNear, progressOf, samePlace, type LiveKind, type LiveLine, type LonLat } from '@/domain/liveTransit';
 import type { EarthPin } from '@/earth/protocol';
 import { EarthMap } from '@/features/earth/EarthMap';
 import type { EarthMapHandle, EarthMapProps } from '@/features/earth/earthMapTypes';
@@ -169,8 +169,20 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
     if (found) ride(found.id);
   };
 
+  /** Trouvé dans la liste : le filtre de la carte ne doit pas le cacher. */
+  const unfilter = (kinds: readonly LiveKind[]) => {
+    if (filter !== 'all' && !kinds.includes(filter)) setFilter('all');
+  };
+  const findStop = (index: number) => {
+    if (!plan) return;
+    setLinesOpen(false);
+    setLineId(null);
+    unfilter(linesHere(plan, index).map(({ kind }) => kind));
+    showStop(index);
+  };
   const pickLine = (picked: LiveLine) => {
     if (!plan) return;
+    unfilter([picked.kind]);
     leave();
     setLinesOpen(false);
     setStopIndex(null);
@@ -344,7 +356,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
           />
         </MapBoundary>
       }>
-      {plan ? <LinesSheet visible={linesOpen} plan={plan} vehicles={onRoad} onPick={pickLine} onClose={() => setLinesOpen(false)} /> : null}
+      {plan ? <LinesSheet visible={linesOpen} plan={plan} vehicles={onRoad} onPick={pickLine} onStop={findStop} onClose={() => setLinesOpen(false)} /> : null}
     </TransitFrame>
   );
 }

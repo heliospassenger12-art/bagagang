@@ -46,7 +46,7 @@ export function LiveStatus({ city, title = city, status, live, onLines }: LiveSt
           </Text>
         </View>
       </View>
-      {onLines ? <Button title={t('live.lines')} icon="git-branch-outline" size="sm" variant="tonal" onPress={onLines} testID="live-lines-open" /> : null}
+      {onLines ? <Button title={t('live.lines')} accessibilityLabel={t('live.searchA11y')} icon="search" size="sm" variant="tonal" onPress={onLines} testID="live-lines-open" /> : null}
     </View>
   );
 }

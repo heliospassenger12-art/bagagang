@@ -18,6 +18,8 @@ export const linePlan = {
   helpTouch: 'Plusieurs lignes au même endroit ? Touchez encore pour passer à la suivante.',
   helpSource: 'Lignes : © OpenStreetMap (licence ODbL), relevé du {date}. Un changement récent peut manquer.',
 
+  searchNone: 'Rien à ce nom. Les bus ne sont pas sur ce plan.',
+
   ends: '{from} ↔ {to}',
   loop: 'Boucle · {name}',
   stops: { one: '{count} arrêt', other: '{count} arrêts' },

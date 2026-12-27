@@ -28,6 +28,10 @@ export interface SheetProps {
   onClose: () => void;
   title?: string;
   children?: ReactNode;
+  /** Zone fixe sous le titre, au-dessus du contenu qui défile (barre de recherche). */
+  top?: ReactNode;
+  /** Toujours à sa plus grande hauteur : elle ne saute pas quand son contenu change (résultats d'une recherche). */
+  tall?: boolean;
   /** Contenu défilant, pour les contenus qui peuvent dépasser la hauteur disponible. */
   scroll?: boolean;
   /** Zone fixe en bas de la feuille (bouton de validation). */
@@ -56,6 +60,8 @@ export function Sheet({
   onClose,
   title,
   children,
+  top,
+  tall = false,
   scroll = false,
   footer,
   padded = true,
@@ -154,6 +160,7 @@ export function Sheet({
               styles.panel,
               {
                 maxHeight,
+                height: tall ? maxHeight : undefined,
                 backgroundColor: colors.surface,
                 borderTopLeftRadius: radius.xl,
                 borderTopRightRadius: radius.xl,
@@ -175,9 +182,10 @@ export function Sheet({
                 <IconButton icon="close" size="sm" filled onPress={onClose} accessibilityLabel={t('common.close')} />
               </View>
             ) : null}
+            {top ? <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.md }}>{top}</View> : null}
             {scroll ? (
               <ScrollView
-                style={styles.scroll}
+                style={[styles.scroll, tall && styles.fill]}
                 contentContainerStyle={{
                   paddingHorizontal: horizontal,
                   paddingTop: spacing.md,
@@ -221,5 +229,6 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center' },
   title: { flex: 1 },
   scroll: { flexGrow: 0, flexShrink: 1 },
+  fill: { flexGrow: 1 },
   content: { flexShrink: 1 },
 });

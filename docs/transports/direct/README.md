@@ -231,7 +231,8 @@ npx jest src/data/transport src/features/live
   s'ouvre la carte. Une ville sans aucune ligne fixe n'a pas de fichier et n'est pas dans la liste.
 - **Les trains** : seulement les réseaux urbains nommés dans `trains` (villes.json), relevés à part (`<ville>-trains.json.gz`). Un
   ensemble = des expressions sur les étiquettes (`network`, `ref`…) et, s'il existe, le mot du coin : `word` (« RER », « S-Bahn »,
-  « Cercanías ») se lit devant le numéro et sert de titre dans « Toutes les lignes ». `by: colour` : pas de numéro connu des
+  « Cercanías ») se lit devant le numéro et sert de titre dans « Toutes les lignes » (dont la recherche, `src/domain/transitSearch.ts`,
+  fonctionne dans toutes les villes sans rien ajouter : numéro, genre, destination, arrêt, sur le téléphone seulement). `by: colour` : pas de numéro connu des
   voyageurs (Lisbonne, Porto), une couleur = une ligne. `trainsKm` : jusqu'où chercher autour du centre
   (4 km d'ordinaire). Un train dont les gares se suivent déjà sur un chemin gardé (le retour, un direct) n'est pas une branche. Le
   RER C est rangé par tronçons dans OpenStreetMap : ses « branches » sont ces tronçons.

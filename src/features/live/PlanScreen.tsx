@@ -4,7 +4,7 @@ import { StyleSheet, useWindowDimensions } from 'react-native';
 import type { PlanNetwork } from '@/data/transport/planNetworks';
 import { formatDayLong } from '@/domain/dates';
 import type { GeoPoint } from '@/domain/itinerary';
-import { branchesOf, kindsOf, mainWays, placesNear, samePlace, type LiveLine, type LiveStop, type LonLat } from '@/domain/liveTransit';
+import { branchesOf, kindsOf, linesHere, mainWays, placesNear, samePlace, type LiveKind, type LiveLine, type LiveStop, type LonLat } from '@/domain/liveTransit';
 import type { EarthPin } from '@/earth/protocol';
 import { EarthMap } from '@/features/earth/EarthMap';
 import type { EarthMapHandle } from '@/features/earth/earthMapTypes';
@@ -84,6 +84,7 @@ export function PlanScreen({ network, lodging = null }: PlanScreenProps) {
   const showLine = (picked: LiveLine, from: number | null) => {
     if (!plan) return;
     setLinesOpen(false);
+    unfilter([picked.kind]);
     setLineId(picked.id);
     setOrigin(from);
     // Venu d'un arrêt : il reste marqué sur la ligne, dans la branche qui y passe.
@@ -98,6 +99,18 @@ export function PlanScreen({ network, lodging = null }: PlanScreenProps) {
     if (!plan) return;
     setStopIndex(index);
     if (far) flyTo(plan.stops[index], STOP, 1100);
+  };
+  /** Trouvé dans la liste : le filtre de la carte ne doit pas le cacher. */
+  const unfilter = (kinds: readonly LiveKind[]) => {
+    if (filter !== 'all' && !kinds.includes(filter)) setFilter('all');
+  };
+  const findStop = (index: number) => {
+    if (!plan) return;
+    setLinesOpen(false);
+    setLineId(null);
+    setOrigin(null);
+    unfilter(linesHere(plan, index).map(({ kind }) => kind));
+    showStop(index, true);
   };
   /** Un arrêt touché sur la carte : marqué sur la ligne choisie s'il en fait partie, sinon sa fiche. */
   const pressStop = (id: string) => {
@@ -235,7 +248,7 @@ export function PlanScreen({ network, lodging = null }: PlanScreenProps) {
           />
         </MapBoundary>
       }>
-      {plan ? <LinesSheet visible={linesOpen} plan={plan} onPick={(one) => showLine(one, null)} onClose={() => setLinesOpen(false)} /> : null}
+      {plan ? <LinesSheet visible={linesOpen} plan={plan} onPick={(one) => showLine(one, null)} onStop={findStop} onClose={() => setLinesOpen(false)} /> : null}
       <GoThereSheet
         visible={goal !== null}
         onClose={() => setGoal(null)}

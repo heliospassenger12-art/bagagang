@@ -53,11 +53,22 @@ export function lineTitle(plan: LivePlan, line: LiveLine): string {
   return line.name ? `${kind} ${line.name}` : line.title || endsLabel(plan, line.ways[0]) || kind;
 }
 
+/** Où va la ligne, à côté de son numéro : son titre s'il dit autre chose que ce numéro, sinon ses deux bouts. */
+export function lineRoute(plan: LivePlan, line: LiveLine): string {
+  // « RER A », « Lianes 31 » à côté du numéro n'apprennent rien.
+  const echo = line.name && ` ${line.title}`.toLowerCase().endsWith(` ${line.name.toLowerCase()}`);
+  if (line.title && !echo) return line.title;
+  return endsLabel(plan, line.ways[0]) || lineTitle(plan, line);
+}
+
 /** « Trams », « Trains »… ou « RER » à Paris, où toutes les lignes de train portent ce nom. */
 export function groupLabel(plan: LivePlan, kind: LiveKind): string {
   const words = [...new Set(plan.lines.filter((line) => line.kind === kind).map(localWord))];
   return (words.length === 1 && words[0]) || t(`live.filters.${kind}`);
 }
+
+/** 1, 2, 10, 27, T100 : comme on compte, pas comme on épelle. Les lignes sans numéro à la fin. */
+const byNumber = (a: LiveLine, b: LiveLine) => Number(!a.name) - Number(!b.name) || a.name.localeCompare(b.name, 'fr', { numeric: true });
 
 /** Les lignes sous leur titre : « Métros », « Trams »… et, pour les trains, le mot du coin (« RER », « Transilien »). */
 export function lineGroups(plan: LivePlan): { label: string; lines: LiveLine[] }[] {
@@ -68,7 +79,7 @@ export function lineGroups(plan: LivePlan): { label: string; lines: LiveLine[] }
       const word = localWord(line);
       groups.set(word, [...(groups.get(word) ?? []), line]);
     }
-    return [...groups].map(([word, lines]) => ({ label: word || t(`live.filters.${kind}`), lines }));
+    return [...groups].map(([word, lines]) => ({ label: word || t(`live.filters.${kind}`), lines: [...lines].sort(byNumber) }));
   });
 }
 

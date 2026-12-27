@@ -29,6 +29,19 @@ export const live = {
   lines: 'Lignes',
   linesTitle: 'Toutes les lignes',
   linesIdle: { one: '{count} autre ligne, sans véhicule en vue', other: '{count} autres lignes, sans véhicule en vue' },
+  search: 'Numéro, destination, arrêt…',
+  searchA11y: 'Chercher une ligne, une destination ou un arrêt',
+  searchClear: 'Effacer la recherche',
+  searchLines: 'Lignes',
+  searchStops: 'Arrêts',
+  searchNone: 'Aucune ligne ni arrêt à ce nom.',
+  searchMore: 'Il y en a d’autres : précisez un peu.',
+  searchTo: 'vers {name}',
+  /** Les mots qu'on peut écrire pour chaque genre. */
+  kindWords: {
+    metro: 'métro métros subway', tram: 'tram trams tramway tramways', train: 'train trains', funicular: 'funiculaire funiculaires', cable: 'téléphérique téléphériques télécabine',
+    bus: 'bus autobus autocar car navette', boat: 'bateau bateaux ferry navibus',
+  },
   lineA11y: '{kind} {name}, {count} en route',
 
   zoomIn: 'S’approcher',

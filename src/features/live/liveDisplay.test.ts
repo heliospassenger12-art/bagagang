@@ -1,6 +1,6 @@
 import { readPlan } from '@/domain/liveTransit';
 
-import { ageNote, endsLabel, groupLabel, kindsLabel, lineGroups, lineTitle, thenLabel, timeLabel } from './liveDisplay';
+import { ageNote, endsLabel, groupLabel, kindsLabel, lineGroups, lineRoute, lineTitle, thenLabel, timeLabel } from './liveDisplay';
 
 const line = (over: object) => ({ id: 'x', name: '', title: '', kind: 'metro', color: null, text: null, ways: [{ dir: 0, to: '', shape: '??_ibE_ibE', stops: [0, 1] }], ...over });
 const plan = readPlan({
@@ -18,6 +18,18 @@ const plan = readPlan({
 describe('mots du plan des lignes', () => {
   it('nomme une ligne : son numéro, sinon son nom, sinon ses deux bouts, sinon son genre', () => {
     expect(plan.lines.map((one) => lineTitle(plan, one))).toEqual(['Métro A', 'Funiculaire de Montmartre', 'Perrache ↔ Vaulx-en-Velin', 'Téléphérique', 'Tram 2']);
+  });
+
+  it('à côté du numéro, dit où va la ligne plutôt que de répéter ce numéro', () => {
+    const route = (over: object) => lineRoute(plan, { ...plan.lines[0], ...over });
+    expect(route({ name: 'T852', title: 'MRT Semantan - Mont Kiara' })).toBe('MRT Semantan - Mont Kiara');
+    for (const [name, title] of [['A', 'RER A'], ['31', 'Lianes 31'], ['C1', 'C1'], ['27', '']]) expect(route({ name, title })).toBe('Perrache ↔ Vaulx-en-Velin');
+    expect(route({ name: '', title: 'Funiculaire de Montmartre' })).toBe('Funiculaire de Montmartre');
+  });
+
+  it('range les numéros comme on compte', () => {
+    const buses = readPlan({ version: 1, network: 'essai', date: '2026-12-26', until: '', stops: [['A', 0, 0, []], ['B', 0, 9, []]], lines: ['T100', '27', '', '3', '10'].map((name, i) => line({ id: String(i), kind: 'bus', name })) });
+    expect(lineGroups(buses)[0].lines.map(({ name }) => name)).toEqual(['3', '10', '27', 'T100', '']);
   });
 
   it('dit les deux bouts, ou la boucle ; rien si les arrêts manquent', () => {
