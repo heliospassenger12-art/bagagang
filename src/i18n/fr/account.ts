@@ -49,6 +49,8 @@ export const account = {
   errors: {
     email: 'Vérifiez l’adresse e-mail.',
     code: 'Code incorrect ou expiré.',
+    notSent: 'L’e-mail n’a pas pu partir. Le problème vient de BagaGang, pas de votre adresse. Réessayez plus tard.',
+    serverDown: 'Le problème vient de BagaGang. Réessayez dans quelques minutes.',
     otherAccount: 'Ce téléphone est déjà relié à un autre compte. Réinitialisez l’app pour changer.',
     tooMany: 'Trop d’essais. Réessayez dans quelques minutes.',
   },

@@ -45,10 +45,12 @@ function cleanEmail(email: string): string {
 }
 
 /** Une erreur d'Auth sans réponse du serveur = pas de réseau. */
-function authError(error: { status?: number; message?: string }): ServiceError {
+export function authError(error: { status?: number; message?: string }): ServiceError {
   if (!error.status) return new ServiceError('network', error.message);
   // Trop d'e-mails ou d'essais d'affilée : le serveur fait patienter.
   if (error.status === 429) return new ServiceError('forbidden', 'too-many');
+  // Panne de notre côté (e-mail refusé par la boîte d'envoi…) : l'adresse tapée n'y est pour rien.
+  if (error.status >= 500) return new ServiceError('network', 'server-down');
   return new ServiceError('invalid', error.message);
 }
 
