@@ -7,7 +7,7 @@ import { haptics } from '@/services/haptics';
 import { Icon } from '@/ui';
 import { brand } from '@/ui/brand';
 
-import { Crimp, PackBody, PackPeople, PACK_RATIO } from './Pack';
+import { PackBody, PackPeople, PACK_RATIO, SCENE_WIDTH } from './Pack';
 import { PACKS, type PackLook } from './packLook';
 import { Rays } from './Rays';
 import { SHARD_SHEET, SHARDS } from './shards';
@@ -70,7 +70,7 @@ function Veil({ request }: { request: VeilRequest }) {
   const shift = { x: heart.x - (from.x + width / 2), y: heart.y - (from.y + height / 2) };
   // Le décor à la taille de l'écran (image 2:3), et la taille qu'il avait dans la pochette.
   const wide = Math.max(screenWidth, screenHeight / 1.5) * 1.06;
-  const small = (width * 1.12 * SWELL) / wide;
+  const small = (width * SCENE_WIDTH * SWELL) / wide;
 
   // On ne montre rien avant que le décor soit prêt à être dessiné : sinon la pochette clignote.
   const [loaded, setLoaded] = useState(0);
@@ -173,7 +173,6 @@ function Veil({ request }: { request: VeilRequest }) {
 
       <Animated.View style={[box, pack]}>
         <PackBody look={look} width={width} offset={still} time={time} />
-        <Crimp look={look} width={width} side="top" />
         <Animated.View style={[StyleSheet.absoluteFill, people]}>
           <PackPeople look={look} width={width} offset={still} time={time} />
         </Animated.View>

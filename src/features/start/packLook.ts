@@ -13,8 +13,8 @@ export interface PackLook {
   shards: ImageSourcePropType;
   /** Largeur des voyageurs, en part de celle de la pochette ; `drop` : de combien ils dépassent en bas (négatif : au-dessus). */
   peopleSize: { width: number; ratio: number; drop: number };
-  /** Bords soudés de la pochette. */
-  foil: readonly [string, string, string];
+  /** Le cadre, du clair au profond. */
+  frame: readonly [string, string, string];
   /** Fond de l'écran, du haut vers le bas. */
   sky: readonly [string, string, string];
   /** Couleur des textes posés sur ce fond, et du bouton. */
@@ -36,7 +36,7 @@ export const PACKS: Record<StartWay, PackLook> = {
     people: require('@/assets/images/start/organize-gens.webp'),
     shards: require('@/assets/images/start/organize-eclats.webp'),
     peopleSize: { width: 1.08, ratio: 699 / 800, drop: 0.035 },
-    foil: [packs.coralLight, colors.corail, packs.coralDeep],
+    frame: [packs.coralLight, colors.corail, packs.coralDeep],
     sky: [packs.dawnTop, packs.dawnMiddle, packs.dawnBottom],
     ink: colors.nuit,
     button: { back: colors.nuit, ink: colors.sable },
@@ -54,7 +54,7 @@ export const PACKS: Record<StartWay, PackLook> = {
     people: require('@/assets/images/start/import-gens.webp'),
     shards: require('@/assets/images/start/import-eclats.webp'),
     peopleSize: { width: 0.98, ratio: 895 / 800, drop: 0.03 },
-    foil: [packs.lagoonLight, colors.lagon, colors.lagonDeep],
+    frame: [packs.lagoonLight, colors.lagon, colors.lagonDeep],
     sky: [packs.dayTop, colors.lagon, colors.lagonDeep],
     ink: colors.sable,
     button: { back: colors.soleil, ink: colors.nuit },
@@ -72,7 +72,7 @@ export const PACKS: Record<StartWay, PackLook> = {
     people: require('@/assets/images/start/ideas-gens.webp'),
     shards: require('@/assets/images/start/ideas-eclats.webp'),
     peopleSize: { width: 0.98, ratio: 741 / 800, drop: -0.17 },
-    foil: [packs.nightLight, brand.people.navy, packs.nightDeep],
+    frame: [packs.nightLight, brand.people.navy, packs.nightDeep],
     sky: [colors.nuit, packs.nightMiddle, brand.people.navy],
     ink: colors.sable,
     button: { back: colors.corail, ink: colors.sable },

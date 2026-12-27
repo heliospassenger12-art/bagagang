@@ -13,8 +13,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
 ART = os.path.join(ROOT, 'assets', 'images', 'start')
 SAND = np.array([0xF7, 0xF4, 0xEF], float)
-# Ce que l'on voit du décor dans une pochette (`Pack.tsx`) : agrandi de 1,12, hauteur 1,37 fois la largeur.
-WIDE, TALL = 714, 978
+# Ce que l'on voit du décor dans le cadre d'une pochette (`Pack.tsx` : 0,9 × 1,42 fois sa largeur, décor agrandi de 1,12) ;
+# PACK : la largeur de la pochette, cadre compris, à la même échelle.
+WIDE, TALL, PACK = 679, 1071, 754.5
 CELL, COLS = 330, 4
 # Point d'impact, puis des germes en anneaux : petits éclats au centre, grands sur les bords.
 IMPACT = (0.5, 0.52)
@@ -71,10 +72,10 @@ def main():
     lines = [
         '/** FICHIER GÉNÉRÉ par `docs/pochettes/eclats.py` : ne pas l\'éditer à la main. */',
         '/** La planche d\'éclats : cases carrées ; `cell` = côté d\'une case, en part de la largeur de la pochette. */',
-        f'export const SHARD_SHEET = {{ columns: {COLS}, rows: {rows}, cell: {CELL / scale / WIDE:.4f} }} as const;',
+        f'export const SHARD_SHEET = {{ columns: {COLS}, rows: {rows}, cell: {CELL / scale / PACK:.4f} }} as const;',
         '/** Milieu de chaque éclat depuis le milieu du décor, en part de la largeur de la pochette. */',
         'export const SHARDS: readonly (readonly [x: number, y: number])[] = [',
-        *(f'  [{((x0 + x1) / 2 - WIDE / 2) / WIDE:.3f}, {((y0 + y1) / 2 - TALL / 2) / WIDE:.3f}],' for x0, y0, x1, y1 in boxes),
+        *(f'  [{((x0 + x1) / 2 - WIDE / 2) / PACK:.3f}, {((y0 + y1) / 2 - TALL / 2) / PACK:.3f}],' for x0, y0, x1, y1 in boxes),
         '];',
     ]
     with open(os.path.join(ROOT, 'src', 'features', 'start', 'shards.ts'), 'w') as out:

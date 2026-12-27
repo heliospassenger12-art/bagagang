@@ -21,7 +21,7 @@ import { START_WAYS, type StartWay } from './startPaths';
 import { openStartVeil } from './veilStore';
 
 /**
- * Première ouverture, après le prénom : trois pochettes à ouvrir, en grand, qui tournent sur un manège sans fin. On
+ * Première ouverture, après le prénom : trois pochettes en grand, qui tournent sur un manège sans fin. On
  * glisse, ou on touche une voisine ; toucher la pochette de devant (ou « Ouvrir ») la fait exploser vers nous (`StartVeil`).
  *
  * Deux valeurs mènent tout : `position` (où en est le manège, 0 = première pochette) et `time` (les secondes, pour ce qui

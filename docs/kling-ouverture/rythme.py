@@ -18,7 +18,9 @@ import numpy as np
 FPS = 36
 GROUND = 1066  # le sol, en pixels depuis le haut
 MIDDLE = 372  # le milieu de la valise
-RISE, CHARGE, HOLD = 9, 27, 3
+RISE, CHARGE, HOLD = 6, 14, 2
+# La fumée et le nuage : une image sur deux au milieu, le départ claque.
+BLAST = [*range(50, 57), *range(58, 67, 2), *range(67, 73)]
 # CREME : le papier de la vidéo d'origine.
 CREME, SOLEIL, CORAIL, LAGON, BLANC, OMBRE = [np.array(c[::-1], float) for c in ((254, 241, 229), (255, 201, 74), (242, 96, 63), (46, 127, 134), (255, 255, 255), (249, 208, 170))]
 
@@ -140,7 +142,7 @@ def main(source, target):
         draw(image, case, width * (1 + beat), height * (1 - beat), x, GROUND + 4, np.sin(i * 2.3) * 0.045 * shake)
         film.append(image)
     # Partie ! Une secousse, l'air qui claque, puis la vidéo d'origine.
-    for n, k in enumerate(range(50, 73)):
+    for n, k in enumerate(BLAST):
         image = kling[k].astype(float)
         # La lumière de la charge retombe avec la fumée.
         glow(image, MIDDLE, GROUND - 60, 420 + 60 * n, SOLEIL, 0.6 * np.exp(-n / 1.8) if n < 8 else 0)
@@ -165,7 +167,7 @@ def main(source, target):
         pipe.stdin.write(np.clip(image, 0, 255).astype('uint8').tobytes())
     pipe.stdin.close()
     pipe.wait()
-    print(f'{len(film)} images, {len(film) / FPS:.2f} s, {os.path.getsize(target) // 1024} Ko ; départ à {(len(film) - 9 - 23) / FPS:.2f} s')
+    print(f'{len(film)} images, {len(film) / FPS:.2f} s, {os.path.getsize(target) // 1024} Ko ; départ à {(len(film) - 9 - len(BLAST)) / FPS:.2f} s')
 
 
 main(*sys.argv[1:])

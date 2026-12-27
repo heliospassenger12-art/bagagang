@@ -14,7 +14,7 @@ import { LaunchAnimation } from './LaunchAnimation';
 const SOURCE = require('@/assets/videos/ouverture.mp4') as number;
 
 /** La valise part : le son gonfle un peu avant (`docs/kling-ouverture/rythme.py` donne l'instant du départ, 2,69 s). */
-const SOUND_AT = 2350;
+const SOUND_AT = 1880;
 /** La vidéo n'a pas démarré à temps : on passe à l'animation dessinée. */
 const START_LIMIT = 3000;
 /** Quoi qu'il arrive, l'ouverture ne retient jamais l'app plus longtemps. */
