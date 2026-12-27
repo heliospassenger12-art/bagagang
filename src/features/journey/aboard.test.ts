@@ -3,7 +3,7 @@ import { journeyTrack } from '@/domain/journeyPath';
 import type { JourneySky } from '@/domain/journeySky';
 import { DEFAULT_CINEMA } from '@/earth/cinema/protocol';
 
-import { canBoard, choose, headingAt, MOMENTS, NO_CHOICE, sceneOf, shownChoice, WEATHERS } from './aboard';
+import { canBoard, headingAt, sceneOf } from './aboard';
 import { readCinemaNews } from './cinemaNews';
 import { cinemaChange } from './cinemaTypes';
 import type { RideMoment } from './useJourneys';
@@ -45,7 +45,7 @@ describe('la scène « À bord »', () => {
   });
 
   it('animations réduites : la scène ne change que par paliers', () => {
-    const scenes = new Set(Array.from({ length: 30 }, (_, i) => JSON.stringify(sceneOf(journey, track, middle + i * 1000, real, NO_CHOICE, true))));
+    const scenes = new Set(Array.from({ length: 30 }, (_, i) => JSON.stringify(sceneOf(journey, track, middle + i * 1000, real, true))));
     expect(scenes.size).toBeLessThan(3);
   });
 
@@ -63,23 +63,6 @@ describe('la scène « À bord »', () => {
       expect(headingAt(track, at)).toBeGreaterThan(325);
       expect(headingAt(track, at)).toBeLessThan(360);
     }
-  });
-});
-
-describe('le ciel choisi dans l’exemple', () => {
-  it('chaque bouton s’allume quand on l’a touché', () => {
-    for (const moment of MOMENTS) for (const weather of WEATHERS) expect(shownChoice(choose(real, { moment, weather }))).toEqual({ moment, weather });
-  });
-
-  it('sans choix, c’est le ciel du trajet', () => {
-    expect(choose(real, NO_CHOICE)).toEqual(real);
-    expect(shownChoice(real)).toEqual({ moment: 'day', weather: 'rain' });
-    expect(shownChoice({ ...real, sky: null }).weather).toBe('clear');
-  });
-
-  it('un avion sous la pluie choisie est dans les nuages', () => {
-    expect(sceneOf(journey, track, middle, real, { moment: null, weather: 'snow' }).above).toBe(0);
-    expect(sceneOf(journey, track, start, real, { moment: 'sunset', weather: null }).above).toBe(1);
   });
 });
 

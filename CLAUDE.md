@@ -23,8 +23,8 @@ perdre les voyages déjà enregistrés sur le téléphone.
   veille/lendemain, ou lâché sur une date = ce jour aux mêmes heures ; `moveSpan`, `moves` dans `OrganizeScreen`). Téléphone tourné :
   plusieurs jours côte à côte. L'app est verrouillée en portrait au démarrage (`services/orientation.ts`), cet écran seul libère le paysage.
 - **Sons et vibrations** : tout passe par `services/haptics.ts` (vibration + son assorti) et `services/sounds.ts`. Les sons sont
-  fabriqués par `scripts/sons/fabriquer.py` (un instrument, un motif « Ba-ga-Gang » décliné ; rien ne vient d'ailleurs), jamais
-  ajoutés à la main ; réglages `session.sounds` / `session.vibrations` ; ils suivent le bouton silencieux de l'iPhone.
+  fabriqués par `scripts/sons/fabriquer.py` (un piano feutré, très doux ; rien ne vient d'ailleurs), jamais
+  ajoutés à la main ; le niveau est DANS le fichier (Safari sur iPhone ignore le volume) ; un simple choix vibre sans sonner ; réglages `session.sounds` / `session.vibrations` ; ils suivent le bouton silencieux de l'iPhone.
 - Testée dans **Expo Go** : n'utiliser QUE des modules inclus dans Expo Go (liste = `node_modules/expo/bundledNativeModules.json`).
   Tout module natif hors de cette liste est interdit tant qu'on n'a pas de « development build ».
 - État local : **Zustand** enregistré dans AsyncStorage. Backend prévu : **Supabase** (Postgres + RLS + Realtime + Storage), voir `supabase/schema.sql`.
@@ -532,10 +532,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Photo venue d'Internet : toujours `RemoteImage` (`src/ui`), jamais `Image` seule (il réessaie quand Wikimedia dit « trop de demandes »).
 - **« Où partir ? »** (`src/features/inspiration/`, `src/domain/inspiration.ts`, `/inspiration`, entrée sur l'accueil) :
   10 envies, 100 destinations d'Europe hors du « top 100 », une par une en plein écran (« Ça me tente » / « Passer »,
-  geste ET boutons). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis
+  geste ET boutons). Refait le 27/12 (« très laide, très peu de couleurs ») : une envie = une AFFICHE plein écran (`EnviePage`), dessinée par IA
+  (`assets/images/envies/`, `docs/envies/`), jamais présentée comme une photo ; chaque envie a son monde de couleurs (`envieColors.ts`, contraste testé ;
+  `envieLook.ts`), gardé dans ses cartes (`DeckCard`) et dans « Mes idées » (`IdeaCard`). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis
   `inspiration.json` (photo = fiche Wikidata, créditée ; sans photo sûre, icône) : ne pas l'éditer à la main.
   « Mes idées de voyage » reste sur le téléphone (`session.inspirationLikedByUser`, jamais synchronisé) :
-  UN seul bouton « Créer un voyage » en haut, on COCHE les idées à y mettre (`toggleTripIdea`, 5 au plus,
+  UN seul bouton « Créer un voyage » en bas, on COCHE les idées à y mettre (`toggleTripIdea`, 5 au plus,
   une seule idée = cochée d'office) ; il ouvre `/trip/new?destination=…` (noms cochés, modifiables).
 
 - **La Terre en 3D** (`src/earth/` = le moteur, `src/features/earth/EarthMap` = le composant ; 26/12) : UNE carte pour toute l'app, de
@@ -605,7 +607,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   scène 3D en plein écran (WebGL2 écrit pour l'app, aucune bibliothèque) : on tourne autour au doigt, deux doigts pour la distance, puis « Revenir à la
   carte » ; la carte dort pendant ce temps (`resting`). Avion : mer de nuages ; bateau : océan ; train, car, voiture : route ou voie, montagnes, forêts.
   Trajet EN COURS seulement (`canBoard`). Dans un vrai trajet, heure, soleil, lune et météo ne se choisissent JAMAIS (`sceneOf`), et une météo non reçue donne un ciel
-  dégagé sans rien affirmer ; seul l'EXEMPLE a un sélecteur (`AboardChooser`). Le paysage est DESSINÉ, écrit derrière le « i » : ne jamais laisser croire que
+  dégagé sans rien affirmer ; l'EXEMPLE laisse seulement changer de véhicule (`AboardChooser`), jamais le ciel non plus. Le paysage est DESSINÉ, écrit derrière le « i » : ne jamais laisser croire que
   c'est la vraie route. Fluidité : quatre niveaux (`levels.ts`), l'image s'allège seule (`CinemaGovernor`) et ne remonte pas ; rien ne tourne écran
   caché ; « Réduire les animations » : image posée, le doigt tourne encore. Orage : lueurs douces, jamais de flash. App iPhone : `assets/earth/cinema.html`
   (WebView, aucun hôte réseau, messages lus par `readCinemaNews`) ; site : `public/earth/cinema.js`, chargé au premier « À bord ». Repli : `SkyScene`.
@@ -714,8 +716,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Identité visuelle : couleurs de marque (`src/ui/brand.ts` : lagon, corail, soleil, sable), police Fredoka (`BrandTitle`,
   `Wordmark`), voyageurs illustrés, avion en papier (`PlaneTrail`). Réservée aux moments de marque : ouverture,
   bienvenue, haut de l'accueil, les trois questions de la création (« Où allez-vous ? »…). Ailleurs, le thème.
-- Typographies EN COMPARAISON (27/12, `src/ui/typeface.ts`) : tout le monde garde celle d'aujourd'hui (« a ») ; sur le site, `?typo=b`, `c` ou `d`
-  montre les autres sur ce navigateur (`?typo=a` revient). Au choix du propriétaire : ne garder que la gagnante, retirer les autres polices.
+- Typographie : Fredoka pour la marque, la police du téléphone ailleurs. Choix définitif du propriétaire (27/12), trois autres comparées puis retirées.
 - Titres de marque : `KineticTitle` (mot à mot) ; montants principaux des Dépenses : `CountUp` (compte jusqu'à la vraie valeur).
 - Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant.
 - Un seul mot par chose à l'écran : « Programme » (jamais « planning » ; « itinéraire » = seulement le chemin à suivre dans
@@ -819,18 +820,18 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   « Importer une réservation » en tête de Billets (`saveImport`).
   Écran de démarrage de l'app (`expo-splash-screen` dans `app.json`) : fond crème `#FEF3E7`, comme la vidéo (l'icône reste lagon).
   Sur le site, c'est `LaunchVideo.web.tsx` : la balise vidéo du navigateur, muette dès sa création (Safari sur iPhone ne lance rien sinon).
-  Ouverture (24/12) : VIDÉO de 3 s jouée en 2 s (`LaunchVideo`, `assets/videos/ouverture.mp4`, dessin animé fait par IA depuis l'illustration
-  d'accueil, consignes dans `docs/kling-ouverture/`), muette, un toucher la passe ; « Réduire les animations », vidéo qui ne démarre pas en 3 s
+  Ouverture (24/12, rythme refait le 27/12) : VIDÉO de 3,6 s (`LaunchVideo`, `assets/videos/ouverture.mp4`, dessin animé fait par IA depuis l'illustration
+  d'accueil, consignes dans `docs/kling-ouverture/` ; pauses, charge et propulsion de la valise montées par `rythme.py`), muette, un toucher la passe ; « Réduire les animations », vidéo qui ne démarre pas en 3 s
   ou en erreur : l'animation dessinée (`LaunchAnimation`) reprend. Jamais plus de 6 s. Sur le site : à chaque ouverture (`?launch=0` la saute ; un navigateur piloté par un programme ne la joue qu'avec `?launch=1`).
   Le début, court : animation d'ouverture → le prénom, seul et FACULTATIF (`OnboardingScreen` ; pas d'e-mail) → TROIS
   façons de commencer (`src/features/start/StartChoice` : organiser, importer, chercher des idées) et, discret,
   « Découvrir l'app en 1 minute » (`/tutorial`, aussi dans « Mon compte »). Une seule fois (`onboardingDone`). Prénom passé :
   « Moi » (`UNNAMED`), redemandé avant d'inviter ou de rejoindre (`useNameGate`), et jamais envoyé par-dessus le prénom du
-  compte. L'écran des choix (27/12, demande du propriétaire) = TROIS POCHETTES à ouvrir, comme des paquets de cartes à
-  collectionner, une par une en grand, sur un manège sans fin (`ring.ts` ; glisser, toucher une voisine, « Ouvrir ») ; dessin
+  compte. L'écran des choix (27/12, demande du propriétaire) = TROIS POCHETTES illustrées, une par une en grand, sur un manège sans fin (`ring.ts` ; glisser, toucher une voisine, « Ouvrir ») ; dessin
   de la pochette `Pack.tsx`, images et couleurs `packLook.ts` (illustrations IA, consignes dans `docs/pochettes/`), jamais rien de
-  repris d'une marque de cartes. À l'ouverture, `StartVeil` (posé à la racine) : l'avion en papier découpe la pochette, son
-  contenu jaillit, trois cercles emmènent à l'écran suivant (2 s, une seule horloge). Transform et opacité seulement ; avec
+  repris d'une marque de cartes. Au toucher, `StartVeil` (posé à la racine) : la pochette gonfle, tremble et EXPLOSE vers
+  nous, son décor inonde l'écran, voyageurs et éclats (`shards.ts`, fabriqués par `docs/pochettes/eclats.py`) nous arrivent dessus, puis l'écran suivant ;
+  surtout pas une ouverture de paquet de cartes (demande du propriétaire). Une seule horloge. Transform et opacité seulement ; avec
   « Réduire les animations », rien ne tourne tout seul et l'on passe directement. Sur le site, le toucher qui suit un glissement est ignoré
   (`dragged`). Titres qui arrivent mot à mot : `KineticTitle` (`@/ui`), pour les moments de marque. Accueil : « Nouveau voyage » (`HomeHero` ; la destination n'est demandée qu'une fois, sur l'écran suivant),
   mes voyages (`TripList` ; par dates, du plus proche au plus lointain ; appui long comme sur l'iPhone : les cartes tremblent, on les glisse,

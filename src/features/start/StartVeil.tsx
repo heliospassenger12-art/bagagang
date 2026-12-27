@@ -1,35 +1,43 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { useEffect } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 
 import { haptics } from '@/services/haptics';
 import { Icon } from '@/ui';
 import { brand } from '@/ui/brand';
 
-import { FlyingPlane } from './FlyingPlane';
-import { Crimp, CRIMP, PackBody, PackPeople, PACK_RATIO } from './Pack';
-import { PACKS } from './packLook';
+import { Crimp, PackBody, PackPeople, PACK_RATIO } from './Pack';
+import { PACKS, type PackLook } from './packLook';
 import { Rays } from './Rays';
+import { SHARD_SHEET, SHARDS } from './shards';
 import { closeStartVeil, useStartVeil, type VeilRequest } from './veilStore';
 
 /**
- * On ouvre la pochette, en un seul geste (2 s) : elle vient au centre et tremble, l'avion en papier découpe son bord, le
- * bord s'envole, la lumière et ce qu'elle contient jaillissent, trois cercles de couleur remplissent l'écran, et ils se
- * retirent sur l'écran suivant, déjà prêt. Posé à la racine, il survit au changement d'écran. Une seule horloge.
+ * On touche une pochette (1,9 s) : elle vient au centre, gonfle et tremble comme si l'image ne tenait plus dedans, se
+ * retient un instant… et explose. Le décor déborde et remplit l'écran ; ses éclats, les voyageurs et les autocollants
+ * nous arrivent dessus et nous dépassent ; puis on traverse le décor, l'écran suivant est derrière, déjà prêt.
+ * Posé à la racine, il survit au changement d'écran. Une seule horloge.
  */
-const CUT_AT = 260;
-const CUT_MS = 430;
-const BURST_AT = CUT_AT + CUT_MS;
-const FILL_AT = BURST_AT + 430;
-const FILL_MS = 420;
-const COVERED_AT = FILL_AT + FILL_MS + 90;
-const LIFT_AT = COVERED_AT + 110;
-const LIFT_MS = 340;
+const SWELL_MS = 560;
+/** Le souffle retenu : la pochette se resserre juste avant d'éclater. */
+const HOLD_MS = 110;
+const BURST_AT = SWELL_MS + HOLD_MS;
+/** Le son gonfle avant d'éclater : il part un peu plus tôt. */
+const SOUND_LEAD = 340;
+const FLOOD_MS = 300;
+const FLY_MS = 860;
+const COVERED_AT = BURST_AT + 640;
+const LIFT_AT = COVERED_AT + 170;
+const LIFT_MS = 400;
 const END = LIFT_AT + LIFT_MS;
-const DISC = 200;
+const SWELL = 1.28;
+/** On n'attend pas les images plus longtemps que ça (elles sont déjà chargées : `PackPreload`). */
+const PATIENCE = 250;
+const RING = 200;
+const STICKER = 76;
 
-/** Avancée d'une partie de l'animation : 0 avant, 1 après, adoucie entre les deux. */
+/** Avancée d'une partie de l'animation : 0 avant, 1 après. */
 function part(clock: number, at: number, duration: number): number {
   'worklet';
   return Math.min(1, Math.max(0, (clock - at) / duration));
@@ -37,6 +45,11 @@ function part(clock: number, at: number, duration: number): number {
 function out(t: number): number {
   'worklet';
   return 1 - Math.pow(1 - t, 3);
+}
+/** Grossissement d'une chose qui vient vers nous : lent au loin, énorme quand elle nous dépasse. */
+function near(t: number, reach: number): number {
+  'worklet';
+  return 1 / (1 - reach * t);
 }
 
 export function StartVeil() {
@@ -53,170 +66,210 @@ function Veil({ request }: { request: VeilRequest }) {
   const { from, onCovered } = request;
   const { width } = from;
   const height = width * PACK_RATIO;
-  const cutY = width * CRIMP;
-  // Au centre, un peu bas : il reste de la place au-dessus pour ce qui en sort.
-  const shift = { x: screenWidth / 2 - (from.x + width / 2), y: screenHeight * 0.55 - (from.y + height / 2) };
-  const mouth = { x: screenWidth / 2, y: from.y + shift.y + cutY };
+  const heart = { x: screenWidth / 2, y: screenHeight * 0.5 };
+  const shift = { x: heart.x - (from.x + width / 2), y: heart.y - (from.y + height / 2) };
+  // Le décor à la taille de l'écran (image 2:3), et la taille qu'il avait dans la pochette.
+  const wide = Math.max(screenWidth, screenHeight / 1.5) * 1.06;
+  const small = (width * 1.12 * SWELL) / wide;
+
+  // On ne montre rien avant que le décor soit prêt à être dessiné : sinon la pochette clignote.
+  const [loaded, setLoaded] = useState(0);
+  const [late, setLate] = useState(false);
+  const ready = late || loaded > 1;
+  useEffect(() => {
+    const timer = setTimeout(() => setLate(true), PATIENCE);
+    return () => clearTimeout(timer);
+  }, []);
+  const one = () => setLoaded((count) => count + 1);
 
   useEffect(() => {
+    if (!ready) return;
     clock.set(withTiming(END, { duration: END, easing: Easing.linear }));
     const timers = [
-      setTimeout(() => haptics.selection(), CUT_AT),
-      setTimeout(() => haptics.success(), BURST_AT),
+      setTimeout(() => haptics.burst(), BURST_AT - SOUND_LEAD),
       setTimeout(onCovered, COVERED_AT),
       setTimeout(closeStartVeil, END + 40),
     ];
     return () => timers.forEach(clearTimeout);
     // Une demande = un passage.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [ready]);
 
-  const veil = useAnimatedStyle(() => ({ opacity: 1 - part(clock.get(), LIFT_AT, LIFT_MS) }));
+  // À la fin on traverse le décor : il grossit encore en s'effaçant.
+  const veil = useAnimatedStyle(() => {
+    const go = part(clock.get(), LIFT_AT, LIFT_MS);
+    return { opacity: clock.get() > 0 ? 1 - go * go : 0, transform: [{ scale: 1 + 0.5 * go * go }] };
+  });
   const sky = useAnimatedStyle(() => ({ opacity: part(clock.get(), 0, 180) }));
+  const glow = useAnimatedStyle(() => {
+    const go = part(clock.get(), 160, BURST_AT - 160);
+    return { opacity: go * go, transform: [{ rotate: `${go * 30}deg` }, { scale: 0.35 + 0.65 * go * go }] };
+  });
   const pack = useAnimatedStyle(() => {
     const now = clock.get();
-    const come = out(part(now, 0, 380));
-    // Elle tremble de plus en plus fort pendant la découpe, puis recule sous le coup.
-    const shiver = part(now, CUT_AT, CUT_MS) * (now < BURST_AT ? 1 : 0);
-    const kick = part(now, BURST_AT, 460);
+    const come = out(part(now, 0, 420));
+    const swell = part(now, 120, SWELL_MS - 120);
+    const hold = out(part(now, SWELL_MS, HOLD_MS));
+    // Elle respire de plus en plus fort : l'image pousse de l'intérieur.
+    const push = Math.sin(now / 38) * 0.05 * swell;
+    const big = 1 + (SWELL - 1) * swell * swell - 0.1 * hold;
     return {
-      opacity: now > FILL_AT + FILL_MS ? 0 : 1,
+      opacity: now < BURST_AT ? 1 : 0,
       transform: [
-        { translateX: shift.x * come + Math.sin(now / 9) * 3.2 * shiver },
-        { translateY: shift.y * come + Math.sin(kick * Math.PI) * 14 + kick * kick * screenHeight * 0.1 },
-        { rotate: `${Math.sin(now / 13) * 1.4 * shiver}deg` },
-        { scale: 1 + 0.08 * come + 0.05 * Math.sin(Math.min(1, kick * 2) * Math.PI) },
+        { translateX: shift.x * come + Math.sin(now / 8) * 7 * swell * swell },
+        { translateY: shift.y * come + Math.cos(now / 10) * 5 * swell * swell },
+        { rotate: `${Math.sin(now / 14) * 3 * swell * swell}deg` },
+        { scaleX: big * (1 + push) },
+        { scaleY: big * (1 - push) },
       ],
     };
   });
-  // Le bord découpé tournoie vers le haut, à droite.
-  const strip = useAnimatedStyle(() => {
-    const go = part(clock.get(), BURST_AT - 40, 620);
+  const people = useAnimatedStyle(() => {
+    const swell = part(clock.get(), 160, SWELL_MS - 160);
+    return { transform: [{ scale: 1 + 0.12 * swell * swell }] };
+  });
+  // L'image déborde : elle part de son cadre et noie l'écran d'un coup.
+  const flood = useAnimatedStyle(() => {
+    const now = clock.get();
+    const go = part(now, BURST_AT, FLOOD_MS);
+    const drift = part(now, BURST_AT, END - BURST_AT);
+    return { opacity: now >= BURST_AT ? 1 : 0, transform: [{ scale: small + (1 - small) * out(go) + 0.16 * drift }] };
+  });
+  const flash = useAnimatedStyle(() => {
+    const now = clock.get();
+    return { opacity: 0.75 * part(now, BURST_AT - 40, 50) * (1 - part(now, BURST_AT + 20, 190)) };
+  });
+  const leap = useAnimatedStyle(() => {
+    const go = part(clock.get(), BURST_AT, FLY_MS);
+    // Ils bondissent, restent un instant en l'air devant nous, puis nous passent dessus.
+    const s = SWELL * (0.95 + 0.3 * out(Math.min(1, go * 3))) * near(go * go, 0.72);
     return {
-      opacity: 1 - part(go, 0.75, 0.25),
+      opacity: go > 0 ? 1 - part(go, 0.8, 0.2) : 0,
       transform: [
-        { translateX: go * width * 0.75 },
-        { translateY: -out(go) * height * 0.62 + go * go * height * 0.2 },
-        { rotate: `${go * 210}deg` },
-        { scaleY: Math.cos(go * 9) },
+        { translateX: shift.x },
+        { translateY: shift.y - Math.sin(go * Math.PI) * height * 0.16 + go * go * height * 0.35 },
+        { rotate: `${-5 * go}deg` },
+        { scale: s },
       ],
     };
-  });
-  const plane = useAnimatedStyle(() => {
-    const go = part(clock.get(), CUT_AT - 60, CUT_MS + 220);
-    const eased = go * go * (3 - 2 * go);
-    return {
-      opacity: go > 0 && go < 1 ? 1 : 0,
-      transform: [
-        { translateX: mouth.x - 24 + (eased - 0.5) * (width * 1.08 + 260) },
-        // Il plonge sur la ligne, la suit, puis remonte.
-        { translateY: mouth.y - 24 - Math.pow(Math.abs(eased - 0.5) * 2, 3) * screenHeight * 0.2 },
-        { rotate: `${(eased < 0.5 ? 1 : -1) * Math.pow(Math.abs(eased - 0.5) * 2, 2) * 34}deg` },
-      ],
-    };
-  });
-  const cutMask = useAnimatedStyle(() => ({ transform: [{ translateX: -width * (1 - part(clock.get(), CUT_AT + 50, CUT_MS - 90)) }] }));
-  const cutInner = useAnimatedStyle(() => ({ transform: [{ translateX: width * (1 - part(clock.get(), CUT_AT + 50, CUT_MS - 90)) }] }));
-  const slit = useAnimatedStyle(() => ({ opacity: 1 - part(clock.get(), BURST_AT + 120, 260) }));
-  const rays = useAnimatedStyle(() => {
-    const go = part(clock.get(), BURST_AT - 60, 620);
-    return { opacity: Math.min(1, go * 5), transform: [{ rotate: `${go * 46}deg` }, { scale: 0.1 + out(go) * 1.15 }] };
   });
 
-  const inside = look.inside;
+  const box = { position: 'absolute', left: from.x, top: from.y, width, height } as const;
   return (
     <Animated.View style={[StyleSheet.absoluteFill, styles.veil, veil]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" testID="start-veil">
       <Animated.View style={[StyleSheet.absoluteFill, sky]}>
         <LinearGradient colors={look.sky} locations={[0, 0.55, 1]} style={StyleSheet.absoluteFill} />
       </Animated.View>
-      <Animated.View style={[{ position: 'absolute', left: mouth.x - screenHeight * 0.8, top: mouth.y - screenHeight * 0.8 }, rays]}>
-        <Rays size={screenHeight * 1.6} color={brand.colors.creme} strength={1} />
+      <Animated.View style={[{ position: 'absolute', left: heart.x - screenHeight * 0.7, top: heart.y - screenHeight * 0.7 }, glow]}>
+        <Rays size={screenHeight * 1.4} color={brand.colors.creme} strength={1} />
       </Animated.View>
 
-      <Animated.View style={[{ position: 'absolute', left: from.x, top: from.y, width, height }, pack]}>
+      <Animated.View style={[{ position: 'absolute', left: heart.x - wide / 2, top: heart.y - wide * 0.75, width: wide, height: wide * 1.5 }, flood]}>
+        <Image source={look.scene} onLoad={one} style={styles.fill} resizeMode="cover" fadeDuration={0} />
+      </Animated.View>
+      {[0, 1].map((index) => (
+        <Ring key={index} clock={clock} at={BURST_AT + index * 90} center={heart} cover={(Math.hypot(screenWidth, screenHeight) * 1.25) / RING} />
+      ))}
+
+      <Animated.View style={[box, pack]}>
         <PackBody look={look} width={width} offset={still} time={time} />
-        <Animated.View style={[{ position: 'absolute', left: 0, right: 0, top: 0, height: cutY }, strip]}>
-          <Crimp look={look} width={width} side="top" />
-        </Animated.View>
-        {/* La fente lumineuse, derrière l'avion. */}
-        <Animated.View style={[{ position: 'absolute', left: 0, top: cutY - 5, width, height: 10, overflow: 'hidden' }, slit]}>
-          <Animated.View style={[styles.slit, cutMask]}>
-            <Animated.View style={[styles.slit, cutInner]}>
-              <LinearGradient colors={[`${brand.packs.gloss}00`, brand.packs.gloss, `${brand.packs.gloss}00`]} style={StyleSheet.absoluteFill} />
-            </Animated.View>
-          </Animated.View>
-        </Animated.View>
-        <Leap clock={clock} width={width}>
+        <Crimp look={look} width={width} side="top" />
+        <Animated.View style={[StyleSheet.absoluteFill, people]}>
           <PackPeople look={look} width={width} offset={still} time={time} />
-        </Leap>
+        </Animated.View>
       </Animated.View>
 
-      {inside.map((item, index) => (
-        <Thing key={item.icon} clock={clock} index={index} count={inside.length} from={mouth} reach={Math.max(screenWidth, screenHeight * 0.5)}>
+      <Image source={look.shards} onLoad={one} style={styles.speck} fadeDuration={0} />
+      {SHARDS.map((_, index) => (
+        <Shard key={index} clock={clock} index={index} look={look} width={width} center={heart} />
+      ))}
+      <Animated.View style={[box, leap]}>
+        <PackPeople look={look} width={width} offset={still} time={time} />
+      </Animated.View>
+      {look.inside.map((item, index) => (
+        <Thing key={item.icon} clock={clock} index={index} count={look.inside.length} center={heart} reach={Math.min(screenWidth, 520)}>
           <View style={[styles.sticker, { backgroundColor: item.back }]}>
-            <Icon name={item.icon} size={36} color={item.ink} />
+            <Icon name={item.icon} size={40} color={item.ink} />
           </View>
         </Thing>
       ))}
-      <Animated.View style={[styles.plane, plane]}>
-        <FlyingPlane size={48} />
-      </Animated.View>
-
-      {[look.button.back, brand.colors.creme, brand.colors.lagon].map((color, index) => (
-        <Disc key={index} clock={clock} at={FILL_AT + index * 75} color={color} center={mouth} cover={(Math.hypot(screenWidth, screenHeight) * 2) / DISC} />
-      ))}
+      <Animated.View style={[StyleSheet.absoluteFill, styles.flash, flash]} />
     </Animated.View>
   );
 }
 
-/** Les voyageurs bondissent hors de la pochette, vers nous. */
-function Leap({ clock, width, children }: { clock: SharedValue<number>; width: number; children: React.ReactNode }) {
+/** Un éclat du décor : il part de sa place, tournoie et grossit jusqu'à sortir de l'écran. */
+function Shard({ clock, index, look, width, center }: { clock: SharedValue<number>; index: number; look: PackLook; width: number; center: { x: number; y: number } }) {
+  const { columns, rows, cell } = SHARD_SHEET;
+  const [x, y] = SHARDS[index]!;
+  const size = cell * width;
+  const late = (index % 4) * 22;
+  const reach = 0.74 + (index % 3) * 0.06;
+  const side = x < 0 ? -1 : 1;
   const style = useAnimatedStyle(() => {
-    const go = part(clock.get(), BURST_AT + 20, 720);
-    return { transform: [{ translateY: -Math.sin(go * Math.PI * 0.62) * width * 0.95 }, { rotate: `${-4 * go}deg` }, { scale: 1 + 0.75 * go * go }] };
-  });
-  return <Animated.View style={[StyleSheet.absoluteFill, style]}>{children}</Animated.View>;
-}
-
-/** Un autocollant qui jaillit en éventail et grossit en passant devant nous. */
-function Thing({ clock, index, count, from, reach, children }: {
-  clock: SharedValue<number>;
-  index: number;
-  count: number;
-  from: { x: number; y: number };
-  reach: number;
-  children: React.ReactNode;
-}) {
-  const angle = -Math.PI / 2 + ((index + 0.5) / count - 0.5) * Math.PI * 1.15;
-  const far = reach * (index % 2 ? 0.62 : 0.46);
-  const style = useAnimatedStyle(() => {
-    const go = part(clock.get(), BURST_AT + index * 26, 760);
-    const run = out(go);
+    const go = part(clock.get(), BURST_AT + late * 0.4, FLY_MS - 160 + late * 2);
+    const s = near(go * go, reach) * (1 + 0.35 * out(go));
+    // Du souffle tout de suite, puis la perspective l'écarte encore.
+    const blow = (SWELL + 0.55 * out(go)) * near(go * go, reach);
     return {
-      opacity: go > 0 ? 1 : 0,
+      opacity: go > 0 ? 1 - part(go, 0.86, 0.14) : 0,
       transform: [
-        { translateX: from.x - 34 + Math.cos(angle) * far * run },
-        { translateY: from.y - 34 + Math.sin(angle) * far * run + go * go * 90 },
-        { rotate: `${(index % 2 ? 1 : -1) * (30 - 60 * run)}deg` },
-        { scale: 0.2 + 1.35 * run },
+        { translateX: center.x - size / 2 + x * width * blow },
+        { translateY: center.y - size / 2 + y * width * blow + go * go * 60 },
+        { perspective: 700 },
+        { rotateX: `${(index % 2 ? 1 : -1) * 150 * go}deg` },
+        { rotateZ: `${side * (40 + (index % 5) * 22) * go}deg` },
+        { scale: s },
       ],
     };
   });
-  return <Animated.View style={[styles.plane, style]}>{children}</Animated.View>;
+  return (
+    <Animated.View style={[styles.free, { width: size, height: size, overflow: 'hidden' }, style]}>
+      <Image
+        source={look.shards}
+        style={{ position: 'absolute', left: -(index % columns) * size, top: -Math.floor(index / columns) * size, width: columns * size, height: rows * size }}
+        resizeMode="stretch"
+        fadeDuration={0}
+      />
+    </Animated.View>
+  );
 }
 
-function Disc({ clock, at, color, center, cover }: { clock: SharedValue<number>; at: number; color: string; center: { x: number; y: number }; cover: number }) {
+/** Un autocollant projeté vers nous, tout autour. */
+function Thing({ clock, index, count, center, reach, children }: { clock: SharedValue<number>; index: number; count: number; center: { x: number; y: number }; reach: number; children: React.ReactNode }) {
+  const angle = (index / count) * Math.PI * 2 - 1.25;
   const style = useAnimatedStyle(() => {
-    const go = part(clock.get(), at, FILL_MS - 60);
-    return { opacity: go > 0 ? 1 : 0, transform: [{ scale: go * go * (3 - 2 * go) * cover }] };
+    const go = part(clock.get(), BURST_AT + 30 + index * 34, FLY_MS - 60);
+    const close = near(go * go, 0.74);
+    const far = reach * 0.4 * out(go) * close;
+    return {
+      opacity: go > 0 ? 1 - part(go, 0.88, 0.12) : 0,
+      transform: [
+        { translateX: center.x - STICKER / 2 + Math.cos(angle) * far },
+        { translateY: center.y - STICKER / 2 + Math.sin(angle) * far * 1.5 },
+        { rotate: `${(index % 2 ? 1 : -1) * (60 - 90 * go)}deg` },
+        { scale: (0.2 + 0.9 * out(go)) * close },
+      ],
+    };
   });
-  return <Animated.View style={[styles.disc, { left: center.x - DISC / 2, top: center.y - DISC / 2, backgroundColor: color }, style]} />;
+  return <Animated.View style={[styles.free, style]}>{children}</Animated.View>;
+}
+
+/** L'onde de choc. */
+function Ring({ clock, at, center, cover }: { clock: SharedValue<number>; at: number; center: { x: number; y: number }; cover: number }) {
+  const style = useAnimatedStyle(() => {
+    const go = part(clock.get(), at, 520);
+    return { opacity: go > 0 ? 0.75 * (1 - go) : 0, transform: [{ scale: 0.2 + out(go) * cover }] };
+  });
+  return <Animated.View style={[styles.ring, { left: center.x - RING / 2, top: center.y - RING / 2 }, style]} />;
 }
 
 const styles = StyleSheet.create({
   veil: { overflow: 'hidden' },
-  slit: { width: '100%', height: '100%', overflow: 'hidden' },
-  plane: { position: 'absolute', left: 0, top: 0 },
-  sticker: { width: 68, height: 68, borderRadius: 22, alignItems: 'center', justifyContent: 'center', borderWidth: 4, borderColor: brand.colors.sable },
-  disc: { position: 'absolute', width: DISC, height: DISC, borderRadius: DISC / 2 },
+  fill: { width: '100%', height: '100%' },
+  speck: { position: 'absolute', width: 1, height: 1, opacity: 0 },
+  flash: { backgroundColor: brand.colors.creme },
+  free: { position: 'absolute', left: 0, top: 0 },
+  sticker: { width: STICKER, height: STICKER, borderRadius: 24, alignItems: 'center', justifyContent: 'center', borderWidth: 4, borderColor: brand.colors.sable },
+  ring: { position: 'absolute', width: RING, height: RING, borderRadius: RING / 2, borderWidth: 14, borderColor: brand.colors.sable },
 });

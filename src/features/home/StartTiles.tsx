@@ -1,19 +1,20 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { INSPIRATION } from '@/data/inspirationThemes';
+import { PosterFan } from '@/features/inspiration/PosterFan';
 import { StartArt } from '@/features/start/StartArt';
 import { START_PATHS } from '@/features/start/startPaths';
 import { t } from '@/i18n';
-import { PressableScale, RemoteImage, Text, useTheme } from '@/ui';
+import { PressableScale, Text, useTheme } from '@/ui';
+import { brand } from '@/ui/brand';
 
 const PICTURE = 116;
 
 /** Les deux autres façons de commencer, à côté de « Nouveau voyage » : importer ses réservations, chercher des idées. */
 export function StartTiles() {
   const { spacing } = useTheme();
-  const cover = INSPIRATION.find((theme) => theme.cover)?.cover ?? null;
   return (
     <View style={[styles.row, { gap: spacing.md }]}>
       <Tile title={t('home.booked')} hint={t('home.bookedHint')} onPress={() => router.push(START_PATHS.import)} testID="open-import">
@@ -25,9 +26,9 @@ export function StartTiles() {
         label={t('inspiration.entryA11y')}
         onPress={() => router.push(START_PATHS.ideas)}
         testID="open-inspiration">
-        {/* Illustration embarquée dessous : sans réseau, la tuile n'est jamais vide. */}
-        <StartArt art="ideas" height={PICTURE} />
-        {cover ? <RemoteImage source={{ uri: cover.url }} style={styles.image} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
+        <LinearGradient colors={[brand.packs.dawnTop, brand.packs.coralLight]} style={styles.fan}>
+          <PosterFan size={74} />
+        </LinearGradient>
       </Tile>
     </View>
   );
@@ -67,5 +68,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row' },
   tile: { flex: 1 },
   picture: { height: PICTURE, overflow: 'hidden' },
-  image: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
+  fan: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });

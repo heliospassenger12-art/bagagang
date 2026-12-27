@@ -24,9 +24,8 @@ function run(effect: () => Promise<void>): void {
 }
 
 export const haptics = {
-  /** Petit « tic » : changement d'onglet, de segment, d'option. */
+  /** Petit « tic » sous le doigt : changement d'onglet, de segment, d'option. Sans son : il reviendrait trop souvent. */
   selection(): void {
-    sounds.play('tick');
     run(() => Haptics.selectionAsync());
   },
   /** Impact léger : un réglage vient de changer, une case est décochée. */
@@ -43,6 +42,11 @@ export const haptics = {
   success(): void {
     sounds.play('done');
     run(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success));
+  },
+  /** Une pochette explose (premier choix). */
+  burst(): void {
+    sounds.play('bloom');
+    run(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy));
   },
   /** Attention : action à confirmer. */
   warning(): void {

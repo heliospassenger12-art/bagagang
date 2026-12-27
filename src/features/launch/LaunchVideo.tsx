@@ -13,8 +13,8 @@ import { LaunchAnimation } from './LaunchAnimation';
 /** Vidéo d'ouverture (dessin animé fait par IA à partir de l'illustration d'accueil ; consignes dans `docs/kling-ouverture/`). */
 const SOURCE = require('@/assets/videos/ouverture.mp4') as number;
 
-/** 3 s de vidéo jouées en 2 s. */
-const RATE = 1.5;
+/** La valise part : le son gonfle un peu avant (`docs/kling-ouverture/rythme.py` donne l'instant du départ, 2,69 s). */
+const SOUND_AT = 2350;
 /** La vidéo n'a pas démarré à temps : on passe à l'animation dessinée. */
 const START_LIMIT = 3000;
 /** Quoi qu'il arrive, l'ouverture ne retient jamais l'app plus longtemps. */
@@ -31,24 +31,25 @@ function Video({ onDone, onFail }: LaunchVideoProps & { onFail: () => void }) {
   const opacity = useSharedValue(1);
   const started = useRef(false);
   const leaving = useRef(false);
+  const sound = useRef<ReturnType<typeof setTimeout>>(undefined);
   const player = useVideoPlayer(SOURCE, (created) => {
     created.muted = true;
     created.loop = false;
     // Ne coupe pas la musique que la personne écoute.
     created.audioMixingMode = 'mixWithOthers';
-    created.playbackRate = RATE;
     created.play();
   });
 
   const finish = useCallback(() => {
     if (leaving.current) return;
     leaving.current = true;
+    clearTimeout(sound.current);
     opacity.set(withTiming(0, { duration: EXIT_MS }));
     setTimeout(onDone, EXIT_MS);
   }, [onDone, opacity]);
 
   useEventListener(player, 'playingChange', ({ isPlaying }) => {
-    if (isPlaying && !started.current) sounds.play('bagagang'); // la signature sonore, avec les valises
+    if (isPlaying && !started.current) sound.current = setTimeout(() => sounds.play('bloom'), SOUND_AT);
     if (isPlaying) started.current = true;
   });
   useEventListener(player, 'playToEnd', finish);
@@ -67,6 +68,7 @@ function Video({ onDone, onFail }: LaunchVideoProps & { onFail: () => void }) {
     return () => {
       clearTimeout(slow);
       clearTimeout(hard);
+      clearTimeout(sound.current);
     };
   }, [finish, onFail, player]);
 

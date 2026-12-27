@@ -5,5 +5,5 @@ import { useTheme } from '@/ui';
 
 export default function InspirationLayout() {
   const theme = useTheme();
-  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.background } }} />;
+  return <Stack screenOptions={{ headerShown: false, animation: 'fade', contentStyle: { backgroundColor: theme.colors.background } }} />;
 }

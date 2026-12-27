@@ -13,7 +13,6 @@ import type { LaunchVideoProps } from './LaunchVideo';
  */
 const SOURCE = require('@/assets/videos/ouverture.mp4') as number;
 
-const RATE = 1.5;
 const START_LIMIT = 3000;
 const HARD_LIMIT = 6000;
 const EXIT_MS = 260;
@@ -40,7 +39,6 @@ function Video({ onDone, onFail }: LaunchVideoProps & { onFail: () => void }) {
       video.setAttribute('muted', '');
       video.setAttribute('playsinline', '');
       video.setAttribute('webkit-playsinline', '');
-      video.playbackRate = RATE;
       // Lecture refusée (économie d'énergie de l'iPhone…) : l'animation dessinée.
       video.play().catch(() => {
         if (!started.current && !left.current) onFail();
@@ -71,9 +69,8 @@ function Video({ onDone, onFail }: LaunchVideoProps & { onFail: () => void }) {
         playsInline
         preload="auto"
         disablePictureInPicture
-        onPlaying={(event) => {
+        onPlaying={() => {
           started.current = true;
-          event.currentTarget.playbackRate = RATE;
         }}
         onEnded={finish}
         onError={() => {

@@ -9,6 +9,8 @@ export interface PackLook {
   /** Le décor imprimé, et les voyageurs détachés devant lui (ils bougent un peu moins vite : on sent la profondeur). */
   scene: ImageSourcePropType;
   people: ImageSourcePropType;
+  /** Le même décor cassé en éclats (`docs/pochettes/eclats.py`) : ils volent quand la pochette explose. */
+  shards: ImageSourcePropType;
   /** Largeur des voyageurs, en part de celle de la pochette ; `drop` : de combien ils dépassent en bas (négatif : au-dessus). */
   peopleSize: { width: number; ratio: number; drop: number };
   /** Bords soudés de la pochette. */
@@ -18,7 +20,7 @@ export interface PackLook {
   /** Couleur des textes posés sur ce fond, et du bouton. */
   ink: string;
   button: { back: string; ink: string };
-  /** Ce qui en jaillit à l'ouverture. */
+  /** Ce qui nous arrive dessus quand elle explose. */
   inside: readonly { icon: IconName; back: string; ink: string }[];
 }
 
@@ -32,6 +34,7 @@ export const PACKS: Record<StartWay, PackLook> = {
   organize: {
     scene: require('@/assets/images/start/organize-fond.webp'),
     people: require('@/assets/images/start/organize-gens.webp'),
+    shards: require('@/assets/images/start/organize-eclats.webp'),
     peopleSize: { width: 1.08, ratio: 699 / 800, drop: 0.035 },
     foil: [packs.coralLight, colors.corail, packs.coralDeep],
     sky: [packs.dawnTop, packs.dawnMiddle, packs.dawnBottom],
@@ -49,6 +52,7 @@ export const PACKS: Record<StartWay, PackLook> = {
   import: {
     scene: require('@/assets/images/start/import-fond.webp'),
     people: require('@/assets/images/start/import-gens.webp'),
+    shards: require('@/assets/images/start/import-eclats.webp'),
     peopleSize: { width: 0.98, ratio: 895 / 800, drop: 0.03 },
     foil: [packs.lagoonLight, colors.lagon, colors.lagonDeep],
     sky: [packs.dayTop, colors.lagon, colors.lagonDeep],
@@ -66,6 +70,7 @@ export const PACKS: Record<StartWay, PackLook> = {
   ideas: {
     scene: require('@/assets/images/start/ideas-fond.webp'),
     people: require('@/assets/images/start/ideas-gens.webp'),
+    shards: require('@/assets/images/start/ideas-eclats.webp'),
     peopleSize: { width: 0.98, ratio: 741 / 800, drop: -0.17 },
     foil: [packs.nightLight, brand.people.navy, packs.nightDeep],
     sky: [colors.nuit, packs.nightMiddle, brand.people.navy],

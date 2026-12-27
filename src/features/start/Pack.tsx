@@ -19,7 +19,7 @@ const GLOSS = brand.packs.gloss;
 const clear = (alpha: string) => `${GLOSS}${alpha}`;
 
 /**
- * Une pochette à ouvrir, comme un paquet de cartes à collectionner : bords soudés et dentelés, décor imprimé, reflet qui
+ * Une pochette à choisir, brillante et gonflée : bords soudés et dentelés, décor imprimé, reflet qui
  * glisse, voyageurs détachés devant. `offset` : son écart au centre du manège (0 = devant) ; `time` : secondes qui passent.
  */
 export function Pack({ way, width, offset, time }: { way: StartWay; width: number; offset: SharedValue<number>; time: SharedValue<number> }) {
@@ -33,7 +33,7 @@ export function Pack({ way, width, offset, time }: { way: StartWay; width: numbe
   );
 }
 
-/** Le corps : tout sauf le bord du haut (celui que l'avion découpe) et les voyageurs. */
+/** Le corps : tout sauf le bord du haut et les voyageurs. */
 export function PackBody({ look, width, offset, time }: { look: PackLook; width: number; offset: SharedValue<number>; time: SharedValue<number> }) {
   const crimp = width * CRIMP;
   const height = width * PACK_RATIO - crimp * 2;
@@ -117,7 +117,7 @@ export function Crimp({ look, width, side }: { look: PackLook; width: number; si
 export function PackPreload() {
   return (
     <View style={styles.preload} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      {Object.values(PACKS).flatMap((look) => [look.scene, look.people]).map((source, index) => (
+      {Object.values(PACKS).flatMap((look) => [look.scene, look.people, look.shards]).map((source, index) => (
         <Image key={index} source={source} style={styles.speck} fadeDuration={0} />
       ))}
     </View>

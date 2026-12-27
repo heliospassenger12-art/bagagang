@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { INSPIRATION } from '@/data/inspirationThemes';
 import { useCurrentUser } from '@/data/hooks';
@@ -13,27 +13,14 @@ import {
   tripDestinationFor,
   type InspirationDestination,
 } from '@/domain/inspiration';
-import { photoCredit } from '@/domain/placePhotos';
 import type { ID } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t, tn } from '@/i18n';
 import { setInspirationLiked } from '@/services/inspiration';
-import {
-  Button,
-  Card,
-  CheckCircle,
-  EmptyState,
-  Icon,
-  IconButton,
-  PressableScale,
-  Screen,
-  ScreenHeader,
-  Text,
-  a11yState,
-  useTheme,
-  useToast,
-  RemoteImage,
-} from '@/ui';
+import { Button, EmptyState, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+
+import { IdeaCard } from './IdeaCard';
+import { PosterFan } from './PosterFan';
 
 const NONE: readonly string[] = [];
 
@@ -50,7 +37,8 @@ export function InspirationIdeasScreen() {
 }
 
 function IdeasList({ meId }: { meId: ID | null }) {
-  const { colors, spacing, radius } = useTheme();
+  const { spacing } = useTheme();
+  const { width: window } = useWindowDimensions();
   const toast = useToast();
   const liked = useSession((state) => (meId ? state.inspirationLikedByUser?.[meId] : undefined)) ?? NONE;
   const ideas = likedInspirations(INSPIRATION, liked);
@@ -78,99 +66,52 @@ function IdeasList({ meId }: { meId: ID | null }) {
 
   const hint = picked.length === 0 ? t('inspiration.pickHint') : tn('inspiration.pickedCount', picked.length);
 
+  // Deux par ligne sur un téléphone, davantage si la place le permet.
+  const inner = Math.min(window, 900) - spacing.lg * 2;
+  const columns = Math.max(2, Math.floor((inner + spacing.md) / 230));
+  const cell = (inner - spacing.md * (columns - 1)) / columns;
+
   return (
     <Screen
       scroll
-      header={
-        <View>
-          <ScreenHeader
-            title={t('inspiration.ideasTitle')}
-            subtitle={ideas.length > 0 ? tn('inspiration.ideasCount', ideas.length) : undefined}
-            back
-          />
-          {ideas.length > 0 ? (
-            <View style={{ gap: spacing.xs, paddingBottom: spacing.md }}>
-              <Button
-                title={t('inspiration.createTrip')}
-                icon="airplane-outline"
-                disabled={picked.length === 0}
-                onPress={() => router.push(newTripPathFor(picked))}
-                accessibilityLabel={t('inspiration.createTripA11y')}
-                testID="inspiration-create"
-              />
-              <Text variant="footnote" tone="secondary" align="center" testID="inspiration-hint">
-                {hint}
-              </Text>
-            </View>
-          ) : null}
-        </View>
+      header={<ScreenHeader title={t('inspiration.ideasTitle')} subtitle={ideas.length > 0 ? tn('inspiration.ideasCount', ideas.length) : undefined} back />}
+      footer={
+        ideas.length > 0 ? (
+          <View style={{ gap: spacing.xs, paddingVertical: spacing.sm }}>
+            <Text variant="footnote" tone="secondary" align="center" testID="inspiration-hint">
+              {hint}
+            </Text>
+            <Button
+              title={t('inspiration.createTrip')}
+              variant="accent"
+              size="lg"
+              fullWidth
+              icon="airplane"
+              disabled={picked.length === 0}
+              onPress={() => router.push(newTripPathFor(picked))}
+              accessibilityLabel={t('inspiration.createTripA11y')}
+              testID="inspiration-create"
+            />
+          </View>
+        ) : undefined
       }
       testID="inspiration-ideas-screen">
       {ideas.length === 0 ? (
-        <EmptyState
-          icon="heart-outline"
-          title={t('inspiration.ideasEmptyTitle')}
-          message={t('inspiration.ideasEmptyHint')}
-          actionLabel={t('inspiration.explore')}
-          onAction={() => router.replace('/inspiration')}
-          testID="inspiration-ideas-empty"
-        />
+        <View style={styles.empty}>
+          <PosterFan size={104} />
+          <EmptyState
+            title={t('inspiration.ideasEmptyTitle')}
+            message={t('inspiration.ideasEmptyHint')}
+            actionLabel={t('inspiration.explore')}
+            onAction={() => router.replace('/inspiration')}
+            testID="inspiration-ideas-empty"
+          />
+        </View>
       ) : (
-        <View style={{ gap: spacing.md, paddingBottom: spacing.xl }}>
+        <View style={[styles.grid, { gap: spacing.md, paddingBottom: spacing.xl }]}>
           {ideas.map((destination) => {
-            const checked = pickedIds.includes(destination.id);
-            return (
-              <Card key={destination.id} padding="none" testID={`inspiration-idea-${destination.id}`}>
-                <View style={styles.row}>
-                  <PressableScale
-                    onPress={() => toggle(destination)}
-                    scaleTo={0.98}
-                    style={[styles.pick, { gap: spacing.md, padding: spacing.md }]}
-                    accessibilityRole="checkbox"
-                    accessibilityLabel={t('inspiration.pickA11y', { name: destination.name, country: destination.country })}
-                    {...a11yState({ checked })}
-                    testID={`inspiration-pick-${destination.id}`}>
-                    <CheckCircle checked={checked} accessibilityLabel={destination.name} />
-                    <View style={[styles.thumb, { backgroundColor: colors.surfaceAlt, borderRadius: radius.md }]}>
-                      {destination.photo ? (
-                        <RemoteImage
-                          source={{ uri: destination.photo.url }}
-                          style={StyleSheet.absoluteFill}
-                          resizeMode="cover"
-                          accessibilityLabel={t('inspiration.photoA11y', { name: destination.name })}
-                          accessibilityIgnoresInvertColors
-                        />
-                      ) : (
-                        <Icon name="image-outline" size={24} tone="secondary" />
-                      )}
-                    </View>
-                    <View style={styles.flex}>
-                      <Text variant="headline" numberOfLines={2}>
-                        {destination.name}
-                      </Text>
-                      <Text variant="subhead" tone="secondary" numberOfLines={1}>
-                        {destination.country}
-                      </Text>
-                      <Text variant="footnote" numberOfLines={2} style={{ marginTop: spacing.xs }}>
-                        {destination.pitch}
-                      </Text>
-                      {destination.photo ? (
-                        <Text variant="caption" tone="tertiary" numberOfLines={2} style={{ marginTop: spacing.xs }}>
-                          {t('discover.place.photoCredit', { credit: photoCredit(destination.photo) })}
-                        </Text>
-                      ) : null}
-                    </View>
-                  </PressableScale>
-                  <IconButton
-                    icon="heart"
-                    onPress={() => void remove(destination)}
-                    accessibilityLabel={t('inspiration.remove', { name: destination.name })}
-                    style={{ marginRight: spacing.xs }}
-                    testID={`inspiration-remove-${destination.id}`}
-                  />
-                </View>
-              </Card>
-            );
+            const at = pickedIds.indexOf(destination.id);
+            return <IdeaCard key={destination.id} destination={destination} order={at < 0 ? null : at + 1} width={cell} onToggle={() => toggle(destination)} onRemove={() => void remove(destination)} />;
           })}
         </View>
       )}
@@ -179,8 +120,6 @@ function IdeasList({ meId }: { meId: ID | null }) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center' },
-  pick: { flex: 1, flexDirection: 'row', alignItems: 'center' },
-  thumb: { width: 72, height: 72, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
-  flex: { flex: 1 },
+  empty: { alignItems: 'center', paddingTop: 48 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'stretch' },
 });

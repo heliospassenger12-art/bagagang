@@ -13,4 +13,6 @@ Ce sont des dessins, jamais présentés comme des photos. Aucun texte, logo ou d
 Consignes communes : « Same illustration style as the reference (flat shapes with fine grain texture, soft shading), no text,
 no letters, no logo », palette de `src/ui/brand.ts` ; voyageurs demandés sur fond transparent (`background: transparent`).
 Le contour blanc d'autocollant est celui de l'image, sauf pour le premier groupe, où il est ajouté (masque élargi de 12 px).
+Les morceaux qui volent quand la pochette explose (`…-eclats.webp`, `src/features/start/shards.ts`) sont découpés dans ces mêmes
+images par `python3 -I docs/pochettes/eclats.py`.
 La mise en place (taille, place, couleurs) est dans `src/features/start/packLook.ts`.

@@ -11,7 +11,7 @@ import { MapButtons } from '@/features/earth/MapButtons';
 import { t } from '@/i18n';
 import { AvatarStack, brand, elevation, Icon, IconButton, InfoButton, Text, useSafeInsets, useTheme } from '@/ui';
 
-import { choose, NO_CHOICE, sceneOf, shownChoice, type SkyChoice } from './aboard';
+import { sceneOf } from './aboard';
 import { AboardChooser } from './AboardChooser';
 import type { CinemaHandle } from './cinemaTypes';
 import { CinemaView } from './CinemaView';
@@ -46,7 +46,7 @@ export interface AboardViewProps {
   moment: RideMoment;
   /** Sous le trajet : d'où vient ce que l'on voit. */
   note: string;
-  /** L'exemple laisse changer de véhicule, d'heure et de temps ; un vrai trajet, jamais. */
+  /** L'exemple laisse changer de véhicule ; un vrai trajet, jamais. */
   onVehicle?: (vehicle: JourneyVehicle) => void;
   onClose: () => void;
 }
@@ -62,7 +62,6 @@ export function AboardView({ ride, track, now, moment, note, onVehicle, onClose 
   const reader = useScreenReader();
   const cinema = useRef<CinemaHandle>(null);
   const { journey, names, people, color } = ride;
-  const [choice, setChoice] = useState<SkyChoice>(NO_CHOICE);
   const [failed, setFailed] = useState(false);
   const [cardHeight, setCardHeight] = useState(150);
   const [hint, setHint] = useState(true);
@@ -70,8 +69,7 @@ export function AboardView({ ride, track, now, moment, note, onVehicle, onClose 
   const [ready, setReady] = useState<JourneyVehicle | null>(null);
 
   // --- La scène -----------------------------------------------------------------
-  const shown = choose(moment, choice);
-  const next = JSON.stringify(sceneOf(journey, track, now, moment, choice, calm));
+  const next = JSON.stringify(sceneOf(journey, track, now, moment, calm));
   const scene = useMemo(() => JSON.parse(next) as CinemaOptions['scene'], [next]);
   const bottom = Math.round(((cardHeight + insets.bottom) / Math.max(1, height)) * 50) / 50;
   const options = useMemo<CinemaOptions>(() => ({ scene, calm, paused: !focused, bottom, name: brand.name }), [scene, calm, focused, bottom]);
@@ -83,7 +81,7 @@ export function AboardView({ ride, track, now, moment, note, onVehicle, onClose 
     opacity.set(there ? withDelay(60, withTiming(1, { duration: calm ? 200 : 700 })) : withTiming(0, { duration: 160 }));
   }, [there, calm, opacity]);
   const appear = useAnimatedStyle(() => ({ opacity: opacity.get() }));
-  const veil = sceneLook(Math.round(shown.sun), shown.sky).sky;
+  const veil = sceneLook(Math.round(moment.sun), moment.sky).sky;
 
   // Un doigt parti du bord de l'écran tourne autour du véhicule : il ne doit pas fermer la page.
   const navigation = useNavigation();
@@ -97,7 +95,7 @@ export function AboardView({ ride, track, now, moment, note, onVehicle, onClose 
     return () => clearTimeout(timer);
   }, [there]);
 
-  const sky = skyLabel(shown.sun, shown.rising, shown.sky);
+  const sky = skyLabel(moment.sun, moment.rising, moment.sky);
   const facts = [t(`journey.vehicle.${journey.vehicle}`), sky ? t(sky.label) : null].filter(Boolean).join(' · ');
   const turn = (by: number, closer?: number) => cinema.current?.turn(by, closer);
 
@@ -105,7 +103,7 @@ export function AboardView({ ride, track, now, moment, note, onVehicle, onClose 
     <Animated.View entering={FadeIn.duration(calm ? 120 : FADE)} exiting={FadeOut.duration(calm ? 120 : FADE)} style={styles.fill} accessibilityViewIsModal testID="aboard">
       <LinearGradient colors={veil} locations={[0, 0.45, 0.9]} style={StyleSheet.absoluteFill} />
       {failed ? (
-        <SkyScene vehicle={journey.vehicle} sun={shown.sun} sky={shown.sky} rolling={scene.moving} height={Math.max(260, height - cardHeight - insets.bottom)} />
+        <SkyScene vehicle={journey.vehicle} sun={moment.sun} sky={moment.sky} rolling={scene.moving} height={Math.max(260, height - cardHeight - insets.bottom)} />
       ) : (
         <Animated.View style={[StyleSheet.absoluteFill, appear]} accessible accessibilityRole="image" accessibilityLabel={t('journey.aboard.view', { vehicle: t(`journey.vehicle.${journey.vehicle}`) })} aria-busy={!there} testID="aboard-scene">
           <CinemaView
@@ -160,10 +158,10 @@ export function AboardView({ ride, track, now, moment, note, onVehicle, onClose 
                 {onVehicle ? facts : `${rideStatus(journey, now)} · ${facts}`}
               </Text>
             </View>
-            <InfoButton title={t('journey.aboard.open')} lines={[t(failed ? 'journey.aboard.sketch' : onVehicle ? 'journey.aboard.infoExample' : 'journey.aboard.info'), note]} testID="aboard-info" />
+            <InfoButton title={t('journey.aboard.open')} lines={[t(failed ? 'journey.aboard.sketch' : 'journey.aboard.info'), note]} testID="aboard-info" />
           </View>
           {onVehicle ? (
-            <AboardChooser vehicle={journey.vehicle} shown={shownChoice(shown)} choice={choice} onVehicle={onVehicle} onChoice={setChoice} />
+            <AboardChooser vehicle={journey.vehicle} onVehicle={onVehicle} />
           ) : (
             <RideLine journey={journey} now={now} color={color} />
           )}

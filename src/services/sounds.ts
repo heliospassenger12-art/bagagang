@@ -1,37 +1,35 @@
 /**
- * Les sons de BagaGang : un seul instrument (lame de bois douce) et un seul motif, « Ba-ga-Gang », décliné.
+ * Les sons de BagaGang : un piano feutré et des nappes d'air, bas et doux, tous accordés entre eux.
  * Fichiers fabriqués par `scripts/sons/fabriquer.py` (rien ne vient d'ailleurs), dans `assets/sounds/`.
  *
+ * Le volume est réglé DANS les fichiers : Safari sur iPhone ignore celui que demande un site.
  * Toute l'app passe par ici. Un son raté n'est jamais grave : aucune fonction ne lève d'erreur.
  * Sur iPhone, ils suivent le bouton silencieux (on ne touche pas à la session audio). Réglage : `session.sounds`.
  */
 import { session } from '@/data/session';
 
 const FILES = {
-  /** Un toucher : la première note seule. */
-  tap: require('@/assets/sounds/toc.m4a'),
-  /** Un choix (onglet, pastille). */
-  tick: require('@/assets/sounds/tic.m4a'),
-  /** C'est fait : « ga-Gang ». */
+  /** Un toucher : à peine un souffle de feutre. */
+  tap: require('@/assets/sounds/toucher.m4a'),
+  /** C'est fait : deux notes qui montent. */
   done: require('@/assets/sounds/fait.m4a'),
-  /** Une étape du voyage validée : le motif entier. */
+  /** Une étape du voyage validée : la signature, trois notes sur une nappe. */
   bagagang: require('@/assets/sounds/bagagang.m4a'),
   /** Message envoyé. */
   send: require('@/assets/sounds/envoi.m4a'),
-  /** Message reçu : le motif à l'envers. */
+  /** Message reçu : deux notes qui se posent. */
   message: require('@/assets/sounds/message.m4a'),
   /** Refus, erreur. */
   oops: require('@/assets/sounds/oups.m4a'),
+  /** Une pochette explose : l'air gonfle, un accord s'ouvre. */
+  bloom: require('@/assets/sounds/envol.m4a'),
   /** On lance un appel. */
   call: require('@/assets/sounds/appel.m4a'),
 } as const;
 
 export type SoundName = keyof typeof FILES;
 
-const VOLUME: Record<SoundName, number> = { tap: 0.35, tick: 0.25, done: 0.5, bagagang: 0.6, send: 0.45, message: 0.6, oops: 0.5, call: 0.6 };
-
 interface Player {
-  volume: number;
   seekTo(seconds: number): Promise<void> | void;
   play(): void;
 }
@@ -46,7 +44,6 @@ function playerFor(name: SoundName): Player | null {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const audio = require('expo-audio') as typeof import('expo-audio');
   const player = audio.createAudioPlayer(FILES[name]) as unknown as Player;
-  player.volume = VOLUME[name];
   players.set(name, player);
   return player;
 }
