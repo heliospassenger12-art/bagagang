@@ -37,18 +37,19 @@ export function OnboardingScreen() {
   const field = useRef<TextFieldRef>(null);
   const left = useRef(false);
 
-  // On remplace la première ouverture par l'accueil : « retour » n'y ramène jamais. L'écran choisi s'ouvre par-dessus.
-  const leave = (next?: Href) => {
+  // On remplace la première ouverture par l'accueil : « retour » ne redemande jamais le prénom. Les écrans suivants
+  // s'ouvrent par-dessus : depuis celui d'une pochette, « retour » mène au carrousel.
+  const leave = (...next: Href[]) => {
     if (left.current) return;
     left.current = true;
     router.replace('/');
-    if (next) router.push(next);
+    for (const path of next) router.push(path);
   };
 
   // Accueil déjà fait (utilisateur existant, adresse rouverte) : on n'y repasse pas. Arrivé par un lien
   // d'invitation : pas de choix à faire, le voyage de l'ami s'ouvre.
   useEffect(() => {
-    if (onboardingDone && !busy && !choosing) leave(invited ? '/join' : undefined);
+    if (onboardingDone && !busy && !choosing) leave(...(invited ? (['/join'] as const) : []));
   }, [onboardingDone, busy, choosing, invited]);
 
   const submit = async (given: string | null) => {
@@ -72,8 +73,9 @@ export function OnboardingScreen() {
       <>
         <StatusBar style="light" />
         <StartChoice
-          name={name.trim() || null}
-          onChoose={(way) => leave(START_PATHS[way])}
+          greeting={name.trim() ? t('onboarding.welcomeName', { name: name.trim() }) : t('onboarding.welcome')}
+          laterLabel={t('onboarding.later')}
+          onChoose={(way) => leave('/start', START_PATHS[way])}
           onTutorial={() => router.push('/tutorial')}
           onLater={() => leave()}
         />

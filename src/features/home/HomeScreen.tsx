@@ -156,6 +156,7 @@ export function HomeScreen() {
             name={me && !isUnnamed(me) ? me.name : null}
             first={empty}
             onNewTrip={() => router.push('/trip/new')}
+            onBack={() => router.push('/start')}
           />
           <View style={[side, { gap: spacing.sm, marginTop: spacing.sm }]}>
             <OfflineBanner />

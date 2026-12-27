@@ -11,6 +11,9 @@ export const onboarding = {
   welcomeName: 'Bienvenue {name} !',
   choiceTitle: 'On commence par quoi ?',
   later: 'Plus tard',
+  /** Le carrousel retrouvé depuis l'accueil. */
+  myTrips: 'Mes voyages',
+  backA11y: 'Revenir au choix : organiser, importer, chercher des idées',
   ways: {
     organize: { title: 'Mon voyage de A\u00a0à\u00a0Z', hint: 'Trois questions, et c’est lancé' },
     import: { title: 'J’importe mon voyage', hint: 'Billets et réservations, l’app range tout' },

@@ -32,15 +32,17 @@ const COUNT = START_WAYS.length;
 const SPRING = { damping: 19, stiffness: 170, mass: 0.9 } as const;
 
 export interface StartChoiceProps {
-  /** Prénom, s'il a été donné. */
-  name: string | null;
+  /** La petite phrase du haut : « Bienvenue Léa ! », « Bonjour Léa ». */
+  greeting: string;
+  /** Le mot du bouton qui mène à l'accueil. */
+  laterLabel: string;
   onChoose: (way: StartWay) => void;
   onTutorial: () => void;
   /** « Plus tard » : l'accueil, sans rien commencer. */
   onLater: () => void;
 }
 
-export function StartChoice({ name, onChoose, onTutorial, onLater }: StartChoiceProps) {
+export function StartChoice({ greeting, laterLabel, onChoose, onTutorial, onLater }: StartChoiceProps) {
   const { spacing, radius } = useTheme();
   const insets = useSafeInsets();
   const reduced = useReducedMotion();
@@ -109,6 +111,10 @@ export function StartChoice({ name, onChoose, onTutorial, onLater }: StartChoice
 
   const slot = useRef<ViewInstance>(null);
   const chosen = useRef(false);
+  // De retour sur le carrousel : les pochettes s'ouvrent à nouveau.
+  useEffect(() => {
+    if (focused) chosen.current = false;
+  }, [focused]);
   const open = (way: StartWay) => {
     if (chosen.current) return;
     chosen.current = true;
@@ -127,7 +133,7 @@ export function StartChoice({ name, onChoose, onTutorial, onLater }: StartChoice
 
   const way = START_WAYS[front] as StartWay;
   const look = PACKS[way];
-  useBarColor(look.sky[0]);
+  useBarColor(focused ? look.sky[0] : null);
   return (
     <View style={styles.screen} testID="onboarding-choice">
       {START_WAYS.map((key, index) => (
@@ -138,11 +144,11 @@ export function StartChoice({ name, onChoose, onTutorial, onLater }: StartChoice
       <View style={{ paddingTop: insets.top + spacing.xs, paddingHorizontal: spacing.xl }}>
         <View style={styles.bar}>
           <Text variant="callout" weight="medium" style={{ color: look.ink }}>
-            {name ? t('onboarding.welcomeName', { name }) : t('onboarding.welcome')}
+            {greeting}
           </Text>
           <PressableScale onPress={onLater} accessibilityRole="button" style={styles.later} testID="onboarding-later">
             <Text variant="callout" weight="semibold" style={{ color: look.ink }}>
-              {t('onboarding.later')}
+              {laterLabel}
             </Text>
           </PressableScale>
         </View>

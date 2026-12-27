@@ -12,13 +12,15 @@ export interface HomeHeroProps {
   /** Aucun voyage encore : les voyageurs attendent à côté du bouton. */
   first?: boolean;
   onNewTrip: () => void;
+  /** Revenir au carrousel des trois pochettes. */
+  onBack: () => void;
 }
 
 /**
  * Haut de l'accueil, aux couleurs de la marque : le nom, son avatar (« Mon compte »), et un
  * seul bouton, « Nouveau voyage ». La destination se demande sur l'écran suivant, une seule fois.
  */
-export function HomeHero({ name, first = false, onNewTrip }: HomeHeroProps) {
+export function HomeHero({ name, first = false, onNewTrip, onBack }: HomeHeroProps) {
   const { colors, spacing, shadow } = useTheme();
   const insets = useSafeInsets();
   return (
@@ -31,7 +33,12 @@ export function HomeHero({ name, first = false, onNewTrip }: HomeHeroProps) {
         </View>
       )}
       <View style={styles.row}>
-        <Wordmark size={27} onDark />
+        <View style={styles.brand}>
+          <PressableScale onPress={onBack} haptic="light" accessibilityRole="button" accessibilityLabel={t('onboarding.backA11y')} style={styles.back} testID="home-back">
+            <Icon name="chevron-back" size={26} color={brand.colors.sable} />
+          </PressableScale>
+          <Wordmark size={27} onDark />
+        </View>
         <CurrentUserChip ringColor={brand.colors.sable} />
       </View>
       <View style={first ? styles.first : null}>
@@ -66,5 +73,8 @@ const styles = StyleSheet.create({
   plane: { position: 'absolute', right: 18 },
   first: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  brand: { flexDirection: 'row', alignItems: 'center' },
+  // Le dessin s'aligne sur la marge, la zone à toucher garde ses 44 points.
+  back: { width: 44, height: 44, marginLeft: -12, alignItems: 'center', justifyContent: 'center' },
   start: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: 60, borderRadius: 30, paddingHorizontal: 20 },
 });
