@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Platform, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { useSession } from '@/data/session';
 import { syncState, useSyncState } from '@/data/syncState';
@@ -10,7 +10,6 @@ import { confirmHidden } from '@/features/position/confirmHidden';
 import { t } from '@/i18n';
 import { deleteAccount, isAccountAvailable, sendLoginCode, signOut, verifyLoginCode } from '@/services/account';
 import { syncNow } from '@/services/sync/engine';
-import { isInstalledSite } from '@/services/webApp';
 import {
   a11yState,
   Button,
@@ -160,7 +159,7 @@ function SignIn() {
       ) : (
         <>
           <Text tone="secondary">
-            {t(isInstalledSite() ? 'account.codeOnly' : Platform.OS === 'web' ? 'account.linkSent' : 'account.codeSent', { email: email.trim() })}
+            {t('account.codeSent', { email: email.trim() })}
           </Text>
           <TextField
             label={t('account.codeLabel')}

@@ -142,6 +142,7 @@ l'iPhone).
   le site de réservation sait que vous venez de BagaGang (pour verser une commission) ; ce que vous faites sur son
   site relève de sa propre politique de confidentialité.
 - **Supabase** (hébergeur du compte et des voyages partagés) : serveurs situés dans l'Union européenne. Il agit pour notre compte et ne se sert pas de vos données.
+- **OVHcloud** (messagerie) : société française. Elle envoie l'e-mail qui contient votre code de connexion et reçoit ce que vous écrivez à contact@bagagang.com. Elle voit donc votre adresse e-mail, rien de vos voyages.
 - **GitHub** (hébergeur du site internet) : société américaine. Comme tout hébergeur, il voit l'adresse IP de l'appareil qui ouvre le site, ou qui y télécharge depuis l'app un fichier public : le plan des lignes d'une ville, les images de la carte, la liste des aéroports, les rails des trains. Vos voyages ne passent pas par lui.
 - Les rappels du programme sont programmés sur votre téléphone : aucun service d'envoi de notifications n'est utilisé.
 
