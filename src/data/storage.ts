@@ -187,6 +187,64 @@ export async function renewStorageKeys(): Promise<void> {
   await queue;
   await forgetCiphers();
   await Promise.all(SEALED_KEYS.map((key) => AsyncStorage.removeItem(key + UNREADABLE_SUFFIX).catch(() => undefined)));
+  await removeAllShelves();
+}
+
+// ---------------------------------------------------------------------------
+// Données d'un compte déconnecté, mises à l'abri (`src/services/accountShelf.ts`)
+// ---------------------------------------------------------------------------
+
+const SHELF_PREFIX = 'escale.shelf.v1.';
+
+/** Range un texte, chiffré, et le relit : `false` s'il n'est pas bien écrit (plus de place, pas de coffre). */
+export async function writeShelf(id: string, value: string): Promise<boolean> {
+  const key = SHELF_PREFIX + id;
+  try {
+    const found = await loadCipher('data', true);
+    // Le coffre n'a pas répondu : on ne range rien en clair. Pas de coffre du tout : comme le reste des données.
+    if (found.status === 'unavailable') return false;
+    await AsyncStorage.setItem(key, found.status === 'ready' ? await found.cipher.seal(value) : value);
+    if ((await readShelf(id)) === value) return true;
+  } catch (error) {
+    console.warn('[storage] mise à l’abri impossible', error instanceof Error ? error.message : '');
+  }
+  await AsyncStorage.removeItem(key).catch(() => undefined);
+  return false;
+}
+
+/** `null` : rien de rangé, ou plus lisible (clé perdue). Lève `StorageLockedError` si le coffre ne répond pas. */
+export async function readShelf(id: string): Promise<string | null> {
+  const raw = await AsyncStorage.getItem(SHELF_PREFIX + id);
+  if (raw === null || !isSealed(raw)) return raw;
+  const found = await loadCipher('data', false);
+  if (found.status === 'unavailable') throw new StorageLockedError();
+  if (found.status !== 'ready') return null;
+  try {
+    return await found.cipher.open(raw);
+  } catch (error) {
+    console.warn('[storage] données à l’abri illisibles avec cette clé', error instanceof Error ? error.message : '');
+    return null;
+  }
+}
+
+export async function removeShelf(id: string): Promise<void> {
+  await AsyncStorage.removeItem(SHELF_PREFIX + id);
+}
+
+/** Vrai si les données d'un compte déconnecté sont rangées sur cet appareil. */
+export async function hasShelves(): Promise<boolean> {
+  return (await AsyncStorage.getAllKeys()).some((key) => key.startsWith(SHELF_PREFIX));
+}
+
+async function removeAllShelves(): Promise<void> {
+  const keys = await AsyncStorage.getAllKeys().catch(() => [] as readonly string[]);
+  await Promise.all(keys.filter((key) => key.startsWith(SHELF_PREFIX)).map((key) => AsyncStorage.removeItem(key).catch(() => undefined)));
+}
+
+/** Vrai si ce qui est enregistré est bien la dernière valeur de cette clé (relue et déchiffrée). */
+export async function isStored(key: string, expected: string): Promise<boolean> {
+  await flush();
+  return (await readStored(key).catch(() => null)) === expected;
 }
 
 AppState.addEventListener('change', (state) => {

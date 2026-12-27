@@ -8,7 +8,7 @@ import { loginCodeTimeLeft } from '@/domain/loginCode';
 import { errorMessage } from '@/features/common/errorMessage';
 import { confirmHidden } from '@/features/position/confirmHidden';
 import { t } from '@/i18n';
-import { deleteAccount, isAccountAvailable, sendLoginCode, signOut, verifyLoginCode } from '@/services/account';
+import { deleteAccount, hideAccountData, isAccountAvailable, sendLoginCode, signOut, verifyLoginCode } from '@/services/account';
 import { syncNow } from '@/services/sync/engine';
 import {
   a11yState,
@@ -51,10 +51,17 @@ export function AccountScreen() {
   );
 }
 
+/** Ce qu'on dit après la déconnexion : caché, ou encore visible faute de place. */
+function leftToast(hidden: boolean): Parameters<ReturnType<typeof useToast>['show']> {
+  return hidden ? [t('account.signedOutToast'), { tone: 'success' }] : [t('account.stillVisible'), { tone: 'danger' }];
+}
+
 function SignIn() {
   const { spacing } = useTheme();
   const toast = useToast();
   const deviceUserId = useSession((state) => state.deviceUserId);
+  // Déconnecté sans l'avoir demandé (session expirée) ou avec une ancienne version : ses voyages se voient encore.
+  const stillHere = useSyncState((state) => state.linkedUserId !== null && state.linkedUserId === deviceUserId);
   const { link } = useLocalSearchParams<{ link?: string }>();
   const linkProblems: Record<string, string> = {
     expired: t('account.linkExpired'),
@@ -108,6 +115,16 @@ function SignIn() {
     }
   };
 
+  const hide = async () => {
+    const ok = await confirm({
+      title: t('account.hideTitle'),
+      message: t('account.signOutConfirmMessage'),
+      confirmLabel: t('account.hideConfirm'),
+      destructive: true,
+    });
+    if (ok) toast.show(...leftToast(await hideAccountData()));
+  };
+
   if (!deviceUserId) return null;
 
   return (
@@ -155,6 +172,7 @@ function SignIn() {
             fullWidth
             testID="account-send-code"
           />
+          {stillHere ? <Button title={t('account.hide')} variant="ghost" onPress={() => void hide()} testID="account-hide" /> : null}
         </>
       ) : (
         <>
@@ -215,7 +233,8 @@ function SignedIn({ email }: { email: string }) {
       confirmLabel: t('account.signOut'),
       destructive: true,
     });
-    if (ok && (await confirmHidden())) await signOut();
+    if (!ok || !(await confirmHidden())) return;
+    toast.show(...leftToast(await signOut()));
   };
 
   // Suppression du compte (exigée par Apple) : deux confirmations, car c'est définitif.

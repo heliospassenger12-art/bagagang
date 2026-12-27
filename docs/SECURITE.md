@@ -129,6 +129,11 @@ Corrigé à la suite de cette relecture :
 Un lecteur indépendant a attaqué la fonction, avec de faux serveurs et une copie locale de la base. Aucune position donnée
 à quelqu'un de non choisi. Corrigé à la suite :
 
+- **Se déconnecter = redevenir un visiteur** : prénom, voyages, papiers et clés quittent l'écran. Ils sont mis à l'abri,
+  chiffrés, sur l'appareil (`src/services/accountShelf.ts`) et reviennent à la reconnexion au même compte, sur CET
+  appareil. Un autre compte peut se connecter entre-temps sans rien voir. Limite : ce n'est pas un effacement ; avant de
+  donner ou de vendre l'appareil, « Réinitialiser l'application ». Une session fermée à distance ou expirée ne cache rien
+  toute seule (bouton « Cacher mes voyages de cet appareil » dans « Mon compte »).
 - Se déconnecter arrête tous mes partages, même commencés sur un autre appareil ; sans réseau, l'app le dit avant.
 - Bloquer, arrêter ou se déconnecter PENDANT qu'un partage part : il ne commence pas.
 - L'âge affiché compte aussi l'âge qu'avait la position en partant.

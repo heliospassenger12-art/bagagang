@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { useCurrentUser } from '@/data/hooks';
 import { fullNameOf } from '@/domain/profile';
 import { session, useSession, type ThemePreference } from '@/data/session';
+import { hasShelves } from '@/data/storage';
 import { useSyncState } from '@/data/syncState';
 import { MyPaypalRow } from '@/features/payments';
 import { AccountRow } from '@/features/account/AccountRow';
@@ -75,9 +76,10 @@ export function SettingsScreen() {
   };
 
   const reset = async () => {
+    const shelved = await hasShelves().catch(() => false);
     const confirmed = await confirm({
       title: t('settings.data.resetConfirmTitle'),
-      message: [t('settings.data.resetConfirmMessage'), codeToNote ? t('settings.data.resetKeepCode') : null].filter(Boolean).join('\n\n'),
+      message: [t('settings.data.resetConfirmMessage'), codeToNote ? t('settings.data.resetKeepCode') : null, shelved ? t('settings.data.resetShelved') : null].filter(Boolean).join('\n\n'),
       confirmLabel: t('settings.data.resetConfirm'),
       destructive: true,
     });

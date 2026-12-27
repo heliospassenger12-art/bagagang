@@ -983,6 +983,21 @@ export function stopSync(): void {
   timer = null;
 }
 
+/** Arrête la synchro et attend la fin du passage en cours. `false` s'il ne finit pas à temps. */
+export async function quietSync(timeoutMs = 12_000): Promise<boolean> {
+  stopSync();
+  if (!running) return true;
+  let late: ReturnType<typeof setTimeout> | undefined;
+  const ended = await Promise.race([
+    running.then(() => true, () => true),
+    new Promise<boolean>((resolve) => {
+      late = setTimeout(() => resolve(false), timeoutMs);
+    }),
+  ]);
+  clearTimeout(late);
+  return ended;
+}
+
 /** Tests : attend la fin de la synchro en cours et annule les envois programmés. */
 export async function settleForTests(): Promise<void> {
   failedDownloads.clear();

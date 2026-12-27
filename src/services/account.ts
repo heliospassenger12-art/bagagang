@@ -10,7 +10,7 @@
  */
 import { Platform } from 'react-native';
 
-import { db, useDbStore } from '@/data/db';
+import { db } from '@/data/db';
 import { session } from '@/data/session';
 import { flushStorage } from '@/data/storage';
 import { NO_KEYS, syncState } from '@/data/syncState';
@@ -19,10 +19,11 @@ import { replaceIdEverywhere } from '@/domain/sync';
 import type { AccountDevice } from '@/domain/devices';
 import type { ID } from '@/domain/types';
 
+import { pickTables, shelveAccount, unshelveAccount } from './accountShelf';
 import { ServiceError } from './errors';
 import { hideMyPosition, stopElsewhere } from './livePositions';
 import { isBackendConfigured, supabaseClient } from './sync/client';
-import { currentRemote, noteChange, startSync, stopSync } from './sync/engine';
+import { currentRemote, noteChange, quietSync, startSync, stopSync } from './sync/engine';
 import { clearPendingLink, linkRedirectUrl, pendingLink } from './sync/linkSignIn';
 import { RemoteFailure } from './sync/remote';
 
@@ -195,6 +196,7 @@ export async function verifyLoginCode(email: string, code: string): Promise<ID> 
 /**
  * Relie ce téléphone au compte `userId` (partie locale, testée sans réseau).
  * - Refuse un AUTRE compte que celui déjà relié une fois (ses voyages en ligne sont sur le téléphone).
+ * - Ce compte s'était déconnecté ici : ses données, mises à l'abri, reviennent (`accountShelf.ts`).
  * - L'identifiant local de la personne devient `userId` dans toutes les données.
  * - La fiche de la personne (et sa fiche privée) part au serveur, puis la synchro démarre.
  */
@@ -204,8 +206,18 @@ export async function linkAccount(userId: ID, email: string): Promise<void> {
   const deviceUserId = session.get().deviceUserId;
   if (!deviceUserId || !db.get('users', deviceUserId)) throw new ServiceError('not-found', 'device user');
 
-  if (deviceUserId !== userId) {
-    stopSync();
+  stopSync();
+  let back: boolean;
+  try {
+    back = await unshelveAccount(userId, email);
+  } catch (error) {
+    // Rangé mais illisible pour l'instant (coffre muet) : on ne relie rien, il faudra réessayer.
+    startSync();
+    throw new ServiceError('network', error instanceof Error ? error.message : 'shelf');
+  }
+  if (back) {
+    // Tout est revenu.
+  } else if (deviceUserId !== userId) {
     db.replaceAll(replaceIdEverywhere(pickTables(), deviceUserId, userId));
     session.set({ deviceUserId: userId, currentUserId: userId });
   } else {
@@ -221,22 +233,13 @@ export async function linkAccount(userId: ID, email: string): Promise<void> {
   });
 }
 
-/** Les tables seules (sans les fonctions du magasin). */
-function pickTables() {
-  const state = useDbStore.getState();
-  const tables = {} as ReturnType<typeof useDbStore.getState>;
-  db.tableNames().forEach((name) => {
-    (tables as Record<string, unknown>)[name] = state[name];
-  });
-  return tables;
-}
-
 /**
- * Se déconnecter : les données restent sur le téléphone, la synchro s'arrête. Le serveur ferme la
- * session sur TOUS les appareils ; s'il ne répond pas (pas de réseau), la session de CET appareil
- * est quand même effacée (sinon elle resterait utilisable par qui trouverait le téléphone).
+ * Se déconnecter = redevenir un visiteur : les données de la personne sont mises à l'abri (`accountShelf.ts`) et l'app
+ * repart de zéro. Le serveur ferme la session sur TOUS les appareils ; s'il ne répond pas (pas de réseau), la session de
+ * CET appareil est quand même effacée (sinon elle resterait utilisable par qui trouverait le téléphone).
+ * `false` : déconnecté, mais les voyages se voient encore (pas la place de les mettre à l'abri).
  */
-export async function signOut(): Promise<void> {
+export async function signOut(): Promise<boolean> {
   await hideMyPosition();
   const client = supabaseClient();
   if (client) {
@@ -250,8 +253,14 @@ export async function signOut(): Promise<void> {
     if (!closed) await dropLocalSession();
   }
   syncState.set({ accountUserId: null, accountEmail: null, pendingLogin: null, positionShares: {}, status: 'off' });
-  stopSync();
+  return hideAccountData();
+}
+
+/** Déjà déconnecté, voyages encore affichés (session expirée, ancienne version) : les met à l'abri. */
+export async function hideAccountData(): Promise<boolean> {
+  const hidden = (await quietSync()) && (await shelveAccount());
   startSync();
+  return hidden;
 }
 
 /**

@@ -33,7 +33,13 @@ export const account = {
   deleteConfirmMessage:
     'Définitif. Vos photos, éléments privés et coordonnées sont effacés. Les dépenses et listes communes restent au groupe. Vos voyages restent sur ce téléphone.',
   deleted: 'Compte supprimé.',
-  signOutConfirmMessage: 'Vos voyages restent sur ce téléphone. Ils ne se mettront plus à jour.',
+  signOutConfirmMessage:
+    'Vos voyages et votre prénom disparaissent de l’écran. Ils reviennent quand vous vous reconnectez ici avec la même adresse.',
+  signedOutToast: 'Vous êtes en visiteur',
+  stillVisible: 'Vos voyages n’ont pas pu être cachés : l’appareil manque de place',
+  hide: 'Cacher mes voyages de cet appareil',
+  hideTitle: 'Passer en visiteur ?',
+  hideConfirm: 'Cacher',
   syncNow: 'Synchroniser',
   status: {
     idle: 'À jour',
@@ -51,7 +57,7 @@ export const account = {
     code: 'Code incorrect ou expiré.',
     notSent: 'L’e-mail n’a pas pu partir. Le problème vient de BagaGang, pas de votre adresse. Réessayez plus tard.',
     serverDown: 'Le problème vient de BagaGang. Réessayez dans quelques minutes.',
-    otherAccount: 'Ce téléphone est déjà relié à un autre compte. Réinitialisez l’app pour changer.',
+    otherAccount: 'Cet appareil est relié à un autre compte. Cachez d’abord ses voyages, avec le bouton du bas.',
     tooMany: 'Trop d’essais. Réessayez dans quelques minutes.',
   },
 
