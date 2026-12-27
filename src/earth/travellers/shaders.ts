@@ -29,8 +29,10 @@ out vec3 v_eye;
 out float v_alpha;
 out float v_back;
 out vec4 v_tint;
+out vec3 v_place;
 void main() {
   vec3 p = a_place * u_reach;
+  v_place = p;
   v_normal = a_normal;
   v_paint = a_paint;
   v_open = a_open;
@@ -51,9 +53,13 @@ in vec3 v_sun;
 in vec3 v_eye;
 in float v_alpha;
 in float v_back;
-/** Couleur de la carrosserie, et sa force (0 : celle du modèle). */
+/** Couleur de la carrosserie, et sa force (0 : celle du modèle ; −1 : pareil, sans notre nom). */
 in vec4 v_tint;
+in vec3 v_place;
 uniform sampler2D u_image;
+/** « BagaGang » sur chaque flanc, dans le bon sens (cinema/nameplate.ts) : milieu, largeur, hauteur ; largeur nulle : rien. */
+uniform sampler2D u_plate;
+uniform vec4 u_plateAt;
 uniform vec3 u_sun;
 uniform vec3 u_sky;
 uniform vec3 u_ground;
@@ -72,7 +78,15 @@ void main() {
   // En couleur, le blanc prend la teinte et la bande devient blanche.
   float white = smoothstep(0.62, 0.86, min(paint.r, min(paint.g, paint.b)));
   float stripe = smoothstep(0.30, 0.50, paint.r - paint.b) * (1.0 - lamp) * (1.0 - tail);
-  paint = mix(paint, mix(mix(paint, vec3(0.98), stripe), v_tint.rgb, white), v_tint.a);
+  paint = mix(paint, mix(mix(paint, vec3(0.98), stripe), v_tint.rgb, white), max(v_tint.a, 0.0));
+  vec2 spot = vec2((v_place.x - u_plateAt.x) * sign(v_normal.y), u_plateAt.y - v_place.z) / max(u_plateAt.zw, vec2(0.001)) + 0.5;
+  vec4 ink = texture(u_plate, spot);
+  // Pas sur le bout des ailes, à la même hauteur mais loin du flanc.
+  if (u_plateAt.z > 0.0 && v_tint.a == 0.0 && abs(v_place.y) < 0.32 && all(greaterThan(spot, vec2(0.0))) && all(lessThan(spot, vec2(1.0)))) {
+    float name = ink.a * smoothstep(0.12, 0.3, abs(v_normal.y)) * (1.0 - max(lamp, tail));
+    paint = mix(paint, ink.rgb / max(ink.a, 0.01), name);
+    glass *= 1.0 - name;
+  }
   vec3 base = pow(paint, vec3(2.2));
   vec3 n = normalize(v_normal);
   vec3 eye = normalize(v_eye);

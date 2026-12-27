@@ -33,15 +33,15 @@ Puis relancer l'app et REGARDER le véhicule de jour, de nuit et de tout près.
 
 ## « BagaGang » sur les flancs
 
-Le nom n'est PAS dans les modèles : la vue « À bord » (`src/earth/cinema/`) l'écrit elle-même, des deux côtés, toujours dans le bon
-sens. Tout est dans `src/earth/cinema/nameplate.ts` :
+Le nom n'est PAS dans les modèles : la vue « À bord » (`src/earth/cinema/`), la carte et les portraits l'écrivent eux-mêmes, des deux
+côtés, toujours dans le bon sens. Jamais sur le radar : ce sont les vrais trains et avions de compagnies. Tout est dans `src/earth/cinema/nameplate.ts` :
 
 - **changer la police** : poser le fichier dans `public/earth/fonts/`, puis corriger `FONT` (fichier et graisse) ;
 - **changer la place, la taille ou la finition** (`light` : lettres pour fond clair ; `dark` : pour fond Lagon ; `sticker` : bordées de clair) : `PLATES`, une
   ligne par véhicule (avant, hauteur, largeur, hauteur de la plaque ; la longueur du véhicule vaut 1).
 
 Les couleurs des lettres viennent de `src/ui/brand.ts`. Ensuite : `npm run earth`, regarder les deux flancs de chaque véhicule,
-committer `public/earth/` et `assets/earth/`. Aucun modèle à refaire.
+puis `node portraits.cjs`, et committer `public/earth/`, `assets/earth/` et `assets/images/vehicles/`. Aucun modèle à refaire.
 
 ## Règles
 

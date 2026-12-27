@@ -15,7 +15,7 @@ const { tmpdir } = require('node:os');
 
 const root = join(__dirname, '../..');
 const esbuild = require(join(root, 'node_modules/esbuild'));
-const TYPES = { '.webp': 'image/webp', '.bin': 'application/octet-stream' };
+const TYPES = { '.webp': 'image/webp', '.bin': 'application/octet-stream', '.ttf': 'font/ttf' };
 
 /** Vu de quel côté (avant, droite, haut), quelle largeur du dessin il occupe, et de combien il se cabre. */
 const VIEWS = {
@@ -36,6 +36,8 @@ import { LAMPS, TRAIN } from '@/earth/travellers/lamps';
 import { CLEAR, sceneLight } from '@/earth/travellers/light';
 import { RIDE_FRAGMENT, RIDE_VERTEX } from '@/earth/travellers/shaders';
 import { rideLights } from '@/ui/earthColors';
+import { makePlate, PLATES } from '@/earth/cinema/nameplate';
+import { brand } from '@/ui/brand';
 const [W, H, S, FLOOR, TOP] = ${JSON.stringify([W, H, SCALE, FLOOR, TOP])};
 const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k);
 const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
@@ -91,10 +93,13 @@ window.portrait = async (kind, view, night) => {
   const at = (name) => gl.getUniformLocation(program, name);
   gl.uniform1i(at('u_image'), 0); gl.uniform4f(at('u_shadow'), 0, 0, 0, 0); gl.uniform1f(at('u_reach'), model.reach);
   gl.uniform3fv(at('u_sun'), light.sun); gl.uniform3fv(at('u_sky'), light.sky); gl.uniform3fv(at('u_ground'), light.ground); gl.uniform2f(at('u_lit'), light.lit, light.lit);
+  const plate = await makePlate(gl, PLATES[kind].finish, brand.name, location.origin, '');
+  gl.uniform4fv(at('u_plateAt'), PLATES[kind].at); gl.uniform1i(at('u_plate'), 1);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, plate.texture);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, model.image); gl.bindVertexArray(model.vao);
   for (const car of cars) {
     const into = (v) => [dot(v, axes.f), dot(v, axes.r), dot(v, axes.u)];
-    const stamp = new Float32Array([...clip(axes.f, 0), ...clip(axes.r, 0), ...clip(axes.u, 0), ...clip([0, -car.back, 0], 1), ...into(lamp), 0, ...into(eye), 1]);
+    const stamp = new Float32Array([...clip(axes.f, 0), ...clip(axes.r, 0), ...clip(axes.u, 0), ...clip([0, -car.back, 0], 1), ...into(lamp), 0, ...into(eye), 1, 0, 0, 0, 0]);
     if (stamp.length !== STAMP) throw new Error('format');
     gl.bindBuffer(gl.ARRAY_BUFFER, stamps); gl.bufferData(gl.ARRAY_BUFFER, stamp, gl.DYNAMIC_DRAW);
     const [first, count] = model.parts[car.part].fine;

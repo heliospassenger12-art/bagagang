@@ -109,7 +109,8 @@ void main() {
   lamp *= u_top.y * u_headed;
   vec3 base = pow(paint, vec3(2.2));
   float name = 0.0, spot = 0.0;
-  if (u_plateAt.z > 0.0 && abs(v_flank) > 0.12) {
+  // Pas sur le bout des ailes, à la même hauteur mais loin du flanc.
+  if (u_plateAt.z > 0.0 && abs(v_flank) > 0.12 && abs(v_place.y) < 0.32) {
     // Lu dans le bon sens des deux côtés : à droite l'avant est à droite du mot, à gauche il est à sa gauche.
     vec2 at = vec2((v_place.x - u_plateAt.x) / u_plateAt.z * sign(v_flank), -(v_place.z - u_plateAt.y) / u_plateAt.w) + 0.5;
     // La nuit, une petite lampe éclaire le nom, comme sur les vrais avions.

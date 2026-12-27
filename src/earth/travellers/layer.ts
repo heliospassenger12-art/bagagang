@@ -1,8 +1,11 @@
 /** Les voyageurs en route : leur véhicule, leur chemin, et pour celui que l'on raconte le ciel et la météo autour de lui. */
 import type { CustomLayerInterface, CustomRenderMethodInput, Map as MapLibreMap } from 'maplibre-gl';
 
+import { brand } from '@/ui/brand';
 import { rideLights, roughSky } from '@/ui/earthColors';
 
+import type { Picture } from '../cinema/gfx';
+import { makePlate, PLATES } from '../cinema/nameplate';
 import { rgb } from '../city/palette';
 import { clamp01, locator, makeProgram, smooth } from '../gl';
 import type { EarthTheme } from '../protocol';
@@ -70,6 +73,8 @@ export class TravellerLayer implements CustomLayerInterface {
   private buffers: { corners: WebGLBuffer; stamps: WebGLBuffer; sprites: WebGLBuffer; ribbons: WebGLBuffer } | null = null;
   private puffs: WebGLTexture | null = null;
   private readonly models = new Map<VehicleKind, VehicleModel | null>();
+  /** Notre nom, à écrire sur les flancs. */
+  private readonly plates = new Map<VehicleKind, Picture>();
   private readonly space = new Space();
   private readonly sprites = new Pile(SPRITE);
   private readonly ribbons = new Pile(RIBBON);
@@ -135,10 +140,12 @@ export class TravellerLayer implements CustomLayerInterface {
       for (const vao of Object.values(this.vaos ?? {})) gl.deleteVertexArray(vao);
       for (const buffer of Object.values(this.buffers ?? {})) gl.deleteBuffer(buffer);
       for (const model of this.models.values()) if (model) gl.deleteTexture(model.image);
+      for (const { texture } of this.plates.values()) gl.deleteTexture(texture);
       if (this.puffs) gl.deleteTexture(this.puffs);
     }
     this.programs = this.vaos = this.buffers = this.puffs = this.gl = this.map = null;
     this.models.clear();
+    this.plates.clear();
   }
 
   /** Va chercher un modèle la première fois qu'on en a besoin ; perdu en route, on le redemandera. */
@@ -153,10 +160,19 @@ export class TravellerLayer implements CustomLayerInterface {
         if (this.gl !== gl || !model) return;
         this.models.set(kind, model);
         this.map?.triggerRepaint();
+        void this.paintName(gl, kind);
       },
       () => window.setTimeout(() => this.models.delete(kind), 6000),
     );
     return null;
+  }
+
+  private async paintName(gl: WebGL2RenderingContext, kind: VehicleKind) {
+    if (this.plates.has(kind)) return;
+    const plate = await makePlate(gl, PLATES[kind].finish, brand.name, this.assets, this.version);
+    if (!plate || this.gl !== gl) return;
+    this.plates.set(kind, plate);
+    this.map?.triggerRepaint();
   }
 
   private loadPuffs() {
@@ -531,6 +547,11 @@ export class TravellerLayer implements CustomLayerInterface {
       if (!model) continue;
       const { at } = this.programs!.ride;
       gl.uniform1f(at('u_reach'), model.reach);
+      const plate = this.plates.get(kind);
+      gl.uniform4fv(at('u_plateAt'), plate ? PLATES[kind].at : [0, 0, 0, 0]);
+      gl.uniform1i(at('u_plate'), 1);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, plate?.texture ?? null);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, model.image);
       gl.bindVertexArray(model.vao);
@@ -580,7 +601,8 @@ export class TravellerLayer implements CustomLayerInterface {
       this.stamps.push(...column(base, ahead, size), ...column(base, right, wide), ...column(base, up, wide), ...base.axes.subarray(12, 16));
       this.stamps.push(dot(toLamp, ahead), dot(toLamp, right), dot(toLamp, up), back ? 1 : 0);
       this.stamps.push(dot(base.eye, ahead), dot(base.eye, right), dot(base.eye, up), ride.alpha * base.front);
-      this.stamps.push(...(ride.paint ?? UNPAINTED), ride.paint ? 1 : 0);
+      // Sur le radar, ce sont les vrais trains et avions de compagnies : jamais notre nom dessus.
+      this.stamps.push(...(ride.paint ?? UNPAINTED), ride.paint ? 1 : ride.traveller.small ? -1 : 0);
     });
   }
 

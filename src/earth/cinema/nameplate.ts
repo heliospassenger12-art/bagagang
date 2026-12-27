@@ -20,7 +20,7 @@ export interface Plate {
 }
 
 export const PLATES: Record<VehicleKind, Plate> = {
-  plane: { finish: 'light', at: [0.06, 0.05, 0.25, 0.0625] },
+  plane: { finish: 'light', at: [0.06, 0.046, 0.25, 0.0625] },
   train: { finish: 'sticker', at: [0.03, 0.078, 0.28, 0.07] },
   coach: { finish: 'dark', at: [0.012, 0.122, 0.3, 0.075] },
   car: { finish: 'sticker', at: [-0.01, 0.265, 0.4, 0.1] },
