@@ -251,7 +251,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   moins de 150 m dont le nom de fichier contient le nom du lieu ; relu à la main) : ne jamais l'éditer à la main.
   Lieux OpenStreetMap : photo seulement par leurs étiquettes `wikimedia_commons` / `image` (fichier Commons) ou
   `wikidata`, jamais deviner par le nom. Sans photo sûre :
-  l'icône reste. Restaurant, café ou bar sans photo de lui : ILLUSTRATION de ce qu'on y sert (`illustration`,
+  le dessin BagaGang de son genre (27/12, demande du propriétaire : `docs/activites/`, `src/data/kindArt.ts` GÉNÉRÉ par `installer.py`,
+  `src/domain/kindDrawing.ts`, `kindDrawing()`), toujours marqué « Illustration » ; l'icône seulement si aucun dessin ne dirait juste.
+  Restaurant, café ou bar du catalogue sans photo de lui : ILLUSTRATION de ce qu'on y sert (`illustration`,
   `DISHES`/`ILLUSTRATED` de `gen.py`, chaque photo regardée), toujours marquée « Illustration » sur la vignette et
   « ce n'est pas une photo du lieu » sur la fiche ; jamais pour un monument ou un marché. Demande réseau (liste `NETWORK_NEEDS`), mémorisée sur le téléphone ; adresses réécrites vers
   `upload.wikimedia.org`. Jamais de photo Google (payant, compte requis).
@@ -690,8 +692,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   se servir de la clé (pas la lire) ; l'app native n'a été vérifiée que par tests simulés.
   Code d'ouverture du SITE : `services/webLock.ts` + `WebLockGate` (dans un `Modal`, au-dessus des feuilles), réglé par `WebLockSetting`.
 - **Site installable** (27/12) : icône sur l'écran d'accueil et plein écran. `scripts/web-app.mjs` (après `web-security.mjs`) ajoute les balises ;
-  fiche, icônes et `plein-ecran.js` dans `public/app/` ; chemins relatifs (même fiche sous `/bagagang` et sur bagagang.com). Pas de « service
-  worker » (il garderait une vieille version). La barre du haut suit l'écran : `useBarColor` (`src/ui/barColor.ts`), à poser sur tout écran dont le haut
+  fiche, icônes et `plein-ecran.js` dans `public/app/` ; chemins relatifs (même fiche sous `/bagagang` et sur bagagang.com). La barre du haut suit l'écran : `useBarColor` (`src/ui/barColor.ts`), à poser sur tout écran dont le haut
   a sa couleur. Mode d'emploi : `InstallRow` (accueil, navigateur d'un téléphone seulement ; `services/webApp.ts`). Sur iPhone, l'appli installée a son PROPRE
   stockage : elle démarre de zéro, et un lien (e-mail, invitation) s'ouvre dans Safari, pas dans elle. D'où le CODE dans l'e-mail
   (`supabase/emails/connexion.html`, à poser en ligne avec l'accord du propriétaire) et le lien d'invitation à coller dans « Rejoindre un voyage ».

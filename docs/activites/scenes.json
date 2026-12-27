@@ -38,7 +38,7 @@
     "opera": "a grand opera house interior with golden balconies and a chandelier, a singer in a flowing teal gown on stage, an orchestra pit",
     "golf": "a rolling green golf course by the sea with a plain coral pennant on the green, a golf bag, sand bunkers and pine trees, a small golfer swinging",
     "spa": "a serene spa and hammam, an arched tiled pool with steam, stacked warm stones, rolled towels, candles and orchids, no people",
-    "themedShop": "a wonderful toy and collectibles shop, shelves packed with original plush creatures, robots, board games and spinning globes, warm light, no people",
+    "themedShop": "inside a cosy toy and collectibles shop, wooden shelves filled with plush animals, little robots, wooden trains and building blocks, a smiling traveler hugging a plush bear, no boxes and no labels anywhere",
     "gym": "a bright gym, dumbbells, a kettlebell, a yoga mat and a stationary bike in front of a big window, a person in sportswear stretching",
     "iceRink": "an indoor ice rink with soft lights, skaters gliding with scarves flying, a pair of ice skates in the foreground",
     "skiShop": "a ski rental shop in a wooden chalet, colorful skis and snowboards lined up on racks, boots and helmets on shelves, no people",
@@ -53,7 +53,7 @@
     "zipLine": "a person in helmet and harness flying along a zip line above a deep green forested valley, a river far below",
     "paragliding": "a coral and yellow paraglider wing with two small passengers floating above mountains and a turquoise lake",
     "skydiving": "two skydivers in free fall with arms wide open above clouds and patchwork fields, a small plane in the distance",
-    "bungee": "a person with harness and elastic cord leaping from a high bridge over a deep canyon with a turquoise river, arms spread, joyful",
+    "bungee": "a laughing traveler hanging upside down in mid-air under a high bridge, arms wide open, a thick elastic cord firmly tied to both ankles and rising in one straight line up to the bridge, deep canyon with a turquoise river below",
     "viaFerrata": "a climber with helmet and harness clipped to a steel cable, on iron rungs on a cliff, a suspended footbridge, valley far below",
     "adventurePark": "a treetop adventure park, rope bridges, nets and wooden platforms between tall trees, a child and an adult with helmets and harnesses crossing",
     "karting": "two go-karts racing around a bend on a track with coral and cream kerbs, tyre barriers, helmets, motion lines",
@@ -63,6 +63,13 @@
     "stadium": "a big football stadium seen from the stands at dusk, bright floodlights, a green pitch, a crowd waving plain coral and teal scarves",
     "guide": "a friendly local guide with a hat and a small plain coral pennant showing the way to three travelers with backpacks, an unfolded map, old town behind",
     "travelAgency": "a cosy travel agency desk with a globe, an unfolded map, a model plane and plain postcards of landscapes, an adviser and two travelers seen from behind",
-    "iceFishing": "a person warmly dressed sitting on a small stool ice fishing at a hole on a frozen lake, a wooden hut, snowy forest, northern lights"
+    "iceFishing": "a person warmly dressed sitting on a small stool ice fishing at a hole on a frozen lake, a wooden hut, snowy forest, northern lights",
+    "escapeGame-2": "an escape game styled like an old ship captain's cabin, a traveler turning the big wheel of a round vault door while a friend holds up a glowing lantern, brass pipes, portholes and ropes on the walls",
+    "escapeGame-3": "an escape game styled like a secret laboratory library, tall bookshelves with one shelf swinging open as a secret door letting golden light in, colorful bubbling flasks on a table, two amazed travelers stepping toward the passage",
+    "pizzeria-2": "two travelers sharing a big pizza with stretching melted cheese at a small red checkered table on an Italian style terrace, lemon tree and warm evening light",
+    "climbing-2": "an indoor bouldering hall with big tilted walls covered in round colorful holds, a traveler hanging from a hold above thick teal mats, a friend sitting on the mat cheering",
+    "spa-2": "a wooden sauna and an outdoor steaming hot bath with two relaxed travelers in the water up to the shoulders, only heads visible, towels folded on their heads, bamboo and lanterns around, evening sky",
+    "gym-2": "a bright boxing and fitness hall, a traveler with coral boxing gloves hitting a big teal punching bag, jumping ropes and weights behind, large windows",
+    "cinema-2": "seen from the front, four friends sitting in red cinema seats laughing and sharing popcorn and drinks, beam of light from the projector above their heads in the dark room"
   }
 }

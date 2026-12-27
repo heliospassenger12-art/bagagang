@@ -25,6 +25,7 @@ import { Button, Card, EmptyState, Icon, InfoButton, PressableScale, RemoteImage
 import { durationLabel, joinNames, kindLabel, placePath, priceLabel, programPath, themeLabel, themesPath } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { EventTastesCard } from './EventTastesCard';
+import { kindDrawing } from './kindArt';
 import { PlainCard } from './PlainCard';
 import { useDiscoverData } from './useDiscoverData';
 import { usePlacePhoto } from './usePlacePhoto';
@@ -423,9 +424,9 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
             accessibilityIgnoresInvertColors
           />
         ) : (
-          <PlainCard key={place.id} kind={place.kind} />
+          <PlainCard key={place.id} place={place} />
         )}
-        {photo?.illustration ? (
+        {photo?.illustration || (!photo && kindDrawing(place)) ? (
           <View style={[styles.badge, { backgroundColor: colors.inverseSurface, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]}>
             <Text variant="caption" weight="semibold" style={{ color: colors.onInverseSurface }}>
               {t('discover.place.illustration')}

@@ -89,7 +89,7 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
         </View>
       ) : null}
       <View style={[styles.row, { gap: spacing.md }]}>
-        {bigPhoto ? null : <PlaceThumb place={place} size={56} />}
+        {bigPhoto ? null : <PlaceThumb place={place} size={compact ? 56 : 88} />}
         <View style={[styles.flex, { gap: 2 }]}>
           {eyebrow ? (
             <Text variant="caption" tone="accent" weight="semibold">

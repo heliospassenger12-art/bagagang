@@ -497,6 +497,7 @@ export const discover = {
     illustration: 'Illustration',
     illustrationOf: 'Illustration : {dish}',
     illustrationHint: 'Ce n’est pas une photo du lieu, mais de ce qu’on y sert.',
+    drawingHint: 'Un dessin de BagaGang, pas une photo du lieu.',
     illustrationA11y: 'Illustration : {dish}. Ce n’est pas une photo du lieu',
     unavailableTitle: 'Lieu introuvable',
     unavailableMessage: 'Ce lieu n’est plus dans la sélection. Revenez à « Explorer » pour en choisir un autre.',
