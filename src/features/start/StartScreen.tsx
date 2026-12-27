@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useRows } from '@/data/db';
 import { useCurrentUser } from '@/data/hooks';
 import { isUnnamed } from '@/domain/users';
+import { useUrgentNews } from '@/features/account/useUrgentNews';
 import { t } from '@/i18n';
 
 import { StartChoice } from './StartChoice';
@@ -19,6 +20,7 @@ export function StartScreen() {
   const focused = useIsFocused();
   const myId = me?.id ?? null;
   const hasTrips = useRows('trips', (trip) => !!myId && trip.memberIds.includes(myId), [myId]).length > 0;
+  const urgent = useUrgentNews();
   const goHome = () => router.dismissTo('/');
   const name = me && !isUnnamed(me) ? me.name : null;
   return (
@@ -30,6 +32,7 @@ export function StartScreen() {
         ways={hasTrips ? START_WAYS : FIRST_WAYS}
         greeting={name ? t('home.hello', { name }) : t('home.helloAnyone')}
         laterLabel={t('onboarding.home')}
+        laterAlert={urgent}
         onChoose={(way) => (way === 'future' ? goHome() : router.push(START_PATHS[way]))}
         onTutorial={hasTrips ? undefined : () => router.push('/tutorial')}
         onLater={goHome}

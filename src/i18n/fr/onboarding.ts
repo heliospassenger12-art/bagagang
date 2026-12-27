@@ -13,6 +13,7 @@ export const onboarding = {
   later: 'Plus tard',
   /** Le carrousel retrouvé depuis l'accueil. */
   home: 'Accueil',
+  homeAlert: 'Accueil, une alerte à voir',
   backA11y: 'Revenir au carrousel',
   ways: {
     organize: { title: 'Mon voyage de A\u00a0à\u00a0Z', hint: 'Trois questions, et c’est lancé' },

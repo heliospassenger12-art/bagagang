@@ -846,7 +846,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   « Découvrir l'app en 1 minute » (`/tutorial`, aussi dans « Mon compte »). Le carrousel se retrouve toujours (27/12, demande du
   propriétaire) : `/start` (`StartScreen`), par le chevron en haut de l'accueil et par « retour » depuis l'écran d'une pochette. Dès le
   premier voyage il a CINQ pochettes (`START_WAYS`) : « Mes futurs voyages » (= l'accueil) et « Mes anciens voyages » (`/past`,
-  `PastTripsScreen`, avec Souvenirs) en plus. L'accueil reste ÉPURÉ : ne pas y remettre ce qui a sa pochette. Une seule fois (`onboardingDone`). Prénom passé :
+  `PastTripsScreen`, avec Souvenirs) en plus. L'app S'OUVRE dessus à chaque lancement (`OpeningGate`, `opening.ts`), sauf lien vers un écran précis ou alerte à voir sur l'accueil
+  (`useUrgentNews` : code attendu, appareil inconnu, arrivée, voyages fermés ; pastille rouge sur « Accueil »). L'accueil reste ÉPURÉ : ne pas y remettre ce qui a sa pochette. Une seule fois (`onboardingDone`). Prénom passé :
   « Moi » (`UNNAMED`), redemandé avant d'inviter ou de rejoindre (`useNameGate`), et jamais envoyé par-dessus le prénom du
   compte. L'écran des choix (27/12, demande du propriétaire) = TROIS POCHETTES illustrées (coins ronds et cadre de la couleur du thème, jamais de bord dentelé), une par une en grand, sur un manège sans fin (`ring.ts` ; glisser, toucher une voisine, « Ouvrir ») ; dessin
   de la pochette `Pack.tsx`, images et couleurs `packLook.ts` (illustrations IA, consignes dans `docs/pochettes/`), jamais rien de

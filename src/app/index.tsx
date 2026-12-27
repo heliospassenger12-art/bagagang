@@ -1,2 +1,11 @@
-// Route « / » : la liste « Mes voyages ». L'écran vit dans src/features/home.
-export { HomeScreen as default } from '@/features/home/HomeScreen';
+import { HomeScreen } from '@/features/home/HomeScreen';
+import { OpeningGate } from '@/features/start/OpeningGate';
+
+/** Route « / » : l'accueil (« Mes futurs voyages »). À l'ouverture de l'app, le carrousel passe d'abord. */
+export default function HomeRoute() {
+  return (
+    <OpeningGate screen="home">
+      <HomeScreen />
+    </OpeningGate>
+  );
+}

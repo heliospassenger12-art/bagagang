@@ -9,7 +9,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { KineticTitle, PressableScale, Text, useSafeInsets, useBarColor, useTheme } from '@/ui';
+import { AlertDot, KineticTitle, PressableScale, Text, useSafeInsets, useBarColor, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
 
 import { FlyingPlane } from './FlyingPlane';
@@ -37,6 +37,8 @@ export interface StartChoiceProps {
   greeting: string;
   /** Le mot du bouton qui mène à l'accueil. */
   laterLabel: string;
+  /** Pastille rouge : l'accueil a une alerte à montrer. */
+  laterAlert?: boolean;
   onChoose: (way: StartWay) => void;
   /** Le tutoriel, proposé tant qu'on n'a pas de voyage (ensuite : « Mon compte »). */
   onTutorial?: () => void;
@@ -44,7 +46,7 @@ export interface StartChoiceProps {
   onLater: () => void;
 }
 
-export function StartChoice({ ways, greeting, laterLabel, onChoose, onTutorial, onLater }: StartChoiceProps) {
+export function StartChoice({ ways, greeting, laterLabel, laterAlert = false, onChoose, onTutorial, onLater }: StartChoiceProps) {
   const count = ways.length;
   const { spacing, radius } = useTheme();
   const insets = useSafeInsets();
@@ -149,10 +151,15 @@ export function StartChoice({ ways, greeting, laterLabel, onChoose, onTutorial, 
           <Text variant="callout" weight="medium" style={{ color: look.ink }}>
             {greeting}
           </Text>
-          <PressableScale onPress={onLater} accessibilityRole="button" style={styles.later} testID="onboarding-later">
+          <PressableScale
+            onPress={onLater}
+            accessibilityRole="button"
+            accessibilityLabel={laterAlert ? t('onboarding.homeAlert') : laterLabel}
+            style={styles.later} testID="onboarding-later">
             <Text variant="callout" weight="semibold" style={{ color: look.ink }}>
               {laterLabel}
             </Text>
+            {laterAlert ? <AlertDot borderColor={look.sky[0]} style={styles.alert} testID="start-alert" /> : null}
           </PressableScale>
         </View>
         <KineticTitle size={27} color={look.ink} align="center" delay={250}>
@@ -336,6 +343,7 @@ const styles = StyleSheet.create({
   // `clip` sur le site : `hidden` laisserait le navigateur faire glisser l'écran de côté vers une pochette voisine.
   screen: { flex: 1, overflow: Platform.select({ web: 'clip' as 'hidden', default: 'hidden' }), backgroundColor: brand.colors.nuit },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  alert: { position: 'absolute', right: -6, top: 6 },
   later: { minHeight: 44, minWidth: 44, justifyContent: 'center' },
   stage: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   plane: { position: 'absolute', left: 0, top: 0 },

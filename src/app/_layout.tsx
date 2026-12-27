@@ -1,4 +1,4 @@
-import { ThemeProvider } from 'expo-router';
+import { ThemeProvider, usePathname } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
@@ -16,6 +16,7 @@ import { useBackgroundTasks } from '@/features/common/useBackgroundTasks';
 import { PositionSender } from '@/features/position/usePositions';
 import { LaunchVideo } from '@/features/launch/LaunchVideo';
 import { shouldPlayLaunch } from '@/features/launch/shouldPlayLaunch';
+import { noteOpening } from '@/features/start/opening';
 import { StartVeil } from '@/features/start/StartVeil';
 import { AppThemeProvider, navigationTheme, ToastProvider, useTheme } from '@/ui';
 
@@ -38,6 +39,7 @@ function RootNavigator() {
   const hydrated = useStoresHydrated();
   // Données chiffrées que l'appareil ne rend pas encore : on le dit, on n'écrit rien par-dessus.
   const storageLocked = useStorageLocked();
+  const pathname = usePathname();
   const onboardingDone = useSession((state) => state.onboardingDone);
   // Petite animation BagaGang par-dessus l'app, au premier affichage seulement (moins de 2 s).
   const [launching, setLaunching] = useState(shouldPlayLaunch);
@@ -53,6 +55,9 @@ function RootNavigator() {
 
   // Avant la relecture, on ne sait pas encore si l'accueil a été fait : on n'affiche aucune route.
   if (!hydrated) return <View style={[styles.root, { backgroundColor: theme.colors.background }]} />;
+
+  // Avant le premier écran : lui saura s'il s'agit de l'ouverture de l'app.
+  noteOpening(pathname, onboardingDone);
 
   return (
     <ThemeProvider value={navigationTheme(theme)}>
