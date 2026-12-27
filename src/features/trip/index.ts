@@ -4,6 +4,7 @@
  *   import { CurrentUserChip } from '@/features/trip';
  */
 export { CurrentUserChip, type CurrentUserChipProps } from './CurrentUserChip';
+export { NotFoundScreen } from './NotFoundScreen';
 export { TripUnavailable, type TripUnavailableProps } from './TripUnavailable';
 export { ImportBookingCard, type ImportBookingCardProps } from './ImportBookingCard';
 export { ImportBookingSheet, type ImportBookingSheetProps } from './ImportBookingSheet';

@@ -452,7 +452,7 @@ export const discover = {
     sharedTitle: 'Ça tente aussi les autres',
     sharedWith: 'comme {names}',
     aroundLodging: 'Autour de votre logement',
-    aroundCenter: 'Autour du centre de {place} : logement pas encore placé',
+    aroundCenter: 'Autour du centre de {place}',
     changeThemes: 'Changer mes thèmes',
     distance: 'à {distance}',
     again: 'Encore des idées',

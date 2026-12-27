@@ -22,6 +22,11 @@ export const trip = {
     title: 'Bientôt disponible',
     message: 'Cette partie de l’app est en cours de construction.',
   },
+  notFound: {
+    title: 'Cette page n’existe pas',
+    message: 'Le lien est peut-être incomplet. Vos voyages sont toujours là.',
+    back: 'Mes voyages',
+  },
   unavailable: {
     title: 'Voyage introuvable',
     message: 'Ce voyage n’existe plus sur ce téléphone.',

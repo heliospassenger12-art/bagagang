@@ -22,9 +22,10 @@ import { haptics } from '@/services/haptics';
 import { knownPlacePhoto, loadPlacePhoto } from '@/services/placePhotos';
 import { Button, Card, EmptyState, Icon, InfoButton, PressableScale, RemoteImage, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
-import { durationLabel, joinNames, KIND_ICONS, kindLabel, placePath, priceLabel, programPath, themeLabel, themesPath } from './discoverDisplay';
+import { durationLabel, joinNames, kindLabel, placePath, priceLabel, programPath, themeLabel, themesPath } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { EventTastesCard } from './EventTastesCard';
+import { PlainCard } from './PlainCard';
 import { useDiscoverData } from './useDiscoverData';
 import { usePlacePhoto } from './usePlacePhoto';
 import { useSwipeCandidates } from './useSwipeCandidates';
@@ -418,9 +419,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
             accessibilityIgnoresInvertColors
           />
         ) : (
-          <View style={[StyleSheet.absoluteFill, styles.noPhoto]}>
-            <Icon name={KIND_ICONS[place.kind]} size={96} tone="tertiary" />
-          </View>
+          <PlainCard key={place.id} kind={place.kind} />
         )}
         {photo?.illustration ? (
           <View style={[styles.badge, { backgroundColor: colors.inverseSurface, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]}>
@@ -528,7 +527,6 @@ const styles = StyleSheet.create({
   between: { justifyContent: 'space-between' },
   card: { flex: 1, overflow: 'hidden' },
   caption: { position: 'absolute', left: 0, right: 0, bottom: 0 },
-  noPhoto: { alignItems: 'center', justifyContent: 'center', paddingBottom: 120 },
   details: { minHeight: 44 },
   badge: { position: 'absolute', top: 8, left: 8, paddingVertical: 3, opacity: 0.9 },
   stamp: { position: 'absolute', top: 16, borderWidth: 2, paddingHorizontal: 12, paddingVertical: 6 },
