@@ -19,6 +19,8 @@ export const account = {
   linkFailed: 'La connexion par le lien n’a pas marché. Réessayez.',
   linkConfirm: 'Ce lien de connexion n’a pas été demandé depuis ce navigateur.\n\nSe connecter au compte {email} ?',
   linkRefused: 'Connexion annulée.',
+  codeWaiting: 'Votre code est arrivé ?',
+  codeWaitingHint: 'Tapez-le ici pour vous connecter',
   codeLabel: 'Code reçu',
   verify: 'Valider',
   resend: 'Renvoyer l’e-mail',

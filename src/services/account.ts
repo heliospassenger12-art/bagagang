@@ -1,5 +1,5 @@
 /**
- * Compte BagaGang : connexion par e-mail avec un code à 6 chiffres (pas de mot de passe).
+ * Compte BagaGang : connexion par e-mail avec un code à usage unique (pas de mot de passe).
  *
  * 1. `sendLoginCode(email)` : Supabase envoie un e-mail avec un code.
  * 2. `verifyLoginCode(email, code)` : le code est vérifié ; le téléphone est relié au compte.
@@ -64,6 +64,8 @@ export async function sendLoginCode(email: string): Promise<void> {
   if (error) throw authError(error);
   // On retient l'adresse demandée ICI : un lien de connexion pour une autre adresse sera suspect.
   syncState.set({ pendingLogin: { email: cleaned, at: new Date().toISOString() } });
+  // Écrit tout de suite : la personne quitte l'appli pour lire son e-mail, et l'iPhone peut la fermer.
+  await flushStorage().catch(() => undefined);
 }
 
 /** Un lien de connexion demandé depuis cet appareil est accepté sans question pendant un jour. */

@@ -4,6 +4,7 @@ import { Platform, Pressable, View } from 'react-native';
 
 import { useSession } from '@/data/session';
 import { syncState, useSyncState } from '@/data/syncState';
+import { loginCodeTimeLeft } from '@/domain/loginCode';
 import { errorMessage } from '@/features/common/errorMessage';
 import { confirmHidden } from '@/features/position/confirmHidden';
 import { t } from '@/i18n';
@@ -64,13 +65,18 @@ function SignIn() {
   };
   // `hasOwn` : une adresse fabriquée (`?link=__proto__`) ne doit rien trouver.
   const linkProblem = link && Object.hasOwn(linkProblems, link) ? linkProblems[link] : undefined;
-  const [email, setEmail] = useState('');
+  // Aller lire l'e-mail fait quitter l'appli, que l'iPhone recharge souvent : on reprend là où l'on en était.
+  const [waiting] = useState(() => {
+    const { pendingLogin } = syncState.get();
+    return loginCodeTimeLeft(pendingLogin, Date.now()) > 0 ? (pendingLogin?.email ?? null) : null;
+  });
+  const [email, setEmail] = useState(waiting ?? '');
   const [code, setCode] = useState('');
-  const [step, setStep] = useState<'email' | 'code'>('email');
+  const [step, setStep] = useState<'email' | 'code'>(waiting ? 'code' : 'email');
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
   // Âge minimum (16 ans, le plus strict en Europe) : on coche, on ne demande pas la date de naissance.
-  const [oldEnough, setOldEnough] = useState(false);
+  const [oldEnough, setOldEnough] = useState(waiting !== null);
 
   const send = async () => {
     if (busy || !oldEnough) return;
@@ -160,7 +166,7 @@ function SignIn() {
             label={t('account.codeLabel')}
             value={code}
             onChangeText={setCode}
-            placeholder="123456"
+            placeholder="12345678"
             error={error}
             keyboardType="number-pad"
             autoComplete="one-time-code"

@@ -10,6 +10,7 @@ import type { ID, Trip, User } from '@/domain/types';
 import { isUnnamed } from '@/domain/users';
 import { ArrivalsCard } from '@/features/account/ArrivalsCard';
 import { NewDeviceCard } from '@/features/account/Devices';
+import { LoginCodeRow } from '@/features/account/LoginCodeRow';
 import { RecoveryRow } from '@/features/account/RecoveryRow';
 import { errorMessage } from '@/features/common/errorMessage';
 import { OfflineBanner } from '@/features/offline';
@@ -158,6 +159,7 @@ export function HomeScreen() {
           />
           <View style={[side, { gap: spacing.sm, marginTop: spacing.sm }]}>
             <OfflineBanner />
+            <LoginCodeRow />
             <NewDeviceCard />
             <ArrivalsCard />
             <RecoveryRow kind="locked" />
