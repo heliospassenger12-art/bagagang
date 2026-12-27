@@ -6,7 +6,7 @@ import { useCurrentUser, useTripIdParam } from '@/data/hooks';
 import { RecoverySheet } from '@/features/account/RecoverySheet';
 import { useProfileAlerts } from '@/features/account/useProfileAlerts';
 import { t } from '@/i18n';
-import { AlertDot, Avatar, Icon, PressableScale, Sheet, useTheme } from '@/ui';
+import { AlertDot, Avatar, Icon, IconButton, PressableScale, Sheet, useTheme } from '@/ui';
 
 import { AccountMenu } from './AccountMenu';
 
@@ -17,6 +17,8 @@ export interface CurrentUserChipProps {
   ringColor?: string;
   /** Cache le globe (raccourci vers la Terre en 3D). */
   hideNearby?: boolean;
+  /** Posé sur une photo : le globe est blanc sur un rond sombre, comme les boutons voisins. */
+  onPhoto?: boolean;
   testID?: string;
 }
 
@@ -25,7 +27,7 @@ export interface CurrentUserChipProps {
  * « Mon compte » (infos, code de secours, goûts, papiers, réglages).
  * Une pastille rouge signale un code de secours à noter ou un e-mail à ajouter.
  */
-export function CurrentUserChip({ size = 36, ringColor, hideNearby = false, testID = 'current-user-chip' }: CurrentUserChipProps) {
+export function CurrentUserChip({ size = 36, ringColor, hideNearby = false, onPhoto = false, testID = 'current-user-chip' }: CurrentUserChipProps) {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [recoveryOpen, setRecoveryOpen] = useState(false);
@@ -40,9 +42,18 @@ export function CurrentUserChip({ size = 36, ringColor, hideNearby = false, test
   if (!current) return null;
 
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, onPhoto ? { gap: theme.spacing.xs } : null]}>
       {/* Dans un voyage : le globe ouvre la Terre en 3D (« Où partir ? »). */}
-      {tripId && !hideNearby ? (
+      {tripId && !hideNearby && onPhoto ? (
+        <IconButton
+          icon="earth"
+          onPress={() => router.push('/globe')}
+          accessibilityLabel={t('trip.nearby.open')}
+          tone="inverse"
+          filled
+          testID="nearby-globe"
+        />
+      ) : tripId && !hideNearby ? (
         <PressableScale
           onPress={() => router.push('/globe')}
           haptic="light"

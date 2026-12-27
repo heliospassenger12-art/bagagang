@@ -27,7 +27,7 @@ import {
 import { seaLevelOf, wantsSea, type DaySea } from '@/domain/sea';
 import type { DayWeather, WeatherKind } from '@/domain/weather';
 import { errorMessage } from '@/features/common/errorMessage';
-import { discoverPath, themesPath } from '@/features/discover/discoverDisplay';
+import { discoverPath, findPlace as findKnownPlace, themesPath } from '@/features/discover/discoverDisplay';
 import { clearSlotTarget, setSlotTarget } from '@/features/discover/slotTarget';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { levelLabel, useTripBudget } from '@/features/discover/useTripBudget';
@@ -170,7 +170,8 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     return collectDraftWishes(
       profiles,
       events.map((event) => event.title),
-      (placeId) => byId.get(placeId) ?? null,
+      // Un resto vu dans « Ça vous tente ? » vient du catalogue du séjour : sans lui, il serait placé hors des repas.
+      (placeId) => byId.get(placeId) ?? findKnownPlace(placeId) ?? null,
     );
   }, [profiles, places, events]);
 

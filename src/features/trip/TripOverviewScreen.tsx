@@ -110,13 +110,13 @@ export function TripOverviewScreen() {
               filled
               testID="trip-edit"
             />
-            <CurrentUserChip />
+            <CurrentUserChip onPhoto />
           </View>
           <View style={[styles.coverText, { padding: spacing.lg, gap: spacing.xs }]}>
             <Text variant="largeTitle" tone="inverse" numberOfLines={2} accessibilityRole="header">
               {trip.name}
             </Text>
-            {trip.destination ? (
+            {trip.destination && routeLabel(trip.destination) !== trip.name ? (
               <View style={[styles.inline, { gap: spacing.xs }]}>
                 <Icon name="location" size={16} tone="inverse" />
                 <Text variant="callout" tone="inverse" numberOfLines={1} style={styles.flexShrink}>

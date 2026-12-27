@@ -80,6 +80,22 @@ describe('brouillon de programme', () => {
     expect(placed(draft).find((item) => item.key === 'Forum')?.reason).toBe('nearby');
   });
 
+  it('pas trois visites un jour et rien le lendemain : la plus éloignée se décale', () => {
+    const near = { latitude: 41.89, longitude: 12.49 };
+    const wishes = [wish('A', { point: near }), wish('B', { point: near }), wish('C', { point: { latitude: 41.9, longitude: 12.49 } })];
+    const draft = draftProgram({ days: DAYS.slice(0, 2), timezone: TZ, events: [], weather: [], wishes });
+    expect(draft.days.map((day) => day.slots.flatMap((slot) => (slot.kind === 'wish' ? [slot.wish.key] : [])))).toEqual([['A', 'B'], ['C']]);
+    // Dehors, on ne la décale pas vers la pluie.
+    const rainy = draftProgram({
+      days: DAYS.slice(0, 2),
+      timezone: TZ,
+      events: [],
+      weather: [weather(DAYS[0], 'sun', 0), weather(DAYS[1], 'rain', 90)],
+      wishes: wishes.map((item) => ({ ...item, outdoor: true })),
+    });
+    expect(rainy.days[1].slots.filter((slot) => slot.kind === 'wish')).toEqual([]);
+  });
+
   it('respecte le programme existant, l’arrivée et le départ', () => {
     const draft = draftProgram({
       days: DAYS,

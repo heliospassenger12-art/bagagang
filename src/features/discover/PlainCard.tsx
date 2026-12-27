@@ -36,7 +36,7 @@ const LOOKS: Partial<Record<PlaceKind, Look>> = {
 
 /** Une idée sans photo libre : le dessin BagaGang de son genre (l'écran le marque « Illustration »), sinon son icône en grand. Jamais une fausse photo.
  * Elle attend un instant : la photo est souvent en chemin. */
-export function PlainCard({ place }: { place: Pick<Place, 'id' | 'kind' | 'topKind'> }) {
+export function PlainCard({ place }: { place: Pick<Place, 'id' | 'kind' | 'topKind' | 'name'> }) {
   const look = LOOKS[place.kind] ?? CITY;
   const drawing = kindDrawing(place);
   return (

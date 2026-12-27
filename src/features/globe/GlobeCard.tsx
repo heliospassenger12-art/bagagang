@@ -170,7 +170,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
           <PlaceThumb place={place} size={64} />
           <View style={styles.flex}>
             <Text variant="caption" tone="secondary" numberOfLines={1}>
-              {kindLabel(place.kind)}
+              {kindLabel(place.kind, place.topKind, place.name)}
               {city ? ` · ${city.name}` : ''}
             </Text>
             <Text variant="headline" numberOfLines={2}>

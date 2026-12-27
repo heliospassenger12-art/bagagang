@@ -57,7 +57,7 @@ export function DiscoverMap(props: DiscoverMapProps) {
           <MapCallout
             left={<PlaceThumb place={selected.place} size={52} />}
             title={selected.place.name}
-            subtitle={[kindLabel(selected.place.kind, selected.place.topKind), selected.distanceMeters === null ? null : formatDistance(selected.distanceMeters)].filter(Boolean).join(' · ')}
+            subtitle={[kindLabel(selected.place.kind, selected.place.topKind, selected.place.name), selected.distanceMeters === null ? null : formatDistance(selected.distanceMeters)].filter(Boolean).join(' · ')}
             onPress={() => onOpen(selected.place.id)}
             onClose={() => setSelectedId(null)}
             accessibilityLabel={t('discover.screen.openPlace', { name: selected.place.name })}

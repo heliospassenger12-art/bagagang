@@ -335,7 +335,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const { place, likedBy, wishedBy, mustBy, distanceMeters } = current;
   const distance = center?.kind === 'lodging' && distanceMeters !== null ? t('discover.swipe.distance', { distance: formatDistance(distanceMeters) }) : null;
   const idea = polarKeyOf(place.id) !== null;
-  const facts = [idea ? t('discover.polar.label') : kindLabel(place.kind, place.topKind), distance, durationLabel(place.durationMin) || null, place.price !== null ? priceLabel(place.price) : null].filter(
+  const facts = [idea ? t('discover.polar.label') : kindLabel(place.kind, place.topKind, place.name), distance, durationLabel(place.durationMin) || null, place.price !== null ? priceLabel(place.price) : null].filter(
     (part): part is string => !!part,
   );
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));

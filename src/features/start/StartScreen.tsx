@@ -3,12 +3,13 @@ import { StatusBar } from 'expo-status-bar';
 
 import { useRows } from '@/data/db';
 import { useCurrentUser } from '@/data/hooks';
+import { tripStatus } from '@/domain/dates';
 import { isUnnamed } from '@/domain/users';
 import { useUrgentNews } from '@/features/account/useUrgentNews';
 import { t } from '@/i18n';
 
 import { StartChoice } from './StartChoice';
-import { FIRST_WAYS, START_PATHS, START_WAYS } from './startPaths';
+import { FIRST_WAYS, START_PATHS, START_WAYS, TRAVEL_WAYS } from './startPaths';
 
 /**
  * Le carrousel de la première ouverture, retrouvé quand on veut (demande du propriétaire, 27/12) : chevron en haut de
@@ -19,7 +20,9 @@ export function StartScreen() {
   const me = useCurrentUser();
   const focused = useIsFocused();
   const myId = me?.id ?? null;
-  const hasTrips = useRows('trips', (trip) => !!myId && trip.memberIds.includes(myId), [myId]).length > 0;
+  const trips = useRows('trips', (trip) => !!myId && trip.memberIds.includes(myId), [myId]);
+  const hasTrips = trips.length > 0;
+  const travelling = trips.some((trip) => tripStatus(trip) === 'ongoing');
   const urgent = useUrgentNews();
   const goHome = () => router.dismissTo('/');
   const name = me && !isUnnamed(me) ? me.name : null;
@@ -28,8 +31,8 @@ export function StartScreen() {
       {focused ? <StatusBar style="light" /> : null}
       <StartChoice
         // Un manège par nombre de pochettes : il ne change pas de taille en tournant.
-        key={hasTrips ? 'all' : 'first'}
-        ways={hasTrips ? START_WAYS : FIRST_WAYS}
+        key={travelling ? 'travel' : hasTrips ? 'all' : 'first'}
+        ways={travelling ? TRAVEL_WAYS : hasTrips ? START_WAYS : FIRST_WAYS}
         greeting={name ? t('home.hello', { name }) : t('home.helloAnyone')}
         laterLabel={t('onboarding.home')}
         laterAlert={urgent}

@@ -61,5 +61,6 @@ export const entry = {
   card: {
     openA11y: 'Papiers d’entrée pour {country} : {summary}. Touchez pour le détail.',
     unknown: 'Choisissez le pays pour les voir',
+    france: 'En France : pas de formalité',
   },
 } as const;

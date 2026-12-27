@@ -4,6 +4,7 @@ import type { PlaceKind, Place, PriceLevel } from '@/domain/places';
 import type { EventTaste } from '@/domain/themeGroups';
 import type { ID, InterestTheme } from '@/domain/types';
 import type { TopKind } from '@/domain/tops';
+import { worshipKindOf } from '@/domain/worship';
 import { t, type TKey } from '@/i18n';
 import { findAroundPlace } from '@/services/aroundPlaces';
 import { useOsmCache } from '@/services/discoverOsm';
@@ -148,10 +149,16 @@ export function themeLabel(theme: InterestTheme): string {
   return t(`discover.themes.${theme}` as TKey);
 }
 
+/** « Grande synagogue de Lyon » n'est pas une église : le nom le dit, sinon rien n'est deviné. */
+function worshipLabel(name: string): string | null {
+  const kind = worshipKindOf(name);
+  return kind ? t(`discover.worship.${kind}` as TKey) : null;
+}
+
 /** Genre d'un lieu ; `topKind` (destination hors catalogue) est plus précis : « Cascade », pas « Point de vue ». */
-export function kindLabel(kind: PlaceKind, topKind?: TopKind): string {
+export function kindLabel(kind: PlaceKind, topKind?: TopKind, name = ''): string {
   if (topKind) return t(`discover.topKinds.${topKind}` as TKey);
-  return t(`discover.kinds.${kind}` as TKey);
+  return (kind === 'church' ? worshipLabel(name) : null) ?? t(`discover.kinds.${kind}` as TKey);
 }
 
 /** « Gratuit », « € », « €€ »… */

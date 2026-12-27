@@ -9,6 +9,7 @@
  * - les lieux proches sont regroupés le même jour (moins de trajets) ;
  * - matin 9 h 30 – 12 h 30, après-midi 14 h – 18 h 30, soirée 21 h – 23 h 30 (concerts, bars, spectacles) ;
  * - jamais sur un événement déjà prévu, jamais avant l'arrivée ni dans les 2 h avant le départ ;
+ * - pas de journée à trois visites à côté d'une journée vide : on en décale une (`fillEmptyDays`) ;
  * - 30 min de battement entre deux activités ; les jours bien remplis sont évités (équilibre) ;
  * - déjeuner et dîner sont réservés (créneaux libres « à choisir ») : l'app n'invente aucun restaurant ;
  *   une envie « à table » (restaurant aimé, « Fruits de mer ») remplit un de ces repas, de préférence le
@@ -277,6 +278,44 @@ function reasonOf(state: DayState, wish: DraftWish): DraftReason {
   return null;
 }
 
+type WishSlot = Extract<DraftSlot, { kind: 'wish' }>;
+const wishesOf = (state: DayState) => state.slots.filter((slot): slot is WishSlot => slot.kind === 'wish');
+
+/**
+ * Une journée sans rien alors qu'une autre a trois visites ou plus : on y déplace la plus éloignée des autres.
+ * Jamais une envie « dehors » vers un temps nettement moins bon.
+ */
+function fillEmptyDays(states: readonly DayState[], tz: TimeZone): void {
+  for (const empty of states) {
+    const dayBounds = { start: Date.parse(slotInstant(empty.day, 0, tz)), end: Date.parse(slotInstant(addDays(empty.day, 1), 0, tz)) };
+    const planned = empty.planned.some((item) => item.start < dayBounds.end && dayBounds.start < item.end);
+    if (planned || empty.slots.some((slot) => slot.kind !== 'meal')) continue;
+    const full = [...states].sort((a, b) => wishesOf(b).length - wishesOf(a).length)[0];
+    const slots = wishesOf(full);
+    if (slots.length < 3) return;
+    const center = centroid(full.points);
+    const away = ({ wish }: WishSlot) => (wish.point && center ? haversineMeters(wish.point, center) : 0);
+    for (const slot of [...slots].sort((a, b) => away(b) - away(a) || b.startsAt.localeCompare(a.startsAt))) {
+      const { wish } = slot;
+      if (wish.outdoor === true && outdoorScore(empty.weather) < outdoorScore(full.weather) - 0.5) continue;
+      const from = Date.parse(slot.startsAt);
+      const length = Date.parse(slot.endsAt) - from;
+      const moments = WINDOW_ORDER[wish.moment ?? (isEveningWish(wish.title) ? 'evening' : 'morning')];
+      const start = moments.map((moment) => findStart(empty, WINDOWS[moment], length / MINUTE, tz)).find((at) => at !== null);
+      if (start === undefined || start === null) continue;
+      const gap = GAP_MINUTES * MINUTE;
+      full.slots = full.slots.filter((item) => item !== slot);
+      full.busy = full.busy.filter((item) => item.start !== from - gap || item.end !== from + length + gap);
+      full.points = full.points.filter((point) => point !== wish.point);
+      const reason = reasonOf(empty, wish);
+      empty.slots.push({ ...slot, day: empty.day, startsAt: new Date(start).toISOString(), endsAt: new Date(start + length).toISOString(), reason });
+      empty.busy.push({ start: start - gap, end: start + length + gap });
+      if (wish.point) empty.points.push(wish.point);
+      break;
+    }
+  }
+}
+
 /**
  * Jours à organiser : tout le voyage s'il n'a pas commencé ; pendant le voyage, à partir de
  * demain (la journée en cours est déjà entamée). Vide si le voyage est fini.
@@ -403,6 +442,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
     occupy(state, start, end, true);
     if (wish.point) state.points.push(wish.point);
   }
+  fillEmptyDays(states, tz);
 
   // Envies « à table » ensuite : un repas encore libre, le jour où l'on est dans le quartier, plutôt le soir.
   for (const wish of ordered) {

@@ -26,7 +26,7 @@ export function MealRow({ ranked, onOpen, actionLabel, actionA11y, onAction, don
   const { spacing } = useTheme();
   const { place, distanceMeters } = ranked;
   const facts = [
-    kindLabel(place.kind),
+    kindLabel(place.kind, place.topKind, place.name),
     distanceMeters !== null ? t('discover.meal.walk', { distance: formatDistance(distanceMeters) }) : null,
     place.price !== null ? priceLabel(place.price) : null,
   ].filter((part): part is string => !!part);

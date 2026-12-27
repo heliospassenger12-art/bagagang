@@ -21,7 +21,7 @@ export function PlaceThumb({ place, size = 48 }: { place: Place; size?: number }
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const showPhoto = photo !== null && failedUrl !== photo.url;
   const drawing = showPhoto ? null : kindDrawing(place);
-  const illustration = showPhoto ? photo.illustration : drawing ? kindLabel(place.kind, place.topKind) : undefined;
+  const illustration = showPhoto ? photo.illustration : drawing ? kindLabel(place.kind, place.topKind, place.name) : undefined;
   return (
     <View
       style={[styles.box, { width: size, height: size, backgroundColor: colors.primarySoft, borderRadius: radius.md }]}

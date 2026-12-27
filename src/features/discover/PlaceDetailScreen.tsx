@@ -191,7 +191,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
   ].filter((row): row is { icon: 'time-outline'; label: string; value: string } => row !== null);
 
   return (
-    <Screen scroll header={<ScreenHeader title={kindLabel(place.kind, place.topKind)} back />} testID="place-screen">
+    <Screen scroll header={<ScreenHeader title={kindLabel(place.kind, place.topKind, place.name)} back />} testID="place-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
         <PlacePhotoHeader place={place} />
         {/* --- En-tête ----------------------------------------------------------------- */}

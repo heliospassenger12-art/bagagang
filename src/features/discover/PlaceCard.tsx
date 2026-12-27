@@ -42,7 +42,7 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
   // Enseigne (« Basic-Fit ») : seulement si le nom ne la dit pas déjà.
   const brand = place.brand && !normalizeSearch(place.name).includes(normalizeSearch(place.brand)) ? place.brand : null;
   const facts = [
-    kindLabel(place.kind, place.topKind),
+    kindLabel(place.kind, place.topKind, place.name),
     brand,
     distanceMeters !== null ? formatDistance(distanceMeters) : null,
     durationLabel(place.durationMin) || null,

@@ -114,6 +114,7 @@ export const discover = {
     festivalsHint: 'Le calendrier de la destination',
   },
 
+  worship: { synagogue: 'Synagogue', mosque: 'Mosquée', temple: 'Temple' },
   kinds: {
     monument: 'Monument',
     museum: 'Musée',

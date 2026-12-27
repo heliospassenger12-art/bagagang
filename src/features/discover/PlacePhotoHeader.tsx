@@ -24,7 +24,7 @@ export function PlacePhotoHeader({ place }: { place: Place }) {
   if (!photo || failedUrl === photo.url) {
     const drawing = kindDrawing(place);
     if (!drawing) return null;
-    const kind = kindLabel(place.kind, place.topKind);
+    const kind = kindLabel(place.kind, place.topKind, place.name);
     return (
       <View style={{ gap: spacing.xs }} testID="place-drawing">
         <Image

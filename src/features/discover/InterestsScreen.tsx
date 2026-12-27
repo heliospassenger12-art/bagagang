@@ -290,7 +290,7 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
                       {index > 0 ? <Divider inset={spacing.lg} /> : null}
                       <ListRow
                         title={place.name}
-                        subtitle={kindLabel(place.kind, place.topKind)}
+                        subtitle={kindLabel(place.kind, place.topKind, place.name)}
                         left={<PlaceThumb place={place} size={44} />}
                         right={<Icon name="add-circle" size={26} tone="primary" />}
                         accessibilityLabel={t('discover.interests.addWish', { name: place.name })}

@@ -52,7 +52,7 @@ export function MustSeeStrip({ ctx }: { ctx: TripContext }) {
             key={entry.place.id}
             onPress={() => router.push(placePath(tripId, entry.place.id))}
             accessibilityRole="button"
-            accessibilityLabel={`${entry.place.name}. ${kindLabel(entry.place.kind, entry.place.topKind)}`}
+            accessibilityLabel={`${entry.place.name}. ${kindLabel(entry.place.kind, entry.place.topKind, entry.place.name)}`}
             style={[styles.card, { backgroundColor: colors.surface, borderRadius: radius.lg }, elevation(theme, 'md')]}
             testID={`must-see-${entry.place.id}`}>
             <MustSeePhoto entry={entry} />
@@ -61,7 +61,7 @@ export function MustSeeStrip({ ctx }: { ctx: TripContext }) {
                 {entry.place.name}
               </Text>
               <Text variant="caption" tone="secondary" numberOfLines={1}>
-                {kindLabel(entry.place.kind, entry.place.topKind)}
+                {kindLabel(entry.place.kind, entry.place.topKind, entry.place.name)}
               </Text>
             </View>
           </PressableScale>

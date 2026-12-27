@@ -46,7 +46,7 @@ export function FarParksSheet({ visible, onClose, items, onOpen }: FarParksSheet
                 onClose();
               }}
               accessibilityRole="button"
-              accessibilityLabel={t('discover.farParks.a11y', { name: item.place.name, kind: kindLabel(item.place.kind), km: item.km })}
+              accessibilityLabel={t('discover.farParks.a11y', { name: item.place.name, kind: kindLabel(item.place.kind, item.place.topKind, item.place.name), km: item.km })}
               testID={`far-park-${index}`}>
               <View
                 style={[
@@ -59,7 +59,7 @@ export function FarParksSheet({ visible, onClose, items, onOpen }: FarParksSheet
                     {item.place.name}
                   </Text>
                   <Text variant="footnote" tone="secondary">
-                    {t('discover.farParks.line', { kind: kindLabel(item.place.kind), km: item.km })}
+                    {t('discover.farParks.line', { kind: kindLabel(item.place.kind, item.place.topKind, item.place.name), km: item.km })}
                   </Text>
                 </View>
                 <Icon name="chevron-forward" size={18} tone="tertiary" />

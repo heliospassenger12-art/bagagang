@@ -5,6 +5,7 @@
 import { polarKeyOf } from './polarIdeas';
 import type { Place, PlaceKind } from './places';
 import type { TopKind } from './tops';
+import { worshipKindOf } from './worship';
 
 /** Genres précis des « tops » : le dessin qui leur va ; les autres (cascade, volcan…) gardent leur icône. */
 const FOR_TOP: Readonly<Partial<Record<TopKind, PlaceKind>>> = {
@@ -24,10 +25,12 @@ const FOR_TOP: Readonly<Partial<Record<TopKind, PlaceKind>>> = {
 };
 
 /** Clé du dessin, ou `null` si aucun ne dirait juste. */
-export function drawingKey(place: Pick<Place, 'id' | 'kind' | 'topKind'>): string | null {
+export function drawingKey(place: Pick<Place, 'id' | 'kind' | 'topKind'> & { name?: string }): string | null {
   const polar = polarKeyOf(place.id);
   if (polar) return polar === 'iceFishing' || polar === 'snowshoe' || polar === 'nordicSki' ? polar : null;
-  return place.topKind ? (FOR_TOP[place.topKind] ?? null) : place.kind;
+  const key = place.topKind ? (FOR_TOP[place.topKind] ?? null) : place.kind;
+  // Notre dessin est une église : jamais pour une synagogue, une mosquée ou un temple.
+  return key === 'church' && worshipKindOf(place.name ?? '') ? null : key;
 }
 
 /** Le même lieu garde toujours le même dessin ; deux voisins de liste n'ont pas forcément le même. */
