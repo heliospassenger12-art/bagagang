@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Toutes les villes que l'app reconnaît pendant la saisie, hors réseau de tiers : public/villes/<deux lettres>.json + src/data/townCountries.ts.
-Sources : communes de France (découpage administratif d'Etalab, Licence Ouverte ; INSEE), villes de plus de 1 000 habitants (GeoNames, CC BY 4.0),
-points des communes et noms français (Wikidata, CC0). Fuseaux : bibliothèque tz-lookup, relevés par fuseaux.js.
+Sources : communes de France (découpage administratif d'Etalab, Licence Ouverte ; INSEE), villes du monde (GeoNames, CC BY 4.0 ; geonames.py),
+points des communes et noms français (Wikidata, CC0).
     VILLES_CACHE=… python3 -Iu docs/villes/villes.py
-Attend dans le dossier de travail : communes.json, departements.json, geonames.json, fuseaux.json, pays.json (voir README.md).
+Attend dans le dossier de travail : communes.json, departements.json, pays.json, et les fichiers de geonames.py (voir README.md).
 """
 import importlib.util
 import json
@@ -25,6 +25,10 @@ CACHE, ask, short = lieux.CACHE, lieux.ask, lieux.short
 read = lambda name: json.loads((CACHE / name).read_text(encoding='utf-8'))
 # Départements d'outre-mer : code du pays chez GeoNames, et fuseau.
 OUTRE_MER = {'971': ('GP', 'America/Guadeloupe'), '972': ('MQ', 'America/Martinique'), '973': ('GF', 'America/Cayenne'), '974': ('RE', 'Indian/Reunion'), '976': ('YT', 'Indian/Mayotte')}
+# Le nom d'un découpage, pas celui de la ville.
+AREA = re.compile(r'^(la ville|ville|village|hameau|commune|département|zone urbaine|ancien établissement|région|district|sous-district|municipalité|arrondissement|aire|canton|province|agglomération|comté|paroisse) ', re.I)
+# Relus à la main.
+FIXED = {'4013708': 'Ciudad Juárez', '361320': 'Fayoum', '2778067': 'Graz', '202905': 'Gisenyi'}
 ARTICLE = re.compile(r'^(le|la|les|l|los|las|el|the) ')
 
 
@@ -66,34 +70,46 @@ def france():
 
 def world():
     rows = [r for r in read('geonames.json') if r[2] != 'FR' and r[2] not in {code for code, _ in OUTRE_MER.values()} and r[7] != 'PPLX']
-    big = [r for r in rows if r[4] >= 8000 or r[7].startswith('PPLA') or r[7] == 'PPLC']
-    labels = {}
+    path = CACHE / 'noms-wikidata.json'
+    labels = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    big = [r for r in rows if str(r[0]) not in labels and (r[4] >= 8000 or r[7] in ('PPLA', 'PPLC'))]
+    french_names = read('francais.json')
     def names(chunk):
         return ask("""SELECT ?g ?p ?fr ?en ?own ?n WHERE { VALUES ?g { %s } ?i wdt:P1566 ?g ; wdt:P625 ?p ; wikibase:sitelinks ?n .
           OPTIONAL { ?i rdfs:label ?fr . FILTER(LANG(?fr) = "fr") } OPTIONAL { ?i rdfs:label ?en . FILTER(LANG(?en) = "en") } OPTIONAL { ?i wdt:P1705 ?own } }""" % ' '.join(f'"{r[0]}"' for r in chunk)) or []
     chunks = [big[i:i + 300] for i in range(0, len(big), 300)]
     with ThreadPoolExecutor(2) as pool:
         for number, found in enumerate(pool.map(names, chunks), 1):
+            for r in chunks[number - 1]:
+                labels.setdefault(str(r[0]), [])
             for r in found:
-                labels.setdefault(int(r['g']), []).append(r)
-            if number % 25 == 0:
+                labels[r['g']].append(r)
+            if number % 25 == 0 or number == len(chunks):
                 print(number, '/', len(chunks), 'noms français', flush=True)
+                path.write_text(json.dumps(labels, ensure_ascii=False), encoding='utf-8')
     states = read('etats.json') if (CACHE / 'etats.json').exists() else {}
     out = []
     for gid, name, country, admin, pop, lat, lon, _ in rows:
-        french, alias = None, set()
-        for r in labels.get(gid, []):
+        french, less, alias = None, None, set()
+        for r in labels.get(str(gid), []):
             if not r['p'].startswith('Point('):
                 continue
             plon, plat = map(float, r['p'][6:-1].split())
             if km((lat, lon), (plat, plon)) > 40:
                 continue
             clean = lambda text: re.sub(r'\s*\(.*\)$', '', text or '')
-            french = french or clean(r.get('fr'))
+            # Une fiche que presque personne ne cite est souvent celle d'autre chose (« Lucentum » pour Alicante).
+            if int(r['n']) >= 16 and not AREA.match(r.get('fr') or ''):
+                french = french or clean(r.get('fr'))
+            else:
+                less = less or clean(r.get('fr'))
             alias |= {clean(r.get('en')), clean(r.get('own'))}
+        told = french_names.get(str(gid))
+        told = None if told and AREA.match(told) else told
+        french = FIXED.get(str(gid)) or french or told or less
         # Un nom français écrit dans un autre alphabet, ou très long, n'aide personne.
-        shown = french if french and len(french) <= 40 and re.search('[A-Za-z]', french) else name
-        alias |= {name}
+        shown = french if french and len(french) <= 40 and re.search('[A-Za-z]', french) and not AREA.match(french) else name
+        alias |= {name, told}
         out.append({'name': shown, 'c': country, 'r': states.get(f'{country}-{admin}', ''), 'lat': lat, 'lon': lon, 'pop': pop, 'code': gid,
                     'alias': sorted({a for a in alias if a and len(a) <= 40 and norm(a) != norm(shown) and re.search('[A-Za-z]', a)})[:3]})
     print(len(out), 'villes hors de France', flush=True)
@@ -140,7 +156,7 @@ def main():
         '// GÉNÉRÉ par docs/villes/villes.py : ne pas modifier à la main. Nom français, fuseau le plus courant et monnaie de chaque pays.\n'
         '// prettier-ignore\nexport const TOWN_COUNTRIES: Readonly<Record<string, readonly [name: string, timezone: string, currency: string]>> = {\n'
         + ''.join(f'  {code}: {dump(value)},\n' for code, value in sorted(countries.items())) + '};\n', encoding='utf-8')
-    (CACHE / 'villes.json').write_text(dump([[t['text'], t['c'], t['lat'], t['lon'], t['pop']] for t in kept]), encoding='utf-8')
+    (CACHE / 'villes.json').write_text(dump([[t['text'], t['c'], t['r'], t['lat'], t['lon'], t['pop'], str(t['code'])] for t in kept]), encoding='utf-8')
     print(len(kept), 'villes,', dropped, 'homonymes sans rien pour les distinguer,', len(files), 'fichiers,', sum(s for s, _ in sizes) // 1000, 'ko, les plus gros', sorted(sizes)[-4:], flush=True)
 
 
