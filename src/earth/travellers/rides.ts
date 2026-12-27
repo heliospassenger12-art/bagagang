@@ -159,6 +159,14 @@ function lengthOf({ kind, small, picked }: EarthTraveller, scene: boolean, perPi
   return whole * (1 - (1 - SHRINK.least) * far);
 }
 
+/** Le doigt répond sur tout le véhicule : quelques places de sa tête à sa queue (un train en traîne trois longueurs). */
+export function bodyOf({ traveller: { kind, small }, track, distance, size }: Ride): readonly { lon: number; lat: number; metres: number }[] {
+  if (small) return [track.placeAt(distance)];
+  const [head, tail] = kind === 'train' ? [0.45, 2.25] : [0.35, 0.35];
+  const steps = kind === 'train' ? 8 : 2;
+  return Array.from({ length: steps + 1 }, (_, i) => track.placeAt(distance + size * (head - ((head + tail) * i) / steps)));
+}
+
 /** À quel point il vole au-dessus des nuages (0 à 1). */
 export function aboveClouds({ metres }: Ride): number {
   return smooth(2600, 5200, metres);
