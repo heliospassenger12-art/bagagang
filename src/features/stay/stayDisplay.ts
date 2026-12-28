@@ -5,7 +5,7 @@ import type { SpectatorSport } from '@/domain/sports';
 import type { ID } from '@/domain/types';
 import { kindLabel } from '@/features/discover/discoverDisplay';
 import { stayMonthLabel } from '@/features/discover/seasonalDisplay';
-import { t, tn } from '@/i18n';
+import { t, tn, type TKey } from '@/i18n';
 
 export function dailyPath(tripId: ID): string {
   return `/trip/${tripId}/discover/daily`;
@@ -56,6 +56,14 @@ export function placeTitle(place: Pick<Place, 'name' | 'kind'>): string {
 
 export function sportLabel(sport: SpectatorSport): string {
   return t(`stay.matches.sports.${sport}`);
+}
+
+/** Le nom court écrit sous l'image : « Hockey » (sur glace), « Ping-pong ». */
+export function sportTileLabel(sport: SpectatorSport): string {
+  const key = `stay.matches.tiles.${sport}` as TKey;
+  const short = t(key);
+  // Pas de nom court : `t` rend la clé, on garde le nom entier.
+  return short === key ? sportLabel(sport) : short;
 }
 
 /** « Basket, Handball » : les sports qu'OpenStreetMap écrit pour ce stade ; `null` s'il n'en écrit pas. */

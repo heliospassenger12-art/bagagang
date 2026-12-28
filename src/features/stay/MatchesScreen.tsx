@@ -12,6 +12,9 @@ import { MAIN_SPORTS_COUNT, SPECTATOR_SPORTS, type SpectatorSport } from '@/doma
 import { areaVenues, type Venue } from '@/domain/tripCatalog';
 import { errorMessage } from '@/features/common/errorMessage';
 import { placePath } from '@/features/discover/discoverDisplay';
+import { drawing } from '@/features/discover/explore';
+import { PictureGrid, PicturePage } from '@/features/discover/PicturePage';
+import { PictureTile } from '@/features/discover/PictureTile';
 import { stayMonthLabel } from '@/features/discover/seasonalDisplay';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
@@ -19,14 +22,18 @@ import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { canFindEvents, findLocalEvents, LocalEventsError, openEventLink } from '@/services/localEvents';
 import { openOfficialLink } from '@/services/officialLinks';
-import { Button, Card, Chip, Divider, Icon, IconButton, InfoButton, ListRow, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+import { Button, Card, Divider, Icon, IconButton, ListRow, Text, useTheme, useToast } from '@/ui';
+import { outingColors, roundColor } from '@/ui/familyColors';
 
 import { CatalogStatus } from './CatalogStatus';
-import { capacityLabel, matchSearchQuery, sportLabel, sportsLabel } from './stayDisplay';
+import { capacityLabel, matchSearchQuery, sportLabel, sportsLabel, sportTileLabel } from './stayDisplay';
 import { useStayCatalog } from './useStayCatalog';
 
 /** Stades montrés d'abord (les plus grands). */
 const FIRST = 6;
+
+/** Le dessin d'un sport ; le football a déjà son stade. */
+const sportArt = (sport: SpectatorSport) => (sport === 'football' ? drawing('stadium') : drawing(`sport${sport[0]!.toUpperCase()}${sport.slice(1)}`));
 
 /**
  * « Matchs à voir » : aucune source libre ne donne le calendrier de tous les sports, donc l'app n'en
@@ -41,7 +48,7 @@ export function MatchesScreen() {
 
 function MatchesContent({ ctx }: { ctx: TripContext }) {
   const { tripId, me } = ctx;
-  const { colors, radius, spacing } = useTheme();
+  const { spacing } = useTheme();
   const toast = useToast();
   const stay = useStayCatalog(ctx);
   const { placeName, stay: dates, center } = useDiscoverData(ctx);
@@ -80,175 +87,177 @@ function MatchesContent({ ctx }: { ctx: TripContext }) {
   };
 
   const shownVenues = allVenues ? venues : venues.slice(0, FIRST);
-  const info = (
-    <InfoButton title={t('stay.matches.infoTitle')} lines={[t('stay.matches.info1'), t('stay.matches.info2'), t('stay.matches.info3')]} testID="matches-info" />
-  );
+  const title = placeName && placeName.length <= 22 ? t('stay.matches.question', { city: placeName }) : t('stay.matches.questionHere');
 
   return (
-    <Screen scroll header={<ScreenHeader title={t('stay.matches.title')} subtitle={placeName || undefined} back right={info} />} testID="matches-screen">
-      <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
-        <StopSwitcher trip={ctx.trip} />
+    <PicturePage
+      title={title}
+      colors={outingColors.matches}
+      info={{ title: t('stay.matches.infoTitle'), lines: [t('stay.matches.info1'), t('stay.matches.info2'), t('stay.matches.info3')], testID: 'matches-info' }}
+      testID="matches-screen">
+      <StopSwitcher trip={ctx.trip} />
 
-        {/* --- Un sport = une recherche web neutre (sport, lieu, mois) ------------------- */}
-        <Card testID="matches-sports">
-          <View style={[styles.row, { gap: spacing.md }]}>
-            <View style={[styles.icon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-              <Icon name="trophy-outline" size={22} tone="primary" />
-            </View>
-            <Text variant="footnote" tone="secondary" style={styles.flex}>
-              {t('stay.matches.hint')}
-            </Text>
-          </View>
-          <View style={[styles.row, styles.wrap, { gap: spacing.sm, marginTop: spacing.md }]}>
-            {sports.map((sport) => (
-              <Chip
-                key={sport}
-                label={sportLabel(sport)}
-                onPress={() => void search(sport)}
-                accessibilityLabel={t('stay.matches.searchA11y', { sport: sportLabel(sport), place: placeName, when })}
-                testID={`matches-sport-${sport}`}
-              />
-            ))}
-            <Chip
-              label={allSports ? t('stay.matches.less') : t('stay.matches.more')}
-              icon={allSports ? 'chevron-up' : 'chevron-down'}
-              selected={allSports}
-              onPress={() => setAllSports(!allSports)}
-              testID="matches-more-sports"
+      {/* --- Un sport = une recherche web neutre (sport, lieu, mois) ------------------- */}
+      <View style={{ gap: spacing.sm }}>
+        <PictureGrid testID="matches-sports">
+          {sports.map((sport, index) => (
+            <PictureTile
+              key={sport}
+              art={sportArt(sport)}
+              label={sportTileLabel(sport)}
+              colors={roundColor(index)}
+              external
+              tall
+              wide={sports.length % 2 === 1 && index === sports.length - 1}
+              onPress={() => void search(sport)}
+              accessibilityLabel={t('stay.matches.searchA11y', { sport: sportLabel(sport), place: placeName, when })}
+              testID={`matches-sport-${sport}`}
             />
-          </View>
-        </Card>
-
-        {/* --- Matchs en vente, avec leur page officielle (compte connecté) -------------- */}
-        {withTickets ? (
-          <View style={{ gap: spacing.sm }} testID="matches-tickets">
-            <Text variant="title2" accessibilityRole="header">
-              {t('stay.matches.tickets.title')}
-            </Text>
-            {events === null ? (
-              <Button
-                title={busy ? t('stay.matches.tickets.searching') : t('stay.matches.tickets.search')}
-                icon="search-outline"
-                variant="secondary"
-                loading={busy}
-                onPress={() => void findMatches()}
-                testID="matches-find"
-              />
-            ) : events.length === 0 ? (
-              <Text variant="footnote" tone="secondary" testID="matches-none">
-                {t('stay.matches.tickets.none')}
-              </Text>
-            ) : (
-              <Card padding="none">
-                {events.map((event, index) => (
-                  <View key={event.id}>
-                    {index > 0 ? <Divider inset={spacing.md} /> : null}
-                    <View style={[styles.row, { gap: spacing.sm, padding: spacing.md }]} testID={`matches-event-${event.id}`}>
-                      <View style={[styles.flex, { gap: 2 }]}>
-                        <Text variant="body" weight="semibold" numberOfLines={2}>
-                          {event.title}
-                        </Text>
-                        <Text variant="footnote" tone="secondary">
-                          {[formatDayShort(event.day), event.time, event.venue].filter(Boolean).join(' · ')}
-                        </Text>
-                      </View>
-                      <Button
-                        title={t('stay.matches.tickets.open')}
-                        icon="ticket-outline"
-                        size="sm"
-                        variant="tonal"
-                        onPress={() => void openTickets(event)}
-                        accessibilityLabel={t('stay.matches.tickets.openA11y', { title: event.title })}
-                        testID={`matches-open-${event.id}`}
-                      />
-                    </View>
-                  </View>
-                ))}
-              </Card>
-            )}
-            <Text variant="caption" tone="tertiary">
-              {t('stay.matches.tickets.source')}
-            </Text>
-          </View>
-        ) : null}
-
-        {/* --- Stades et salles d'OpenStreetMap (catalogue du séjour) -------------------- */}
-        <View style={{ gap: spacing.sm }} testID="matches-venues">
-          <View style={[styles.row, { gap: spacing.sm }]}>
-            <Text variant="title2" accessibilityRole="header" style={styles.flex}>
-              {t('stay.matches.venues')}
-            </Text>
-            {venues.length > 0 ? (
-              <Text variant="footnote" tone="secondary" testID="matches-venues-count">
-                {tn('stay.matches.venuesCount', venues.length)}
-              </Text>
-            ) : null}
-          </View>
-          <CatalogStatus stay={stay} when="pending" />
-          {venues.length === 0 ? (
-            stay.ready ? (
-              <Text variant="footnote" tone="secondary" testID="matches-no-venues">
-                {t('stay.matches.noVenues')}
-              </Text>
-            ) : null
-          ) : (
-            <Card padding="none">
-              {shownVenues.map((venue, index) => {
-                const facts = [
-                  sportsLabel(venue.place),
-                  capacityLabel(venue.place),
-                  formatDistance(venue.distanceMeters),
-                ]
-                  .filter(Boolean)
-                  .join(' · ');
-                return (
-                  <View key={venue.place.id}>
-                    {index > 0 ? <Divider inset={spacing.md} /> : null}
-                    <ListRow
-                      title={venue.place.name}
-                      subtitle={facts}
-                      onPress={() => router.push(placePath(tripId, venue.place.id))}
-                      accessibilityLabel={`${t('stay.matches.openVenueA11y', { name: venue.place.name })}. ${facts}`}
-                      chevron={!venue.place.website}
-                      right={
-                        venue.place.website ? (
-                          <IconButton
-                            icon="globe-outline"
-                            tone="primary"
-                            onPress={() => void openSite(venue)}
-                            accessibilityLabel={t('stay.matches.siteA11y', { name: venue.place.name })}
-                            testID={`matches-site-${venue.place.id}`}
-                          />
-                        ) : undefined
-                      }
-                      testID={`matches-venue-${venue.place.id}`}
-                    />
-                  </View>
-                );
-              })}
-            </Card>
-          )}
-          {venues.length > FIRST && !allVenues ? (
-            <Button
-              title={tn('stay.matches.allVenues', venues.length - FIRST)}
-              variant="ghost"
-              icon="chevron-down"
-              onPress={() => setAllVenues(true)}
-              testID="matches-more-venues"
-            />
-          ) : null}
-        </View>
+          ))}
+        </PictureGrid>
+        <Button
+          title={allSports ? t('stay.matches.less') : t('stay.matches.more')}
+          variant="ghost"
+          icon={allSports ? 'chevron-up' : 'chevron-down'}
+          onPress={() => setAllSports(!allSports)}
+          testID="matches-more-sports"
+        />
         <Text variant="caption" tone="tertiary" align="center">
-          {t('discover.osm.credit')}
+          {t('stay.matches.hint')}
         </Text>
       </View>
-    </Screen>
+
+      {/* --- Matchs en vente, avec leur page officielle (compte connecté) -------------- */}
+      {withTickets ? (
+        <View style={{ gap: spacing.sm }} testID="matches-tickets">
+          <Text variant="title2" accessibilityRole="header">
+            {t('stay.matches.tickets.title')}
+          </Text>
+          {events === null ? (
+            <Button
+              title={busy ? t('stay.matches.tickets.searching') : t('stay.matches.tickets.search')}
+              icon="search-outline"
+              variant="secondary"
+              loading={busy}
+              onPress={() => void findMatches()}
+              testID="matches-find"
+            />
+          ) : events.length === 0 ? (
+            <Text variant="footnote" tone="secondary" testID="matches-none">
+              {t('stay.matches.tickets.none')}
+            </Text>
+          ) : (
+            <Card padding="none">
+              {events.map((event, index) => (
+                <View key={event.id}>
+                  {index > 0 ? <Divider inset={spacing.md} /> : null}
+                  <View style={[styles.row, { gap: spacing.sm, padding: spacing.md }]} testID={`matches-event-${event.id}`}>
+                    <View style={[styles.flex, { gap: 2 }]}>
+                      <Text variant="body" weight="semibold" numberOfLines={2}>
+                        {event.title}
+                      </Text>
+                      <Text variant="footnote" tone="secondary">
+                        {[formatDayShort(event.day), event.time, event.venue].filter(Boolean).join(' · ')}
+                      </Text>
+                    </View>
+                    <Button
+                      title={t('stay.matches.tickets.open')}
+                      icon="ticket-outline"
+                      size="sm"
+                      variant="tonal"
+                      onPress={() => void openTickets(event)}
+                      accessibilityLabel={t('stay.matches.tickets.openA11y', { title: event.title })}
+                      testID={`matches-open-${event.id}`}
+                    />
+                  </View>
+                </View>
+              ))}
+            </Card>
+          )}
+          <Text variant="caption" tone="tertiary">
+            {t('stay.matches.tickets.source')}
+          </Text>
+        </View>
+      ) : null}
+
+      {/* --- Stades et salles d'OpenStreetMap ; rien du tout quand la carte n'en connaît pas ---- */}
+      {venues.length > 0 || !stay.ready ? (
+        <>
+          <View style={{ gap: spacing.sm }} testID="matches-venues">
+            <View style={[styles.row, { gap: spacing.sm }]}>
+              <Text variant="title2" accessibilityRole="header" style={styles.flex}>
+                {t('stay.matches.venues')}
+              </Text>
+              {venues.length > 0 ? (
+                <Text variant="footnote" tone="secondary" testID="matches-venues-count">
+                  {tn('stay.matches.venuesCount', venues.length)}
+                </Text>
+              ) : null}
+            </View>
+            <CatalogStatus stay={stay} when="pending" />
+            {venues.length > 0 ? (
+              <Card padding="none">
+                {shownVenues.map((venue, index) => {
+                  const facts = [
+                    sportsLabel(venue.place),
+                    capacityLabel(venue.place),
+                    formatDistance(venue.distanceMeters),
+                  ]
+                    .filter(Boolean)
+                    .join(' · ');
+                  return (
+                    <View key={venue.place.id}>
+                      {index > 0 ? <Divider inset={spacing.md} /> : null}
+                      <ListRow
+                        title={venue.place.name}
+                        subtitle={facts}
+                        left={
+                          <View style={[styles.icon, { backgroundColor: outingColors.matches.fill }]}>
+                            <Icon name="trophy" size={22} color={outingColors.matches.ink} />
+                          </View>
+                        }
+                        onPress={() => router.push(placePath(tripId, venue.place.id))}
+                        accessibilityLabel={`${t('stay.matches.openVenueA11y', { name: venue.place.name })}. ${facts}`}
+                        chevron={!venue.place.website}
+                        right={
+                          venue.place.website ? (
+                            <IconButton
+                              icon="globe-outline"
+                              tone="primary"
+                              onPress={() => void openSite(venue)}
+                              accessibilityLabel={t('stay.matches.siteA11y', { name: venue.place.name })}
+                              testID={`matches-site-${venue.place.id}`}
+                            />
+                          ) : undefined
+                        }
+                        testID={`matches-venue-${venue.place.id}`}
+                      />
+                    </View>
+                  );
+                })}
+              </Card>
+            ) : null}
+            {venues.length > FIRST && !allVenues ? (
+              <Button
+                title={tn('stay.matches.allVenues', venues.length - FIRST)}
+                variant="ghost"
+                icon="chevron-down"
+                onPress={() => setAllVenues(true)}
+                testID="matches-more-venues"
+              />
+            ) : null}
+          </View>
+          <Text variant="caption" tone="tertiary" align="center">
+            {t('discover.osm.credit')}
+          </Text>
+        </>
+      ) : null}
+    </PicturePage>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center' },
-  wrap: { flexWrap: 'wrap' },
-  icon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  icon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

@@ -24,6 +24,18 @@ export const familyColors: Readonly<Record<ExploreKey, { fill: string; ink: stri
   pet: { fill: '#A8642F', ink: LIGHT },
 };
 
+/** Des images qui n'ont pas leur couleur à elles (les sports) : chacune prend la suivante, deux voisines diffèrent toujours. */
+const ROUND: readonly { fill: string; ink: string }[] = [
+  { fill: '#0A7E8C', ink: LIGHT },
+  { fill: '#FFB52E', ink: DARK },
+  { fill: '#E5502F', ink: LIGHT },
+  { fill: '#7B4FC9', ink: LIGHT },
+  { fill: '#2F6FD6', ink: LIGHT },
+  { fill: '#FF9DB6', ink: DARK },
+  { fill: '#C2337A', ink: LIGHT },
+];
+export const roundColor = (index: number) => ROUND[index % ROUND.length]!;
+
 /** Les images de « Ça se passe » et des excursions. */
 export const outingColors = {
   concerts: { fill: '#7B4FC9', ink: LIGHT },

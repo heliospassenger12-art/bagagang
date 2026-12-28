@@ -247,4 +247,76 @@ export const KIND_ART: Readonly<Partial<Record<string, readonly KindDrawing[]>>>
   cityRun: [
     { full: require('@/assets/images/activites/cityRun.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/cityRun-mini.webp') as ImageSourcePropType },
   ],
+  sportRugby: [
+    { full: require('@/assets/images/activites/sportRugby.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportRugby-mini.webp') as ImageSourcePropType },
+  ],
+  sportBasketball: [
+    { full: require('@/assets/images/activites/sportBasketball.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportBasketball-mini.webp') as ImageSourcePropType },
+  ],
+  sportHandball: [
+    { full: require('@/assets/images/activites/sportHandball.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportHandball-mini.webp') as ImageSourcePropType },
+  ],
+  sportVolleyball: [
+    { full: require('@/assets/images/activites/sportVolleyball.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportVolleyball-mini.webp') as ImageSourcePropType },
+  ],
+  sportIceHockey: [
+    { full: require('@/assets/images/activites/sportIceHockey.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportIceHockey-mini.webp') as ImageSourcePropType },
+  ],
+  sportTennis: [
+    { full: require('@/assets/images/activites/sportTennis.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportTennis-mini.webp') as ImageSourcePropType },
+  ],
+  sportCycling: [
+    { full: require('@/assets/images/activites/sportCycling.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportCycling-mini.webp') as ImageSourcePropType },
+  ],
+  sportMotorsport: [
+    { full: require('@/assets/images/activites/sportMotorsport.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportMotorsport-mini.webp') as ImageSourcePropType },
+  ],
+  sportAthletics: [
+    { full: require('@/assets/images/activites/sportAthletics.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportAthletics-mini.webp') as ImageSourcePropType },
+  ],
+  sportCombat: [
+    { full: require('@/assets/images/activites/sportCombat.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportCombat-mini.webp') as ImageSourcePropType },
+  ],
+  sportHorseRacing: [
+    { full: require('@/assets/images/activites/sportHorseRacing.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportHorseRacing-mini.webp') as ImageSourcePropType },
+  ],
+  sportFieldHockey: [
+    { full: require('@/assets/images/activites/sportFieldHockey.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportFieldHockey-mini.webp') as ImageSourcePropType },
+  ],
+  sportWaterPolo: [
+    { full: require('@/assets/images/activites/sportWaterPolo.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportWaterPolo-mini.webp') as ImageSourcePropType },
+  ],
+  sportSwimming: [
+    { full: require('@/assets/images/activites/sportSwimming.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportSwimming-mini.webp') as ImageSourcePropType },
+  ],
+  sportWinterSports: [
+    { full: require('@/assets/images/activites/sportWinterSports.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportWinterSports-mini.webp') as ImageSourcePropType },
+  ],
+  sportTableTennis: [
+    { full: require('@/assets/images/activites/sportTableTennis.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportTableTennis-mini.webp') as ImageSourcePropType },
+  ],
+  sportBadminton: [
+    { full: require('@/assets/images/activites/sportBadminton.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportBadminton-mini.webp') as ImageSourcePropType },
+  ],
+  sportGolf: [
+    { full: require('@/assets/images/activites/sportGolf.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportGolf-mini.webp') as ImageSourcePropType },
+  ],
+  sportAmericanFootball: [
+    { full: require('@/assets/images/activites/sportAmericanFootball.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportAmericanFootball-mini.webp') as ImageSourcePropType },
+  ],
+  sportBaseball: [
+    { full: require('@/assets/images/activites/sportBaseball.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportBaseball-mini.webp') as ImageSourcePropType },
+  ],
+  sportCricket: [
+    { full: require('@/assets/images/activites/sportCricket.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportCricket-mini.webp') as ImageSourcePropType },
+  ],
+  sportFloorball: [
+    { full: require('@/assets/images/activites/sportFloorball.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportFloorball-mini.webp') as ImageSourcePropType },
+  ],
+  sportGymnastics: [
+    { full: require('@/assets/images/activites/sportGymnastics.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportGymnastics-mini.webp') as ImageSourcePropType },
+  ],
+  sportDarts: [
+    { full: require('@/assets/images/activites/sportDarts.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportDarts-mini.webp') as ImageSourcePropType },
+  ],
 };

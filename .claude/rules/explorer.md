@@ -127,8 +127,8 @@ paths:
   « Ouvert » = aucun signe de fermeture sur Wikidata le jour du relevé. Un parc douteux s'écarte dans `REJECTED`
   de `gen.py` (jamais à la main dans le fichier généré). Ni prix, ni horaires, ni durée de trajet.
 
-- **« Matchs à voir »** (`MatchesScreen`, `/trip/<id>/discover/matches`, `src/domain/sports.ts`) : 25 sports, chacun
-  ouvre une recherche web neutre (sport, lieu, mois du séjour, « billets » ; rien sur la personne). L'app n'a pas
+- **« Matchs à voir »** (`MatchesScreen`, `/trip/<id>/discover/matches`, `src/domain/sports.ts`) : 25 sports, une grande image chacun
+  (même page que « Excursions » : `PicturePage`, `PictureTile`, 28/12), qui ouvre une recherche web neutre (sport, lieu, mois du séjour, « billets » ; rien sur la personne). L'app n'a pas
   de calendrier et n'invente JAMAIS un match. « Stades et salles » vient d'OpenStreetMap (stade ; salle ou
   patinoire seulement avec au moins 1 000 places écrites), du plus grand au plus petit, avec le site officiel s'il
   y est écrit. « Avec billets » = événements Ticketmaster de catégorie sport, par la fonction `evenements` (mêmes

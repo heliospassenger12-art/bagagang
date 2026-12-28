@@ -11,7 +11,6 @@ import { kindLabel, placePath } from '@/features/discover/discoverDisplay';
 import { drawing } from '@/features/discover/explore';
 import { PictureGrid, PicturePage } from '@/features/discover/PicturePage';
 import { PictureTile } from '@/features/discover/PictureTile';
-import { RoundIcon } from '@/features/discover/RoundIcon';
 import { stayMonthLabel } from '@/features/discover/seasonalDisplay';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { excursionKindLabel, newExcursionPath } from '@/features/planning/excursionDisplay';
@@ -20,7 +19,7 @@ import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { openEventLink } from '@/services/localEvents';
 import { openOfficialLink } from '@/services/officialLinks';
-import { BrandTitle, Button, Card, Divider, elevation, Icon, IconButton, ListRow, PressableScale, Sheet, Text, useTheme, useToast } from '@/ui';
+import { BrandTitle, Button, Card, Divider, elevation, Icon, IconButton, ListRow, PressableScale, Text, useTheme, useToast } from '@/ui';
 import { brand } from '@/ui/brand';
 import { outingColors } from '@/ui/familyColors';
 
@@ -60,7 +59,6 @@ function ExcursionsContent({ ctx }: { ctx: TripContext }) {
   const { placeName, stay: dates, center } = useDiscoverData(ctx);
   const guides = useMemo(() => areaGuides(stay.area), [stay.area]);
   const [all, setAll] = useState(false);
-  const [info, setInfo] = useState(false);
   const kinds = useMemo(() => excursionKindsFor(center, dates?.start ?? null), [center, dates?.start]);
   const shown = all ? guides : guides.slice(0, FIRST);
   const when = dates ? stayMonthLabel(dates.start) : '';
@@ -77,7 +75,11 @@ function ExcursionsContent({ ctx }: { ctx: TripContext }) {
     <PicturePage
       title={placeName && placeName.length <= 22 ? t('planning.excursion.find.question', { city: placeName }) : t('planning.excursion.find.questionHere')}
       colors={outingColors.excursions}
-      info={<RoundIcon icon="information" onPress={() => setInfo(true)} accessibilityLabel={t('common.moreInfo', { title: t('planning.excursion.find.infoTitle') })} testID="excursions-info" />}
+      info={{
+        title: t('planning.excursion.find.infoTitle'),
+        lines: [t('planning.excursion.find.info1'), t('planning.excursion.find.info2'), t('planning.excursion.find.info3')],
+        testID: 'excursions-info',
+      }}
       testID="excursions-screen">
       <StopSwitcher trip={ctx.trip} />
 
@@ -193,15 +195,6 @@ function ExcursionsContent({ ctx }: { ctx: TripContext }) {
       <Text variant="caption" tone="tertiary" align="center">
         {t('discover.osm.credit')}
       </Text>
-      <Sheet visible={info} onClose={() => setInfo(false)} title={t('planning.excursion.find.infoTitle')} testID="excursions-info-sheet">
-        <View style={{ gap: spacing.md, paddingBottom: spacing.lg }}>
-          {[t('planning.excursion.find.info1'), t('planning.excursion.find.info2'), t('planning.excursion.find.info3')].map((line) => (
-            <Text key={line} variant="callout">
-              {line}
-            </Text>
-          ))}
-        </View>
-      </Sheet>
     </PicturePage>
   );
 }

@@ -22,6 +22,12 @@ if len(sys.argv) > 1:
         if not source.exists():
             continue
         image = Image.open(source).convert('RGB')
+        if key.startswith('sport'):
+            # Les sports restent en largeur : leurs athlètes ne tiennent pas dans un carré.
+            image.resize((720, round(720 * image.height / image.width)), Image.LANCZOS).save(OUT / f'{key}.webp', quality=74, method=6)
+            side, left = image.height, (image.width - image.height) // 2
+            image.crop((left, 0, left + side, side)).resize((252, 252), Image.LANCZOS).save(OUT / f'{key}-mini.webp', quality=74, method=6)
+            continue
         # Un léger recadrage : le bord du dessin est parfois irrégulier.
         cut = round(image.width * 0.02)
         image = image.crop((cut, cut, image.width - cut, image.height - cut))

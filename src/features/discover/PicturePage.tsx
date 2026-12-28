@@ -1,17 +1,27 @@
 import { router, useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
-import { BrandTitle, Screen, useBarColor, useSafeInsets, useTheme } from '@/ui';
+import { BrandTitle, Screen, Sheet, Text, useBarColor, useSafeInsets, useTheme } from '@/ui';
 
 import { RoundIcon } from './RoundIcon';
 
+export interface PicturePageProps {
+  title: string;
+  colors: { fill: string; ink: string };
+  /** L'explication rangée derrière le « i ». */
+  info?: { title: string; lines: readonly string[]; testID: string };
+  children: ReactNode;
+  testID?: string;
+}
+
 /** Une page ouverte depuis Explorer, dans le même esprit : un haut de page en couleur, un grand titre, puis de grandes images. */
-export function PicturePage({ title, colors, info, children, testID }: { title: string; colors: { fill: string; ink: string }; info?: ReactNode; children: ReactNode; testID?: string }) {
+export function PicturePage({ title, colors, info, children, testID }: PicturePageProps) {
   const { spacing } = useTheme();
   const insets = useSafeInsets();
+  const [open, setOpen] = useState(false);
   const focused = useIsFocused();
   useBarColor(focused ? colors.fill : null);
   return (
@@ -21,13 +31,24 @@ export function PicturePage({ title, colors, info, children, testID }: { title: 
         <View style={styles.bar}>
           {/* Une page ouverte directement n'a pas d'historique : on revient à l'accueil. */}
           <RoundIcon icon="chevron-back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} accessibilityLabel={t('common.back')} testID="picture-page-back" />
-          {info}
+          {info ? <RoundIcon icon="information" onPress={() => setOpen(true)} accessibilityLabel={t('common.moreInfo', { title: info.title })} testID={info.testID} /> : null}
         </View>
         <BrandTitle size={30} color={colors.ink}>
           {title}
         </BrandTitle>
       </View>
       <View style={{ gap: spacing.lg, paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: insets.bottom + spacing.xl }}>{children}</View>
+      {info ? (
+        <Sheet visible={open} onClose={() => setOpen(false)} title={info.title} testID={`${info.testID}-sheet`}>
+          <View style={{ gap: spacing.md, paddingBottom: spacing.lg }}>
+            {info.lines.map((line) => (
+              <Text key={line} variant="callout">
+                {line}
+              </Text>
+            ))}
+          </View>
+        </Sheet>
+      ) : null}
     </Screen>
   );
 }

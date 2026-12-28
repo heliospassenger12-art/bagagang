@@ -11,6 +11,8 @@ export interface PictureTileProps {
   count?: number;
   /** Toute la largeur : la dernière image d'un nombre impair. */
   wide?: boolean;
+  /** Un peu plus haute : les sports, dont l'image montre quelqu'un en entier. */
+  tall?: boolean;
   /** Ouvre une page web : une petite flèche le dit. */
   external?: boolean;
   onPress: () => void;
@@ -19,7 +21,7 @@ export interface PictureTileProps {
 }
 
 /** Une grande image à toucher, son nom sur une couleur franche. Deux par ligne dans `PictureGrid`. */
-export function PictureTile({ art, label, colors, count = 0, wide = false, external = false, onPress, accessibilityLabel, testID }: PictureTileProps) {
+export function PictureTile({ art, label, colors, count = 0, wide = false, tall = false, external = false, onPress, accessibilityLabel, testID }: PictureTileProps) {
   const theme = useTheme();
   const { radius, spacing } = theme;
   return (
@@ -28,7 +30,7 @@ export function PictureTile({ art, label, colors, count = 0, wide = false, exter
       onPress={onPress}
       accessibilityRole={external ? 'link' : 'button'}
       accessibilityLabel={accessibilityLabel ?? label}
-      style={[styles.tile, wide && styles.wide, elevation(theme, 'sm'), { borderRadius: radius.xl, backgroundColor: colors.fill }]}
+      style={[styles.tile, tall && styles.tall, wide && styles.wide, elevation(theme, 'sm'), { borderRadius: radius.xl, backgroundColor: colors.fill }]}
       testID={testID}>
       <View style={[styles.clip, { borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl }]}>
         {art ? <Image source={art} style={styles.art} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
@@ -48,6 +50,7 @@ export function PictureTile({ art, label, colors, count = 0, wide = false, exter
 
 const styles = StyleSheet.create({
   tile: { height: 146, flexBasis: '47%', flexGrow: 1 },
+  tall: { height: 186 },
   wide: { flexBasis: '100%', height: 176 },
   clip: { flex: 1, overflow: 'hidden' },
   flex: { flex: 1, minWidth: 0 },
