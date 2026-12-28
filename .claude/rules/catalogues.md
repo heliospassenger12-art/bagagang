@@ -1,0 +1,152 @@
+---
+paths:
+  - "docs/destinations/**"
+  - "docs/villes/**"
+  - "docs/tops/**"
+  - "docs/ski/**"
+  - "docs/photos/**"
+  - "docs/couvertures/**"
+  - "docs/envies/**"
+  - "docs/activites/**"
+  - "scripts/stay/**"
+  - "public/france/**"
+  - "public/stay/**"
+  - "src/data/catalog/**"
+  - "src/data/ski/**"
+  - "src/data/*Art.ts"
+  - "src/data/*Tiles.ts"
+  - "src/data/*Packs.ts"
+  - "src/data/town*"
+  - "src/data/inspiration*"
+  - "src/data/placePhotos.ts"
+  - "src/data/polarPhotos.ts"
+  - "src/features/ideas/**"
+  - "src/features/tops/**"
+  - "src/features/inspiration/**"
+  - "src/features/stay/**"
+  - "src/domain/places.ts"
+  - "src/domain/placePhotos.ts"
+  - "src/domain/tripCatalog.ts"
+  - "src/domain/stayPack.ts"
+  - "src/domain/franceCatalog.ts"
+  - "src/domain/towns.ts"
+  - "src/domain/sights.ts"
+  - "src/domain/ideas.ts"
+  - "src/domain/tops.ts"
+  - "src/domain/inspiration.ts"
+  - "src/domain/skiResorts.ts"
+  - "src/domain/partnerPhotos.ts"
+  - "src/domain/kindDrawing.ts"
+  - "src/services/tripCatalog.ts"
+  - "src/services/franceCatalog.ts"
+  - "src/services/placePhotos.ts"
+  - "src/services/discoverOsm.ts"
+  - "src/ui/RemoteImage.tsx"
+  - "src/ui/envieColors.ts"
+---
+
+# Lieux, photos et dessins fabriqués : villes, France, tops, ski, « Où partir ? », catalogue du séjour
+
+- Photos des lieux (`src/domain/placePhotos.ts`, `src/services/placePhotos.ts`, `PlaceThumb`, `PlacePhotoHeader`) :
+  Wikimedia Commons SEULEMENT (licence libre, auteur et licence obligatoires, `sanitizePlacePhoto`), crédit affiché
+  sous la photo sur la fiche du lieu (lien vers la page Commons). Lieux du catalogue : `src/data/placePhotos.ts`,
+  GÉNÉRÉ par `docs/photos/gen.py` (article Wikipédia proche ET au nom correspondant, sinon photo Commons prise à
+  moins de 150 m dont le nom de fichier contient le nom du lieu ; relu à la main) : ne jamais l'éditer à la main.
+  Lieux OpenStreetMap : photo seulement par leurs étiquettes `wikimedia_commons` / `image` (fichier Commons) ou
+  `wikidata`, jamais deviner par le nom. Sans photo sûre :
+  le dessin BagaGang de son genre (27/12, demande du propriétaire : `docs/activites/`, `src/data/kindArt.ts` GÉNÉRÉ par `installer.py`,
+  `src/domain/kindDrawing.ts`, `kindDrawing()`), toujours marqué « Illustration » ; l'icône seulement si aucun dessin ne dirait juste.
+  Restaurant, café ou bar du catalogue sans photo de lui : ILLUSTRATION de ce qu'on y sert (`illustration`,
+  `DISHES`/`ILLUSTRATED` de `gen.py`, chaque photo regardée), toujours marquée « Illustration » sur la vignette et
+  « ce n'est pas une photo du lieu » sur la fiche ; jamais pour un monument ou un marché. Demande réseau (liste `NETWORK_NEEDS`), mémorisée sur le téléphone ; adresses réécrites vers
+  `upload.wikimedia.org`. Jamais de photo Google (payant, compte requis).
+- Photographes partenaires (`src/domain/partnerPhotos.ts`, `PARTNER_PHOTOS` dans `src/data/partners/`, livrée VIDE) :
+  une photo prêtée par licence ÉCRITE et datée (`docs/legal/CONTRAT-PHOTOGRAPHE.md`) remplace la photo libre d'une
+  destination de « Où partir ? » pendant la licence, puis l'app revient seule à la photo libre. Les écrans lisent
+  `INSPIRATION` dans `src/data/inspirationThemes.ts` (jamais dans le fichier généré). Crédit « nom · photographe
+  partenaire » (`photoCredit`, `PlacePhoto.partner`), nom et lien dans la page `/suggestions`. Un fichier sous
+  licence n'entre JAMAIS dans le dépôt (il est public) ; son hôte s'ajoute à `img-src` de `scripts/web-security.mjs`.
+
+- **Toutes les villes** (28/12, `docs/villes/README.md`) : `public/villes/` (toutes les communes de France, villes du monde de plus de 1 000
+  habitants ; `src/domain/towns.ts`, `src/services/towns.ts`, retenues dans `src/data/townBook.ts` pour que `knownDestination` les trouve) et
+  `public/lieux/` (lieux connus avec photo, `src/domain/sights.ts`, `useAround`). GÉNÉRÉS : ne pas les éditer. Autour d'une ville on montre
+  30 km, et une AUTRE ville n'est jamais une activité (Genève n'est pas « à ne pas manquer » à Annecy).
+- **« Je cherche des idées »** (28/12, `/ideas`, `src/features/ideas/`, `src/domain/ideas.ts`, `src/services/ideas.ts`) : la pochette ouvre le
+  monde entier. Une recherche (pays, villes), UNE rangée de continents, puis des rangées de photos : à ne pas manquer, insolite, pays, tops 100,
+  « Où partir ? ». Page d'un pays (`/ideas/JP`), d'une ville (`/ideas/city`), listes entières ; tout mène à « Nouveau voyage », destination écrite.
+  `public/pays/` est GÉNÉRÉ (`docs/villes/pays.py`). Numéro = nombre d'articles, jamais une note ; l'insolite n'est pas numéroté (`Place.odd`).
+- **Dessins des villes** (`townArt(nom, pays)`, `src/services/townArt.ts`) : celui de l'app, sinon celui du site (`public/villes-dessins/`, vingt
+  par pays, et pour la France les 200 plus grandes et 52 villes de vacances : `docs/villes/france.json`) ; « Illustration », jamais une photo. Couverture d'un voyage : `TripCoverImage` (l'image de l'app dessous, donc jamais de trou sans réseau).
+
+- **Destinations générées** (`docs/destinations/`, `src/data/catalog/generated.ts` GÉNÉRÉ par `gen.py`, liste dans
+  `top100.json`, lots de 10) : lieux connus lus sur Wikidata et Wikipédia. Étoiles = notoriété (nombre de langues de
+  Wikipédia), libellé « Lieu célèbre » ; texte = début de l'article Wikipédia fr, crédité sur la fiche (CC BY-SA 4.0) ;
+  photo = fichier Commons de la fiche Wikidata, lue en ligne avec son crédit. JAMAIS de prix, d'horaires, d'adresse
+  ni de durée pour ces lieux (les sources ne les donnent pas) ; pas de restaurants. Les lieux écrits à la main passent
+  d'abord, sans doublon. Un faux lieu se retire dans `REJECTED_NAMES` de `gen.py`, jamais dans le fichier généré.
+  Relevé approfondi d'une ville (`"deep": true`, `perCity`, `capScale`, `minLangs` dans `top100.json`, `DEST_ONLY=clé,clé`) :
+  Lyon et Strasbourg ; `KEEP_ANYWAY` garde un lieu relu à la main malgré `minLangs`.
+
+- **Illustrations des destinations** (`docs/couvertures/`, `src/data/destinationArt.ts` GÉNÉRÉ par `installer.py` depuis
+  `liste.json`, images dans `assets/images/destinations/`) : dessins faits par IA à la charte BagaGang, jamais présentés
+  comme des photos. `tripCover()` choisit à l'affichage : une illustration choisie à la main est toujours respectée ; un
+  lieu non dessiné reçoit une image sans lieu reconnaissable, jamais une autre ville.
+- **Stations de ski** (`docs/ski/`, `src/data/ski/resorts.ts` GÉNÉRÉ par `gen.py`, `src/domain/skiResorts.ts`,
+  `src/data/ski/index.ts`) : stations d'Europe lues sur Wikidata (fiches « station de sports d'hiver ») et dans les
+  catégories de Wikipédia (villages-stations, montagnes où l'on skie ; règles dans `docs/ski/README.md`). Faits STABLES seulement : nom, pays,
+  point GPS, altitude, site officiel (jamais l'accueil d'une mairie). JAMAIS de prix de forfait ou de logement,
+  d'enneigement ni de nombre de pistes : la carte « Station de ski » (`SkiResortCard`, Activités) ouvre le site
+  officiel ou des recherches web neutres. Proposées dans « Où allez-vous ? » (clé `ski-Q…`) et sur le globe
+  (pastille « Ski ») ; un voyage vers une station (ou de type Ski) ajoute au catalogue du séjour les lieux
+  « neige » d'OpenStreetMap (loueurs, écoles de ski, luge). Ne jamais écrire « toutes les stations » : c'est ce que
+  Wikidata et Wikipédia référencent, et l'app le dit. Fiche fausse → `REJECTED` dans `gen.py` (on écarte, on ne corrige pas).
+  Pays d'une station : dans `DESTINATION_COUNTRIES` ; sans relevé de papiers, dans `ENTRY_RULES_PENDING` (l'app dit
+  « pas encore de relevé » et renvoie au site officiel). Test : `src/data/ski/resorts.test.ts`.
+- **Catalogue du séjour** (`src/domain/tripCatalog.ts`, `src/services/tripCatalog.ts`, `src/features/stay/`) : dès
+  qu'un voyage est prévu, l'app télécharge D'AVANCE ce qu'OpenStreetMap connaît autour de chaque étape (visites,
+  restos, loisirs, stades, commerces utiles) et le garde sur le téléphone (`escale.trip-catalog.v1`, 30 jours, puis
+  rafraîchi) : Activités s'en sert sans réseau. Tant qu'il en manque, la carte dit « Revenez plus tard pour avoir
+  l'ensemble du catalogue de votre séjour ! » (`CatalogStatus`, page du voyage et Activités). Le serveur Overpass
+  est gratuit et partagé : UNE demande à la fois, une pause entre deux, attente après un échec (30 s, 2 min,
+  10 min), jamais de boucle (`downloadTripCatalog`) ; deux serveurs publics (`OVERPASS_URLS`, aussi dans
+  `scripts/web-security.mjs` ; le dernier qui a répondu passe d'abord). Ils refusent (406) une demande anonyme : l'app
+  donne donc l'adresse du SITE, jamais la page (`IDENTITY`, `referrerPolicy: 'origin'`), pour ce service seulement ;
+  sur téléphone, `User-Agent: BagaGang/1.0`. Demandes légères (« visites » en quatre), une partie refusée ne bloque
+  pas les suivantes, raison du refus affichée sous la carte (`lastOverpassIssue`) ; une réponse coupée (`remark`) n'est jamais gardée. Ne part du
+  téléphone que le centre de l'étape et, pour les commerces, le logement ARRONDI à ~1 km (`dailySearchPoint`) : le
+  point exact reste sur le téléphone, et seuls les événements que la personne VOIT servent à trouver son logement.
+  Réglages › « Catalogue du séjour » coupe le téléchargement automatique (`session.catalogAutoOff` ; un bouton
+  « Télécharger » reste). Si la place manque, le catalogue cède la sienne, jamais les voyages. Les réponses
+  d'Overpass ne se testent pas depuis le cloud (hôte fermé) : tests avec de fausses réponses seulement, à dire.
+- **Destinations préparées d'avance** (27/12) : `public/stay/<centre>.json` (les 7 parties du catalogue) et `public/stay/lignes/<centre>.json`
+  (lignes de « Transports »), avec `src/data/stayPacks.ts` et `transitPacks.ts` : GÉNÉRÉS par `node scripts/stay/preparer.mjs` et
+  `node scripts/stay/lignes.mjs` (code même de l'app, serveur d'OpenStreetMap France, une ville écrite seulement si tout est arrivé).
+  L'app lit d'abord ce fichier (`src/domain/stayPack.ts`) : rien n'est demandé à Overpass, sauf « Mettre à jour », un séjour au ski,
+  un logement à plus de 4 km du centre ou une destination hors liste. À refaire de temps en temps (rien d'automatique).
+- **Toute la France d'avance** (28/12, `docs/villes/README.md`) : `public/france/` = ce qu'OpenStreetMap connaît dans tout le pays (outre-mer
+  compris), par cases d'un demi-degré coupées en quatre quand elles sont lourdes ; `sorties/` (visites, loisirs, stades, sensations, guides) et
+  `table/` (restos, commerces). GÉNÉRÉ par `node scripts/stay/france.mjs`, contrôlé par `france-verifier.mjs`. Après le fichier de la destination,
+  l'app lit ces cases (`src/domain/franceCatalog.ts` : jusqu'où aller et combien garder, `src/services/franceCatalog.ts`) ; une case manque = rien,
+  jamais une moitié. « Que faire à… » (`/ideas/city`) s'en sert aussi (`franceAround`). Changer une étiquette dans `places.ts` = refaire le relevé.
+- **La vie d'une petite commune** (`EVERYDAY_THEMES`) : piscine, bibliothèque, centre culturel, centre équestre, domaine viticole, vente à la ferme ;
+  un bassin privé n'est jamais proposé (`leisure=swimming_pool` seulement si la carte le dit ouvert à tous).
+
+- **« Les tops »** (`src/features/tops/`, `src/domain/tops.ts`, `/tops`, ligne sur l'accueil) : 32 catégories en tuiles
+  photo (`TOP_GROUPS`), puis `/tops/<genre>` : 100 lieux au plus par région, pays, continent et monde, rangés par notoriété (nombre de
+  Wikipédia, sans ceux des robots) ; sans article, pas de numéro. Jamais « meilleurs ». `src/data/catalog/tops/` est GÉNÉRÉ par
+  `docs/tops/gen.py` (méthode : `docs/tops/README.md`) : ne pas l'éditer. Un fichier par genre, chargé à son ouverture (`loadTopRows`) :
+  ne jamais importer `rows/*` directement, l'app deviendrait énorme.
+- **Photos relevées à l'avance** (`CommonsPhoto`, `decodeCommonsPhoto`, `thumbUrl` dans `src/domain/placePhotos.ts`) : tops, lieux générés
+  du catalogue, fêtes et stations de ski (`src/data/catalog/photoCredits.ts`, GÉNÉRÉ par `docs/photos/catalogue.py`). Auteur et licence
+  toujours écrits près de la grande photo ; vignette de liste en 250 px, tuile en 500 px, jamais l'image entière.
+  Photo venue d'Internet : toujours `RemoteImage` (`src/ui`), jamais `Image` seule (il réessaie quand Wikimedia dit « trop de demandes » : dix secondes d'attente demandées, donc l'icône est dessous dès le début ;
+  vignette `thumbUrl` 250 ou 500, et seules les cartes proches de l'écran sont montées).
+- **« Où partir ? »** (`src/features/inspiration/`, `src/domain/inspiration.ts`, `/inspiration`, entrée sur l'accueil) :
+  10 envies, 100 destinations d'Europe hors du « top 100 », une par une en plein écran (« Ça me tente » / « Passer »,
+  geste ET boutons). Refait le 27/12 (« très laide, très peu de couleurs ») : une envie = une AFFICHE plein écran (`EnviePage`), dessinée par IA
+  (`assets/images/envies/`, `docs/envies/`), jamais présentée comme une photo ; chaque envie a son monde de couleurs (`envieColors.ts`, contraste testé ;
+  `envieLook.ts`), gardé dans ses cartes (`DeckCard`) et dans « Mes idées » (`IdeaCard`). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis
+  `inspiration.json` (photo = fiche Wikidata, créditée ; sans photo sûre, icône) : ne pas l'éditer à la main.
+  « Mes idées de voyage » reste sur le téléphone (`session.inspirationLikedByUser`, jamais synchronisé) :
+  UN seul bouton « Créer un voyage » en bas, on COCHE les idées à y mettre (`toggleTripIdea`, 5 au plus,
+  une seule idée = cochée d'office) ; il ouvre `/trip/new?destination=…` (noms cochés, modifiables).

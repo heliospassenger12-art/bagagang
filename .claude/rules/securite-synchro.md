@@ -1,0 +1,96 @@
+---
+paths:
+  - "supabase/**"
+  - "src/services/sync/**"
+  - "src/services/account*"
+  - "src/services/files.ts"
+  - "src/services/appLock.ts"
+  - "src/services/webLock.ts"
+  - "src/services/recovery.ts"
+  - "src/services/paperVault.ts"
+  - "src/services/onlineTrips.ts"
+  - "src/data/storage.ts"
+  - "src/data/cipher*"
+  - "src/data/syncState.ts"
+  - "src/data/session.ts"
+  - "src/data/db.ts"
+  - "src/domain/sync.ts"
+  - "src/domain/seal*"
+  - "src/domain/keyBoxes.ts"
+  - "src/domain/remoteShape.ts"
+  - "src/domain/hiddenLocation.ts"
+  - "src/domain/devices.ts"
+  - "src/features/account/**"
+  - "docs/SECURITE.md"
+  - "docs/CHIFFREMENT-BOUT-EN-BOUT.md"
+---
+
+# Base Supabase, synchro, chiffrement, session, fichiers en ligne, invitations
+
+- Synchro entre téléphones (`src/services/sync/`, `src/domain/sync.ts`, `src/data/syncState.ts`) : copie complète sur le
+  téléphone, file d'envoi (outbox) gardée hors ligne, lecture par `synced_at` ; la dernière version arrivée au SERVEUR gagne (il date lui-même les écritures, l'heure du téléphone peut être fausse : `applyRemote(…, { serverWins: true })`), sauf changement local pas encore envoyé. Conflits d'argent testés dans `engine.test.ts` (« argent : modifications en même temps »).
+  Tables synchronisées : `SYNCED_TABLES` ; en ajouter une = mêmes colonnes dans `schema.sql` (test de parité dans
+  `sync.test.ts`). Seuls les voyages en ligne (`onlineTripIds`) partent ; jamais avec des voyageurs simulés. On n'agit
+  en ligne qu'en son nom (sinon `forbidden`). Ce qui arrive du serveur passe par `db.applyRemote` (jamais
+  renvoyé). Compte : `src/services/account.ts` (code par e-mail ; sur le web, lien de l’e-mail lu par `sync/linkSignIn.ts`). Se déconnecter = redevenir un VISITEUR (demande du 27/12) : `accountShelf.ts` met tout à l'abri, chiffré, et le remet à la reconnexion au même compte ; ne jamais effacer une copie sans avoir relu l'autre ; réglages Supabase dans `.env` (clé publishable seulement).
+  Ne part que ce que la base accepterait (`canPushRow`, copie des règles RLS) ; favori, réaction et « lu » sur l'élément
+  d'un autre partent par des fonctions dédiées (`op: 'mine'`). Fichiers (billets, chat, albums : `FILE_FIELDS`) dans le
+  bucket privé `escale`, chemin `<voyage>/<chemin relatif>`, lisibles seulement par qui voit la ligne qui les cite
+  (cartes postales : images finales ET photos du recto, `postcardDesignFiles` ; films : vidéo finale) ;
+  `uriFor` renvoie `null` tant qu'un fichier n'est pas arrivé (l'écran montre son icône). Liens en boucle (billet ↔
+  événement, album ↔ couverture) : `DEFERRED_LINKS`. Cartes postales et films souvenirs : modifiés par leur auteur seul.
+  Réglages par média d'un film (légendes…) : JAMAIS dans `montages.edit` en ligne, mais dans `montage_clips`
+  (`montageClipRows` / `withMontageClips`), lus seulement par qui voit AUSSI le média. Fiche privée (`profiles`) :
+  une par personne, lue par elle seule ; deux téléphones du même compte gardent la plus récente (`sendProfile`).
+  Sélection CapCut et « Mes papiers » restent sur le téléphone. Base déjà installée : `supabase/mise-a-jour-2026-12-18.sql`
+  puis `supabase/mise-a-jour-2026-12-19.sql` (durcissement, voir « Sécurité »).
+  `supabase/mise-a-jour-2026-12-22.sql` (plafonds de nombre, avis, fonctions fermées à PUBLIC ; tests
+  `supabase/tests/securite/nuit-2026-12-22-*`) : appliqué en ligne le 22/12.
+  Connecté à un compte, un nouveau voyage ne propose aucun voyageur simulé.
+  Tests : `src/services/sync/engine.test.ts` (deux téléphones simulés, `fakeRemote.ts`).
+
+- **Base** : le bloc « Durcissement » reste à la FIN de `supabase/schema.sql` ; même contenu que
+  `supabase/mise-a-jour-2026-12-19.sql` (déjà appliqué en ligne). Toute NOUVELLE table : `grant` explicite à
+  `authenticated`, RLS, règles restrictives `_members_only` et `_keep_trip`, limite `_row_size`. Toute NOUVELLE
+  fonction SQL est fermée par défaut : `grant execute … to authenticated` explicite. Fonctions internes dans le
+  schéma `private`.
+- **Compteur discret** : `private.usage_stats()` (totaux seulement : comptes, voyages, groupes, activité ; aucun
+  contenu). Lu par la propriétaire dans Supabase > SQL Editor ; fermé à l'app. Pas d'outil de mesure externe.
+  Base déjà installée : `supabase/mise-a-jour-2026-12-20.sql` (appliqué en ligne).
+- **Invitations** : codes faits par le SERVEUR (`create_invite`, 30 jours, 7 après la mise à jour du 26/12, 10 essais ratés par heure → `too-many`),
+  lus par `invite_preview` / `join_trip` ; retirer quelqu'un annule les codes. L'app n'insère jamais de participant
+  ni d'invitation elle-même. « Annuler le lien » (`cancelInvite`) efface les codes du voyage.
+- **Fichiers en ligne** : chemin `^(media|thumbnails|tickets|chat|postcards|montages)/nom` seulement
+  (`isSharedFilePath`, `src/domain/remoteShape.ts`) ; seul l'auteur d'une ligne dépose ses fichiers
+  (`FILE_AUTHOR_FIELD`) ; une ligne ne peut citer que le fichier déposé par son auteur (`protect_file_citation`) ;
+  fichiers orphelins effacés une fois par jour (`my_orphan_files`) ; supprimer son compte efface d'abord ses fichiers.
+
+- **Session** : rangée dans le coffre du téléphone (`src/services/sync/sessionStore.ts`, `expo-secure-store`) ;
+  stockage du site, chiffré, sur le web. Lien de connexion (web) : vérifié avant d'être accepté, confirmation si ce
+  navigateur ne l'a pas demandé (`completeLinkSignIn`). « Réinitialiser » oublie aussi le compte et la session.
+
+- **Chiffrement sur l'appareil** (22 décembre 2026) : `src/data/storage.ts` chiffre (AES-256-GCM, texte `bg1:…`)
+  les trois magasins `SEALED_KEYS` (`escale.db.v1`, `escale.session.v1`, `escale.sync.v1`) ; les caches publics
+  (catalogue, photos, OpenStreetMap) restent en clair. Clés : `src/data/cipher.ts` (coffre du téléphone,
+  `expo-crypto` + `expo-secure-store`) et `cipher.web.ts` (clé NON exportable du navigateur, IndexedDB
+  `bagagang-coffre`). Une ancienne base en clair est relue puis réécrite chiffrée. Règle d'or : ne JAMAIS écraser
+  des données qu'on n'a pas su relire — coffre muet = `StorageLockedScreen` (« Réessayer » / « Repartir de zéro »),
+  clé perdue = copie gardée sous `<clé>.illisible`. Appareil qui ne sait pas chiffrer : enregistre comme avant.
+  « Réinitialiser » change les clés (`renewStorageKeys`). « Mes papiers » : fichiers chiffrés `papers/….bgc`
+  (`src/services/paperVault.ts`, clé « cet appareil seulement »), jamais de vignette, copie en clair seulement le
+  temps de l'aperçu (effacée en arrière-plan). Session du site chiffrée aussi (`sealedBrowserStorage`). Verrou de
+  l'app : Réglages › Sécurité (`AppLockGate`, `src/services/appLock.ts`, téléphone seulement). Tout nouveau magasin
+  de données personnelles s'ajoute à `SEALED_KEYS`. Limite à dire : sur le web, du code tournant DANS la page peut
+  se servir de la clé (pas la lire) ; l'app native n'a été vérifiée que par tests simulés.
+  Code d'ouverture du SITE : `services/webLock.ts` + `WebLockGate` (dans un `Modal`, au-dessus des feuilles), réglé par `WebLockSetting`.
+
+- **Position cachée** des photos et vidéos : effacée avant tout envoi (`src/domain/hiddenLocation.ts`, appelée par
+  `outgoingCopyOf`, seul passage des fichiers vers le serveur). L'original du téléphone n'est pas touché.
+
+- **Nouvelle clé au départ de quelqu'un** (`src/domain/keyBoxes.ts`, `services/sync/tripKeys.ts`) : seul le créateur la
+  change. ÉCRIRE avec `vault.tripKey` (la dernière), LIRE avec `vault.readingKeys` (toutes). On ne change jamais la clé
+  tant qu'un participant n'a pas d'adresse de boîte. SQL : `supabase/mise-a-jour-2026-12-26.sql`, APPLIQUÉE en ligne le 25/12 ; toute nouvelle modification de la base demande l'accord du
+  propriétaire.
+- **Alertes** : `ArrivalsCard` (quelqu'un a rejoint, sans base), `NewDeviceCard` et `DevicesRow` (`my_devices()`, sans adresse IP).
+
+- Tests d'attaque de la base : rejoués sur un Postgres local (procédure dans `docs/SECURITE.md`).

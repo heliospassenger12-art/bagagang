@@ -1,0 +1,77 @@
+---
+paths:
+  - "src/features/start/**"
+  - "src/features/launch/**"
+  - "src/features/onboarding/**"
+  - "src/features/home/**"
+  - "src/features/roadtrip/**"
+  - "src/features/trip/**"
+  - "src/domain/oneWay.ts"
+  - "src/domain/roadTrip.ts"
+  - "src/domain/destinations.ts"
+  - "src/ui/dateAnchor.ts"
+  - "src/ui/DateField.tsx"
+  - "src/data/destinations.ts"
+  - "docs/pochettes/**"
+  - "docs/kling-ouverture/**"
+  - "docs/logo/**"
+---
+
+# Ouverture, carrousel de pochettes, accueil, création d'un voyage, aller simple, road trip
+
+  Écran de démarrage de l'app (`expo-splash-screen` dans `app.json`) : fond crème `#FEF3E7`, comme la vidéo et comme l'icône (le nom écrit, rien d'autre : `docs/logo/`).
+  Sur le site, c'est `LaunchVideo.web.tsx` : la balise vidéo du navigateur, muette dès sa création (Safari sur iPhone ne lance rien sinon).
+  Ouverture (24/12, rythme refait le 27/12) : VIDÉO de 3 s (`LaunchVideo`, `assets/videos/ouverture.mp4`, dessin animé fait par IA depuis l'illustration
+  d'accueil, consignes dans `docs/kling-ouverture/` ; pauses, charge et propulsion de la valise montées par `rythme.py`), muette, un toucher la passe ; « Réduire les animations », vidéo qui ne démarre pas en 3 s
+  ou en erreur : l'animation dessinée (`LaunchAnimation`) reprend. Jamais plus de 6 s. Sur le site : à chaque ouverture (`?launch=0` la saute ; un navigateur piloté par un programme ne la joue qu'avec `?launch=1`).
+  Le début, court : animation d'ouverture → le prénom, seul et FACULTATIF (`OnboardingScreen` ; pas d'e-mail) → TROIS
+  façons de commencer (`src/features/start/StartChoice` : organiser, importer, chercher des idées) et, discret,
+  « Découvrir l'app en 1 minute » (`/tutorial`, aussi dans « Mon compte »). Le carrousel se retrouve toujours (27/12, demande du
+  propriétaire) : `/start` (`StartScreen`), par le chevron en haut de l'accueil et par « retour » depuis l'écran d'une pochette. Dès le
+  premier voyage il a CINQ pochettes (`START_WAYS`) : « Mes futurs voyages » (= l'accueil, et la première pochette pendant un voyage) et « Mes anciens voyages » (`/past`,
+  `PastTripsScreen`, avec Souvenirs) en plus. L'app S'OUVRE dessus à chaque lancement (`OpeningGate`, `opening.ts`), sauf lien vers un écran précis ou alerte à voir sur l'accueil
+  (`useUrgentNews` : code attendu, appareil inconnu, arrivée, voyages fermés). RIEN d'écrit au-dessus des pochettes : ni prénom, ni titre, ni « Accueil » (demande du 27/12) ; sans voyage, « Plus tard » est tout en bas. L'accueil reste ÉPURÉ : ne pas y remettre ce qui a sa pochette. Une seule fois (`onboardingDone`). Prénom passé :
+  « Moi » (`UNNAMED`), redemandé avant d'inviter ou de rejoindre (`useNameGate`), et jamais envoyé par-dessus le prénom du
+  compte. L'écran des choix (27/12, demande du propriétaire) = TROIS POCHETTES illustrées (coins ronds et cadre de la couleur du thème, jamais de bord dentelé), une par une en grand, sur un manège sans fin (`ring.ts` ; glisser, toucher une voisine, « Ouvrir ») ; dessin
+  de la pochette `Pack.tsx`, images et couleurs `packLook.ts` (illustrations IA, consignes dans `docs/pochettes/`), jamais rien de
+  repris d'une marque de cartes. Au toucher, `StartVeil` (posé à la racine) : la pochette gonfle, tremble et EXPLOSE vers
+  nous, son décor inonde l'écran, voyageurs et éclats (`shards.ts`, fabriqués par `docs/pochettes/eclats.py`) nous arrivent dessus, puis l'écran suivant ;
+  surtout pas une ouverture de paquet de cartes (demande du propriétaire). Une seule horloge. Transform et opacité seulement ; avec
+  « Réduire les animations », rien ne tourne tout seul et l'on passe directement. Sur le site, le toucher qui suit un glissement est ignoré
+  (`dragged`). Titres qui arrivent mot à mot : `KineticTitle` (`@/ui`), pour les moments de marque. Accueil : « Nouveau voyage » (`HomeHero` ; la destination n'est demandée qu'une fois, sur l'écran suivant),
+  mes voyages (`TripList` ; par dates, du plus proche au plus lointain ; appui long comme sur l'iPhone : les cartes tremblent, on les glisse,
+  on les épingle en haut, « − » supprime pour le créateur seul après « Êtes-vous sûr ? » ; ordre et épingles sur ce téléphone seulement :
+  `session.tripOrder`, `pinnedTripIds`, règles dans `tripOrder.ts`), puis des lignes (rejoindre, exemple avant le premier
+  voyage, tops, globe ; l'avis est dans « Mon compte ») → TROIS QUESTIONS, une
+  par écran (`StepScreen` : bandeau Lagon, trois traits, un seul bouton, « Passer » si utile) : 1 « Où et quand ? »
+  (`NewTripForm` : destination et dates, RIEN d'autre ; le nom est celui de la destination et se change dans « Modifier le
+  voyage », seul usage de `TripForm` ; dates : UN calendrier pour les deux, `TripDatesCard` +
+  `TripDatesSheet`, règles dans `dateRange.ts`, aussi dans « Modifier le voyage » : il reste ouvert entre le départ et le
+  retour, qui est au plus tôt le lendemain ; le DÉPART SEUL suffit, « Sans date de retour » : c'est un ALLER SIMPLE, `Trip.oneWay`, `src/domain/oneWay.ts` ; ne jamais inventer ni
+  réclamer un retour, ne jamais montrer `endDate` ni une durée dans ce cas : `formatTripDates` partout ; `endDate` n'est alors que la fin de la période à
+  organiser ; en ligne `end_date` = `OPEN_END`, sans nouvelle colonne ; rangé avec les anciens voyages 30 jours après le départ) ; le voyage est CRÉÉ ici, puis `/trip/<id>/start?step=who|budget|where` (`TripStartScreen`) :
+  2 « Qui vient ? » (`WhoStep` : adultes, enfants, animaux ; chacun est dessiné, `TravelersStage` ; aucune invitation ici) ; 3 « Quel budget ? » (`BudgetStep`). Tout est enregistré au fur et à mesure : le
+  chevron revient en arrière sans rien perdre (`where` = la question 1 remplie, elle modifie le voyage). « Je pars en solo »
+  règle l'étape Gang du fil ; « Passer » la laisse à faire. Fin : la page du voyage, directement, sans animation (28/12). Ne pas rajouter de question. `/trip/new?import=1` ouvre l'import d'emblée (« J'ai déjà réservé »). Ensuite, le fil « Préparer le voyage » guide
+  jusqu'au départ ; pendant et après, UNE suggestion (`NextStepCard`, `nextTripStep`), fermée pour de bon par sa croix.
+
+  Destination (« Où allez-vous ? », `DestinationField`) : propositions des villes connues (`DESTINATIONS`,
+  `src/data/destinations.ts`, recherche dans `src/domain/destinations.ts`) ; une ville reconnue règle fuseau et devise
+  (jamais une devise que l'app ne gère pas) ; une ville INCONNUE ne bloque jamais la création.
+
+- **Dates : on repart toujours de la dernière date vue** (`src/ui/dateAnchor.ts`, `DateField`) : valeur, sinon `openAt`, sinon la dernière
+  choisie dans CE voyage, sinon son début ; jamais aujourd'hui. Une fin s'ouvre au lendemain du début. Billet importé avec plusieurs
+  dates sans libellé : `dateChoices`, on demande « Laquelle est la bonne ? » (`DateChoices`) ; les dates d'achat sont écartées.
+
+- **Road trip** (`src/domain/roadTrip.ts`, `src/features/roadtrip/`, `/trip/<id>/route`) : un voyage à plusieurs étapes.
+  Les étapes sont ÉCRITES DANS LA DESTINATION (« Lisbonne (2 nuits) → Porto → Braga ») : aucune colonne en base, rien
+  à migrer. Ne jamais afficher `trip.destination` brut : `routeLabel(…)` (sans les nuits). Formulaire : bascule
+  « Un endroit / Road trip » (`WhereField`, `RouteStopsEditor` ; 2 étapes au moins, 8 au plus). Ce qui veut UNE ville
+  prend la première étape (`mainDestination`, déjà dans `findDestination`, `destinationCityName`, `matchCity`) ou
+  l'étape regardée (`useFocusDestination` : choisie sur ce téléphone avec `StopSwitcher`, sinon celle du jour, sinon
+  la première) pour Activités, Organiser et la météo ; Transports liste toutes les étapes. Distances TOUJOURS « à vol
+  d'oiseau » (`routeLegs`), jamais de temps de route inventé : « Voir la route » ouvre Plans / Google Maps. Point
+  d'une étape : ville du catalogue ou idée connue, sinon cherché par son nom (Open-Meteo, comme la météo). La route
+  est tracée sur la Terre en 3D (`EarthCard`, étapes numérotées ; toucher une étape y vole). Valise : activité `roadTrip` (papiers,
+  chargeur… ; les règles d'un pays ne sont jamais affirmées, ce sont des vérifications à faire). Plusieurs idées
+  cochées dans « Mes idées » donnent un road trip.

@@ -1,0 +1,78 @@
+---
+paths:
+  - "src/features/wishes/**"
+  - "src/features/planning/**"
+  - "src/features/program/**"
+  - "src/features/checklists/**"
+  - "src/features/common/*genda*"
+  - "src/features/discover/Budget*"
+  - "src/domain/wishes.ts"
+  - "src/domain/interests.ts"
+  - "src/domain/programDraft.ts"
+  - "src/domain/dayAgenda.ts"
+  - "src/domain/budget.ts"
+  - "src/domain/packingPlan.ts"
+  - "src/domain/checklist*"
+  - "src/domain/aiHints.ts"
+  - "src/domain/localEvents.ts"
+  - "src/domain/eventPlace.ts"
+  - "src/domain/sea.ts"
+  - "src/domain/weather.ts"
+  - "src/services/discover.ts"
+  - "src/services/aiHelp.ts"
+  - "src/services/localEvents.ts"
+  - "src/services/weather.ts"
+  - "src/services/program.ts"
+  - "src/services/checklists.ts"
+  - "supabase/functions/**"
+---
+
+# Envies, « Organiser », agenda, météo, budget du séjour, valises
+
+- **Proposition de séjour, agenda** : un créneau proposé se déplace (appui long puis glisser : autre heure par pas de 15 min, à gauche/droite =
+  veille/lendemain, ou lâché sur une date = ce jour aux mêmes heures ; `moveSpan`, `moves` dans `OrganizeScreen`). Téléphone tourné :
+  plusieurs jours côte à côte. L'app est verrouillée en portrait au démarrage (`services/orientation.ts`), cet écran seul libère le paysage.
+
+- Centres d'intérêt (`TripInterests`) : privés par défaut ; seuls les goûts PARTAGÉS comptent dans l'accord du groupe.
+  Synchronisés (`tripInterests`, chacun n'écrit que SA ligne). Envies en vrac (`ideas`, `src/domain/wishes.ts`, écran
+  `src/features/wishes/`) : même partage que les goûts ; « Moi aussi » COPIE l'envie dans sa propre ligne (jamais
+  d'écriture dans celle d'un autre). « Organiser » (`draftProgram`, `src/domain/programDraft.ts`) ne fait qu'un
+  BROUILLON (arrivée comptée seulement le 1er jour du voyage, `tripStart` ; « pour le groupe » coché d'office sauf
+  si les envies choisies ne sont pas partagées) : rien n'entre au planning sans « Ajouter au planning » (`addDraftToPlanning`). Deux vues au choix : AGENDA de 6 h à minuit, un jour à la fois (`DayAgenda` et `AgendaBoard` dans `features/common`, partagés avec l'onglet Programme ; `src/domain/dayAgenda.ts`, par défaut) ou Liste ; choix gardé sur le téléphone (`session.organizeView`). Accès : l'étape Programme du fil et l'onglet Programme (`ProgramShortcuts`), pas l'écran Envies. C'est la « Proposition de séjour » : elle s'ouvre même SANS envie (aussi depuis un programme vide) et montre des cases vides à toucher (`DraftDay.free`, `FreeRow` : matin, après-midi, soirée libres → Idées) ; un repas reste « libre » (pas forcément un resto). Le budget se donne dès la création, question 3 « Quel budget ? » (`BudgetStep`, `BudgetEditor`). Repas réservés « à choisir » :
+  jamais de restaurant, d'événement ou de prix inventé. Météo (`src/services/weather.ts`, Open-Meteo) : prévisions à
+  15 jours sinon l'an dernier aux mêmes dates, toujours étiquetées ; n'envoie que le point arrondi, le nom et les dates.
+  La mer (`src/domain/sea.ts`, `tripSea`, Open-Meteo Marine) : eau et vagues, 8 jours de prévisions puis l'an dernier,
+  seulement pour un voyage « Plage » ou « Bateau » (`wantsSea`).
+  « Affiner avec l'IA » (`src/services/aiHelp.ts`, `src/domain/aiHints.ts`, fonction serveur
+  `supabase/functions/organiser`, clé Claude en SECRET Supabase, jamais dans l'app) : connecté, voyage en ligne, en son
+  nom ; n'envoie que ville, mois et titres d'envies ; l'IA ne fait que CLASSER (durée, moment, dehors), ne place ni
+  n'invente rien, et tout ce qui revient passe par `sanitizeHints`. Limite `use_ai_credit` : 20 demandes/personne/jour.
+  Événements locaux (`src/domain/localEvents.ts`, `src/services/localEvents.ts`, fonction `supabase/functions/evenements`,
+  clé Ticketmaster en SECRET) : mêmes conditions que l'IA ; n'envoie que le point arrondi (≈ 1 km) et les dates ; tout
+  passe par `sanitizeEvents` (lien officiel Ticketmaster/Live Nation obligatoire, jamais d'événement inventé) ; un
+  événement coché devient un créneau fixe du brouillon (`fixed`, `clashes`), sans heure annoncée il n'est pas placé.
+  Heure : `startsAt` (instant UTC Ticketmaster) prioritaire ; reportés et dates à confirmer écartés ; au plus
+  `max(2, 60/jours)` événements par jour ; domaines officiels exacts seulement (pas de sosie).
+  Limite `use_events_credit` : 30 recherches/personne/jour. Sans compte : recherche web neutre (ville + mois).
+  Les fonctions serveur (Deno) sont hors de `tsconfig.json` et du lint.
+- Budget du séjour (`TripInterests.budget`, `src/domain/budget.ts`, `setMyBudget`, `src/features/discover/BudgetEditor.tsx`) :
+  min et max PAR PERSONNE pour tout le séjour sur place, en devise du voyage, réglés par un curseur à deux poignées
+  (`RangeSlider` de `@/ui`, crans de `budgetScale` dans la devise du voyage : de 10 en 10 € jusqu'à 1 000 €, de 50 en 50
+  jusqu'à 5 000 €, de 100 en 100 jusqu'à 30 000 €, puis « sans limite » ; cran 0 = pas de minimum). Le curseur montre
+  TOUTE l'échelle d'un coup, avec ses repères (une testeuse croyait qu'il s'arrêtait à 1 000 €). Sans budget enregistré, rien n'est fixé avant d'y toucher ; même partage que les goûts (privé par
+  défaut, seuls les budgets PARTAGÉS comptent pour le groupe : fourchette commune = plus haut des minimums, plus bas des
+  maximums ; enveloppe = sommes). Il écarte des Activités et de « Où manger ensuite ? » les lieux plus chers que le
+  niveau visé (« Tout voir » les remontre ; même règle pour tous les lieux, partenaires compris) et donne le niveau
+  des repas dans « Organiser ». Logement : simple repère « ≈ X la nuit » (l'app ne liste pas de logements). Événements
+  non filtrés (Ticketmaster ne donne pas de prix). Tous les repères sont des estimations BagaGang marquées « ≈ ».
+
+- Valise sur mesure (`src/domain/packingPlan.ts`, `usePackingContext`, `createChecklist({ packing })`) : le modèle
+  du type de voyage est proposé d'abord ; ses quantités suivent le nombre de jours (`per`/`max` des modèles, lessive au-delà
+  d'une semaine), puis on ajoute saison (mois des dates ; pays chauds toute l'année) et activités (goûts de la personne
+  et étapes du planning qu'elle voit ET où elle va : rando, bivouac, concerts/festivals, visites…), sans doublon.
+  Type « Rando » (`trek`) = randonnée + bivouac. « Matériel commun » (`audience: 'group'`, `perPeople`) : quantités
+  selon le nombre de participants (tentes, réchauds…). To-do « Préparatifs » : démarches des activités et, dès
+  8 personnes, celles d'un grand groupe. Les raisons sont affichées avant de créer la liste.
+
+- **Photos du Programme** (`placeOfEvent`, `src/domain/eventPlace.ts`) : une étape montre la photo d'un lieu du catalogue
+  seulement si le NOM et le POINT concordent. Transports : la ville sur son illustration (`CityBanner`), sinon son nom seul.

@@ -1,0 +1,102 @@
+---
+paths:
+  - "src/features/trip/**"
+  - "src/features/program/**"
+  - "src/features/recap/**"
+  - "src/features/memories/**"
+  - "src/features/stay/**"
+  - "src/features/planning/**"
+  - "src/domain/prepThread.ts"
+  - "src/domain/tripMenu.ts"
+  - "src/domain/nextStep.ts"
+  - "src/domain/news.ts"
+  - "src/domain/recap.ts"
+  - "src/domain/plannedGuests.ts"
+  - "src/domain/ownWay.ts"
+  - "src/services/trips.ts"
+  - "src/services/onlineTrips.ts"
+  - "src/app/trip/**"
+---
+
+# Page du voyage, fil « Préparer le voyage », menu, logement, résumé
+
+  « Préparer le voyage » = LE FIL (`PrepCard`, `PrepThread`, règles dans `src/domain/prepThread.ts`) : SIX étapes dans
+  l'ordre choisi par le propriétaire (gang, billets, logement, envies, programme, valises : 25/12 ; ne pas le changer), l'avion
+  sur l'étape en cours, UNE question et un bouton vers un écran EXISTANT, « Pas besoin » pour passer (rien n'est bloqué).
+  Une étape n'est FAITE que COMPLÈTE (`prepMissing`) ; sinon elle est « commencée » (trois points, ni autocollant ni fête) et
+  le fil écrit ce qu'il manque, sans alarme. Gang : 2 personnes, dites dans « Qui vient ? » (`/trip/<id>/who`), sans inviter ;
+  l'INVITATION vient à la fin, quand tout est réglé (« Inviter le gang », `hasGuestsToInvite`), ou par le « + » de la couverture. Valises : tout coché. Billets : un billet de
+  TRANSPORT, un trajet avec sa référence, ou « On se débrouille » (`setPrepByCar`, sur le
+  téléphone) : plus aucun bouton « Ajouter un billet », et `OwnWayPicker` demande le moyen (facultatif, `ownWay.ts`) puis ouvre une dépense
+  commune déjà nommée (péages, essence…), montant à écrire. Logement : une date de
+  fin suffit (un document sans adresse compte ; illisible, il prend les dates du voyage, `asStay`), puis on enchaîne sur les ENVIES. Envies : une envie à moi
+  (thèmes seuls = commencée). Programme : une chose prévue hors transport et logement. Ajouter une étape = donner son critère.
+  Une étape ouverte depuis le fil montre une COCHE en bas à droite (`PrepReturnFab`, posée dans la mise en page du voyage, `prepReturn.ts` :
+  retenu en mémoire seulement) : elle passe DIRECTEMENT à l'étape suivante qui reste à faire (`useNextPrepStep` ; après la dernière, la page
+  du voyage) ; cachée sur les onglets et sur les écrans qui ont déjà leur bouton (`OWN_BUTTON` : formulaires « Nouveau… », thèmes, proposition de séjour) ;
+  « Où dormez-vous ? » et « Ajouter au programme » enchaînent d'eux-mêmes ; dans « Ça vous tente ? » la coche est dans l'en-tête (`PrepNextButton`).
+  La progression se CALCULE ; seuls « Pas besoin » et les moments déjà fêtés sont gardés, sur le téléphone
+  (`session.prepByKey`, clé `voyage:personne`). Envies = thèmes (`/discover/interests?then=ideas`) puis « Ça vous
+  tente ? » ; Programme = « Proposition de séjour » ou « Le faire moi-même » (calculée dans l'app : ne jamais écrire
+  « IA » ici). LA VALISE (`PrepSuitcase`) porte un autocollant par étape faite ; étape finie = son autocollant posé sur la petite valise,
+  RIEN d'autre (demande du 28/12 : une animation à chaque étape cassait le rythme) ; la fête (`PrepMomentModal`) n'a lieu qu'UNE fois, les six étapes
+  réglées : « Prêt à partir ! » (seul) ou « Le gang est prêt ! » (2 et plus), les étapes passées en autocollants pointillés.
+  « Billets et papiers » = le TRANSPORT (`isTransportTicket`), les papiers à part ; concerts, musées, hôtels s'ajoutent depuis
+  Programme (`/tickets/new?for=program`) et restent lisibles sous « Autres billets ». Un seul bouton d'ajout par écran.
+
+  Menu (`TripMenu`, `tripMenu`) : « Billets et papiers » (pastille rouge « ! » s'il manque un papier), « Listes et
+  valises », « Transports », « Sur place », « Hors ligne », et « Photos et souvenirs » : une ligne avant le départ, en tête et déplié
+  (Photos, Films, Cartes) dès le premier jour. Ne pas y répéter un onglet ni empiler d'autres cartes ; nouvelle fonction = la ranger dans un
+  onglet ou un écran existant.
+  « Programme » (`src/features/program/ProgramTab.tsx`) = planning ET carte, bascule `ProgramSwitch` dans l'onglet ;
+  `/itinerary` reste un écran à part pour les liens vers une étape. « Souvenirs » = photos, films et cartes postales
+  (`MemoriesSwitch`, par `router.replace`). Depuis un écran ouvert par-dessus, on va vers un onglet avec
+  `router.dismissTo` (jamais `push` : il empilerait une seconde barre d'onglets). Participants : pastilles sur la photo, sous
+  les dates (`CoverParticipants` ; toucher = menu « Appel vocal » / « Appel vidéo » et rien d'autre, « + » = inviter ;
+  l'appel de groupe reste dans le chat).
+
+- « Mon compte » : toucher son avatar en haut à droite (`CurrentUserChip` → `AccountMenu`, `src/features/trip/`) ouvre
+  tout ce qu'on a donné à l'app : « Mon profil » (`/profile`), « Mes goûts » (ceux du voyage affiché, sinon `/tastes`,
+  goûts de la fiche), « Mes papiers » (`/papers`, `PapersScreen` ; sans pays, les autorisations déjà rangées s'affichent
+  aussi), Réglages. Le menu ne lit que les données de l'identité affichée.
+
+- **« À ne pas manquer »** (`MustSeeStrip`, page du voyage, avant et pendant le séjour) : 5 lieux en grandes photos à
+  faire défiler, les mieux classés pour le groupe parmi ceux qui ont une photo (même classement qu'Activités). Placé juste après « Quoi de neuf », avant le menu.
+
+- **Supprimer un voyage** : le bouton est en bas de « Modifier le voyage » (créateur seulement), plus sur la page du voyage. `TripForm` accepte une prop `bottom` pour ça.
+
+- **« Quoi de neuf »** (`NewsCard`, `src/domain/news.ts`) : en haut de la page du voyage, ce que les AUTRES ont ajouté depuis ma dernière lecture (envies, programme, dépenses, photos, billets), 3 lignes au plus, seulement ce que j'ai le droit de voir. « Vu » enregistre la date sur le téléphone (`newsSeenByKey`, jamais synchronisé). Ce n'est pas une notification push. Le total est aussi écrit sur la carte du voyage à l'accueil (« 3 nouveautés », `useTripNews`).
+
+- **« Résumé du voyage »** (`src/features/recap/`, `src/domain/recap.ts`, `/trip/<id>/recap`, entrée dans Souvenirs et sur
+  la page d'un voyage terminé) : UNE image 4:5 à partager. Seulement des NOMBRES (jours, voyageurs, étapes, souvenirs)
+  comptés sur ce que la personne voit : jamais de prénom, de montant ni de titre. Fond = illustration du voyage ou une
+  de SES photos (jamais celle d'un autre). Petite carte du trajet (`useRecapMap`, `recapMap`) : le dessin d'abord, remplacé par une
+  image de la Terre en 3D dès qu'elle est prête (`recapView.ts`, `EarthMap onPicture` ; ville connue = vue de biais, plusieurs
+  étapes = le trajet, région = le pays autour) ; crédits des cartes écrits dessus. Les étapes de la
+  destination, plus MON point de départ (`recapDeparture` : premier trajet que je vois ET où je vais, arrondi à ~10 km) ;
+  jamais un logement ni une adresse. Téléphone : `captureView` ; site : dessinée d'avance dans un canvas
+  (`recapImage.web.ts`, à garder pareil que `RecapMap`), car Safari n'ouvre le partage que juste après le toucher.
+
+- **« Où dormez-vous ? »** (`StayHomeCard`, « Sur place ») : tout le monde ne réserve pas (amis, famille). Sans
+  logement visible (adresse écrite ou point), la carte ouvre l'écran « Où dormez-vous ? » (`/planning/new?stay=1`, `StayForm`, refait le 24/12) :
+  DEUX choix (« Chez moi, chez des proches » / « Location »), puis un menu de la sorte de logement (`KINDS` : elle ne donne que le
+  TITRE, aucune colonne en base). Chez soi ou des proches : l'ADRESSE, « Enregistrer », AUCUN rappel (le « check-in » ne vaut que pour une location). Sa fiche ne montre alors ni dates ni rappels (`isHomeStay` : logement sans rappel ni billet ; carte du Programme : « Tout le séjour » ; en road trip, les dates demandées restent affichées), et on n'y est pas envoyé après « Enregistrer ». Location : « Ajouter ma réservation »
+  (capture, PDF, mail : le même import que les billets, `ImportBookingSheet`), ou l'adresse à la main. Voyage à UN endroit : AUCUNE
+  date demandée (tout le séjour) ; road trip : arrivée et départ. Étape privée. Le point GPS n'est plus demandé nulle part pour un
+  logement (ni ici, ni dans le fil : `lodgingMissing` = lieu et fin, ni sur sa fiche) ; sur le téléphone, l'adresse est cherchée
+  ensuite sans attendre (`placeImportedEvent`) ; sur le site, pas de recherche d'adresse : sans point, « Sur place » part du centre. Ce logement sert ensuite à « Sur place » (15 km), aux transports et à
+  « Je suis arrivé ». L'adresse exacte ne part jamais : dans un navigateur, on place le point sur la carte (pas de
+  recherche d'adresse en ligne tant que la propriétaire n'a pas choisi un service).
+
+- Personnes prévues (`Trip.plannedGuests`, `src/domain/plannedGuests.ts`, `setPlannedGuests`, `PlannedGuestsCard`,
+  écran Inviter et « Modifier le voyage ») : prénoms ou surnoms donnés par le CRÉATEUR seul (`forbidden` sinon ; en base,
+  déclencheur `trip_planned_guests_by_creator` qui garde l'ancienne liste). En rejoignant, on peut dire « C'est moi »
+  (`join_trip(code, guest_id)`) : le nom sort de la liste, chacun garde le prénom de SON compte. Nombre de personnes du
+  voyage = `useParty` / `partyOf` : le plus grand des participants + personnes prévues (`tripHeadcount`) et de ce qui est
+  dit dans « Qui vient ? », jamais la somme (personne compté deux fois) ; valise et budget du groupe (sans les bébés).
+  Budget estimé du voyage (`teamEstimate`, `TeamEstimateCard`, Dépenses › « Voyage » et « Mes goûts ») : budgets
+  PARTAGÉS (plus le sien, même privé, vu par soi seul) ; les autres comptent à la moyenne ; sur place, hors trajet, « ≈ ».
+
+- **Quitter un voyage** (`leaveTrip`, `onlineTrips.ts`) : voyage rejoint et en ligne seulement ; « − » de l'accueil ou bas de
+  « Modifier le voyage ». Refusé si l'on est cité dans une dépense du groupe ; sans réseau, rien ne change. Le créateur supprime.
+  « Modifier le voyage » : « Inviter le gang » (`onInvite`) ; ajouter un voyageur simulé seulement s'il y en a déjà un (voyage d'exemple).

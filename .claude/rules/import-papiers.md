@@ -1,0 +1,69 @@
+---
+paths:
+  - "src/features/entry/**"
+  - "src/features/tickets/**"
+  - "src/features/trip/*mport*"
+  - "src/domain/bookingImport.ts"
+  - "src/domain/pdfText.ts"
+  - "src/domain/entryRules.ts"
+  - "src/domain/papers.ts"
+  - "src/domain/tickets.ts"
+  - "src/services/bookingImport.ts"
+  - "src/services/image*"
+  - "src/services/pdf*"
+  - "src/services/pap*"
+  - "src/services/pkpass.ts"
+  - "src/services/tickets.ts"
+  - "src/services/deviceLock.ts"
+  - "src/data/entryRules.ts"
+---
+
+# Import de réservations, lecture de PDF et d'images, papiers d'entrée, « Mes papiers »
+
+  Papiers d'entrée (`src/domain/entryRules.ts`, `src/data/entryRules.ts`, `src/features/entry/`) : pour un voyageur
+  FRANÇAIS, relevés sur diplomatie.gouv.fr / service-public.gouv.fr (date affichée, « à vérifier avant de partir »,
+  source officielle) ; liens de demande (ETA, ESTA, AVE, TDAC) = sites officiels seulement, jamais d'intermédiaire.
+  Rien ne surgit pendant la création (fenêtre retirée le 23/12 : la pastille rouge suffit) ; page « Papiers » (`/trip/<id>/documents`,
+  écrite en grand, « Voir un autre pays » pour vérifier n'importe quel pays connu) ouverte par la carte « Papiers » de
+  « Billets et papiers » (`EntryDocsCard`, toujours là ; l'ancien bouton rose sur la photo est retiré, accord
+  du propriétaire le 23/12). « Mes papiers » (`src/domain/papers.ts`,
+  `src/services/papers.ts`, `PapersCard`) : photo ou PDF de la carte d'identité, du passeport et de l'autorisation
+  demandée (ESTA…), rangés dans `session.papersByUser` et le dossier `papers` : SUR CE TÉLÉPHONE SEULEMENT, jamais
+  synchronisés ni partagés, chacun ne range et ne retire que les siens (`forbidden`). Photos cachées derrière Face ID
+  ou le code du téléphone (`usePapersLock`, `src/services/deviceLock.ts`), refermé quand l'app passe en arrière-plan ;
+  si le téléphone ne sait pas dire s'il a un verrou, on fait comme s'il en avait un (une panne n'ouvre jamais). Pastille rouge « ! »
+  (`AlertDot`, `usePapersAlert`) sur la ligne du menu et sur cette carte tant qu'il manque un papier demandé par le pays (`missingPapers` ; sans relevé, aucune alerte). Pays sans relevé ou ville
+  inconnue : rien d'inventé (choix du pays proposé). Ne jamais compléter de mémoire.
+  « Déjà réservé ? » (sous les dates de « Nouveau voyage » ; `ImportBookingBlock`, `src/domain/bookingImport.ts`,
+  `src/services/bookingImport.ts`) : on choisit TOUS ses documents d'un coup (PDF, captures, photos, cartes Wallet ;
+  `pickDocuments`, 30 au plus) et/ou on colle un mail ; l'app les lit un par un SUR LE TÉLÉPHONE (rien n'est envoyé) et
+  en fait une liste de réservations (`PendingItem`, `importBookingModel.ts` ; carte `ImportItemCard`, toucher =
+  corriger). Seul ce qui est ÉCRIT est repris (dates, heures, prix total, adresse, référence, site) ; rien d'inventé ;
+  un document illisible est gardé et marqué « À compléter ». Documents réunis s'ils ont la même référence ET des jours
+  qui vont ensemble (`addItem`) ; aller et retour en deux documents restent deux réservations, le même total n'est
+  compté qu'une fois ; deux billets pour le même départ = une ligne au programme. Destination (`destinationOf`) : où
+  l'on DORT (plusieurs villes = road trip avec les nuits), puis les activités, puis l'ARRIVÉE du premier trajet ; jamais
+  la ville de départ, et dans une adresse la ville vient après la rue. Dates : du premier au dernier jour réservé, sans
+  un vieux billet éloigné de plus de 60 jours. Texte d'un PDF : `src/domain/pdfText.ts` (lecteur écrit pour l'app, même
+  code partout ; `src/services/pdfText.ts`, décompression `pako`) ; un PDF scanné ou protégé n'est pas lu.
+  Texte d'une IMAGE : version web seulement (`src/services/imageText.web.ts`, Tesseract hébergé avec le site dans
+  `public/ocr/`, chargé à la première image ; ne JAMAIS le laisser prendre ses fichiers par défaut sur un autre site) ;
+  dans l'app, `imageText.ts` ne lit rien (module natif absent d'Expo Go) et l'écran le dit. « Nouveau billet » lit de la
+  même façon (`detectFromPdf`, `detectFromImage`). CODE-BARRES d'une image (`src/services/imageBarcode.ts`, caméra d'Expo ;
+  `imageBarcode.web.ts` : zxing hébergé avec le site dans `public/codes/`, mêmes règles que Tesseract). CODE-BARRES d'un PDF
+  (23/12, SITE seulement : `pdfBarcode.web.ts`) : `extractPdfImages` (`src/domain/pdfText.ts`) sort les images rangées dans
+  le fichier (JPEG, ou pixels gris/couleur/palette), données au même lecteur. Un code DESSINÉ en traits ou en police n'est
+  pas vu ; dans l'app iPhone rien n'est lu (`pdfBarcode.ts` rend une liste vide). Essayé sur deux PDF fabriqués, aucun vrai billet. Dans un trajet, « Départ » est le début et « Arrivée » la fin
+  (l'inverse d'un logement) ; un second départ un autre jour est le retour. Un billet de l'import dont le jour ET
+  l'heure sont lus dans son document est daté (à l'heure du lieu du voyage : on ne connaît pas le fuseau de départ)
+  et mis au planning, sauf si la réservation importée y est déjà pour lui (même sorte, même jour : pas de doublon).
+  L'import remplit destination (ville connue citée), nom (s'il est vide) et dates ; à « Suivant » (question 1),
+  il ajoute en PRIVÉ l'événement du planning (sans heure écrite : 0 h et aucun rappel ; trajet avec deux dates = un
+  « aller » et un « retour »), une dépense PERSO et les billets. Chaque élément est ajouté indépendamment (un échec
+  n'annule pas le reste, `failed` le compte ; le fichier d'un billet non créé est effacé). Ensuite, sans faire attendre
+  l'écran, l'adresse est cherchée par le téléphone (`placeImportedEvent`, comme « Placer sur la carte ») pour poser
+  l'étape sur la carte ; introuvable ou sans réseau : rien ne change. Même import dans un voyage existant : carte
+  « Importer une réservation » en tête de Billets (`saveImport`).
+
+- **Fichiers importés piégés** : lecteur PDF borné (`MAX_TOTAL_DECODED`, `MAX_SCANNED`, `MAX_FORMS`), carte Wallet
+  limitée à 2 Mo décompressés par texte (`readEntry`), mail collé tronqué (`MAX_IMPORT_TEXT`). Garder ces bornes.

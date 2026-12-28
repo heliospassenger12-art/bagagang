@@ -193,7 +193,7 @@ jour, et le radar des avions du site se tait jusqu'au lendemain. Un compteur plu
 
 ## Pour qui modifie le code
 
-Règles dans `CLAUDE.md`, section « Sécurité ». L'essentiel :
+Règles dans `CLAUDE.md` (section « Sécurité ») et `.claude/rules/securite-synchro.md`. L'essentiel :
 
 - nouvelle table : droits explicites, RLS, règles `_members_only` / `_keep_trip`, limite de taille ;
 - nouvelle fonction SQL : fermée par défaut, `grant execute` explicite ;

@@ -1,0 +1,146 @@
+---
+paths:
+  - "src/features/discover/**"
+  - "src/features/wishes/**"
+  - "src/domain/families.ts"
+  - "src/domain/swipe.ts"
+  - "src/domain/places.ts"
+  - "src/domain/theme*.ts"
+  - "src/domain/companions.ts"
+  - "src/domain/seasonalEvents.ts"
+  - "src/domain/farParks.ts"
+  - "src/domain/sports.ts"
+  - "src/domain/excursion.ts"
+  - "src/domain/polarIdeas.ts"
+  - "src/domain/shelves.ts"
+  - "src/ui/familyColors.ts"
+  - "docs/destinations/events*"
+  - "docs/parcs/**"
+---
+
+# Explorer, « Ça vous tente ? », thèmes, genres de lieux, rendez-vous éphémères, matchs, excursions
+
+- **Explorer = une question et de grandes images** (29/12, choix du propriétaire ; « Activités » / « Découvrir » dans ce document = cet onglet) :
+  « Envie de quoi à Annecy ? » (`DiscoverScreen`), une recherche, « Surprends-moi ! » (les idées une par une), puis une image par FAMILLE (`src/domain/families.ts` :
+  À voir, Bien manger, Nature, S'amuser, Sortir, Se détendre, Shopping, « Ça se passe » ; Neige, « Pour le gang » et « Avec un enfant » seulement s'il y a lieu).
+  Des couleurs franches (demande du 28/12, « trop fade ») : haut de page Lagon, « Surprends-moi ! » Soleil, une couleur par famille (`src/ui/familyColors.ts`, contraste testé).
+  Les anciens volets (Idées, Agenda, Pratique, Envies) perdaient les gens : ne pas les remettre, ni rien ajouter à cette page. Une image ouvre SA page
+  (`FamilyScreen`, `/discover/family?f=see&around=…`) : pastilles par genre, liste, « Filtres » derrière une icône. En haut à droite : la CARTE (`ExplorerMap`, dans
+  l'onglet : la ville en 3D, une famille à la fois, une carte par épingle en bas) et le CŒUR (`/wishes`, avec l'accord du gang). `useExplorer` donne les lieux aux trois.
+  Tout nouveau genre de lieu doit avoir sa famille (test). « Sur place » est dans le menu du voyage, les transports aussi.
+
+- **« Que faire à Annecy ? »** (28/12, `WhatToDo`) : juste sous la couverture du voyage, avant « Préparer le voyage », des raccourcis vers les
+  familles d'Explorer qui ont vraiment des lieux ici (`familyPath`, mêmes noms et icônes). Les activités doivent se voir SANS descendre ni chercher.
+
+- **« Ça vous tente ? »** (`SwipeScreen`, `/trip/<id>/discover/swipe`, `src/domain/swipe.ts`) : les idées une par une, en
+  grand (paquet de 100 lieux, demande du 29/12, ceux avec photo d'abord, tiré à l'ouverture ; petite ville : complété par le catalogue du séjour
+  et par des cartes sans photo, `useSwipeCandidates`). MES thèmes d'abord, autour du logement placé (`swipePool`, `swipeCenter`, 15 km), sinon du centre, puis les
+  autres idées jusqu'à remplir le paquet (`fullSwipeDeck` ; ni en pleine nature, ni pour des envies à dates : là, « Voir aussi les autres idées »). « J'aime » (glisser à droite ou cœur) = `addWish`
+  (même partage que les goûts) ; « Passer » = `skipPlace`, gardé sur CE téléphone (`session.skippedPlacesByKey`),
+  jamais synchronisé : personne ne voit ce qu'un autre a refusé. Toujours deux boutons en plus du geste (web,
+  accessibilité) et « Revenir ». Crédit de la photo affiché sur la carte. Le paquet sert CHAQUE thème choisi à son
+  tour (`swipeDeck`), le genre le moins vu d'abord ; un thème sans photo (bars…) montre l'icône du lieu (`iconOnly`), un thème sans aucun
+  lieu est dit à la fin (`themesWithoutIdeas`). Jamais un resto de chaîne (`withoutFoodChains`). On y revient par « Continuer les idées » (Envies). Grand Nord : `polarIdeas.ts` (activités,
+  jamais un lieu ni une agence), photos `polarPhotos.ts` marquées « Illustration ». Hors catalogue (Laponie, Islande…) : lieux de
+  `catalog/tops/around/`, GÉNÉRÉ par `docs/tops/autour.py`. « Mes envies » liste aussi ses lieux.
+  Rien au-dessus de la carte (ni familles, ni thèmes, ni phrase : retirés le 29/12, « aucun intérêt ») ; « Changer mes thèmes » est à la fin du paquet. Carte un peu penchée sur une carte jaune.
+  La photo prend toute la carte ; nom, infos et crédit posés dessus (`colors.overlay`, texte `colors.onMedia`).
+- **La loupe des thèmes** (`src/domain/themeSearch.ts`, « Pour votre séjour ») : un mot du quotidien (« chien », « bière ») mène au
+  thème. Mots dans `discover.themeSearch.words` ; tout nouveau thème doit avoir les siens (test).
+
+- **Incontournable et « Pourquoi pas »** (dans « Ça vous tente ? », `src/domain/swipe.ts`, `addWish(…, { must })`, `addMaybe`) :
+  glisser vers le HAUT (ou l'étoile) = incontournable (`WishPlace.must`), UN PAR JOUR DE VOYAGE au plus par personne
+  (`mustQuota`, refus `invalid` « no must left » ; la limite garde le signal rare, elle n'impose rien au programme).
+  Glisser vers le BAS = « Pourquoi pas » (`TripInterests.maybes`, colonne `maybes`) : ce n'est PAS une envie, ça ne
+  compte que pour un lieu que quelqu'un d'autre veut (départage dans `groupAgreement` et `collectDraftWishes`).
+  Ordre partout : incontournables, puis voix, puis « pourquoi pas ». Même partage que les goûts. Ne jamais écrire
+  « super like ». Quatre gestes = toujours quatre boutons légendés. Base déjà installée : `supabase/mise-a-jour-2026-12-21.sql`.
+
+- **Parcs de loisirs** (`FUN_PARK_KINDS`, `FUN_PARK_THEMES` dans `src/domain/places.ts`) : genres `themePark`
+  (parc d'attractions), `waterPark` (parc aquatique), `zoo`, `aquarium`, tous avec le goût `funParks` (« Parcs de
+  loisirs ») : c'est lui qui les fait remonter ou les filtre dans Activités. Mêmes genres pour OpenStreetMap
+  (`osmKind`) et pour le catalogue généré (`KINDS`, `park_kind` de `gen.py` reclasse les anciens relevés sans
+  réseau ; `KIND_FIXES` pour un genre relu à la main). Dehors ou à l'abri : `OUTDOOR_KINDS` / `INDOOR_KINDS`.
+
+- **Loisirs** (`LEISURE_KINDS`, `LEISURE_THEMES` dans `src/domain/places.ts`) : genres `bowling`, `miniGolf`,
+  `escapeGame`, `arcade` (goût `games`, « Jeux entre amis »), `golf`, `spa` (spas, hammams, saunas), `themedShop`
+  (boutique à thème) et `gym` (goût `fitness`, « Salle de sport »). Ils ne viennent QUE d'OpenStreetMap, par une
+  SECONDE demande (`buildLeisureQuery`) : elle ne prend pas la place des musées et restos, et son échec ne casse
+  pas la recherche (`searchOsmPlaces` garde le reste). L'enseigne (`Place.brand`) = étiquette `brand`
+  d'OpenStreetMap, JAMAIS devinée d'après le nom ; filtre « Enseigne » dans Filtres dès qu'un thème précis en
+  montre plusieurs (`brandsOf`, `hasBrand`). Boutique à thème = boutique de fans (`FAN_SHOPS`) ou enseigne d'un
+  univers connu (`THEMED_BRANDS`, mots entiers) : la liste ne fait que TRIER ce qu'OpenStreetMap contient.
+  Aucune enseigne ne paie pour apparaître (dit dans `/suggestions`).
+
+- **« Plats typiques »** (24/12) : un restaurant d'OpenStreetMap n'a le goût `localFood` que si son étiquette `cuisine` dit
+  la cuisine du coin (`isRegionalCuisine`, `REGIONAL_CUISINES` : regional, local, une région nommée ; « french » ou « italian »
+  ne suffisent pas ; jamais d'après le nom). Les autres restaurants n'ont aucun goût et restent sous « Tous ». Le catalogue du
+  séjour les demande À PART (`regionalFood`, 80 au plus) pour qu'ils ne cèdent pas leur place. Limite : à l'étranger, une
+  trattoria étiquetée « italian » n'y entre pas.
+
+- **Thèmes rangés et adaptés au voyage** (23/12) : `src/domain/themeGroups.ts` range les goûts en sept catégories
+  repliables (`ThemePicker`) et met devant celles du style du voyage (`tripStyle`, déduit du type et du nom ; « Pour votre
+  bivouac », bouton « Changer ») ; les autres sous « Autres envies ». Rien n'est coché d'avance. En pleine nature (`isWildStyle` : rando, bivouac), AUCUNE
+  sortie en ville nulle part (`kindFits`, `fittingThemes`, pas d'« Autres envies ») : thèmes, « Ça vous tente ? », Activités ;
+  un goût de la fiche reste gardé, pas appliqué. Partout, un thème sans aucun lieu à 15 km du séjour n'est pas proposé
+  (`nearbyFromCatalog`, `useNearby`), seulement quand le catalogue est arrivé EN ENTIER ; en ville, une carte presque vide
+  n'est pas crue (`trustsNearby`). Un choix déjà coché reste visible. Les
+  sous-catégories d'« Événements » (matchs, concerts, festivals, spectacles, cinéma) restent sur le téléphone
+  (`session.eventTastesByKey`) : la base ne connaît que `themes`. Ne pas en ajouter sans vraie source (avant-premières,
+  expositions temporaires, salons : écartés). Moins de cinq vraies idées (`FEW_IDEAS`) : on le dit et on propose le
+  programme. « Nouveau billet » ne parle que de transports ; l'invitation aux concerts et musées est dans Programme.
+- **Sensations fortes, activités polaires, bébé / enfant / animal** (23/12) : genres venus d'OpenStreetMap par leurs
+  ÉTIQUETTES seulement (`THRILL_THEMES`, `PISTE_KINDS`, `KID_TAGS` dans `src/domain/places.ts`), goût `thrills`
+  (25 km, `THRILL_RADIUS_KM`) ; le polaire enrichit le groupe neige (`snow`, demandé seulement pour un séjour au ski,
+  une station ou le filtre). Aucune règle connue (âge, poids, prix) : `needsOnSiteCheck` → « à vérifier sur place ».
+  Catalogue du séjour : partie `extra`.
+  « Qui vient ? » (`src/domain/companions.ts`, `CompanionCounters`, `session.companionsByKey`) : trois lignes toujours
+  affichées, Adultes (− et +), Enfants et Animaux (« + » déplie). Enfants : bébé (2 ans au plus), enfant (11), adolescent
+  (17) : `KID_MAX_AGE`, nos repères, pas ceux des lieux. Animaux : chien, chat, lapin, petit rongeur, oiseau, « autre » (nom
+  écrit par l'utilisateur). Des NOMBRES, SUR LE TÉLÉPHONE seulement. Ancienne case cochée = 1 ; ancien « animal » =
+  `unknownPet` : on demande lequel, sans deviner. Une valise par sorte (modèles `companion`, catégories existantes :
+  `checklist_category` est un type fermé en base) ; `packing-other` est VIDE exprès, à compléter ; aucun conseil de soin. Seules
+  les lignes `each` se multiplient par le nombre. Pastilles « Avec un bébé / un enfant / un
+  animal » (genres choisis par la rédaction, jamais « adapté à »), vétérinaires et animaleries dans « Sur place ».
+  Seuls faits affichés : `changing_table=yes` et `dog=yes|no|leashed`. Écartés faute d'étiquette sûre : rafting,
+  canyoning, motoneige, pêche sur glace, aurores, fermes pédagogiques.
+
+- **Rendez-vous éphémères** (`src/domain/seasonalEvents.ts`, `SeasonalEventsBlock`, `SeasonalEventCard`) : fêtes,
+  festivals, marchés de Noël, compétitions… rangés À PART des lieux « Toute l'année », avec l'étiquette
+  « Éphémère » : « Pendant votre séjour » (ceux qui croisent les dates ; Explorer › « Ça se passe ») et « Dans l'année »
+  (bloc rangé). `src/data/catalog/seasonalEvents.ts` est GÉNÉRÉ par `docs/destinations/events.py` depuis
+  `events.json` : chaque ligne cite MOT POUR MOT la phrase de l'article Wikipédia (fr) qui donne la période, et
+  le programme refuse la ligne si la phrase n'y est pas. Ne jamais l'éditer à la main ni écrire une période de
+  mémoire (article flou = pas de ligne ; on peut être moins précis que l'article, jamais plus). L'app ne connaît
+  que la RÈGLE (jours fixes, Pâques, « 3e dimanche de juillet », ou « D'habitude : fin septembre » sans jour
+  inventé) : elle dit toujours « à vérifier » et « Vérifier les dates » ouvre une recherche web neutre.
+  Compétition où le public peut s'inscrire : `join` (« À regarder ou à faire »). Ce qui change chaque semaine
+  (boutiques éphémères, matchs, courses) n'a pas de source libre : carte « Sur le moment » (`LiveSearchCard`) =
+  recherches web neutres (sujet, lieu, mois ; rien sur la personne), jamais une boutique ou un match inventé.
+
+- **Parcs à une journée** (`docs/parcs/`, `src/data/catalog/farParks.ts` GÉNÉRÉ par `gen.py`, `src/domain/farParks.ts`,
+  `FarParksSheet`) : 151 grands parcs d'Europe (attractions, aquatiques, zoos, aquariums) connus d'au moins
+  8 Wikipédia, avec article français. Explorer montre en bas « À une journée d'ici » : au plus 6 parcs entre 25 et
+  150 km À VOL D'OISEAU du point choisi, les plus connus d'abord, jamais un lieu déjà proposé pour la ville.
+  « Ouvert » = aucun signe de fermeture sur Wikidata le jour du relevé. Un parc douteux s'écarte dans `REJECTED`
+  de `gen.py` (jamais à la main dans le fichier généré). Ni prix, ni horaires, ni durée de trajet.
+
+- **« Matchs à voir »** (`MatchesScreen`, `/trip/<id>/discover/matches`, `src/domain/sports.ts`) : 25 sports, chacun
+  ouvre une recherche web neutre (sport, lieu, mois du séjour, « billets » ; rien sur la personne). L'app n'a pas
+  de calendrier et n'invente JAMAIS un match. « Stades et salles » vient d'OpenStreetMap (stade ; salle ou
+  patinoire seulement avec au moins 1 000 places écrites), du plus grand au plus petit, avec le site officiel s'il
+  y est écrit. « Avec billets » = événements Ticketmaster de catégorie sport, par la fonction `evenements` (mêmes
+  conditions que les événements locaux : compte, voyage en ligne, clé posée par la propriétaire).
+- **Excursions guidées** (23/12 ; `src/domain/excursion.ts`, `ExcursionForm`, `ExcursionSummary`, `ExcursionsScreen`) : bateau, safari,
+  randonnée guidée, motoneige, traîneau, visite à la journée. RANGEMENT : la base n'a ni type « excursion » (enum fermé) ni colonne
+  pour le prestataire, donc c'est un `planEvents` de type `activity` : `startsAt` / `location` / point GPS = le RENDEZ-VOUS, `endsAt` =
+  le retour, `reference` ; le reste est un bloc lisible en tête de `notes` (« [Excursion · Safari] », « Prestataire : … », « Départ : … »,
+  « À emporter : … »), écrit et relu UNIQUEMENT par `writeExcursionNotes` / `readExcursion` (ne jamais changer ces mots : les excursions
+  déjà enregistrées ne seraient plus reconnues). Une ancienne version affiche ce texte en notes. Ne jamais montrer `event.notes` brut.
+  Heure du rendez-vous jamais inventée : inconnue = 0 h sans rappel, affichée « Heure à préciser » (`meetingTimeKnown`, `planEventWhen`).
+  Rendez-vous → retour est toujours réservé (jamais « en fond », même au-delà de 12 h ; plusieurs jours : chaque jour). Billet relié par
+  `attachTicketToEvent` (`/tickets/new?event=<id>`) : il garde son propre partage. « À emporter » → sa valise (`addToPackingList`, sans
+  doublon). Prix : `/expense/new?event=<id>`. Itinéraire : ouvert seulement au toucher. « Trouver une excursion »
+  (`/trip/<id>/discover/excursions` ; entrées : Programme, Explorer › « Ça se passe », thèmes « Dehors » et « Sensations ») : recherches web
+  neutres, et `office=guide` / `shop=travel_agency` d'OpenStreetMap (part `guide` du catalogue du séjour), jamais déduit d'un nom.
+  Import : genre `excursion` dans `bookingImport.ts`, seulement ce qui est écrit.
