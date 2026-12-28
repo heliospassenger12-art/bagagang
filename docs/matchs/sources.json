@@ -1,0 +1,123 @@
+{
+ "saison": "2026-27",
+ "libres": [
+  {
+   "from": "openfootball",
+   "id": "fr.1",
+   "sport": "football",
+   "pays": "Q142",
+   "nom": "Ligue 1",
+   "tsdb": "French Ligue 1"
+  },
+  {
+   "from": "openfootball",
+   "id": "en.1",
+   "sport": "football",
+   "pays": "Q145",
+   "nom": "Premier League",
+   "tsdb": "English Premier League"
+  },
+  {
+   "from": "openfootball",
+   "id": "en.2",
+   "sport": "football",
+   "pays": "Q145",
+   "nom": "Championship",
+   "tsdb": "English League Championship"
+  },
+  {
+   "from": "openfootball",
+   "id": "de.1",
+   "sport": "football",
+   "pays": "Q183",
+   "nom": "Bundesliga",
+   "tsdb": "German Bundesliga"
+  },
+  {
+   "from": "openfootball",
+   "id": "es.1",
+   "sport": "football",
+   "pays": "Q29",
+   "nom": "Liga",
+   "tsdb": "Spanish La Liga"
+  },
+  {
+   "from": "openfootball",
+   "id": "it.1",
+   "sport": "football",
+   "pays": "Q38",
+   "nom": "Serie A",
+   "tsdb": "Italian Serie A"
+  },
+  {
+   "from": "openfootball",
+   "id": "nl.1",
+   "sport": "football",
+   "pays": "Q55",
+   "nom": "Eredivisie",
+   "tsdb": "Dutch Eredivisie"
+  },
+  {
+   "from": "openfootball",
+   "id": "pt.1",
+   "sport": "football",
+   "pays": "Q45",
+   "nom": "Liga Portugal",
+   "tsdb": "Portuguese Primeira Liga"
+  },
+  {
+   "from": "openligadb",
+   "id": "bl2",
+   "sport": "football",
+   "pays": "Q183",
+   "nom": "2. Bundesliga",
+   "tsdb": "German 2. Bundesliga"
+  },
+  {
+   "from": "openligadb",
+   "id": "bl3",
+   "sport": "football",
+   "pays": "Q183",
+   "nom": "3. Liga",
+   "tsdb": "German 3. Liga"
+  },
+  {
+   "from": "openligadb",
+   "id": "del",
+   "sport": "iceHockey",
+   "pays": "Q183",
+   "nom": "DEL",
+   "tsdb": "German DEL"
+  },
+  {
+   "from": "openligadb",
+   "id": "DEL2",
+   "sport": "iceHockey",
+   "pays": "Q183",
+   "nom": "DEL2",
+   "tsdb": "German DEL2"
+  }
+ ],
+ "stades": {
+  "football:AS Monaco FC": "Q318851",
+  "football:Eintracht Frankfurt": "Q157273",
+  "football:Hamburger SV": "Q150933",
+  "football:SC Freiburg": "Q64586775",
+  "football:Athletic Club": "Q182864",
+  "football:VfL Bochum": "Q373769",
+  "football:PSV": "Q500972",
+  "football:Brentford FC": "Q4961609",
+  "football:Paris FC": "Q670499",
+  "iceHockey:Grizzlys Wolfsburg": "Q2531678",
+  "iceHockey:Löwen Frankfurt": "Q879459",
+  "iceHockey:Pinguins Bremerhaven": "Q1310758",
+  "iceHockey:Schwenninger Wild Wings": "Q1602558",
+  "iceHockey:Bietigheim Steelers": "Q1296985",
+  "iceHockey:Blue Devils Weiden": "Q15819321",
+  "iceHockey:Dresdner Eislöwen": "Q832639",
+  "iceHockey:EC Bad Nauheim": "Q1110551",
+  "iceHockey:Eisbären Regensburg": "Q1240777",
+  "iceHockey:Eispiraten Crimmitschau": "Q913716",
+  "iceHockey:Red Bull München": null
+ }
+}

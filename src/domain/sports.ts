@@ -1,7 +1,7 @@
 /**
  * Sports à voir en tribune (« Matchs à voir ») : logique PURE, testée dans sports.test.ts.
  *
- * L'app ne connaît AUCUN calendrier de matchs : aucune source libre ne les donne tous. Elle sait
+ * Les matchs datés viennent de `fixtures.ts` ; aucune source libre ne les donne tous. Ici, l'app sait
  * nommer les sports, reconnaître ceux d'un stade d'après OpenStreetMap, et c'est tout. Jamais un
  * match, une date ni un prix inventé : pour les dates, l'écran ouvre une recherche web neutre.
  */

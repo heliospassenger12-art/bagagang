@@ -1,0 +1,35 @@
+# Toutes les 3 heures : les calendriers de matchs ont-ils changé ? Si oui, « Version web » refait le site, sinon rien ne bouge.
+name: Matchs
+
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  pages: read
+
+concurrency:
+  group: matchs
+
+jobs:
+  comparer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/matchs
+      - name: Comparer au site, et le refaire s'il le faut
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Facultatif (clé TheSportsDB) : sans ce secret, seules les sources libres sont lues.
+          SPORTS_KEY: ${{ secrets.SPORTS_KEY }}
+        run: |
+          set -eo pipefail
+          SITE=$(gh api "repos/$GITHUB_REPOSITORY/pages" -q .html_url)
+          python3 -I docs/matchs/relever.py --site "$SITE" --comparer | tee resultat.txt
+          if [ "$(tail -1 resultat.txt)" = change ]; then gh workflow run web.yml -R "$GITHUB_REPOSITORY" --ref master; fi

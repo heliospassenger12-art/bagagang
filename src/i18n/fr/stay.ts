@@ -141,6 +141,10 @@ export const stay = {
   matches: {
     question: 'Quel match à {city} ?',
     questionHere: 'Quel match ?',
+    during: 'Pendant votre séjour',
+    unsure: 'Vers le {day} · date à confirmer',
+    fixtureA11y: '{title}, {sport}, {league}. {when}. {where}. Chercher des billets sur le web',
+    fixturesCredit: 'Vérifiez la date avant d’acheter. Calendriers : openfootball, OpenLigaDB (ODbL)',
     hint: 'Une image ouvre une recherche web pour vos dates.',
     credit: 'Données © les contributeurs d’OpenStreetMap, et Wikidata',
     more: 'Plus de sports',
@@ -173,7 +177,7 @@ export const stay = {
     },
     openVenueA11y: 'Ouvrir la fiche de {name}',
     infoTitle: 'Matchs à voir',
-    info1: 'Aucune source libre ne donne tous les matchs : l’app n’en invente pas. Chaque sport ouvre une recherche web (sport, lieu, mois).',
+    info1: '« Pendant votre séjour » montre les matchs connus à moins de 50 km, relevés plusieurs fois par jour. Pour le reste, chaque sport ouvre une recherche web (sport, lieu, mois).',
     info2: 'Stades et salles : ceux d’OpenStreetMap et de Wikidata. Le site officiel n’est proposé que s’il y est écrit.',
     info3: 'Avec un compte et un voyage en ligne, « Avec billets » liste les matchs vendus par Ticketmaster, avec leur page officielle.',
     /** Noms courts, sous les images. */

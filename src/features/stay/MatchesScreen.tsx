@@ -26,6 +26,7 @@ import { Button, Card, Divider, Icon, IconButton, ListRow, Text, useTheme, useTo
 import { outingColors, roundColor } from '@/ui/familyColors';
 
 import { CatalogStatus } from './CatalogStatus';
+import { StayFixtures } from './StayFixtures';
 import { capacityLabel, matchSearchQuery, sportLabel, sportsLabel, sportTileLabel } from './stayDisplay';
 import { useStayCatalog } from './useStayCatalog';
 
@@ -36,8 +37,8 @@ const FIRST = 6;
 const sportArt = (sport: SpectatorSport) => (sport === 'football' ? drawing('stadium') : drawing(`sport${sport[0]!.toUpperCase()}${sport.slice(1)}`));
 
 /**
- * « Matchs à voir » : aucune source libre ne donne le calendrier de tous les sports, donc l'app n'en
- * invente pas. Elle propose une recherche web par sport (sport, lieu, mois), les matchs vendus par
+ * « Matchs à voir » : d'abord les matchs relevés aux dates du voyage (`StayFixtures`). Aucune source libre ne donne tous les
+ * sports, et l'app n'invente rien. Elle propose aussi une recherche web par sport (sport, lieu, mois), les matchs vendus par
  * Ticketmaster avec leur page officielle (compte connecté), et les stades et salles d'OpenStreetMap.
  */
 export function MatchesScreen() {
@@ -96,6 +97,9 @@ function MatchesContent({ ctx }: { ctx: TripContext }) {
       info={{ title: t('stay.matches.infoTitle'), lines: [t('stay.matches.info1'), t('stay.matches.info2'), t('stay.matches.info3')], testID: 'matches-info' }}
       testID="matches-screen">
       <StopSwitcher trip={ctx.trip} />
+
+      {/* --- Les vrais matchs, aux dates du voyage ------------------------------------ */}
+      {dates && center ? <StayFixtures center={center} start={dates.start} end={dates.end} timezone={ctx.trip.timezone} /> : null}
 
       {/* --- Un sport = une recherche web neutre (sport, lieu, mois) ------------------- */}
       <View style={{ gap: spacing.sm }}>

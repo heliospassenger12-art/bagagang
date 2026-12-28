@@ -128,8 +128,8 @@ paths:
   de `gen.py` (jamais à la main dans le fichier généré). Ni prix, ni horaires, ni durée de trajet.
 
 - **« Matchs à voir »** (`MatchesScreen`, `/trip/<id>/discover/matches`, `src/domain/sports.ts`) : 25 sports, une grande image chacun
-  (même page que « Excursions » : `PicturePage`, `PictureTile`, 28/12), qui ouvre une recherche web neutre (sport, lieu, mois du séjour, « billets » ; rien sur la personne). L'app n'a pas
-  de calendrier et n'invente JAMAIS un match. « Stades et salles » vient d'OpenStreetMap (stade ; salle ou
+  (même page que « Excursions » : `PicturePage`, `PictureTile`, 28/12), qui ouvre une recherche web neutre (sport, lieu, mois du séjour, « billets » ; rien sur la personne). « Pendant votre séjour »
+  (28/12, `StayFixtures`, `src/domain/fixtures.ts`, `docs/matchs/README.md`) montre d'abord les vrais matchs à moins de 50 km ; jamais un match inventé, jamais Flashscore (conditions). « Stades et salles » vient d'OpenStreetMap (stade ; salle ou
   patinoire seulement avec au moins 1 000 places écrites), du plus grand au plus petit, avec le site officiel s'il
   y est écrit. « Avec billets » = événements Ticketmaster de catégorie sport, par la fonction `evenements` (mêmes
   conditions que les événements locaux : compte, voyage en ligne, clé posée par la propriétaire).

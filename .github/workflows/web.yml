@@ -56,6 +56,18 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: git diff --quiet -- public/transit || npx jest src/data/transport --silent || git checkout -- public/transit
+      # Calendriers de matchs du moment. Une source en panne garde ce que le site montrait ; tout en panne : le dossier du dépôt.
+      - name: Relever les matchs
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          SITE: https://${{ steps.pages.outputs.host }}${{ steps.pages.outputs.base_path }}
+          SPORTS_KEY: ${{ secrets.SPORTS_KEY }}
+        run: python3 -I docs/matchs/relever.py --site "$SITE"
+      - name: Vérifier les matchs
+        continue-on-error: true
+        timeout-minutes: 3
+        run: npx jest src/domain/fixtures --silent || (git clean -fdq public/matchs; git checkout -- public/matchs)
       - name: Construire la version web
         env:
           EXPO_BASE_URL: ${{ steps.pages.outputs.base_path }}
