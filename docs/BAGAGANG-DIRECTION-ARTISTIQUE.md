@@ -56,7 +56,7 @@ Proportions conseillées sur un visuel : 60 % Lagon ou Sable, 25 % Corail, 10 % 
 - **Logo complet** : le symbole au-dessus du nom.
 - **Sur fond clair**, la troisième valise passe en Lagon (le Sable disparaîtrait) ; **sur fond Nuit**, poignées et
   roulettes passent en Sable.
-- **Icône d'app** : le symbole seul sur fond Lagon, sans texte, bien centré, lisible même en petit (29 px).
+- **Icône d'app** (refaite le 28/12) : la valise corail à lunettes de soleil, seule sur fond Lagon, sans texte, lisible même en petit (29 px) ; `docs/logo/`.
 - **Zone de protection** : laisser autour du logo au moins la largeur d'une roulette × 3.
 - **Ne pas faire** : déformer, ajouter une ombre portée, changer l'ordre des couleurs, écrire « Bagagang » ou « BAGAGANG ».
 

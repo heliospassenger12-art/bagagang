@@ -3,7 +3,7 @@
  *
  *   node scripts/web-app.mjs dist     (après `web-security.mjs`, avant la copie en 404.html)
  *
- * Les fichiers sont dans `public/app/` (icônes : `scripts/web-app/icones.py`). `sw.js` (« service worker ») ouvre l'app
+ * Les fichiers sont dans `public/app/` (icônes : `docs/logo/installer.py`). `sw.js` (« service worker ») ouvre l'app
  * sans réseau ; avec du réseau, la page vient toujours du site (voir `scripts/web-app/sw.js`).
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -28,7 +28,7 @@ const app = `${script[1]}/app`;
 
 const tags = [
   `<link rel="manifest" href="${app}/manifest.webmanifest" />`,
-  `<link rel="apple-touch-icon" sizes="180x180" href="${app}/icone-180.png" />`,
+  `<link rel="apple-touch-icon" sizes="180x180" href="${app}/icone-180.png?v=2" />`,
   '<meta name="apple-mobile-web-app-capable" content="yes" />',
   '<meta name="mobile-web-app-capable" content="yes" />',
   '<meta name="apple-mobile-web-app-title" content="BagaGang" />',
