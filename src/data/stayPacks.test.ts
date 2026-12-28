@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { inFranceCatalog, readFranceIndex } from '@/domain/franceCatalog';
 import { readStayPack } from '@/domain/stayPack';
 import { catalogKey, catalogPoint } from '@/domain/tripCatalog';
 import { sanitizeTransitLines, transitKey } from '@/domain/transitLines';
@@ -32,9 +33,14 @@ it('chaque ville préparée a ses lignes', () => {
   }
 });
 
-it.each(['Lyon', 'Strasbourg', 'Laponie'])('%s est préparée', (name) => {
-  const point = knownStopPoint(name);
-  if (!point) throw new Error('centre inconnu');
-  expect(STAY_PACKS).toContain(catalogKey(catalogPoint(point)));
-  if (name !== 'Laponie') expect(TRANSIT_PACKS).toContain(transitKey(point));
+it('la Laponie est préparée ; la France n’en a pas besoin, elle est déjà là tout entière', () => {
+  const key = (name: string) => catalogKey(catalogPoint(knownStopPoint(name)!));
+  expect(STAY_PACKS).toContain(key('Laponie'));
+  const france = JSON.parse(readFileSync(join(DIR, '..', 'france', 'index.json'), 'utf8')) as unknown;
+  const index = readFranceIndex(france)!;
+  for (const name of ['Lyon', 'Strasbourg', 'Annecy']) {
+    expect(STAY_PACKS).not.toContain(key(name));
+    expect([name, inFranceCatalog(index, knownStopPoint(name)!)]).toEqual([name, true]);
+  }
+  for (const name of ['Lyon', 'Strasbourg']) expect(TRANSIT_PACKS).toContain(transitKey(knownStopPoint(name)!));
 });

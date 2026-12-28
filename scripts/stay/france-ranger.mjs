@@ -79,7 +79,7 @@ export function writeTiles(app, cache, root) {
           const row = app.encodeCatalogPlace(place);
           // Une adresse e-mail écrite par erreur dans une autre case de la fiche n'a rien à faire ici.
           const text = JSON.stringify(row);
-          if (text.includes('@')) continue;
+          if (/@|%40|(?:g|hot)mail(?:\.|com|fr)/i.test(text)) continue;
           const key = `${layer}/${cell}`;
           const list = cells.get(key) ?? [];
           list.push([job, row, text]);
