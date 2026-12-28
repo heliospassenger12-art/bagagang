@@ -1,4 +1,5 @@
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -8,7 +9,8 @@ import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
 import { CatalogStatus } from '@/features/stay/CatalogStatus';
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { BrandTitle, Button, Card, elevation, EmptyState, Icon, ListRow, PressableScale, Screen, Text, useTheme } from '@/ui';
+import { BrandTitle, Button, Card, elevation, EmptyState, Icon, ListRow, PressableScale, Screen, Text, useBarColor, useSafeInsets, useTheme } from '@/ui';
+import { brand } from '@/ui/brand';
 
 import { placePath, swipePath } from './discoverDisplay';
 import { ExplorerMap } from './ExplorerMap';
@@ -38,12 +40,16 @@ export function DiscoverScreen() {
 function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const { tripId, me, usersById, trip } = ctx;
   const theme = useTheme();
-  const { colors, radius, spacing } = theme;
+  const { radius, spacing } = theme;
   const explorer = useExplorer(ctx);
   const { anchor, ranked, tiles, stayCatalog, farParks, wishCount, peopleWithThemes, data } = explorer;
   const [onMap, setOnMap] = useState(false);
   const [query, setQuery] = useState('');
   const [parks, setParks] = useState(false);
+  const insets = useSafeInsets();
+  const focused = useIsFocused();
+  const mapShown = onMap && anchor !== null;
+  useBarColor(focused && !mapShown ? brand.colors.lagon : null);
   const searching = query.trim().length > 1;
   const found = useMemo(() => (searching ? searchRanked(ranked, query, searchWords).slice(0, MOST_FOUND) : []), [searching, ranked, query]);
 
@@ -69,25 +75,28 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
       ))
     );
 
-  const home = (
-    <>
+  const surprise = (
       <PressableScale
         haptic="light"
         onPress={() => router.push(swipePath(tripId))}
         accessibilityRole="button"
         accessibilityLabel={`${t('discover.explore.surprise')} ${t('discover.explore.surpriseHint')}`}
-        style={[styles.surprise, elevation(theme, 'md'), { backgroundColor: colors.accent, borderRadius: radius.xl, paddingHorizontal: spacing.lg, gap: spacing.md }]}
+        style={[styles.surprise, elevation(theme, 'md'), { backgroundColor: brand.colors.soleil, borderRadius: radius.xl, paddingHorizontal: spacing.lg, gap: spacing.md }]}
         testID="discover-swipe">
-        <Icon name="shuffle" size={34} tone="onAccent" />
+        <Icon name="shuffle" size={34} color={brand.colors.nuit} />
         <View style={styles.flex}>
-          <BrandTitle size={22} color={colors.onAccent}>
+          <BrandTitle size={22} color={brand.colors.nuit}>
             {t('discover.explore.surprise')}
           </BrandTitle>
-          <Text variant="footnote" weight="medium" tone="onAccent">
+          <Text variant="footnote" weight="medium" style={{ color: brand.colors.nuit }}>
             {t('discover.explore.surpriseHint')}
           </Text>
         </View>
       </PressableScale>
+  );
+
+  const home = (
+    <>
       {tiles.length > 0 ? (
         <View style={[styles.grid, { gap: spacing.md }]} testID="explore-tiles-grid">
           {tiles.map((family) => (
@@ -117,20 +126,25 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   );
 
   return (
-    <Screen scroll scrollKey={searching ? 'search' : 'home'} edges={['top']} testID="discover-screen">
-      <View style={{ gap: spacing.md, paddingTop: spacing.md, paddingBottom: spacing.xl }}>
+    <Screen scroll padded={false} edges={[]} testID="discover-screen">
+      {focused ? <StatusBar style="light" /> : null}
+      {/* Le haut de la page est aux couleurs de la marque, comme l'accueil. */}
+      <View style={[styles.top, { gap: spacing.md, paddingHorizontal: spacing.lg, paddingTop: insets.top + spacing.md, paddingBottom: spacing.lg }]}>
         <View style={[styles.row, { gap: spacing.sm }]}>
           <View style={styles.flex}>
-            <BrandTitle size={28} color={colors.text}>
+            <BrandTitle size={30} color={brand.colors.sable}>
               {title}
             </BrandTitle>
           </View>
           {anchor ? <RoundIcon icon="map-outline" onPress={() => setOnMap(true)} accessibilityLabel={t('discover.explore.toMap')} testID="explore-map-open" /> : null}
           <WishesHeart tripId={tripId} count={wishCount} />
         </View>
+        <PlaceSearchField value={query} onChange={setQuery} />
+        {searching ? null : surprise}
+      </View>
+      <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.xl }}>
         <StopSwitcher trip={trip} />
         <SlotTargetBanner tripId={tripId} userId={me.id} />
-        <PlaceSearchField value={query} onChange={setQuery} />
         {searching ? results : home}
       </View>
       <FarParksSheet visible={parks} onClose={() => setParks(false)} items={farParks} onOpen={open} />
@@ -141,6 +155,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
 const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   row: { flexDirection: 'row', alignItems: 'center' },
+  top: { backgroundColor: brand.colors.lagon, borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
   surprise: { minHeight: 78, flexDirection: 'row', alignItems: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   hole: { flexBasis: '47%', flexGrow: 1 },

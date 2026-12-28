@@ -318,6 +318,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - **Explorer = une question et de grandes images** (29/12, choix du propriétaire ; « Activités » / « Découvrir » dans ce document = cet onglet) :
   « Envie de quoi à Annecy ? » (`DiscoverScreen`), une recherche, « Surprends-moi ! » (les idées une par une), puis une image par FAMILLE (`src/domain/families.ts` :
   À voir, Bien manger, Nature, S'amuser, Sortir, Se détendre, Shopping, « Ça se passe » ; Neige, « Pour le gang » et « Avec un enfant » seulement s'il y a lieu).
+  Des couleurs franches (demande du 28/12, « trop fade ») : haut de page Lagon, « Surprends-moi ! » Soleil, une couleur par famille (`src/ui/familyColors.ts`, contraste testé).
   Les anciens volets (Idées, Agenda, Pratique, Envies) perdaient les gens : ne pas les remettre, ni rien ajouter à cette page. Une image ouvre SA page
   (`FamilyScreen`, `/discover/family?f=see&around=…`) : pastilles par genre, liste, « Filtres » derrière une icône. En haut à droite : la CARTE (`ExplorerMap`, dans
   l'onglet : la ville en 3D, une famille à la fois, une carte par épingle en bas) et le CŒUR (`/wishes`, avec l'accord du gang). `useExplorer` donne les lieux aux trois.
