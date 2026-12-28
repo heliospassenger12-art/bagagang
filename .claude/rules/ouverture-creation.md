@@ -29,7 +29,7 @@ paths:
   « Découvrir l'app en 1 minute » (`/tutorial`, aussi dans « Mon compte »). Le carrousel se retrouve toujours (27/12, demande du
   propriétaire) : `/start` (`StartScreen`), par le chevron en haut de l'accueil et par « retour » depuis l'écran d'une pochette. Dès le
   premier voyage il a QUATRE pochettes (`START_WAYS`) : « Mes futurs voyages » (= l'accueil, et la première pochette pendant un voyage) et « Mes anciens voyages » (`/past`,
-  `PastTripsScreen`, avec Souvenirs) en plus. L'app S'OUVRE dessus à chaque lancement (`OpeningGate`, `opening.ts`), sauf lien vers un écran précis ou alerte à voir sur l'accueil
+  `PastTripsScreen`, avec Souvenirs) en plus. À chaque lancement (`OpeningGate`, `opening.ts` ; demande du 28/12) : AUCUN voyage enregistré → le carrousel, sur « Mon voyage de A à Z » ; dès UN voyage → « Mes futurs voyages » (l'accueil). Sauf lien vers un écran précis ; sans voyage, une alerte à voir passe aussi par l'accueil
   (`useUrgentNews` : code attendu, appareil inconnu, arrivée, voyages fermés). RIEN d'écrit au-dessus des pochettes : ni prénom, ni titre, ni « Accueil » (demande du 27/12) ; sans voyage, « Plus tard » est tout en bas. L'accueil reste ÉPURÉ : ne pas y remettre ce qui a sa pochette. Une seule fois (`onboardingDone`). Prénom passé :
   « Moi » (`UNNAMED`), redemandé avant d'inviter ou de rejoindre (`useNameGate`), et jamais envoyé par-dessus le prénom du
   compte. L'écran des choix (27/12, demande du propriétaire) = des POCHETTES illustrées (coins ronds et cadre de la couleur du thème, jamais de bord dentelé), une par une en grand, sur un manège sans fin (`ring.ts` ; à deux pochettes, chacune y est deux fois ; glisser, toucher une voisine, « Ouvrir ») ; dessin

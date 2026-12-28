@@ -5,7 +5,7 @@ describe('écran d’ouverture', () => {
     return require('./opening') as typeof import('./opening');
   };
 
-  it('le carrousel, une seule fois par lancement', () => {
+  it('un choix, une seule fois par lancement', () => {
     const opening = load();
     opening.noteOpening('/', true);
     expect(opening.isOpening()).toBe(true);

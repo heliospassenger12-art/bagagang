@@ -1,5 +1,5 @@
 /**
- * L'app s'ouvre sur le carrousel (demande du propriétaire, 27/12), une seule fois par lancement.
+ * L'app choisit son premier écran une seule fois par lancement : les voyages dès qu'il y en a un, sinon le carrousel (`OpeningGate`).
  * Un lien vers un écran précis, ou la toute première ouverture, ne passe pas par là.
  */
 let pending: boolean | null = null;
