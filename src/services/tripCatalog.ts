@@ -8,7 +8,8 @@
  * est repris à la prochaine ouverture (« Revenez plus tard… »).
  *
  * Les destinations connues sont préparées d'avance et livrées avec le site (`public/stay/`, voir `scripts/stay/preparer.mjs`) :
- * pour elles, rien n'est demandé à ce serveur, sauf une mise à jour ou un logement éloigné du centre.
+ * pour elles, rien n'est demandé à ce serveur, sauf une mise à jour ou un logement éloigné du centre. En France, toutes les
+ * communes le sont (`services/franceCatalog.ts`).
  *
  * Ce qui part du téléphone : le centre de l'étape (une ville : rien de personnel) et, pour les
  * commerces utiles, le point du logement ARRONDI à ~1 km. Rien d'autre, rien sur la personne.
@@ -40,6 +41,7 @@ import {
 } from '@/domain/tripCatalog';
 
 import { askOverpass, defaultOsmFetcher, type Fetcher } from './discoverOsm';
+import { francePart } from './franceCatalog';
 import { readOpen, siteFile } from './openFiles';
 
 const STORAGE_KEY = 'escale.trip-catalog.v1';
@@ -179,7 +181,11 @@ interface TaskResult {
   failure: 'offline' | 'error' | null;
 }
 
-/** Fichier préparé d'avance pour ces lieux, livré avec le site : rien n'est demandé à OpenStreetMap. `null` : pas de fichier. */
+/** Préparé d'avance et livré avec le site (cette destination, sinon la France par cases) : rien n'est demandé à OpenStreetMap. `null` : ni l'un ni l'autre. */
+async function fromSite(task: CatalogTask): Promise<{ places: Place[]; at: string } | null> {
+  return (await fromPack(task)) ?? francePart(task.job, task.point, task.snow);
+}
+
 async function fromPack(task: CatalogTask): Promise<{ places: Place[]; at: string } | null> {
   const key = packKeyFor(task, STAY_PACKS);
   const url = key && siteFile(`stay/${key}.json`);
@@ -262,7 +268,7 @@ export async function downloadTripCatalog(targets: readonly CatalogTarget[], opt
       done.add(taskId(task));
       useCatalogRun.setState({ status: 'running' });
       // Ce qui MANQUE vient du fichier préparé s'il existe ; une mise à jour demande toujours à OpenStreetMap.
-      const ready = task.refresh ? null : await fromPack(task);
+      const ready = task.refresh ? null : await fromSite(task);
       if (ready) {
         save(task, ready.places, false, keysOf(current.targets), ready.at);
         continue;

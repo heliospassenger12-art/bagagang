@@ -25,10 +25,16 @@ export function townArtKey(country: string, name: string): string {
   return `${country.toLowerCase()}-${normalizeDestination(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 }
 
-/** Relit un fichier ; une ligne abîmée est sautée. Les plus peuplées d'abord (ordre du fichier). */
+/** La région à écrire sous un nom, sauf s'il la dit déjà : « Gordes (Vaucluse) ». */
+export const regionBeside = (name: string, region: string): string => (name.includes(region) ? '' : region);
+
+/** On écrit en français : « Bayonne » ou « Laval » veut d'abord dire celle de France, sauf si l'autre est dix fois plus grande. */
+const weight = ({ country, population }: Town) => (country === 'FR' ? 10 : 1) * population;
+
+/** Relit un fichier ; une ligne abîmée est sautée. Les plus peuplées d'abord, celles de France un peu avant. */
 export function readTowns(json: unknown): Town[] {
   if (!Array.isArray(json)) return [];
-  return json.flatMap((row: unknown) => {
+  const towns = json.flatMap((row: unknown): Town[] => {
     if (!Array.isArray(row)) return [];
     const [name, country, region, latitude, longitude, population, timezone, ...aliases] = row as unknown[];
     if (!isText(name) || !isText(country) || !isText(region) || !isValidLatitude(latitude) || !isValidLongitude(longitude)) return [];
@@ -45,6 +51,7 @@ export function readTowns(json: unknown): Town[] {
       },
     ];
   });
+  return towns.sort((a, b) => weight(b) - weight(a));
 }
 
 const namesOf = (town: Town) => [town.name, ...(town.aliases ?? [])].map(normalizeDestination);

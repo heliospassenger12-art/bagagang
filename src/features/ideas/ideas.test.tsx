@@ -3,6 +3,7 @@ import { act, createElement, type ReactElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'test-renderer';
 
 import type { CountryIdeas, CountryTile, Idea, IdeaLists } from '@/domain/ideas';
+import type { Place } from '@/domain/places';
 import { readSight } from '@/domain/sights';
 import type { IdeaPage } from '@/services/ideas';
 
@@ -31,6 +32,8 @@ let mockTiles: CountryTile[] | null = null;
 jest.mock('@/services/ideas', () => ({ useZoneIdeas: () => mockZone, useCountryIdeas: () => mockCountry, useCountries: () => ({ data: mockTiles, failed: false }) }));
 const mockSights = jest.fn();
 jest.mock('@/services/sights', () => ({ loadSights: async () => undefined, useSightStore: (pick: (state: unknown) => unknown) => pick({ byTile: mockSights() }) }));
+const mockFrance = jest.fn(async (): Promise<unknown[]> => []);
+jest.mock('@/services/franceCatalog', () => ({ franceAround: () => mockFrance() }));
 jest.mock('@/ui', () => {
   const { createElement: h, Fragment } = jest.requireActual('react');
   const { View } = jest.requireActual('react-native');
@@ -143,6 +146,19 @@ describe('« Je cherche des idées »', () => {
     mockSights.mockReturnValue({ '27_78': sights });
     await show(createElement(CityIdeasScreen, { key: 'encore' }));
     expect(root.container.queryAll((node) => String(node.props.testID).startsWith('ideas-shelf-')).length).toBeGreaterThan(0);
+  });
+
+  it('un village français : les restos et les loisirs du coin, même sans photo ; la fiche dit d’où ça vient', async () => {
+    mockParams = { name: 'Rety', country: 'FR', region: 'Pas-de-Calais', lat: '50.79', lon: '1.77' };
+    const pool: Place = { ...sights[0].place, id: 'osm:way/1', name: 'Piscine du coin', kind: 'pool', topKind: undefined, fame: undefined, escaleStars: null, source: 'osm', wikidata: null, latitude: 50.8, longitude: 1.78, hours: 'Mo-Fr 10:00-18:00', address: '1 rue de l’Essai' };
+    mockFrance.mockResolvedValueOnce([pool, { ...pool, id: 'osm:way/2', name: 'Autre piscine' }, { ...pool, id: 'osm:way/3', name: 'Poneys', kind: 'horseRiding' }]);
+    await show(createElement(CityIdeasScreen));
+    const shelf = find('ideas-shelf-family');
+    expect(shelf.props.places).toHaveLength(3);
+    await act(async () => shelf.props.onOpen('osm:way/1'));
+    expect(find('place-drawing')).toBeTruthy();
+    const words = root.container.queryAll((node) => typeof node.props.children === 'string').map((node) => node.props.children as string);
+    expect(words).toEqual(expect.arrayContaining(['1 rue de l’Essai', 'Données © les contributeurs d’OpenStreetMap']));
   });
 
   it('liste entière : numérotée par renommée, jamais pour l’insolite', async () => {

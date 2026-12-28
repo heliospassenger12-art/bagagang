@@ -5,6 +5,8 @@
  *     node scripts/stay/preparer.mjs                 ce qui manque ou a plus de 25 jours
  *     node scripts/stay/preparer.mjs Lyon Strasbourg ces destinations-là, même récentes
  *
+ * La France n'en est pas : tout le pays est déjà là, par cases (`france.mjs`).
+ *
  * Les demandes et la lecture sont celles de l'app (`entree.ts`). Serveur d'OpenStreetMap France, deux demandes à la fois au plus, une
  * pause entre deux. Une ville n'est écrite que si TOUT est arrivé : jamais de catalogue à moitié. © contributeurs OpenStreetMap (ODbL).
  */
@@ -12,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { ask, FRESH_MS, loadApp, ROOT } from './commun.mjs';
+import { communes } from './france-cases.mjs';
 
 const OUT = path.join(ROOT, 'public', 'stay');
 const INDEX = path.join(ROOT, 'src', 'data', 'stayPacks.ts');
@@ -59,12 +62,16 @@ ${keys.map((key) => `  '${key}',`).join('\n')}
 }
 
 const app = await loadApp();
+const france = communes();
+/** À moins de deux kilomètres et demi du centre d'une commune française. */
+const isFrench = ({ latitude, longitude }) => france.some(([, , lat, lon]) => Math.hypot((lat - latitude) * 111, (lon - longitude) * 111 * Math.cos((latitude * Math.PI) / 180)) < 2.5);
 const asked = process.argv.slice(2);
 const names = asked.length > 0 ? asked : [...app.DESTINATIONS.map((one) => one.name), ...app.INSPIRATION.flatMap((theme) => theme.destinations.map((one) => one.name))];
 const wanted = new Map();
 for (const name of names) {
   const point = app.knownStopPoint(name);
   if (!point) console.log(`${name} : centre inconnu`);
+  else if (isFrench(point)) fs.rmSync(path.join(OUT, `${app.catalogKey(app.catalogPoint(point))}.json`), { force: true });
   else wanted.set(app.catalogKey(app.catalogPoint(point)), { name, point: app.catalogPoint(point) });
 }
 fs.mkdirSync(OUT, { recursive: true });

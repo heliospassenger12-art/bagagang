@@ -69,7 +69,8 @@ l'iPhone).
   et stades autour de chaque étape, sans que vous ayez à le demander : partent le centre de la ville et, pour les
   commerces de « Sur place », le point de votre logement **arrondi à 1 km environ**, jamais son adresse. Rien sur
   vous, sauf l'adresse IP que tout téléchargement révèle. Le catalogue reste sur votre téléphone ; le
-  téléchargement automatique se coupe dans Réglages › « Catalogue du séjour ».
+  téléchargement automatique se coupe dans Réglages › « Catalogue du séjour ». En France, ce catalogue est déjà posé sur notre site : rien
+  n'est demandé à OpenStreetMap, seule la zone choisie (un carré de 55 km au plus) sert à trouver le fichier.
 - **Villes et lieux connus** : quand vous écrivez une destination, l'app cherche dans ses propres listes, posées sur notre site : seules les deux
   premières lettres du nom, puis la zone de la ville (un carré d'environ 100 km), servent à choisir le fichier. « Je cherche des idées » lit de la même façon la page du pays ou du continent choisi. Villes : INSEE et Etalab (Licence
   Ouverte 2.0) et GeoNames (CC BY 4.0) ; lieux : Wikidata.

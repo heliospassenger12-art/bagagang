@@ -1,4 +1,4 @@
-/** Partagé par `preparer.mjs` et `lignes.mjs` : le code de l'app, et une demande polie à OpenStreetMap France. */
+/** Partagé par `preparer.mjs`, `lignes.mjs` et `france.mjs` : le code de l'app, et une demande polie à OpenStreetMap France. */
 import { build } from 'esbuild';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -36,9 +36,9 @@ export async function loadApp() {
   return import(pathToFileURL(file).href);
 }
 
-export async function ask(query) {
+export async function ask(query, { timeoutMs = 60_000, attempts = 4 } = {}) {
   let last = '';
-  for (let attempt = 0; attempt < 4; attempt += 1) {
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
     // 429 : le serveur demande de ralentir, on lui laisse une vraie pause.
     await sleep(attempt === 0 ? PAUSE_MS : attempt * (last === '429' ? 60_000 : 8000));
     try {
@@ -46,7 +46,7 @@ export async function ask(query) {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'catalog-builder/1.0' },
         body: `data=${encodeURIComponent(query)}`,
-        signal: AbortSignal.timeout(60_000),
+        signal: AbortSignal.timeout(timeoutMs),
       });
       if (!response.ok) throw new Error(String(response.status));
       const json = await response.json();

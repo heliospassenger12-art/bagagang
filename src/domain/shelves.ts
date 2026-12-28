@@ -23,12 +23,12 @@ const FITS: Readonly<Record<ShelfKey, (place: Place) => boolean>> = {
   nature: (place) => ['park', 'viewpoint', 'beach'].includes(place.kind) && place.themes.some((theme) => NATURE.includes(theme)),
   eat: (place) => EATING.has(place.kind) && place.kind !== 'bar',
   thrills: (place) => THRILLS.has(place.kind),
-  family: kinds('themePark', 'waterPark', 'zoo', 'aquarium', 'miniGolf', 'bowling', 'indoorPlay', 'adventurePark'),
-  culture: kinds('museum', 'theatre', 'opera', 'monument', 'church'),
+  family: kinds('themePark', 'waterPark', 'zoo', 'aquarium', 'miniGolf', 'bowling', 'indoorPlay', 'adventurePark', 'pool', 'horseRiding'),
+  culture: kinds('museum', 'theatre', 'opera', 'monument', 'church', 'artsCentre', 'library'),
   snow: (place) => SNOW.has(place.kind),
   evening: kinds('bar', 'cinema', 'theatre', 'opera', 'bowling', 'escapeGame', 'arcade'),
-  relax: kinds('spa', 'swimming', 'beach', 'golf'),
-  shops: kinds('market', 'shopping', 'themedShop'),
+  relax: kinds('spa', 'swimming', 'beach', 'golf', 'pool'),
+  shops: kinds('market', 'farmShop', 'winery', 'shopping', 'themedShop'),
 };
 
 export const fitsShelf = (key: ShelfKey, place: Place): boolean => FITS[key](place);

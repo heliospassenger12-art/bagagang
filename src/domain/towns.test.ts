@@ -1,4 +1,4 @@
-import { exactTown, readTowns, searchTowns, townArtKey, townShard } from './towns';
+import { exactTown, readTowns, regionBeside, searchTowns, townArtKey, townShard } from './towns';
 
 const rows = [
   ['Saint-Denis', 'FR', 'La Réunion', -20.88, 55.45, 153000, 'Indian/Reunion'],
@@ -29,6 +29,18 @@ describe('toutes les villes', () => {
     // Deux « Saint-Denis » : le nom seul est la plus peuplée, l'autre garde son point.
     expect(exactTown('Saint-Denis', towns)?.timezone).toBe('Indian/Reunion');
     expect(exactTown('Saint-Denis (Seine-Saint-Denis)', towns)?.point.latitude).toBe(48.93);
+  });
+
+  it('« Bayonne » est d’abord celle de France ; une bien plus grande ville passe quand même devant', () => {
+    const both = readTowns([['Bayonne', 'US', 'New Jersey', 40.67, -74.11, 71000, ''], ['Bayonne', 'FR', 'Pyrénées-Atlantiques', 43.49, -1.47, 53000, ''], ['Lyon', 'US', '', 34, -90, 900000, ''], ['Lyon', 'FR', '', 45, 4, 5000, '']]);
+    expect(exactTown('Bayonne', both)?.country).toBe('FR');
+    expect(searchTowns('bay', both).map((town) => town.country)).toEqual(['FR', 'US']);
+    expect(exactTown('Lyon', both)?.country).toBe('US');
+  });
+
+  it('n’écrit pas deux fois la région', () => {
+    expect(regionBeside('Gordes (Vaucluse)', 'Vaucluse')).toBe('');
+    expect(regionBeside('Annecy', 'Haute-Savoie')).toBe('Haute-Savoie');
   });
 
   it('propose pendant la saisie, sans article, et les homonymes une fois le nom écrit', () => {

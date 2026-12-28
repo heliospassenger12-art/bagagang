@@ -8,15 +8,18 @@ import { isValidLatitude, isValidLongitude, type GeoPoint } from '@/domain/itine
 import { rankPlaces, type Place, type RankedPlace } from '@/domain/places';
 import { fitsShelf, isShelf, shelvesOf, type ShelfKey } from '@/domain/shelves';
 import { SIGHT_KM, sightsNear, tilesAround } from '@/domain/sights';
+import { regionBeside } from '@/domain/towns';
 import { isCompanionOnly } from '@/domain/companions';
 import { PlaceShelf } from '@/features/discover/PlaceShelf';
 import { KIND_ICONS, shelfLabel } from '@/features/discover/discoverDisplay';
+import { kindDrawing } from '@/features/discover/kindArt';
 import { withStayPlaces } from '@/features/discover/useShelves';
 import { usePlacePhoto } from '@/features/discover/usePlacePhoto';
 import { formatDistance } from '@/domain/itinerary';
 import { thumbUrl } from '@/domain/placePhotos';
 import { t } from '@/i18n';
 import { knownPlacePhoto } from '@/services/placePhotos';
+import { franceAround } from '@/services/franceCatalog';
 import { loadSights, useSightStore } from '@/services/sights';
 import { townArt } from '@/services/townArt';
 import { Button, EmptyState, InfoButton, RemoteImage, Screen, ScreenHeader, Text, useTheme } from '@/ui';
@@ -30,27 +33,31 @@ import { useIdeaSheet } from './useIdeaSheet';
 const LISTED = 60;
 const START: GeoPoint = { latitude: 0, longitude: 0 };
 
-/** Les lieux connus autour d'une ville : ceux du catalogue BagaGang, puis ceux posés avec le site. `null` : on les lit encore. */
+/**
+ * Les lieux connus autour d'une ville : ceux du catalogue BagaGang, puis ceux posés avec le site, et dans toute la France les restos,
+ * loisirs et marchés du coin. `null` : on les lit encore.
+ */
 function useCityPlaces(name: string, country: string, point: GeoPoint | null): RankedPlace[] | null {
   const tiles = useMemo(() => (point ? tilesAround(point) : []), [point]);
   const byTile = useSightStore((state) => state.byTile);
-  const [ready, setReady] = useState<readonly string[] | null>(null);
+  const [ready, setReady] = useState<{ tiles: readonly string[]; around: readonly Place[] } | null>(null);
   useEffect(() => {
     let alive = true;
-    void Promise.all(tiles.map(loadSights)).then(() => {
-      if (alive) setReady(tiles);
+    // Tout arrive ensemble : des rayons qui changent de place sous le doigt, c'est pénible.
+    void Promise.all([point ? franceAround(point) : [], ...tiles.map(loadSights)]).then(([around]) => {
+      if (alive) setReady({ tiles, around: around ?? [] });
     });
     return () => {
       alive = false;
     };
-  }, [tiles]);
+  }, [point, tiles]);
   return useMemo(() => {
-    if (!point || ready !== tiles) return null;
+    if (!point || ready?.tiles !== tiles) return null;
     const known = catalogCityFor(name);
     const near = known && Math.abs(known.center.latitude - point.latitude) + Math.abs(known.center.longitude - point.longitude) < 1;
     const own: readonly Place[] = near ? catalogPlacesOf(known.key) : [];
     const sights = sightsNear(tiles.flatMap((tile) => byTile[tile] ?? []), point);
-    const pool = withStayPlaces(own, sights).filter((place) => !isCompanionOnly(place.kind));
+    const pool = withStayPlaces(withStayPlaces(own, sights), ready.around).filter((place) => !isCompanionOnly(place.kind));
     return rankPlaces(pool, { profiles: [], anchor: point, radiusKm: SIGHT_KM });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name, country, point, tiles, ready, byTile]);
@@ -70,12 +77,12 @@ export function CityIdeasScreen() {
   const ranked = useCityPlaces(name, country, point);
   const shelves = useMemo(() => (ranked ? shelvesOf(ranked, 'city', (place) => !!knownPlacePhoto(place)) : []), [ranked]);
   const shelf = isShelf(params.shelf) ? params.shelf : null;
-  const place = [region === name ? '' : region, countryLabel(country)].filter(Boolean).join(' · ');
+  const place = [regionBeside(name, region), countryLabel(country)].filter(Boolean).join(' · ');
   const show = (one: Place) => open({ place: one, country, town: name });
   const title = shelf ? shelfLabel(shelf) : name;
   const all = (key: ShelfKey) => router.push(cityPath({ name, country, region, point: point ?? START }, key));
 
-  const header = <ScreenHeader title={title} subtitle={shelf ? name : place} back right={<InfoButton title={title} lines={ideaInfo()} testID="ideas-info" />} />;
+  const header = <ScreenHeader title={title} subtitle={shelf ? name : place} back right={<InfoButton title={title} lines={ideaInfo(country === 'FR')} testID="ideas-info" />} />;
 
   if (shelf && ranked) {
     return (
@@ -146,12 +153,14 @@ function CityHero({ name, country }: { name: string; country: string }) {
 
 function PlaceRow({ entry: { place, distanceMeters }, onPress }: { entry: RankedPlace; onPress: () => void }) {
   const photo = usePlacePhoto(place);
+  const drawing = photo ? null : kindDrawing(place);
   return (
     <PhotoRow
       title={place.name}
       subtitle={[placeKind(place), distanceMeters === null ? null : formatDistance(distanceMeters)].filter(Boolean).join(' · ')}
       note={place.odd || undefined}
-      source={photo ? { uri: thumbUrl(photo, 250) } : null}
+      source={photo ? { uri: thumbUrl(photo, 250) } : (drawing?.mini ?? null)}
+      drawn={!!drawing}
       icon={KIND_ICONS[place.kind]}
       onPress={onPress}
       testID={`ideas-place-${place.id}`}

@@ -10,6 +10,8 @@ export interface PhotoRowProps {
   /** Petite phrase sous le lieu (insolites). */
   note?: string;
   source: ImageSourcePropType | null;
+  /** L'image est un dessin du genre, pas une photo du lieu : c'est écrit dessus. */
+  drawn?: boolean;
   icon: IconName;
   /** Son numéro dans la liste ; absent : pas de classement. */
   rank?: number;
@@ -18,7 +20,7 @@ export interface PhotoRowProps {
 }
 
 /** Une ligne de liste : une belle vignette, un nom, où c'est. */
-export function PhotoRow({ title, subtitle, note, source, icon, rank, onPress, testID }: PhotoRowProps) {
+export function PhotoRow({ title, subtitle, note, source, drawn = false, icon, rank, onPress, testID }: PhotoRowProps) {
   const { colors, radius, spacing } = useTheme();
   const [failed, setFailed] = useState(false);
   return (
@@ -31,6 +33,13 @@ export function PhotoRow({ title, subtitle, note, source, icon, rank, onPress, t
       <View style={[styles.thumb, { backgroundColor: colors.primarySoft, borderTopLeftRadius: radius.lg, borderBottomLeftRadius: radius.lg }]}>
         <Icon name={icon} size={28} tone="primary" />
         {source && !failed ? <RemoteImage source={source} style={styles.image} resizeMode="cover" onError={() => setFailed(true)} accessibilityIgnoresInvertColors /> : null}
+        {drawn && source && !failed ? (
+          <View style={[styles.band, { backgroundColor: colors.inverseSurface }]}>
+            <Text variant="caption" maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ color: colors.onInverseSurface }}>
+              {t('discover.place.illustration')}
+            </Text>
+          </View>
+        ) : null}
         {rank ? (
           <View style={[styles.rank, { backgroundColor: rank <= 3 ? colors.primary : colors.surface }]}>
             <Text variant="caption" weight="bold" maxFontSizeMultiplier={1.2} style={{ color: rank <= 3 ? colors.onPrimary : colors.primary }}>
@@ -64,5 +73,6 @@ const styles = StyleSheet.create({
   thumb: { width: 104, alignSelf: 'stretch', minHeight: 92, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   image: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
   rank: { position: 'absolute', left: 6, top: 6, minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 5, alignItems: 'center', justifyContent: 'center' },
+  band: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 1, alignItems: 'center', opacity: 0.85 },
   text: { flex: 1, gap: 2 },
 });

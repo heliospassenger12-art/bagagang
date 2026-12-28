@@ -249,7 +249,7 @@ describe('OpenStreetMap', () => {
     expect(FUN_PARK_KINDS).toEqual(['themePark', 'waterPark', 'zoo', 'aquarium']);
   });
 
-  it('reconnaît l’eau : baignade, sports nautiques, ports, lacs ; pas les piscines', () => {
+  it('reconnaît l’eau : baignade, sports nautiques, ports, lacs ; une piscine n’est pas une baignade', () => {
     expect(buildOverpassQuery(COLISEE, 3)).toContain('kayak');
     const at = { lat: 42.5, lon: 8.7 };
     const places = placesFromOverpass({
@@ -271,7 +271,7 @@ describe('OpenStreetMap', () => {
     expect(byName['Coin baignade']).toMatchObject({ kind: 'swimming', themes: ['water', 'nature'] });
     expect(byName['Lac de Tolla'].kind).toBe('swimming');
     expect(byName['Port de plaisance'].kind).toBe('harbor');
-    expect(byName['Piscine municipale']).toBeUndefined();
+    expect(byName['Piscine municipale']).toMatchObject({ kind: 'pool', themes: ['sport', 'family'] });
     expect(byName['Spot de surf']).toMatchObject({ kind: 'beach', themes: ['beaches', 'water', 'nature'] });
   });
 
@@ -534,6 +534,24 @@ describe('OpenStreetMap', () => {
     expect(dailyGroupsFor(true)).toEqual(['groceries', 'bakery', 'pharmacy', 'pets']);
   });
 
+  it('la vie d’une petite commune : piscine, bibliothèque, chevaux, vigne, ferme, moulin ; jamais le bassin d’un hôtel', () => {
+    const at = { lat: 43.7, lon: 2.1 };
+    const found = placesFromOverpass({
+      elements: [
+        { type: 'way', id: 1, center: at, tags: { name: 'Centre aquatique', leisure: 'sports_centre', sport: 'swimming;fitness' } },
+        { type: 'way', id: 2, center: at, tags: { name: 'Bassin de l’hôtel', leisure: 'swimming_pool' } },
+        { type: 'way', id: 3, center: at, tags: { name: 'Piscine d’été', leisure: 'swimming_pool', access: 'yes' } },
+        { type: 'node', id: 4, ...at, tags: { name: 'Médiathèque', amenity: 'library' } },
+        { type: 'node', id: 5, ...at, tags: { name: 'Les Crins', leisure: 'horse_riding' } },
+        { type: 'node', id: 6, ...at, tags: { name: 'Domaine du Coteau', craft: 'winery' } },
+        { type: 'node', id: 7, ...at, tags: { name: 'La Ferme', shop: 'farm' } },
+        { type: 'node', id: 8, ...at, tags: { name: 'Vieux moulin', man_made: 'windmill' } },
+        { type: 'node', id: 9, ...at, tags: { name: 'Espace culturel', amenity: 'arts_centre' } },
+      ],
+    });
+    expect(Object.fromEntries(found.map((place) => [place.id.replace(/^osm:\w+\//, ''), place.kind]))).toEqual({ 1: 'pool', 3: 'pool', 4: 'library', 5: 'horseRiding', 6: 'winery', 7: 'farmShop', 8: 'monument', 9: 'artsCentre' });
+  });
+
   it('sensations fortes, aires de jeux, parcs à chiens : une requête À PART, jusqu’à 25 km pour les premières', () => {
     const query = buildExtrasQuery(COLISEE, 3);
     expect(query.startsWith('[out:json]')).toBe(true);
@@ -542,10 +560,10 @@ describe('OpenStreetMap', () => {
     }
     expect(query).toContain(`around:${THRILL_RADIUS_KM * 1000},41.89020,12.49220`);
     // Aires de jeux et parcs à chiens : dans le rayon choisi.
-    expect(query).toContain('["leisure"~"^(playground|indoor_play)$"]["name"](around:3000,');
+    expect(query).toContain('["leisure"~"^(playground|indoor_play|trampoline_park)$"]["name"](around:3000,');
     expect(query).toContain('["leisure"="dog_park"]["name"](around:3000,');
     // Un rayon déjà plus large est gardé.
-    expect(buildExtrasQuery(COLISEE, 10)).toContain('playground|indoor_play)$"]["name"](around:10000,');
+    expect(buildExtrasQuery(COLISEE, 10)).toContain('playground|indoor_play|trampoline_park)$"]["name"](around:10000,');
     // Les deux autres requêtes ne grossissent pas.
     for (const other of [buildOverpassQuery(COLISEE, 3), buildLeisureQuery(COLISEE, 3)]) {
       expect(other).not.toContain('zip_line');

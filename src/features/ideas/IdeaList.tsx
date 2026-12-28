@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { FlatList, View } from 'react-native';
 
 import type { Idea, IdeaCity } from '@/domain/ideas';
+import { regionBeside } from '@/domain/towns';
 import { KIND_ICONS } from '@/features/discover/discoverDisplay';
 import { t } from '@/i18n';
 import { townArt } from '@/services/townArt';
@@ -58,7 +59,7 @@ export function CityList({ cities }: { cities: readonly IdeaCity[] }) {
       renderItem={({ item, index }) => (
         <PhotoRow
           title={item.name}
-          subtitle={item.region === item.name ? '' : item.region}
+          subtitle={regionBeside(item.name, item.region)}
           source={townArt(item.name, item.country)}
           icon="business-outline"
           rank={index + 1}

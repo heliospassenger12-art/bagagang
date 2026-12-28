@@ -40,7 +40,10 @@ it('un seul fichier lu, les sept parties sont là, avec la date des données', a
 it('fichier absent ou abîmé : comme avant, à OpenStreetMap', async () => {
   answer({ v: 9 });
   expect(await run()).toBe('idle');
-  expect(read).toHaveBeenCalledTimes(1);
+  // Le fichier de la destination une fois ; le catalogue de la France, essayé ensuite, est illisible lui aussi.
+  const urls = read.mock.calls.map(([url]) => url);
+  expect(urls.filter((url) => url.includes('/stay/'))).toHaveLength(1);
+  expect(new Set(urls)).toEqual(new Set(['https://site.test/stay/45.899,6.129.json', 'https://site.test/france/index.json']));
   expect(osm).toHaveBeenCalled();
   expect(catalogProgress(state(), [TARGET]).done).toBe(7);
 });
@@ -51,4 +54,19 @@ it('« Mettre à jour » demande à OpenStreetMap', async () => {
   await run({ force: true });
   expect(read).toHaveBeenCalledTimes(1);
   expect(osm).toHaveBeenCalled();
+});
+
+it('une commune sans fichier à elle : les cases de la France, sans OpenStreetMap', async () => {
+  const village = { latitude: 43.77, longitude: 2.15 };
+  const target: CatalogTarget = { center: village, daily: village, snow: false };
+  read.mockImplementation(async (url, _ms, _cache, take) => {
+    const json = url.endsWith('france/index.json')
+      ? { at: '2026-12-28T08:00:00.000Z', cells: ['43.5_2', '43.5_1.5'], sorties: ['43.5_2'], table: ['43.5_2'] }
+      : { eat: [['n1', 'Auberge', 'restaurant', 43.771, 2.151]], fun: [['n2', 'Piscine', 'pool', 43.772, 2.15]], daily: [['n3', 'Fournil', 'bakery', 43.77, 2.151]] };
+    return take({ json: async () => json, arrayBuffer: async () => new ArrayBuffer(0) }, 0);
+  });
+  await downloadTripCatalog([target], { fetcher: osm as unknown as Fetcher, pauseMs: 0, manual: true, now: () => Date.parse('2027-01-05T10:00:00.000Z') });
+  expect(osm).not.toHaveBeenCalled();
+  expect(catalogProgress(state(), [target])).toEqual({ total: 7, done: 7 });
+  expect(state().areas['43.770,2.150'].parts.fun?.rows).toHaveLength(1);
 });

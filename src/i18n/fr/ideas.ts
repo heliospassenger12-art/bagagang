@@ -34,6 +34,7 @@ export const ideas = {
   rowA11y: 'Numéro {rank}, {name}, {place}',
   info: 'Classés par nombre d’articles sur Wikipédia : c’est leur renommée, pas une note.',
   infoOdd: 'Insolites : lieux repérés par des amateurs de curiosités (données Wikidata).',
+  infoAround: 'Restos, loisirs, marchés : données © les contributeurs d’OpenStreetMap, les plus proches d’abord. Sans photo libre, c’est un dessin.',
   infoCheck: 'Avant d’y aller : vérifiez l’accès, les horaires et les consignes sur place.',
   infoAdvice: 'Pour certains pays, lisez d’abord les conseils aux voyageurs de France Diplomatie.',
   infoPhotos: 'L’auteur de chaque photo est écrit sur la fiche du lieu.',

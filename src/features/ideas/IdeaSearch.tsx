@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { ALL_COUNTRIES } from '@/data/destinations';
 import { searchCountries } from '@/domain/ideas';
-import type { Town } from '@/domain/towns';
+import { regionBeside, type Town } from '@/domain/towns';
 import { t } from '@/i18n';
 import { townArt } from '@/services/townArt';
 import { useTownSearch } from '@/services/towns';
@@ -56,7 +56,7 @@ export function IdeaResults({ text, codes }: { text: string; codes: readonly str
         <PhotoRow
           key={`${town.key}-${town.region}-${index}`}
           title={town.name}
-          subtitle={[town.region === town.name ? '' : town.region, countryLabel(town.country)].filter(Boolean).join(' · ')}
+          subtitle={[regionBeside(town.name, town.region), countryLabel(town.country)].filter(Boolean).join(' · ')}
           source={townArt(town.name, town.country)}
           icon="location-outline"
           onPress={() => router.push(cityPath(town))}

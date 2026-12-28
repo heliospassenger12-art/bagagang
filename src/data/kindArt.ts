@@ -199,4 +199,22 @@ export const KIND_ART: Readonly<Partial<Record<string, readonly KindDrawing[]>>>
   iceFishing: [
     { full: require('@/assets/images/activites/iceFishing.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/iceFishing-mini.webp') as ImageSourcePropType },
   ],
+  pool: [
+    { full: require('@/assets/images/activites/pool.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/pool-mini.webp') as ImageSourcePropType },
+  ],
+  library: [
+    { full: require('@/assets/images/activites/library.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/library-mini.webp') as ImageSourcePropType },
+  ],
+  artsCentre: [
+    { full: require('@/assets/images/activites/artsCentre.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/artsCentre-mini.webp') as ImageSourcePropType },
+  ],
+  horseRiding: [
+    { full: require('@/assets/images/activites/horseRiding.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/horseRiding-mini.webp') as ImageSourcePropType },
+  ],
+  winery: [
+    { full: require('@/assets/images/activites/winery.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/winery-mini.webp') as ImageSourcePropType },
+  ],
+  farmShop: [
+    { full: require('@/assets/images/activites/farmShop.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/farmShop-mini.webp') as ImageSourcePropType },
+  ],
 };

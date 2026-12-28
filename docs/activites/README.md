@@ -6,6 +6,9 @@ et sa vignette `-mini`. Faits par IA (Higgsfield, modèle Kling Image 4.0, déce
 
 Ce sont des dessins d'ambiance, jamais une image du lieu : l'écran écrit toujours « Illustration ». Une vraie photo passe toujours avant.
 
+Piscine, bibliothèque, centre culturel, centre équestre, domaine viticole et vente à la ferme : une planche de six (Higgsfield, Nano Banana 3),
+même style, découpée puis rangée comme les autres.
+
 - `scenes.json` : la consigne commune (`style`) et une scène par genre ; `restaurant-2`… = un deuxième dessin du même genre.
 - Ranger : `python3 -I docs/activites/installer.py <dossier des png>` (un `<genre>.png` par clé) ; écrit `src/data/kindArt.ts`.
 - Quel dessin pour quel lieu : `src/domain/kindDrawing.ts`.

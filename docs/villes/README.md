@@ -11,6 +11,24 @@ Une destination écrite à la main doit être reconnue, et proposer tout de suit
 | `public/pays/<PAYS>.json`, `monde.json`, `monde-<continent>.json`, `pays.json` | les pages de « Je cherche des idées » : grandes villes, incontournables, insolites, tops | `grandes.py`, `insolites.py`, `pays.py` |
 | `public/villes-dessins/*.webp`, `src/data/townArt.ts` | le dessin des vingt plus grandes villes de chaque pays, et les 200 plus grandes villes de France avec 52 villes de vacances (`france.json`) | `grandes.py`, `planches.py` |
 
+## Restos, loisirs, marchés : toute la France
+
+| Fichier de l'app | Contenu | Script |
+| --- | --- | --- |
+| `public/france/index.json` | date du relevé, cases relevées, fichiers qui existent | `scripts/stay/france.mjs` |
+| `public/france/sorties/<case>.json` | visites, loisirs, stades, sensations, aires de jeux, guides | id. |
+| `public/france/table/<case>.json` | restos et commerces utiles | id. |
+
+```
+export FRANCE_CACHE=/chemin/hors/du/projet
+node scripts/stay/france.mjs relever      # une heure environ, relançable ; deux demandes à la fois au plus
+node scripts/stay/france.mjs ranger       # écrit public/france
+node scripts/stay/france-verifier.mjs     # ce que trouve chaque commune de plus de 1 000 habitants
+```
+
+Données © les contributeurs d'OpenStreetMap (ODbL), telles qu'écrites dans la carte : ni note, ni prix, et un horaire peut être ancien. Le relevé
+utilise les étiquettes et la lecture de l'app (`src/domain/places.ts`) ; il se refait de temps en temps, rien n'est automatique.
+
 ## Sources
 
 - **Communes de France** : découpage administratif (INSEE, IGN, La Poste) publié par Etalab, Licence Ouverte 2.0 — paquet npm `@etalab/decoupage-administratif`. Points : Wikidata (code INSEE).

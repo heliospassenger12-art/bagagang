@@ -77,6 +77,12 @@ export type PlaceKind =
   | 'playground'
   | 'indoorPlay'
   | 'dogPark'
+  | 'pool'
+  | 'library'
+  | 'artsCentre'
+  | 'horseRiding'
+  | 'winery'
+  | 'farmShop'
   | 'stadium'
   | 'supermarket'
   | 'grocery'
@@ -604,9 +610,47 @@ function thrillKind(tags: Record<string, string>): ThrillKind | null {
  * Avec un animal : parcs à chiens (`leisure=dog_park`). Étiquettes seulement ; l'app n'affirme jamais
  * qu'un lieu est « adapté » (voir `src/domain/companions.ts`).
  */
-const KID_TAGS: Readonly<Record<string, 'playground' | 'indoorPlay'>> = { playground: 'playground', indoor_play: 'indoorPlay' };
+const KID_TAGS: Readonly<Record<string, 'playground' | 'indoorPlay'>> = { playground: 'playground', indoor_play: 'indoorPlay', trampoline_park: 'indoorPlay' };
 const KID_FILTERS = [`["leisure"~"^(${Object.keys(KID_TAGS).join('|')})$"]`];
 const DOG_PARK_FILTERS = ['["leisure"="dog_park"]'];
+
+/**
+ * Ce qu'on fait près de chez soi, jusque dans une petite commune : piscine, bibliothèque, centre culturel, centre équestre, domaine
+ * viticole, vente à la ferme. Étiquettes seulement, jamais le nom.
+ */
+export const EVERYDAY_THEMES = {
+  pool: ['sport', 'family'],
+  library: ['localCulture', 'family'],
+  artsCentre: ['localCulture', 'art'],
+  horseRiding: ['sport', 'nature', 'family'],
+  winery: ['localCulture'],
+  farmShop: ['markets', 'localCulture'],
+} as const satisfies Partial<Record<PlaceKind, readonly InterestTheme[]>>;
+export type EverydayKind = keyof typeof EVERYDAY_THEMES;
+export const EVERYDAY_KINDS = Object.keys(EVERYDAY_THEMES) as EverydayKind[];
+/** Un bassin seul est souvent celui d'un hôtel ou d'une maison : gardé seulement si la carte dit qu'il est ouvert à tous. */
+const OPEN_ACCESS = ['yes', 'public', 'permissive'];
+const MILLS = ['windmill', 'watermill'];
+const EVERYDAY_FILTERS = [
+  `["leisure"="sports_centre"]${sportAmong(['swimming'])}`,
+  `["leisure"="swimming_pool"]["access"~"^(${OPEN_ACCESS.join('|')})$"]`,
+  '["leisure"="horse_riding"]',
+  '["amenity"~"^(library|arts_centre)$"]',
+  '["craft"="winery"]',
+  '["shop"="farm"]',
+  `["man_made"~"^(${MILLS.join('|')})$"]`,
+];
+
+function everydayKind(tags: Record<string, string>): EverydayKind | null {
+  const { leisure, amenity } = tags;
+  if (leisure === 'sports_centre' && sportValues(tags).includes('swimming')) return 'pool';
+  if (leisure === 'swimming_pool' && OPEN_ACCESS.includes(tags.access ?? '')) return 'pool';
+  if (leisure === 'horse_riding') return 'horseRiding';
+  if (amenity === 'library') return 'library';
+  if (amenity === 'arts_centre') return 'artsCentre';
+  if (tags.craft === 'winery') return 'winery';
+  return tags.shop === 'farm' ? 'farmShop' : null;
+}
 
 /** Salles de cinéma (étiquette `amenity`). Jamais de film ni de séance : OpenStreetMap ne les donne pas. */
 const CINEMA_AMENITY = 'cinema';
@@ -784,6 +828,7 @@ export const CATALOG_FILTERS = {
   thrills: THRILL_FILTERS,
   kids: KID_FILTERS,
   dogParks: DOG_PARK_FILTERS,
+  everyday: EVERYDAY_FILTERS,
 } as const;
 
 /** Une famille dans une demande : ses étiquettes, son rayon, sa limite. */
@@ -956,6 +1001,8 @@ function osmKind(tags: Record<string, string>): { kind: PlaceKind; themes: Inter
   // Loisirs d'abord : un bowling qui sert à boire reste un bowling.
   const fun = leisureKind(tags);
   if (fun) return { kind: fun, themes: [...LEISURE_THEMES[fun]] };
+  const everyday = everydayKind(tags);
+  if (everyday) return { kind: everyday, themes: [...EVERYDAY_THEMES[everyday]] };
   if (amenity === 'restaurant') {
     // « Plats typiques » = cuisine du coin écrite dans OpenStreetMap ; les autres restaurants n'ont pas de goût (visibles sous « Tous »).
     const themes: InterestTheme[] = isRegionalCuisine(cuisine) ? ['localFood'] : [];
@@ -974,7 +1021,7 @@ function osmKind(tags: Record<string, string>): { kind: PlaceKind; themes: Inter
   if (leisure === 'swimming_area') return { kind: 'swimming', themes: ['water', 'nature'] };
   if (leisure === 'marina') return { kind: 'harbor', themes: ['water', 'viewpoints', 'photo'] };
   if (sport && sport.split(';').some((one) => WATER_SPORTS.includes(one.trim()))) {
-    // Une piscine (sport=swimming sans plan d'eau) n'est pas une baignade de vacances : ignorée.
+    // Un club de natation (sport=swimming sans plan d'eau ni piscine) n'est pas une baignade : ignoré.
     if (sport === 'swimming' && leisure !== 'swimming_area' && natural !== 'water' && natural !== 'beach') return null;
     if (natural !== 'beach') return { kind: 'waterSport', themes: ['water', 'sport'] };
   }
@@ -992,7 +1039,7 @@ function osmKind(tags: Record<string, string>): { kind: PlaceKind; themes: Inter
   if (tourism === 'zoo') return { kind: 'zoo', themes: [...FUN_PARK_THEMES.zoo] };
   if (tourism === 'aquarium') return { kind: 'aquarium', themes: [...FUN_PARK_THEMES.aquarium] };
   if (tourism === 'attraction') return { kind: 'monument', themes: ['monuments', 'photo'] };
-  if (historic) return { kind: 'monument', themes: ['monuments', 'history'] };
+  if (historic || MILLS.includes(tags.man_made ?? '')) return { kind: 'monument', themes: ['monuments', 'history'] };
   if (natural === 'beach' || leisure === 'beach_resort') return { kind: 'beach', themes: ['beaches', 'water', 'nature'] };
   if (leisure === 'park' || leisure === 'garden') return { kind: 'park', themes: ['nature', 'family'] };
   return null;
@@ -1055,6 +1102,12 @@ export const DEFAULT_DURATION_BY_KIND: Record<PlaceKind, number> = {
   playground: 45,
   indoorPlay: 90,
   dogPark: 30,
+  pool: 120,
+  library: 60,
+  artsCentre: 90,
+  horseRiding: 120,
+  winery: 75,
+  farmShop: 30,
   stadium: 150,
   supermarket: 30,
   grocery: 15,

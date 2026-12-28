@@ -493,6 +493,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `node scripts/stay/lignes.mjs` (code même de l'app, serveur d'OpenStreetMap France, une ville écrite seulement si tout est arrivé).
   L'app lit d'abord ce fichier (`src/domain/stayPack.ts`) : rien n'est demandé à Overpass, sauf « Mettre à jour », un séjour au ski,
   un logement à plus de 4 km du centre ou une destination hors liste. À refaire de temps en temps (rien d'automatique).
+- **Toute la France d'avance** (28/12, `docs/villes/README.md`) : `public/france/` = ce qu'OpenStreetMap connaît dans tout le pays (outre-mer
+  compris), par cases d'un demi-degré coupées en quatre quand elles sont lourdes ; `sorties/` (visites, loisirs, stades, sensations, guides) et
+  `table/` (restos, commerces). GÉNÉRÉ par `node scripts/stay/france.mjs`, contrôlé par `france-verifier.mjs`. Après le fichier de la destination,
+  l'app lit ces cases (`src/domain/franceCatalog.ts` : jusqu'où aller et combien garder, `src/services/franceCatalog.ts`) ; une case manque = rien,
+  jamais une moitié. « Que faire à… » (`/ideas/city`) s'en sert aussi (`franceAround`). Changer une étiquette dans `places.ts` = refaire le relevé.
+- **La vie d'une petite commune** (`EVERYDAY_THEMES`) : piscine, bibliothèque, centre culturel, centre équestre, domaine viticole, vente à la ferme ;
+  un bassin privé n'est jamais proposé (`leisure=swimming_pool` seulement si la carte le dit ouvert à tous).
 - **« Sur place »** (`DailyScreen`, `/trip/<id>/discover/daily`) : supermarchés et épiceries, boulangeries, pharmacies
   dans un rayon de 15 km (`DAILY_RADIUS_KM`, cercles de 2, 5 puis 15 km tant qu'une famille a moins de trois
   adresses), du plus proche au plus loin, depuis le logement placé sinon le centre (c'est écrit). Horaires

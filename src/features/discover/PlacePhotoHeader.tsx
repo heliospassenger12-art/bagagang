@@ -11,6 +11,36 @@ import { kindLabel } from './discoverDisplay';
 import { kindDrawing } from './kindArt';
 import { usePlacePhoto } from './usePlacePhoto';
 
+/** Le dessin BagaGang du genre d'un lieu sans photo, annoncé comme tel ; rien si aucun ne dirait juste. */
+export function PlaceDrawing({ place }: { place: Place }) {
+  const { colors, radius, spacing } = useTheme();
+  const drawing = kindDrawing(place);
+  if (!drawing) return null;
+  const kind = kindLabel(place.kind, place.topKind, place.name);
+  return (
+    <View style={{ gap: spacing.xs }} testID="place-drawing">
+      <Image
+        source={drawing.full}
+        style={[styles.image, styles.drawing, { borderRadius: radius.lg, backgroundColor: colors.surfaceAlt }]}
+        resizeMode="cover"
+        accessibilityLabel={t('discover.place.illustrationA11y', { dish: kind })}
+        accessibilityIgnoresInvertColors
+      />
+      <View
+        style={[styles.badge, { backgroundColor: colors.inverseSurface, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]}
+        importantForAccessibility="no-hide-descendants"
+        accessibilityElementsHidden>
+        <Text variant="footnote" weight="semibold" style={{ color: colors.onInverseSurface }} numberOfLines={1}>
+          {t('discover.place.illustration')}
+        </Text>
+      </View>
+      <Text variant="caption" tone="tertiary">
+        {t('discover.place.drawingHint')}
+      </Text>
+    </View>
+  );
+}
+
 /**
  * Grande photo en tête de la fiche d'un lieu, avec l'auteur et la licence JUSTE EN DESSOUS
  * (obligatoire pour les photos de Wikimedia Commons). Toucher le crédit ouvre la page de la photo.
@@ -22,31 +52,7 @@ export function PlacePhotoHeader({ place }: { place: Place }) {
   const photo = usePlacePhoto(place);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   if (!photo || failedUrl === photo.url) {
-    const drawing = kindDrawing(place);
-    if (!drawing) return null;
-    const kind = kindLabel(place.kind, place.topKind, place.name);
-    return (
-      <View style={{ gap: spacing.xs }} testID="place-drawing">
-        <Image
-          source={drawing.full}
-          style={[styles.image, styles.drawing, { borderRadius: radius.lg, backgroundColor: colors.surfaceAlt }]}
-          resizeMode="cover"
-          accessibilityLabel={t('discover.place.illustrationA11y', { dish: kind })}
-          accessibilityIgnoresInvertColors
-        />
-        <View
-          style={[styles.badge, { backgroundColor: colors.inverseSurface, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]}
-          importantForAccessibility="no-hide-descendants"
-          accessibilityElementsHidden>
-          <Text variant="footnote" weight="semibold" style={{ color: colors.onInverseSurface }} numberOfLines={1}>
-            {t('discover.place.illustration')}
-          </Text>
-        </View>
-        <Text variant="caption" tone="tertiary">
-          {t('discover.place.drawingHint')}
-        </Text>
-      </View>
-    );
+    return <PlaceDrawing place={place} />;
   }
   const credit = photoCredit(photo);
   return (

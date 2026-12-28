@@ -36,4 +36,5 @@ export function placeWarning({ topKind }: Place): string {
 
 export const zoneLabel = (zone: Continent | null): string => (zone ? t(`tops.continents.${zone}`) : t('ideas.world'));
 
-export const ideaInfo = (): string[] => [t('ideas.info'), t('ideas.infoOdd'), t('ideas.infoCheck'), t('ideas.infoAdvice'), t('ideas.infoPhotos')];
+/** `around` : la page montre aussi les restos et loisirs du coin (toute la France). */
+export const ideaInfo = (around = false): string[] => [t('ideas.info'), t('ideas.infoOdd'), ...(around ? [t('ideas.infoAround')] : []), t('ideas.infoCheck'), t('ideas.infoAdvice'), t('ideas.infoPhotos')];

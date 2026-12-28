@@ -2,7 +2,8 @@
 export { DESTINATIONS } from '@/data/destinations';
 export { INSPIRATION } from '@/data/inspirationThemes';
 export { knownStopPoint } from '@/features/roadtrip/routePoints';
-export { DAILY_FILTERS, DAILY_GROUPS, mergePlaces, overpassBlocksQuery, placesFromOverpass, dailyGroupOf } from '@/domain/places';
+export { FRANCE_CELL, franceCell, franceEnough, francePlaces, franceRounds, franceTiles, inFranceCatalog, layerOf, readFranceIndex, readFranceTile } from '@/domain/franceCatalog';
+export { CATALOG_FILTERS, DAILY_FILTERS, DAILY_GROUPS, GUIDE_FILTERS, mergePlaces, VENUE_FILTERS, overpassBlocksQuery, placesFromOverpass, dailyGroupOf } from '@/domain/places';
 export { CATALOG_PARTS, catalogBlocks, catalogKey, catalogPoint, encodeCatalogPlace, JOB_MODE } from '@/domain/tripCatalog';
 export { PACK_DAILY_KM } from '@/domain/stayPack';
 export { genericTransportCity, TRANSPORT_CITIES } from '@/data/transport';

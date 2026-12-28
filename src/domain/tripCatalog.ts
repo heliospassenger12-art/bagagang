@@ -99,6 +99,8 @@ export function catalogBlocks(job: CatalogJob, round: number, found: readonly Pl
             { filters: [...CATALOG_FILTERS.leisure, ...(options.snow ? CATALOG_FILTERS.snow : [])], radiusKm: 10, limit: 200 },
             // Salles de sport : celles du quartier (une grande ville en compte des centaines).
             { filters: CATALOG_FILTERS.gyms, radiusKm: 4, limit: 100 },
+            // Piscine, bibliothèque, centre équestre, ferme… : ce qu'il y a même dans une petite commune.
+            { filters: CATALOG_FILTERS.everyday, radiusKm: 10, limit: 120 },
           ];
     case 'sport':
       return round > 0
