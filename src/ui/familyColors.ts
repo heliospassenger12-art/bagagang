@@ -23,3 +23,20 @@ export const familyColors: Readonly<Record<ExploreKey, { fill: string; ink: stri
   child: { fill: '#9ADB57', ink: DARK },
   pet: { fill: '#A8642F', ink: LIGHT },
 };
+
+/** Les images de « Ça se passe » et des excursions. */
+export const outingColors = {
+  concerts: { fill: '#7B4FC9', ink: LIGHT },
+  matches: { fill: '#3A964A', ink: LIGHT },
+  popup: { fill: '#FFB52E', ink: DARK },
+  races: { fill: '#E5502F', ink: LIGHT },
+  excursions: { fill: '#0A7E8C', ink: LIGHT },
+  boat: { fill: '#148F86', ink: LIGHT },
+  safari: { fill: '#FFB52E', ink: DARK },
+  hike: { fill: '#3A964A', ink: LIGHT },
+  snowmobile: { fill: '#C2337A', ink: LIGHT },
+  sledDogs: { fill: '#2F6FD6', ink: LIGHT },
+  sleigh: { fill: '#FF9DB6', ink: DARK },
+  dayTrip: { fill: '#7B4FC9', ink: LIGHT },
+  other: { fill: '#E5502F', ink: LIGHT },
+} as const satisfies Readonly<Record<string, { fill: string; ink: string }>>;

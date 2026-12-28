@@ -1,5 +1,6 @@
 import { layoutAgenda } from './dayAgenda';
 import {
+  excursionKindsFor,
   excursionDeparture,
   excursionSearchQuery,
   addressRouteUrls,
@@ -140,4 +141,19 @@ describe('fiche d’une excursion', () => {
     expect(urls?.google).toContain('Parking%20Essai%20%26%20port');
     expect(urls?.apple).toMatch(/^https:\/\/maps\.apple\.com\//);
   });
+});
+
+describe('excursionKindsFor', () => {
+  const at = (latitude: number, longitude: number, start: string | null) => excursionKindsFor({ latitude, longitude }, start);
+  it('Laponie en hiver : la neige d’abord ; en été : pas de motoneige', () => {
+    expect(at(66.5, 25.7, '2027-01-10').slice(0, 3)).toEqual(['sledDogs', 'snowmobile', 'sleigh']);
+    expect(at(66.5, 25.7, '2027-07-10')).not.toContain('snowmobile');
+  });
+  it('Annecy en décembre : bateau d’abord, neige ensuite, safari à la fin', () => {
+    expect(at(45.9, 6.13, '2026-12-30')).toEqual(['boat', 'hike', 'dayTrip', 'sledDogs', 'snowmobile', 'sleigh', 'safari', 'other']);
+  });
+  it('Nairobi : le safari d’abord, jamais la neige', () => {
+    expect(at(-1.28, 36.8, '2027-07-10')).toEqual(['safari', 'boat', 'hike', 'dayTrip', 'other']);
+  });
+  it('lieu inconnu : tout', () => expect(excursionKindsFor(null, null)).toHaveLength(8));
 });

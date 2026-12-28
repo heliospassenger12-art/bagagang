@@ -26,7 +26,8 @@ paths:
   Des couleurs franches (demande du 28/12, « trop fade ») : haut de page Lagon, « Surprends-moi ! » Soleil, une couleur par famille (`src/ui/familyColors.ts`, contraste testé).
   Les anciens volets (Idées, Agenda, Pratique, Envies) perdaient les gens : ne pas les remettre, ni rien ajouter à cette page. Une image ouvre SA page
   (`FamilyScreen`, `/discover/family?f=see&around=…`) : pastilles par genre, liste, « Filtres » derrière une icône. En haut à droite : la CARTE (`ExplorerMap`, dans
-  l'onglet : la ville en 3D, une famille à la fois, une carte par épingle en bas) et le CŒUR (`/wishes`, avec l'accord du gang). `useExplorer` donne les lieux aux trois.
+  l'onglet : la ville en 3D, une famille à la fois, une carte par épingle en bas ; le lieu regardé est corail des deux côtés, bord de sa carte et épingle, demande du 28/12 : faire défiler la bande
+  allume l'épingle et y amène la ville, toucher l'épingle amène sa carte) et le CŒUR (`/wishes`, avec l'accord du gang). `useExplorer` donne les lieux aux trois.
   « Se détendre » : salles de sport et bibliothèques en dernier (`LAST`, `placesInFamily`), sauf pour qui les aime.
   Tout nouveau genre de lieu doit avoir sa famille (test). « Sur place » est dans le menu du voyage, les transports aussi.
 
@@ -116,7 +117,7 @@ paths:
   que la RÈGLE (jours fixes, Pâques, « 3e dimanche de juillet », ou « D'habitude : fin septembre » sans jour
   inventé) : elle dit toujours « à vérifier » et « Vérifier les dates » ouvre une recherche web neutre.
   Compétition où le public peut s'inscrire : `join` (« À regarder ou à faire »). Ce qui change chaque semaine
-  (boutiques éphémères, matchs, courses) n'a pas de source libre : carte « Sur le moment » (`LiveSearchCard`) =
+  (boutiques éphémères, matchs, courses) n'a pas de source libre : grandes images d'`EventsList` =
   recherches web neutres (sujet, lieu, mois ; rien sur la personne), jamais une boutique ou un match inventé.
 
 - **Parcs à une journée** (`docs/parcs/`, `src/data/catalog/farParks.ts` GÉNÉRÉ par `gen.py`, `src/domain/farParks.ts`,
@@ -144,4 +145,7 @@ paths:
   doublon). Prix : `/expense/new?event=<id>`. Itinéraire : ouvert seulement au toucher. « Trouver une excursion »
   (`/trip/<id>/discover/excursions` ; entrées : Programme, Explorer › « Ça se passe », thèmes « Dehors » et « Sensations ») : recherches web
   neutres, et `office=guide` / `shop=travel_agency` d'OpenStreetMap (part `guide` du catalogue du séjour), jamais déduit d'un nom.
+  **« Ça se passe » et « Excursions » ont l'allure d'Explorer** (demande du 28/12, « autant que « envies » ») : `PicturePage` (haut en couleur, grand titre), `PictureGrid`
+  et `PictureTile` (dessin, nom sur une couleur franche de `outingColors`, petite flèche = page web). Jamais revenir aux listes de pastilles grises, ni montrer deux fois
+  « Matchs ». Les sorties suivent le lieu et la saison (`excursionKindsFor` : neige en hiver, safari en tête en Afrique).
   Import : genre `excursion` dans `bookingImport.ts`, seulement ce qui est écrit.

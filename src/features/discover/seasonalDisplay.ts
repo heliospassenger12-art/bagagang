@@ -20,7 +20,7 @@ export function seasonalWhen(event: Pick<SeasonalEvent, 'window'>, occurrence: O
 
 /** Ce qui change chaque semaine et que l'app ne peut pas lister : boutiques éphémères, matchs, concerts, courses ouvertes. */
 export type LiveSearch = 'popup' | 'matches' | 'concerts' | 'races';
-export const LIVE_SEARCHES: readonly LiveSearch[] = ['popup', 'matches', 'concerts', 'races'];
+export const LIVE_SEARCHES: readonly LiveSearch[] = ['concerts', 'matches', 'popup', 'races'];
 
 const LIVE_WORDS: Record<LiveSearch, string> = {
   popup: 'boutique éphémère pop-up store',

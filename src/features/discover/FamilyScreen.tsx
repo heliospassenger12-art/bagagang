@@ -13,6 +13,7 @@ import { CatalogStatus } from '@/features/stay/CatalogStatus';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { Badge, Button, Chip, EmptyState, IconButton, Screen, ScreenHeader, Text, useTheme } from '@/ui';
+import { familyColors } from '@/ui/familyColors';
 
 import { ChipScroller } from './ChipScroller';
 import { kindLabel, placePath } from './discoverDisplay';
@@ -20,6 +21,7 @@ import { EventsList } from './EventsList';
 import { familyLabel } from './explore';
 import { FiltersSheet } from './FiltersSheet';
 import { OsmCard } from './OsmCard';
+import { PicturePage } from './PicturePage';
 import { PlaceCard } from './PlaceCard';
 import { SkiResortCard } from './SkiResortCard';
 import { SlotTargetBanner } from './SlotTargetBanner';
@@ -71,7 +73,6 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
   const card = (entry: RankedPlace, eyebrow?: string, testID?: string) => (
     <PlaceCard key={testID ?? entry.place.id} ranked={entry} usersById={usersById} meId={me.id} peopleWithThemes={peopleWithThemes} eyebrow={eyebrow} onPress={() => open(entry.place.id)} testID={testID ?? `discover-place-${entry.place.id}`} />
   );
-  const events = family === 'events';
 
   const places = (
     <>
@@ -132,6 +133,14 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
     </>
   );
 
+  if (family === 'events')
+    return (
+      <PicturePage title={placeName && placeName.length <= 22 ? t('discover.explore.eventsAt', { city: placeName }) : familyLabel('events')} colors={familyColors.events} testID="family-screen">
+        <SlotTargetBanner tripId={tripId} userId={me.id} />
+        <EventsList ctx={ctx} explorer={explorer} />
+      </PicturePage>
+    );
+
   return (
     <Screen
       scroll
@@ -141,41 +150,37 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
           subtitle={subtitle}
           back
           right={
-            events ? undefined : (
-              <View>
-                <IconButton
-                  icon="options-outline"
-                  onPress={() => setFilters(true)}
-                  accessibilityLabel={`${activeFilters > 0 ? tn('discover.screen.filtersActive', activeFilters) : t('discover.screen.filters')}. ${[anchor?.label, `${reachKm} km`, activeBrand].filter(Boolean).join(' · ')}`}
-                  testID="discover-filters"
-                />
-                {activeFilters > 0 ? <Badge count={activeFilters} style={styles.count} /> : null}
-              </View>
-            )
+            <View>
+              <IconButton
+                icon="options-outline"
+                onPress={() => setFilters(true)}
+                accessibilityLabel={`${activeFilters > 0 ? tn('discover.screen.filtersActive', activeFilters) : t('discover.screen.filters')}. ${[anchor?.label, `${reachKm} km`, activeBrand].filter(Boolean).join(' · ')}`}
+                testID="discover-filters"
+              />
+              {activeFilters > 0 ? <Badge count={activeFilters} style={styles.count} /> : null}
+            </View>
           }
         />
       }
       testID="family-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }} testID={`family-${family}`}>
         <SlotTargetBanner tripId={tripId} userId={me.id} />
-        {events ? <EventsList ctx={ctx} explorer={explorer} /> : places}
+        {places}
       </View>
-      {!events ? (
-        <FiltersSheet
-          visible={filters}
-          onClose={() => setFilters(false)}
-          explorer={explorer}
-          onAround={(key) => {
-            setAround(key);
-            setLimit(PAGE);
-          }}
-          brands={brands}
-          brand={activeBrand}
-          onBrand={setBrand}
-          allPrices={allPrices}
-          onAllPrices={setAllPrices}
-        />
-      ) : null}
+      <FiltersSheet
+        visible={filters}
+        onClose={() => setFilters(false)}
+        explorer={explorer}
+        onAround={(key) => {
+          setAround(key);
+          setLimit(PAGE);
+        }}
+        brands={brands}
+        brand={activeBrand}
+        onBrand={setBrand}
+        allPrices={allPrices}
+        onAllPrices={setAllPrices}
+      />
     </Screen>
   );
 }

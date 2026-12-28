@@ -217,4 +217,34 @@ export const KIND_ART: Readonly<Partial<Record<string, readonly KindDrawing[]>>>
   farmShop: [
     { full: require('@/assets/images/activites/farmShop.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/farmShop-mini.webp') as ImageSourcePropType },
   ],
+  boatTrip: [
+    { full: require('@/assets/images/activites/boatTrip.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/boatTrip-mini.webp') as ImageSourcePropType },
+  ],
+  safari: [
+    { full: require('@/assets/images/activites/safari.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/safari-mini.webp') as ImageSourcePropType },
+  ],
+  guidedHike: [
+    { full: require('@/assets/images/activites/guidedHike.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/guidedHike-mini.webp') as ImageSourcePropType },
+  ],
+  snowmobile: [
+    { full: require('@/assets/images/activites/snowmobile.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/snowmobile-mini.webp') as ImageSourcePropType },
+  ],
+  sledDogs: [
+    { full: require('@/assets/images/activites/sledDogs.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sledDogs-mini.webp') as ImageSourcePropType },
+  ],
+  dayTrip: [
+    { full: require('@/assets/images/activites/dayTrip.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/dayTrip-mini.webp') as ImageSourcePropType },
+  ],
+  balloon: [
+    { full: require('@/assets/images/activites/balloon.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/balloon-mini.webp') as ImageSourcePropType },
+  ],
+  concert: [
+    { full: require('@/assets/images/activites/concert.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/concert-mini.webp') as ImageSourcePropType },
+  ],
+  popupShop: [
+    { full: require('@/assets/images/activites/popupShop.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/popupShop-mini.webp') as ImageSourcePropType },
+  ],
+  cityRun: [
+    { full: require('@/assets/images/activites/cityRun.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/cityRun-mini.webp') as ImageSourcePropType },
+  ],
 };

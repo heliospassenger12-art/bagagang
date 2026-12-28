@@ -1,30 +1,68 @@
 import { router } from 'expo-router';
 
 import type { TripContext } from '@/data/hooks';
+import { webSearchUrl } from '@/data/transport/build';
 import { excursionsPath } from '@/features/planning/excursionDisplay';
 import { matchesPath } from '@/features/stay/stayDisplay';
 import { t } from '@/i18n';
-import { Card, Icon, ListRow } from '@/ui';
+import { openEventLink } from '@/services/localEvents';
+import { Text, useToast } from '@/ui';
+import { outingColors } from '@/ui/familyColors';
 
-import { LiveSearchCard } from './LiveSearchCard';
+import { drawing } from './explore';
+import { PictureGrid } from './PicturePage';
+import { PictureTile } from './PictureTile';
+import { LIVE_SEARCHES, liveSearchQuery, stayMonthLabel, type LiveSearch } from './seasonalDisplay';
 import { SeasonalEventsBlock } from './SeasonalEventsBlock';
 import type { Explorer } from './useExplorer';
 
-/** « Ça se passe » : ce qui a une date (fêtes, festivals, matchs, concerts) et les excursions à réserver. */
+const ART: Record<LiveSearch, string> = { concerts: 'concert', matches: 'stadium', popup: 'popupShop', races: 'cityRun' };
+
+/**
+ * « Ça se passe » : les rendez-vous du séjour, puis de grandes images. Concerts, boutiques éphémères et courses changent chaque semaine et aucune
+ * source libre ne les liste : l'app n'invente rien, elle ouvre une recherche web neutre (sujet, lieu, mois du séjour ; rien sur la personne).
+ */
 export function EventsList({ ctx, explorer }: { ctx: TripContext; explorer: Explorer }) {
   const { tripId, me } = ctx;
   const { city, seasonal, stay, placeName } = explorer.data;
+  const toast = useToast();
+  const when = stay ? stayMonthLabel(stay.start) : '';
+  // Les matchs ont leur écran ; les autres demandent un lieu et des dates à chercher.
+  const searchable = stay !== null && !!placeName;
+  const kinds = LIVE_SEARCHES.filter((kind) => searchable || (kind === 'matches' && explorer.stayCatalog.focus));
+
+  const open = async (kind: LiveSearch) => {
+    if (kind === 'matches') return router.push(matchesPath(tripId));
+    if (!stay || !placeName) return;
+    if (!(await openEventLink(webSearchUrl(liveSearchQuery(kind, placeName, stay.start))))) toast.show(t('wishes.events.cannotOpen'), { tone: 'danger' });
+  };
+
   return (
     <>
       {city ? <SeasonalEventsBlock mode="during" items={seasonal.during} cityName={city.name} tripId={tripId} meId={me.id} /> : null}
-      <Card padding="none">
-        {explorer.stayCatalog.focus ? (
-          <ListRow title={t('stay.matches.title')} subtitle={t('stay.shortcuts.matchesHint')} left={<Icon name="trophy-outline" tone="primary" />} onPress={() => router.push(matchesPath(tripId))} chevron testID="stay-open-matches" />
-        ) : null}
-        <ListRow title={t('planning.excursion.find.open')} subtitle={t('planning.excursion.find.openHint')} left={<Icon name="compass-outline" tone="warning" />} onPress={() => router.push(excursionsPath(tripId))} chevron testID="discover-excursions" />
-      </Card>
-      {/* Ce qui change chaque semaine : une recherche web, rien d'inventé. */}
-      {stay && placeName ? <LiveSearchCard placeName={placeName} stayStart={stay.start} onMatches={() => router.push(matchesPath(tripId))} /> : null}
+      <PictureGrid testID="discover-live">
+        {kinds.map((kind) => {
+          const what = t(`discover.seasonal.live.${kind}`);
+          return (
+            <PictureTile
+              key={kind}
+              art={drawing(ART[kind])}
+              label={what}
+              colors={outingColors[kind]}
+              external={kind !== 'matches'}
+              onPress={() => void open(kind)}
+              accessibilityLabel={kind === 'matches' ? what : t('discover.seasonal.live.a11y', { what, place: placeName ?? '', when })}
+              testID={`discover-live-${kind}`}
+            />
+          );
+        })}
+        <PictureTile art={drawing('guidedHike')} label={t('planning.excursion.find.title')} colors={outingColors.excursions} wide={kinds.length % 2 === 0} onPress={() => router.push(excursionsPath(tripId))} testID="discover-excursions" />
+      </PictureGrid>
+      {searchable ? (
+        <Text variant="caption" tone="tertiary" align="center">
+          {t('discover.seasonal.live.hint')}
+        </Text>
+      ) : null}
       {city ? <SeasonalEventsBlock mode="later" items={seasonal.later} cityName={city.name} tripId={tripId} meId={me.id} /> : null}
     </>
   );

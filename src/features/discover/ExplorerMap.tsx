@@ -1,8 +1,9 @@
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
+import { cardInView } from '@/domain/cardInView';
 import { searchRanked, type FamilyKey } from '@/domain/families';
 import type { EarthPadding, EarthPin } from '@/earth/protocol';
 import { EarthMap } from '@/features/earth/EarthMap';
@@ -25,6 +26,7 @@ import type { Explorer } from './useExplorer';
 
 const CARD = { width: 236, height: 142 } as const;
 const GAP = 12;
+const STEP = CARD.width + GAP;
 /** Une carte en bas pour chaque épingle : au-delà, on cherche ou on change de famille. */
 const MOST = 40;
 
@@ -36,6 +38,16 @@ export interface ExplorerMapProps {
   onTiles: () => void;
 }
 
+/**
+ * On s'ouvre au cœur de la ville : le haut de la liste, sans le quart le plus éloigné. Ces lieux-là passent aussi en
+ * tête de la bande, pour que la première carte ait toujours son épingle à l'écran.
+ */
+function opened(list: Explorer['ranked']) {
+  const top = list.slice(0, 12).sort((a, b) => (a.distanceMeters ?? Infinity) - (b.distanceMeters ?? Infinity));
+  const close = new Set(top.slice(0, Math.max(3, Math.ceil(top.length * 0.75))));
+  return { shown: [...list.filter((entry) => close.has(entry)), ...list.filter((entry) => !close.has(entry))], near: [...close] };
+}
+
 /** Explorer sur la carte : la ville en 3D, une famille à la fois, et ses lieux à faire défiler en bas. */
 export function ExplorerMap({ ctx, explorer, query, onQuery, onTiles }: ExplorerMapProps) {
   const theme = useTheme();
@@ -45,18 +57,25 @@ export function ExplorerMap({ ctx, explorer, query, onQuery, onTiles }: Explorer
   const map = useRef<EarthMapHandle>(null);
   const strip = useRef<ComponentRef<typeof FlatList<Explorer['ranked'][number]>>>(null);
   const [family, setFamily] = useState<FamilyKey | null>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [chosenId, setSelectedId] = useState<string | null>(null);
+  const { width: screenWidth } = useWindowDimensions();
+  // Pendant que la bande défile toute seule vers une épingle touchée, les cartes qui passent ne comptent pas.
+  const gliding = useRef(false);
+  const settle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => clearTimeout(settle.current ?? undefined), []);
   const [topHeight, setTopHeight] = useState(insets.top + 116);
   const [flat, setFlat] = useState(false);
   const searching = query.trim().length > 1;
   const current = family && families.includes(family) ? family : (families[0] ?? null);
   // Une nouvelle liste recadre la carte : elle ne change que si l'on change de famille ou de mots.
-  const shown = useMemo(
-    () => (searching ? searchRanked(ranked, query, searchWords) : current ? placesOf(current) : []).slice(0, MOST),
+  const { shown, near } = useMemo(
+    () => opened((searching ? searchRanked(ranked, query, searchWords) : current ? placesOf(current) : []).slice(0, MOST)),
     // `placesOf` ne dépend que de `ranked`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [searching, query, current, ranked],
   );
+  // Toujours un lieu mis en avant : le même corail sur sa carte et sur son épingle.
+  const selectedId = shown.some((entry) => entry.place.id === chosenId) ? chosenId : (shown[0]?.place.id ?? null);
   const pins = useMemo<EarthPin[]>(
     () => [
       ...(anchor ? [{ id: 'center', lon: anchor.longitude, lat: anchor.latitude, color: globeColors.pins.step, icon: 'home', label: anchor.label, weight: 5000 }] : []),
@@ -73,12 +92,7 @@ export function ExplorerMap({ ctx, explorer, query, onQuery, onTiles }: Explorer
     ],
     [anchor, shown, selectedId, colors.accent, colors.primary, current, searching],
   );
-  // On s'ouvre au cœur de la ville : le haut de la liste, sans le quart le plus éloigné (il reste à un geste).
-  const frame = useMemo(() => {
-    if (!anchor) return undefined;
-    const top = shown.slice(0, 12).sort((a, b) => (a.distanceMeters ?? Infinity) - (b.distanceMeters ?? Infinity));
-    return frameOfPoints([anchor, ...top.slice(0, Math.max(3, Math.ceil(top.length * 0.75))).map((entry) => entry.place)], { maxZoom: 15.4 });
-  }, [anchor, shown]);
+  const frame = useMemo(() => (anchor ? frameOfPoints([anchor, ...near.map((entry) => entry.place)], { maxZoom: 15.4 }) : undefined), [anchor, near]);
   // La carte s'ouvre sur ce cadre-là, puis elle vole vers les suivants.
   const [opening] = useState(frame);
   const [initial] = useState(() => ({ lon: anchor?.longitude ?? 0, lat: anchor?.latitude ?? 0, zoom: 13 }));
@@ -89,20 +103,46 @@ export function ExplorerMap({ ctx, explorer, query, onQuery, onTiles }: Explorer
     if (frame) map.current?.fit(frame, 800);
   }, [frame]);
   const padding = useMemo<EarthPadding>(() => ({ top: topHeight, right: 0, bottom: CARD.height + spacing.xl, left: 0 }), [topHeight, spacing.xl]);
+  const once = (ms: number, then: () => void) => {
+    clearTimeout(settle.current ?? undefined);
+    settle.current = setTimeout(then, ms);
+  };
+  /** Amène une carte de lieu au milieu de l'écran. */
+  const glideTo = (index: number, animated: boolean) => {
+    gliding.current = true;
+    once(500, () => (gliding.current = false));
+    strip.current?.scrollToOffset({ offset: Math.max(0, spacing.lg + index * STEP - (screenWidth - CARD.width) / 2), animated });
+  };
+  // Autre liste (famille, recherche, lieux qui arrivent) : la bande suit le lieu mis en avant.
+  useEffect(() => {
+    glideTo(Math.max(0, shown.findIndex((entry) => entry.place.id === selectedId)), false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown]);
   if (!anchor) return null;
 
+  /** La carte de lieu sous les yeux allume son épingle ; quand le doigt s'arrête, la ville glisse jusqu'à elle. */
+  const onStrip = ({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (gliding.current) return once(200, () => (gliding.current = false));
+    const place = shown[cardInView(contentOffset.x, layoutMeasurement.width, contentSize.width, { first: spacing.lg, width: CARD.width, gap: GAP, count: shown.length })]?.place;
+    if (!place) return;
+    if (place.id !== selectedId) setSelectedId(place.id);
+    once(260, () => {
+      const camera = map.current?.camera();
+      if (camera) map.current?.fly({ ...camera, lon: place.longitude, lat: place.latitude }, { ms: 500 });
+    });
+  };
   const pickFamily = (key: FamilyKey) => {
     setFamily(key);
     setSelectedId(null);
     onQuery('');
-    strip.current?.scrollToOffset({ offset: 0, animated: false });
+    glideTo(0, false);
   };
   const pick = (id: string) => {
     const index = shown.findIndex((entry) => entry.place.id === id);
     if (id === 'center') return;
     haptics.selection();
     setSelectedId(id);
-    if (index >= 0) strip.current?.scrollToOffset({ offset: index * (CARD.width + GAP), animated: true });
+    if (index >= 0) glideTo(index, true);
   };
   const open = (id: string) => router.push(placePath(ctx.tripId, id, anchor.key));
 
@@ -119,7 +159,6 @@ export function ExplorerMap({ ctx, explorer, query, onQuery, onTiles }: Explorer
             selectedId={selectedId}
             clusterRadius={34}
             onPin={pick}
-            onPress={() => setSelectedId(null)}
             onFallback={setFlat}
             fallback={null}
             style={styles.fill}
@@ -144,7 +183,7 @@ export function ExplorerMap({ ctx, explorer, query, onQuery, onTiles }: Explorer
             data={shown}
             extraData={selectedId}
             keyExtractor={(entry) => entry.place.id}
-            getItemLayout={(_data, index) => ({ length: CARD.width + GAP, offset: spacing.lg + index * (CARD.width + GAP), index })}
+            getItemLayout={(_data, index) => ({ length: STEP, offset: spacing.lg + index * STEP, index })}
             renderItem={({ item }) => (
               <View style={{ marginRight: GAP }}>
                 <PlacePoster entry={item} width={CARD.width} height={CARD.height} selected={item.place.id === selectedId} onPress={() => open(item.place.id)} testID={`map-place-${item.place.id}`} />
@@ -155,7 +194,10 @@ export function ExplorerMap({ ctx, explorer, query, onQuery, onTiles }: Explorer
             windowSize={3}
             keyboardShouldPersistTaps="handled"
             showsHorizontalScrollIndicator={false}
-            snapToInterval={CARD.width + GAP}
+            onScroll={onStrip}
+            scrollEventThrottle={32}
+            onTouchStart={() => (gliding.current = false)}
+            snapToInterval={STEP}
             decelerationRate="fast"
             accessibilityLabel={t('discover.screen.suggestions')}
             contentContainerStyle={{ paddingLeft: spacing.lg, paddingRight: spacing.lg - GAP, paddingVertical: 4 }}

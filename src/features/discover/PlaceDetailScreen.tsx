@@ -122,7 +122,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
   const fromPlace = from && from !== place.id ? findPlace(from) : undefined;
   const fromStep = from?.startsWith('event:') ? data.steps.find((step) => `event:${step.event.id}` === from) : undefined;
   const fromPoint = fromPlace ?? fromStep?.point ?? (from === 'city' ? data.center : null);
-  const fromLabel = fromPlace?.name ?? fromStep?.event.title ?? data.city?.name ?? '';
+  const fromLabel = fromPlace?.name ?? fromStep?.event.title ?? (data.city || data.centerKnown ? data.placeName : '');
 
   const meals = useMemo(
     () => mealSuggestions(place, ALL_CATALOG_PLACES.filter((item) => item.id !== place.id), data.profiles, 'lunch'),
@@ -185,7 +185,8 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
       ? {
           icon: 'walk-outline' as const,
           label: t('discover.place.distanceFrom'),
-          value: t('discover.place.distanceValue', { distance: formatDistance(haversineMeters(fromPoint, place)), from: fromLabel }),
+          // Sans nom de départ connu, la distance seule.
+          value: fromLabel ? t('discover.place.distanceValue', { distance: formatDistance(haversineMeters(fromPoint, place)), from: fromLabel }) : formatDistance(haversineMeters(fromPoint, place)),
         }
       : null,
   ].filter((row): row is { icon: 'time-outline'; label: string; value: string } => row !== null);

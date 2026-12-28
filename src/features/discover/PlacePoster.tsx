@@ -27,9 +27,10 @@ export function PlacePoster({ entry, width, height, selected, onPress, testID }:
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${place.name}. ${facts}`}
+      accessibilityState={{ selected }}
       style={[elevation(theme, 'md'), { width, height, borderRadius: radius.xl, backgroundColor: colors.surfaceAlt }]}
       testID={testID}>
-      <View style={[StyleSheet.absoluteFill, styles.clip, { borderRadius: radius.xl, borderWidth: 3, borderColor: selected ? colors.accent : colors.surface }]}>
+      <View style={[StyleSheet.absoluteFill, styles.clip, { borderRadius: radius.xl, borderWidth: selected ? 4 : 3, borderColor: selected ? colors.accent : colors.surface }]}>
         <Icon name={KIND_ICONS[place.kind]} size={40} tone="primary" />
         {shown ? (
           <RemoteImage source={{ uri: thumbUrl(shown, 500) }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => setFailedUrl(shown.url)} accessibilityIgnoresInvertColors />

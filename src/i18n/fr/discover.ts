@@ -268,8 +268,9 @@ export const discover = {
   },
 
   explore: {
-    question: 'Envie de quoi à {city} ?',
+    question: 'Envie de quoi à {city} ?',
     questionHere: 'Envie de quoi ?',
+    eventsAt: 'Ça se passe à {city}',
     surprise: 'Surprends-moi !',
     surpriseHint: 'Des idées une par une',
     search: 'Un lieu, une idée…',
@@ -400,12 +401,11 @@ export const discover = {
     },
     join: 'À regarder ou à faire : on peut s’y inscrire.',
     live: {
-      title: 'Sur le moment',
-      hint: 'Ce qui change chaque semaine n’est pas dans l’app : une recherche web pour vos dates.',
-      popup: 'Boutiques éphémères',
-      matches: 'Matchs à voir',
+      hint: 'La flèche ouvre une recherche web pour vos dates.',
+      popup: 'Pop-up stores',
+      matches: 'Matchs',
       concerts: 'Concerts',
-      races: 'Courses à faire',
+      races: 'Courir',
       a11y: 'Chercher sur le web : {what}, {place}, {when}',
     },
     wish: 'Ajouter à mes envies',

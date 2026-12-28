@@ -30,10 +30,10 @@ export const FAMILY_LOOKS: Readonly<Record<ExploreKey, { icon: IconName; tone: T
 
 export const familyLabel = (key: ExploreKey): string => t(`discover.families.${key}` as TKey);
 
-export function familyArt(key: ExploreKey): ImageSourcePropType | null {
-  const [kind, index] = FAMILY_LOOKS[key].art;
-  return (KIND_ART[kind]?.[index] ?? KIND_ART[kind]?.[0])?.full ?? null;
-}
+/** Un dessin d'ambiance de `KIND_ART`. */
+export const drawing = (kind: string, index = 0): ImageSourcePropType | null => (KIND_ART[kind]?.[index] ?? KIND_ART[kind]?.[0])?.full ?? null;
+
+export const familyArt = (key: ExploreKey): ImageSourcePropType | null => drawing(...FAMILY_LOOKS[key].art);
 
 /** Une famille ouverte en liste ; `around` : autour de ce lieu-là. */
 export function familyPath(tripId: ID, key: ExploreKey, around?: string): string {
