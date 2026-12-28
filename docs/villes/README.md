@@ -9,7 +9,7 @@ Une destination écrite à la main doit être reconnue, et proposer tout de suit
 | `public/lieux/<lat>_<lon>.json` | lieux connus avec photo créditée, une case d'un degré par fichier | `lieux.py`, puis `ranger.py` |
 | `src/data/sightTiles.ts` | les cases qui ont un fichier | `ranger.py` |
 | `public/pays/<PAYS>.json`, `monde.json`, `monde-<continent>.json`, `pays.json` | les pages de « Je cherche des idées » : grandes villes, incontournables, insolites, tops | `grandes.py`, `insolites.py`, `pays.py` |
-| `public/villes-dessins/*.webp`, `src/data/townArt.ts` | le dessin des vingt plus grandes villes de chaque pays, et de 42 villes de vacances françaises (`HOLIDAYS`) | `grandes.py`, `planches.py` |
+| `public/villes-dessins/*.webp`, `src/data/townArt.ts` | le dessin des vingt plus grandes villes de chaque pays, et les 200 plus grandes villes de France avec 52 villes de vacances (`france.json`) | `grandes.py`, `planches.py` |
 
 ## Sources
 
