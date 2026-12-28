@@ -42,6 +42,7 @@ def without_mail(row):
     """Le crédit d'une photo sans adresse e-mail : l'auteur garde son nom, ou le début de son adresse s'il n'a donné qu'elle."""
     if not row:
         return row
+    row = [*row[:2], re.sub(r'(?<=\w)(?:(?:g|hot|proton)?mail|yahoo|outlook)(?:com|fr|de|it|es)$', '', row[2], flags=re.I), *row[3:]]  # adresse écrite sans arobase
     spelled = re.sub(r'\s*[\[(]\s*at\s*[\])]\s*', '@', row[2], flags=re.I)
     if '@' not in spelled:
         return row
