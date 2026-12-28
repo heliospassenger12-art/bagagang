@@ -19,6 +19,16 @@ export function communes() {
   return [...seen.values()];
 }
 
+/** Les villes du reste du monde : [nom, pays, latitude, longitude, habitants]. */
+export function villes() {
+  const folder = path.join(ROOT, 'public', 'villes');
+  const seen = new Map();
+  for (const name of fs.readdirSync(folder))
+    for (const [town, country, , lat, lon, people] of JSON.parse(fs.readFileSync(path.join(folder, name), 'utf8')))
+      if (country !== 'FR') seen.set(`${town}|${country}`, [town, country, lat, lon, people]);
+  return [...seen.values()];
+}
+
 /** [sud, ouest, nord, est], du plus peuplé au moins peuplé : un relevé interrompu a déjà le plus utile. */
 export function relevees() {
   const cells = new Map();

@@ -33,7 +33,7 @@ jest.mock('@/services/ideas', () => ({ useZoneIdeas: () => mockZone, useCountryI
 const mockSights = jest.fn();
 jest.mock('@/services/sights', () => ({ loadSights: async () => undefined, useSightStore: (pick: (state: unknown) => unknown) => pick({ byTile: mockSights() }) }));
 const mockFrance = jest.fn(async (): Promise<unknown[]> => []);
-jest.mock('@/services/franceCatalog', () => ({ franceAround: () => mockFrance() }));
+jest.mock('@/services/siteCatalog', () => ({ siteAround: () => mockFrance() }));
 jest.mock('@/ui', () => {
   const { createElement: h, Fragment } = jest.requireActual('react');
   const { View } = jest.requireActual('react-native');

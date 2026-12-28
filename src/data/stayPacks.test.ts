@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { inFranceCatalog, readFranceIndex } from '@/domain/franceCatalog';
+import { inSiteCatalog, readSiteIndex, siteTiles } from '@/domain/siteCatalog';
 import { readStayPack } from '@/domain/stayPack';
 import { catalogKey, catalogPoint } from '@/domain/tripCatalog';
 import { sanitizeTransitLines, transitKey } from '@/domain/transitLines';
@@ -37,10 +37,18 @@ it('la Laponie est préparée ; la France n’en a pas besoin, elle est déjà l
   const key = (name: string) => catalogKey(catalogPoint(knownStopPoint(name)!));
   expect(STAY_PACKS).toContain(key('Laponie'));
   const france = JSON.parse(readFileSync(join(DIR, '..', 'france', 'index.json'), 'utf8')) as unknown;
-  const index = readFranceIndex(france)!;
+  const index = readSiteIndex(france)!;
   for (const name of ['Lyon', 'Strasbourg', 'Annecy']) {
     expect(STAY_PACKS).not.toContain(key(name));
-    expect([name, inFranceCatalog(index, knownStopPoint(name)!)]).toEqual([name, true]);
+    expect([name, inSiteCatalog(index, knownStopPoint(name)!)]).toEqual([name, true]);
   }
+  const world = readSiteIndex(JSON.parse(readFileSync(join(DIR, '..', 'monde', 'index.json'), 'utf8')))!;
+  for (const [latitude, longitude] of [[41.9, 12.5], [35.68, 139.69], [40.71, -74], [-23.55, -46.63], [28.61, 77.21], [-33.87, 151.21], [6.45, 3.39]]) {
+    const point = { latitude: latitude!, longitude: longitude! };
+    expect(inSiteCatalog(world, point)).toBe(true);
+    for (const layer of ['sorties', 'table'] as const) expect(siteTiles(world, layer, point, 5).length).toBeGreaterThan(0);
+  }
+  for (const [folder, one] of [['france', index], ['monde', world]] as const)
+    for (const layer of ['sorties', 'table'] as const) expect(readdirSync(join(DIR, '..', folder, layer)).length).toBe(one.tiles[layer].length);
   for (const name of ['Lyon', 'Strasbourg']) expect(TRANSIT_PACKS).toContain(transitKey(knownStopPoint(name)!));
 });

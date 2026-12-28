@@ -10,6 +10,7 @@ paths:
   - "docs/activites/**"
   - "scripts/stay/**"
   - "public/france/**"
+  - "public/monde/**"
   - "public/stay/**"
   - "src/data/catalog/**"
   - "src/data/ski/**"
@@ -28,7 +29,7 @@ paths:
   - "src/domain/placePhotos.ts"
   - "src/domain/tripCatalog.ts"
   - "src/domain/stayPack.ts"
-  - "src/domain/franceCatalog.ts"
+  - "src/domain/siteCatalog.ts"
   - "src/domain/towns.ts"
   - "src/domain/sights.ts"
   - "src/domain/ideas.ts"
@@ -38,7 +39,7 @@ paths:
   - "src/domain/partnerPhotos.ts"
   - "src/domain/kindDrawing.ts"
   - "src/services/tripCatalog.ts"
-  - "src/services/franceCatalog.ts"
+  - "src/services/siteCatalog.ts"
   - "src/services/placePhotos.ts"
   - "src/services/discoverOsm.ts"
   - "src/ui/RemoteImage.tsx"
@@ -68,7 +69,7 @@ paths:
   licence n'entre JAMAIS dans le dépôt (il est public) ; son hôte s'ajoute à `img-src` de `scripts/web-security.mjs`.
 
 - **Toutes les villes** (28/12, `docs/villes/README.md`) : `public/villes/` (toutes les communes de France, villes du monde de plus de 1 000
-  habitants ; `src/domain/towns.ts`, `src/services/towns.ts`, retenues dans `src/data/townBook.ts` pour que `knownDestination` les trouve) et
+  habitants, GeoNames puis Wikidata et OpenStreetMap : `docs/villes/monde/autres.py` ; une ville ajoutée ne prend jamais le nom d'une ville déjà là ; `src/domain/towns.ts`, `src/services/towns.ts`, retenues dans `src/data/townBook.ts` pour que `knownDestination` les trouve) et
   `public/lieux/` (lieux connus avec photo, `src/domain/sights.ts`, `useAround`). GÉNÉRÉS : ne pas les éditer. Autour d'une ville on montre
   30 km, et une AUTRE ville n'est jamais une activité (Genève n'est pas « à ne pas manquer » à Annecy).
 - **« Je cherche des idées »** (28/12, `/ideas`, `src/features/ideas/`, `src/domain/ideas.ts`, `src/services/ideas.ts`) : la pochette ouvre le
@@ -125,9 +126,13 @@ paths:
   un logement à plus de 4 km du centre ou une destination hors liste. À refaire de temps en temps (rien d'automatique).
 - **Toute la France d'avance** (28/12, `docs/villes/README.md`) : `public/france/` = ce qu'OpenStreetMap connaît dans tout le pays (outre-mer
   compris), par cases d'un demi-degré coupées en quatre quand elles sont lourdes ; `sorties/` (visites, loisirs, stades, sensations, guides) et
-  `table/` (restos, commerces). GÉNÉRÉ par `node scripts/stay/france.mjs`, contrôlé par `france-verifier.mjs`. Après le fichier de la destination,
-  l'app lit ces cases (`src/domain/franceCatalog.ts` : jusqu'où aller et combien garder, `src/services/franceCatalog.ts`) ; une case manque = rien,
-  jamais une moitié. « Que faire à… » (`/ideas/city`) s'en sert aussi (`franceAround`). Changer une étiquette dans `places.ts` = refaire le relevé.
+  `table/` (restos, commerces). GÉNÉRÉ par `node scripts/stay/france.mjs`, contrôlé par `verifier.mjs france`. Après le fichier de la destination,
+  l'app lit ces cases (`src/domain/siteCatalog.ts` : jusqu'où aller et combien garder, `src/services/siteCatalog.ts`) ; une case manque = rien,
+  jamais une moitié. « Que faire à… » (`/ideas/city`) s'en sert aussi (`siteAround`). Changer une étiquette dans `places.ts` = refaire le relevé.
+- **Le reste du monde d'avance** (28/12) : `public/monde/`, même format, cases de 4 degrés ; lu dès que le point est hors de France. Tiré du fichier
+  officiel de la planète OpenStreetMap (`docs/villes/monde/`), GÉNÉRÉ par `node scripts/stay/monde.mjs`, contrôlé par `verifier.mjs monde`. Dans un
+  quartier très dense, on garde les lieux les mieux décrits (`DENSE`) ; loin de toute ville, seuls ceux qui ont une fiche Wikidata. `public/` doit
+  rester loin de 1 Go, la limite de GitHub Pages (environ 760 Mo aujourd'hui). Un nom écrit dans un autre alphabet montre d'abord sa forme latine.
 - **La vie d'une petite commune** (`EVERYDAY_THEMES`) : piscine, bibliothèque, centre culturel, centre équestre, domaine viticole, vente à la ferme ;
   un bassin privé n'est jamais proposé (`leisure=swimming_pool` seulement si la carte le dit ouvert à tous).
 

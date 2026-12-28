@@ -1,0 +1,99 @@
+/**
+ * Le catalogue du séjour livré avec le site : la France (`public/france/`), sinon le reste du monde (`public/monde/`). Quelques cases
+ * lues autour d'un point, rien n'est demandé à un tiers.
+ */
+import {
+  siteEnough,
+  sitePlaces,
+  siteRounds,
+  siteTiles,
+  inSiteCatalog,
+  layerOf,
+  readSiteIndex,
+  readSiteTile,
+  type SiteIndex,
+  type SiteLayer,
+  type SiteTile,
+} from '@/domain/siteCatalog';
+import type { GeoPoint } from '@/domain/itinerary';
+import { mergePlaces, type Place } from '@/domain/places';
+import type { CatalogJob } from '@/domain/tripCatalog';
+
+import { readOpen, siteFile } from './openFiles';
+
+const WAIT_MS = 20_000;
+/** Cases gardées en mémoire : de quoi passer d'une ville à l'autre sans tout relire. */
+const KEPT = 40;
+
+type Region = 'france' | 'monde';
+/** Métropole, puis les régions d'outre-mer : ailleurs, l'index de la France n'est même pas demandé. [sud, ouest, nord, est] */
+const FRANCE_BOXES: readonly (readonly [number, number, number, number])[] = [
+  [41, -5.7, 51.6, 10],
+  [14, -62, 18.3, -60.5],
+  [1.5, -55, 6.5, -51],
+  [-21.7, 55, -20.6, 56.2],
+  [-13.3, 44.7, -12.3, 45.6],
+];
+
+const indexes = new Map<Region, Promise<SiteIndex | null>>();
+const tiles = new Map<string, Promise<SiteTile | null>>();
+
+function read<T>(path: string, take: (json: unknown) => T | null): Promise<T | null> {
+  const url = siteFile(`${path}.json`);
+  return url ? readOpen(url, WAIT_MS, 'default', async (answer) => take(await answer.json())) : Promise.resolve(null);
+}
+
+async function siteIndex(region: Region): Promise<SiteIndex | null> {
+  const job = indexes.get(region) ?? read(`${region}/index`, readSiteIndex);
+  indexes.set(region, job);
+  const found = await job;
+  // Sans réseau : on réessaiera.
+  if (!found) indexes.delete(region);
+  return found;
+}
+
+async function tile(region: Region, layer: SiteLayer, name: string): Promise<SiteTile | null> {
+  const key = `${region}/${layer}/${name}`;
+  const job = tiles.get(key) ?? read(key, readSiteTile);
+  tiles.delete(key);
+  tiles.set(key, job);
+  for (const old of tiles.keys()) {
+    if (tiles.size <= KEPT) break;
+    tiles.delete(old);
+  }
+  const found = await job;
+  if (!found) tiles.delete(key);
+  return found;
+}
+
+/** Le relevé qui couvre ce point. `null` : pas de réponse. */
+async function catalogOf(point: GeoPoint): Promise<{ region: Region; index: SiteIndex } | null> {
+  if (FRANCE_BOXES.some(([south, west, north, east]) => point.latitude >= south && point.latitude <= north && point.longitude >= west && point.longitude <= east)) {
+    const france = await siteIndex('france');
+    if (!france) return null;
+    if (inSiteCatalog(france, point)) return { region: 'france', index: france };
+  }
+  const index = await siteIndex('monde');
+  return index && { region: 'monde', index };
+}
+
+/** Les lieux de cette partie du catalogue autour d'un point. `null` : une case n'est pas arrivée. */
+export async function sitePart(job: CatalogJob, point: GeoPoint, snow = false): Promise<{ places: Place[]; at: string } | null> {
+  const known = await catalogOf(point);
+  if (!known) return null;
+  const { region, index } = known;
+  let places: Place[] = [];
+  for (const km of siteRounds(job)) {
+    const read = await Promise.all(siteTiles(index, layerOf(job), point, km).map((name) => tile(region, layerOf(job), name)));
+    if (read.some((one) => one === null)) return null;
+    places = sitePlaces(read as SiteTile[], job, point, km, snow);
+    if (siteEnough(job, places)) break;
+  }
+  return { places, at: index.at };
+}
+
+/** Ce qu'il y a à faire et où manger autour d'une ville, avant même d'avoir un voyage. Vide sans réseau. */
+export async function siteAround(point: GeoPoint): Promise<Place[]> {
+  const parts = await Promise.all((['visit', 'fun', 'extra', 'eat'] as const).map((job) => sitePart(job, point)));
+  return parts.reduce<Place[]>((all, part) => mergePlaces(all, part?.places ?? []), []);
+}

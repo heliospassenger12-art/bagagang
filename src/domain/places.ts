@@ -1191,6 +1191,16 @@ function addressOf(tags: Record<string, string>): string {
   return [street, city].filter(Boolean).join(', ').slice(0, 120);
 }
 
+const LATIN = /[A-Za-z\u00c0-\u024f\u1e00-\u1eff]/;
+
+/** Un nom que l'on peut lire : « Ichiran (一蘭) » quand la carte donne aussi l'écriture latine, sinon le nom tel quel. */
+function readableName(tags: Record<string, string>): string {
+  const own = tags.name ?? '';
+  if (!own || LATIN.test(own)) return own;
+  const latin = [tags['name:en'], tags.int_name, tags['name:latin'], tags['name:ja_rm'], tags['name:ja-Latn'], tags['name:ko-Latn'], tags['name:zh-Latn-pinyin']].find((one) => one && LATIN.test(one));
+  return latin ? `${latin} (${own})` : own;
+}
+
 /**
  * Réponse Overpass → lieux (sans note : OpenStreetMap ne donne pas d'avis). Ignore le reste.
  * Un commerce utile sans nom est gardé (son enseigne sert de nom, sinon l'écran écrit son genre).
@@ -1203,7 +1213,7 @@ export function placesFromOverpass(json: unknown, mode: OsmMode = 'places'): Pla
   for (const raw of elements as OverpassElement[]) {
     const tags = raw?.tags ?? {};
     const brand = brandOf(tags);
-    const name = (tags['name:fr'] || tags.name || (mode === 'daily' ? (brand ?? '') : '')).trim().slice(0, 80);
+    const name = (tags['name:fr'] || readableName(tags) || (mode === 'daily' ? (brand ?? '') : '')).trim().slice(0, 80);
     const latitude = raw?.lat ?? raw?.center?.lat;
     const longitude = raw?.lon ?? raw?.center?.lon;
     if ((!name && mode !== 'daily') || !isValidLatitude(latitude) || !isValidLongitude(longitude)) continue;

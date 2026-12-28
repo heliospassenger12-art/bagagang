@@ -23,16 +23,34 @@ Une destination écrite à la main doit être reconnue, et proposer tout de suit
 export FRANCE_CACHE=/chemin/hors/du/projet
 node scripts/stay/france.mjs relever      # une heure environ, relançable ; deux demandes à la fois au plus
 node scripts/stay/france.mjs ranger       # écrit public/france
-node scripts/stay/france-verifier.mjs     # ce que trouve chaque commune de plus de 1 000 habitants
+node scripts/stay/verifier.mjs france     # ce que trouve chaque commune de plus de 1 000 habitants
 ```
 
 Données © les contributeurs d'OpenStreetMap (ODbL), telles qu'écrites dans la carte : ni note, ni prix, et un horaire peut être ancien. Le relevé
 utilise les étiquettes et la lecture de l'app (`src/domain/places.ts`) ; il se refait de temps en temps, rien n'est automatique.
 
+## Restos, loisirs, marchés : le reste du monde
+
+`public/monde/` a le même format que `public/france/`, par cases de 4 degrés. Hors du projet, dans un dossier de travail d'environ 5 Go :
+
+```
+g++ -O2 -o planete docs/villes/monde/planete.cpp -lz   # paquet libosmium2-dev
+python3 -Iu lire.py        # lit la planète officielle en flux (97 Go passent, rien n'est gardé en entier) ; vingt minutes, relançable
+python3 -Iu joindre.py     # un point par lieu : geo/ et places.jsonl
+MONDE_GEO=…/geo node scripts/stay/monde.mjs mesurer    # la taille, sans rien écrire
+MONDE_GEO=…/geo node scripts/stay/monde.mjs            # écrit public/monde
+node scripts/stay/verifier.mjs monde 1000 25           # ce que trouve une ville sur 25
+```
+
+Dans un quartier très dense, seuls les lieux les mieux décrits restent (`DENSE` dans `monde.mjs`). Là où peu de bénévoles dessinent la carte
+(campagnes d'Inde, de Chine, d'Afrique de l'Ouest…), une ville peut n'avoir presque rien : l'app ne l'invente pas.
+
 ## Sources
 
 - **Communes de France** : découpage administratif (INSEE, IGN, La Poste) publié par Etalab, Licence Ouverte 2.0 — paquet npm `@etalab/decoupage-administratif`. Points : Wikidata (code INSEE).
 - **Villes du monde** : [GeoNames](https://www.geonames.org/), CC BY 4.0 (`geonames.py`). Noms français : GeoNames et Wikidata (CC0). Cent villes au moins par pays, ou toutes les siennes (micro-États, îles).
+- **Villes du monde que GeoNames n'a pas** : Wikidata (CC0, `monde/habites.py`) puis © les contributeurs d'OpenStreetMap (ODbL, `places.jsonl`),
+  triées et dédoublonnées par `monde/autres.py`, qui écrit `autres.json` pour `villes.py`. Leur région n'est écrite que si les dix villes voisines disent la même.
 - **Lieux** : Wikidata (CC0). Entrent ceux d'un genre connu (`GENRES`), avec un point, une photo, au moins un article, et qui existent encore. « Connu » veut dire « nombre d'articles », jamais « bien noté ».
 - **Photos** : Wikimedia Commons, auteur et licence lus un par un. Sans crédit, le lieu n'entre pas.
 - **Insolites** : fiches Wikidata qui portent un identifiant de lieu curieux (P7772, CC0), leur phrase française comprise. Jamais le texte ni les images du site d'où vient l'identifiant.

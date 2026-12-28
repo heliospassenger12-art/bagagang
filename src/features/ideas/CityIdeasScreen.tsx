@@ -19,7 +19,7 @@ import { formatDistance } from '@/domain/itinerary';
 import { thumbUrl } from '@/domain/placePhotos';
 import { t } from '@/i18n';
 import { knownPlacePhoto } from '@/services/placePhotos';
-import { franceAround } from '@/services/franceCatalog';
+import { siteAround } from '@/services/siteCatalog';
 import { loadSights, useSightStore } from '@/services/sights';
 import { townArt } from '@/services/townArt';
 import { Button, EmptyState, InfoButton, RemoteImage, Screen, ScreenHeader, Text, useTheme } from '@/ui';
@@ -34,8 +34,8 @@ const LISTED = 60;
 const START: GeoPoint = { latitude: 0, longitude: 0 };
 
 /**
- * Les lieux connus autour d'une ville : ceux du catalogue BagaGang, puis ceux posés avec le site, et dans toute la France les restos,
- * loisirs et marchés du coin. `null` : on les lit encore.
+ * Les lieux connus autour d'une ville : ceux du catalogue BagaGang, puis ceux posés avec le site, puis les restos,
+ * loisirs et marchés du coin, partout dans le monde. `null` : on les lit encore.
  */
 function useCityPlaces(name: string, country: string, point: GeoPoint | null): RankedPlace[] | null {
   const tiles = useMemo(() => (point ? tilesAround(point) : []), [point]);
@@ -44,7 +44,7 @@ function useCityPlaces(name: string, country: string, point: GeoPoint | null): R
   useEffect(() => {
     let alive = true;
     // Tout arrive ensemble : des rayons qui changent de place sous le doigt, c'est pénible.
-    void Promise.all([point ? franceAround(point) : [], ...tiles.map(loadSights)]).then(([around]) => {
+    void Promise.all([point ? siteAround(point) : [], ...tiles.map(loadSights)]).then(([around]) => {
       if (alive) setReady({ tiles, around: around ?? [] });
     });
     return () => {
@@ -82,7 +82,7 @@ export function CityIdeasScreen() {
   const title = shelf ? shelfLabel(shelf) : name;
   const all = (key: ShelfKey) => router.push(cityPath({ name, country, region, point: point ?? START }, key));
 
-  const header = <ScreenHeader title={title} subtitle={shelf ? name : place} back right={<InfoButton title={title} lines={ideaInfo(country === 'FR')} testID="ideas-info" />} />;
+  const header = <ScreenHeader title={title} subtitle={shelf ? name : place} back right={<InfoButton title={title} lines={ideaInfo(true)} testID="ideas-info" />} />;
 
   if (shelf && ranked) {
     return (

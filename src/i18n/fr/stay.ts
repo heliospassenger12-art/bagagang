@@ -67,7 +67,7 @@ export const stay = {
     infoTitle: 'Catalogue du séjour',
     info1: 'Dès qu’un voyage est prévu, BagaGang télécharge ce qu’OpenStreetMap connaît autour de chaque étape : visites, restaurants, loisirs, stades, commerces. Ensuite tout est là, même sans réseau.',
     info2: 'Seuls partent le centre de la ville et, pour les commerces, votre logement arrondi à 1 km environ. Rien sur vous.',
-    info3: 'OpenStreetMap ne donne ni avis ni prix. Dans une très grande ville, tout ne tient pas : l’app garde d’abord le plus proche.',
+    info3: 'OpenStreetMap ne donne ni avis ni prix. Dans une grande ville, tout ne tient pas : l’app garde le plus proche, et les lieux les mieux décrits (horaires, site, téléphone).',
     info4: 'Pour couper le téléchargement automatique : Réglages.',
     setting: 'Catalogue du séjour',
     settingHint: 'Télécharger d’avance les lieux de chaque voyage (Internet).',

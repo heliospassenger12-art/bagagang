@@ -116,17 +116,26 @@ def world():
     return out
 
 
+def others(countries):
+    """Celles que GeoNames n'a pas (monde/autres.py). Elles ne prennent jamais le nom d'une ville déjà là : un voyage enregistré garde sa ville."""
+    path = CACHE / 'autres.json'
+    for code, names, country, region, pop, lat, lon, zone in json.loads(path.read_text(encoding='utf-8')) if path.exists() else []:
+        if country in countries:
+            yield {'name': names[0], 'c': country, 'r': region, 'lat': lat, 'lon': lon, 'pop': pop, 'code': code, 'late': True, 'zone': zone or countries[country][1],
+                   'alias': [a for a in names[1:] if norm(a) != norm(names[0])][:3]}
+
+
 def main():
     zones = read('fuseaux.json')
     countries = read('pays.json')
-    towns = france() + [t for t in world() if t['c'] in countries]
+    towns = france() + [t for t in world() if t['c'] in countries] + list(others(countries))
     # Le texte gardé dans le voyage doit désigner UNE ville : la plus peuplée garde son nom seul, les autres le complètent.
     same = defaultdict(list)
     for t in towns:
         same[norm(t['name'])].append(t)
     kept, dropped = [], 0
     for group in same.values():
-        group.sort(key=lambda t: (-t['pop'], t['c'], t['r'], str(t['code'])))
+        group.sort(key=lambda t: (t.get('late', False), -t['pop'], t['c'], t['r'], str(t['code'])))
         seen = set()
         for index, t in enumerate(group):
             text = t['name'] if index == 0 else f"{t['name']} ({t['r'] or countries[t['c']][0]})"

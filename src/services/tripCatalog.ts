@@ -8,8 +8,8 @@
  * est repris à la prochaine ouverture (« Revenez plus tard… »).
  *
  * Les destinations connues sont préparées d'avance et livrées avec le site (`public/stay/`, voir `scripts/stay/preparer.mjs`) :
- * pour elles, rien n'est demandé à ce serveur, sauf une mise à jour ou un logement éloigné du centre. En France, toutes les
- * communes le sont (`services/franceCatalog.ts`).
+ * pour elles, rien n'est demandé à ce serveur, sauf une mise à jour ou un logement éloigné du centre. Autour de toutes les
+ * autres villes, il y a les cases du site (`services/siteCatalog.ts`).
  *
  * Ce qui part du téléphone : le centre de l'étape (une ville : rien de personnel) et, pour les
  * commerces utiles, le point du logement ARRONDI à ~1 km. Rien d'autre, rien sur la personne.
@@ -41,7 +41,7 @@ import {
 } from '@/domain/tripCatalog';
 
 import { askOverpass, defaultOsmFetcher, type Fetcher } from './discoverOsm';
-import { francePart } from './franceCatalog';
+import { sitePart } from './siteCatalog';
 import { readOpen, siteFile } from './openFiles';
 
 const STORAGE_KEY = 'escale.trip-catalog.v1';
@@ -181,9 +181,9 @@ interface TaskResult {
   failure: 'offline' | 'error' | null;
 }
 
-/** Préparé d'avance et livré avec le site (cette destination, sinon la France par cases) : rien n'est demandé à OpenStreetMap. `null` : ni l'un ni l'autre. */
+/** Préparé d'avance et livré avec le site (cette destination, sinon les cases du monde entier) : rien n'est demandé à OpenStreetMap. `null` : ni l'un ni l'autre. */
 async function fromSite(task: CatalogTask): Promise<{ places: Place[]; at: string } | null> {
-  return (await fromPack(task)) ?? francePart(task.job, task.point, task.snow);
+  return (await fromPack(task)) ?? sitePart(task.job, task.point, task.snow);
 }
 
 async function fromPack(task: CatalogTask): Promise<{ places: Place[]; at: string } | null> {

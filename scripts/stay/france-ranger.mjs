@@ -8,10 +8,10 @@ import { relevees } from './france-cases.mjs';
 
 /** Au-delà, une case est coupée en quatre : sur un téléphone, chaque lecture reste légère. */
 const MOST_BYTES = { sorties: 400_000, table: 220_000 };
-const DEEPEST = 5;
+const DEEPEST = 9;
 
 /** Les familles d'étiquettes de chaque partie, et la façon de les lire dans l'app. */
-function readers(app) {
+export function readers(app) {
   const { CATALOG_FILTERS: known, DAILY_FILTERS: daily, GUIDE_FILTERS: guides, VENUE_FILTERS: venues } = app;
   const of = (job, layer, mode, ...lists) => ({ job, layer, mode, wanted: anyOf(lists.flat()) });
   return [
@@ -26,7 +26,7 @@ function readers(app) {
 }
 
 /** Coupe une case tant qu'elle est trop lourde. `rows` : [partie, ligne, texte de la ligne]. */
-function cut(name, box, rows, most, write, depth = 0) {
+export function cut(name, box, rows, most, write, depth = 0) {
   const size = rows.reduce((sum, row) => sum + row[2].length + 1, 0);
   if (size <= most || depth >= DEEPEST) return write(name, rows);
   const { south, west, size: side } = box;
@@ -75,7 +75,7 @@ export function writeTiles(app, cache, root) {
           if (seen[job].has(place.id)) continue;
           seen[job].add(place.id);
           // Le centre d'un grand lieu peut tomber dans la case d'à côté.
-          const cell = app.franceCell(place.latitude, place.longitude);
+          const cell = app.siteCell(place.latitude, place.longitude, app.FRANCE_CELL);
           const row = app.encodeCatalogPlace(place);
           // Une adresse e-mail écrite par erreur dans une autre case de la fiche n'a rien à faire ici.
           const text = JSON.stringify(row);
