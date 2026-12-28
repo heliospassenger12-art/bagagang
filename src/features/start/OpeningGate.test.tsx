@@ -58,8 +58,14 @@ describe('premier écran selon les voyages enregistrés', () => {
     expect(await launch('start')).toEqual([]);
   });
 
-  it('un seul voyage suffit : « Mes futurs voyages »', async () => {
-    db.insert('trips', makeTrip({ id: 'trip', memberIds: ['me'] }));
+  it('que des voyages terminés : le carrousel', async () => {
+    db.insert('trips', makeTrip({ id: 'old', memberIds: ['me'], startDate: '2020-01-10', endDate: '2020-01-12' }));
+    expect(await launch('home')).toContain('/start');
+    expect(await launch('start')).toEqual([]);
+  });
+
+  it('un seul voyage à venir suffit : « Mes futurs voyages »', async () => {
+    db.insert('trips', makeTrip({ id: 'trip', memberIds: ['me'], startDate: '2099-01-10', endDate: '2099-01-12' }));
     expect(await launch('start')).toContain('/');
     expect(await launch('home')).toEqual([]);
   });
