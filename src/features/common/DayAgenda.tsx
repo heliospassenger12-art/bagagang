@@ -223,7 +223,8 @@ const styles = StyleSheet.create({
   hour: { position: 'absolute', left: 0, right: 0, height: 20, flexDirection: 'row', alignItems: 'center' },
   hourText: { width: GUTTER - 8, textAlign: 'right', marginRight: 8 },
   line: { flex: 1, height: StyleSheet.hairlineWidth },
-  blocks: { position: 'absolute', top: 10, left: GUTTER, right: 0, height: AGENDA_HEIGHT },
+  // Remontée des heures masquées, cette zone déborde sur les onglets des jours : seuls ses blocs prennent le doigt.
+  blocks: { position: 'absolute', top: 10, left: GUTTER, right: 0, height: AGENDA_HEIGHT, pointerEvents: 'box-none' },
   block: { position: 'absolute', borderWidth: 1, borderLeftWidth: 4, overflow: 'hidden' },
   narrow: { borderLeftWidth: 3 },
   moving: { zIndex: 10, opacity: 0.92, shadowOpacity: 0.25, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 8 },

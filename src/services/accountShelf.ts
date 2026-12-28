@@ -17,6 +17,7 @@ import { clearOsmCache } from './discoverOsm';
 import { cancelAllReminders } from './notifications';
 import { clearPlacePhotoCache } from './placePhotos';
 import { ServiceError } from './errors';
+import { clearRides } from './rides';
 import { clearTransitLines } from './transitLines';
 import { dropTripCatalog } from './tripCatalog';
 
@@ -41,6 +42,7 @@ async function dropPublicCaches(): Promise<void> {
   clearOsmCache();
   clearPlacePhotoCache();
   clearTransitLines();
+  clearRides();
   await dropTripCatalog();
   await flushStorage();
 }

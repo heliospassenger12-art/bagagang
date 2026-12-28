@@ -55,7 +55,7 @@ export const wishes = {
   shared: 'Envies partagées avec le groupe',
   organizeScreen: {
     title: 'Proposition de séjour',
-    info: 'BagaGang place les envies les plus demandées en premier : dehors les jours de beau temps, à l’abri les jours de pluie, les lieux proches le même jour. Déjeuner et dîner sont réservés mais pas cochés tant qu’ils sont vides : cochez-les si vous voulez les voir au programme (sans rappel). Météo : prévisions à 15 jours, sinon le temps de l’an dernier aux mêmes dates (une simple indication). Décochez ce qui ne vous va pas, puis ajoutez au programme.',
+    info: 'BagaGang place les envies les plus demandées en premier : dehors les jours de beau temps, à l’abri les jours de pluie, les lieux proches le même jour, dans l’ordre du chemin. Entre deux visites, touchez le trajet pour voir où monter et où descendre. Déjeuner et dîner sont réservés mais pas cochés tant qu’ils sont vides : cochez-les si vous voulez les voir au programme (sans rappel). Météo : prévisions à 15 jours, sinon le temps de l’an dernier aux mêmes dates (une simple indication). Décochez ce qui ne vous va pas, puis ajoutez au programme.',
     agenda: 'Agenda',
     list: 'Liste',
     viewA11y: 'Façon d’afficher la proposition',

@@ -13,12 +13,14 @@ import { draftDays } from '@/domain/programDraft';
 import { filterProgram, PROGRAM_ALL, type ProgramFilter } from '@/domain/subgroups';
 import type { PlanEvent } from '@/domain/types';
 import { AgendaBoard, type AgendaEntry } from '@/features/common/AgendaBoard';
+import { dayLegs, legPoints, RideLine, useRideSheet, withAnswer } from '@/features/rides';
 import { CurrentUserChip, ProgramSwitch, TripUnavailable } from '@/features/trip';
 import type { ProgramView } from '@/features/trip/ProgramSwitch';
 import { t, tn } from '@/i18n';
 import { errorMessage } from '@/features/common/errorMessage';
 import { haptics } from '@/services/haptics';
 import { orientation } from '@/services/orientation';
+import { useRides } from '@/services/rides';
 import { updatePlanEvent } from '@/services/planning';
 import { requestNotificationPermission, scheduleTestNotification } from '@/services/notifications';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
@@ -77,6 +79,25 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
     () => new Map(shown.flatMap((event) => { const place = placeOfEvent(event, ALL_CATALOG_PLACES); return place ? [[event.id, place] as const] : []; })),
     [shown],
   );
+
+  // Comment aller d'une étape à la suivante, jour par jour (le passé n'en a plus besoin).
+  const legs = useMemo(() => {
+    const byDay = new Map<string, PlanEvent[]>();
+    for (const event of shown) {
+      const day = zonedDayOf(event.startsAt, trip.timezone);
+      if (day >= todayISO(now, trip.timezone)) byDay.set(day, [...(byDay.get(day) ?? []), event]);
+    }
+    return new Map(
+      [...byDay].flatMap(([day, list]) => [
+        ...dayLegs(
+          { day, weather: null, slots: [], free: [], planned: list.map(({ id, startsAt, endsAt }) => ({ id, startsAt, endsAt: endsAt ?? startsAt })) },
+          { rowKey: () => '', kept: () => false, events: shown, timezone: trip.timezone, homeName: t('rides.home') },
+        ),
+      ]),
+    );
+  }, [shown, trip.timezone, now]);
+  const { find: findRide } = useRides(tripId, useMemo(() => legPoints([legs]), [legs]));
+  const rideSheet = useRideSheet();
 
   const enableReminders = async () => {
     if (asking) return;
@@ -200,7 +221,14 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
         </View>
       );
     }
-    return <View style={{ marginBottom: spacing.sm }}>{card(item.event, false)}</View>;
+    const leg = item.past ? undefined : legs.get(`planned-${item.event.id}`);
+    const ride = leg ? withAnswer(leg, findRide) : null;
+    return (
+      <View style={{ marginBottom: spacing.sm, gap: spacing.sm }}>
+        {ride ? <RideLine alone step={ride} onPress={() => rideSheet.open(ride)} /> : null}
+        {card(item.event, false)}
+      </View>
+    );
   };
 
   // Il reste des jours à organiser (même règle que la proposition).
@@ -368,6 +396,7 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
         <SubgroupsSheet ctx={ctx} subgroups={subgroups} visible={groupsOpen} onClose={() => setGroupsOpen(false)} />
       ) : null}
       <ActionSheet visible={menuOpen} onClose={() => setMenuOpen(false)} title={t('planning.title')} actions={menuActions} />
+      {rideSheet.sheet}
     </Screen>
   );
 }

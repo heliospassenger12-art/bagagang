@@ -124,6 +124,7 @@ paths:
   `node scripts/stay/lignes.mjs` (code même de l'app, serveur d'OpenStreetMap France, une ville écrite seulement si tout est arrivé).
   L'app lit d'abord ce fichier (`src/domain/stayPack.ts`) : rien n'est demandé à Overpass, sauf « Mettre à jour », un séjour au ski,
   un logement à plus de 4 km du centre ou une destination hors liste. À refaire de temps en temps (rien d'automatique).
+  Les lignes entre deux visites (« Comment y aller ») : `public/stay/trajets/`, par `node scripts/stay/trajets.mjs`, même règle.
 - **Toute la France d'avance** (28/12, `docs/villes/README.md`) : `public/france/` = ce qu'OpenStreetMap connaît dans tout le pays (outre-mer
   compris), par cases d'un demi-degré coupées en quatre quand elles sont lourdes ; `sorties/` (visites, loisirs, stades, sensations, guides) et
   `table/` (restos, commerces). GÉNÉRÉ par `node scripts/stay/france.mjs`, contrôlé par `verifier.mjs france`. Après le fichier de la destination,

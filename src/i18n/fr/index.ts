@@ -18,6 +18,7 @@ import { journey } from './journey';
 import { launch } from './launch';
 import { linePlan } from './linePlan';
 import { live } from './live';
+import { rides } from './rides';
 import { memories } from './memories';
 import { montage } from './montage';
 import { offline } from './offline';
@@ -64,6 +65,7 @@ export const fr = {
   postcards,
   montage,
   live,
+  rides,
   linePlan,
   memories,
   offline,

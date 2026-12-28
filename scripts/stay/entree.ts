@@ -10,3 +10,4 @@ export { PACK_DAILY_KM } from '@/domain/stayPack';
 export { genericTransportCity, TRANSPORT_CITIES } from '@/data/transport';
 export { tripTransportCities } from '@/domain/transport';
 export { BUS_MODES, BUS_RADIUS_KM, RAIL_MODES, sanitizeTransitLines, TRANSIT_RADIUS_KM, transitKey, transitLinesFromOverpass, transitLinesQuery } from '@/domain/transitLines';
+export { cityRidesQuery, packRides, rideFinder, ridesFromOverpass, trimRides } from '@/domain/rides';

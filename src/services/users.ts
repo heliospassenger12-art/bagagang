@@ -23,6 +23,7 @@ import { AVATAR_COLORS, pickAvatarColor, simulatedTravelersFor, UNNAMED } from '
 import { forgetAccountOnReset } from './account';
 import { cancelSimulatedReplies } from './chat';
 import { clearOsmCache } from './discoverOsm';
+import { clearRides } from './rides';
 import { clearTransitLines } from './transitLines';
 import { clearTripCatalog } from './tripCatalog';
 import { ServiceError } from './errors';
@@ -230,6 +231,7 @@ export async function resetApp(): Promise<void> {
   clearOsmCache();
   clearTripCatalog();
   clearTransitLines();
+  clearRides();
   clearPlacePhotoCache();
   await deleteAllFiles();
   // Écriture immédiate : si l'app est fermée juste après, les données ne doivent pas réapparaître.

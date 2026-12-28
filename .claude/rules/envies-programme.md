@@ -9,6 +9,10 @@ paths:
   - "src/domain/wishes.ts"
   - "src/domain/interests.ts"
   - "src/domain/programDraft.ts"
+  - "src/domain/stayDays.ts"
+  - "src/domain/rides.ts"
+  - "src/services/rides.ts"
+  - "src/features/rides/**"
   - "src/domain/dayAgenda.ts"
   - "src/domain/budget.ts"
   - "src/domain/packingPlan.ts"
@@ -32,6 +36,18 @@ paths:
 - **Proposition de séjour, agenda** : un créneau proposé se déplace (appui long puis glisser : autre heure par pas de 15 min, à gauche/droite =
   veille/lendemain, ou lâché sur une date = ce jour aux mêmes heures ; `moveSpan`, `moves` dans `OrganizeScreen`). Téléphone tourné :
   plusieurs jours côte à côte. L'app est verrouillée en portrait au démarrage (`services/orientation.ts`), cet écran seul libère le paysage.
+
+- **Journées par quartier** (28/12, demande de la personne) : `draftProgram` place d'abord les envies les plus demandées, puis `arrangeStay`
+  (`src/domain/stayDays.ts`) déplace et échange les visites tant que le séjour y gagne : trajet de la journée du logement au logement (sinon
+  centre de l'étape, `stayBases`), météo, journées trop pleines, deux visites du même genre, heure d'un café, d'un glacier, d'un marché.
+  En road trip, une visite se fait le jour où l'on dort dans sa ville. Un repas choisi va là où il fait faire le moins de détour ; un lieu de
+  restauration rapide est un repas, pas une visite.
+- **Comment y aller** (28/12) : entre deux endroits de la proposition (liste et agenda) et du Programme (liste), `RideLine` dit « Métro 12 ou
+  Bus 85 ou à pied 26 min », toucher donne où monter, la direction, où descendre (`src/features/rides`, calcul `src/domain/rides.ts` : direct ou
+  un changement, trois lignes au plus, jamais une ligne qui fait marcher presque autant). JAMAIS d'horaire ni de durée en bus : on ne les connaît
+  pas, seule la marche est estimée. Lignes : `public/stay/trajets/<centre>.json` et `src/data/ridePacks.ts`, GÉNÉRÉS par
+  `node scripts/stay/trajets.mjs` ; ailleurs, une demande à OpenStreetMap (lieux arrondis à 100 m, logement à 1 km, rien si
+  `catalogAutoOff`). Lignes non lues : on ne dit pas qu'il n'y en a pas, on montre la marche et on renvoie à Plans.
 
 - Centres d'intérêt (`TripInterests`) : privés par défaut ; seuls les goûts PARTAGÉS comptent dans l'accord du groupe.
   Synchronisés (`tripInterests`, chacun n'écrit que SA ligne). Envies en vrac (`ideas`, `src/domain/wishes.ts`, écran

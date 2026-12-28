@@ -64,6 +64,10 @@ l'iPhone).
 
 ## Services externes utilisés
 
+- **OpenStreetMap (Overpass), pour les trajets** : « Métro 1, bus 68 ou à pied » entre deux visites. Les lignes de plus de cent
+  villes sont posées sur notre site. Ailleurs, l'app demande celles qui passent près des lieux que vous avez retenus : partent
+  ces lieux arrondis à 100 m environ et, s'il est placé, votre logement **arrondi à 1 km**. Rien si le téléchargement
+  automatique est coupé (Réglages › « Catalogue du séjour »).
 - **OpenStreetMap (Overpass)** : pour trouver des lieux autour d'un point (seuls le point et le rayon sont envoyés)
   et pour le « catalogue du séjour ». Dès qu'un voyage est prévu, l'app télécharge d'avance les lieux, commerces
   et stades autour de chaque étape, sans que vous ayez à le demander : partent le centre de la ville et, pour les

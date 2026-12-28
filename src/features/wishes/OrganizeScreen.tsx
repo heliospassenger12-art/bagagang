@@ -67,7 +67,10 @@ import { WIDE_HOUR } from '@/features/common/AgendaBoard';
 import { AGENDA_GUTTER, DayAgenda, type AgendaBlock } from '@/features/common/DayAgenda';
 import { LocalEventsSection } from './LocalEventsSection';
 import { isRoadTrip } from '@/domain/roadTrip';
+import { knownStopPoint } from '@/features/roadtrip/routePoints';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
+import { dayLegs, legPoints, plannedPoints, RideLine, rideText, stayBases, useRideSheet, withAnswer } from '@/features/rides';
+import { useRides } from '@/services/rides';
 
 const WEATHER_ICONS: Record<WeatherKind, IconName> = {
   sun: 'sunny-outline',
@@ -110,6 +113,8 @@ function dayRows(day: DraftDay): DayRow[] {
   ];
   return rows.sort((a, b) => a.at.localeCompare(b.at));
 }
+
+const rowKeyOf = (row: DayRow) => (row.free ? `free-${row.free.moment}` : row.planned ? `planned-${row.planned.id}` : slotId(row.slot));
 
 /** Repas réservé mais vide : ni lieu ni envie, « à choisir ». */
 const isEmptyMeal = (slot: DraftSlot) => slot.kind === 'meal' && !slot.wish;
@@ -285,9 +290,13 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const baseDraft = useMemo(
     () =>
       weather
-        ? draftProgram({ days, timezone: trip.timezone, events, weather: weather.days, wishes, fixed, tripStart: trip.startDate })
+        ? draftProgram({
+            days, timezone: trip.timezone, events, weather: weather.days, wishes, fixed, tripStart: trip.startDate,
+            bases: stayBases(days, trip, events, center, knownStopPoint),
+            plannedPoints: plannedPoints(events),
+          })
         : null,
-    [weather, days, trip.timezone, trip.startDate, events, wishes, fixed],
+    [weather, days, trip, events, wishes, fixed, center],
   );
 
   // Créneaux déplacés à la main sur l'agenda (appui long puis glisser) : jour et heures choisis, par identité d'origine.
@@ -356,6 +365,20 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     setSlotTarget({ tripId, userId: me.id, day, moment: free.moment, visibility: forGroup ? 'group' : 'private' });
     router.dismissTo(discoverPath(tripId));
   };
+
+  // Comment aller d'un endroit au suivant : seulement entre ce que l'on garde.
+  const legs = useMemo(
+    () =>
+      new Map(
+        (draft?.days ?? []).map((day) => [
+          day.day,
+          dayLegs(day, { rowKey: slotId, kept: (slot) => !unchecked.has(slotId(slot)), events, timezone: trip.timezone, homeName: t('rides.home') }),
+        ]),
+      ),
+    [draft, unchecked, events, trip.timezone],
+  );
+  const { find: findRide } = useRides(tripId, useMemo(() => legPoints([...legs.values()]), [legs]));
+  const rideSheet = useRideSheet();
 
   const toggle = (slot: DraftSlot, next: boolean) => {
     if (isEmptyMeal(slot)) {
@@ -430,13 +453,21 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     );
   }
 
+  /** Le trajet qui mène à cette ligne, depuis l'endroit d'avant (ou le logement, le matin). */
+  const rideTo = (day: string, row: DayRow) => {
+    const leg = row.free ? undefined : legs.get(day)?.get(rowKeyOf(row));
+    return leg ? withAnswer(leg, findRide) : null;
+  };
+
   const listDay = (day: DraftDay) => (
     <View key={day.day} style={{ gap: spacing.sm }} testID={`organize-day-${day.day}`}>
       <DayHeading day={day} sea={seaDays.get(day.day)} />
       <Card padding="none">
-        {dayRows(day).map((row, index) => (
-          <View key={row.free ? `free-${row.free.moment}` : row.planned ? `planned-${row.planned.id}` : slotId(row.slot)}>
-            {index > 0 ? <Divider inset={spacing.lg} /> : null}
+        {dayRows(day).map((row, index) => {
+          const ride = rideTo(day.day, row);
+          return (
+          <View key={rowKeyOf(row)}>
+            {ride ? <RideLine step={ride} onPress={() => rideSheet.open(ride)} /> : index > 0 ? <Divider inset={spacing.lg} /> : null}
             {row.free ? (
               <FreeRow day={day.day} free={row.free} timezone={trip.timezone} onChoose={() => chooseFor(day.day, row.free)} />
             ) : row.planned ? (
@@ -444,6 +475,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
             ) : (
               <SlotRow
                 mealNote={mealNote}
+                withRide={!!ride}
                 slot={row.slot}
                 timezone={trip.timezone}
                 checked={isChecked(row.slot)}
@@ -453,7 +485,8 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
               />
             )}
           </View>
-        ))}
+          );
+        })}
       </Card>
     </View>
   );
@@ -463,6 +496,10 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     dayRows(day).map((row): AgendaBlock => {
       const span = row.free ?? row.planned ?? row.slot;
       const time = `${formatTime(span.startsAt, trip.timezone)} – ${formatTime(span.endsAt, trip.timezone)}`;
+      const ride = rideTo(day.day, row);
+      const rideExtra = ride
+        ? { label: `↳ ${rideText(ride.answer)}`, accessibilityLabel: t('rides.a11y', { from: ride.from.name, to: ride.to.name, ways: rideText(ride.answer) }), onPress: () => rideSheet.open(ride), testID: `ride-${ride.key}` }
+        : undefined;
       const base = { startsAt: span.startsAt, endsAt: span.endsAt, time };
       if (row.free) {
         const title = t(`wishes.organizeScreen.free.${row.free.moment}`);
@@ -493,6 +530,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
           onPress: () => router.push(planEventPath(tripId, id)),
           accessibilityLabel: t('wishes.organizeScreen.plannedA11y', { time: when, title }),
           testID: `organize-planned-${id}`,
+          extra: rideExtra,
         };
       }
       const { slot } = row;
@@ -558,7 +596,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
             ? { label: t('wishes.events.open'), accessibilityLabel: t('wishes.events.openA11y', { title }), onPress: () => void openLink(slot.event.url), testID: `organize-slot-open-${slot.event.key}` }
             : slot.kind === 'meal' && !slot.wish
               ? { label: t('wishes.organizeScreen.findPlace'), onPress: () => router.dismissTo(discoverPath(tripId)), testID: `organize-food-${slot.day}-${slot.meal}` }
-              : undefined,
+              : rideExtra,
       };
     });
 
@@ -758,6 +796,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
           </>
         )}
       </View>
+      {rideSheet.sheet}
     </Screen>
   );
 }
@@ -834,6 +873,7 @@ function SlotRow({
   onFindFood,
   onOpenEvent,
   mealNote,
+  withRide,
 }: {
   slot: DraftSlot;
   timezone: string;
@@ -843,6 +883,8 @@ function SlotRow({
   onOpenEvent: (url: string) => void;
   /** Texte « Restaurant à choisir ensemble », avec le niveau de prix du budget s'il y en a un. */
   mealNote: string;
+  /** Le trajet est écrit juste au-dessus : inutile de redire que c'est tout près. */
+  withRide: boolean;
 }) {
   const { spacing } = useTheme();
   const time = `${formatTime(slot.startsAt, timezone)} – ${formatTime(slot.endsAt, timezone)}`;
@@ -871,7 +913,7 @@ function SlotRow({
           <View style={styles.row}>
             <Badge text={t('wishes.events.badge')} tone="primary" />
           </View>
-        ) : slot.kind === 'wish' && slot.reason ? (
+        ) : slot.kind === 'wish' && slot.reason && !(withRide && slot.reason === 'nearby') ? (
           <View style={styles.row}>
             <Badge text={t(`wishes.organizeScreen.reason.${slot.reason}`)} tone={slot.reason === 'shelter' ? 'neutral' : 'success'} />
           </View>
