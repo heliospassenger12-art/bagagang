@@ -83,6 +83,10 @@ describe('pages livrées avec le site', () => {
     expect([...TOWN_ART].filter((key) => !files.has(key))).toEqual([]);
     expect(files.size).toBe(TOWN_ART.size);
     const drawn = countries.flatMap((name) => readCountry(read(name), name.slice(0, 2)).cities.map((city) => townArtKey(city.country, city.name))).filter((key) => TOWN_ART.has(key));
-    expect(new Set(drawn).size).toBeGreaterThan(TOWN_ART.size * 0.98);
+    // La France en a bien plus que sa page : ses 200 plus grandes villes et ses villes de vacances.
+    const more = JSON.parse(readFileSync(path.join(process.cwd(), 'docs/villes/france.json'), 'utf8')) as Record<string, string>[];
+    const france = more.flatMap((sheet) => Object.keys(sheet).map((name) => townArtKey('FR', name)));
+    expect(france.filter((key) => !TOWN_ART.has(key))).toEqual([]);
+    expect(new Set([...drawn, ...france]).size).toBeGreaterThan(TOWN_ART.size * 0.98);
   });
 });
