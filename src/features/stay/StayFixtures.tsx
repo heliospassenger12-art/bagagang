@@ -66,7 +66,9 @@ export function StayFixtures({ center, start, end, timezone }: { center: GeoPoin
             <View key={match.id}>
               {index > 0 ? <Divider inset={spacing.md} /> : null}
               <ListRow
+                kind={sportLabel(match.sport)}
                 title={match.title}
+                subtitleLines={3}
                 subtitle={`${when}\n${where}`}
                 left={
                   <Image source={sportDrawing(match.sport) as number} style={[styles.art, { borderRadius: radius.md }]} contentFit="cover" accessible={false} />

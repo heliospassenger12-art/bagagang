@@ -9,6 +9,10 @@ import { useTheme } from './ThemeProvider';
 export interface ListRowProps {
   title: string;
   subtitle?: string;
+  /** Lignes du sous-titre avant la coupure (2 par défaut). */
+  subtitleLines?: number;
+  /** Mot en gras au-dessus du titre : le genre de la ligne, quand il ne doit pas faire de doute. */
+  kind?: string;
   /** Élément à gauche : icône, avatar, case à cocher… */
   left?: ReactNode;
   /** Élément à droite : valeur, badge, bouton… */
@@ -34,6 +38,8 @@ export interface ListRowProps {
 export function ListRow({
   title,
   subtitle,
+  subtitleLines = 2,
+  kind,
   left,
   right,
   onPress,
@@ -53,11 +59,16 @@ export function ListRow({
     <>
       {left}
       <View style={styles.texts}>
+        {kind ? (
+          <Text variant="body" weight="bold">
+            {kind}
+          </Text>
+        ) : null}
         <Text variant="body" tone={destructive ? 'danger' : 'default'} numberOfLines={2}>
           {title}
         </Text>
         {subtitle ? (
-          <Text variant="footnote" tone="secondary" numberOfLines={2}>
+          <Text variant="footnote" tone="secondary" numberOfLines={subtitleLines}>
             {subtitle}
           </Text>
         ) : null}
