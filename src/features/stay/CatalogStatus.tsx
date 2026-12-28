@@ -15,7 +15,7 @@ export interface CatalogStatusProps {
    * tard… ») ; `ready` : seulement quand tout est sur le téléphone (ligne discrète, « Mettre à jour »).
    */
   when: 'pending' | 'ready';
-  /** Version courte (page Voyage, Idées) : le détail et l'explication sont dans Explorer › Pratique. */
+  /** Version courte (page Voyage, Explorer) : le détail et l'explication sont dans « Sur place ». */
   compact?: boolean;
   style?: StyleProp<ViewStyle>;
 }

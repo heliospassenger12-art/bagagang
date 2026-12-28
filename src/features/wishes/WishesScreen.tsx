@@ -6,6 +6,7 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { GROUP } from '@/domain/permissions';
 import type { ID, WishIdea } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { GroupSummaryCard } from '@/features/discover/GroupSummaryCard';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
@@ -73,7 +74,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
   const toast = useToast();
   const { myRow, agreement } = useDiscoverData(ctx);
   const [draft, setDraft] = useState('');
-  // « Mes envies » ou « Le groupe » : choisi depuis Activités (`?show=mine|group`), modifiable ici.
+  // « Mes envies » ou « Le groupe » : choisi depuis Explorer (`?show=mine|group`), modifiable ici.
   const params = useLocalSearchParams<{ show?: string | string[]; add?: string }>();
   const asked = Array.isArray(params.show) ? params.show[0] : params.show;
   const [show, setShow] = useState<'mine' | 'group'>(asked === 'mine' ? 'mine' : 'group');
@@ -239,6 +240,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
             accessibilityLabel={t('wishes.show')}
             testID="wishes-show"
           />
+          {show === 'group' && ctx.members.length > 1 ? <GroupSummaryCard tripId={tripId} agreement={agreement} myRow={myRow} usersById={ctx.usersById} /> : null}
           <Card padding="none" testID="wishes-list">
             {shownRows.length === 0 ? (
               <View style={{ padding: spacing.lg, gap: spacing.md }}>

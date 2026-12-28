@@ -15,6 +15,7 @@ const ROWS: Record<TripMenuRow, { icon: IconName; title: () => string; hint: () 
   tickets: { icon: 'ticket-outline', title: () => t('trip.overview.menu.tickets'), hint: () => t('trip.overview.menu.ticketsHint'), path: 'tickets', testID: 'open-tickets' },
   lists: { icon: 'checkbox-outline', title: () => t('trip.overview.menu.lists'), hint: () => t('trip.overview.menu.listsHint'), path: 'lists', testID: 'open-lists' },
   transport: { icon: 'navigate-outline', title: () => t('trip.overview.menu.transport'), hint: () => t('transport.entryA11y'), path: 'transport', testID: 'open-transport' },
+  daily: { icon: 'basket-outline', title: () => t('stay.daily.title'), hint: () => t('stay.shortcuts.dailyHint'), path: 'discover/daily', testID: 'stay-open-daily' },
   offline: { icon: 'cloud-done-outline', title: () => t('trip.overview.menu.offline'), hint: () => t('trip.overview.menu.offlineHint'), path: 'offline', testID: 'open-offline' },
   // L'écran « Souvenirs » réunit déjà Photos, Films et Cartes (bascule en haut).
   memories: { icon: 'images-outline', title: () => t('trip.overview.menu.memories'), hint: () => t('trip.overview.menu.memoriesHint'), path: 'albums', testID: 'open-photos' },

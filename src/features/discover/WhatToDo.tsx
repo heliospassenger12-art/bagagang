@@ -5,20 +5,20 @@ import type { TripContext } from '@/data/hooks';
 import { t } from '@/i18n';
 import { Icon, PressableScale, Text, tonePalette, useTheme } from '@/ui';
 
-import { SHELF_LOOKS, shelfLabel, shelfPath } from './discoverDisplay';
+import { FAMILY_LOOKS, familyLabel, familyPath } from './explore';
 import { useDiscoverData } from './useDiscoverData';
-import { useShelves } from './useShelves';
+import { useFamilies } from './useShelves';
 
 /**
- * « Que faire à Annecy ? », tout en haut de la page du voyage : une rangée de raccourcis vers les rayons d'Explorer qui ont vraiment
- * des lieux ici. Rien tant qu'il n'y en a pas deux.
+ * « Que faire à Annecy ? », tout en haut de la page du voyage : une rangée de raccourcis vers les familles d'Explorer qui ont vraiment
+ * des lieux ici (mêmes noms, mêmes icônes). Rien tant qu'il n'y en a pas deux.
  */
 export function WhatToDo({ ctx }: { ctx: TripContext }) {
   const theme = useTheme();
   const { spacing, radius } = theme;
   const data = useDiscoverData(ctx);
-  const shelves = useShelves(ctx, data);
-  if (shelves.length < 2) return null;
+  const families = useFamilies(ctx, data);
+  if (families.length < 2) return null;
   const title = data.placeName && data.placeName.length <= 24 ? t('discover.shelves.question', { city: data.placeName }) : t('discover.shelves.questionHere');
   return (
     <View style={{ gap: spacing.sm, paddingTop: spacing.lg }} testID="trip-what-to-do">
@@ -26,21 +26,21 @@ export function WhatToDo({ ctx }: { ctx: TripContext }) {
         {title}
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityLabel={title} contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.sm }}>
-        {shelves.map(({ key }) => {
-          const look = SHELF_LOOKS[key];
+        {families.map((key) => {
+          const look = FAMILY_LOOKS[key];
           const palette = tonePalette(theme, look.tone);
           return (
             <PressableScale
               key={key}
-              onPress={() => router.navigate(shelfPath(ctx.tripId, key))}
+              onPress={() => router.push(familyPath(ctx.tripId, key))}
               haptic="selection"
               accessibilityRole="button"
-              accessibilityLabel={shelfLabel(key)}
+              accessibilityLabel={familyLabel(key)}
               style={[styles.tile, { backgroundColor: palette.soft, borderRadius: radius.lg, padding: spacing.xs }]}
               testID={`what-to-do-${key}`}>
               <Icon name={look.icon} size={24} color={palette.fg} />
               <Text variant="caption" weight="semibold" align="center" numberOfLines={2} maxFontSizeMultiplier={1.2}>
-                {shelfLabel(key)}
+                {familyLabel(key)}
               </Text>
             </PressableScale>
           );

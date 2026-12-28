@@ -9,13 +9,14 @@ import { t, tn } from '@/i18n';
 import { openEventLink } from '@/services/localEvents';
 import { Card, Divider, Icon, ListRow, Text, useTheme, useToast } from '@/ui';
 
-import { agendaPath, EVENT_TASTE_ICONS, eventTasteLabel } from './discoverDisplay';
+import { EVENT_TASTE_ICONS, eventTasteLabel } from './discoverDisplay';
+import { familyPath } from './explore';
 import { liveSearchQuery } from './seasonalDisplay';
 import type { DiscoverData } from './useDiscoverData';
 
 /**
  * Suite de « Ça vous tente ? » pour les envies d'événements : ce qui a une DATE n'est pas une carte à glisser.
- * Une ligne par envie, vers ce que l'app sait vraiment : « Matchs à voir », l'Agenda d'Explorer, ou une
+ * Une ligne par envie, vers ce que l'app sait vraiment : « Matchs à voir », « Ça se passe » dans Explorer, ou une
  * recherche web neutre pour les concerts. (Théâtres et cinémas sont des lieux : ils sont déjà dans les cartes.)
  */
 export function EventTastesCard({ tripId, tastes, data }: { tripId: ID; tastes: readonly EventTaste[]; data: DiscoverData }) {
@@ -27,7 +28,7 @@ export function EventTastesCard({ tripId, tastes, data }: { tripId: ID; tastes: 
     if (taste === 'matches') return [{ taste, hint: t('discover.eventTastes.matchesHint'), open: () => router.push(matchesPath(tripId)) }];
     if (taste === 'festivals') {
       const count = seasonal.during.filter((item) => eventSeasonalKinds(taste).includes(item.event.kind)).length;
-      return [{ taste, hint: count > 0 ? tn('discover.panels.during', count) : t('discover.eventTastes.festivalsHint'), open: () => router.dismissTo(agendaPath(tripId)) }];
+      return [{ taste, hint: count > 0 ? tn('discover.panels.during', count) : t('discover.eventTastes.festivalsHint'), open: () => router.push(familyPath(tripId, 'events')) }];
     }
     if (taste === 'concerts' && stay && placeName) {
       const search = async () => {

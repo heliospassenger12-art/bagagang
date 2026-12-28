@@ -15,7 +15,7 @@ export interface GroupSummaryCardProps {
   usersById: Record<ID, User>;
 }
 
-/** En-tête de « Découvrir » : l'accord du groupe en un coup d'œil, et l'accès à ses propres goûts. */
+/** En tête des envies du groupe : l'accord du groupe en un coup d'œil, et l'accès à ses propres goûts. */
 export function GroupSummaryCard({ tripId, agreement, myRow, usersById }: GroupSummaryCardProps) {
   const { colors, radius, spacing } = useTheme();
   const contributors = agreement.contributors.map((id) => usersById[id]).filter((user): user is User => !!user);

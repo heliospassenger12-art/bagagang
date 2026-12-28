@@ -21,6 +21,7 @@ import { CatalogStatus } from './CatalogStatus';
 import { DAILY_LOOK } from './dailyLook';
 import { DailyMap } from './DailyMap';
 import { hoursLabel, onCallSearchQuery, placeTitle } from './stayDisplay';
+import { StayHomeCard } from './StayHomeCard';
 import { useStayCatalog } from './useStayCatalog';
 
 /** Adresses montrées d'abord par famille (les plus proches). */
@@ -77,6 +78,7 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
         <StopSwitcher trip={ctx.trip} />
         <CatalogStatus stay={stay} when="pending" />
+        <StayHomeCard ctx={ctx} />
         {!daily ? (
           <EmptyState icon="basket-outline" title={t('stay.daily.empty')} message={t('stay.daily.emptyHint')} testID="daily-empty" />
         ) : (

@@ -5,7 +5,8 @@ import type { TripContext } from '@/data/hooks';
 import { t } from '@/i18n';
 import { useTheme } from '@/ui';
 
-import { placePath, shelfPath } from './discoverDisplay';
+import { placePath } from './discoverDisplay';
+import { familyPath } from './explore';
 import { PlaceShelf } from './PlaceShelf';
 import { useDiscoverData } from './useDiscoverData';
 import { useShelves } from './useShelves';
@@ -25,7 +26,7 @@ export function MustSeeStrip({ ctx }: { ctx: TripContext }) {
         title={t('discover.mustSee.title')}
         places={shelf.places}
         onOpen={(id) => router.push(placePath(tripId, id))}
-        onAll={() => router.navigate(shelfPath(tripId, 'see'))}
+        onAll={() => router.push(familyPath(tripId, 'see'))}
         testID="trip-must-see"
         cardTestID={(id) => `must-see-${id}`}
       />

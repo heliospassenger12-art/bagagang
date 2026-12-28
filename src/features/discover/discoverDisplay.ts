@@ -197,33 +197,9 @@ export function joinNames(names: readonly string[]): string {
   return `${names.slice(0, -1).join(', ')} ${t('discover.and')} ${names[names.length - 1]}`;
 }
 
-export function discoverPath(tripId: ID, around?: string): string {
-  return around ? `/trip/${tripId}/discover?around=${encodeURIComponent(around)}` : `/trip/${tripId}/discover`;
+export function discoverPath(tripId: ID): string {
+  return `/trip/${tripId}/discover`;
 }
-
-/** Explorer, volet « Agenda » (le numéro change à chaque appel : l'onglet, déjà ouvert, y revient bien). */
-export function agendaPath(tripId: ID): string {
-  return `/trip/${tripId}/discover?panel=agenda-${Date.now()}`;
-}
-
-/** Explorer ouvert sur un rayon (« Bien manger ») ; même numéro changeant. */
-export function shelfPath(tripId: ID, shelf: ShelfKey): string {
-  return `/trip/${tripId}/discover?panel=rayon-${shelf}-${Date.now()}`;
-}
-
-export const SHELF_LOOKS: Readonly<Record<ShelfKey, { icon: IconName; tone: Tone }>> = {
-  see: { icon: 'star', tone: 'accent' },
-  odd: { icon: 'sparkles', tone: 'primary' },
-  nature: { icon: 'leaf', tone: 'success' },
-  eat: { icon: 'restaurant', tone: 'warning' },
-  thrills: { icon: 'flash', tone: 'accent' },
-  family: { icon: 'balloon', tone: 'primary' },
-  culture: { icon: 'business', tone: 'warning' },
-  snow: { icon: 'snow', tone: 'primary' },
-  evening: { icon: 'wine', tone: 'accent' },
-  relax: { icon: 'flower', tone: 'success' },
-  shops: { icon: 'bag-handle', tone: 'primary' },
-};
 
 export const shelfLabel = (shelf: ShelfKey): string => t(`discover.shelves.${shelf}` as TKey);
 

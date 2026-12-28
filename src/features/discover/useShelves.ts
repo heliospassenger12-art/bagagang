@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 
 import type { TripContext } from '@/data/hooks';
 import { isCompanionOnly } from '@/domain/companions';
-import { normalizeSearch, rankPlaces, type Place } from '@/domain/places';
+import { familiesOf, snowyFor, type FamilyKey } from '@/domain/families';
+import { normalizeSearch, rankPlaces, type Place, type RankedPlace } from '@/domain/places';
 import { shelvesOf, type Shelf } from '@/domain/shelves';
 import { SIGHT_KM } from '@/domain/sights';
 import { kindFits, tripStyle } from '@/domain/themeGroups';
@@ -25,13 +26,27 @@ export function withStayPlaces(places: readonly Place[], more: readonly Place[])
   return [...places, ...extra];
 }
 
-/** Les rayons du voyage, pour sa page (Explorer calcule les siens avec ses filtres). */
-export function useShelves(ctx: TripContext, data: DiscoverData): Shelf[] {
+function useRanked(ctx: TripContext, data: DiscoverData): RankedPlace[] {
   const stay = useStayCatalog(ctx, { auto: false });
   const style = tripStyle(ctx.trip);
   return useMemo(() => {
     const pool = withStayPlaces(data.places, areaPlaces(stay.area)).filter((place) => !isCompanionOnly(place.kind) && kindFits(place.kind, style));
-    const ranked = rankPlaces(pool, { profiles: data.profiles, anchor: data.center, radiusKm: Math.max(SIGHT_KM, data.reachKm ?? 0) });
-    return shelvesOf(ranked, style, (place) => !!knownPlacePhoto(place));
+    return rankPlaces(pool, { profiles: data.profiles, anchor: data.center, radiusKm: Math.max(SIGHT_KM, data.reachKm ?? 0) });
   }, [data.places, data.profiles, data.center, data.reachKm, stay.area, style]);
+}
+
+/** Les rayons du voyage, pour sa page (« À ne pas manquer »). */
+export function useShelves(ctx: TripContext, data: DiscoverData): Shelf[] {
+  const ranked = useRanked(ctx, data);
+  const style = tripStyle(ctx.trip);
+  return useMemo(() => shelvesOf(ranked, style, (place) => !!knownPlacePhoto(place)), [ranked, style]);
+}
+
+/** Les familles d'Explorer qui ont des lieux ici, pour les raccourcis de la page du voyage. */
+export function useFamilies(ctx: TripContext, data: DiscoverData): FamilyKey[] {
+  const ranked = useRanked(ctx, data);
+  const style = tripStyle(ctx.trip);
+  const resort = data.resort !== null;
+  const { startDate } = ctx.trip;
+  return useMemo(() => familiesOf(ranked, style, snowyFor(style, resort, startDate, ranked)), [ranked, style, resort, startDate]);
 }

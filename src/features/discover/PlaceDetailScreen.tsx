@@ -42,7 +42,6 @@ import {
 
 import { AddToProgramSheet } from './AddToProgramSheet';
 import {
-  discoverPath,
   durationLabel,
   findPlace,
   joinNames,
@@ -54,6 +53,7 @@ import {
   themeLabel,
 } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
+import { familyPath } from './explore';
 import { MealRow } from './MealRow';
 import { PlaceMap } from './PlaceMap';
 import { PlacePhotoHeader } from './PlacePhotoHeader';
@@ -327,7 +327,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
 
         {/* --- Activités proches ----------------------------------------------------------------- */}
         <Card
-          onPress={() => router.dismissTo(discoverPath(tripId, place.id))}
+          onPress={() => router.push(familyPath(tripId, 'all', place.id))}
           accessibilityLabel={t('discover.place.nearby')}
           testID="place-nearby">
           <View style={[styles.row, { gap: spacing.md }]}>

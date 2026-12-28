@@ -1,0 +1,87 @@
+/**
+ * Explorer range tout en FAMILLES (« À voir », « Bien manger »…) : une question, de grandes images. Logique PURE.
+ * L'ordre des lieux dans une famille est celui de `rankPlaces` ; aucun partenaire n'y passe devant.
+ */
+import { isCompanionFilter, type CompanionFilter } from './companions';
+import { normalizeSearch, SNOW_KINDS, type Place, type PlaceKind, type RankedPlace } from './places';
+import { fitsShelf, type ShelfKey } from './shelves';
+import type { TripStyle } from './themeGroups';
+
+export const FAMILIES = ['see', 'eat', 'nature', 'fun', 'out', 'relax', 'shop'] as const;
+export type FamilyKey = (typeof FAMILIES)[number] | 'snow';
+
+/** Ce qu'une grande image peut ouvrir : une famille, ce qui a une date, les goûts du gang, « avec un enfant », ou tout ce qui est autour. */
+export type ExploreKey = FamilyKey | 'events' | 'gang' | 'all' | CompanionFilter;
+
+const SHELVES_OF: Readonly<Record<FamilyKey, readonly ShelfKey[]>> = {
+  see: ['see', 'odd', 'culture'],
+  eat: ['eat'],
+  nature: ['nature'],
+  fun: ['family', 'thrills', 'snow'],
+  out: ['evening'],
+  relax: ['relax'],
+  shop: ['shops'],
+  snow: ['snow'],
+};
+
+/** Genres en plus de ceux des rayons : tout lieu proposé a sa famille (testé). */
+const ALSO: Readonly<Partial<Record<FamilyKey, readonly PlaceKind[]>>> = {
+  see: ['harbor'],
+  nature: ['park', 'viewpoint', 'beach', 'harbor', 'horseRiding', 'nordicSki', 'snowshoe', 'skiTour'],
+  fun: ['escapeGame', 'arcade', 'guide', 'travelAgency'],
+  relax: ['gym', 'library'],
+  shop: ['skiShop'],
+};
+
+/** Un genre que son rayon prend mais que la famille laisse à une autre : on ne s'amuse pas chez un loueur de skis. */
+const NOT: Readonly<Partial<Record<FamilyKey, readonly PlaceKind[]>>> = { see: ['library'], fun: ['skiShop'] };
+
+export function inFamily(key: FamilyKey, place: Place): boolean {
+  if (NOT[key]?.includes(place.kind)) return false;
+  return SHELVES_OF[key].some((shelf) => fitsShelf(shelf, place)) || (ALSO[key]?.includes(place.kind) ?? false);
+}
+
+export const isExploreKey = (value: unknown): value is ExploreKey =>
+  typeof value === 'string' && ((FAMILIES as readonly string[]).includes(value) || ['snow', 'events', 'gang', 'all'].includes(value) || isCompanionFilter(value));
+
+export const isFamily = (key: ExploreKey): key is FamilyKey => key === 'snow' || (FAMILIES as readonly string[]).includes(key);
+
+const FIRST: Readonly<Partial<Record<TripStyle, FamilyKey>>> = { beach: 'nature', boat: 'nature', trek: 'nature', bivouac: 'nature', festival: 'eat' };
+
+/** La neige dans ce voyage : ce qu'on vient y faire, une idée parmi d'autres, ou rien. */
+export type Snowy = 'first' | 'some' | 'none';
+
+/** Ski ou station : devant. Ailleurs : de décembre à avril, là où il y a des pistes et des traîneaux (pas pour une seule patinoire). */
+export function snowyFor(style: TripStyle, resort: boolean, startDate: string, ranked: readonly RankedPlace[]): Snowy {
+  if (style === 'ski' || resort) return 'first';
+  const winter = [12, 1, 2, 3, 4].includes(Number(startDate.slice(5, 7)));
+  return winter && ranked.filter(({ place }) => SNOW_KINDS.includes(place.kind) && place.kind !== 'iceRink').length >= 5 ? 'some' : 'none';
+}
+
+/** Les familles qui ont vraiment des lieux ici, la plus utile à ce voyage devant. */
+export function familiesOf(ranked: readonly RankedPlace[], style: TripStyle, snowy: Snowy): FamilyKey[] {
+  const first = snowy === 'first' ? 'snow' : FIRST[style];
+  const all: FamilyKey[] = snowy === 'some' ? [...FAMILIES.slice(0, 3), 'snow', ...FAMILIES.slice(3)] : [...FAMILIES];
+  return [...(first ? [first] : []), ...all.filter((key) => key !== first)].filter((key) => ranked.some(({ place }) => inFamily(key, place)));
+}
+
+/** Genres d'une liste, les plus nombreux d'abord : de quoi trier « À voir » en musées, monuments… Rien s'il n'y en a pas deux. */
+export function kindsIn(ranked: readonly RankedPlace[], labelOf: (place: Place) => string, most = 8): { label: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const { place } of ranked) counts.set(labelOf(place), (counts.get(labelOf(place)) ?? 0) + 1);
+  const list = [...counts].map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count).slice(0, most);
+  return list.length > 1 ? list : [];
+}
+
+/** « Un lieu, une idée… » : tous les mots tapés, dans le nom, le genre ou la famille ; un nom qui commence ainsi passe devant. */
+export function searchRanked(ranked: readonly RankedPlace[], text: string, wordsOf: (place: Place) => string): RankedPlace[] {
+  const query = normalizeSearch(text);
+  const words = query.split(' ').filter(Boolean);
+  if (words.length === 0) return [];
+  const found = ranked.flatMap((entry) => {
+    const name = normalizeSearch(entry.place.name);
+    const all = ` ${name} ${normalizeSearch(entry.place.brand ?? '')} ${normalizeSearch(wordsOf(entry.place))}`;
+    return words.every((word) => all.includes(` ${word}`)) ? [{ entry, rank: name.startsWith(query) ? 0 : words.every((word) => ` ${name}`.includes(` ${word}`)) ? 1 : 2 }] : [];
+  });
+  return found.sort((a, b) => a.rank - b.rank).map(({ entry }) => entry);
+}

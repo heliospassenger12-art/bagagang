@@ -315,16 +315,16 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `useLocalSearchParams().tripId` directement. Un onglet ouvert depuis la barre d'onglets ne reçoit PAS les paramètres
   de l'adresse ; c'est `TripIdProvider`, posé dans les mises en page `src/app/trip/[tripId]/`, qui le lui transmet.
 
-- **Explorer, en quatre volets** (`DiscoverScreen` ; « Activités » / « Découvrir » dans ce document = cet onglet) :
-  « Idées » : par défaut des RAYONS (`PlaceShelf`, `src/domain/shelves.ts` : « À ne pas manquer », « Nature et vues », « Bien manger »…,
-  dix photos à faire défiler et « Tout voir »), jamais une longue liste ; un rayon ou un thème ouvert donne la liste (les lieux, photo EN GRAND dans `PlaceCard`, petite vignette sans photo ou en `compact` ; au-dessus, UNE SEULE
-  rangée de pastilles, `IdeasActions` : « Ça vous tente ? », le thème choisi (`ThemeFilterSheet`, rangé par catégories),
-  « Filtres » et « À une journée », tout en feuilles : rien d'autre avant les suggestions ; liste / carte par l'icône en haut), « Agenda » (nombre sur l'onglet ; rendez-vous éphémères, matchs, recherches du moment),
-  « Pratique » (station de ski, « Sur place », transports, catalogue du séjour en détail), « Envies » (les miennes,
-  celles du groupe, l'accord). Un ajout va dans UN volet, jamais dans tous.
+- **Explorer = une question et de grandes images** (29/12, choix du propriétaire ; « Activités » / « Découvrir » dans ce document = cet onglet) :
+  « Envie de quoi à Annecy ? » (`DiscoverScreen`), une recherche, « Surprends-moi ! » (les idées une par une), puis une image par FAMILLE (`src/domain/families.ts` :
+  À voir, Bien manger, Nature, S'amuser, Sortir, Se détendre, Shopping, « Ça se passe » ; Neige, « Pour le gang » et « Avec un enfant » seulement s'il y a lieu).
+  Les anciens volets (Idées, Agenda, Pratique, Envies) perdaient les gens : ne pas les remettre, ni rien ajouter à cette page. Une image ouvre SA page
+  (`FamilyScreen`, `/discover/family?f=see&around=…`) : pastilles par genre, liste, « Filtres » derrière une icône. En haut à droite : la CARTE (`ExplorerMap`, dans
+  l'onglet : la ville en 3D, une famille à la fois, une carte par épingle en bas) et le CŒUR (`/wishes`, avec l'accord du gang). `useExplorer` donne les lieux aux trois.
+  Tout nouveau genre de lieu doit avoir sa famille (test). « Sur place » est dans le menu du voyage, les transports aussi.
 
 - **« Que faire à Annecy ? »** (28/12, `WhatToDo`) : juste sous la couverture du voyage, avant « Préparer le voyage », des raccourcis vers les
-  rayons qui ont vraiment des lieux ici (`shelfPath`). Les activités doivent se voir SANS descendre ni chercher.
+  familles d'Explorer qui ont vraiment des lieux ici (`familyPath`, mêmes noms et icônes). Les activités doivent se voir SANS descendre ni chercher.
 - **Toutes les villes** (28/12, `docs/villes/README.md`) : `public/villes/` (toutes les communes de France, villes du monde de plus de 1 000
   habitants ; `src/domain/towns.ts`, `src/services/towns.ts`, retenues dans `src/data/townBook.ts` pour que `knownDestination` les trouve) et
   `public/lieux/` (lieux connus avec photo, `src/domain/sights.ts`, `useAround`). GÉNÉRÉS : ne pas les éditer. Autour d'une ville on montre
@@ -348,7 +348,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   lieu est dit à la fin (`themesWithoutIdeas`). Jamais un resto de chaîne (`withoutFoodChains`). On y revient par « Continuer les idées » (Envies). Grand Nord : `polarIdeas.ts` (activités,
   jamais un lieu ni une agence), photos `polarPhotos.ts` marquées « Illustration ». Hors catalogue (Laponie, Islande…) : lieux de
   `catalog/tops/around/`, GÉNÉRÉ par `docs/tops/autour.py`. « Mes envies » liste aussi ses lieux.
-  La photo prend tout l'écran ; nom, infos et crédit posés dessus (`colors.overlay`, texte `colors.onMedia`).
+  Depuis le 29/12 : une rangée de familles en haut (une famille touchée = toutes ses idées, quels que soient mes thèmes), carte un peu penchée sur une carte jaune.
+  La photo prend toute la carte ; nom, infos et crédit posés dessus (`colors.overlay`, texte `colors.onMedia`).
 - **La loupe des thèmes** (`src/domain/themeSearch.ts`, « Pour votre séjour ») : un mot du quotidien (« chien », « bière ») mène au
   thème. Mots dans `discover.themeSearch.words` ; tout nouveau thème doit avoir les siens (test).
 - **Dates : on repart toujours de la dernière date vue** (`src/ui/dateAnchor.ts`, `DateField`) : valeur, sinon `openAt`, sinon la dernière
@@ -440,7 +441,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 
 - **Rendez-vous éphémères** (`src/domain/seasonalEvents.ts`, `SeasonalEventsBlock`, `SeasonalEventCard`) : fêtes,
   festivals, marchés de Noël, compétitions… rangés À PART des lieux « Toute l'année », avec l'étiquette
-  « Éphémère » : « Pendant votre séjour » (ceux qui croisent les dates, en haut d'Activités) et « Dans l'année »
+  « Éphémère » : « Pendant votre séjour » (ceux qui croisent les dates ; Explorer › « Ça se passe ») et « Dans l'année »
   (bloc rangé). `src/data/catalog/seasonalEvents.ts` est GÉNÉRÉ par `docs/destinations/events.py` depuis
   `events.json` : chaque ligne cite MOT POUR MOT la phrase de l'article Wikipédia (fr) qui donne la période, et
   le programme refuse la ligne si la phrase n'y est pas. Ne jamais l'éditer à la main ni écrire une période de
@@ -453,7 +454,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 
 - **Parcs à une journée** (`docs/parcs/`, `src/data/catalog/farParks.ts` GÉNÉRÉ par `gen.py`, `src/domain/farParks.ts`,
   `FarParksSheet`) : 151 grands parcs d'Europe (attractions, aquatiques, zoos, aquariums) connus d'au moins
-  8 Wikipédia, avec article français. Explorer › Idées montre « À une journée d'ici » : au plus 6 parcs entre 25 et
+  8 Wikipédia, avec article français. Explorer montre en bas « À une journée d'ici » : au plus 6 parcs entre 25 et
   150 km À VOL D'OISEAU du point choisi, les plus connus d'abord, jamais un lieu déjà proposé pour la ville.
   « Ouvert » = aucun signe de fermeture sur Wikidata le jour du relevé. Un parc douteux s'écarte dans `REJECTED`
   de `gen.py` (jamais à la main dans le fichier généré). Ni prix, ni horaires, ni durée de trajet.
@@ -506,7 +507,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   d'OpenStreetMap traduits mot pour mot (`src/domain/osmHours.ts`), téléphone et site seulement s'ils y sont
   écrits. « Pharmacie de garde » = recherche web neutre (l'app ne connaît pas les gardes). Ce n'est PAS une
   notification : une alerte à l'approche demanderait la position en arrière-plan (hors Expo Go).
-- **« Où dormez-vous ? »** (`StayHomeCard`, Explorer › Pratique) : tout le monde ne réserve pas (amis, famille). Sans
+- **« Où dormez-vous ? »** (`StayHomeCard`, « Sur place ») : tout le monde ne réserve pas (amis, famille). Sans
   logement visible (adresse écrite ou point), la carte ouvre l'écran « Où dormez-vous ? » (`/planning/new?stay=1`, `StayForm`, refait le 24/12) :
   DEUX choix (« Chez moi, chez des proches » / « Location »), puis un menu de la sorte de logement (`KINDS` : elle ne donne que le
   TITRE, aucune colonne en base). Chez soi ou des proches : l'ADRESSE, « Enregistrer », AUCUN rappel (le « check-in » ne vaut que pour une location). Sa fiche ne montre alors ni dates ni rappels (`isHomeStay` : logement sans rappel ni billet ; carte du Programme : « Tout le séjour » ; en road trip, les dates demandées restent affichées), et on n'y est pas envoyé après « Enregistrer ». Location : « Ajouter ma réservation »
@@ -547,7 +548,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Rendez-vous → retour est toujours réservé (jamais « en fond », même au-delà de 12 h ; plusieurs jours : chaque jour). Billet relié par
   `attachTicketToEvent` (`/tickets/new?event=<id>`) : il garde son propre partage. « À emporter » → sa valise (`addToPackingList`, sans
   doublon). Prix : `/expense/new?event=<id>`. Itinéraire : ouvert seulement au toucher. « Trouver une excursion »
-  (`/trip/<id>/discover/excursions` ; entrées : Programme, Explorer › Agenda, thèmes « Dehors » et « Sensations ») : recherches web
+  (`/trip/<id>/discover/excursions` ; entrées : Programme, Explorer › « Ça se passe », thèmes « Dehors » et « Sensations ») : recherches web
   neutres, et `office=guide` / `shop=travel_agency` d'OpenStreetMap (part `guide` du catalogue du séjour), jamais déduit d'un nom.
   Import : genre `excursion` dans `bookingImport.ts`, seulement ce qui est écrit.
 - **« Les tops »** (`src/features/tops/`, `src/domain/tops.ts`, `/tops`, ligne sur l'accueil) : 32 catégories en tuiles
@@ -588,8 +589,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   pas une carte que l'on a bougée. `shared` si la page défile et que la carte est grande ; `lazy` en bas de page (chargée si l'on descend jusqu'à elle).
   Obligatoire : un `fallback` dessiné par l'app (`null` seulement si l'écran dit déjà la même chose en liste : le cadre se referme). Branchés :
   fiche d'un lieu (`PlaceMap`), « Sur place » (`DailyMap`, icônes de `dailyLook.ts`), itinéraire
-  (`ItineraryMap`, repli `RouteSchema`), aperçus, « Placer sur la carte » (`PointPickerMap`, repli `FlatPointPicker`), Explorer (`DiscoverMap`,
-  repli `DiscoverSchema` et ses numéros), road trip (`RouteScreen`, repli `GlobeView`). Numéros regroupés : « 2–5 », jamais un total qui
+  (`ItineraryMap`, repli `RouteSchema`), aperçus, « Placer sur la carte » (`PointPickerMap`, repli `FlatPointPicker`), Explorer (`ExplorerMap`, `EarthMap` plein écran,
+  repli `DiscoverSchema`), road trip (`RouteScreen`, repli `GlobeView`). Numéros regroupés : « 2–5 », jamais un total qui
   ressemblerait à une étape (`groupText`). Essais : pas de WebGL dans Jest ; parcours Playwright avec le vrai site exporté.
 - **« En direct »** (`src/features/live/`, `/live/<réseau>`, `/trip/<id>/live` ; 26/12) : les bus, trams et bateaux d'une ville sur la Terre en 3D :
   Bordeaux, Brest, Rennes, Dijon, Le Mans, Amiens, Cannes, Valence (Drôme, `valence-drome`), Vannes, 20 autres par le relais national (de Metz à Saint-Pierre de La Réunion), et cinq à leur propre adresse (Avignon, Tignes, Val-d'Isère, Alpe d'Huez, Valmorel), puis Prague, Sofia et cinq villes de Norvège (Entur : l'app y donne son nom, `headers`), Kuala Lumpur et Penang (data.gov.my : quatre demandes par minute au plus, `everyMs` ; deux fichiers de positions, `moreVehicles`). Réseaux : `LIVE_NETWORKS` (`src/data/transport/liveNetworks.ts`), données OUVERTES du réseau lui-même, sans compte, lues
@@ -603,7 +604,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   réseau cite encore (`parked` : course finie, immobile) n'est ni montré ni compté. Un plan peut ne garder que la ville d'un réseau régional (`partial`, Prague), et un réseau ne
   publier que des retards (`delaysOnly`) : pas de départs, et c'est écrit, sauf si un autre service les donne (`planner`, Entur). Demandes seulement écran regardé, app ouverte et réseau présent (`useWatching`), toutes les 15 s (`everyMs` si le service en veut moins), espacées si le réseau se tait. Ne part que
   l'arrêt touché (hors Bordeaux, rien : un seul fichier pour tout le réseau). Moteur : `src/earth/vehicles/` (`EarthOptions.vehicles`, `stops`, commande `follow`). Repli sans 3D : `LiveSketch`. Entrées : `LiveCard` dans
-  Transports (à la place du bandeau de la ville), ligne dans Explorer › Pratique, bouton sur la fiche de ville du globe. Carte d'accès : une image de
+  Transports (à la place du bandeau de la ville), bouton sur la fiche de ville du globe. Carte d'accès : une image de
   notre carte (`scripts/earth/affiches.cjs`, Bordeaux), sinon le réseau dessiné (`NetworkPicture`).
 - **« Plan des lignes » en 3D** (`PlanScreen`, mêmes adresses et mêmes entrées ; 26/12) : les villes sans direct. Métros, trams, trains de
   banlieue (réseaux nommés dans `trains`, « RER », « S-Bahn » ; jamais les grandes lignes), funiculaires,
@@ -794,9 +795,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   le quartier affiché part, jamais l'adresse ni le point ; repli à plat `FlatPointPicker`, carreaux OpenStreetMap sur le site, zoom plafonné à 16) ; les
   coordonnées à la main sont en second. Chercher une adresse n'existe que sur le téléphone (`ADDRESS_SEARCH_AVAILABLE`).
   Menu (`TripMenu`, `tripMenu`) : « Billets et papiers » (pastille rouge « ! » s'il manque un papier), « Listes et
-  valises », « Transports », « Hors ligne », et « Photos et souvenirs » : une ligne avant le départ, en tête et déplié
+  valises », « Transports », « Sur place », « Hors ligne », et « Photos et souvenirs » : une ligne avant le départ, en tête et déplié
   (Photos, Films, Cartes) dès le premier jour. Ne pas y répéter un onglet ni empiler d'autres cartes ; nouvelle fonction = la ranger dans un
-  onglet ou un volet existant.
+  onglet ou un écran existant.
   « Programme » (`src/features/program/ProgramTab.tsx`) = planning ET carte, bascule `ProgramSwitch` dans l'onglet ;
   `/itinerary` reste un écran à part pour les liens vers une étape. « Souvenirs » = photos, films et cartes postales
   (`MemoriesSwitch`, par `router.replace`). Depuis un écran ouvert par-dessus, on va vers un onglet avec
