@@ -133,9 +133,11 @@ def main(ask):
     chosen = choose()
     named = names(chosen)
     (CACHE / 'photos').mkdir(exist_ok=True)
-    # D'abord ce que montrent les pages des pays (pays.py), puis les plus connus.
+    # D'abord ce que montrent les pages des pays (pays.py),
     first = json.loads((CACHE / 'pays-photos.json').read_text(encoding='utf-8')) if (CACHE / 'pays-photos.json').exists() else {}
-    order = sorted(chosen.items(), key=lambda item: (item[0] not in first, -item[1]['n'], item[0]))
+    # puis la France, où même un village doit avoir ses photos, puis les plus connus.
+    home = set(json.loads((CACHE / 'lieux-france.json').read_text(encoding='utf-8')))
+    order = sorted(chosen.items(), key=lambda item: (item[0] not in first, item[0] not in home, -item[1]['n'], item[0]))
     credited = credits(list(dict.fromkeys([*first.values(), *(p['img'] for q, p in order if q in named and not photos.NOT_PHOTO.search(p['img']))])), ask)
     tiles, total = defaultdict(list), 0
     for q, p in order:
