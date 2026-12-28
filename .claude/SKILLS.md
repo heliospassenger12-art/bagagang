@@ -46,3 +46,9 @@ l'ouverture du projet) : `feature-dev` et `pr-review-toolkit` (marketplace `clau
 Ne pas utiliser `npx skills add` (copie tout le dépôt sans contrôle). Télécharger la nouvelle version à part,
 relire les fichiers, puis remplacer le dossier du skill. Les skills volontairement **non installés** et la raison
 sont listés dans le `README.md` du projet.
+
+## Assistants (sous-agents)
+
+`.claude/agents/haiku-collecte.md` et `sonnet-verif.md` (28 décembre 2026) : textes du guide « graph » de damyx.ai, donné par le propriétaire et lu en
+entier. Lecture seule (fichiers et web), aucune commande, aucune écriture. Ajouté par nous : jamais de `.env` ni de clé, rien de personnel dans une
+recherche. Pour annuler : supprimer ces deux fichiers et la partie « Qui fait quoi » de `CLAUDE.md`.

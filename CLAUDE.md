@@ -913,6 +913,16 @@ feuille de partage, clavier, zones sûres, Terre en 3D et vue « À bord » dans
 impression et PDF, capture d'image des cartes postales, ouverture de FaceTime / WhatsApp / CapCut, gestes à deux doigts.
 Le dire clairement dans tout compte rendu.
 
+## Qui fait quoi
+
+Avant chaque tâche, demande-toi : collecte ou réflexion ?
+- Collecte (lire des pages ou plusieurs fichiers, chercher, extraire, lister) : délègue à haiku-collecte, plusieurs en parallèle s'il y a beaucoup à lire.
+- Fouiller du code ou croiser des sources : délègue à sonnet-verif.
+- Réfléchir, résumer, décider, me répondre : garde-le pour toi.
+
+Ne relis pas ce qu'un sous-agent a déjà lu, sauf un passage précis à vérifier. Pour une question courte ou un seul petit fichier, ne délègue rien.
+Exceptions : la sécurité et le visuel gardent leurs modèles habituels (choix du propriétaire) ; le code, lui, n'est jamais écrit par ces deux assistants.
+
 ## Skills Claude Code
 
 Les skills du projet sont dans `.claude/skills/` (copies figées, documentation seule) ; provenance et règles dans
