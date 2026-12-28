@@ -59,3 +59,10 @@ Version finale : `draft_job_id` = le brouillon validé, `resolution: 1080p`.
    inclus dans Expo Go). Un toucher la passe. Avec « Réduire les animations », on montre directement l'image
    d'arrivée. Si la vidéo ne se charge pas, l'animation dessinée actuelle reste en secours.
 4. Le fond de l'écran de démarrage natif passe en crème (`#FFF3E7`) pour que le passage vers la vidéo ne se voie pas.
+
+## Le même film en image animée (site)
+
+L'iPhone en économie d'énergie refuse la vidéo : `LaunchVideo.web.tsx` montre alors `assets/videos/ouverture.webp`. À refaire à CHAQUE
+changement de `ouverture.mp4`, sinon une ancienne ouverture réapparaît :
+
+`ffmpeg -y -i assets/videos/ouverture.mp4 -vf "fps=25" -c:v libwebp_anim -quality 62 -compression_level 6 -loop 1 assets/videos/ouverture.webp`

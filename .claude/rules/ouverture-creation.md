@@ -20,6 +20,7 @@ paths:
 # Ouverture, carrousel de pochettes, accueil, création d'un voyage, aller simple, road trip
 
   Écran de démarrage de l'app (`expo-splash-screen` dans `app.json`) : fond crème `#FEF3E7`, comme la vidéo et comme l'icône (le nom écrit, rien d'autre : `docs/logo/`).
+  Sur le site, si l'iPhone refuse la vidéo (économie d'énergie) : le MÊME film en image animée (`ouverture.webp`, à refaire avec la vidéo), jamais l'ancienne animation dessinée.
   Sur le site, c'est `LaunchVideo.web.tsx` : la balise vidéo du navigateur, muette dès sa création (Safari sur iPhone ne lance rien sinon).
   Ouverture (24/12, rythme refait le 27/12) : VIDÉO de 3 s (`LaunchVideo`, `assets/videos/ouverture.mp4`, dessin animé fait par IA depuis l'illustration
   d'accueil, consignes dans `docs/kling-ouverture/` ; pauses, charge et propulsion de la valise montées par `rythme.py`), muette, un toucher la passe ; « Réduire les animations », vidéo qui ne démarre pas en 3 s

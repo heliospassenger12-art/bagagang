@@ -56,7 +56,7 @@ const assets = files('assets').filter((path) => /\.(ttf|otf|woff2?|webp|png|jpe?
 const tops = new Set(readdirSync(new URL('../src/data/catalog/tops/rows', import.meta.url)).map((name) => name.replace(/\.ts$/, '')));
 const isTop = (path) => tops.has(path.split('/').at(-1).replace(/-[0-9a-f]{32}\.js$/, ''));
 const core = [...inPage, ...assets.filter((path) => /\/(Ionicons|Fredoka_700Bold)\./.test(path))];
-const list = { base: script[1], core, more: code.filter((path) => !inPage.includes(path) && !isTop(path)), assets: [...assets, ...code.filter(isTop)] };
+const list = { base: script[1], core, more: [...code.filter((path) => !inPage.includes(path) && !isTop(path)), ...assets.filter((path) => path.includes('/videos/ouverture.'))], assets: [...assets, ...code.filter(isTop)] };
 if (inPage.length < 4 || core.length < inPage.length + 2) {
   console.error('web-app : fichiers de base introuvables');
   process.exit(1);
