@@ -160,5 +160,29 @@
   "Stade Georges-Pompidou",
   44.94561,
   4.91927
+ ],
+ "rugby:Dax": [
+  "Q3495757",
+  "Stade Maurice-Boyau",
+  43.71221,
+  -1.04575
+ ],
+ "rugby:Nevers": [
+  "",
+  "Stade du Pré Fleuri",
+  46.97559,
+  3.16022
+ ],
+ "rugby:Nice": [
+  "",
+  "Stade Marcel-Volot",
+  43.69028,
+  7.19222
+ ],
+ "en:Murrayfield Stadium": [
+  "Q1024926",
+  "Murrayfield Stadium",
+  55.94223,
+  -3.24092
  ]
 }

@@ -20,7 +20,9 @@ championnats de France de basket, hand, volley et hockey, et le cyclisme sur rou
 
 Lire une page de plus : une ligne dans `pages.json` (`{S}` = saison 2026–27, `{Y}` = année). `fiches` : une fiche par match ; `journees` : rugby
 français ; `volley` : coupes d'Europe ; `tableau` : une ligne par épreuve (`lieu`, `titre` = débuts d'en-tête de colonne). Une page absente est
-ignorée. Les points sont gardés dans `public/matchs/lieux.json`. Stades du rugby français : `rugby.json`, d'après `docs/stades/stades.json`.
+ignorée. Les points sont gardés dans `public/matchs/lieux.json`. Stades du rugby français : `rugby.json`, d'après `docs/stades/stades.json`
+(Nice et Nevers : point de Wikipédia) ; un promu y est à ajouter chaque été, sinon ses matchs à domicile manquent. `match` = deux colonnes d'équipes.
+Un match étalé sur deux jours possibles est gardé et affiché « sam. 23 ou dim. 24 janv. » (demande du propriétaire : mieux vaut les dates possibles que rien).
 
 Écartés le 28/12/2026 : Flashscore (réutilisation interdite, aucun accès public), fixturedownload.com (usage personnel seulement),
 jolpica-f1 (non commercial), Wikidata pour les tournois (dates trop vagues, lieux parfois faux).

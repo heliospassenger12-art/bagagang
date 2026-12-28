@@ -1,6 +1,10 @@
 [
 {"lang": "fr", "page": "Championnat de France de rugby à XV {S}", "forme": "journees", "sport": "rugby", "nom": "Top 14"},
 {"lang": "fr", "page": "Championnat de France de rugby à XV de 2e division {S}", "forme": "journees", "sport": "rugby", "nom": "Pro D2"},
+{"lang": "en", "page": "{S} Premiership Women's Rugby", "forme": "fiches", "sport": "rugby", "nom": "Premiership féminin"},
+{"lang": "en", "page": "{Y} Six Nations Under 20s Championship", "forme": "fiches", "sport": "rugby", "nom": "Six Nations U20"},
+{"lang": "en", "page": "List of {Y} Super Rugby Pacific matches", "forme": "fiches", "sport": "rugby", "nom": "Super Rugby"},
+{"lang": "en", "page": "{Y} Super League season results", "forme": "tableau", "sport": "rugby", "nom": "Super League (rugby à XIII)", "heure": "londres", "match": ["home", "away"], "lieu": ["venue"]},
 {"lang": "en", "page": "{Y} Six Nations Championship", "forme": "fiches", "sport": "rugby", "nom": "Tournoi des Six Nations"},
 {"lang": "en", "page": "{Y} Women's Six Nations Championship", "forme": "fiches", "sport": "rugby", "nom": "Six Nations féminin"},
 {"lang": "en", "page": "{S} European Rugby Champions Cup pool stage", "forme": "fiches", "sport": "rugby", "nom": "Champions Cup"},

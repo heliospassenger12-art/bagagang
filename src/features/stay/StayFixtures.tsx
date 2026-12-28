@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { KIND_ART } from '@/data/kindArt';
 import { webSearchUrl } from '@/data/transport/build';
-import { formatDayShort, todayISO } from '@/domain/dates';
+import { diffDays, formatDayShort, todayISO } from '@/domain/dates';
 import { fixturesDuring, type Fixture, type NearFixture } from '@/domain/fixtures';
 import { formatDistance, type GeoPoint } from '@/domain/itinerary';
 import type { SpectatorSport } from '@/domain/sports';
@@ -59,7 +59,7 @@ export function StayFixtures({ center, start, end, timezone }: { center: GeoPoin
         {shown.map((match, index) => {
           const day = formatDayShort(match.day);
           const when = match.end
-            ? t('stay.matches.range', { first: day, last: formatDayShort(match.end) })
+            ? t(!match.sure && diffDays(match.day, match.end) === 1 ? 'stay.matches.either' : 'stay.matches.range', { first: day, last: formatDayShort(match.end) })
             : match.sure ? [day, match.time].filter(Boolean).join(' · ') : t('stay.matches.unsure', { day });
           const where = [match.league, formatDistance(match.distanceMeters), match.venue].filter(Boolean).join(' · ');
           return (

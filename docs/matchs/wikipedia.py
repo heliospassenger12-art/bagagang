@@ -59,10 +59,12 @@ def learn(lang, titles, known):
     missing = sorted({t for t in titles if f'{lang}:{t}' not in known and len(t) < 200})
     for n in range(0, len(missing), 50):
         batch = missing[n:n + 50]
-        found = ask(lang, action='query', titles='|'.join(batch), prop='coordinates|langlinks', colimit='max', coprop='type', lllang='fr', lllimit='max')
+        found = ask(lang, action='query', titles='|'.join(batch), prop='coordinates|langlinks', colimit='max', coprop='type', coprimary='all', lllang='fr', lllimit='max')
         real = back(found); page = {p['title']: p for p in found['pages']}
         for t in batch:
-            p = page.get(real(t), {}); c = (p.get('coordinates') or [None])[0]
+            p = page.get(real(t), {}); all_points = p.get('coordinates') or []
+            # Le point principal de l'article ; à défaut, son seul point.
+            c = next((x for x in all_points if x.get('primary')), all_points[0] if len(all_points) == 1 else None)
             if c and c.get('type') == 'country': c = None  # un pays n'est pas un lieu
             name = (p.get('langlinks') or [{}])[0].get('title') or (real(t) if lang == 'fr' else '')
             known[f'{lang}:{t}'] = [round(c['lat'], 4) if c else None, round(c['lon'], 4) if c else None, name]
@@ -96,7 +98,7 @@ def days(value, season, month=None):
     start = re.search(r'(?i)start date\s*\|\s*(\d{4})\s*\|\s*(\d+)\s*\|\s*(\d+)', value)
     try:
         if start: d = date(*map(int, start.groups())); return d, d
-        text = re.sub(r'(\d)(?:er|st|nd|rd|th)\b', r'\1', flat(value))
+        text = re.sub(r'(\d)(?:er|st|nd|rd|th)\b', r'\1', re.sub(r'\b\d{1,2}:\d\d\b', ' ', flat(value)))
         text = re.sub(rf'(?i)\b{MONTH} (\d{{1,2}})\b(?! ?\d)', r'\2 \1', text)
         found = [(int(d), MONTHS[m.lower()] if m else None, int(y) if y else None) for d, m, y in re.findall(rf'(?i)(?<!\d)(\d{{1,2}})(?!\d)(?:\s*{MONTH})?(?:,?\s*(20\d\d))?', text)]
         if not found or not (found[-1][1] or month): return None
@@ -155,6 +157,8 @@ def table(text):
                     if down > 1: open_cells[at] = (body, down - 1)
                     at += 1
             if not heads and sum(c[0] for c in cells) >= 2 and len({c[1] for c in cells}) > 1: heads = [flat(line[k]).lower() for k in sorted(line)]
+            # En-tête sur deux lignes (« Match information » puis « Date », « Venue »…) : la seconde précise la première.
+            elif heads and all(c[0] for c in cells) and len(cells) >= 3 and len(line) == len(heads): heads = [flat(line[k]).lower() for k in sorted(line)]
             elif heads: yield heads, line
 
 
@@ -190,6 +194,10 @@ def read(sources, known, clubs, row):
                     cells = [flat(c).strip('| ') for c in line[line.find('||'):].split('||')]
                     names = [c for c in cells if re.search(r'[A-Za-zÀ-ÿ]{3}', c)]
                     if len(names) == 2: found.append((s, *when, '', f'{names[0]} – {names[1]}', names[0], False))
+            # Demi-finales et finale : le stade est connu avant les équipes.
+            for name, rest in re.findall(r'\n\|\s*((?:Demi-f|F)inales?)\s*\|\|([^\n]*)', text):
+                when = days(re.split(r',? au ', rest)[0], season)
+                if when and LINK.search(rest): found.append(({**s, 'forme': 'fiches'}, *when, '', name, LINK.search(rest)[0], when[0] == when[1]))
         elif s['forme'] == 'volley':
             for d, one, two in re.findall(r'(?i)\{\{volley résultat 2?\s*\|[^|]*\|?(\d\d\.\d\d\.20\d\d)\]*\s*\|\s*(\[\[[^\]]*\]\])\s*-\s*(\[\[[^\]]*\]\])\s*\|-', text):
                 day = date(*map(int, reversed(d.split('.'))))
@@ -206,10 +214,16 @@ def read(sources, known, clubs, row):
                     finish = days(cell(['finish date']), season, month)
                     if finish and finish[1] >= when[0]: when = (when[0], finish[1])
                     place, event = cell(s['lieu']), cell(s.get('titre', [])) if s.get('titre') else ''
+                    clock = ''
+                    if s.get('match'):  # une ligne par match : deux colonnes d'équipes, l'heure avec la date
+                        one, two = (flat(cell([k])) for k in s['match'])
+                        if not one or not two: continue
+                        event = f'{one} – {two}'
+                        clock = next(iter(re.findall(r'\b([01]\d:[0-5]\d|2[0-3]:[0-5]\d)\b', flat(cell(['date'])))), '')
                     event = re.sub(r'(?i)<br ?/?>', '\n', event)
                     if s.get('coupe') and '\n' in event.strip(): event, place = event.strip().split('\n', 1)
                     sport = s['sport'] if s['sport'] else SPORT_NAMES.get(flat(cell(['sport'])).lower())
-                    if sport: found.append(({**s, 'sport': sport}, *when, '', event, place, not s.get('semaine')))
+                    if sport: found.append(({**s, 'sport': sport}, *when, clock, event, place, not s.get('semaine')))
     halls(sorted({f[5] for f in found if f[0]['forme'] == 'volley' and f[2] >= today and f[5].strip()}), known)
     links = lambda cell: [m[1].strip().replace('_', ' ') for m in LINK.finditer(cell) if ':' not in m[1]]
     for lang in ('en', 'fr'):
@@ -226,7 +240,7 @@ def read(sources, known, clubs, row):
             lat, lon, venue = known.get(f'salle:{place}') or [None, None, '']
             if lat is None: continue
         else:
-            points = [(t, known.get(f"{s['lang']}:{t}") or [None, None, '']) for t in links(place) or ([flat(place)] if s.get('texte') else [])]
+            points = [(t, (clubs.get(f"{s['lang']}:{t}") or [])[2:4] + [t] if clubs.get(f"{s['lang']}:{t}") else known.get(f"{s['lang']}:{t}") or [None, None, '']) for t in links(place) or ([flat(place)] if s.get('texte') else [])]
             points = [(t, p) for t, p in points if p[0] is not None]
             # Plusieurs villes dans une même cellule : on ne sait pas quel jour est où.
             if not points or (s['forme'] == 'tableau' and max(abs(p[0] - points[0][1][0]) + abs(p[1] - points[0][1][1]) for _, p in points) > 1): continue
@@ -236,8 +250,11 @@ def read(sources, known, clubs, row):
             article = links(title)[:1]
             french = (known.get(f"{s['lang']}:{article[0]}") or [0, 0, ''])[2] if article else ''
             title = re.sub(r'^20\d\d(?:[–-]\d+)? | (?:20\d\d-)?20\d\d$| \([^)]*\)$', '', french or flat(title)) or s['nom']
+            if title.isdigit(): title = s['nom']  # un numéro de manche n'est pas un nom
         # Heure de Paris sur toute la page : ailleurs, on ne l'écrit pas.
         if s.get('heure') == 'paris' and not -6 < lon < 22.7: clock = ''
+        # Page anglaise : on ne sait pas si l'heure d'un match en France est celle de Londres ou de Paris.
+        if s.get('heure') == 'londres' and lat < 49.8: clock = ''
         kept.append((s, row('wiki', first.isoformat(), clock, s['sport'], s['nom'], title, venue, lat, lon, sure), last.isoformat()))
     # Épreuves de jours qui se suivent au même endroit : une seule ligne.
     kept.sort(key=lambda k: (k[0]['nom'], k[1][5], k[1][4], k[1][0]))
