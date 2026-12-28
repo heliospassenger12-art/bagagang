@@ -17,8 +17,8 @@ const GAP_SHARE = 0.1;
 /** On garde les virages que l'on voit de loin. */
 const TOLERANCE_KM = 0.06;
 const MOST_POINTS = 900;
-/** Brest → Nice en demande dix fois moins ; au-delà, la réponse est tordue, et le tri occuperait le téléphone une minute. */
-const MOST_STEPS = 8_000_000;
+/** Brest → Nice en demande moins de la moitié ; au-delà, la réponse est tordue, et le tri occuperait le téléphone une minute. */
+const MOST_STEPS = 2_000_000;
 
 const km = (a: PathPoint, b: PathPoint) => kmBetween({ longitude: a[0], latitude: a[1] }, { longitude: b[0], latitude: b[1] });
 
