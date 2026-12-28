@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import { t } from '@/i18n';
-import { Card, EmptyState, Icon, ListRow, ScreenHeader, useTheme } from '@/ui';
+import { Card, EmptyState, Icon, ListRow, memoryColors, StickerTop, useTheme } from '@/ui';
 
 import { TripsBoard } from './TripsBoard';
 import { useMyTrips } from './useMyTrips';
@@ -17,8 +17,13 @@ export function PastTripsScreen() {
       when="past"
       mine={mine}
       testID="past-trips"
-      header={<ScreenHeader title={t('onboarding.ways.past.title')} back />}
-      top={none ? <EmptyState icon="images-outline" title={t('home.noPast')} message={t('home.noPastHint')} testID="past-empty" /> : <View style={{ height: spacing.sm }} />}
+      edges={['bottom']}
+      top={
+        <>
+          <StickerTop title={t('onboarding.ways.past.title')} colors={memoryColors.past} sticker="worldGlobe" />
+          {none ? <EmptyState sticker="trunk" title={t('home.noPast')} message={t('home.noPastHint')} style={{ paddingTop: spacing.xxl }} testID="past-empty" /> : <View style={{ height: spacing.lg }} />}
+        </>
+      }
       bottom={
         none ? null : (
           <Card padding="none" style={{ marginHorizontal: spacing.lg }}>

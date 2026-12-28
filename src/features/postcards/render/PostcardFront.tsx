@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react';
-import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type ImageSourcePropType, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { layoutGeometry } from '@/domain/postcardLayouts';
@@ -27,6 +27,8 @@ export interface PostcardFrontProps {
   mode?: PostcardRenderMode;
   /** Coins arrondis de la carte (défaut : oui, sauf en mode `final`). */
   rounded?: boolean;
+  /** Dessins d'exemple pour les emplacements encore vides (choix d'un modèle). */
+  samples?: readonly ImageSourcePropType[];
   /** Filtres approchés par un voile de couleur : plus léger, pour les petites vignettes. */
   fast?: boolean;
   /** Emplacement en cours de recadrage au doigt : son filtre est approché le temps du geste. */
@@ -60,6 +62,7 @@ export const PostcardFront = memo(function PostcardFront({
   width,
   mode = 'preview',
   rounded,
+  samples,
   fast = false,
   fastSlot = null,
   selectedLayerId = null,
@@ -134,6 +137,7 @@ export const PostcardFront = memo(function PostcardFront({
           frameColor={front.frameColor}
           card={card}
           mode={mode}
+          sample={samples?.length ? samples[index % samples.length] : undefined}
           fast={fast || fastSlot === index}
           selected={mode === 'edit' && selectedSlot === index}
           selectionColor={selection}

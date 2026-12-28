@@ -7,10 +7,9 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { canViewMedia } from '@/domain/permissions';
 import type { Album, MediaItem } from '@/domain/types';
 import { memoriesPath } from '@/features/memories/memoriesPaths';
-import { goBackOr } from '@/features/planning/planDisplay';
-import { CurrentUserChip, MemoriesSwitch, TripUnavailable } from '@/features/trip';
+import { MemoriesTop, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { EmptyState, Fab, FAB_CLEARANCE, IconButton, Screen, ScreenHeader, useTheme } from '@/ui';
+import { EmptyState, Fab, FAB_CLEARANCE, RoundIcon, Screen, useTheme } from '@/ui';
 
 import { AlbumCard } from './AlbumCard';
 import { groupByAlbum } from './albumModel';
@@ -51,24 +50,7 @@ function AlbumsContent({ ctx }: { ctx: TripContext }) {
     <Screen
       // Sans marge latérale ici : c'est la grille qui la porte, pour ne pas couper l'ombre des cartes.
       padded={false}
-      header={
-        <ScreenHeader
-          title={t('trip.sections.memoriesTitle')}
-          subtitle={trip.name}
-          back={() => goBackOr(`/trip/${tripId}`)}
-          right={
-            <>
-              <IconButton
-                icon="heart-outline"
-                onPress={() => router.push(memoriesPath({ tripId }))}
-                accessibilityLabel={t('trip.sections.memoriesLabel')}
-                testID="albums-memories"
-              />
-              <CurrentUserChip />
-            </>
-          }
-        />
-      }
+      edges={['bottom']}
       // Page vide : son bouton au centre suffit.
       floating={albums.length > 0 ? (
         <Fab
@@ -80,14 +62,21 @@ function AlbumsContent({ ctx }: { ctx: TripContext }) {
         />
       ) : null}
       testID="albums-screen">
-      <MemoriesSwitch tripId={tripId} value="memories" />
       <FlatList
         data={albums}
         keyExtractor={(album) => album.id}
         numColumns={2}
-        renderItem={({ item }) => (
+        ListHeaderComponent={
+          <MemoriesTop
+            trip={trip}
+            value="memories"
+            right={<RoundIcon icon="heart" tone="accent" onPress={() => router.push(memoriesPath({ tripId }))} accessibilityLabel={t('trip.sections.memoriesLabel')} testID="albums-memories" />}
+          />
+        }
+        renderItem={({ item, index }) => (
           <AlbumCard
             album={item}
+            index={index}
             media={mediaByAlbum[item.id] ?? NO_MEDIA}
             owner={usersById[item.ownerId]}
             mine={item.ownerId === me.id}
@@ -95,11 +84,11 @@ function AlbumsContent({ ctx }: { ctx: TripContext }) {
             onPress={() => openAlbum(item)}
           />
         )}
-        columnWrapperStyle={{ gap: spacing.md }}
+        columnWrapperStyle={[styles.row, { gap: spacing.md, paddingHorizontal: spacing.lg, maxWidth: MAX_GRID_WIDTH }]}
         ListEmptyComponent={
           <View style={styles.empty}>
             <EmptyState
-              icon="images-outline"
+              sticker="snapshots"
               title={t('albums.empty.title')}
               message={t('albums.empty.message')}
               actionLabel={t('albums.empty.action')}
@@ -110,23 +99,14 @@ function AlbumsContent({ ctx }: { ctx: TripContext }) {
         }
         showsVerticalScrollIndicator={false}
         // Place pour le bouton « Nouvel album » : la dernière rangée ne reste pas cachée dessous.
-        contentContainerStyle={[
-          styles.content,
-          {
-            width: '100%',
-            maxWidth: MAX_GRID_WIDTH,
-            paddingHorizontal: spacing.lg,
-            paddingTop: spacing.sm,
-            paddingBottom: FAB_CLEARANCE,
-            gap: spacing.md,
-          },
-        ]}
+        contentContainerStyle={[styles.content, { paddingBottom: FAB_CLEARANCE, gap: spacing.lg }]}
       />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, alignSelf: 'center' },
+  content: { flexGrow: 1 },
+  row: { width: '100%', alignSelf: 'center' },
   empty: { flex: 1, justifyContent: 'center' },
 });

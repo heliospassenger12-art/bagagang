@@ -175,6 +175,7 @@ export const PATTERN_DEFAULTS: Record<PostcardPatternId, { color: string; ground
   confetti: { color: '#E0457B', ground: '#FFF7E8' },
   stars: { color: '#F6E7B4', ground: '#1D2A5B' },
   zigzag: { color: '#6B5BD2', ground: '#EDE7FF' },
+  rays: { color: '#FFD27A', ground: '#FFB52E' },
 };
 
 // ---------------------------------------------------------------------------
@@ -221,9 +222,9 @@ export const BACK_PAPER_STYLES: Record<PostcardBackPaperId, BackPaperStyle> = {
 
 /** Matières dessinées par le rendu (indépendantes du thème de l'app). */
 export const CARD_MATERIALS = {
-  /** Fond d'un emplacement encore sans photo. */
-  emptySlot: '#D9DEE2',
-  emptySlotMark: '#9AA5AD',
+  /** Fonds d'un emplacement encore sans photo : chacun prend le suivant, deux voisins diffèrent. */
+  emptySlots: ['#FFD27A', '#8FD3D0', '#FFAD98', '#C3B1F0', '#B4DE9B', '#A6D0F5'],
+  emptySlotMark: '#FFFFFF',
   /** Bande de pellicule et ses perforations. */
   film: '#15171A',
   filmHole: '#F4F1E8',

@@ -503,7 +503,7 @@ describe('autocollants, timbres et émojis', () => {
   it('propose au moins 16 autocollants dessinés et 8 timbres', () => {
     expect(POSTCARD_STICKER_IDS.length).toBeGreaterThanOrEqual(16);
     expect(POSTCARD_STAMP_IDS.length).toBeGreaterThanOrEqual(8);
-    expect(POSTCARD_FONT_IDS).toHaveLength(8);
+    expect(POSTCARD_FONT_IDS).toHaveLength(9);
     expect(POSTCARD_FRAME_IDS.length).toBeGreaterThanOrEqual(8);
     for (const id of POSTCARD_STICKER_IDS) {
       const meta = STICKER_META[id];

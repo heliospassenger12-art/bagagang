@@ -6,6 +6,7 @@
  */
 import { ART_COLORS } from '@/domain/postcardPalette';
 import { circlePath, roundRectPath, starPath } from '@/domain/postcardShapes';
+import type { PictureStickerId } from '@/domain/postcardPictures';
 import type { PostcardStampId, PostcardStickerId } from '@/domain/postcards';
 
 export type ArtShade = 'main' | 'dark' | 'light' | 'white' | 'ink';
@@ -47,7 +48,7 @@ function sunRays(): string {
 
 const HEART = 'M50 88 C20 66 8 48 8 32 C8 18 19 8 31 8 C39 8 46 12 50 20 C54 12 61 8 69 8 C81 8 92 18 92 32 C92 48 80 66 50 88 Z';
 
-export const STICKER_ART: Record<PostcardStickerId, ArtSpec> = {
+export const STICKER_ART: Record<Exclude<PostcardStickerId, PictureStickerId>, ArtSpec> = {
   plane: {
     box: [100, 100],
     halo: true,

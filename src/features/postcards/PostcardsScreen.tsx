@@ -7,11 +7,10 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { canView } from '@/domain/permissions';
 import type { ID, Postcard } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
-import { goBackOr } from '@/features/planning/planDisplay';
-import { CurrentUserChip, MemoriesSwitch, TripUnavailable } from '@/features/trip';
+import { MemoriesTop, TripUnavailable } from '@/features/trip';
 import { t, type TKey } from '@/i18n';
 import { deletePostcard, duplicatePostcard } from '@/services/postcards';
-import { ActionSheet, CategoryTiles, EmptyState, Fab, Icon, Screen, ScreenHeader, Text, confirm, useTheme, useToast, type IconName, type Tone } from '@/ui';
+import { ActionSheet, CategoryTiles, EmptyState, Fab, Icon, roundColor, Screen, Text, confirm, useTheme, useToast, type IconName, type Tone } from '@/ui';
 
 import { editPostcardPath, newPostcardPath, postcardPath } from './postcardContext';
 import { PostcardTile } from './PostcardTile';
@@ -111,25 +110,19 @@ function PostcardsContent({ ctx }: { ctx: TripContext }) {
   return (
     <Screen
       padded={false}
-      header={
-        <ScreenHeader
-          title={t('trip.sections.memoriesTitle')}
-          subtitle={trip.name}
-          back={() => goBackOr(`/trip/${tripId}`)}
-          right={<CurrentUserChip />}
-        />
-      }
+      edges={['bottom']}
       floating={<Fab icon="add" label={t('postcards.list.add')} onPress={openNew} accessibilityLabel={t('postcards.list.add')} testID="postcards-add" />}
       testID="postcards-screen">
-      <MemoriesSwitch tripId={tripId} value="postcards" />
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={[styles.content, { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: 112, gap: spacing.md }]}>
+        contentContainerStyle={[styles.content, { paddingBottom: 112 }]}>
+        <MemoriesTop trip={trip} value="postcards" />
+        <View style={[styles.content, { paddingHorizontal: spacing.lg, paddingTop: spacing.lg, gap: spacing.md }]}>
         {visible.length === 0 ? (
           // Aucune carte : on donne envie d'en faire une, en disant ce qu'on pourra en faire.
           <View style={[styles.empty, { gap: spacing.lg }]}>
             <EmptyState
-              icon="mail-outline"
+              sticker="mailer"
               title={t('postcards.list.emptyTitle')}
               message={t('postcards.list.emptyMessage')}
               actionLabel={t('postcards.list.add')}
@@ -142,9 +135,11 @@ function PostcardsContent({ ctx }: { ctx: TripContext }) {
               <Text variant="subhead" weight="semibold">
                 {t('postcards.list.emptyHint')}
               </Text>
-              {STEPS.map((step) => (
+              {STEPS.map((step, index) => (
                 <View key={step.label} style={[styles.step, { gap: spacing.md }]}>
-                  <Icon name={step.icon} size={22} tone="primary" />
+                  <View style={[styles.bubble, { backgroundColor: roundColor(index).fill, borderRadius: radius.md }]}>
+                    <Icon name={step.icon} size={18} color={roundColor(index).ink} />
+                  </View>
                   <Text variant="subhead" tone="secondary" style={styles.grow}>
                     {t(step.label)}
                   </Text>
@@ -167,10 +162,11 @@ function PostcardsContent({ ctx }: { ctx: TripContext }) {
 
             <View style={[styles.grid, { gap }]} onLayout={(event) => setGridWidth(event.nativeEvent.layout.width)} testID="postcards-grid">
               {tileWidth > 0
-                ? shown.map((postcard) => (
+                ? shown.map((postcard, index) => (
                     <PostcardTile
                       key={postcard.id}
                       postcard={postcard}
+                      index={index}
                       me={me}
                       members={members}
                       owner={postcard.ownerId === me.id ? undefined : usersById[postcard.ownerId]}
@@ -194,6 +190,7 @@ function PostcardsContent({ ctx }: { ctx: TripContext }) {
             ) : null}
           </>
         )}
+        </View>
       </ScrollView>
 
       <ActionSheet
@@ -219,6 +216,7 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1 },
   empty: { flex: 1, justifyContent: 'center' },
   step: { flexDirection: 'row', alignItems: 'center' },
+  bubble: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
   grow: { flex: 1 },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
 });

@@ -13,11 +13,12 @@ import {
   tripMemoryCounts,
   type MemoryFilter,
 } from '@/domain/memories';
+import type { PictureStickerId } from '@/domain/postcardPictures';
 import type { Album, ID, User } from '@/domain/types';
 import { firstParam } from '@/features/albums/albumModel';
 import { CurrentUserChip } from '@/features/trip';
 import { t, tn, type TKey } from '@/i18n';
-import { Button, EmptyState, Screen, ScreenHeader, Text, useTheme, type IconName } from '@/ui';
+import { Button, EmptyState, memoryColors, Screen, ScreenHeader, StickerTop, useTheme } from '@/ui';
 
 import { memoriesPath, tripOfflinePath, tripPath } from './memoriesPaths';
 import { countsLine } from './memoriesText';
@@ -88,15 +89,24 @@ function FoldersContent({ me }: { me: User }) {
   const groups = useMemories(me.id);
   const counts = useMemo(() => countMemories(groups), [groups]);
   const contentWidth = useContentWidth();
-  const header = useHeader(me, t('memories.title'));
+  const top = (
+    <StickerTop
+      title={t('memories.summary.intro')}
+      subtitle={groups.length > 0 ? `${tn('memories.counts.trips', groups.length)} · ${counts.all > 0 ? countsLine(counts) : t('memories.counts.none')}` : undefined}
+      colors={memoryColors.all}
+      sticker="scrapbook"
+      right={<CurrentUserChip onPhoto ringColor="#FFFFFF" />}
+    />
+  );
 
   // --- Aucun voyage : rien à garder pour l'instant -------------------------------------------
   if (groups.length === 0) {
     return (
-      <Screen header={header} scroll testID="memories">
+      <Screen padded={false} edges={['bottom']} scroll testID="memories">
+        {top}
         <View style={styles.center}>
           <EmptyState
-            icon="heart-outline"
+            sticker="trunk"
             title={t('memories.empty.noTripTitle')}
             message={t('memories.empty.noTripMessage')}
             actionLabel={t('memories.empty.createTrip')}
@@ -109,46 +119,31 @@ function FoldersContent({ me }: { me: User }) {
   }
 
   const folderWidth = Math.max(0, Math.floor((contentWidth - spacing.md * (COLUMNS - 1)) / COLUMNS));
-  const summary = `${tn('memories.counts.trips', groups.length)} · ${counts.all > 0 ? countsLine(counts) : t('memories.counts.none')}`;
   const target = suggestedTrip(groups.map((group) => group.trip));
 
   return (
     <Screen
-      header={header}
       padded={false}
       // Le bas de la liste passe sous la barre de l'iPhone : c'est la marge de fin de liste qui la dégage.
-      edges={['top']}
+      edges={[]}
       testID="memories">
       <FlatList
         data={groups}
         keyExtractor={(group) => group.trip.id}
         numColumns={COLUMNS}
         showsVerticalScrollIndicator={false}
-        columnWrapperStyle={{ gap: spacing.md }}
+        columnWrapperStyle={[styles.content, { maxWidth: MAX_WIDTH, gap: spacing.md, paddingHorizontal: spacing.lg }]}
         ItemSeparatorComponent={() => <View style={{ height: spacing.xl }} />}
-        ListHeaderComponent={
-          <View style={{ gap: spacing.md, paddingBottom: spacing.lg }}>
-            <View style={{ gap: spacing.xs }}>
-              <Text variant="callout" tone="secondary">
-                {t('memories.summary.intro')}
-              </Text>
-              <Text variant="footnote" weight="semibold" tone="secondary" testID="memories-summary">
-                {summary}
-              </Text>
-            </View>
-          </View>
-        }
+        ListHeaderComponent={top}
+        ListHeaderComponentStyle={{ marginBottom: spacing.lg }}
         ListFooterComponent={
-          <View style={{ paddingTop: spacing.xxl, gap: spacing.lg }}>
+          <View style={{ paddingTop: spacing.xxl, paddingHorizontal: spacing.lg, gap: spacing.lg }}>
             {/* Aucun souvenir nulle part : on montre de quoi en créer, dans le voyage le plus utile. */}
             {counts.all === 0 && target ? <MemoryShortcuts trip={target} filter="all" /> : null}
             <MemoriesNote />
           </View>
         }
-        contentContainerStyle={[
-          styles.content,
-          { maxWidth: MAX_WIDTH, paddingHorizontal: spacing.lg, paddingTop: spacing.xs, paddingBottom: spacing.xxl * 2 },
-        ]}
+        contentContainerStyle={{ paddingBottom: spacing.xxl * 2 }}
         renderItem={({ item }) => (
           <TripFolder
             trip={item.trip}
@@ -170,11 +165,11 @@ function FoldersContent({ me }: { me: User }) {
 // ---------------------------------------------------------------------------
 
 /** Titre, message et icône de l'état vide de chaque filtre. */
-const EMPTY: Record<Exclude<MemoryFilter, 'all'>, { icon: IconName; title: TKey; message: TKey }> = {
-  postcards: { icon: 'mail-outline', title: 'memories.empty.postcardsTitle', message: 'memories.empty.postcardsMessage' },
-  videos: { icon: 'videocam-outline', title: 'memories.empty.videosTitle', message: 'memories.empty.videosMessage' },
-  albums: { icon: 'images-outline', title: 'memories.empty.albumsTitle', message: 'memories.empty.albumsMessage' },
-  favorites: { icon: 'heart-outline', title: 'memories.empty.favoritesTitle', message: 'memories.empty.favoritesMessage' },
+const EMPTY: Record<Exclude<MemoryFilter, 'all'>, { sticker: PictureStickerId; title: TKey; message: TKey }> = {
+  postcards: { sticker: 'mailer', title: 'memories.empty.postcardsTitle', message: 'memories.empty.postcardsMessage' },
+  videos: { sticker: 'clapper', title: 'memories.empty.videosTitle', message: 'memories.empty.videosMessage' },
+  albums: { sticker: 'instant', title: 'memories.empty.albumsTitle', message: 'memories.empty.albumsMessage' },
+  favorites: { sticker: 'selfie', title: 'memories.empty.favoritesTitle', message: 'memories.empty.favoritesMessage' },
 };
 
 interface TripFolderContentProps {
@@ -239,9 +234,9 @@ function TripFolderContent({ me, tripId, initialFilter }: TripFolderContentProps
     empty = (
       <View style={{ gap: spacing.lg }}>
         {!hasMemories || filter === 'all' ? (
-          <EmptyState icon="heart-outline" title={t('memories.empty.titleInTrip')} message={message} testID="memories-empty" />
+          <EmptyState sticker="scrapbook" title={t('memories.empty.titleInTrip')} message={message} testID="memories-empty" />
         ) : (
-          <EmptyState icon={EMPTY[filter].icon} title={t(EMPTY[filter].title)} message={t(EMPTY[filter].message)} testID={`memories-empty-${filter}`} />
+          <EmptyState sticker={EMPTY[filter].sticker} title={t(EMPTY[filter].title)} message={t(EMPTY[filter].message)} testID={`memories-empty-${filter}`} />
         )}
         {/* D'abord de quoi créer ce souvenir ; « tout afficher » n'est qu'une sortie de secours. */}
         <MemoryShortcuts trip={trip} filter={hasMemories ? filter : 'all'} />

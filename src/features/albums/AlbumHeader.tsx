@@ -49,7 +49,7 @@ export function AlbumHeader({
   const sortLabel = sort === 'newest' ? t('albums.detail.sortNewest') : t('albums.detail.sortOldest');
 
   return (
-    <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg, paddingTop: spacing.xs, paddingBottom: spacing.md }}>
+    <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.md }}>
       {/* Privé / partagé toujours visible ; seul le propriétaire peut le modifier en touchant le badge. */}
       <View style={[styles.meta, { gap: spacing.sm }]}>
         <VisibilityControl

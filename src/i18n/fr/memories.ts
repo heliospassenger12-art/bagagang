@@ -20,7 +20,7 @@ export const memories = {
     none: 'Aucun souvenir pour l’instant',
   },
   summary: {
-    intro: 'Tout ce que vous gardez dans BagaGang, voyage après voyage.',
+    intro: 'Tous nos souvenirs',
   },
   folder: {
     empty: 'Rien pour l’instant',

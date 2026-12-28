@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { addStickerLayer, updateLayer } from '@/domain/postcardEdit';
+import { isPictureSticker } from '@/domain/postcardPictures';
 import { STICKER_META } from '@/domain/postcardStickers';
 import { POSTCARD_LIMITS, POSTCARD_STICKER_IDS, type PostcardStickerLayer } from '@/domain/postcards';
 import { t } from '@/i18n';
@@ -70,14 +71,14 @@ export function StickersPanel({ editor }: PanelProps) {
                       // Les autocollants à texte arrivent déjà remplis avec le voyage.
                       text: meta.hasText ? (ctx.destination || name).slice(0, POSTCARD_LIMITS.shortTextLength) : '',
                       subtext: meta.hasSubtext ? ctx.dayLabel : '',
-                      size: meta.aspect > 2 ? 0.5 : 0.24,
+                      size: isPictureSticker(art) ? 0.42 : meta.aspect > 2 ? 0.5 : 0.24,
                     })
                   }
                   accessibilityLabel={t('postcards.editor.stickers.add', { name })}
                   labelWidth={64}
                   testID={`postcard-sticker-${art}`}>
-                  <View style={styles.art}>
-                    <StickerArt art={art} color={meta.defaultColor} width={meta.aspect > 1 ? 52 : 40} />
+                  <View style={[styles.art, isPictureSticker(art) && styles.picture]}>
+                    <StickerArt art={art} color={meta.defaultColor} width={isPictureSticker(art) ? Math.min(66, 58 * meta.aspect) : meta.aspect > 1 ? 52 : 40} />
                   </View>
                 </OptionTile>
               );
@@ -105,7 +106,7 @@ export function StickersPanel({ editor }: PanelProps) {
 
   return (
     <View style={{ gap: spacing.sm }}>
-      {layer.mode === 'art' ? (
+      {layer.mode === 'art' ? isPictureSticker(layer.art) ? null : (
         <ColorRow label={t('postcards.editor.stickers.color')} value={layer.color} onChange={(color) => patch({ color })} testID="postcard-sticker-color" />
       ) : (
         <EmojiPicker value={layer.emoji} onPick={(emoji) => patch({ emoji })} testID="postcard-emoji-change" />
@@ -149,5 +150,6 @@ export function StickersPanel({ editor }: PanelProps) {
 
 const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
+  picture: { width: 70, height: 62 },
   art: { width: 56, height: 46, alignItems: 'center', justifyContent: 'center' },
 });

@@ -4,12 +4,11 @@ import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 
 import { haptics } from '@/services/haptics';
-import { Icon } from '@/ui';
+import { Icon, Rays } from '@/ui';
 import { brand } from '@/ui/brand';
 
 import { PackBody, PackPeople, PACK_RATIO, SCENE_WIDTH } from './Pack';
 import { PACKS, type PackLook } from './packLook';
-import { Rays } from './Rays';
 import { SHARD_SHEET, SHARDS } from './shards';
 import { closeStartVeil, useStartVeil, type VeilRequest } from './veilStore';
 

@@ -1,5 +1,5 @@
 import { memo, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+import { Image, Pressable, StyleSheet, View, type ImageSourcePropType, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import type { LayoutSlot } from '@/domain/postcardLayouts';
@@ -21,6 +21,8 @@ export interface PhotoSlotViewProps {
   frameColor: string;
   card: CardSize;
   mode: PostcardRenderMode;
+  /** Dessin d'exemple d'un emplacement vide (choix d'un modèle), jamais sur l'image finale. */
+  sample?: ImageSourcePropType;
   /** Filtre approché par un voile (vignettes, geste en cours). */
   fast: boolean;
   selected: boolean;
@@ -79,7 +81,7 @@ function frameMetrics(frame: PostcardFrameId, frameColor: string, unit: number, 
 
 /**
  * Un emplacement photo du recto : la photo recadrée et filtrée, dans son cadre.
- * Sans photo, l'emplacement reste gris (avec un repère dans l'éditeur et les aperçus).
+ * Sans photo, l'emplacement est une case de couleur (avec un repère dans l'éditeur et les aperçus).
  */
 export const PhotoSlotView = memo(function PhotoSlotView({
   index,
@@ -89,6 +91,7 @@ export const PhotoSlotView = memo(function PhotoSlotView({
   frameColor,
   card,
   mode,
+  sample,
   fast,
   selected,
   selectionColor,
@@ -195,12 +198,14 @@ export const PhotoSlotView = memo(function PhotoSlotView({
           height: photoHeight,
           borderRadius: photoRadius,
           overflow: 'hidden',
-          backgroundColor: CARD_MATERIALS.emptySlot,
+          backgroundColor: CARD_MATERIALS.emptySlots[index % CARD_MATERIALS.emptySlots.length],
           alignItems: 'center',
           justifyContent: 'center',
         }}>
         {content.photo ? (
           <FilteredPhoto photo={content.photo} width={photoWidth} height={photoHeight} crop={content} filter={content.filter} fast={fast} />
+        ) : sample && mode === 'preview' ? (
+          <Image source={sample} resizeMode="cover" accessible={false} accessibilityIgnoresInvertColors style={styles.sample} />
         ) : mode !== 'final' ? (
           <Icon name={mode === 'edit' ? 'add-circle-outline' : 'image-outline'} size={mark} color={CARD_MATERIALS.emptySlotMark} />
         ) : null}
@@ -238,4 +243,5 @@ export const PhotoSlotView = memo(function PhotoSlotView({
 
 const styles = StyleSheet.create({
   inert: { pointerEvents: 'none' },
+  sample: { width: '100%', height: '100%' },
 });

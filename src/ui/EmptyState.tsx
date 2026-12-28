@@ -1,7 +1,10 @@
 import { Image, StyleSheet, View, type ImageSourcePropType, type StyleProp, type ViewStyle } from 'react-native';
 
+import { PICTURE_STICKERS, type PictureStickerId } from '@/domain/postcardPictures';
+
 import { Button } from './Button';
 import { Icon, type IconName } from './Icon';
+import { STICKER_PICTURES } from './stickers';
 import { Text } from './Text';
 import { useTheme } from './ThemeProvider';
 
@@ -10,6 +13,8 @@ export interface EmptyStateProps {
   icon?: IconName;
   /** Illustration à la place de l'icône. */
   image?: ImageSourcePropType;
+  /** Autocollant illustré, entier, à la place de l'icône. */
+  sticker?: PictureStickerId;
   title: string;
   message?: string;
   /** Bouton d'action, affiché seulement avec `onAction`. */
@@ -20,13 +25,21 @@ export interface EmptyStateProps {
 }
 
 /** Écran ou zone vide : explique quoi faire plutôt que de laisser un blanc. */
-export function EmptyState({ icon, image, title, message, actionLabel, onAction, style, testID }: EmptyStateProps) {
+export function EmptyState({ icon, image, sticker, title, message, actionLabel, onAction, style, testID }: EmptyStateProps) {
   const theme = useTheme();
   const { colors, spacing, radius } = theme;
 
   return (
     <View style={[styles.base, { padding: spacing.xl, gap: spacing.sm }, style]} testID={testID}>
-      {image ? (
+      {sticker ? (
+        <Image
+          source={STICKER_PICTURES[sticker]}
+          resizeMode="contain"
+          accessible={false}
+          accessibilityIgnoresInvertColors
+          style={{ width: 190, height: Math.min(190, 190 / PICTURE_STICKERS[sticker]), marginBottom: spacing.sm }}
+        />
+      ) : image ? (
         <Image
           source={image}
           resizeMode="cover"

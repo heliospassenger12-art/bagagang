@@ -7,7 +7,7 @@ import { useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { fillEmptySlots } from '@/domain/postcardDefaults';
 import { setSlotPhoto } from '@/domain/postcardEdit';
-import { POSTCARD_TEMPLATE_IDS, buildBlankDesign, buildTemplateDesign, surpriseDesign } from '@/domain/postcardTemplates';
+import { POSTCARD_TEMPLATE_IDS, buildBlankDesign, buildTemplateDesign, surpriseDesign, type PostcardTemplateId } from '@/domain/postcardTemplates';
 import { cardSize, POSTCARD_LIMITS, type PostcardDesign, type PostcardOrientation, type PostcardPhoto } from '@/domain/postcards';
 import { errorMessage } from '@/features/common/errorMessage';
 import { goBackOr } from '@/features/planning/planDisplay';
@@ -22,12 +22,13 @@ import {
   importPostcardPhotoFromMedia,
   type AlbumPhotoImport,
 } from '@/services/postcards';
-import { Icon, Screen, ScreenHeader, SegmentedControl, Text, useTheme } from '@/ui';
+import { BrandTitle, elevation, Icon, memoryColors, PressableScale, Rays, roundColor, Screen, SegmentedControl, STICKER_PICTURES, StickerTop, Text, useTheme } from '@/ui';
 
 import { askAlbumPhotoConsent } from './albumPhotoConsent';
 import { PostcardEditor } from './editor/PostcardEditor';
 import { defaultPostcardTitle, postcardsPath, templateContextFor } from './postcardContext';
 import { PostcardFront } from './render/PostcardFront';
+import { templateSamples } from './templateSamples';
 import { TemplateTile } from './TemplateTile';
 
 /**
@@ -56,6 +57,9 @@ type PhotoState =
 type DefaultsState = { status: 'loading' } | { status: 'ready'; photos: PostcardPhoto[] };
 
 const COLUMNS = 2;
+const SURPRISE = memoryColors.all;
+/** Toujours les mêmes listes : les aperçus ne se redessinent pas pour rien. */
+const SAMPLES = Object.fromEntries(POSTCARD_TEMPLATE_IDS.map((id) => [id, templateSamples(id)])) as Record<PostcardTemplateId, ReturnType<typeof templateSamples>>;
 
 /** Mélange une copie de la liste (« Surprends-moi » varie aussi l'ordre des photos). */
 function shuffled<T>(items: readonly T[]): T[] {
@@ -69,7 +73,8 @@ function shuffled<T>(items: readonly T[]): T[] {
 
 function NewPostcardContent({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me, usersById } = ctx;
-  const { spacing } = useTheme();
+  const theme = useTheme();
+  const { spacing, radius } = theme;
   const params = useLocalSearchParams<{ mediaId?: string | string[] }>();
   const mediaId = Array.isArray(params.mediaId) ? params.mediaId[0] : params.mediaId;
   const [orientation, setOrientation] = useState<PostcardOrientation>('landscape');
@@ -190,20 +195,28 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
   const tileWidth = gridWidth > 0 ? Math.floor((gridWidth - spacing.md * (COLUMNS - 1)) / COLUMNS) : 0;
   const shape = cardSize(orientation, 100);
   // En portrait, la vignette est limitée en hauteur pour que la grille reste lisible.
-  const cardWidth = Math.min(tileWidth - 8, (190 * shape.width) / shape.height);
+  const cardWidth = Math.min(tileWidth - spacing.sm * 2, (190 * shape.width) / shape.height);
   const thumbHeight = (cardWidth * shape.height) / shape.width;
 
-  const previewHeight = thumbHeight + 8;
+  const previewHeight = thumbHeight;
   const busy = photo.status === 'loading' || defaults.status === 'loading';
 
   return (
     <Screen
       padded={false}
-      header={<ScreenHeader title={t('postcards.create.title')} back={() => goBackOr(postcardsPath(tripId))} />}
+      edges={['bottom']}
       testID="new-postcard-screen">
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xxl, gap: spacing.md }}>
+        contentContainerStyle={{ paddingBottom: spacing.xxl }}>
+        <StickerTop
+          title={t('postcards.create.question')}
+          subtitle={trip.destination || trip.name}
+          colors={memoryColors.postcards}
+          sticker="mailer"
+          back={() => goBackOr(postcardsPath(tripId))}
+        />
+        <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, gap: spacing.md }}>
         <SegmentedControl<PostcardOrientation>
           options={[
             { value: 'landscape', label: t('postcards.create.landscape'), icon: 'tablet-landscape-outline' },
@@ -246,26 +259,57 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
           />
         ) : null}
 
+        {!ready && activeDefaults.length === 0 && !busy ? (
+          <Text variant="footnote" tone="secondary" testID="new-postcard-samples">
+            {t('postcards.create.samples')}
+          </Text>
+        ) : null}
+
         <View style={[styles.grid, { gap: spacing.md }]} onLayout={(event) => setGridWidth(event.nativeEvent.layout.width)}>
           {tileWidth > 0 ? (
             <>
-              <TemplateTile
-                label={t('postcards.create.surprise')}
-                hint={t('postcards.create.surpriseHint')}
-                width={tileWidth}
-                previewHeight={previewHeight}
+              <PressableScale
                 onPress={() => {
                   // Les photos sont aussi tirées dans un autre ordre : chaque surprise est différente.
                   const photos = shuffled(activeDefaults);
                   start(withPhoto(surpriseDesign(withPhoto(blank, photos), templateCtx, Math.random), photos));
                 }}
                 disabled={busy}
+                haptic="medium"
+                accessibilityRole="button"
+                accessibilityLabel={`${t('postcards.create.surprise')}. ${t('postcards.create.surpriseHint')}`}
+                style={[styles.surprise, elevation(theme, 'sm'), { borderRadius: radius.xl, paddingLeft: spacing.lg, backgroundColor: SURPRISE.fill }]}
                 testID="new-postcard-surprise">
-                <Icon name="shuffle" size={40} tone="primary" />
-              </TemplateTile>
+                <View style={styles.surpriseRays} pointerEvents="none">
+                  <Rays size={280} color={SURPRISE.ink} strength={0.45} />
+                </View>
+                <View style={styles.bannerTexts}>
+                  <BrandTitle size={24} color={SURPRISE.ink}>
+                    {t('postcards.create.surprise')}
+                  </BrandTitle>
+                  <Text variant="subhead" style={{ color: SURPRISE.ink }}>
+                    {t('postcards.create.surpriseHint')}
+                  </Text>
+                </View>
+                <Image source={STICKER_PICTURES.trunk as number} contentFit="contain" accessible={false} style={styles.surpriseArt} />
+              </PressableScale>
+              {choices.map(({ id, design }, index) => (
+                <TemplateTile
+                  key={id}
+                  label={t(`postcards.templates.${id}`)}
+                  colors={roundColor(index)}
+                  accessibilityLabel={t('postcards.create.chooseTemplate', { name: t(`postcards.templates.${id}`) })}
+                  width={tileWidth}
+                  previewHeight={previewHeight}
+                  onPress={() => start(design)}
+                  disabled={busy}
+                  testID={`new-postcard-${id}`}>
+                  <PostcardFront design={withPhoto(design)} samples={SAMPLES[id]} width={cardWidth} fast />
+                </TemplateTile>
+              ))}
               <TemplateTile
                 label={t('postcards.templates.blank')}
-                hint={t('postcards.create.blankHint')}
+                colors={roundColor(choices.length)}
                 width={tileWidth}
                 previewHeight={previewHeight}
                 onPress={() => start(blank)}
@@ -273,21 +317,9 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
                 testID="new-postcard-blank">
                 <PostcardFront design={withPhoto(blank)} width={cardWidth} fast />
               </TemplateTile>
-              {choices.map(({ id, design }) => (
-                <TemplateTile
-                  key={id}
-                  label={t(`postcards.templates.${id}`)}
-                  accessibilityLabel={t('postcards.create.chooseTemplate', { name: t(`postcards.templates.${id}`) })}
-                  width={tileWidth}
-                  previewHeight={previewHeight}
-                  onPress={() => start(design)}
-                  disabled={busy}
-                  testID={`new-postcard-${id}`}>
-                  <PostcardFront design={withPhoto(design)} width={cardWidth} fast />
-                </TemplateTile>
-              ))}
             </>
           ) : null}
+        </View>
         </View>
       </ScrollView>
     </Screen>
@@ -364,6 +396,9 @@ function TripPhotosBanner({ photos, active, onToggle }: TripPhotosBannerProps) {
 
 const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
+  surprise: { width: '100%', height: 124, flexDirection: 'row', alignItems: 'center', overflow: 'hidden' },
+  surpriseRays: { position: 'absolute', right: -70, top: -78 },
+  surpriseArt: { width: 130, height: 112, marginRight: 10, transform: [{ rotate: '6deg' }] },
   banner: { flexDirection: 'row', alignItems: 'center' },
   bannerTexts: { flex: 1 },
   thumbs: { height: THUMB },

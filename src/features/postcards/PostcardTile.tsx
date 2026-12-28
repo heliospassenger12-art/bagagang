@@ -7,7 +7,7 @@ import type { Postcard, User } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { setPostcardShare } from '@/services/postcards';
-import { Card, Icon, IconButton, Text, VisibilityControl, useTheme } from '@/ui';
+import { Card, Icon, IconButton, roundColor, Text, VisibilityControl, useTheme } from '@/ui';
 
 import { PostcardFront } from './render/PostcardFront';
 
@@ -18,6 +18,8 @@ export interface PostcardTileProps {
   members: User[];
   /** Auteur de la carte, quand ce n'est pas l'identité affichée. */
   owner: User | undefined;
+  /** Rang dans la grille : la couleur derrière la carte. */
+  index?: number;
   /** Largeur de la tuile en points (la grille la calcule). */
   width: number;
   /** Toucher la carte : ouvre sa fiche. */
@@ -30,8 +32,8 @@ export interface PostcardTileProps {
  * Une carte postale dans la grille : son vrai rendu (pas une image figée), son titre, son auteur
  * quand ce n'est pas l'identité affichée, et son état privé / partagé toujours visible.
  */
-export function PostcardTile({ postcard, me, members, owner, width, onOpen, onMore }: PostcardTileProps) {
-  const { colors, spacing, radius } = useTheme();
+export function PostcardTile({ postcard, me, members, owner, index = 0, width, onOpen, onMore }: PostcardTileProps) {
+  const { spacing, radius } = useTheme();
   // Le dessin enregistré est toujours remis d'aplomb avant d'être dessiné (vieille carte, champ manquant).
   const design = useMemo(() => normalizeDesign(postcard.design), [postcard.design]);
   const mine = postcard.ownerId === me.id;
@@ -52,7 +54,7 @@ export function PostcardTile({ postcard, me, members, owner, width, onOpen, onMo
           styles.thumb,
           {
             height: boxHeight + spacing.sm * 2,
-            backgroundColor: colors.surfaceAlt,
+            backgroundColor: roundColor(index).fill,
             borderTopLeftRadius: radius.lg,
             borderTopRightRadius: radius.lg,
           },
@@ -63,7 +65,11 @@ export function PostcardTile({ postcard, me, members, owner, width, onOpen, onMo
         aria-hidden
         tabIndex={-1}
         testID={`postcard-thumb-${postcard.id}`}>
-        {cardWidth > 0 ? <PostcardFront design={design} width={cardWidth} fast /> : null}
+        {cardWidth > 0 ? (
+          <View style={[styles.card, { transform: [{ rotate: index % 2 ? '2deg' : '-2deg' }, { scale: 0.94 }] }]}>
+            <PostcardFront design={design} width={cardWidth} fast />
+          </View>
+        ) : null}
       </Pressable>
 
       <View style={{ paddingHorizontal: spacing.md, paddingTop: spacing.sm, paddingBottom: spacing.xs, gap: spacing.xs }}>
@@ -117,6 +123,7 @@ export function PostcardTile({ postcard, me, members, owner, width, onOpen, onMo
 }
 
 const styles = StyleSheet.create({
+  card: { boxShadow: '0px 3px 10px #00000040' },
   thumb: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   // Zone de toucher d'au moins 44 pt, même avec un titre d'une seule ligne.
   texts: { minHeight: 44, justifyContent: 'center', gap: 2 },

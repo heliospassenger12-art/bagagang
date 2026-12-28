@@ -16,7 +16,7 @@ export const albums = {
     action: 'Créer un album',
   },
   form: {
-    moreSummary: 'Description, illustration',
+    moreSummary: 'Description',
     createTitle: 'Nouvel album',
     editTitle: 'Modifier l’album',
     nameLabel: 'Nom de l’album',
@@ -24,7 +24,6 @@ export const albums = {
     nameRequired: 'Donnez un nom à l’album.',
     descriptionLabel: 'Description (facultatif)',
     descriptionPlaceholder: 'Quelques mots sur cet album',
-    coverHint: 'Illustration affichée tant que l’album est vide.',
     visibilitySection: 'Qui peut voir cet album ?',
     changeVisibility: 'Modifier',
     mediaFollow: 'Les photos suivent le partage de l’album',

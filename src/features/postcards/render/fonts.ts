@@ -1,5 +1,5 @@
 /**
- * Polices des cartes postales : la police du téléphone + sept polices embarquées.
+ * Polices des cartes postales : la police du téléphone + huit polices embarquées.
  *
  * Les fichiers de police sont chargés à la demande avec `expo-font`, une seule fois pour toute l'app.
  * Tant qu'ils ne sont pas prêts (ou si le chargement échoue), le texte s'affiche à l'écran avec la
@@ -9,6 +9,7 @@
 import { BebasNeue_400Regular } from '@expo-google-fonts/bebas-neue/400Regular';
 import { Caveat_700Bold } from '@expo-google-fonts/caveat/700Bold';
 import { DancingScript_700Bold } from '@expo-google-fonts/dancing-script/700Bold';
+import { Fredoka_700Bold } from '@expo-google-fonts/fredoka/700Bold';
 import { Pacifico_400Regular } from '@expo-google-fonts/pacifico/400Regular';
 import { PermanentMarker_400Regular } from '@expo-google-fonts/permanent-marker/400Regular';
 import { PlayfairDisplay_700Bold } from '@expo-google-fonts/playfair-display/700Bold';
@@ -37,6 +38,7 @@ export const POSTCARD_FONTS: Record<PostcardFontId, FontSpec> = {
   elite: { family: 'EscaleElite', lineHeight: 1.24, glyph: 0.58 },
   marker: { family: 'EscaleMarker', lineHeight: 1.36, glyph: 0.66 },
   dancing: { family: 'EscaleDancing', lineHeight: 1.3, glyph: 0.46 },
+  fredoka: { family: 'EscaleFredoka', lineHeight: 1.22, glyph: 0.58 },
 };
 
 const FONT_FILES: Record<string, number> = {
@@ -47,6 +49,7 @@ const FONT_FILES: Record<string, number> = {
   EscaleElite: SpecialElite_400Regular,
   EscaleMarker: PermanentMarker_400Regular,
   EscaleDancing: DancingScript_700Bold,
+  EscaleFredoka: Fredoka_700Bold,
 };
 
 // ---------------------------------------------------------------------------

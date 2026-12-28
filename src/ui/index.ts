@@ -9,6 +9,7 @@ export { AlertDot } from './AlertDot';
 export * from './theme';
 export * from './tones';
 export * from './tileColors';
+export { memoryColors, roundColor } from './familyColors';
 export * from './globeColors';
 export { motion } from './motion';
 export { AppThemeProvider, navigationTheme, useTheme, type AppThemeProviderProps } from './ThemeProvider';
@@ -22,6 +23,7 @@ export { BrandTitle, useBrandFont, Wordmark, type BrandTitleProps } from './Bran
 export { KineticTitle } from './KineticTitle';
 export { CountUp } from './CountUp';
 export { brand } from './brand';
+export { Rays } from './Rays';
 export { PaperPlane } from './PaperPlane';
 export { PlaneTrail } from './PlaneTrail';
 export { RemoteImage } from './RemoteImage';
@@ -30,6 +32,7 @@ export { Icon, type IconName, type IconProps } from './Icon';
 // Structure d'écran
 export { Screen, type ScreenEdge, type ScreenProps } from './Screen';
 export { ScreenHeader, type ScreenHeaderProps } from './ScreenHeader';
+export { StickerTop, type StickerTopProps } from './StickerTop';
 export { SectionHeader, type SectionHeaderProps } from './SectionHeader';
 export { Divider, type DividerProps } from './Divider';
 export { Card, type CardPadding, type CardProps } from './Card';
@@ -37,6 +40,7 @@ export { Card, type CardPadding, type CardProps } from './Card';
 // Boutons
 export { PressableScale, type PressableScaleProps } from './PressableScale';
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './Button';
+export { RoundIcon } from './RoundIcon';
 export { IconButton, type IconButtonProps, type IconButtonSize } from './IconButton';
 export { Fab, FAB_CLEARANCE, type FabProps } from './Fab';
 
@@ -80,3 +84,4 @@ export { confirm, type ConfirmOptions } from './confirm';
 
 // Illustrations embarquées
 export * from './covers';
+export { STICKER_PICTURES } from './stickers';

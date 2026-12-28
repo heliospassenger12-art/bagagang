@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 
 import { captureSettleMs, postcardRenderFonts } from '@/domain/postcardDelivery';
+import { isPictureSticker } from '@/domain/postcardPictures';
 import { postcardDesignFiles, type PostcardDesign } from '@/domain/postcards';
 import type { ID, Postcard } from '@/domain/types';
 import { canCaptureViews } from '@/services/capture';
@@ -79,7 +80,9 @@ export function usePostcardRenders(
 
   const postcardId = postcard.id;
   const { frontFile, backFile } = postcard;
-  const settleMs = captureSettleMs(postcardDesignFiles(design).length);
+  const settleMs = captureSettleMs(
+    postcardDesignFiles(design).length + design.front.layers.filter((layer) => layer.kind === 'sticker' && layer.mode === 'art' && isPictureSticker(layer.art)).length,
+  );
   const active = enabled && fontsOk && canCaptureViews;
 
   // Retour du réseau (Expo Go : le lien avec l'ordinateur revient) : on relance les polices si elles

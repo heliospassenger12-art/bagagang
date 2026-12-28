@@ -156,6 +156,19 @@ export function patternLayers(pattern: PostcardPatternId, vw: number, vh: number
         { d: small.trim(), mode: 'fill', shade: 'light', opacity: 0.85 },
       ];
     }
+    case 'rays': {
+      // Rayons de soleil autour du centre, comme sur une vieille affiche.
+      const count = 14;
+      const reach = Math.hypot(vw, vh);
+      const [cx, cy] = [vw / 2, vh / 2];
+      let d = '';
+      for (let index = 0; index < count; index += 1) {
+        const from = (index * 2 * Math.PI) / count;
+        const to = from + Math.PI / count;
+        d += `M ${n(cx)} ${n(cy)} L ${n(cx + reach * Math.cos(from))} ${n(cy + reach * Math.sin(from))} L ${n(cx + reach * Math.cos(to))} ${n(cy + reach * Math.sin(to))} Z `;
+      }
+      return [{ d: d.trim(), mode: 'fill', shade: 'main' }];
+    }
     case 'zigzag': {
       const step = 20;
       const tooth = 12;

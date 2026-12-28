@@ -32,15 +32,17 @@ export interface BrandTitleProps {
   children: string;
   size?: number;
   color: string;
+  numberOfLines?: number;
   style?: StyleProp<TextStyle>;
 }
 
 /** Grand titre avec la police du logo : réservé aux moments forts (bienvenue, accueil, nouveau voyage). */
-export function BrandTitle({ children, size = 32, color, style }: BrandTitleProps) {
+export function BrandTitle({ children, size = 32, color, numberOfLines, style }: BrandTitleProps) {
   const loaded = useBrandFont();
   return (
     <RNText
       accessibilityRole="header"
+      numberOfLines={numberOfLines}
       maxFontSizeMultiplier={1.3}
       style={[{ fontSize: size, lineHeight: Math.round(size * 1.18), color }, loaded ? styles.brand : styles.fallback, style]}>
       {children}

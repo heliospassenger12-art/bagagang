@@ -101,10 +101,11 @@ export function TripMemoriesSection({
             testID={`memories-postcards-${trip.id}`}
           />
           <View style={[styles.grid, { gap: spacing.md }]}>
-            {postcards.map((postcard) => (
+            {postcards.map((postcard, index) => (
               <PostcardTile
                 key={postcard.id}
                 postcard={postcard}
+                index={index}
                 me={me}
                 members={members}
                 owner={usersById[postcard.ownerId]}
@@ -168,10 +169,11 @@ export function TripMemoriesSection({
             testID={`memories-albums-${trip.id}`}
           />
           <View style={[styles.grid, { gap: spacing.md }]}>
-            {albums.map(({ album, media }) => (
+            {albums.map(({ album, media }, index) => (
               <AlbumCard
                 key={album.id}
                 album={album}
+                index={index}
                 media={media}
                 owner={usersById[album.ownerId]}
                 mine={album.ownerId === me.id}

@@ -52,3 +52,12 @@ export const outingColors = {
   dayTrip: { fill: '#7B4FC9', ink: LIGHT },
   other: { fill: '#E5502F', ink: LIGHT },
 } as const satisfies Readonly<Record<string, { fill: string; ink: string }>>;
+
+/** Les souvenirs : chaque page a sa couleur. */
+export const memoryColors = {
+  memories: { fill: '#0A7E8C', ink: LIGHT },
+  films: { fill: '#E5502F', ink: LIGHT },
+  postcards: { fill: '#FFB52E', ink: DARK },
+  all: { fill: '#7B4FC9', ink: LIGHT },
+  past: { fill: '#2F6FD6', ink: LIGHT },
+} as const satisfies Readonly<Record<string, { fill: string; ink: string }>>;

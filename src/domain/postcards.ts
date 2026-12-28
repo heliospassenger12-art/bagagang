@@ -10,6 +10,8 @@
  * n'importe quelle valeur relue (vieille carte, champ manquant, donnée abîmée) sans jamais planter.
  * Les mises en page, filtres, modèles et opérations d'édition sont dans les fichiers `postcard*.ts` voisins.
  */
+import { PICTURE_STICKER_IDS } from './postcardPictures';
+
 
 /** Version du format : à augmenter si la structure change, pour savoir relire les anciennes cartes. */
 export const POSTCARD_DESIGN_VERSION = 1;
@@ -56,7 +58,7 @@ export function printSize(orientation: PostcardOrientation): { width: number; he
 // ---------------------------------------------------------------------------
 
 /** Police système + les sept polices embarquées. */
-export const POSTCARD_FONT_IDS = ['system', 'caveat', 'pacifico', 'playfair', 'bebas', 'elite', 'marker', 'dancing'] as const;
+export const POSTCARD_FONT_IDS = ['system', 'caveat', 'pacifico', 'playfair', 'bebas', 'elite', 'marker', 'dancing', 'fredoka'] as const;
 export type PostcardFontId = (typeof POSTCARD_FONT_IDS)[number];
 
 export const POSTCARD_FILTER_IDS = ['none', 'mono', 'sepia', 'vintage', 'warm', 'cool', 'vivid', 'soft', 'fade', 'noir'] as const;
@@ -82,7 +84,7 @@ export const POSTCARD_LAYOUT_IDS = [
 ] as const;
 export type PostcardLayoutId = (typeof POSTCARD_LAYOUT_IDS)[number];
 
-export const POSTCARD_PATTERN_IDS = ['dots', 'stripes', 'waves', 'grid', 'confetti', 'stars', 'zigzag'] as const;
+export const POSTCARD_PATTERN_IDS = ['dots', 'stripes', 'waves', 'grid', 'confetti', 'stars', 'zigzag', 'rays'] as const;
 export type PostcardPatternId = (typeof POSTCARD_PATTERN_IDS)[number];
 
 /** Papiers du recto. */
@@ -93,8 +95,9 @@ export type PostcardPaperId = (typeof POSTCARD_PAPER_IDS)[number];
 export const POSTCARD_BACK_PAPER_IDS = ['white', 'cream', 'kraft', 'lined', 'grid', 'night'] as const;
 export type PostcardBackPaperId = (typeof POSTCARD_BACK_PAPER_IDS)[number];
 
-/** Autocollants dessinés (recolorables). `banner`, `seal`, `ribbon` et `bubble` portent un texte. */
+/** Les scènes illustrées de BagaGang d'abord (couleurs fixes), puis les dessins recolorables : `banner`, `seal`, `ribbon` et `bubble` portent un texte. */
 export const POSTCARD_STICKER_IDS = [
+  ...PICTURE_STICKER_IDS,
   'plane',
   'compass',
   'sun',
@@ -382,6 +385,7 @@ const GLYPH_WIDTH: Record<PostcardFontId, readonly [number, number]> = {
   elite: [0.62, 0.62],
   marker: [0.7, 0.6],
   dancing: [0.64, 0.44],
+  fredoka: [0.7, 0.58],
 };
 
 /** Marge prise par la plaque derrière le texte (les deux côtés), en fraction de la taille de police. */

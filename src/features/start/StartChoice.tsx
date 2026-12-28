@@ -9,13 +9,12 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { KineticTitle, PressableScale, Text, useSafeInsets, useBarColor, useTheme } from '@/ui';
+import { KineticTitle, PressableScale, Text, useSafeInsets, useBarColor, useTheme, Rays } from '@/ui';
 import { brand } from '@/ui/brand';
 
 import { FlyingPlane } from './FlyingPlane';
 import { Pack, PACK_RATIO } from './Pack';
 import { PACKS } from './packLook';
-import { Rays } from './Rays';
 import { frontOf, nearest, poseAt, ringOffset, seatsOf, settle } from './ring';
 import type { StartWay } from './startPaths';
 import { openStartVeil } from './veilStore';

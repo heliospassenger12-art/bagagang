@@ -2,6 +2,7 @@
  * Catalogue des autocollants et des timbres (les dessins eux-mêmes sont dans le rendu), palette
  * d'émojis classée, et lecture d'un émoji saisi au clavier.
  */
+import { PICTURE_STICKER_IDS, PICTURE_STICKERS, type PictureStickerId } from './postcardPictures';
 import type { PostcardFontId, PostcardStampId, PostcardStickerId } from './postcards';
 
 export interface StickerBox {
@@ -29,7 +30,13 @@ function plain(id: PostcardStickerId, defaultColor: string): StickerMeta {
   return { id, aspect: 1, hasText: false, hasSubtext: false, textBox: null, defaultColor };
 }
 
+/** Les scènes illustrées gardent leurs couleurs : la couleur ne sert pas. */
+const PICTURE_META = Object.fromEntries(
+  PICTURE_STICKER_IDS.map((id) => [id, { ...plain(id, '#FFFFFF'), aspect: PICTURE_STICKERS[id] }]),
+) as Record<PictureStickerId, StickerMeta>;
+
 export const STICKER_META: Record<PostcardStickerId, StickerMeta> = {
+  ...PICTURE_META,
   plane: plain('plane', '#2D6CDF'),
   compass: plain('compass', '#0A7E8C'),
   sun: plain('sun', '#F5B700'),

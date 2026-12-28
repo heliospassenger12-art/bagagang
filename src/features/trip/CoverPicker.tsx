@@ -8,13 +8,13 @@ export interface CoverPickerProps {
   value: CoverKey;
   onChange: (cover: CoverKey) => void;
   /** Image à montrer pour chaque choix (celle de la destination, pour un voyage). */
+  /** Côté des images. */
+  size?: number;
   art?: (cover: CoverKey) => ImageSourcePropType;
 }
 
-const SIZE = 76;
-
 /** Choix de l'illustration du voyage parmi celles embarquées dans l'app. */
-export function CoverPicker({ value, onChange, art }: CoverPickerProps) {
+export function CoverPicker({ value, onChange, art, size = 76 }: CoverPickerProps) {
   const theme = useTheme();
   const { colors, spacing, radius } = theme;
 
@@ -44,6 +44,8 @@ export function CoverPicker({ value, onChange, art }: CoverPickerProps) {
               style={[
                 styles.item,
                 {
+                  width: size,
+                  height: size,
                   borderRadius: radius.md,
                   borderColor: selected ? colors.primary : colors.border,
                   backgroundColor: colors.surfaceAlt,
@@ -64,7 +66,7 @@ export function CoverPicker({ value, onChange, art }: CoverPickerProps) {
 }
 
 const styles = StyleSheet.create({
-  item: { width: SIZE, height: SIZE, borderWidth: 3, overflow: 'hidden' },
+  item: { borderWidth: 3, overflow: 'hidden' },
   image: { width: '100%', height: '100%' },
   check: {
     position: 'absolute',

@@ -1,9 +1,11 @@
 import { memo } from 'react';
-import { StyleSheet } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
 import Svg, { G, Path } from 'react-native-svg';
 
 import { CARD_INK, CARD_WHITE, shadeOf, tintOf } from '@/domain/postcardPalette';
+import { isPictureSticker, PICTURE_STICKERS } from '@/domain/postcardPictures';
 import type { PostcardStickerId } from '@/domain/postcards';
+import { STICKER_PICTURES } from '@/ui';
 
 import { STICKER_ART, type ArtShade, type ArtShape } from './artShapes';
 
@@ -54,8 +56,19 @@ export interface StickerArtProps {
   width: number;
 }
 
-/** Un autocollant dessiné, recoloré, avec son liseré blanc. */
+/** Un autocollant : scène illustrée telle quelle, ou dessin recoloré avec son liseré blanc. */
 export const StickerArt = memo(function StickerArt({ art, color, width }: StickerArtProps) {
+  if (isPictureSticker(art)) {
+    return (
+      <Image
+        source={STICKER_PICTURES[art]}
+        resizeMode="contain"
+        accessible={false}
+        accessibilityIgnoresInvertColors
+        style={{ width, height: width / PICTURE_STICKERS[art] }}
+      />
+    );
+  }
   const spec = STICKER_ART[art] ?? STICKER_ART.heart;
   const [boxWidth, boxHeight] = spec.box;
   const height = (width * boxHeight) / boxWidth;

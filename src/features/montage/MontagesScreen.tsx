@@ -3,11 +3,10 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
 import type { Montage } from '@/domain/types';
-import { goBackOr } from '@/features/planning/planDisplay';
 import { SoonRow } from '@/features/share/SoonRow';
-import { CurrentUserChip, MemoriesSwitch, TripUnavailable } from '@/features/trip';
+import { MemoriesTop, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { Card, EmptyState, Fab, Icon, Screen, ScreenHeader, Text, useTheme, type IconName } from '@/ui';
+import { BrandTitle, Card, EmptyState, Fab, Icon, roundColor, Screen, Text, useTheme, type IconName } from '@/ui';
 
 import { MontageCard } from './MontageCard';
 import { montagePath, newMontagePath } from './montagePaths';
@@ -35,7 +34,7 @@ function MontagesContent({ ctx }: { ctx: TripContext }) {
   const openNew = () => router.push(newMontagePath(tripId));
 
   const renderMontage = ({ item }: { item: Montage }) => (
-    <View style={{ marginBottom: spacing.sm }}>
+    <View style={{ marginBottom: spacing.sm, paddingHorizontal: spacing.lg }}>
       <MontageCard
         montage={item}
         trip={trip}
@@ -48,16 +47,16 @@ function MontagesContent({ ctx }: { ctx: TripContext }) {
 
   // Sous la liste : le principe en quatre temps, puis ce qui n'est pas encore possible.
   const footer = (
-    <View style={{ gap: spacing.md, marginTop: spacing.md }}>
+    <View style={{ gap: spacing.md, marginTop: spacing.md, paddingHorizontal: spacing.lg }}>
       <Card elevated={false} padding="md" testID="montage-how">
-        <Text variant="headline" accessibilityRole="header">
+        <BrandTitle size={20} color={colors.text}>
           {t('montage.list.howTitle')}
-        </Text>
+        </BrandTitle>
         <View style={{ gap: spacing.sm, marginTop: spacing.md }}>
           {HOW_STEPS.map((step, index) => (
             <View key={step.key} style={[styles.howRow, { gap: spacing.md }]}>
-              <View style={[styles.howBubble, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-                <Icon name={step.icon} size={18} tone="primary" />
+              <View style={[styles.howBubble, { backgroundColor: roundColor(index).fill, borderRadius: radius.md }]}>
+                <Icon name={step.icon} size={18} color={roundColor(index).ink} />
               </View>
               <Text variant="subhead" style={styles.flex}>
                 {`${index + 1}. ${t(`montage.list.${step.key}`)}`}
@@ -80,26 +79,20 @@ function MontagesContent({ ctx }: { ctx: TripContext }) {
   return (
     <Screen
       padded={false}
-      header={
-        <ScreenHeader
-          title={t('trip.sections.memoriesTitle')}
-          subtitle={trip.name}
-          back={() => goBackOr(`/trip/${tripId}`)}
-          right={<CurrentUserChip />}
-        />
-      }
+      edges={['bottom']}
       floating={<Fab icon="add" onPress={openNew} accessibilityLabel={t('montage.list.add')} testID="montage-add" />}
       testID="montages-screen">
-      <MemoriesSwitch tripId={tripId} value="films" />
       <FlatList
         data={montages}
         keyExtractor={(montage) => montage.id}
         renderItem={renderMontage}
+        ListHeaderComponent={<MemoriesTop trip={trip} value="films" />}
+        ListHeaderComponentStyle={{ marginBottom: spacing.lg }}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: 104 }}
+        contentContainerStyle={{ paddingBottom: 104 }}
         ListEmptyComponent={
           <EmptyState
-            icon="film-outline"
+            sticker="clapper"
             title={t('montage.list.emptyTitle')}
             message={t('montage.list.emptyMessage')}
             actionLabel={t('montage.list.add')}

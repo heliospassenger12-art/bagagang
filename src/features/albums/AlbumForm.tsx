@@ -14,10 +14,11 @@ import {
   Button,
   Card,
   Icon,
+  memoryColors,
   MoreOptions,
   sameShare,
   Screen,
-  ScreenHeader,
+  StickerTop,
   Text,
   TextField,
   useTheme,
@@ -115,7 +116,8 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={editing ? t('albums.form.editTitle') : t('albums.form.createTitle')} back />}
+      padded={false}
+      edges={['bottom']}
       footer={
         <Button
           title={editing ? t('albums.form.save') : t('albums.form.create')}
@@ -127,7 +129,8 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
         />
       }
       testID="album-form-screen">
-      <View style={{ gap: spacing.xl, paddingTop: spacing.sm }}>
+      <StickerTop title={editing ? t('albums.form.editTitle') : t('albums.form.createTitle')} colors={memoryColors.memories} sticker="scrapbook" />
+      <View style={{ gap: spacing.xl, paddingTop: spacing.xl, paddingHorizontal: spacing.lg }}>
         <TextField
           label={t('albums.form.nameLabel')}
           placeholder={t('albums.form.namePlaceholder')}
@@ -143,6 +146,8 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
           testID="album-form-name"
         />
 
+        <CoverPicker value={coverKey} onChange={setCoverKey} size={104} />
+
         <MoreOptions
           // Facultatif : rangé, sauf si l'album modifié a déjà une description.
           defaultOpen={!!album?.description?.trim()}
@@ -157,13 +162,6 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
             multiline
             testID="album-form-description"
           />
-
-          <View style={{ gap: spacing.xs }}>
-            <CoverPicker value={coverKey} onChange={setCoverKey} />
-            <Text variant="footnote" tone="secondary">
-              {t('albums.form.coverHint')}
-            </Text>
-          </View>
         </MoreOptions>
 
         <View style={{ gap: spacing.sm }}>

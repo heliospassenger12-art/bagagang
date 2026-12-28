@@ -10,6 +10,9 @@ export const trip = {
     photos: 'Photos',
     films: 'Films',
     postcards: 'Cartes',
+    photosTitle: 'Nos photos',
+    filmsTitle: 'Nos films',
+    postcardsTitle: 'Nos cartes postales',
   },
   tabs: {
     overview: 'Voyage',

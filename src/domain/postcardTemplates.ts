@@ -50,6 +50,14 @@ export interface TemplateContext {
 }
 
 export const POSTCARD_TEMPLATE_IDS = [
+  'gang',
+  'dolce',
+  'roadtrip',
+  'snow',
+  'sunset',
+  'worldtour',
+  'comic',
+  'dream',
   'vintage',
   'polaroid',
   'minimal',
@@ -94,6 +102,11 @@ const INK = '#1F2A33';
 const WHITE = '#FFFFFF';
 const CREAM = '#FBF3E0';
 const GOLD = '#F6E7B4';
+// Les couleurs de BagaGang, en version carte.
+const LAGON = '#0A7E8C';
+const LAGON_DARK = '#075560';
+const CORAIL = '#E5502F';
+const SOLEIL = '#FFB52E';
 
 /** Réduit la taille d'un titre trop long pour qu'il tienne (jamais en dessous de 45 % de la taille prévue). */
 export function fitTitleSize(text: string, size: number, comfortable: number): number {
@@ -108,6 +121,228 @@ function gradient(id: string): PostcardBackground {
 }
 
 const TEMPLATES: Record<PostcardTemplateId, (ctx: TemplateContext) => TemplateSpec> = {
+  // Le gang au complet : une photo ronde sur des rayons de soleil.
+  gang: (ctx) => ({
+    layout: 'circle',
+    frame: 'white',
+    frameColor: WHITE,
+    background: { kind: 'pattern', pattern: 'rays', ...PATTERN_DEFAULTS.rays },
+    filter: 'none',
+    layers: [
+      { kind: 'sticker', mode: 'art', art: 'paperPlane', size: 0.36, rotation: -8, x: 0.86, y: 0.2, portrait: { x: 0.8, y: 0.2, size: 0.34 } },
+      { kind: 'sticker', mode: 'art', art: 'crew', size: 0.62, rotation: -4, x: 0.22, y: 0.72, portrait: { x: 0.42, y: 0.79, size: 0.66 } },
+      {
+        kind: 'text',
+        text: ctx.destination,
+        font: 'fredoka',
+        size: fitTitleSize(ctx.destination, 0.14, 9),
+        color: WHITE,
+        plate: 'pill',
+        plateColor: LAGON,
+        width: 0.6,
+        rotation: -3,
+        x: 0.7,
+        y: 0.86,
+        portrait: { x: 0.5, y: 0.1, width: 0.94 },
+      },
+    ],
+    back: { paper: 'cream', font: 'fredoka', ink: LAGON_DARK, size: 0.046, stamp: 'balloon', stampColor: CORAIL, airmail: true },
+  }),
+
+  // La dolce vita : scooter, glaces et rayures.
+  dolce: (ctx) => ({
+    layout: 'duo',
+    frame: 'white',
+    frameColor: WHITE,
+    background: { kind: 'pattern', pattern: 'stripes', color: '#FFB3A1', ground: '#FFF1DC' },
+    filter: 'warm',
+    layers: [
+      { kind: 'sticker', mode: 'art', art: 'cones', size: 0.3, rotation: 10, x: 0.89, y: 0.2, portrait: { x: 0.84, y: 0.13, size: 0.28 } },
+      { kind: 'sticker', mode: 'art', art: 'scooter', size: 0.52, rotation: -3, x: 0.2, y: 0.75, portrait: { x: 0.28, y: 0.86, size: 0.5 } },
+      {
+        kind: 'text',
+        text: ctx.destination,
+        font: 'pacifico',
+        size: fitTitleSize(ctx.destination, 0.13, 9),
+        color: WHITE,
+        plate: 'ribbon',
+        plateColor: CORAIL,
+        width: 0.7,
+        rotation: -3,
+        x: 0.63,
+        y: 0.85,
+        portrait: { x: 0.5, y: 0.5, width: 0.94 },
+      },
+    ],
+    back: { paper: 'cream', font: 'pacifico', ink: '#8A2F1D', size: 0.044, stamp: 'monument', stampColor: CORAIL, airmail: false },
+  }),
+
+  // Sur la route : le van devant la photo.
+  roadtrip: (ctx) => ({
+    layout: 'banner',
+    frame: 'none',
+    frameColor: WHITE,
+    background: { kind: 'color', color: SOLEIL },
+    filter: 'none',
+    layers: [
+      { kind: 'sticker', mode: 'art', art: 'van', size: 0.6, x: 0.23, y: 0.74, portrait: { x: 0.34, y: 0.7, size: 0.58 } },
+      { kind: 'sticker', mode: 'art', art: 'campfire', size: 0.3, rotation: 4, x: 0.88, y: 0.66, portrait: { x: 0.83, y: 0.71, size: 0.28 } },
+      {
+        kind: 'text',
+        text: ctx.destination,
+        font: 'fredoka',
+        size: fitTitleSize(ctx.destination, 0.15, 8),
+        color: INK,
+        width: 0.54,
+        x: 0.7,
+        y: 0.85,
+        portrait: { x: 0.5, y: 0.87, width: 0.94 },
+      },
+      { kind: 'text', text: ctx.dateLabel, font: 'system', size: 0.044, color: INK, width: 0.5, x: 0.7, y: 0.95, portrait: { x: 0.5, y: 0.95 } },
+    ],
+    back: { paper: 'white', font: 'fredoka', ink: INK, size: 0.046, stamp: 'mountain', stampColor: LAGON, airmail: false },
+  }),
+
+  // Sous la neige : le chalet et les flocons.
+  snow: (ctx) => ({
+    layout: 'framed',
+    frame: 'rounded',
+    frameColor: WHITE,
+    background: { kind: 'pattern', pattern: 'stars', color: WHITE, ground: '#2F6FD6' },
+    filter: 'cool',
+    layers: [
+      { kind: 'sticker', mode: 'art', art: 'chalet', size: 0.66, x: 0.25, y: 0.75, portrait: { x: 0.36, y: 0.82, size: 0.66 } },
+      {
+        kind: 'text',
+        text: ctx.destination,
+        font: 'fredoka',
+        size: fitTitleSize(ctx.destination, 0.15, 8),
+        color: '#1D3F86',
+        plate: 'pill',
+        plateColor: WHITE,
+        width: 0.56,
+        rotation: 3,
+        x: 0.71,
+        y: 0.85,
+        portrait: { x: 0.5, y: 0.09, width: 0.94 },
+      },
+    ],
+    back: { paper: 'white', font: 'fredoka', ink: '#1D3F86', size: 0.046, stamp: 'mountain', stampColor: '#2F6FD6', airmail: true },
+  }),
+
+  // Le dernier soir : une île au soleil couchant.
+  sunset: (ctx) => ({
+    layout: 'stack',
+    frame: 'white',
+    frameColor: WHITE,
+    background: { kind: 'gradient', from: '#7B4FC9', to: '#FF8E5A', angle: 180 },
+    filter: 'warm',
+    layers: [
+      { kind: 'sticker', mode: 'art', art: 'sunsetIsle', size: 0.44, x: 0.83, y: 0.23, portrait: { x: 0.21, y: 0.76, size: 0.42 } },
+      {
+        kind: 'text',
+        text: ctx.destination,
+        font: 'pacifico',
+        size: fitTitleSize(ctx.destination, 0.12, 9),
+        color: WHITE,
+        plate: 'pill',
+        plateColor: '#7B4FC9',
+        rotation: -3,
+        width: 0.52,
+        x: 0.28,
+        y: 0.88,
+        portrait: { x: 0.5, y: 0.6, width: 0.94 },
+      },
+    ],
+    back: { paper: 'white', font: 'pacifico', ink: '#5A3699', size: 0.044, stamp: 'sunset', stampColor: '#F2603F', airmail: false },
+  }),
+
+  // Tour du monde : photos en timbres, valise et tampon.
+  worldtour: (ctx) => ({
+    layout: 'trio',
+    frame: 'stamp',
+    frameColor: WHITE,
+    background: { kind: 'pattern', pattern: 'waves', color: '#6CC3BD', ground: '#148F86' },
+    filter: 'none',
+    layers: [
+      { kind: 'sticker', mode: 'art', art: 'trunk', size: 0.42, rotation: 6, x: 0.61, y: 0.76, portrait: { x: 0.76, y: 0.6, size: 0.42 } },
+      { kind: 'sticker', mode: 'art', art: 'worldGlobe', size: 0.3, rotation: -6, x: 0.89, y: 0.19, portrait: { x: 0.84, y: 0.1, size: 0.3 } },
+      { kind: 'sticker', mode: 'art', art: 'seal', color: '#8C1D2F', text: ctx.destination, subtext: ctx.dayLabel, size: 0.28, rotation: -14, x: 0.14, y: 0.2, portrait: { x: 0.2, y: 0.13 } },
+      {
+        kind: 'text',
+        text: ctx.destination,
+        font: 'fredoka',
+        size: fitTitleSize(ctx.destination, 0.12, 9),
+        color: INK,
+        plate: 'label',
+        plateColor: '#FFD27A',
+        width: 0.5,
+        rotation: -3,
+        x: 0.27,
+        y: 0.86,
+        portrait: { x: 0.36, y: 0.6, width: 0.66 },
+      },
+    ],
+    back: { paper: 'cream', font: 'elite', ink: INK, size: 0.046, stamp: 'plane', stampColor: '#148F86', airmail: true },
+  }),
+
+  // Bande dessinée : trois cases, une bulle et un selfie.
+  comic: (ctx) => ({
+    layout: 'strips',
+    frame: 'white',
+    frameColor: INK,
+    background: { kind: 'pattern', pattern: 'dots', color: '#FF9DB6', ground: '#C2337A' },
+    filter: 'vivid',
+    layers: [
+      { kind: 'sticker', mode: 'art', art: 'selfie', size: 0.54, x: 0.79, y: 0.75, portrait: { x: 0.68, y: 0.83, size: 0.58 } },
+      { kind: 'sticker', mode: 'art', art: 'bubble', color: WHITE, text: ctx.greeting, size: 0.64, rotation: -4, x: 0.27, y: 0.25, portrait: { x: 0.42, y: 0.15, size: 0.72 } },
+      {
+        kind: 'text',
+        text: ctx.destination,
+        font: 'marker',
+        size: fitTitleSize(ctx.destination, 0.16, 8),
+        color: '#FFD23F',
+        uppercase: true,
+        effect: 'outline',
+        effectColor: INK,
+        width: 0.56,
+        rotation: -5,
+        x: 0.31,
+        y: 0.84,
+        portrait: { x: 0.5, y: 0.5, width: 0.94 },
+      },
+    ],
+    back: { paper: 'white', font: 'marker', ink: INK, size: 0.044, stamp: 'heart', stampColor: '#C2337A', airmail: false },
+  }),
+
+  // Rêverie : des photos qui s'envolent avec la montgolfière.
+  dream: (ctx) => ({
+    layout: 'polaroids',
+    frame: 'polaroid',
+    frameColor: WHITE,
+    background: gradient('lagoon'),
+    filter: 'soft',
+    layers: [
+      { kind: 'sticker', mode: 'art', art: 'hotAir', size: 0.4, rotation: 5, x: 0.88, y: 0.23, portrait: { x: 0.79, y: 0.16, size: 0.42 } },
+      { kind: 'sticker', mode: 'art', art: 'regatta', size: 0.36, rotation: -3, x: 0.12, y: 0.81, portrait: { x: 0.17, y: 0.52, size: 0.34 } },
+      {
+        kind: 'text',
+        text: ctx.destination,
+        font: 'dancing',
+        size: fitTitleSize(ctx.destination, 0.14, 9),
+        color: WHITE,
+        plate: 'pill',
+        plateColor: LAGON,
+        rotation: -2,
+        width: 0.7,
+        x: 0.55,
+        y: 0.89,
+        portrait: { x: 0.7, y: 0.91, width: 0.54, size: fitTitleSize(ctx.destination, 0.13, 6) },
+      },
+    ],
+    back: { paper: 'white', font: 'dancing', ink: LAGON_DARK, size: 0.056, stamp: 'balloon', stampColor: LAGON, airmail: true },
+  }),
+
   // Carte ancienne : papier crème, photo vieillie, tampon rond.
   vintage: (ctx) => ({
     layout: 'framed',

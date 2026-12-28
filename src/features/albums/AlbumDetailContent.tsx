@@ -20,9 +20,11 @@ import {
   EmptyState,
   Fab,
   Icon,
-  IconButton,
+  memoryColors,
+  RoundIcon,
   Screen,
   ScreenHeader,
+  StickerTop,
   Text,
   useTheme,
   useToast,
@@ -376,7 +378,7 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
   const empty =
     counts.total === 0 ? (
       <EmptyState
-        icon="images-outline"
+        sticker="instant"
         title={t('albums.detail.emptyTitle')}
         message={t('albums.detail.emptyMessage')}
         actionLabel={t('albums.detail.add')}
@@ -436,12 +438,14 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
         />
       }
     />
-  ) : (
-    <ScreenHeader
+  ) : null;
+  const top = selecting ? null : (
+    <StickerTop
       title={album.name}
+      colors={memoryColors.memories}
       back={() => backToAlbums(tripId)}
       right={
-        <IconButton
+        <RoundIcon
           icon="ellipsis-horizontal"
           accessibilityLabel={t('albums.detail.menu')}
           onPress={() => setMenuOpen(true)}
@@ -455,6 +459,7 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
     <Screen
       // Sans marge latérale : les vignettes vont d'un bord à l'autre de l'écran.
       padded={false}
+      edges={selecting ? ['top', 'bottom'] : ['bottom']}
       header={header}
       footer={
         selecting ? (
@@ -483,6 +488,7 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
         )
       }
       testID="album-screen">
+      {top}
       <FlatList
         data={media}
         keyExtractor={(item) => item.id}
