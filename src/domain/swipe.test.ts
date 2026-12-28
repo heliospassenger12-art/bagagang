@@ -1,5 +1,5 @@
 import type { Place, PlaceKind, RankedPlace } from './places';
-import { swipeCenter, swipeDeck, swipeKey, swipePool, themesWithoutIdeas, withoutFoodChains } from './swipe';
+import { swipeCenter, fullSwipeDeck, swipeDeck, swipeKey, swipePool, themesWithoutIdeas, withoutFoodChains } from './swipe';
 
 const entry = (id: string, themes: string[] = [], kind = 'monument'): RankedPlace =>
   ({ place: { id, name: id, themes, kind }, distanceMeters: null, score: 50, likedBy: [], matchedThemes: [], wishedBy: [] }) as unknown as RankedPlace;
@@ -110,4 +110,14 @@ it('à chaque tour, un thème qui a de vraies photos passe avant un thème qui n
   const ranked = [entry('bistrot', ['localFood'], 'restaurant'), entry('cathédrale', ['history']), entry('café', ['localFood'], 'cafe'), entry('musée', ['history'], 'museum')];
   const deck = swipeDeck(ranked, { wishedIds: [], skippedIds: [], hasPhoto: ({ place }) => place.themes.includes('history'), canShow: () => true, themes: ['localFood', 'history'] });
   expect(deck.map(({ place }) => place.id)).toEqual(['cathédrale', 'bistrot', 'musée', 'café']);
+});
+
+it('remplit le paquet : mes thèmes d’abord, puis les autres idées, sans doublon ni idée déjà passée', () => {
+  const place = (id: string, theme: string) => ({ place: { id, kind: id, themes: [theme] } }) as unknown as RankedPlace;
+  const mine = [place('parc', 'nature')];
+  const near = [place('parc', 'nature'), place('musee', 'museums'), place('passe', 'museums')];
+  const far = [...near, place('loin', 'history')];
+  const options = { wishedIds: [], skippedIds: ['passe'], hasPhoto: () => true, themes: ['nature' as const] };
+  expect(fullSwipeDeck(mine, [near, far], options).map((entry) => entry.place.id)).toEqual(['parc', 'musee', 'loin']);
+  expect(fullSwipeDeck(mine, [near, far], { ...options, max: 2 })).toHaveLength(2);
 });

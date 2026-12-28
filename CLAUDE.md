@@ -337,10 +337,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   par pays, et pour la France les 200 plus grandes et 52 villes de vacances : `docs/villes/france.json`) ; « Illustration », jamais une photo. Couverture d'un voyage : `TripCoverImage` (l'image de l'app dessous, donc jamais de trou sans réseau).
 
 - **« Ça vous tente ? »** (`SwipeScreen`, `/trip/<id>/discover/swipe`, `src/domain/swipe.ts`) : les idées une par une, en
-  grand (paquet de 20 lieux, ceux avec photo d'abord, tiré à l'ouverture ; petite ville : complété par le catalogue du séjour
-  et par des cartes sans photo, `useSwipeCandidates`). Seulement MES thèmes (sinon ceux du groupe) et autour du logement placé
-  (`swipePool`, `swipeCenter`, 15 km) ; sans logement placé, le centre de la ville, et l'écran le dit. « Voir aussi les
-  autres idées » élargit. « J'aime » (glisser à droite ou cœur) = `addWish`
+  grand (paquet de 100 lieux, demande du 29/12, ceux avec photo d'abord, tiré à l'ouverture ; petite ville : complété par le catalogue du séjour
+  et par des cartes sans photo, `useSwipeCandidates`). MES thèmes d'abord, autour du logement placé (`swipePool`, `swipeCenter`, 15 km), sinon du centre, puis les
+  autres idées jusqu'à remplir le paquet (`fullSwipeDeck` ; ni en pleine nature, ni pour des envies à dates : là, « Voir aussi les autres idées »). « J'aime » (glisser à droite ou cœur) = `addWish`
   (même partage que les goûts) ; « Passer » = `skipPlace`, gardé sur CE téléphone (`session.skippedPlacesByKey`),
   jamais synchronisé : personne ne voit ce qu'un autre a refusé. Toujours deux boutons en plus du geste (web,
   accessibilité) et « Revenir ». Crédit de la photo affiché sur la carte. Le paquet sert CHAQUE thème choisi à son
@@ -348,7 +347,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   lieu est dit à la fin (`themesWithoutIdeas`). Jamais un resto de chaîne (`withoutFoodChains`). On y revient par « Continuer les idées » (Envies). Grand Nord : `polarIdeas.ts` (activités,
   jamais un lieu ni une agence), photos `polarPhotos.ts` marquées « Illustration ». Hors catalogue (Laponie, Islande…) : lieux de
   `catalog/tops/around/`, GÉNÉRÉ par `docs/tops/autour.py`. « Mes envies » liste aussi ses lieux.
-  Depuis le 29/12 : une rangée de familles en haut (une famille touchée = toutes ses idées, quels que soient mes thèmes), carte un peu penchée sur une carte jaune.
+  Rien au-dessus de la carte (ni familles, ni thèmes, ni phrase : retirés le 29/12, « aucun intérêt ») ; « Changer mes thèmes » est à la fin du paquet. Carte un peu penchée sur une carte jaune.
   La photo prend toute la carte ; nom, infos et crédit posés dessus (`colors.overlay`, texte `colors.onMedia`).
 - **La loupe des thèmes** (`src/domain/themeSearch.ts`, « Pour votre séjour ») : un mot du quotidien (« chien », « bière ») mène au
   thème. Mots dans `discover.themeSearch.words` ; tout nouveau thème doit avoir les siens (test).

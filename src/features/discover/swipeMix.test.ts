@@ -12,7 +12,7 @@ const deckFor = (themes: InterestTheme[]) => {
     profiles: [{ userId: 'moi', themes, wishes: [], maybes: [] }] as never,
     center: lyon ? { point: lyon.center, kind: 'center' } : null,
   });
-  return swipeDeck(pool, { wishedIds: [], skippedIds: [], hasPhoto: ({ place }) => place.id in PLACE_PHOTOS || place.id in CATALOG_PHOTOS, canShow: () => true, themes });
+  return swipeDeck(pool, { wishedIds: [], skippedIds: [], hasPhoto: ({ place }) => place.id in PLACE_PHOTOS || place.id in CATALOG_PHOTOS, canShow: () => true, themes, max: 20 });
 };
 
 it('Lyon : chaque thème choisi est servi, et aucun genre ne prend tout le paquet', () => {

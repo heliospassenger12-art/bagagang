@@ -57,8 +57,8 @@ export function withoutFoodChains(places: readonly Place[]): Place[] {
   return places.filter((place) => !food(place) || !(place.brand || (place.source === 'osm' && chains.has(normalizeSearch(place.name)))));
 }
 
-/** Nombre de cartes d'un paquet : assez pour choisir, pas assez pour se lasser. */
-export const SWIPE_DECK_SIZE = 20;
+/** Nombre de cartes d'un paquet (demande du 29/12 : 100 au lieu de 20). */
+export const SWIPE_DECK_SIZE = 100;
 
 export interface SwipeDeckOptions {
   /** Lieux déjà dans ses envies : on ne les repropose pas. */
@@ -125,6 +125,18 @@ export function swipeDeck(ranked: readonly RankedPlace[], options: SwipeDeckOpti
       deck.push(entry);
       found = true;
     }
+  }
+  return deck;
+}
+
+/** Mes thèmes d'abord, puis les autres idées, des plus proches aux plus lointaines, jusqu'à remplir le paquet. */
+export function fullSwipeDeck(mine: readonly RankedPlace[], others: readonly (readonly RankedPlace[])[], options: SwipeDeckOptions): RankedPlace[] {
+  const max = options.max ?? SWIPE_DECK_SIZE;
+  const deck = swipeDeck(mine, options);
+  for (const pool of others) {
+    if (deck.length >= max) break;
+    const skippedIds = [...options.skippedIds, ...deck.map((entry) => entry.place.id)];
+    deck.push(...swipeDeck(pool, { ...options, themes: undefined, kinds: undefined, skippedIds, max: max - deck.length }));
   }
   return deck;
 }
