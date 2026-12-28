@@ -19,6 +19,13 @@ export type TopKind = (typeof TOP_GROUPS)[number]['kinds'][number];
 export const TOP_KINDS: readonly TopKind[] = TOP_GROUPS.flatMap((group): readonly TopKind[] => group.kinds);
 export const isTopKind = (value: unknown): value is TopKind => (TOP_KINDS as readonly unknown[]).includes(value);
 
+/**
+ * Genres précis que « Les tops » n'ont pas : ceux des lieux insolites (docs/villes/insolites.py), et la place d'une ville.
+ */
+export const ODD_KINDS = ['ghosttown', 'tree', 'rock', 'nature', 'cemetery', 'library', 'mine', 'ship', 'art', 'street', 'square'] as const;
+export type OddKind = (typeof ODD_KINDS)[number];
+export const isOddKind = (value: unknown): value is OddKind => (ODD_KINDS as readonly unknown[]).includes(value);
+
 export type Continent = 'EU' | 'AF' | 'AS' | 'NA' | 'SA' | 'OC';
 export const CONTINENTS: readonly Continent[] = ['EU', 'AF', 'AS', 'NA', 'SA', 'OC'];
 

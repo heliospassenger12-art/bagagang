@@ -329,6 +329,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   habitants ; `src/domain/towns.ts`, `src/services/towns.ts`, retenues dans `src/data/townBook.ts` pour que `knownDestination` les trouve) et
   `public/lieux/` (lieux connus avec photo, `src/domain/sights.ts`, `useAround`). GÉNÉRÉS : ne pas les éditer. Autour d'une ville on montre
   30 km, et une AUTRE ville n'est jamais une activité (Genève n'est pas « à ne pas manquer » à Annecy).
+- **« Je cherche des idées »** (28/12, `/ideas`, `src/features/ideas/`, `src/domain/ideas.ts`, `src/services/ideas.ts`) : la pochette ouvre le
+  monde entier. Une recherche (pays, villes), UNE rangée de continents, puis des rangées de photos : à ne pas manquer, insolite, pays, tops 100,
+  « Où partir ? ». Page d'un pays (`/ideas/JP`), d'une ville (`/ideas/city`), listes entières ; tout mène à « Nouveau voyage », destination écrite.
+  `public/pays/` est GÉNÉRÉ (`docs/villes/pays.py`). Numéro = nombre d'articles, jamais une note ; l'insolite n'est pas numéroté (`Place.odd`).
+- **Dessins des villes** (`townArt(nom, pays)`, `src/services/townArt.ts`) : celui de l'app, sinon celui du site (`public/villes-dessins/`, vingt
+  par pays) ; « Illustration », jamais une photo. Couverture d'un voyage : `TripCoverImage` (l'image de l'app dessous, donc jamais de trou sans réseau).
 
 - **« Ça vous tente ? »** (`SwipeScreen`, `/trip/<id>/discover/swipe`, `src/domain/swipe.ts`) : les idées une par une, en
   grand (paquet de 20 lieux, ceux avec photo d'abord, tiré à l'ouverture ; petite ville : complété par le catalogue du séjour

@@ -4,7 +4,7 @@ import type { PlaceKind, Place, PriceLevel } from '@/domain/places';
 import type { ShelfKey } from '@/domain/shelves';
 import type { EventTaste } from '@/domain/themeGroups';
 import type { ID, InterestTheme } from '@/domain/types';
-import type { TopKind } from '@/domain/tops';
+import type { OddKind, TopKind } from '@/domain/tops';
 import { worshipKindOf } from '@/domain/worship';
 import { t, type TKey } from '@/i18n';
 import { findAroundPlace } from '@/services/aroundPlaces';
@@ -158,7 +158,7 @@ function worshipLabel(name: string): string | null {
 }
 
 /** Genre d'un lieu ; `topKind` (destination hors catalogue) est plus précis : « Cascade », pas « Point de vue ». */
-export function kindLabel(kind: PlaceKind, topKind?: TopKind, name = ''): string {
+export function kindLabel(kind: PlaceKind, topKind?: TopKind | OddKind, name = ''): string {
   if (topKind) return t(`discover.topKinds.${topKind}` as TKey);
   return (kind === 'church' ? worshipLabel(name) : null) ?? t(`discover.kinds.${kind}` as TKey);
 }
@@ -207,6 +207,7 @@ export function shelfPath(tripId: ID, shelf: ShelfKey): string {
 
 export const SHELF_LOOKS: Readonly<Record<ShelfKey, { icon: IconName; tone: Tone }>> = {
   see: { icon: 'star', tone: 'accent' },
+  odd: { icon: 'sparkles', tone: 'primary' },
   nature: { icon: 'leaf', tone: 'success' },
   eat: { icon: 'restaurant', tone: 'warning' },
   thrills: { icon: 'flash', tone: 'accent' },

@@ -1,11 +1,11 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { countdownLabel, tripStatus } from '@/domain/dates';
 import { formatTripDates } from '@/domain/oneWay';
 import { routeLabel } from '@/domain/roadTrip';
 import type { Trip, User } from '@/domain/types';
-import { tripCover } from '@/features/trip/tripCover';
+import { TripCoverImage } from '@/features/trip/TripCoverImage';
 import { t, tn } from '@/i18n';
 import { AvatarStack, Badge, Icon, PressableScale, Text, useTheme } from '@/ui';
 
@@ -49,7 +49,7 @@ export function TripCard({ trip, members, onPress, accessibilityActions, onAcces
       style={[shadow.md, { borderRadius: radius.xl, backgroundColor: colors.surfaceAlt }]}
       testID={testID}>
       <View style={[styles.cover, { borderRadius: radius.xl }]}>
-        <Image source={tripCover(trip)} resizeMode="cover" style={styles.image} />
+        <TripCoverImage trip={trip} style={styles.image} />
         {/* Fondu, pas de bandeau : le dessin reste entier et le texte blanc se lit. */}
         <LinearGradient colors={['transparent', colors.overlay, colors.overlay]} locations={[0, 0.62, 1]} style={styles.shade} />
         <View style={{ padding: spacing.md, paddingLeft: editing ? spacing.xxl : spacing.md, alignItems: 'flex-start' }}>

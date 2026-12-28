@@ -40,6 +40,7 @@ import { earth } from './earth';
 import { globe } from './globe';
 import { roadtrip } from './roadtrip';
 import { inspiration } from './inspiration';
+import { ideas } from './ideas';
 import { stay } from './stay';
 import { tops } from './tops';
 
@@ -87,6 +88,7 @@ export const fr = {
   globe,
   roadtrip,
   inspiration,
+  ideas,
   stay,
   tops,
 } as const;

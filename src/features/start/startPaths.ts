@@ -4,7 +4,7 @@ import type { Href } from 'expo-router';
 export const START_PATHS = {
   organize: '/trip/new',
   import: '/trip/new?import=1',
-  ideas: '/inspiration',
+  ideas: '/ideas',
   // L'accueil : c'est lui, la liste des voyages en cours et à venir.
   future: '/',
   past: '/past',

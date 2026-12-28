@@ -15,6 +15,11 @@ export function tripCover(trip: Pick<Trip, 'coverKey' | 'destination' | 'type'>)
   return trip.coverKey === COVER_BY_TRIP_TYPE[trip.type] ? defaultCover(trip) : COVERS[trip.coverKey];
 }
 
+/** Le voyage montre-t-il sa ville ? Pas quand une image a été choisie à la main, ni quand le type de voyage raconte mieux. */
+export function wantsTownArt({ coverKey, destination, type }: Pick<Trip, 'coverKey' | 'destination' | 'type'>): boolean {
+  return coverKey === COVER_BY_TRIP_TYPE[type] && type !== 'ski' && type !== 'trek' && type !== 'boat' && !isRoadTrip(destination);
+}
+
 /** L'image à montrer pour un choix du sélecteur (le choix d'office prend l'image de la destination). */
 export function coverChoice(key: CoverKey, trip: Pick<Trip, 'destination' | 'type'>): ImageSourcePropType {
   return tripCover({ ...trip, coverKey: key });

@@ -50,8 +50,8 @@ export async function findTown(text: string): Promise<Town | null> {
 
 const NONE: readonly Town[] = [];
 
-/** Pendant la saisie : la ville reconnue, et celles à proposer (jamais une ville que l'app connaît déjà mieux). */
-export function useTownSearch(text: string): { exact: Town | null; suggestions: Town[] } {
+/** Pendant la saisie : la ville reconnue, et celles à proposer (sauf avec `all` : jamais une ville que l'app connaît déjà mieux). */
+export function useTownSearch(text: string, all = false): { exact: Town | null; suggestions: Town[] } {
   const key = townShard(text);
   const [loaded, setLoaded] = useState<{ key: string; towns: readonly Town[] } | null>(null);
   useEffect(() => {
@@ -68,8 +68,8 @@ export function useTownSearch(text: string): { exact: Town | null; suggestions: 
   return useMemo(
     () => ({
       exact: exactTown(text, towns),
-      suggestions: searchTowns(text, towns, 12).filter((town) => findDestination(town.name, DESTINATIONS)?.country !== town.country),
+      suggestions: searchTowns(text, towns, 12).filter((town) => all || findDestination(town.name, DESTINATIONS)?.country !== town.country),
     }),
-    [text, towns],
+    [text, towns, all],
   );
 }

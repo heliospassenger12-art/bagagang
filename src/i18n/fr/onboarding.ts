@@ -13,7 +13,7 @@ export const onboarding = {
   ways: {
     organize: { title: 'Mon voyage de A\u00a0à\u00a0Z', hint: 'Trois questions, et c’est lancé' },
     import: { title: 'J’importe mon voyage', hint: 'Billets et réservations, l’app range tout' },
-    ideas: { title: 'Je cherche des idées', hint: '100 idées en Europe' },
+    ideas: { title: 'Je cherche des idées', hint: 'Le monde entier, ville par ville' },
     future: { title: 'Mes futurs voyages', hint: 'En cours et à venir' },
     past: { title: 'Mes anciens voyages', hint: 'Pour s’en souvenir' },
   },

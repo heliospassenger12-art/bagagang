@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Image, ScrollView, StyleSheet, View } from 'react-native';
+import { FlatList, Image, StyleSheet, View } from 'react-native';
 
 import { formatDistance } from '@/domain/itinerary';
 import type { Place, RankedPlace } from '@/domain/places';
@@ -28,6 +28,7 @@ export function PlaceShelf({ title, places, onOpen, onAll, allLabel, testID, car
     <View style={{ gap: spacing.sm }} testID={testID}>
       <PressableScale
         disabled={!onAll}
+        disabledOpacity={1}
         onPress={onAll}
         accessibilityRole={onAll ? 'button' : 'header'}
         accessibilityLabel={allLabel ?? title}
@@ -45,11 +46,19 @@ export function PlaceShelf({ title, places, onOpen, onAll, allLabel, testID, car
           </>
         ) : null}
       </PressableScale>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityLabel={title} contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.md, paddingBottom: spacing.sm }}>
-        {places.map((entry) => (
-          <ShelfCard key={entry.place.id} entry={entry} onPress={() => onOpen(entry.place.id)} testID={cardTestID?.(entry.place.id) ?? `${testID}-${entry.place.id}`} />
-        ))}
-      </ScrollView>
+      {/* Seules les cartes proches de l'écran sont montées : une ville a sept rayons, et chaque carte sa photo. */}
+      <FlatList
+        horizontal
+        data={places}
+        keyExtractor={(entry) => entry.place.id}
+        renderItem={({ item: entry }) => <ShelfCard entry={entry} onPress={() => onOpen(entry.place.id)} testID={cardTestID?.(entry.place.id) ?? `${testID}-${entry.place.id}`} />}
+        initialNumToRender={3}
+        maxToRenderPerBatch={4}
+        windowSize={3}
+        showsHorizontalScrollIndicator={false}
+        accessibilityLabel={title}
+        contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.md, paddingBottom: spacing.sm }}
+      />
     </View>
   );
 }

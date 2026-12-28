@@ -3,7 +3,6 @@ import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AIRPORTS } from '@/data/airports';
 import { catalogCityFor } from '@/data/catalog';
-import { destinationArt } from '@/data/destinationArt';
 import { DESTINATIONS, ALL_COUNTRIES, knownDestination } from '@/data/destinations';
 import { skiResorts } from '@/data/ski';
 import { TRANSPORT_CITIES } from '@/data/transport';
@@ -17,6 +16,7 @@ import { t } from '@/i18n';
 import { rememberTown, useTownBook } from '@/data/townBook';
 import type { Town } from '@/domain/towns';
 import { catalogPhoto } from '@/services/placePhotos';
+import { townArt } from '@/services/townArt';
 import { useTownSearch } from '@/services/towns';
 import { Icon, IconButton, PressableScale, RemoteImage, Text, TextField, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
@@ -172,7 +172,7 @@ export function DestinationField({
                 { gap: spacing.sm, paddingHorizontal: spacing.md },
                 index > 0 ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border } : null,
               ]}>
-              <DestinationThumb destinationKey={destination.key} />
+              <DestinationThumb destination={destination} />
               <Text variant="body" weight="semibold" numberOfLines={1} style={styles.flexShrink}>
                 {destination.name}
               </Text>
@@ -215,12 +215,13 @@ function regionOf(destination: Destination): string | null {
 }
 
 /** Vignette d'une proposition : photo de la station de ski, dessin BagaGang de la ville, sinon une icône. */
-function DestinationThumb({ destinationKey }: { destinationKey: string }) {
+function DestinationThumb({ destination }: { destination: Destination }) {
+  const destinationKey = destination.key;
   const { colors, radius } = useTheme();
   const [failed, setFailed] = useState(false);
   const ski = isSkiDestinationKey(destinationKey);
   const photo = ski ? catalogPhoto(destinationKey) : null;
-  const source = photo ? { uri: thumbUrl(photo) } : ski ? null : destinationArt(destinationKey);
+  const source = photo ? { uri: thumbUrl(photo) } : ski ? null : townArt(destination.name, destination.country);
   return (
     <View style={[styles.thumb, { borderRadius: radius.sm, backgroundColor: colors.primarySoft }]}>
       {source && !failed ? (

@@ -50,4 +50,17 @@ describe('lieux autour d’une ville et rayons', () => {
     const ids = shelves.flatMap((shelf) => shelf.places.map((entry) => entry.place.id));
     expect(new Set(ids).size).toBe(ids.length);
   });
+
+  it('« Insolite » : son rayon, et le genre exact du lieu', () => {
+    const odd = readSights([
+      ['ghosttown', 'Q21', 'Village vide', 45.9, 6.1, 1, photo, 'village abandonné'],
+      ['tree', 'Q22', 'Vieux tilleul', 45.91, 6.11, 1, photo, ''],
+      ['art', 'Q23', 'Grande tête', 45.92, 6.12, 1, photo, 'sculpture géante'],
+      ['bridge', 'Q24', 'Pont', 45.93, 6.13, 1, photo],
+    ]);
+    expect(odd.map(({ place }) => place.topKind)).toEqual(['ghosttown', 'tree', 'art', 'bridge']);
+    // Sans photo ici : ils ne sont donc pas déjà dans « À ne pas manquer ».
+    const shelves = shelvesOf(rankPlaces(sightsNear(odd, annecy), { profiles: [], anchor: annecy, radiusKm: 30 }), 'city', () => false);
+    expect(shelves.find((shelf) => shelf.key === 'odd')?.places.map((entry) => entry.place.name).sort()).toEqual(['Grande tête', 'Vieux tilleul', 'Village vide']);
+  });
 });

@@ -1,4 +1,4 @@
-import { exactTown, readTowns, searchTowns, townShard } from './towns';
+import { exactTown, readTowns, searchTowns, townArtKey, townShard } from './towns';
 
 const rows = [
   ['Saint-Denis', 'FR', 'La Réunion', -20.88, 55.45, 153000, 'Indian/Reunion'],
@@ -37,5 +37,10 @@ describe('toutes les villes', () => {
     expect(searchTowns('saint-denis', towns).map((town) => town.name)).toEqual(['Saint-Denis (Seine-Saint-Denis)']);
     expect(searchTowns('annecy', towns)).toEqual([]);
     expect(searchTowns('a', towns)).toEqual([]);
+  });
+
+  it('retrouve le dessin d’une ville comme le script qui l’a rangé', () => {
+    expect(townArtKey('FR', 'L’Haÿ-les-Roses')).toBe('fr-l-hay-les-roses');
+    expect(townArtKey('AE', 'Hatta (Dubaï)')).toBe('ae-hatta-dubai');
   });
 });

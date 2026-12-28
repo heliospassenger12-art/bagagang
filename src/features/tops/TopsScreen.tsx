@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 
+import { TOP_ATLAS } from '@/data/catalog/tops/atlas';
 import { thumbUrl } from '@/domain/placePhotos';
 import {
   EUROPE_SCOPE,
@@ -26,6 +27,12 @@ const THUMB = 64;
 /** L'endroit choisi suit d'une catégorie à l'autre, tant que l'app reste ouverte. */
 let lastScope: TopScope = EUROPE_SCOPE;
 
+/** « Les tops » ouverts depuis la page d'un pays. */
+function countryScope(code: string | undefined): TopScope | null {
+  const known = code ? TOP_ATLAS.countries[code] : undefined;
+  return code && known ? { continent: known[1], country: code, region: null } : null;
+}
+
 function infoOf(kind: TopKind): string[] {
   const chosen = kind === 'beach' || kind === 'hike';
   return [
@@ -49,11 +56,11 @@ export function warningOf(kind: TopKind): string {
 
 /** Une catégorie : un endroit, et la liste numérotée des lieux les plus connus, avec leur photo. */
 export function TopsScreen() {
-  const params = useLocalSearchParams<{ kind?: string }>();
+  const params = useLocalSearchParams<{ kind?: string; country?: string }>();
   const kind = isTopKind(params.kind) ? params.kind : 'beach';
   const { colors, radius, spacing } = useTheme();
   const { places, failed, retry } = useTopPlaces(kind);
-  const [wanted, setWanted] = useState<TopScope>(lastScope);
+  const [wanted, setWanted] = useState<TopScope>(() => countryScope(params.country) ?? lastScope);
   const [choosing, setChoosing] = useState(false);
   const [opened, setOpened] = useState<TopPlace | null>(null);
   const [showing, setShowing] = useState(false);

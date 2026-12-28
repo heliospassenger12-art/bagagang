@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { Image, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useTripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
@@ -34,7 +34,7 @@ import { CurrentUserChip } from './CurrentUserChip';
 import { NewsCard } from './NewsCard';
 import { NextStepCard } from './NextStepCard';
 import { PrepCard } from './PrepCard';
-import { tripCover } from './tripCover';
+import { TripCoverImage } from './TripCoverImage';
 import { TodayCard } from './TodayCard';
 import { TripMenu } from './TripMenu';
 import { TripUnavailable } from './TripUnavailable';
@@ -86,12 +86,7 @@ export function TripOverviewScreen() {
         {/* --- Couverture ------------------------------------------------- */}
         <View style={[styles.cover, { height: COVER_HEIGHT + insets.top, backgroundColor: colors.surfaceAlt }]}>
           {/* Largeur et hauteur explicites : sans elles, l'image garde sa taille d'origine et déborde. */}
-          <Image
-            source={tripCover(trip)}
-            resizeMode="cover"
-            accessibilityLabel={t('trip.overview.coverLabel')}
-            style={styles.coverImage}
-          />
+          <TripCoverImage trip={trip} accessibilityLabel={t('trip.overview.coverLabel')} style={styles.coverImage} />
           {/* Voile sombre : le texte blanc reste lisible quelle que soit l'illustration. */}
           <LinearGradient colors={['transparent', colors.overlay, colors.overlay]} locations={[0, 0.42, 1]} style={StyleSheet.absoluteFill} />
           <View style={[styles.coverBar, { paddingTop: insets.top + spacing.xs, paddingHorizontal: spacing.md }]}>

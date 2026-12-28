@@ -1,11 +1,11 @@
 import { Image as ExpoImage } from 'expo-image';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { countdownLabel } from '@/domain/dates';
 import { formatTripDates } from '@/domain/oneWay';
 import type { MemoryCounts, TripCover } from '@/domain/memories';
 import type { Trip } from '@/domain/types';
-import { tripCover } from '@/features/trip/tripCover';
+import { TripCoverImage } from '@/features/trip/TripCoverImage';
 import { t } from '@/i18n';
 import { Badge, Icon, PressableScale, Text, useTheme, type IconName } from '@/ui';
 
@@ -73,9 +73,8 @@ export function TripFolder({ trip, finished, counts, cover, width, onOpen }: Tri
               testID={`memories-folder-photo-${trip.id}`}
             />
           ) : (
-            <Image
-              source={tripCover(trip)}
-              resizeMode="cover"
+            <TripCoverImage
+              trip={trip}
               accessibilityIgnoresInvertColors
               style={styles.fill}
               testID={`memories-folder-illustration-${trip.id}`}

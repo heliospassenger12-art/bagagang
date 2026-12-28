@@ -20,6 +20,11 @@ export function townShard(text: string): string | null {
 
 const isText = (value: unknown): value is string => typeof value === 'string';
 
+/** Nom du fichier du dessin d'une ville : le même calcul que `slug` dans docs/villes/planches.py. */
+export function townArtKey(country: string, name: string): string {
+  return `${country.toLowerCase()}-${normalizeDestination(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+}
+
 /** Relit un fichier ; une ligne abîmée est sautée. Les plus peuplées d'abord (ordre du fichier). */
 export function readTowns(json: unknown): Town[] {
   if (!Array.isArray(json)) return [];

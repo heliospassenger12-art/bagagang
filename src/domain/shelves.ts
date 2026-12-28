@@ -6,7 +6,7 @@ import { EATING_KINDS, normalizeSearch, SNOW_KINDS, THRILL_KINDS, type Place, ty
 import type { TripStyle } from './themeGroups';
 import type { InterestTheme } from './types';
 
-export const SHELVES = ['see', 'nature', 'eat', 'thrills', 'family', 'culture', 'snow', 'evening', 'relax', 'shops'] as const;
+export const SHELVES = ['see', 'odd', 'nature', 'eat', 'thrills', 'family', 'culture', 'snow', 'evening', 'relax', 'shops'] as const;
 export type ShelfKey = (typeof SHELVES)[number];
 export const isShelf = (value: unknown): value is ShelfKey => (SHELVES as readonly unknown[]).includes(value);
 
@@ -19,6 +19,7 @@ const SNOW = new Set<PlaceKind>([...SNOW_KINDS, 'snowPark', 'iceRink']);
 
 const FITS: Readonly<Record<ShelfKey, (place: Place) => boolean>> = {
   see: SEE,
+  odd: (place) => place.odd !== undefined,
   nature: (place) => ['park', 'viewpoint', 'beach'].includes(place.kind) && place.themes.some((theme) => NATURE.includes(theme)),
   eat: (place) => EATING.has(place.kind) && place.kind !== 'bar',
   thrills: (place) => THRILLS.has(place.kind),

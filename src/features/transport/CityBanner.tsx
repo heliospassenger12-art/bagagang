@@ -1,16 +1,18 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Image, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
-import { destinationArt } from '@/data/destinationArt';
 import { knownDestination } from '@/data/destinations';
-import { Text, useTheme } from '@/ui';
+import { townArt } from '@/services/townArt';
+import { RemoteImage, Text, useTheme } from '@/ui';
 
 /** Le nom de la ville sur son illustration ; ville pas dessinée : le nom seul. */
 export function CityBanner({ name }: { name: string }) {
   const { colors, radius, spacing } = useTheme();
   const known = knownDestination(name);
-  const art = known ? destinationArt(known.key) : null;
-  if (!art) {
+  const [failed, setFailed] = useState(false);
+  const art = known ? townArt(known.name, known.country) : null;
+  if (!art || failed) {
     return (
       <Text variant="title2" accessibilityRole="header" testID="transport-city-title">
         {name}
@@ -19,7 +21,7 @@ export function CityBanner({ name }: { name: string }) {
   }
   return (
     <View style={[styles.banner, { borderRadius: radius.lg, backgroundColor: colors.surfaceAlt }]} testID="transport-city-banner">
-      <Image source={art} resizeMode="cover" style={styles.image} accessible={false} />
+      <RemoteImage source={art} resizeMode="cover" style={styles.image} accessible={false} onError={() => setFailed(true)} />
       <LinearGradient colors={['transparent', colors.overlay]} style={StyleSheet.absoluteFill} />
       <Text variant="title" accessibilityRole="header" style={{ color: colors.onMedia, padding: spacing.md }} testID="transport-city-title">
         {name}

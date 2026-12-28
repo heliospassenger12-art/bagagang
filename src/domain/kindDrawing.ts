@@ -4,11 +4,11 @@
  */
 import { polarKeyOf } from './polarIdeas';
 import type { Place, PlaceKind } from './places';
-import type { TopKind } from './tops';
+import type { OddKind, TopKind } from './tops';
 import { worshipKindOf } from './worship';
 
 /** Genres précis des « tops » : le dessin qui leur va ; les autres (cascade, volcan…) gardent leur icône. */
-const FOR_TOP: Readonly<Partial<Record<TopKind, PlaceKind>>> = {
+const FOR_TOP: Readonly<Partial<Record<TopKind | OddKind, PlaceKind>>> = {
   garden: 'park',
   beach: 'beach',
   park: 'themePark',

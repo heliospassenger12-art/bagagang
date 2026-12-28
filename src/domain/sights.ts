@@ -6,7 +6,7 @@ import { AROUND_ID, starsOf, TOP_AS_PLACE } from './aroundPlaces';
 import { haversineMeters, isValidLatitude, isValidLongitude, type GeoPoint } from './itinerary';
 import type { CommonsPhoto } from './placePhotos';
 import type { Place, PlaceKind } from './places';
-import { isTopKind } from './tops';
+import { isOddKind, isTopKind, type OddKind, type TopKind } from './tops';
 import type { InterestTheme } from './types';
 
 /** Autour d'une ville : une demi-heure à trois quarts d'heure de route. */
@@ -25,7 +25,23 @@ const MORE: Readonly<Record<string, readonly [PlaceKind, readonly InterestTheme[
   bridge: ['monument', ['monuments', 'photo']],
   stadium: ['stadium', ['sport']],
   monument: ['monument', ['monuments', 'history']],
+  ghosttown: ['monument', ['history', 'photo']],
+  tree: ['viewpoint', ['nature', 'photo']],
+  rock: ['viewpoint', ['nature', 'viewpoints', 'photo']],
+  nature: ['viewpoint', ['nature', 'viewpoints', 'photo']],
+  cemetery: ['monument', ['history']],
+  library: ['monument', ['history', 'localCulture']],
+  mine: ['monument', ['history']],
+  ship: ['monument', ['history', 'family']],
+  art: ['monument', ['art', 'photo']],
+  street: ['neighborhood', ['localCulture', 'photo']],
 };
+
+/** Le genre à écrire sur la carte quand il est plus parlant que « Monument » ou « Point de vue ». */
+function preciseKind(code: string): TopKind | OddKind | undefined {
+  if (isOddKind(code) || code === 'bridge') return code;
+  return !(code in MORE) && isTopKind(code) ? code : undefined;
+}
 
 export interface Sight {
   place: Place;
@@ -45,40 +61,43 @@ export function tilesAround({ latitude, longitude }: GeoPoint, km = SIGHT_KM): s
 const isPhoto = (value: unknown): value is CommonsPhoto =>
   Array.isArray(value) && value.length === 6 && value.slice(0, 4).every((part) => typeof part === 'string') && value.slice(4).every((part) => typeof part === 'number');
 
-/** Relit une case ; une ligne abîmée ou d'un genre inconnu est sautée. */
+/** Relit une ligne ; `null` si elle est abîmée ou d'un genre inconnu. `odd` : la petite phrase d'un lieu insolite. */
+export function readSight(row: unknown): Sight | null {
+  if (!Array.isArray(row)) return null;
+  const [code, id, name, latitude, longitude, fame, photo, odd] = row as unknown[];
+  if (typeof code !== 'string' || typeof id !== 'string' || !/^Q\d+$/.test(id) || typeof name !== 'string' || typeof fame !== 'number') return null;
+  if (!isValidLatitude(latitude) || !isValidLongitude(longitude) || !isPhoto(photo)) return null;
+  const topKind = preciseKind(code);
+  const known = MORE[code] ?? (isTopKind(code) ? TOP_AS_PLACE[code] : undefined);
+  if (!known) return null;
+  const place: Place = {
+    id: `${AROUND_ID}${id}`,
+    city: null,
+    name,
+    kind: known[0],
+    ...(topKind ? { topKind } : null),
+    themes: [...known[1]],
+    durationMin: null,
+    price: null,
+    priceNote: '',
+    hours: '',
+    description: '',
+    address: '',
+    escaleStars: starsOf(fame),
+    fame,
+    bookingAdvised: false,
+    source: 'catalog',
+    wikidata: id,
+    latitude,
+    longitude,
+    ...(typeof odd === 'string' ? { odd } : null),
+  };
+  return { place, photo };
+}
+
+/** Relit une case. */
 export function readSights(json: unknown): Sight[] {
-  if (!Array.isArray(json)) return [];
-  return json.flatMap((row: unknown) => {
-    if (!Array.isArray(row)) return [];
-    const [code, id, name, latitude, longitude, fame, photo] = row as unknown[];
-    if (typeof code !== 'string' || typeof id !== 'string' || !/^Q\d+$/.test(id) || typeof name !== 'string' || typeof fame !== 'number') return [];
-    if (!isValidLatitude(latitude) || !isValidLongitude(longitude) || !isPhoto(photo)) return [];
-    const topKind = !(code in MORE) && isTopKind(code) ? code : undefined;
-    const known = MORE[code] ?? (topKind && TOP_AS_PLACE[topKind]);
-    if (!known) return [];
-    const place: Place = {
-      id: `${AROUND_ID}${id}`,
-      city: null,
-      name,
-      kind: known[0],
-      ...(topKind ? { topKind } : null),
-      themes: [...known[1]],
-      durationMin: null,
-      price: null,
-      priceNote: '',
-      hours: '',
-      description: '',
-      address: '',
-      escaleStars: starsOf(fame),
-      fame,
-      bookingAdvised: false,
-      source: 'catalog',
-      wikidata: id,
-      latitude,
-      longitude,
-    };
-    return [{ place, photo }];
-  });
+  return Array.isArray(json) ? json.flatMap((row: unknown) => readSight(row) ?? []) : [];
 }
 
 /** Les lieux à moins de `km` du point, sans doublon. */
