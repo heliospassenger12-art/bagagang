@@ -1,4 +1,4 @@
-import { familiesOf, inFamily, FAMILIES, isExploreKey, kindsIn, searchRanked, snowyFor } from './families';
+import { familiesOf, inFamily, FAMILIES, isExploreKey, kindsIn, placesInFamily, searchRanked, snowyFor } from './families';
 import { isCompanionOnly } from './companions';
 import { DAILY_KINDS, rankPlaces, type Place, type PlaceKind } from './places';
 
@@ -50,6 +50,15 @@ describe('familles d’Explorer', () => {
     const list = ranked([place('A', 'museum'), place('B', 'museum'), place('C', 'church')]);
     expect(kindsIn(list, (one) => one.kind)).toEqual([{ label: 'museum', count: 2 }, { label: 'church', count: 1 }]);
     expect(kindsIn(list.slice(0, 1), (one) => one.kind)).toEqual([]);
+  });
+
+  it('« Se détendre » : salles de sport et bibliothèques derrière les spas, sauf pour qui aime le sport', () => {
+    const near = { latitude: 45.9, longitude: 6.12 };
+    const list = [place('Salle', 'gym', { themes: ['fitness'] }), place('Bibliothèque', 'library', { latitude: 45.91 }), place('Hammam', 'spa', { latitude: 45.95 })];
+    const names = (themes: Place['themes']) =>
+      placesInFamily('relax', rankPlaces(list, { profiles: [{ userId: 'u1', themes, wishes: [], shared: true }], anchor: near, radiusKm: 30 })).map((entry) => entry.place.name);
+    expect(names([])).toEqual(['Hammam', 'Salle', 'Bibliothèque']);
+    expect(names(['fitness'])).toEqual(['Salle', 'Hammam', 'Bibliothèque']);
   });
 
   it('ne reconnaît que ses adresses', () => {

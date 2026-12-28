@@ -41,6 +41,16 @@ export function inFamily(key: FamilyKey, place: Place): boolean {
   return SHELVES_OF[key].some((shelf) => fitsShelf(shelf, place)) || (ALSO[key]?.includes(place.kind) ?? false);
 }
 
+/** Genres rangés là faute de mieux : on ne part pas en voyage pour une salle de sport ou une bibliothèque universitaire. */
+const LAST: Readonly<Partial<Record<FamilyKey, readonly PlaceKind[]>>> = { relax: ['gym', 'library'] };
+
+/** Les lieux d'une famille, dans l'ordre reçu ; un genre de `LAST` passe derrière, sauf si quelqu'un du gang l'aime ou l'a choisi. */
+export function placesInFamily(key: FamilyKey, ranked: readonly RankedPlace[]): RankedPlace[] {
+  const list = ranked.filter(({ place }) => inFamily(key, place));
+  const isLast = (entry: RankedPlace) => (LAST[key]?.includes(entry.place.kind) ?? false) && entry.likedBy.length + entry.wishedBy.length === 0;
+  return [...list.filter((entry) => !isLast(entry)), ...list.filter(isLast)];
+}
+
 export const isExploreKey = (value: unknown): value is ExploreKey =>
   typeof value === 'string' && ((FAMILIES as readonly string[]).includes(value) || ['snow', 'events', 'gang', 'all'].includes(value) || isCompanionFilter(value));
 

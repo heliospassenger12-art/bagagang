@@ -27,6 +27,7 @@ paths:
   Les anciens volets (Idées, Agenda, Pratique, Envies) perdaient les gens : ne pas les remettre, ni rien ajouter à cette page. Une image ouvre SA page
   (`FamilyScreen`, `/discover/family?f=see&around=…`) : pastilles par genre, liste, « Filtres » derrière une icône. En haut à droite : la CARTE (`ExplorerMap`, dans
   l'onglet : la ville en 3D, une famille à la fois, une carte par épingle en bas) et le CŒUR (`/wishes`, avec l'accord du gang). `useExplorer` donne les lieux aux trois.
+  « Se détendre » : salles de sport et bibliothèques en dernier (`LAST`, `placesInFamily`), sauf pour qui les aime.
   Tout nouveau genre de lieu doit avoir sa famille (test). « Sur place » est dans le menu du voyage, les transports aussi.
 
 - **« Que faire à Annecy ? »** (28/12, `WhatToDo`) : juste sous la couverture du voyage, avant « Préparer le voyage », des raccourcis vers les

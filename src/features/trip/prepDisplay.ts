@@ -94,7 +94,7 @@ export function bagLabel(progress: PrepProgress): string {
   const total = PREP_STEPS.length;
   const main =
     progress.done.length > 0
-      ? t('trip.prep.bagA11y', { count: progress.done.length, total, steps: joinSteps(progress.done) })
+      ? tn('trip.prep.bagA11y', progress.done.length, { total, steps: joinSteps(progress.done) })
       : t('trip.prep.bagEmpty');
   return progress.skipped.length > 0 ? `${main}. ${t('trip.prep.bagSkipped', { steps: joinSteps(progress.skipped) })}` : main;
 }

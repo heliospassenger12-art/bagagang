@@ -5,7 +5,7 @@ import { FAR_PARKS } from '@/data/catalog';
 import { applyBudget } from '@/domain/budget';
 import { companionFilters, isCompanionFilter, isCompanionOnly, matchesCompanion, withoutDog } from '@/domain/companions';
 import { formatTime } from '@/domain/dates';
-import { familiesOf, inFamily, isFamily, snowyFor, type ExploreKey } from '@/domain/families';
+import { familiesOf, isFamily, placesInFamily, snowyFor, type ExploreKey } from '@/domain/families';
 import { farParksNear } from '@/domain/farParks';
 import { INTEREST_THEMES } from '@/domain/interests';
 import { osmCacheKey, rankPlaces, type Place, type RankedPlace } from '@/domain/places';
@@ -109,7 +109,7 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false }: Exp
 
   /** Les lieux d'une grande image, déjà rangés. */
   const placesOf = (key: ExploreKey): RankedPlace[] => {
-    if (isFamily(key)) return ranked.filter(({ place }) => inFamily(key, place));
+    if (isFamily(key)) return placesInFamily(key, ranked);
     if (isCompanionFilter(key)) return everything.list.filter(({ place }) => matchesCompanion(place, key, { withoutDog: noDog }));
     if (key === 'gang') return ranked.filter(({ place }) => place.themes.some((theme) => groupThemes.includes(theme)));
     return key === 'all' ? ranked : [];

@@ -34,6 +34,7 @@ export const wishes = {
   remove: 'Retirer « {title} »',
   place: 'Lieu',
   mustOf: 'Incontournable de {names}',
+  mustMine: 'Votre incontournable',
   maybes: { one: '{count} pourquoi pas', other: '{count} pourquoi pas' },
   mustOn: 'Faire de {title} un incontournable',
   mustOff: '{title} : ne plus en faire un incontournable',

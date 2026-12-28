@@ -371,7 +371,10 @@ export const trip = {
     },
     current: 'en cours',
     bagEmpty: 'Valise sans autocollant',
-    bagA11y: 'Valise avec {count} autocollants sur {total} : {steps}',
+    bagA11y: {
+      one: 'Valise avec {count} autocollant sur {total} : {steps}',
+      other: 'Valise avec {count} autocollants sur {total} : {steps}',
+    },
     bagSkipped: 'Passées : {steps}',
     bagOpenHint: 'Touchez pour la voir en grand',
     steps: {

@@ -157,9 +157,10 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
   const groupRows = rows.filter((row) => row.shared && row.userIds.length > 0);
   const shownRows = show === 'mine' ? myRows : groupRows;
   const nameOf = (id: ID) => (id === me.id ? t('discover.group.you') : (ctx.usersById[id]?.name ?? '?'));
+  const mustLabel = (ids: ID[]) => (ids.length === 1 && ids[0] === me.id ? t('wishes.mustMine') : t('wishes.mustOf', { names: joinNames(ids.map(nameOf)) }));
   const subtitleOf = (row: Row) =>
     [
-      row.mustIds.length > 0 ? t('wishes.mustOf', { names: joinNames(row.mustIds.map(nameOf)) }) : row.isPlace ? t('wishes.place') : null,
+      row.mustIds.length > 0 ? mustLabel(row.mustIds) : row.isPlace ? t('wishes.place') : null,
       row.userIds.length > 0 ? tn('wishes.votes', row.userIds.length) : null,
       row.maybeIds.length > 0 ? tn('wishes.maybes', row.maybeIds.length) : null,
     ]
