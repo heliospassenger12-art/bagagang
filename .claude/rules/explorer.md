@@ -129,7 +129,7 @@ paths:
 
 - **« Matchs à voir »** (`MatchesScreen`, `/trip/<id>/discover/matches`, `src/domain/sports.ts`) : 25 sports, une grande image chacun
   (même page que « Excursions » : `PicturePage`, `PictureTile`, 28/12), qui ouvre une recherche web neutre (sport, lieu, mois du séjour, « billets » ; rien sur la personne). « Pendant votre séjour »
-  (28/12, `StayFixtures`, `src/domain/fixtures.ts`, `docs/matchs/README.md`) montre d'abord les vrais matchs à moins de 50 km ; jamais un match inventé, jamais Flashscore (conditions). « Stades et salles » vient d'OpenStreetMap (stade ; salle ou
+  (28/12, `StayFixtures`, `src/domain/fixtures.ts`, `docs/matchs/README.md`) montre d'abord les vrais matchs et tournois à moins de 50 km, sources gratuites seulement (pas d'abonnement, choix du propriétaire) ; jamais un match inventé, jamais Flashscore (conditions). « Stades et salles » vient d'OpenStreetMap (stade ; salle ou
   patinoire seulement avec au moins 1 000 places écrites), du plus grand au plus petit, avec le site officiel s'il
   y est écrit. « Avec billets » = événements Ticketmaster de catégorie sport, par la fonction `evenements` (mêmes
   conditions que les événements locaux : compte, voyage en ligne, clé posée par la propriétaire).

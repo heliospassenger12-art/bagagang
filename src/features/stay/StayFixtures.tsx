@@ -1,25 +1,30 @@
+import { Image } from 'expo-image';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { KIND_ART } from '@/data/kindArt';
 import { webSearchUrl } from '@/data/transport/build';
 import { formatDayShort, todayISO } from '@/domain/dates';
 import { fixturesDuring, type Fixture, type NearFixture } from '@/domain/fixtures';
 import { formatDistance, type GeoPoint } from '@/domain/itinerary';
+import type { SpectatorSport } from '@/domain/sports';
 import type { ISODate } from '@/domain/types';
 import { t, tn } from '@/i18n';
 import { loadFixtures } from '@/services/fixtures';
 import { openEventLink } from '@/services/localEvents';
-import { Button, Card, Divider, Icon, ListRow, Text, useTheme, useToast } from '@/ui';
-import { outingColors } from '@/ui/familyColors';
+import { Button, Card, Divider, ListRow, Text, useTheme, useToast } from '@/ui';
 
 import { sportLabel } from './stayDisplay';
+
+/** Petit dessin du sport ; le football a son stade. Toujours une image de l’app (`require`), donc un numéro. */
+const sportDrawing = (sport: SpectatorSport) => KIND_ART[sport === 'football' ? 'stadium' : `sport${sport[0]!.toUpperCase()}${sport.slice(1)}`]?.[0]?.mini;
 
 /** Matchs montrés d'abord. */
 const FIRST = 4;
 
 /** « Pendant votre séjour » : les matchs connus près de la ville, aux dates du voyage. Rien du tout quand il n'y en a pas. */
 export function StayFixtures({ center, start, end, timezone }: { center: GeoPoint; start: ISODate; end: ISODate; timezone: string }) {
-  const { spacing } = useTheme();
+  const { spacing, radius } = useTheme();
   const toast = useToast();
   const [rows, setRows] = useState<readonly Fixture[]>([]);
   const [all, setAll] = useState(false);
@@ -53,8 +58,10 @@ export function StayFixtures({ center, start, end, timezone }: { center: GeoPoin
       <Card padding="none">
         {shown.map((match, index) => {
           const day = formatDayShort(match.day);
-          const when = match.sure ? [day, match.time].filter(Boolean).join(' · ') : t('stay.matches.unsure', { day });
-          const where = [match.venue, formatDistance(match.distanceMeters)].filter(Boolean).join(' · ');
+          const when = match.end
+            ? t('stay.matches.range', { first: day, last: formatDayShort(match.end) })
+            : match.sure ? [day, match.time].filter(Boolean).join(' · ') : t('stay.matches.unsure', { day });
+          const where = [match.league, formatDistance(match.distanceMeters), match.venue].filter(Boolean).join(' · ');
           return (
             <View key={match.id}>
               {index > 0 ? <Divider inset={spacing.md} /> : null}
@@ -62,12 +69,10 @@ export function StayFixtures({ center, start, end, timezone }: { center: GeoPoin
                 title={match.title}
                 subtitle={`${when}\n${where}`}
                 left={
-                  <View style={[styles.icon, { backgroundColor: outingColors.matches.fill }]}>
-                    <Icon name="trophy" size={22} color={outingColors.matches.ink} />
-                  </View>
+                  <Image source={sportDrawing(match.sport) as number} style={[styles.art, { borderRadius: radius.md }]} contentFit="cover" accessible={false} />
                 }
                 onPress={() => void open(match)}
-                accessibilityLabel={t('stay.matches.fixtureA11y', { title: match.title, sport: sportLabel(match.sport), league: match.league, when, where })}
+                accessibilityLabel={t('stay.matches.fixtureA11y', { title: match.title, sport: sportLabel(match.sport), when, where })}
                 testID={`matches-stay-${index}`}
               />
             </View>
@@ -85,5 +90,5 @@ export function StayFixtures({ center, start, end, timezone }: { center: GeoPoin
 }
 
 const styles = StyleSheet.create({
-  icon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  art: { width: 64, height: 64 },
 });

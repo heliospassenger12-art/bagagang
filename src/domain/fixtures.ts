@@ -10,6 +10,8 @@ import type { ISODate } from './types';
 export interface Fixture {
   id: string;
   day: ISODate;
+  /** Dernier jour d'un tournoi, ou d'une journée encore étalée sur le week-end. */
+  end: ISODate | null;
   /** Heure du lieu, ou `null`. */
   time: string | null;
   sport: SpectatorSport;
@@ -39,12 +41,13 @@ export function readFixtures(raw: unknown): Fixture[] {
   const found: Fixture[] = [];
   for (const row of raw.slice(0, MOST_ROWS) as unknown[]) {
     if (!Array.isArray(row)) continue;
-    const [day, time, sport, league, title, venue, latitude, longitude, sure] = row as unknown[];
+    const [day, time, sport, league, title, venue, latitude, longitude, sure, , end] = row as unknown[];
     if (!isDay(day) || !isSpectatorSport(sport) || !isWords(league) || !isWords(title) || !title || !isWords(venue)) continue;
     if (typeof latitude !== 'number' || typeof longitude !== 'number' || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) continue;
     found.push({
       id: `${day}|${sport}|${title}|${venue}|${league}`,
       day,
+      end: isDay(end) && end > day ? end : null,
       time: typeof time === 'string' && /^\d\d:\d\d$/.test(time) ? time : null,
       sport,
       league,
@@ -71,7 +74,7 @@ export function fixtureTiles(center: GeoPoint, radiusMeters = FIXTURE_RADIUS_MET
   return [...names];
 }
 
-/** Les matchs près d'un point pendant le séjour, du plus tôt au plus tard. Une date provisoire compte à un jour près. */
+/** Les matchs près d'un point pendant le séjour, du plus tôt au plus tard. Une date provisoire seule compte à un jour près. */
 export function fixturesDuring(
   fixtures: readonly Fixture[],
   center: GeoPoint,
@@ -83,7 +86,7 @@ export function fixturesDuring(
   const seen = new Set<string>();
   return fixtures
     .filter((one) => {
-      const [first, last] = one.sure ? [one.day, one.day] : [addDays(one.day, -1), addDays(one.day, 1)];
+      const [first, last] = one.end ? [one.day, one.end] : one.sure ? [one.day, one.day] : [addDays(one.day, -1), addDays(one.day, 1)];
       if (last < start || first > end || last < today || seen.has(one.id)) return false;
       seen.add(one.id);
       return true;

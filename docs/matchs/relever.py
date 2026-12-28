@@ -3,11 +3,11 @@
   python3 -I docs/matchs/relever.py [--site https://…]             écrit les fichiers
   python3 -I docs/matchs/relever.py --site https://… --comparer    n'écrit rien : dit « change » ou « pareil »
 
-Sources (docs/matchs/README.md) : openfootball (CC0), OpenLigaDB (ODbL), et TheSportsDB si le secret SPORTS_KEY existe. Une source en panne,
+Sources (docs/matchs/README.md) : openfootball (CC0), OpenLigaDB (ODbL), Wikipédia (CC BY-SA, lue par wikipedia.py), et TheSportsDB si le secret SPORTS_KEY existe. Une source en panne,
 ou soudain presque vide, garde ce que le site montrait. Rien n'est inventé : un match sans lieu connu n'est pas gardé, une date encore
 provisoire est marquée. La clé ne s'écrit jamais, ni à l'écran ni dans un fichier : aucune adresse n'est affichée.
 """
-import json, math, os, re, sys, time, urllib.parse, urllib.request
+import importlib.util, json, math, os, re, sys, time, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parent.parent / 'public' / 'matchs'
 SITE = sys.argv[sys.argv.index('--site') + 1].rstrip('/') if '--site' in sys.argv else ''
 KEY = os.environ.get('SPORTS_KEY', '').strip()
-CLUBS = json.loads((HERE / 'clubs.json').read_text())
+CLUBS = json.loads((HERE / 'clubs.json').read_text()) | json.loads((HERE / 'rugby.json').read_text())
 SOURCES = json.loads((HERE / 'sources.json').read_text())
 TODAY = date.today()
 FIRST, LAST = (TODAY - timedelta(1)).isoformat(), (TODAY + timedelta(330)).isoformat()
@@ -46,7 +46,7 @@ def hour(value): return value[:5] if re.match(r'([01]\d|2[0-3]):[0-5]\d', value 
 
 
 def row(source, day, at, sport, league, title, venue, lat, lon, sure):
-    """[jour, heure du lieu ou '', sport, compétition, affiche, lieu, latitude, longitude, date sûre 1/0, source]"""
+    """[jour, heure du lieu ou '', sport, compétition, affiche, lieu, latitude, longitude, date sûre 1/0, source] puis, s'il dure, son dernier jour"""
     return [day, at, sport, text(league, 60), text(title), text(venue), round(lat, 4), round(lon, 4), int(bool(sure)), source]
 
 
@@ -94,8 +94,15 @@ def thesportsdb(venues):
         pace()
 
 
+def wikipedia(venues):
+    spec = importlib.util.spec_from_file_location('wikipedia', HERE / 'wikipedia.py')
+    reader = importlib.util.module_from_spec(spec); spec.loader.exec_module(reader)
+    # Des noms écrits par le public : une ligne qui déborde ou un nom anormal est écarté par `row` et par l'app.
+    return reader.read(json.loads((HERE / 'pages.json').read_text()), venues, CLUBS, row)
+
+
 def tile(r): return f'{math.floor(r[6] / 5) * 5}_{math.floor(r[7] / 5) * 5}'
-def coming(rows): return {tuple(r) for r in rows if r and FIRST <= r[0] <= LAST and r[4] and -90 <= r[6] <= 90 and -180 <= r[7] <= 180}
+def coming(rows): return {tuple(r) for r in rows if r and FIRST <= r[-1 if len(r) > 10 else 0] and r[0] <= LAST and r[4] and -90 <= r[6] <= 90 and -180 <= r[7] <= 180}
 
 
 def before():
@@ -114,6 +121,7 @@ def main():
     old, venues = before()
     known, result = len(venues), set()
     jobs = [(s['id'], lambda s=s: {'openfootball': openfootball, 'openligadb': openligadb}[s['from']](s)) for s in SOURCES['libres']]
+    jobs.append(('wiki', lambda: wikipedia(venues)))
     if KEY: jobs.append(('tsdb', lambda: thesportsdb(venues)))
     for name, read in jobs:
         kept = {r for r in old if r[9] == name}

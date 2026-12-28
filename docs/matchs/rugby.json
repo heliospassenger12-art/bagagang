@@ -1,0 +1,164 @@
+{
+ "rugby:Toulon": [
+  "Q1321347",
+  "Stade Mayol",
+  43.119,
+  5.93656
+ ],
+ "rugby:Toulouse": [
+  "Q1668813",
+  "Stade Ernest-Wallon",
+  43.62194,
+  1.41556
+ ],
+ "rugby:La Rochelle": [
+  "Q3495729",
+  "Stade Marcel-Deflandre",
+  46.1583,
+  -1.17836
+ ],
+ "rugby:Clermont": [
+  "Q1164900",
+  "Stade Marcel-Michelin",
+  45.79001,
+  3.10755
+ ],
+ "rugby:Bordeaux Bègles": [
+  "Q386547",
+  "Stade Chaban-Delmas",
+  44.82917,
+  -0.59806
+ ],
+ "rugby:Castres": [
+  "Q1164917",
+  "Stade Pierre-Fabre",
+  43.61092,
+  2.25271
+ ],
+ "rugby:Lyon": [
+  "Q1980",
+  "Stade de Gerland",
+  45.72377,
+  4.83225
+ ],
+ "rugby:Bayonne": [
+  "Q1460236",
+  "Stade Jean-Dauger",
+  43.48545,
+  -1.4794
+ ],
+ "rugby:Perpignan": [
+  "Q2570435",
+  "Stade Aimé-Giral",
+  42.71549,
+  2.88997
+ ],
+ "rugby:Vannes": [
+  "Q31276",
+  "Stade de la Rabine",
+  47.65178,
+  -2.76104
+ ],
+ "rugby:Paris": [
+  "Q670499",
+  "Stade Jean-Bouin",
+  48.8432,
+  2.25293
+ ],
+ "rugby:Racing 92": [
+  "Q2860806",
+  "Plenitude Arena",
+  48.89565,
+  2.22955
+ ],
+ "rugby:Pau": [
+  "Q3496084",
+  "Stade du Hameau",
+  43.30952,
+  -0.31692
+ ],
+ "rugby:Montpellier": [
+  "Q3495916",
+  "Stade Yves-du-Manoir",
+  43.59288,
+  3.84812
+ ],
+ "rugby:Agen": [
+  "Q1164911",
+  "Stade Armandie",
+  44.19261,
+  0.62052
+ ],
+ "rugby:Aurillac": [
+  "Q3495642",
+  "Stade Jean-Alric",
+  44.92454,
+  2.42954
+ ],
+ "rugby:Biarritz": [
+  "Q1165840",
+  "Parc des sports d'Aguiléra",
+  43.4818,
+  -1.53773
+ ],
+ "rugby:Brive": [
+  "Q1131495",
+  "Stade Amédée-Domenech",
+  45.16179,
+  1.54848
+ ],
+ "rugby:Béziers": [
+  "Q3496024",
+  "Stade Raoul-Barrière",
+  43.33633,
+  3.26658
+ ],
+ "rugby:Colomiers": [
+  "Q3495766",
+  "Stade Michel-Bendichou",
+  43.61981,
+  1.3273
+ ],
+ "rugby:Grenoble": [
+  "Q2299298",
+  "Stade des Alpes",
+  45.18747,
+  5.74019
+ ],
+ "rugby:Montauban": [
+  "Q3495870",
+  "Stade Sapiac",
+  44.01021,
+  1.35174
+ ],
+ "rugby:Narbonne": [
+  "Q3364333",
+  "Parc des Sports et de l'Amitié",
+  43.18173,
+  3.02085
+ ],
+ "rugby:Oyonnax": [
+  "Q3495553",
+  "Stade Charles-Mathon",
+  46.2536,
+  5.645
+ ],
+ "rugby:Provence Rugby": [
+  "Q3495756",
+  "Stade Maurice-David",
+  43.52764,
+  5.42284
+ ],
+ "rugby:Soyaux Angoulême": [
+  "Q24938047",
+  "Stade Chanzy",
+  45.64184,
+  0.17625
+ ],
+ "rugby:Valence Romans": [
+  "Q3495603",
+  "Stade Georges-Pompidou",
+  44.94561,
+  4.91927
+ ]
+}

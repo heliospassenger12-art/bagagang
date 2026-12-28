@@ -24,6 +24,13 @@ describe('matchs à venir', () => {
     expect(fixturesDuring(all, LYON, '2027-01-17', '2027-01-19', '2027-01-01').map((one) => one.title)).toEqual(['Provisoire']);
   });
 
+  it('un tournoi compte tant qu’il dure', () => {
+    const all = readFixtures([[...row('2027-01-18', '', 'Tournoi', 0), '2027-01-24'], [...row('2027-01-18', '', 'Fin abîmée', 1), '2027-01-02']]);
+    expect(all.map((one) => one.end)).toEqual(['2027-01-24', null]);
+    expect(fixturesDuring(all, LYON, '2027-01-24', '2027-01-26', '2027-01-20').map((one) => one.title)).toEqual(['Tournoi']);
+    expect(fixturesDuring(all, LYON, '2027-01-25', '2027-01-26', '2027-01-20')).toEqual([]);
+  });
+
   it('lit la case voisine près d’un bord et passe la ligne de changement de date', () => {
     expect(fixtureTiles(LYON).sort()).toEqual(['45_0', '45_5']);
     expect(fixtureTiles({ latitude: -17, longitude: 179.9 }).sort()).toEqual(['-20_-180', '-20_175']);
