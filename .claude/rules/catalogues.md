@@ -133,6 +133,9 @@ paths:
   officiel de la planète OpenStreetMap (`docs/villes/monde/`), GÉNÉRÉ par `node scripts/stay/monde.mjs`, contrôlé par `verifier.mjs monde`. Dans un
   quartier très dense, on garde les lieux les mieux décrits (`DENSE`) ; loin de toute ville, seuls ceux qui ont une fiche Wikidata. `public/` doit
   rester loin de 1 Go, la limite de GitHub Pages (environ 760 Mo aujourd'hui). Un nom écrit dans un autre alphabet montre d'abord sa forme latine.
+- **Stades** (28/12, `docs/stades/`) : OpenStreetMap range souvent un vrai stade parmi les « centres sportifs ». Ceux de Wikidata d'au moins 1 000 places
+  (ni démolis, ni en projet, ni corrida) sont AJOUTÉS à la partie « stades » de `public/france/`, `monde/` et `stay/` par `node scripts/stay/stades.mjs`,
+  à relancer après toute réfection de ces dossiers. Identifiant `wikidata:Q…`. Une mise à jour des stades relit le site, jamais OpenStreetMap seul.
 - **La vie d'une petite commune** (`EVERYDAY_THEMES`) : piscine, bibliothèque, centre culturel, centre équestre, domaine viticole, vente à la ferme ;
   un bassin privé n'est jamais proposé (`leisure=swimming_pool` seulement si la carte le dit ouvert à tous).
 

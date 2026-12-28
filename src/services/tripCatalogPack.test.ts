@@ -48,12 +48,16 @@ it('fichier absent ou abîmé : comme avant, à OpenStreetMap', async () => {
   expect(catalogProgress(state(), [TARGET]).done).toBe(7);
 });
 
-it('« Mettre à jour » demande à OpenStreetMap', async () => {
-  answer(FILE);
+it('« Mettre à jour » demande à OpenStreetMap, sauf les stades : le fichier du site en connaît plus', async () => {
+  answer({ ...FILE, parts: { ...FILE.parts, sport: [['q428115', 'Parc des Sports', 'stadium', 45.917, 6.12, 't', '', '', '', 'Q428115', '', '', '', 'athletics', 15660]] } });
   await run();
   await run({ force: true });
-  expect(read).toHaveBeenCalledTimes(1);
+  expect(read).toHaveBeenCalledTimes(2);
   expect(osm).toHaveBeenCalled();
+  const sport = state().areas['45.899,6.129'].parts.sport;
+  expect(sport?.rows.map((row) => row[0])).toEqual(['q428115']);
+  // Relus aujourd'hui : ils ne sont pas redemandés à chaque ouverture.
+  expect(sport?.at).toBe('2027-01-05T10:00:00.000Z');
 });
 
 it('une commune sans fichier à elle : les cases de la France, sans OpenStreetMap', async () => {

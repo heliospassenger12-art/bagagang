@@ -267,10 +267,12 @@ export async function downloadTripCatalog(targets: readonly CatalogTarget[], opt
       if (!task) break;
       done.add(taskId(task));
       useCatalogRun.setState({ status: 'running' });
-      // Ce qui MANQUE vient du fichier préparé s'il existe ; une mise à jour demande toujours à OpenStreetMap.
-      const ready = task.refresh ? null : await fromSite(task);
+      // Ce qui MANQUE vient du fichier préparé s'il existe ; une mise à jour demande à OpenStreetMap, sauf les stades : le fichier du
+      // site en connaît plus (Wikidata).
+      const venues = task.job === 'sport';
+      const ready = task.refresh && !venues ? null : await fromSite(task);
       if (ready) {
-        save(task, ready.places, false, keysOf(current.targets), ready.at);
+        save(task, ready.places, false, keysOf(current.targets), venues ? new Date(now()).toISOString() : ready.at);
         continue;
       }
       if (asked) await sleep(pauseMs);

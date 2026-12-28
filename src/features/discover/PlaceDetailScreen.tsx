@@ -211,7 +211,6 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
         <View style={[styles.wrap, { gap: spacing.sm }]}>
           {place.bookingAdvised ? <Badge text={t('discover.place.booking')} tone="warning" /> : null}
           {inProgram ? <Badge text={t('discover.place.inProgram')} tone="success" /> : null}
-          {wished ? <Badge text={t('discover.place.wished')} tone="accent" /> : null}
           {/* Faits écrits dans OpenStreetMap (table à langer, chiens) : affichés tels quels, rien de déduit. */}
           {placeFacts(place).map((fact) => (
             <Badge key={fact} text={t(`discover.place.facts.${fact}`)} tone="neutral" />
@@ -243,7 +242,9 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
         <Text variant="caption" tone="tertiary">
           {place.source === 'osm'
             ? `${t('discover.osm.noRating')} ${t('discover.osm.credit')}`
-            : place.wikidata
+            : place.id.startsWith('wikidata:')
+              ? t('discover.stars.explainVenue')
+              : place.wikidata
               ? `${place.wikipedia ? `${t('discover.place.wikipediaText', { title: place.wikipedia })} ` : ''}${t('discover.stars.explainFame')}`
               : `${t('discover.place.indicative')} ${t('discover.stars.explain')}`}
         </Text>
@@ -259,7 +260,8 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
           />
           <View style={[styles.row, { gap: spacing.sm }]}>
             <Button
-              title={wished ? t('discover.place.wished') : t('discover.place.wish')}
+              title={t('discover.place.wishShort')}
+              accessibilityLabel={wished ? t('discover.place.wished') : t('discover.place.wish')}
               icon={wished ? 'heart' : 'heart-outline'}
               variant={wished ? 'tonal' : 'secondary'}
               onPress={() => void toggleWish()}

@@ -21,7 +21,7 @@ export function EscaleStars({ place, long = false, onMedia = false }: EscaleStar
   if (!place.escaleStars) {
     return (
       <Text variant="caption" tone="tertiary" style={onMedia ? { color: colors.onMedia } : undefined} testID="place-no-rating">
-        {t('discover.stars.osm')}
+        {t(place.source === 'catalog' && place.wikidata ? 'discover.stars.wikidata' : 'discover.stars.osm')}
       </Text>
     );
   }

@@ -191,6 +191,9 @@ describe('catalogue du séjour : ce qui est gardé', () => {
       sports: ['football', 'athletics'],
       capacity: 15000,
     });
+    const other = { ...stadium, id: 'wikidata:Q428115', source: 'catalog' as const };
+    expect(encodeCatalogPlace(other)[0]).toBe('q428115');
+    expect(decodeCatalogPlace(encodeCatalogPlace(other))).toMatchObject({ id: 'wikidata:Q428115', source: 'catalog', capacity: 15000 });
     const row = encodeCatalogPlace(stadium);
     expect(row[0]).toBe('w42');
     const back = decodeCatalogPlace(JSON.parse(JSON.stringify(row)));
@@ -274,6 +277,14 @@ describe('catalogue du séjour : ce qui est gardé', () => {
     const done = fill(full, snowy);
     expect(done.areas[catalogKey(ANNECY)].parts.fun?.snow).toBe(true);
     expect(catalogTasks(done, [target(ANNECY, ANNECY, true)], NOW)).toEqual([]);
+  });
+
+  it('une liste de stades gardée avant l’arrivée de ceux de Wikidata est relue', () => {
+    const targets = [target(ANNECY)];
+    const early = Date.parse('2026-12-27T10:00:00Z');
+    const full = fill(EMPTY_CATALOG, catalogTasks(EMPTY_CATALOG, targets, early));
+    full.areas[catalogKey(ANNECY)].parts.sport!.at = new Date(early).toISOString();
+    expect(catalogTasks(full, targets, NOW).map((task) => task.job)).toEqual(['sport']);
   });
 
   it('partie incomplète : montrée tout de suite, redemandée dix minutes plus tard', () => {

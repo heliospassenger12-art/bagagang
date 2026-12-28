@@ -243,6 +243,8 @@ const ID_PREFIXES: readonly (readonly [short: string, long: string])[] = [
   ['n', 'osm:node/'],
   ['w', 'osm:way/'],
   ['r', 'osm:relation/'],
+  // Stade lu sur Wikidata (scripts/stay/stades.mjs) : OpenStreetMap ne le range pas parmi les stades.
+  ['q', 'wikidata:Q'],
 ];
 
 /**
@@ -277,6 +279,9 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
   return row;
 }
 
+/** Les stades de Wikidata sont arrivés ce jour-là : une liste gardée avant est relue. */
+const VENUES_SINCE = Date.parse('2026-12-28T19:00:00Z');
+
 const text = (value: unknown, max: number): string => (typeof value === 'string' ? value.slice(0, max) : '');
 
 /** Relit une ligne gardée sur le téléphone. `null` si elle est abîmée : on ne montre jamais un lieu à moitié lu. */
@@ -288,7 +293,8 @@ export function decodeCatalogPlace(row: unknown): Place | null {
   if (!isValidLatitude(latitude) || !isValidLongitude(longitude)) return null;
   const prefix = ID_PREFIXES.find(([short]) => rawId.startsWith(short) && /^\d+$/.test(rawId.slice(short.length)));
   const id = prefix ? `${prefix[1]}${rawId.slice(prefix[0].length)}` : rawId;
-  if (!id.startsWith('osm:')) return null;
+  const fromWikidata = id.startsWith('wikidata:');
+  if (!id.startsWith('osm:') && !fromWikidata) return null;
   const themes = [...text(row[5], 30)].map((code) => THEME_OF_CODE.get(code)).filter((theme): theme is InterestTheme => !!theme);
   const phone = text(row[11], 30);
   const website = safeWebsite(row[12]);
@@ -317,7 +323,7 @@ export function decodeCatalogPlace(row: unknown): Place | null {
     ...(placeKind === 'stadium' ? { sports, capacity } : {}),
     escaleStars: null,
     bookingAdvised: false,
-    source: 'osm',
+    source: fromWikidata ? 'catalog' : 'osm',
     wikidata: text(row[9], 20) || null,
     commonsFile: text(row[10], 200) || null,
     ...(facts.includes('c') ? { changingTable: true } : {}),
@@ -413,7 +419,7 @@ export function catalogTasks(state: CatalogState, targets: readonly CatalogTarge
     for (const job of CATALOG_PARTS) {
       const entry = area?.parts[job];
       // Les loisirs demandés sans la neige ne suffisent plus si le voyage est devenu un séjour au ski.
-      push({ job, key, point: target.center, snow: target.snow }, entry, job === 'fun' && target.snow && !entry?.snow);
+      push({ job, key, point: target.center, snow: target.snow }, entry, (job === 'fun' && target.snow && !entry?.snow) || (job === 'sport' && !!entry && Date.parse(entry.at) < VENUES_SINCE));
     }
   }
   for (const target of targets) {

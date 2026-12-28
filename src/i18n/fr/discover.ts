@@ -263,8 +263,10 @@ export const discover = {
       'Les étoiles « Coup de cœur BagaGang » sont une sélection de la rédaction de BagaGang, pas des avis de clients.',
     fame: 'Lieu célèbre',
     fameA11y: 'Notoriété : {count} sur 5',
+    explainVenue: 'Nom, emplacement et nombre de places : Wikidata.',
     explainFame: 'Étoiles : notoriété du lieu dans le monde (source Wikidata), pas des avis de clients.',
     osm: 'Lieu OpenStreetMap · sans note',
+    wikidata: 'Lieu Wikidata · sans note',
   },
 
   explore: {
@@ -561,6 +563,7 @@ export const discover = {
     whoLikes: 'Dans les goûts de',
     nobodyYet: 'Ne correspond encore aux goûts de personne.',
     addToProgram: 'Ajouter au programme',
+    wishShort: 'Mes envies',
     wish: 'J’ai envie d’y aller',
     wished: 'Dans mes envies',
     wishAdded: 'Ajouté à vos envies',

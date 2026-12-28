@@ -248,7 +248,7 @@ function MatchesContent({ ctx }: { ctx: TripContext }) {
             ) : null}
           </View>
           <Text variant="caption" tone="tertiary" align="center">
-            {t('discover.osm.credit')}
+            {t('stay.matches.credit')}
           </Text>
         </>
       ) : null}

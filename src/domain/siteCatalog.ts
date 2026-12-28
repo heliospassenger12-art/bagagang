@@ -141,7 +141,8 @@ export function sitePlaces(tiles: readonly SiteTile[], job: CatalogJob, point: G
   }
   const kept = new Map<string, number>();
   return near
-    .sort((a, b) => a.meters - b.meters)
+    // Un grand stade passe avant les petits terrains du quartier : à Paris, il y en a bien plus que la limite.
+    .sort((a, b) => (job === 'sport' ? (b.place.capacity ?? 0) - (a.place.capacity ?? 0) : 0) || a.meters - b.meters)
     .filter(({ rule: [family, , most] }) => {
       const count = (kept.get(family) ?? 0) + 1;
       kept.set(family, count);

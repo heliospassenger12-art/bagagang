@@ -35,6 +35,14 @@ describe('catalogue du site', () => {
     expect(names(true)).toContain('Lieu 4');
   });
 
+  it('les plus grands stades d’abord : les petits terrains voisins ne prennent pas leur place', () => {
+    const small = Array.from({ length: 70 }, (_, at) => row(at, 'stadium', 43.771));
+    const big = ['q1', 'Grand Stade', 'stadium', 43.9, 2.15, 't', '', '', '', 'Q1', '', '', '', 'football', 40000];
+    const found = sitePlaces([readSiteTile({ sport: [...small, big] })!], 'sport', here, 30);
+    expect(found).toHaveLength(60);
+    expect(found[0]).toMatchObject({ id: 'wikidata:Q1', name: 'Grand Stade' });
+  });
+
   it('va plus loin tant qu’il manque des tables ou une famille de commerces', () => {
     const tile = readSiteTile({ eat: [row(1, 'restaurant', 43.78)], daily: [row(2, 'bakery', 43.78)] })!;
     expect(siteEnough('eat', sitePlaces([tile], 'eat', here, 3))).toBe(false);
