@@ -26,6 +26,7 @@ export function PlaceThumb({ place, size = 48 }: { place: Place; size?: number }
     <View
       style={[styles.box, { width: size, height: size, backgroundColor: colors.primarySoft, borderRadius: radius.md }]}
       testID={showPhoto ? 'place-thumb-photo' : drawing ? 'place-thumb-drawing' : 'place-thumb-icon'}>
+      <Icon name={KIND_ICONS[place.kind]} size={Math.round(size / 2)} tone="primary" />
       {showPhoto ? (
         <RemoteImage
           source={{ uri: size > 100 ? photo.url : thumbUrl(photo) }}
@@ -36,9 +37,7 @@ export function PlaceThumb({ place, size = 48 }: { place: Place; size?: number }
         />
       ) : drawing ? (
         <Image source={drawing.mini} style={styles.drawing} resizeMode="cover" accessibilityIgnoresInvertColors />
-      ) : (
-        <Icon name={KIND_ICONS[place.kind]} size={Math.round(size / 2)} tone="primary" />
-      )}
+      ) : null}
       {illustration ? (
         <View
           style={[styles.band, { backgroundColor: colors.inverseSurface }]}

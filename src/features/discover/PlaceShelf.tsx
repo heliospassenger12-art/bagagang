@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { FlatList, Image, StyleSheet, View } from 'react-native';
 
 import { formatDistance } from '@/domain/itinerary';
+import { thumbUrl } from '@/domain/placePhotos';
 import type { Place, RankedPlace } from '@/domain/places';
 import { t } from '@/i18n';
 import { Icon, PressableScale, RemoteImage, Text, elevation, useTheme } from '@/ui';
@@ -98,13 +99,12 @@ function ShelfPhoto({ place }: { place: Place }) {
   const drawing = shown ? null : kindDrawing(place);
   return (
     <View style={[styles.photo, { backgroundColor: colors.primarySoft, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg }]}>
+      <Icon name={KIND_ICONS[place.kind]} size={40} tone="primary" />
       {shown ? (
-        <RemoteImage source={{ uri: shown.url }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => setFailedUrl(shown.url)} accessibilityIgnoresInvertColors />
+        <RemoteImage source={{ uri: thumbUrl(shown, 500) }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => setFailedUrl(shown.url)} accessibilityIgnoresInvertColors />
       ) : drawing ? (
         <Image source={drawing.mini} style={styles.drawing} resizeMode="cover" accessibilityIgnoresInvertColors />
-      ) : (
-        <Icon name={KIND_ICONS[place.kind]} size={40} tone="primary" />
-      )}
+      ) : null}
       {shown?.illustration || drawing ? (
         <View style={[styles.badge, { backgroundColor: colors.inverseSurface, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]}>
           <Text variant="caption" weight="semibold" style={{ color: colors.onInverseSurface }}>

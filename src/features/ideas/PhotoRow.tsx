@@ -29,11 +29,8 @@ export function PhotoRow({ title, subtitle, note, source, icon, rank, onPress, t
       style={[styles.row, { backgroundColor: colors.surface, borderRadius: radius.lg, gap: spacing.md, paddingRight: spacing.md }]}
       testID={testID}>
       <View style={[styles.thumb, { backgroundColor: colors.primarySoft, borderTopLeftRadius: radius.lg, borderBottomLeftRadius: radius.lg }]}>
-        {source && !failed ? (
-          <RemoteImage source={source} style={styles.image} resizeMode="cover" onError={() => setFailed(true)} accessibilityIgnoresInvertColors />
-        ) : (
-          <Icon name={icon} size={28} tone="primary" />
-        )}
+        <Icon name={icon} size={28} tone="primary" />
+        {source && !failed ? <RemoteImage source={source} style={styles.image} resizeMode="cover" onError={() => setFailed(true)} accessibilityIgnoresInvertColors /> : null}
         {rank ? (
           <View style={[styles.rank, { backgroundColor: rank <= 3 ? colors.primary : colors.surface }]}>
             <Text variant="caption" weight="bold" maxFontSizeMultiplier={1.2} style={{ color: rank <= 3 ? colors.onPrimary : colors.primary }}>

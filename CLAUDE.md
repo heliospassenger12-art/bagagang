@@ -551,7 +551,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - **Photos relevées à l'avance** (`CommonsPhoto`, `decodeCommonsPhoto`, `thumbUrl` dans `src/domain/placePhotos.ts`) : tops, lieux générés
   du catalogue, fêtes et stations de ski (`src/data/catalog/photoCredits.ts`, GÉNÉRÉ par `docs/photos/catalogue.py`). Auteur et licence
   toujours écrits près de la grande photo ; vignette de liste en 250 px, tuile en 500 px, jamais l'image entière.
-  Photo venue d'Internet : toujours `RemoteImage` (`src/ui`), jamais `Image` seule (il réessaie quand Wikimedia dit « trop de demandes »).
+  Photo venue d'Internet : toujours `RemoteImage` (`src/ui`), jamais `Image` seule (il réessaie quand Wikimedia dit « trop de demandes » : dix secondes d'attente demandées, donc l'icône est dessous dès le début ;
+  vignette `thumbUrl` 250 ou 500, et seules les cartes proches de l'écran sont montées).
 - **« Où partir ? »** (`src/features/inspiration/`, `src/domain/inspiration.ts`, `/inspiration`, entrée sur l'accueil) :
   10 envies, 100 destinations d'Europe hors du « top 100 », une par une en plein écran (« Ça me tente » / « Passer »,
   geste ET boutons). Refait le 27/12 (« très laide, très peu de couleurs ») : une envie = une AFFICHE plein écran (`EnviePage`), dessinée par IA

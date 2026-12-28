@@ -8,7 +8,7 @@ export interface PhotoCardProps {
   title: string;
   subtitle?: string;
   source: ImageSourcePropType | null;
-  /** Montrée tant qu'il n'y a pas d'image. */
+  /** Montrée tant que l'image n'est pas là. */
   icon: IconName;
   onPress: () => void;
   width?: number;
@@ -27,13 +27,10 @@ export function PhotoCard({ title, subtitle, source, icon, onPress, width = 160,
       accessibilityLabel={[title, subtitle].filter(Boolean).join('. ')}
       style={[styles.card, { width, height, borderRadius: radius.lg, backgroundColor: colors.primary }]}
       testID={testID}>
-      {source && !failed ? (
-        <RemoteImage source={source} style={styles.fill} resizeMode="cover" onError={() => setFailed(true)} accessibilityIgnoresInvertColors />
-      ) : (
-        <View style={styles.icon}>
-          <Icon name={icon} size={40} color={colors.onPrimary} />
-        </View>
-      )}
+      <View style={styles.icon}>
+        <Icon name={icon} size={40} color={colors.onPrimary} />
+      </View>
+      {source && !failed ? <RemoteImage source={source} style={styles.fill} resizeMode="cover" onError={() => setFailed(true)} accessibilityIgnoresInvertColors /> : null}
       <LinearGradient colors={['transparent', colors.overlay, colors.overlay]} locations={[0, 0.45, 1]} style={[styles.caption, { paddingHorizontal: spacing.md, paddingBottom: spacing.md }]}>
         <Text variant="callout" weight="bold" numberOfLines={2} maxFontSizeMultiplier={1.3} style={{ color: colors.onMedia }}>
           {title}
