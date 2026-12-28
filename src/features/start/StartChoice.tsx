@@ -16,7 +16,7 @@ import { FlyingPlane } from './FlyingPlane';
 import { Pack, PACK_RATIO } from './Pack';
 import { PACKS } from './packLook';
 import { Rays } from './Rays';
-import { frontOf, nearest, poseAt, ringOffset, settle } from './ring';
+import { frontOf, nearest, poseAt, ringOffset, seatsOf, settle } from './ring';
 import type { StartWay } from './startPaths';
 import { openStartVeil } from './veilStore';
 
@@ -31,7 +31,7 @@ import { openStartVeil } from './veilStore';
 const SPRING = { damping: 19, stiffness: 170, mass: 0.9 } as const;
 
 export interface StartChoiceProps {
-  /** Les pochettes du manège : trois à la première ouverture, cinq quand on a des voyages. */
+  /** Les pochettes du manège : deux à la première ouverture, quatre quand on a des voyages. */
   ways: readonly StartWay[];
   onChoose: (way: StartWay) => void;
   /** Tant qu'on n'a pas de voyage, tout en bas : le tutoriel (ensuite : « Mon compte »)… */
@@ -41,7 +41,8 @@ export interface StartChoiceProps {
 }
 
 export function StartChoice({ ways, onChoose, onTutorial, onLater }: StartChoiceProps) {
-  const count = ways.length;
+  const seats = seatsOf(ways);
+  const count = seats.length;
   const { spacing, radius } = useTheme();
   const insets = useSafeInsets();
   const reduced = useReducedMotion();
@@ -126,17 +127,18 @@ export function StartChoice({ ways, onChoose, onTutorial, onLater }: StartChoice
   };
   const touch = (index: number) => {
     if (dragged.current) return;
-    if (index === front) open(ways[index] as StartWay);
+    if (index === front) open(seats[index] as StartWay);
     else position.set(withSpring(nearest(index, position.get(), count), SPRING));
   };
 
-  const way = ways[front] as StartWay;
+  const way = seats[front] as StartWay;
   const look = PACKS[way];
+  const doubled = (index: number) => count > ways.length && index !== front && index !== (front + 1) % count;
   useBarColor(focused ? look.sky[0] : null);
   return (
     <View style={styles.screen} testID="onboarding-choice">
       {ways.map((key, index) => (
-        <Sky key={key} way={key} index={index} count={count} position={position} />
+        <Sky key={key} way={key} index={index} count={ways.length} position={position} />
       ))}
       <Halo position={position} time={time} size={Math.max(width * 1.9, 640)} top={insets.top + spacing.sm + stage / 2} />
 
@@ -148,18 +150,20 @@ export function StartChoice({ ways, onChoose, onTutorial, onLater }: StartChoice
           {ready ? (
             <>
               <View ref={slot} collapsable={false} pointerEvents="none" style={{ width: packWidth, height: packWidth * PACK_RATIO }} />
-              {ways.map((key, index) => (
-                <Turning key={key} index={index} count={count} position={position} time={time} width={packWidth} reach={reach} left={(width - packWidth) / 2} top={(stage - packWidth * PACK_RATIO) / 2}>
+              {seats.map((key, index) => (
+                <Turning key={index} index={index} count={count} position={position} time={time} width={packWidth} reach={reach} left={(width - packWidth) / 2} top={(stage - packWidth * PACK_RATIO) / 2}>
                   {(offset) => (
                     <Pressable
                       onPress={() => touch(index)}
                       accessibilityRole="button"
+                      // Une pochette présente deux fois n'est lue qu'une fois.
+                      aria-hidden={doubled(index)}
                       accessibilityLabel={
                         index === front
-                          ? t('onboarding.packA11y', { title: t(`onboarding.ways.${key}.title`), hint: t(`onboarding.ways.${key}.hint`), page: index + 1, total: count })
+                          ? t('onboarding.packA11y', { title: t(`onboarding.ways.${key}.title`), hint: t(`onboarding.ways.${key}.hint`), page: (index % ways.length) + 1, total: ways.length })
                           : t('onboarding.showPackA11y', { title: t(`onboarding.ways.${key}.title`) })
                       }
-                      testID={`onboarding-${key}`}>
+                      testID={doubled(index) ? undefined : `onboarding-${key}`}>
                       <Pack way={key} width={packWidth} offset={offset} time={time} />
                     </Pressable>
                   )}
@@ -182,7 +186,7 @@ export function StartChoice({ ways, onChoose, onTutorial, onLater }: StartChoice
         </View>
         <View style={styles.dots}>
           {ways.map((key, index) => (
-            <Dot key={key} index={index} count={count} position={position} color={look.ink} />
+            <Dot key={key} index={index} count={ways.length} position={position} color={look.ink} />
           ))}
         </View>
         <PressableScale

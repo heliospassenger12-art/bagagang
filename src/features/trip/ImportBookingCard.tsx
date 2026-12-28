@@ -1,8 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
-import { Card, Icon, IconButton, PressableScale, Text, useTheme } from '@/ui';
+import { Card, Icon, IconButton, Text, useTheme } from '@/ui';
 
+import { ImportCall } from './ImportCall';
 import { importSummary, type PendingImport } from './importBookingModel';
 
 export interface ImportBookingCardProps {
@@ -18,29 +19,9 @@ export interface ImportBookingCardProps {
  * le résumé de ce qui sera ajouté au voyage (en privé) avec « modifier » et « retirer ».
  */
 export function ImportBookingCard({ pending, onOpen, onRemove, label }: ImportBookingCardProps) {
-  const { colors, radius, spacing } = useTheme();
+  const { colors, spacing } = useTheme();
 
-  if (!pending) {
-    return (
-      <PressableScale
-        onPress={onOpen}
-        accessibilityRole="button"
-        accessibilityLabel={t('trip.import.openA11y')}
-        style={[styles.row, { gap: spacing.md, borderRadius: radius.lg, backgroundColor: colors.primarySoft, padding: spacing.md }]}
-        testID="import-open">
-        <View style={[styles.bubble, { backgroundColor: colors.surface }]}>
-          <Icon name="documents-outline" size={22} color={colors.primary} />
-        </View>
-        <View style={styles.flex}>
-          <Text variant="headline">{label ?? t('trip.import.open')}</Text>
-          <Text variant="footnote" tone="secondary">
-            {t('trip.import.openHint')}
-          </Text>
-        </View>
-        <Icon name="chevron-forward" size={18} color={colors.primary} />
-      </PressableScale>
-    );
-  }
+  if (!pending) return <ImportCall label={label ?? t('trip.import.open')} onPress={onOpen} />;
 
   const parts = importSummary(pending);
   return (
@@ -62,6 +43,5 @@ export function ImportBookingCard({ pending, onOpen, onRemove, label }: ImportBo
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  bubble: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
 });

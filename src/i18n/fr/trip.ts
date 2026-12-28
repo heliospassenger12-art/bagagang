@@ -199,7 +199,7 @@ export const trip = {
   },
   /** « Importer une réservation » à la création : mail collé et/ou billets. Tout reste modifiable. */
   import: {
-    open: 'Déjà réservé ?',
+    open: 'Déjà réservé ? Importer',
     openHint: 'Vos PDF et captures font le reste',
     openA11y: 'Importer mes réservations : PDF, captures d’écran, photos ou mail',
     title: 'Importer',

@@ -24,15 +24,15 @@ paths:
   Ouverture (24/12, rythme refait le 27/12) : VIDÉO de 3 s (`LaunchVideo`, `assets/videos/ouverture.mp4`, dessin animé fait par IA depuis l'illustration
   d'accueil, consignes dans `docs/kling-ouverture/` ; pauses, charge et propulsion de la valise montées par `rythme.py`), muette, un toucher la passe ; « Réduire les animations », vidéo qui ne démarre pas en 3 s
   ou en erreur : l'animation dessinée (`LaunchAnimation`) reprend. Jamais plus de 6 s. Sur le site : à chaque ouverture (`?launch=0` la saute ; un navigateur piloté par un programme ne la joue qu'avec `?launch=1`).
-  Le début, court : animation d'ouverture → le prénom, seul et FACULTATIF (`OnboardingScreen` ; pas d'e-mail) → TROIS
-  façons de commencer (`src/features/start/StartChoice` : organiser, importer, chercher des idées) et, discret,
+  Le début, court : animation d'ouverture → le prénom, seul et FACULTATIF (`OnboardingScreen` ; pas d'e-mail) → DEUX
+  façons de commencer (`src/features/start/StartChoice` : organiser, chercher des idées ; « J'importe mon voyage » retirée le 28/12, son image est passée à « Mon voyage de A à Z », l'import est dans la création du voyage : `ImportCall`, bouton JAUNE qui respire et brille, demande du propriétaire) et, discret,
   « Découvrir l'app en 1 minute » (`/tutorial`, aussi dans « Mon compte »). Le carrousel se retrouve toujours (27/12, demande du
   propriétaire) : `/start` (`StartScreen`), par le chevron en haut de l'accueil et par « retour » depuis l'écran d'une pochette. Dès le
-  premier voyage il a CINQ pochettes (`START_WAYS`) : « Mes futurs voyages » (= l'accueil, et la première pochette pendant un voyage) et « Mes anciens voyages » (`/past`,
+  premier voyage il a QUATRE pochettes (`START_WAYS`) : « Mes futurs voyages » (= l'accueil, et la première pochette pendant un voyage) et « Mes anciens voyages » (`/past`,
   `PastTripsScreen`, avec Souvenirs) en plus. L'app S'OUVRE dessus à chaque lancement (`OpeningGate`, `opening.ts`), sauf lien vers un écran précis ou alerte à voir sur l'accueil
   (`useUrgentNews` : code attendu, appareil inconnu, arrivée, voyages fermés). RIEN d'écrit au-dessus des pochettes : ni prénom, ni titre, ni « Accueil » (demande du 27/12) ; sans voyage, « Plus tard » est tout en bas. L'accueil reste ÉPURÉ : ne pas y remettre ce qui a sa pochette. Une seule fois (`onboardingDone`). Prénom passé :
   « Moi » (`UNNAMED`), redemandé avant d'inviter ou de rejoindre (`useNameGate`), et jamais envoyé par-dessus le prénom du
-  compte. L'écran des choix (27/12, demande du propriétaire) = TROIS POCHETTES illustrées (coins ronds et cadre de la couleur du thème, jamais de bord dentelé), une par une en grand, sur un manège sans fin (`ring.ts` ; glisser, toucher une voisine, « Ouvrir ») ; dessin
+  compte. L'écran des choix (27/12, demande du propriétaire) = des POCHETTES illustrées (coins ronds et cadre de la couleur du thème, jamais de bord dentelé), une par une en grand, sur un manège sans fin (`ring.ts` ; à deux pochettes, chacune y est deux fois ; glisser, toucher une voisine, « Ouvrir ») ; dessin
   de la pochette `Pack.tsx`, images et couleurs `packLook.ts` (illustrations IA, consignes dans `docs/pochettes/`), jamais rien de
   repris d'une marque de cartes. Au toucher, `StartVeil` (posé à la racine) : la pochette gonfle, tremble et EXPLOSE vers
   nous, son décor inonde l'écran, voyageurs et éclats (`shards.ts`, fabriqués par `docs/pochettes/eclats.py`) nous arrivent dessus, puis l'écran suivant ;
@@ -52,7 +52,7 @@ paths:
   organiser ; en ligne `end_date` = `OPEN_END`, sans nouvelle colonne ; rangé avec les anciens voyages 30 jours après le départ) ; le voyage est CRÉÉ ici, puis `/trip/<id>/start?step=who|budget|where` (`TripStartScreen`) :
   2 « Qui vient ? » (`WhoStep` : adultes, enfants, animaux ; chacun est dessiné, `TravelersStage` ; aucune invitation ici) ; 3 « Quel budget ? » (`BudgetStep`). Tout est enregistré au fur et à mesure : le
   chevron revient en arrière sans rien perdre (`where` = la question 1 remplie, elle modifie le voyage). « Je pars en solo »
-  règle l'étape Gang du fil ; « Passer » la laisse à faire. Fin : la page du voyage, directement, sans animation (28/12). Ne pas rajouter de question. `/trip/new?import=1` ouvre l'import d'emblée (« J'ai déjà réservé »). Ensuite, le fil « Préparer le voyage » guide
+  règle l'étape Gang du fil ; « Passer » la laisse à faire. Fin : la page du voyage, directement, sans animation (28/12). Ne pas rajouter de question. Ensuite, le fil « Préparer le voyage » guide
   jusqu'au départ ; pendant et après, UNE suggestion (`NextStepCard`, `nextTripStep`), fermée pour de bon par sa croix.
 
   Destination (« Où allez-vous ? », `DestinationField`) : propositions des villes connues (`DESTINATIONS`,

@@ -14,8 +14,8 @@ describe('les pochettes du premier choix', () => {
     }
   });
 
-  it('trois pochettes à la première ouverture, ses voyages en plus ensuite', () => {
-    expect(FIRST_WAYS).toEqual(['organize', 'import', 'ideas']);
+  it('deux pochettes à la première ouverture, ses voyages en plus ensuite', () => {
+    expect(FIRST_WAYS).toEqual(['organize', 'ideas']);
     expect(START_WAYS).toEqual([...FIRST_WAYS, 'future', 'past']);
     expect([...TRAVEL_WAYS].sort()).toEqual([...START_WAYS].sort());
     expect(TRAVEL_WAYS[0]).toBe('future');

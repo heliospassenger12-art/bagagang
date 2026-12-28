@@ -39,8 +39,7 @@ export function NewTripScreen() {
   // Valeurs de départ calculées une seule fois : elles ne doivent pas changer pendant la saisie.
   const profile = useMyProfile(me?.id);
   // « Créer un voyage » (Mes idées de voyage) : la destination arrive déjà remplie, elle reste modifiable.
-  // `import=1` : « J'ai déjà réservé », la fenêtre d'import s'ouvre d'emblée.
-  const { destination: wantedDestination, import: wantsImport } = useLocalSearchParams<{ destination?: string; import?: string }>();
+  const { destination: wantedDestination } = useLocalSearchParams<{ destination?: string }>();
   const initialValues = useMemo(
     () => {
       if (!me) return null;
@@ -122,9 +121,9 @@ export function NewTripScreen() {
       <NewTripForm
         onClose={close}
         initialValues={initialValues}
-        autoFocus={!initialValues.destination && wantsImport !== '1'}
+        autoFocus={!initialValues.destination}
         extra={({ values, fill }) => (
-          <ImportBookingBlock values={values} fill={fill} pending={pending} onChange={setPending} autoOpen={wantsImport === '1'} />
+          <ImportBookingBlock values={values} fill={fill} pending={pending} onChange={setPending} />
         )}
         onSubmit={submit}
       />

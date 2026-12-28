@@ -13,13 +13,11 @@ export interface ImportBookingBlockProps {
   fill: (changes: Partial<TripFormValues>) => void;
   pending: PendingImport | null;
   onChange: (pending: PendingImport | null) => void;
-  /** Ouvre la fenêtre d'emblée (« J'ai déjà réservé » de l'accueil). */
-  autoOpen?: boolean;
 }
 
 /** « Déjà réservé ? Importer » dans « Nouveau voyage » : le bouton (ou le résumé) et sa fenêtre. */
-export function ImportBookingBlock({ values, fill, pending, onChange, autoOpen = false }: ImportBookingBlockProps) {
-  const [open, setOpen] = useState(autoOpen);
+export function ImportBookingBlock({ values, fill, pending, onChange }: ImportBookingBlockProps) {
+  const [open, setOpen] = useState(false);
   // Les calendriers de la fenêtre repartent des dates du voyage en cours de création.
   useDateScope('new-trip', values.startDate ? parseISODate(values.startDate) : null);
   // Nouvelle `key` à chaque ouverture : la fenêtre repart de l'import déjà validé.
