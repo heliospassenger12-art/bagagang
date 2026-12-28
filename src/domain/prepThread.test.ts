@@ -140,7 +140,7 @@ describe('prepProgress', () => {
   });
 });
 
-describe('prepMoment : une seule fois par étape', () => {
+describe('prepMoment : une seule fête, à la fin', () => {
   it('voyage existant : rien n’est fêté à la première ouverture, même complet', () => {
     for (const counts of [ALL, { ...ALL, bags: 0 }, NONE]) {
       const progress = prepProgress(counts, []);
@@ -148,26 +148,23 @@ describe('prepMoment : une seule fois par étape', () => {
     }
   });
 
-  it('étape finie : fêtée une fois, puis plus jamais, même défaite et refaite', () => {
+  it('une étape finie n’interrompt rien', () => {
     const memory = firstPrepMemory(prepProgress(NONE, []));
-    const progress = prepProgress({ ...NONE, wishes: 3 }, []);
-    expect(prepMoment(progress, memory)).toEqual({ fresh: ['wishes'], ready: false });
-    expect(prepMoment(progress, { ...memory, celebrated: ['wishes'] })).toBeNull();
+    expect(prepMoment(prepProgress({ ...NONE, wishes: 3 }, []), memory)).toBeNull();
+    expect(prepMoment(prepProgress({ ...ALL, bags: 0 }, []), memory)).toBeNull();
   });
 
-  it('étape seulement commencée : pas d’autocollant ; déjà fêtée puis redevenue « commencée » : ni alarme, ni nouvelle fête', () => {
-    const missing = { lodging: { eventId: 'essai-toit', parts: ['end' as const] } };
+  it('les six étapes faites : tous les autocollants, une seule fois', () => {
     const memory = firstPrepMemory(prepProgress(NONE, []));
-    expect(prepMoment(prepProgress(NONE, [], missing), memory)).toBeNull();
-    const before = { ...memory, celebrated: ['lodging' as const] };
-    expect(prepMoment(prepProgress(NONE, [], missing), before)).toBeNull();
-    expect(prepMoment(prepProgress({ ...NONE, lodging: 1 }, []), before)).toBeNull();
-  });
-
-  it('fin atteinte par « Pas besoin » : le moment final vient sans nouvel autocollant', () => {
-    const progress = prepProgress({ ...ALL, bags: 0 }, ['bags']);
-    const memory = { skipped: ['bags' as const], celebrated: [...progress.done], readySeen: false };
-    expect(prepMoment(progress, memory)).toEqual({ fresh: [], ready: true });
+    const progress = prepProgress(ALL, []);
+    expect(prepMoment(progress, memory)).toEqual({ fresh: progress.done, ready: true });
     expect(prepMoment(progress, { ...memory, readySeen: true })).toBeNull();
+  });
+
+  it('fin atteinte par « Pas besoin » : la fête vient aussi, avec les étapes faites', () => {
+    const progress = prepProgress({ ...ALL, bags: 0 }, ['bags']);
+    const memory = { skipped: ['bags' as const], celebrated: [], readySeen: false };
+    expect(prepMoment(progress, memory)).toEqual({ fresh: progress.done, ready: true });
+    expect(progress.done).not.toContain('bags');
   });
 });

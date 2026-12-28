@@ -785,10 +785,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   La progression se CALCULE ; seuls « Pas besoin » et les moments déjà fêtés sont gardés, sur le téléphone
   (`session.prepByKey`, clé `voyage:personne`). Envies = thèmes (`/discover/interests?then=ideas`) puis « Ça vous
   tente ? » ; Programme = « Proposition de séjour » ou « Le faire moi-même » (calculée dans l'app : ne jamais écrire
-  « IA » ici). LA VALISE (`PrepSuitcase`) porte un autocollant par étape faite ; étape finie = `PrepMomentModal`, une seule
-  fois par étape (l'autocollant se colle, la phrase apparaît, PAS de tampon), jamais pour ce qui était déjà fait à la
-  première ouverture ; tout réglé : « Prêt à partir ! » (seul) ou « Le gang est prêt ! » (2 et plus), les étapes
-  passées en autocollants pointillés.
+  « IA » ici). LA VALISE (`PrepSuitcase`) porte un autocollant par étape faite ; étape finie = son autocollant posé sur la petite valise,
+  RIEN d'autre (demande du 28/12 : une animation à chaque étape cassait le rythme) ; la fête (`PrepMomentModal`) n'a lieu qu'UNE fois, les six étapes
+  réglées : « Prêt à partir ! » (seul) ou « Le gang est prêt ! » (2 et plus), les étapes passées en autocollants pointillés.
   « Billets et papiers » = le TRANSPORT (`isTransportTicket`), les papiers à part ; concerts, musées, hôtels s'ajoutent depuis
   Programme (`/tickets/new?for=program`) et restent lisibles sous « Autres billets ». Un seul bouton d'ajout par écran.
   « Placer sur la carte » (`PointChooser`, le même partout) ouvre la Terre en 3D vue du dessus (`PointPickerMap` ; seul
@@ -891,9 +890,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   organiser ; en ligne `end_date` = `OPEN_END`, sans nouvelle colonne ; rangé avec les anciens voyages 30 jours après le départ) ; le voyage est CRÉÉ ici, puis `/trip/<id>/start?step=who|budget|where` (`TripStartScreen`) :
   2 « Qui vient ? » (`WhoStep` : adultes, enfants, animaux ; chacun est dessiné, `TravelersStage` ; aucune invitation ici) ; 3 « Quel budget ? » (`BudgetStep`). Tout est enregistré au fur et à mesure : le
   chevron revient en arrière sans rien perdre (`where` = la question 1 remplie, elle modifie le voyage). « Je pars en solo »
-  règle l'étape Gang du fil ; « Passer » la laisse à faire. Fin : LA VALISE (`TripLaunch`, « Lisbonne, c'est lancé ! »),
-  une fois par voyage (= pas encore de `prepByKey`), jamais avec « Réduire les animations » ; ce qui est déjà fait s'y colle
-  et n'est pas refêté sur la page Voyage. Ne pas rajouter de question. `/trip/new?import=1` ouvre l'import d'emblée (« J'ai déjà réservé »). Ensuite, le fil « Préparer le voyage » guide
+  règle l'étape Gang du fil ; « Passer » la laisse à faire. Fin : la page du voyage, directement, sans animation (28/12). Ne pas rajouter de question. `/trip/new?import=1` ouvre l'import d'emblée (« J'ai déjà réservé »). Ensuite, le fil « Préparer le voyage » guide
   jusqu'au départ ; pendant et après, UNE suggestion (`NextStepCard`, `nextTripStep`), fermée pour de bon par sa croix.
 - Accessibilité : `accessibilityLabel` + `accessibilityRole` sur tout élément tactile, zone de toucher ≥ 44 pt.
   Une couleur n'est jamais annoncée par son code (« #F2603F ») : nom approché via `colorNameOf` (`src/domain/colorNames.ts`).

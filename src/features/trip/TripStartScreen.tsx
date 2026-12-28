@@ -1,6 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { useReducedMotion } from 'react-native-reanimated';
 
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
@@ -14,7 +13,6 @@ import { useToast } from '@/ui';
 
 import { BudgetStep } from './BudgetStep';
 import { NewTripForm } from './NewTripForm';
-import { TripLaunch } from './TripLaunch';
 import { TripUnavailable } from './TripUnavailable';
 import { tripToStartValues, type TripFormValues } from './tripFormModel';
 import { usePrepProgress } from './usePrepProgress';
@@ -43,23 +41,18 @@ function StartSteps({ ctx }: { ctx: TripContext }) {
   const step: Step = params.step === 'where' || params.step === 'budget' ? params.step : 'who';
   const show = (next: Step) => router.setParams({ step: next });
   const [solo, setSolo] = useState(false);
-  const [launching, setLaunching] = useState(false);
-  const reduced = useReducedMotion();
   const { progress, memory } = usePrepProgress(ctx);
 
   const openTrip = () => router.replace(`/trip/${tripId}`);
   const finish = () => {
-    // Le fil a déjà été ouvert pour ce voyage : la valise a eu son moment.
     if (memory) return openTrip();
-    // Ce qui est fait à la création se colle sur la valise ICI : la page Voyage ne le refête pas.
+    // Droit au voyage, sans animation : l'autocollant du gang est déjà sur la petite valise.
     session.startPrep(tripId, me.id, progress);
     // « Je pars en solo » : l'étape Gang est réglée, on ne repose pas la question.
     if (solo && progress.states.gang === 'todo') session.setPrepSkipped(tripId, me.id, 'gang', true);
-    if (reduced) openTrip();
-    else setLaunching(true);
+    openTrip();
   };
 
-  if (launching) return <TripLaunch ctx={ctx} onDone={openTrip} />;
   if (step === 'where') return <WhereStep ctx={ctx} onNext={() => show('who')} />;
   const caption = `${routeLabel(trip.destination)} · ${formatTripDates(trip)}`;
   if (step === 'budget') return <BudgetStep ctx={ctx} caption={caption} onBack={() => show('who')} onNext={finish} />;

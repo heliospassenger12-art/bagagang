@@ -8,7 +8,6 @@ import { haptics } from '@/services/haptics';
 import { sounds } from '@/services/sounds';
 import { brand, BrandTitle, Button, motion, PressableScale, Text, useSafeInsets, useTheme } from '@/ui';
 
-import { joinSteps } from './prepDisplay';
 import { PrepSuitcase, STICKER_LANDS_AT } from './PrepSuitcase';
 import { PrepThread } from './PrepThread';
 
@@ -27,8 +26,8 @@ export interface PrepMomentModalProps {
 }
 
 /**
- * Moment « étape finie », sur le fond Lagon de la marque : la valise au-dessus du fil, l'autocollant vient se
- * coller et la phrase apparaît en même temps. Tout réglé : « Prêt à partir ! » (seul) ou « Le gang est prêt ! ».
+ * La fête des six étapes réglées, sur le fond Lagon de la marque : les autocollants se collent un à un sur la valise,
+ * « Prêt à partir ! » (seul) ou « Le gang est prêt ! ». Sert aussi de récapitulatif, sans animation, en touchant la petite valise.
  */
 export function PrepMomentModal(props: PrepMomentModalProps) {
   const reduced = useReducedMotion();
@@ -52,7 +51,7 @@ function MomentContent({ moment, progress, counts, when, onClose, onNext, onInvi
     if (moving) appear.set(withDelay(STICKER_LANDS_AT - 240, withTiming(1, { duration: motion.slow, easing: motion.easeOut })));
     if (fresh.length === 0) return;
     const timer = setTimeout(() => {
-      // Le motif entier, « Ba-ga-Gang » : une étape du voyage est faite.
+      // Le motif entier, « Ba-ga-Gang » : tout est prêt.
       sounds.play('bagagang');
       haptics.success();
     }, moving ? STICKER_LANDS_AT : 0);
@@ -62,11 +61,7 @@ function MomentContent({ moment, progress, counts, when, onClose, onNext, onInvi
 
   const phrase = ready
     ? t(counts.gang > 1 ? 'trip.prep.readyGang' : 'trip.prep.readySolo')
-    : fresh.length > 1
-      ? t('trip.prep.several', { steps: joinSteps(fresh) })
-      : fresh.length === 1
-        ? t(fresh[0] === 'tickets' && counts.byCar ? 'trip.prep.byCar.done' : `trip.prep.steps.${fresh[0]}.done`)
-        : t('trip.prep.recapTitle');
+    : t('trip.prep.recapTitle');
   const next = progress.current;
   const inviting = !next && onInvite !== undefined;
 

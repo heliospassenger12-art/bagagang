@@ -28,7 +28,7 @@ const MOMENT_DELAY = 450;
 
 /**
  * « Préparer le voyage » : le fil des six étapes, UNE question et UN bouton pour l'étape regardée, « Pas besoin »
- * pour la passer. La valise se couvre d'autocollants ; toucher la petite valise la montre en grand. Rien n'est
+ * pour la passer. Chaque étape faite pose un autocollant sur la petite valise ; toucher la petite valise la montre en grand. Rien n'est
  * bloqué : chaque étape se touche dans n'importe quel ordre. Règles : `src/domain/prepThread.ts`.
  */
 export function PrepCard({ ctx }: { ctx: TripContext }) {
@@ -47,7 +47,15 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
     if (!memory) session.startPrep(tripId, me.id, progress);
   }, [memory, progress, tripId, me.id]);
 
-  // Une étape vient d'être finie : son moment, une seule fois, et seulement quand cette page est à l'écran.
+  // Étape finie : son autocollant est déjà sur la petite valise, et le fil passe à la suivante sans rien interrompre.
+  const [doneCount, setDoneCount] = useState(progress.done.length);
+  if (doneCount !== progress.done.length) {
+    setDoneCount(progress.done.length);
+    // « On se débrouille » : on reste, le temps de demander par quel moyen.
+    if (picked && progress.done.includes(picked) && !(picked === 'tickets' && counts.byCar)) setPicked(null);
+  }
+
+  // Les six étapes sont réglées : LA fête, une seule fois, et seulement quand cette page est à l'écran.
   useEffect(() => {
     // « On se débrouille » : la question du moyen d'abord ; la fête vient avec « Continuer ».
     if (!memory || !focused || open || (picked === 'tickets' && counts.byCar)) return;

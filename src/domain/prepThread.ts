@@ -207,15 +207,16 @@ export function firstPrepMemory(progress: PrepProgress): PrepMemory {
 }
 
 export interface PrepMoment {
-  /** Étapes qui viennent d'être faites : leurs autocollants arrivent sur la valise. */
+  /** Autocollants qui viennent se coller sur la valise. */
   fresh: PrepStep[];
   /** Tout est réglé : « Prêt à partir ! » ou « Le gang est prêt ! ». */
   ready: boolean;
 }
 
-/** Le moment à montrer maintenant, ou `null`. Chaque étape n'est fêtée qu'une fois, la fin aussi. */
+/**
+ * Le moment à montrer maintenant, ou `null` : UN SEUL, quand les six étapes sont réglées, avec tous les autocollants.
+ * Une étape finie pose le sien sur la petite valise, sans rien interrompre (demande du propriétaire, 28/12).
+ */
 export function prepMoment(progress: PrepProgress, memory: PrepMemory): PrepMoment | null {
-  const fresh = progress.done.filter((step) => !memory.celebrated.includes(step));
-  const ready = progress.current === null && !memory.readySeen;
-  return fresh.length > 0 || ready ? { fresh, ready: progress.current === null } : null;
+  return progress.current === null && !memory.readySeen ? { fresh: [...progress.done], ready: true } : null;
 }

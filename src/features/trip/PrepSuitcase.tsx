@@ -41,7 +41,7 @@ const PLACES: Record<PrepStep, { x: number; y: number; tilt: number }> = {
 export interface PrepSuitcaseProps {
   progress: PrepProgress;
   counts: PrepCounts;
-  /** Largeur en points. En dessous de 90 : pastilles de couleur sans texte. */
+  /** Largeur en points. En dessous de 90 : pastilles de couleur sans texte, avec leur petite icône. */
   width: number;
   /** Autocollants qui viennent se coller à l'affichage (les autres sont déjà là). */
   fresh?: readonly PrepStep[];
@@ -132,7 +132,7 @@ function Sticker({ step, passed, count, byCar, bag, delay }: { step: PrepStep; p
         },
         style,
       ]}>
-      {big ? <Icon name={byCar ? 'car' : prepIcon(step, !passed)} size={size * 0.4} color={passed ? brand.colors.sable : palette.icon} /> : null}
+      {size >= 15 ? <Icon name={byCar ? 'car' : prepIcon(step, !passed)} size={size * (big ? 0.4 : 0.62)} color={passed ? brand.colors.sable : palette.icon} /> : null}
       {big && !passed && size >= 60 ? (
         <RNText allowFontScaling={false} numberOfLines={1} style={[styles.text, { fontSize: size * 0.145, color: palette.text }]}>
           {byCar ? t('trip.prep.byCar.sticker') : tn(`trip.prep.sticker.${step}`, count)}
@@ -146,7 +146,7 @@ function Sticker({ step, passed, count, byCar, bag, delay }: { step: PrepStep; p
 export function PrepSuitcaseMini(props: Omit<PrepSuitcaseProps, 'width' | 'fresh'>) {
   return (
     <View style={styles.mini}>
-      <PrepSuitcase {...props} width={40} />
+      <PrepSuitcase {...props} width={54} />
     </View>
   );
 }
@@ -154,5 +154,5 @@ export function PrepSuitcaseMini(props: Omit<PrepSuitcaseProps, 'width' | 'fresh
 const styles = StyleSheet.create({
   sticker: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
   text: { fontWeight: '700', marginTop: 1 },
-  mini: { minWidth: 44, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  mini: { minWidth: 44, minHeight: 62, alignItems: 'center', justifyContent: 'center' },
 });

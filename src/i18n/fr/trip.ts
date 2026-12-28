@@ -338,9 +338,6 @@ export const trip = {
     solo: 'Je pars en solo',
     budgetTitle: 'Quel budget ?',
     finish: 'Lancer le voyage',
-    launched: '{place}, c’est lancé\u00a0!',
-    launchedRoad: 'Road trip lancé\u00a0!',
-    roadTag: 'Road trip',
   },
   /** « Le fil » : les six étapes pour préparer le voyage, et la valise qui se couvre d'autocollants. */
   prep: {
@@ -359,7 +356,6 @@ export const trip = {
     readySolo: 'Prêt à partir !',
     readyGang: 'Le gang est prêt !',
     recapTitle: 'La valise du voyage',
-    several: '{steps} : c’est fait.',
     and: ' et ',
     /** VoiceOver. */
     stepA11y: '{step}, étape {index} sur {total}, {state}',
