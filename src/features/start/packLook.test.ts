@@ -1,7 +1,7 @@
 import { onboarding } from '@/i18n/fr/onboarding';
 
 import { PACKS } from './packLook';
-import { FIRST_WAYS, START_PATHS, START_WAYS, TRAVEL_WAYS } from './startPaths';
+import { START_PATHS, START_WAYS, TRAVEL_WAYS } from './startPaths';
 
 describe('les pochettes du premier choix', () => {
   it('chaque façon de commencer a sa pochette, ses textes et son écran', () => {
@@ -14,9 +14,8 @@ describe('les pochettes du premier choix', () => {
     }
   });
 
-  it('deux pochettes à la première ouverture, ses voyages en plus ensuite', () => {
-    expect(FIRST_WAYS).toEqual(['organize', 'ideas']);
-    expect(START_WAYS).toEqual([...FIRST_WAYS, 'future', 'past']);
+  it('toujours les quatre pochettes, ses voyages devant pendant un voyage', () => {
+    expect(START_WAYS).toEqual(['organize', 'ideas', 'future', 'past']);
     expect([...TRAVEL_WAYS].sort()).toEqual([...START_WAYS].sort());
     expect(TRAVEL_WAYS[0]).toBe('future');
   });

@@ -31,7 +31,7 @@ import { openStartVeil } from './veilStore';
 const SPRING = { damping: 19, stiffness: 170, mass: 0.9 } as const;
 
 export interface StartChoiceProps {
-  /** Les pochettes du manège : deux à la première ouverture, quatre quand on a des voyages. */
+  /** Les pochettes du manège, celle de devant en premier. */
   ways: readonly StartWay[];
   onChoose: (way: StartWay) => void;
   /** Tant qu'on n'a pas de voyage, tout en bas : le tutoriel (ensuite : « Mon compte »)… */

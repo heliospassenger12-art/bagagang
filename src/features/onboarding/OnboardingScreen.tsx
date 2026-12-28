@@ -10,7 +10,7 @@ import { knownCurrency } from '@/domain/profile';
 import { errorMessage } from '@/features/common/errorMessage';
 import { PackPreload } from '@/features/start/Pack';
 import { StartChoice } from '@/features/start/StartChoice';
-import { FIRST_WAYS, START_PATHS } from '@/features/start/startPaths';
+import { START_PATHS, START_WAYS } from '@/features/start/startPaths';
 import { t } from '@/i18n';
 import { isAccountAvailable } from '@/services/account';
 import { deviceCurrency } from '@/services/device';
@@ -76,8 +76,9 @@ export function OnboardingScreen() {
       <>
         <StatusBar style="light" />
         <StartChoice
-          ways={FIRST_WAYS}
-          onChoose={(way) => leave('/start', START_PATHS[way])}
+          ways={START_WAYS}
+          // « Mes futurs voyages » = l'accueil, déjà posé dessous.
+          onChoose={(way) => (way === 'future' ? leave() : leave('/start', START_PATHS[way]))}
           onTutorial={() => router.push('/tutorial')}
           onLater={() => leave()}
         />
