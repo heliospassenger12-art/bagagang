@@ -25,7 +25,7 @@ GENRES = {
     'glacier': 'Q35666', 'volcano': 'Q8072', 'hotspring': 'Q177380', 'beach': 'Q40080', 'lake': 'Q23397', 'island': 'Q23442', 'viewpoint': 'Q6017969 Q185113',
     'mountain': 'Q8502 Q133056 Q207326', 'castle': 'Q23413 Q751876 Q16560 Q57831 Q1785071 Q91312 Q1343246 Q1365179 Q1408475', 'museum': 'Q33506 Q2087181', 'theatre': 'Q24354 Q153562 Q1060829', 'market': 'Q330284',
     'lighthouse': 'Q39715', 'garden': 'Q1107656 Q167346', 'cityPark': 'Q22698', 'sacred': 'Q16970 Q32815 Q44539 Q44613 Q160742 Q34627',
-    'ruins': 'Q839954', 'spa': 'Q4946461', 'tower': 'Q12518', 'oldtown': 'Q676050', 'square': 'Q174782', 'bridge': 'Q12280', 'stadium': 'Q483110',
+    'ruins': 'Q839954', 'spa': 'Q4946461', 'tower': 'Q12518', 'oldtown': 'Q676050 Q15243209', 'square': 'Q174782', 'bridge': 'Q12280', 'stadium': 'Q483110',
     'monument': 'Q4989906 Q82117 Q483453 Q38720 Q185187 Q62832 Q143912 Q179700',
 }
 # Natures trop larges ou hors sujet, avec tout ce qu'elles contiennent.

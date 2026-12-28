@@ -94,7 +94,7 @@ def credits(files):
             info = (page or {}).get('imageinfo', [None])[0]
             if not info:
                 continue
-            meta = info.get('extmetadata', {})
+            meta = info.get('extmetadata') or {}
             author, licence = text(meta.get('Artist', {}).get('value')), text(meta.get('LicenseShortName', {}).get('value'))
             author = author or text(meta.get('Attribution', {}).get('value'))
             real = page['title'].split(':', 1)[1]

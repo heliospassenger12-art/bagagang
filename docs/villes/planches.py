@@ -41,6 +41,11 @@ def norm(text):
     return re.sub(r'\s+', ' ', re.sub(r"[’'`\-_.()]", ' ', text)).strip()
 
 
+def slug(country, text):
+    """Le nom de fichier d'une ville : le même calcul que `townArtKey` dans src/domain/towns.ts."""
+    return country.lower() + '-' + re.sub('[^a-z0-9]+', '-', norm(text)).strip('-')
+
+
 def already():
     """Clés des destinations qui ont leur grande illustration, avec leur pays."""
     table = (ROOT / 'src/data/destinations.ts').read_text(encoding='utf-8')
@@ -89,5 +94,64 @@ def instructions():
     print(len(cities), 'villes à dessiner,', skipped, 'déjà dessinées,', len(sheets), 'planches')
 
 
+def bands(white, count):
+    """Les `count` bandes d'images entre les filets blancs, le long d'un axe."""
+    runs, start = [], None
+    for index, blank in enumerate([*white, True]):
+        if not blank and start is None:
+            start = index
+        elif blank and start is not None:
+            runs.append((start, index))
+            start = None
+    runs = [r for r in runs if r[1] - r[0] > len(white) / count / 3]
+    size = sorted(b - a for a, b in runs)[len(runs) // 2] if runs else 0
+    if len(runs) != count or any(abs(b - a - size) > size * 0.06 for a, b in runs):
+        raise ValueError(f'{len(runs)} bandes au lieu de {count} : {[b - a for a, b in runs]}')
+    return runs
+
+
+def cut(folder):
+    import numpy as np
+    from PIL import Image, ImageEnhance, ImageOps
+    out = ROOT / 'public' / 'villes-dessins'
+    out.mkdir(parents=True, exist_ok=True)
+    sheets, made, wrong = json.loads(SHEETS.read_text(encoding='utf-8')), {}, []
+    for number, sheet in enumerate(sheets):
+        path = Path(folder) / f'{number:03d}.png'
+        if not path.exists():
+            print(number, 'manque')
+            continue
+        image = Image.open(path).convert('RGB')
+        pale = np.asarray(image).min(axis=2) > 236
+        columns = min(sheet['colonnes'], len(sheet['villes']))
+        rows = -(-len(sheet['villes']) // columns)
+        try:
+            down = bands(pale.mean(axis=1) > 0.97, rows)
+            # Une dernière rangée incomplète laisse du blanc : les colonnes se lisent sur la première.
+            across = bands(pale[down[0][0]:down[0][1]].mean(axis=0) > 0.97, columns)
+        except ValueError as error:
+            wrong.append((number, str(error)))
+            continue
+        for index, city in enumerate(sheet['villes']):
+            if not city:
+                continue
+            (left, right), (top, bottom) = across[index % columns], down[index // columns]
+            edge = round((right - left) * 0.012)
+            tile = image.crop((left + edge, top + edge, right - edge, bottom - edge))
+            tile = ImageOps.fit(ImageEnhance.Color(tile).enhance(1.18), (480, 324), Image.LANCZOS, centering=(0.5, 0.7))
+            name = slug(city[1], city[2])
+            tile.save(out / f'{name}.webp', quality=56, method=4)
+            made[name] = city
+    names = sorted(made)
+    (ROOT / 'src/data/townArt.ts').write_text(
+        "// GÉNÉRÉ par docs/villes/planches.py : ne pas modifier à la main. Villes qui ont leur dessin dans public/villes-dessins/ (« Illustration », jamais une photo).\n"
+        f"export const TOWN_ART: ReadonlySet<string> = new Set('{' '.join(names)}'.split(' '));\n", encoding='utf-8')
+    size = sum(p.stat().st_size for p in out.glob('*.webp'))
+    print(len(names), 'dessins,', size // 1_000_000, 'Mo ; planches à refaire :', wrong)
+
+
 if __name__ == '__main__':
-    instructions()
+    if sys.argv[1] == 'couper':
+        cut(sys.argv[2])
+    else:
+        instructions()

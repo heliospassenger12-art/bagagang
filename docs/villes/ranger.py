@@ -34,8 +34,20 @@ os.environ['MONDE_CACHE'] = str(CACHE / 'photos')
 photos = load('photos', ROOT / 'docs' / 'tops' / 'photos.py')
 LANGS = ('fr', 'mul', 'en', 'it', 'es', 'de', 'pt', 'ca', 'nl', 'pl', 'cs', 'sv', 'da', 'nb', 'fi', 'tr', 'ro', 'hr', 'hu')
 # Zone : combien de lieux par quart de degré, et à partir de combien d'articles.
-ZONES = {'france': (45, 1), 'europe': (22, 2), 'monde': (14, 3)}
+ZONES = {'france': (40, 1), 'europe': (14, 3), 'monde': (10, 3)}
 PER_KIND = {'sacred': 6, 'mountain': 5, 'bridge': 3, 'stadium': 2, 'square': 4, 'museum': 9, 'castle': 9}
+
+
+def without_mail(row):
+    """Le crédit d'une photo sans adresse e-mail : l'auteur garde son nom, ou le début de son adresse s'il n'a donné qu'elle."""
+    if not row:
+        return row
+    spelled = re.sub(r'\s*[\[(]\s*at\s*[\])]\s*', '@', row[2], flags=re.I)
+    if '@' not in spelled:
+        return row
+    author = re.sub(r'\s*[(<\[]\s*(?:mailto:)?[^\s()<>\[\]]+@[^\s()<>\[\]]+\s*[)>\]]', '', spelled)
+    author = re.sub(r'([\w.+-]+)@[\w-]+(?:\.[\w-]+)+', r'\1', author).strip()
+    return [*row[:2], author or 'Wikimedia Commons', *row[3:]]
 
 
 def choose():
@@ -60,12 +72,26 @@ def choose():
                     taken += 1
                     chosen[q] = p
         print(zone, len(chosen), 'lieux choisis', flush=True)
+    # Les lieux insolites entrent tous : ils ont leur rayon.
+    odd = json.loads((CACHE / 'insolites.json').read_text(encoding='utf-8'))
+    for q, p in odd.items():
+        chosen[q] = {**chosen.get(q, p), 'odd': p.get('d', '')}
+    print(len(chosen), 'avec les insolites', flush=True)
     return chosen
 
 
 def names(chosen):
+    """Le nom de chaque lieu, français d'abord ; gardé par identifiant : relancer ne redemande que ce qui manque."""
+    path = CACHE / 'noms.json'
+    known = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    known.update(read_names(set(chosen) - set(known)))
+    path.write_text(json.dumps(known, ensure_ascii=False), encoding='utf-8')
+    return {q: known[q] for q in chosen if known.get(q)}
+
+
+def read_names(wanted):
     found = {}
-    ids = sorted(chosen)
+    ids = sorted(wanted)
     groups = [ids[i:i + 400] for i in range(0, len(ids), 400)]
     def one(group):
         return lieux.ask('SELECT ?i ?l (LANG(?l) AS ?g) WHERE { VALUES ?i { %s } ?i rdfs:label ?l . FILTER(LANG(?l) IN (%s)) }'
@@ -76,7 +102,7 @@ def names(chosen):
                 found.setdefault(lieux.short(r['i']), {})[r['g']] = r['l']
             if number % 50 == 0:
                 print(number, '/', len(groups), 'noms', flush=True)
-    out = {}
+    out = {q: '' for q in wanted}
     for q, by in found.items():
         name = next((by[g] for g in LANGS if g in by), '')
         # Un nom que l'on ne saurait pas lire, ou un numéro d'inventaire, ne sert à personne.
@@ -107,13 +133,15 @@ def main(ask):
     chosen = choose()
     named = names(chosen)
     (CACHE / 'photos').mkdir(exist_ok=True)
-    order = sorted(chosen.items(), key=lambda item: (-item[1]['n'], item[0]))
-    credited = credits(list(dict.fromkeys(p['img'] for q, p in order if q in named and not photos.NOT_PHOTO.search(p['img']))), ask)
+    # D'abord ce que montrent les pages des pays (pays.py), puis les plus connus.
+    first = json.loads((CACHE / 'pays-photos.json').read_text(encoding='utf-8')) if (CACHE / 'pays-photos.json').exists() else {}
+    order = sorted(chosen.items(), key=lambda item: (item[0] not in first, -item[1]['n'], item[0]))
+    credited = credits(list(dict.fromkeys([*first.values(), *(p['img'] for q, p in order if q in named and not photos.NOT_PHOTO.search(p['img']))])), ask)
     tiles, total = defaultdict(list), 0
     for q, p in order:
-        photo = credited.get(p['img'])
+        photo = without_mail(credited.get(p['img']))
         if q in named and photo:
-            tiles[f"{int(p['lat'] // 1)}_{int(p['lon'] // 1)}"].append([p['k'], q, named[q], p['lat'], p['lon'], p['n'], photo])
+            tiles[f"{int(p['lat'] // 1)}_{int(p['lon'] // 1)}"].append([p['k'], q, named[q], p['lat'], p['lon'], p['n'], photo, *([p['odd']] if 'odd' in p else [])])
             total += 1
     out = ROOT / 'public' / 'lieux'
     shutil.rmtree(out, ignore_errors=True)

@@ -18,7 +18,7 @@ spec = importlib.util.spec_from_file_location('lieux', HERE / 'lieux.py')
 lieux = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lieux)
 CACHE, ask = lieux.CACHE, lieux.ask
-KEEP, DRAWN = 120, 20
+KEEP, LEAST, DRAWN = 120, 100, 20
 # Quartiers, arrondissements, « townships » : une partie d'une autre ville quand une bien plus grande est à côté.
 PARTS = {'Q123705', 'Q4286337', 'Q2983893', 'Q408804', 'Q2755753', 'Q2597772', 'Q20871353', 'Q3032114', 'Q1147395', 'Q519630', 'Q188509', 'Q149621',
          'Q104527265', 'Q2327515', 'Q42723927', 'Q15642599', 'Q3394564', 'Q26907711', 'Q21507948', 'Q738570',
@@ -87,21 +87,27 @@ def main():
                     fixed.append((country, r['t'], r['n'], 0))
                     r['n'] = 20_000
         rows.sort(key=lambda r: -r['n'])
-        kept, drawn = [], []
+        kept, drawn, spare = [], [], []
         for r in rows:
             if r['g'] in REJECTED:
                 continue
             near = [k for k in kept if km(k['p'], r['p']) < 25]
-            if any(plain(k['t']) == plain(r['t']) or (km(k['p'], r['p']) < 2 and k['n'] > 2 * r['n']) for k in near) and country != 'FR':
+            if any(plain(k['t']) == plain(r['t']) for k in near) and country != 'FR':
+                continue
+            if any(km(k['p'], r['p']) < 2 and k['n'] > 2 * r['n'] for k in near) and country != 'FR':
+                spare.append(r)
                 continue
             if r.get('k', set()) & PARTS and (r['s'] >= 40 or not r['known']) and any(k['n'] >= 3 * r['n'] and km(k['p'], r['p']) < 18 for k in near):
                 dropped[country].append(r['t'])
+                spare.append(r)
                 continue
             kept.append(r)
             if len(drawn) < DRAWN and not any(k['n'] >= 3 * r['n'] and km(k['p'], r['p']) < 15 for k in near):
                 drawn.append(r)
             if len(kept) >= KEEP and len(drawn) >= DRAWN:
                 break
+        # Petit pays : ses quartiers complètent la liste, après ses villes, plutôt que de s'arrêter avant cent.
+        kept += spare[:max(0, LEAST - len(kept))]
         out[country] = {'villes': [[r['t'], r['r'], *r['p'], r['n'], r['g']] for r in kept[:KEEP]], 'dessins': [r['g'] for r in drawn]}
     (CACHE / 'grandes.json').write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
     print(len(out), 'pays,', sum(len(v['villes']) for v in out.values()), 'villes,', sum(len(v['dessins']) for v in out.values()), 'à dessiner')
