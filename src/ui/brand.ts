@@ -13,14 +13,14 @@ export const brand = {
    */
   wordmark: ['Bag', 'a', 'Gang'],
   colors: {
-    /** Fond de l'écran de démarrage et de l'icône. */
+    /** La couleur principale. */
     lagon: '#0A7E8C',
     /** Lagon plus profond, pour les ombres. */
     lagonDeep: '#06606B',
     corail: '#F2603F',
     soleil: '#FFC94A',
     sable: '#F7F4EF',
-    /** Fond des illustrations (la bande de voyageurs, la valise). */
+    /** Fond de l'icône, de l'écran de démarrage et des illustrations. */
     creme: '#FEF3E7',
     nuit: '#0B1418',
   },

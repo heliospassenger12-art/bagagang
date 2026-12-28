@@ -28,7 +28,7 @@ const app = `${script[1]}/app`;
 
 const tags = [
   `<link rel="manifest" href="${app}/manifest.webmanifest" />`,
-  `<link rel="apple-touch-icon" sizes="180x180" href="${app}/icone-180.png?v=2" />`,
+  `<link rel="apple-touch-icon" sizes="180x180" href="${app}/icone-180.png?v=3" />`,
   '<meta name="apple-mobile-web-app-capable" content="yes" />',
   '<meta name="mobile-web-app-capable" content="yes" />',
   '<meta name="apple-mobile-web-app-title" content="BagaGang" />',
