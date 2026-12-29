@@ -29,6 +29,8 @@ export interface TripListProps {
   trips: readonly Trip[];
   meId: ID;
   membersOf: (trip: Trip) => User[];
+  /** La couleur du bandeau de chaque voyage. */
+  colorsOf: (trip: Trip) => { fill: string; ink: string };
   /** Les cartes tremblent, se déplacent et se suppriment. */
   editing: boolean;
   onEdit: () => void;
@@ -105,7 +107,7 @@ interface SortableTripProps extends Omit<TripListProps, 'trips' | 'onOrder' | 'p
   onCancel: () => void;
 }
 
-function SortableTrip({ trip, index, first, last, pinned, dragged, onTop, meId, membersOf, editing, onEdit, onOpen, onDelete, onPin, scroller, onLift, onHover, onDrop, onCancel }: SortableTripProps) {
+function SortableTrip({ trip, index, first, last, pinned, dragged, onTop, meId, membersOf, colorsOf, editing, onEdit, onOpen, onDelete, onPin, scroller, onLift, onHover, onDrop, onCancel }: SortableTripProps) {
   const news = useTripNews(trip, meId);
   const { colors, spacing, shadow } = useTheme();
   const { height: windowHeight } = useWindowDimensions();
@@ -221,6 +223,7 @@ function SortableTrip({ trip, index, first, last, pinned, dragged, onTop, meId, 
       <Animated.View style={[styles.slot, { left: spacing.lg, right: spacing.lg, zIndex: dragged ? 3 : onTop ? 2 : 1 }, animated]}>
         <TripCard
           trip={trip}
+          colors={colorsOf(trip)}
           members={membersOf(trip)}
           onPress={open}
           accessibilityActions={actions}

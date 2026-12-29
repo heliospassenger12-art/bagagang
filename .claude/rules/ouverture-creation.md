@@ -39,11 +39,15 @@ paths:
   nous, son décor inonde l'écran, voyageurs et éclats (`shards.ts`, fabriqués par `docs/pochettes/eclats.py`) nous arrivent dessus, puis l'écran suivant ;
   surtout pas une ouverture de paquet de cartes (demande du propriétaire). Une seule horloge. Transform et opacité seulement ; avec
   « Réduire les animations », rien ne tourne tout seul et l'on passe directement. Sur le site, le toucher qui suit un glissement est ignoré
-  (`dragged`). Titres qui arrivent mot à mot : `KineticTitle` (`@/ui`), pour les moments de marque. Accueil : « Nouveau voyage » (`HomeHero` ; la destination n'est demandée qu'une fois, sur l'écran suivant),
-  mes voyages (`TripList` ; par dates, du plus proche au plus lointain ; appui long comme sur l'iPhone : les cartes tremblent, on les glisse,
+  (`dragged`). Titres qui arrivent mot à mot : `KineticTitle` (`@/ui`), pour les moments de marque.
+  **Accueil** (refait le 29/12 : « bien plus joli et cohérent avec le restant de l'application »), comme une pochette ouverte : `HomeHero` = nuages peints
+  (`nuages.webp`, fabriqués par `docs/pochettes/nuages.py`), rayons, « On part ? » et l'avion en papier (`HomeFlight`) avec les DEUX VOYAGEURS DE LA POCHETTE « Je
+  cherche des idées » ; dès que quelqu'un du gang a un avatar, c'est le gang qui est assis dans l'avion, moi devant (`homeGang` : quatre au plus, jamais les
+  voyageurs simulés seuls ; dessin dans `drawFlight`). Ne pas revenir aux petits personnages dessinés par le code. Un seul bouton corail, « Nouveau voyage » (la destination n'est demandée qu'une fois, sur l'écran suivant).
+  Puis mes voyages : grande image et bandeau de couleur (`TripCard` ; `roundColor` par ordre de création : la couleur d'un voyage ne change pas quand on le déplace) (`TripList` ; par dates, du plus proche au plus lointain ; appui long comme sur l'iPhone : les cartes tremblent, on les glisse,
   on les épingle en haut, « − » supprime pour le créateur seul après « Êtes-vous sûr ? » ; ordre et épingles sur ce téléphone seulement :
-  `session.tripOrder`, `pinnedTripIds`, règles dans `tripOrder.ts`), puis des lignes (rejoindre, exemple avant le premier
-  voyage, tops, globe ; l'avis est dans « Mon compte ») → TROIS QUESTIONS, une
+  `session.tripOrder`, `pinnedTripIds`, règles dans `tripOrder.ts`), puis de grandes tuiles de couleur à autocollant, deux par ligne, jamais de liste blanche (`HomeTiles`, `StickerTile`, `homeColors` : installer
+  l'appli dans un navigateur, rejoindre, exemple avant le premier voyage, tops, globe ; l'avis est dans « Mon compte »). « Nouveau voyage » → TROIS QUESTIONS, une
   par écran (`StepScreen` : bandeau Lagon, trois traits, un seul bouton, « Passer » si utile) : 1 « Où et quand ? »
   (`NewTripForm` : destination et dates, RIEN d'autre ; le nom est celui de la destination et se change dans « Modifier le
   voyage », seul usage de `TripForm` ; dates : UN calendrier pour les deux, `TripDatesCard` +

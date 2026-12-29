@@ -24,7 +24,7 @@ export const familyColors: Readonly<Record<ExploreKey, { fill: string; ink: stri
   pet: { fill: '#A8642F', ink: LIGHT },
 };
 
-/** Des images qui n'ont pas leur couleur à elles (les sports) : chacune prend la suivante, deux voisines diffèrent toujours. */
+/** Ce qui n'a pas sa couleur à soi (les sports, mes voyages) : chacun prend la suivante, deux voisins diffèrent toujours. */
 const ROUND: readonly { fill: string; ink: string }[] = [
   { fill: '#0A7E8C', ink: LIGHT },
   { fill: '#FFB52E', ink: DARK },
@@ -51,6 +51,15 @@ export const outingColors = {
   sleigh: { fill: '#FF9DB6', ink: DARK },
   dayTrip: { fill: '#7B4FC9', ink: LIGHT },
   other: { fill: '#E5502F', ink: LIGHT },
+} as const satisfies Readonly<Record<string, { fill: string; ink: string }>>;
+
+/** Les grandes tuiles de l'accueil. */
+export const homeColors = {
+  install: { fill: '#FF9DB6', ink: DARK },
+  join: { fill: '#3A964A', ink: LIGHT },
+  example: { fill: '#FFB52E', ink: DARK },
+  tops: { fill: '#2F6FD6', ink: LIGHT },
+  globe: { fill: '#7B4FC9', ink: LIGHT },
 } as const satisfies Readonly<Record<string, { fill: string; ink: string }>>;
 
 /** Les souvenirs : chaque page a sa couleur. */

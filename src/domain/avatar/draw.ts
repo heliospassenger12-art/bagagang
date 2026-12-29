@@ -3,7 +3,7 @@ import { bodyLayers, frameOf } from './body';
 import { aidShapes, bagShapes, glassesShapes, HAT_FIT, hatOf, itemShapes, jewelShapes, neckShapes } from './extras';
 import { beard, hairLayers } from './hair';
 import { ears, faceBase, features, headLines, mouthOf } from './head';
-import { ellipse, remember, type AvatarShape } from './kit';
+import { boundsOf, ellipse, type AvatarShape } from './kit';
 import type { AvatarLook } from './options';
 
 export interface AvatarDrawing {
@@ -62,18 +62,6 @@ export function groundShadow(look: AvatarLook): AvatarShape {
   const { floor } = frameOf(look);
   return { d: ellipse(120, floor + 1, look.stance === 'standing' ? 56 : 72, 6.5), fill: '#0B1418', opacity: 0.17 };
 }
-
-/** Le rectangle qui contient tous les points d'un tracé : gauche, haut, droite, bas. */
-const boundsOf = remember((d): readonly [number, number, number, number] => {
-  let [left, up, right, down] = [Infinity, Infinity, -Infinity, -Infinity];
-  for (const [, px, py] of d.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)) {
-    left = Math.min(left, Number(px));
-    right = Math.max(right, Number(px));
-    up = Math.min(up, Number(py));
-    down = Math.max(down, Number(py));
-  }
-  return [left, up, right, down];
-});
 
 /** Ne garde que ce qui touche le cadre : la vignette d'un œil n'a pas besoin des chaussures. */
 export function cropTo(shapes: readonly AvatarShape[], [x, y, w, h]: AvatarDrawing['view']): AvatarShape[] {

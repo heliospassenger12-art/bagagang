@@ -1,5 +1,7 @@
 import { memo, useId, useMemo } from 'react';
-import Svg, { ClipPath, Defs, Path } from 'react-native-svg';
+import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg';
+
+import { groupsOf, type AvatarShape } from '@/domain/avatar';
 
 import type { AvatarPictureProps } from './AvatarPicture.types';
 
@@ -10,7 +12,21 @@ export const AvatarPicture = memo(function AvatarPicture({ drawing, width, heigh
   const { shapes, view } = drawing;
   // Les tracés ne sont refaits que si le dessin change : une caméra qui avance ne change que le cadre.
   const paths = useMemo(() => {
-    const clips = [...new Set(shapes.flatMap(({ clip }) => (clip === undefined ? [] : [clip])))];
+    const clips = [...new Set(shapes.flatMap(({ clip, within }) => [clip, within].filter((d): d is string => d !== undefined)))];
+    const clipped = (d: string | undefined) => (d === undefined ? undefined : `url(#${id}${clips.indexOf(d)})`);
+    const path = ({ d, fill, stroke, width: line, opacity, clip, flat }: AvatarShape, index: number) => (
+      <Path
+        key={index}
+        d={d}
+        fill={fill ?? 'none'}
+        stroke={stroke}
+        strokeWidth={stroke ? (line ?? 1) : undefined}
+        strokeLinecap={flat ? 'butt' : 'round'}
+        strokeLinejoin="round"
+        opacity={opacity}
+        clipPath={clipped(clip)}
+      />
+    );
     return (
       <>
         {clips.length > 0 ? (
@@ -22,19 +38,15 @@ export const AvatarPicture = memo(function AvatarPicture({ drawing, width, heigh
             ))}
           </Defs>
         ) : null}
-        {shapes.map(({ d, fill, stroke, width: line, opacity, clip, flat }, index) => (
-          <Path
-            key={index}
-            d={d}
-            fill={fill ?? 'none'}
-            stroke={stroke}
-            strokeWidth={stroke ? (line ?? 1) : undefined}
-            strokeLinecap={flat ? 'butt' : 'round'}
-            strokeLinejoin="round"
-            opacity={opacity}
-            clipPath={clip === undefined ? undefined : `url(#${id}${clips.indexOf(clip)})`}
-          />
-        ))}
+        {groupsOf(shapes).map((group, index) =>
+          group.within === undefined ? (
+            group.shapes.map((shape, place) => path(shape, index * 1000 + place))
+          ) : (
+            <G key={`g${index}`} clipPath={clipped(group.within)}>
+              {group.shapes.map(path)}
+            </G>
+          ),
+        )}
       </>
     );
   }, [id, shapes]);

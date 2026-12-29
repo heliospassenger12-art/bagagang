@@ -2,7 +2,7 @@
  * Les portraits déjà dessinés, gardés en mémoire : la même personne apparaît souvent dix fois sur un écran.
  * Rien n'est enregistré : c'est la recette (un court texte) qui voyage, le dessin se refait partout.
  */
-import { backdropShapes, cropTo, drawAvatar, drawPortrait, forSize, placeBackdrop, readAvatar, tileShape, tileView, type AvatarDrawing, type AvatarPart } from '@/domain/avatar';
+import { backdropShapes, cropTo, drawAvatar, drawFlight, drawPortrait, forSize, placeBackdrop, readAvatar, tileShape, tileView, type AvatarDrawing, type AvatarPart } from '@/domain/avatar';
 
 interface Drawn {
   most: number;
@@ -45,6 +45,14 @@ export function figureOf(recipe: string | null | undefined): AvatarDrawing | nul
   return remember(portraits, `${recipe}|pied`, () => {
     const look = readAvatar(recipe);
     return look ? drawAvatar(look) : null;
+  });
+}
+
+/** Le gang dans l'avion en papier, du plus près du nez au plus loin (haut de l'accueil). `null` : aucun avatar lisible. */
+export function flightOf(recipes: readonly (string | null | undefined)[]): AvatarDrawing | null {
+  return remember(portraits, `vol|${recipes.join('|')}`, () => {
+    const looks = recipes.flatMap((recipe) => readAvatar(recipe) ?? []);
+    return looks.length > 0 ? drawFlight(looks) : null;
   });
 }
 

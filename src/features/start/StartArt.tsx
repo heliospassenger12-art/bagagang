@@ -1,22 +1,22 @@
 import { Image, StyleSheet, View } from 'react-native';
 
-import { Suitcase } from '@/features/launch/Suitcase';
-import { Traveler, TRAVELER_HEIGHT, TRAVELER_WIDTH, type TravelerId } from '@/features/launch/Traveler';
 import { COVERS, Icon, ONBOARDING_IMAGES, PaperPlane, type IconName } from '@/ui';
 import { brand } from '@/ui/brand';
+
+import { PACKS } from './packLook';
 
 /** Une image par idée : organiser, importer, chercher, choisir (glisser), programmer, partager. */
 export type StartArtKey = 'organize' | 'import' | 'ideas' | 'swipe' | 'program' | 'private';
 
 /**
- * Les illustrations du départ (première ouverture, accueil, tutoriel), composées avec ce que l'app a déjà : voyageurs,
- * valise, avion en papier, couvertures. Décor seulement : rien à lire, donc rien pour VoiceOver. Mêmes couleurs en
+ * Les illustrations du tutoriel, composées avec ce que l'app a déjà : voyageurs des pochettes, avion en papier,
+ * couvertures. Décor seulement : rien à lire, donc rien pour VoiceOver. Mêmes couleurs en
  * clair et en sombre. `height` donne la taille ; la largeur est celle du cadre.
  */
 export function StartArt({ art, height }: { art: StartArtKey; height: number }) {
   return (
     <View style={[styles.frame, { height, backgroundColor: BACKGROUND[art] }]} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      {art === 'organize' ? <Gang height={height * 0.76} /> : null}
+      {art === 'organize' ? <Image source={PACKS.organize.people} style={styles.people} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
       {art === 'import' ? <Bookings size={height} /> : null}
       {art === 'ideas' ? <Image source={COVERS.nature} style={styles.image} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
       {art === 'swipe' ? <Swipe size={height} /> : null}
@@ -34,23 +34,6 @@ const BACKGROUND: Record<StartArtKey, string> = {
   program: brand.colors.lagon,
   private: brand.colors.creme,
 };
-
-/** Deux voyageurs et leur valise, debout sur la même ligne. */
-export function Gang({ height, people = ['curly', 'beard'] }: { height: number; people?: readonly TravelerId[] }) {
-  const width = (height / TRAVELER_HEIGHT) * TRAVELER_WIDTH;
-  const bag = height * 0.44;
-  return (
-    <View style={styles.gang}>
-      <Traveler id={people[0] as TravelerId} width={width} />
-      <View style={{ marginHorizontal: -width * 0.06 }}>
-        <Suitcase width={bag * 0.8} height={bag} body={brand.colors.corail} ink={brand.colors.nuit} sticker={brand.colors.soleil} />
-      </View>
-      {people.slice(1).map((id) => (
-        <Traveler key={id} id={id} width={width} />
-      ))}
-    </View>
-  );
-}
 
 /** Un billet et une réservation d'hôtel qui arrivent par avion en papier. */
 function Bookings({ size }: { size: number }) {
@@ -125,7 +108,7 @@ function Program({ size }: { size: number }) {
 const styles = StyleSheet.create({
   frame: { width: '100%', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   image: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
-  gang: { flexDirection: 'row', alignItems: 'flex-end' },
+  people: { width: '92%', height: '92%' },
   slip: { flexDirection: 'row', alignItems: 'center', backgroundColor: brand.colors.sable },
   line: { borderRadius: 99 },
   behind: { position: 'absolute', opacity: 0.85 },

@@ -31,7 +31,7 @@ paths:
 
 - **« Mon avatar »** (demande du 29/12 : « tout de réglable », jamais obligatoire) : `src/domain/avatar/` (dessin et choix, pur), `src/features/avatar/`
   (écran `/avatar`), montré en grand en haut de « Mon compte » et de « Mon profil » (`AvatarBanner`), à la place des initiales partout (`Avatar`), en pied dans
-  « Qui vient ? ». Pas de photo demandée. Facultatif : ni rappel, ni pastille rouge, ni étape.
+  « Qui vient ? », et assis dans l'avion du haut de l'accueil (`homeGang`, `flightOf`, `drawFlight`). Pas de photo demandée. Facultatif : ni rappel, ni pastille rouge, ni étape.
   - **Décision du propriétaire (29/12) : les yeux et le sourire sont ceux des personnages d'origine (les pochettes)** : petits ovales foncés ou arcs qui
     rient, nez d'un seul trait, sourire simple, tête de la même taille que celle des voyageurs. JAMAIS de blanc de l'œil, d'iris clair, de gros cils, de
     lèvres modelées ni de grosse tête : le premier essai était « flippant ». Trois tests de `avatar.test.ts` le gardent. Tout nouveau morceau reprend ce

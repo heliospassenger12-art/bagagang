@@ -7,16 +7,20 @@ import { BrandTitle } from './BrandText';
 /** Décalage entre deux mots, et durée de chacun. */
 const STEP = 70;
 const RISE = 520;
+/** Hauteur de ligne de `BrandTitle`. */
+const LEADING = 1.18;
 
 /**
  * Titre qui arrive mot à mot, chacun montant derrière un cache, avec un léger dépassement. Joué à l'apparition ; donner une
  * `key` pour le rejouer. VoiceOver lit la phrase entière ; « Réduire les animations » : le titre est là d'emblée.
  */
-export function KineticTitle({ children, size = 32, color, align = 'left', delay = 0, style, testID }: {
+export function KineticTitle({ children, size = 32, color, align = 'left', leading = LEADING, delay = 0, style, testID }: {
   children: string;
   size?: number;
   color: string;
   align?: 'left' | 'center';
+  /** Écart entre deux lignes, en part de la taille : plus serré pour un titre court en grand. */
+  leading?: number;
   /** Attente avant le premier mot (ms). */
   delay?: number;
   style?: StyleProp<ViewStyle>;
@@ -37,7 +41,7 @@ export function KineticTitle({ children, size = 32, color, align = 'left', delay
       {lines.map((words, row) => {
         const before = lines.slice(0, row).reduce((sum, line) => sum + line.length, 0);
         return (
-          <View key={row} style={[styles.line, { justifyContent: align === 'center' ? 'center' : 'flex-start', columnGap: size * 0.24 }]}>
+          <View key={row} style={[styles.line, { justifyContent: align === 'center' ? 'center' : 'flex-start', columnGap: size * 0.24, marginTop: row > 0 ? size * (leading - LEADING) : 0 }]}>
             {words.map((word, index) => (
               <Word key={index} at={(before + index) * STEP} clock={clock} size={size} color={color}>
                 {word}

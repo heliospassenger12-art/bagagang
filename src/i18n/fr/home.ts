@@ -6,12 +6,11 @@ export const home = {
   memories: 'Souvenirs',
   hello: 'Salut {name} !',
   helloAnyone: 'Salut !',
-  go: 'On part ?',
+  /** En deux lignes, à côté de l’avion. */
+  go: 'On\npart ?',
   newTrip: 'Nouveau voyage',
   example: 'Voir un exemple',
   exampleHint: 'Un voyage déjà rempli, pour essayer',
-  more: 'Et aussi',
-  joinHint: 'Avec le lien reçu d’un ami',
   install: {
     title: 'Installer l’appli',
     hint: 'Sur l’écran d’accueil, en plein écran',

@@ -19,4 +19,5 @@ no letters, no logo », palette de `src/ui/brand.ts` ; voyageurs demandés sur f
 Le contour blanc d'autocollant est celui de l'image.
 Les morceaux qui volent quand la pochette explose (`…-eclats.webp`, `src/features/start/shards.ts`) sont découpés dans ces mêmes
 images par `python3 -I docs/pochettes/eclats.py`.
+La mer de nuages du haut de l'accueil (`nuages.webp`) est le bas du décor de « Mon voyage de A à Z », fabriquée par `python3 -I docs/pochettes/nuages.py`.
 La mise en place (taille, place, couleurs) est dans `src/features/start/packLook.ts`.

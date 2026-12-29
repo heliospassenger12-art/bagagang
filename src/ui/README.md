@@ -108,6 +108,11 @@ export function SubTabs<T extends string>(props: SubTabsProps<T>): JSX.Element;
 export interface CategoryTileOption<T extends string> { value: T; label: string; icon: IconName; tone?: Tone; testID?: string }
 export interface CategoryTilesProps<T extends string> { options: readonly CategoryTileOption<T>[]; value: T; onChange: (value: T) => void; accessibilityLabel: string; testID? }
 export function CategoryTiles<T extends string>(props: CategoryTilesProps<T>): JSX.Element;
+// Une grande porte d'entrée (accueil, anciens voyages) = StickerTile dans StickerTiles : couleur franche, rayons, autocollant de la maison, deux par ligne.
+// D'un nombre impair, la première est `wide`. Couleurs : `homeColors`, `memoryColors` ; ce qui n'en a pas à soi prend `roundColor(index)`.
+export interface StickerTileProps { label: string; hint?: string /* seulement si wide */; colors: { fill: string; ink: string }; sticker?: PictureStickerId; children?: ReactNode /* à la place de l'autocollant */; wide?: boolean; tall?: boolean; disabled?: boolean; onPress: () => void; accessibilityLabel?: string; testID? }
+export function StickerTile(props: StickerTileProps): JSX.Element;
+export function StickerTiles(props: { children: ReactNode }): JSX.Element;
 export interface ChipProps { label: string; selected?: boolean; onPress?: () => void /* none = static tag */; icon?: IconName; tone?: Tone /* 'primary' */; disabled?: boolean; accessibilityLabel?: string; style?; testID? }
 export function Chip(props: ChipProps): JSX.Element;
 export interface SwitchRowProps { label: string; description?: string; value: boolean; onValueChange: (value: boolean) => void; icon?: IconName; disabled?: boolean; style?; testID? }

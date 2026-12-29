@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import { t } from '@/i18n';
-import { Card, EmptyState, Icon, ListRow, memoryColors, StickerTop, useTheme } from '@/ui';
+import { EmptyState, memoryColors, StickerTile, StickerTiles, StickerTop, useTheme } from '@/ui';
 
 import { TripsBoard } from './TripsBoard';
 import { useMyTrips } from './useMyTrips';
@@ -26,16 +26,11 @@ export function PastTripsScreen() {
       }
       bottom={
         none ? null : (
-          <Card padding="none" style={{ marginHorizontal: spacing.lg }}>
-            <ListRow
-              title={t('home.memories')}
-              subtitle={t('home.memoriesHint')}
-              left={<Icon name="heart-outline" tone="primary" />}
-              onPress={() => router.push('/memories')}
-              chevron
-              testID="open-memories"
-            />
-          </Card>
+          <View style={{ marginHorizontal: spacing.lg, marginTop: spacing.xs }}>
+            <StickerTiles>
+              <StickerTile wide label={t('home.memories')} hint={t('home.memoriesHint')} colors={memoryColors.films} sticker="scrapbook" onPress={() => router.push('/memories')} testID="open-memories" />
+            </StickerTiles>
+          </View>
         )
       }
     />

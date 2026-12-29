@@ -1,7 +1,6 @@
 /** Textes du globe : toutes les destinations et tous les lieux de l'app sur une Terre à faire tourner. */
 export const globe = {
   title: 'Le globe',
-  entryHint: 'Tournez, touchez, explorez',
   entryA11y: 'Ouvrir le globe : toutes les destinations sur une Terre à faire tourner',
   help: 'Faites tourner la Terre du doigt, écartez deux doigts pour descendre jusqu’à la rue. Avec deux doigts vers le haut ou le bas, la ville se penche. Cherchez un endroit, ou touchez le dé : on y vole.',
   helpSource: 'Rues et immeubles viennent d’OpenStreetMap et de l’IGN. En France, les hauteurs sont mesurées ; ailleurs, certaines sont estimées. Arbres, couleurs des toits et volets sont dessinés pour le décor.',

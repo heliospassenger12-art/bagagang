@@ -1,7 +1,8 @@
 export * from './backdrop';
 export * from './colors';
 export * from './draw';
-export type { AvatarShape } from './kit';
+export * from './flight';
+export { groupsOf, type AvatarShape } from './kit';
 export * from './menu';
 export * from './options';
 export * from './random';

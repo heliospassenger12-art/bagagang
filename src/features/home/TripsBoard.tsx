@@ -11,7 +11,7 @@ import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { leaveTrip } from '@/services/onlineTrips';
 import { deleteTrip } from '@/services/trips';
-import { Button, Screen, useTheme, useToast, type ScreenProps } from '@/ui';
+import { Button, roundColor, Screen, useTheme, useToast, type ScreenProps } from '@/ui';
 import { useSafeInsets } from '@/ui/useSafeInsets';
 
 import type { useMyTrips } from './useMyTrips';
@@ -36,6 +36,12 @@ export function TripsBoard({ when, mine, top, bottom, header, edges, testID }: T
   const { myId, pinned } = mine;
   const list = mine[when];
   const others = mine[when === 'current' ? 'past' : 'current'];
+  // Sa couleur suit l'ordre de création : elle reste la même quand on déplace la carte, ou une fois le voyage terminé.
+  const { current, past } = mine;
+  const bands = useMemo(() => {
+    const born = [...current, ...past].sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+    return new Map(born.map((trip, index) => [trip.id, roundColor(index)]));
+  }, [current, past]);
 
   // Appui long sur un voyage : on range et on supprime, jusqu'à « OK » (ou en quittant l'accueil).
   const [wantsEdit, setEditing] = useState(false);
@@ -121,6 +127,7 @@ export function TripsBoard({ when, mine, top, bottom, header, edges, testID }: T
             trips={list}
             meId={myId}
             membersOf={membersOf}
+            colorsOf={(trip) => bands.get(trip.id) ?? roundColor(0)}
             editing={editing}
             onEdit={() => setEditing(true)}
             onOpen={(trip) => router.push(`/trip/${trip.id}`)}

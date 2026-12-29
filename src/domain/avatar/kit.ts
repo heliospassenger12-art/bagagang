@@ -16,6 +16,19 @@ export interface AvatarShape {
   clip?: string;
   /** Bout du trait coupé net (rond par défaut). */
   flat?: true;
+  /** Une deuxième découpe, commune à des tracés qui se suivent (les passagers de l'avion en papier). */
+  within?: string;
+}
+
+/** Les tracés qui se suivent et partagent la même découpe (`within`), ensemble : elle n'est posée qu'une fois. */
+export function groupsOf(shapes: readonly AvatarShape[]): { within?: string; shapes: AvatarShape[] }[] {
+  const groups: { within?: string; shapes: AvatarShape[] }[] = [];
+  for (const shape of shapes) {
+    const last = groups.at(-1);
+    if (last && last.within === shape.within) last.shapes.push(shape);
+    else groups.push({ within: shape.within, shapes: [shape] });
+  }
+  return groups;
 }
 
 export type Point = readonly [x: number, y: number, corner?: 1];
@@ -127,6 +140,18 @@ export function remember<T = string>(make: (d: string) => T, most = 600): (d: st
     return made;
   };
 }
+
+/** Le rectangle qui contient tous les points d'un tracé : gauche, haut, droite, bas. */
+export const boundsOf = remember((d): readonly [number, number, number, number] => {
+  let [left, up, right, down] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const [, px, py] of d.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)) {
+    left = Math.min(left, Number(px));
+    right = Math.max(right, Number(px));
+    up = Math.min(up, Number(py));
+    down = Math.max(down, Number(py));
+  }
+  return [left, up, right, down];
+});
 
 /** Le même tracé, de l'autre côté de l'axe (x → −x), parcouru à l'envers pour garder le sens de rotation. */
 export const flip = remember((d) =>

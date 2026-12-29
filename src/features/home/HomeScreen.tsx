@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { View } from 'react-native';
 
+import { useTable } from '@/data/db';
 import { useSession } from '@/data/session';
 import { isUnnamed } from '@/domain/users';
 import { ArrivalsCard } from '@/features/account/ArrivalsCard';
@@ -13,26 +14,27 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { OfflineBanner } from '@/features/offline';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
-import { Card, Divider, Icon, ListRow, SectionHeader, useBarColor, useTheme, useToast } from '@/ui';
+import { BrandTitle, useBarColor, useTheme, useToast } from '@/ui';
 import { brand } from '@/ui/brand';
 
+import { homeGang } from './homeGang';
 import { HomeHero } from './HomeHero';
-import { InstallRow } from './InstallRow';
-import { TopsThumb } from './TopsThumb';
+import { HomeTiles } from './HomeTiles';
 import { TripsBoard } from './TripsBoard';
 import { useMyTrips } from './useMyTrips';
 
 /**
- * Accueil, épuré (27/12) : « Nouveau voyage », mes futurs voyages, puis quelques lignes (rejoindre un ami, un exemple
- * avant le premier voyage, les tops, le globe). Importer, chercher des idées et les anciens voyages sont dans le
- * carrousel (`/start`, chevron en haut) ; réglages, profil et avis dans son avatar.
+ * Accueil, épuré (27/12), dans le style des pochettes et d'Explorer (29/12) : « Nouveau voyage » sous l'avion du gang, mes
+ * futurs voyages, puis quelques grandes tuiles (`HomeTiles`). Importer, chercher des idées et les anciens voyages sont
+ * dans le carrousel (`/start`, chevron en haut) ; réglages, profil et avis dans son avatar.
  */
 export function HomeScreen() {
-  const { spacing } = useTheme();
+  const { colors, spacing } = useTheme();
   const toast = useToast();
   const focused = useIsFocused();
   useBarColor(focused ? brand.colors.lagon : null);
   const mine = useMyTrips();
+  const usersById = useTable('users');
   const { me, myId, empty } = mine;
   const deviceUserId = useSession((state) => state.deviceUserId);
   const [loadingDemo, setLoadingDemo] = useState(false);
@@ -55,73 +57,30 @@ export function HomeScreen() {
   const side = { paddingHorizontal: spacing.lg };
   const top = (
     <>
-        <View style={{ paddingBottom: empty ? spacing.lg : 0 }}>
-          <HomeHero
-            name={me && !isUnnamed(me) ? me.name : null}
-            first={empty}
-            onNewTrip={() => router.push('/trip/new')}
-            onBack={() => router.push('/start')}
-          />
-          <View style={[side, { gap: spacing.sm, marginTop: spacing.sm }]}>
-            <OfflineBanner />
-            <LoginCodeRow />
-            <NewDeviceCard />
-            <ArrivalsCard />
-            <RecoveryRow kind="locked" />
-          </View>
-        </View>
-      {mine.current.length > 0 ? <SectionHeader title={t('onboarding.ways.future.title')} style={[side, { marginTop: spacing.md }]} /> : null}
+      <HomeHero
+        name={me && !isUnnamed(me) ? me.name : null}
+        gang={homeGang(me, mine.current, usersById)}
+        compact={mine.current.length > 0}
+        onNewTrip={() => router.push('/trip/new')}
+        onBack={() => router.push('/start')}
+      />
+      <View style={[side, { gap: spacing.sm, marginTop: spacing.sm }]}>
+        <OfflineBanner />
+        <LoginCodeRow />
+        <NewDeviceCard />
+        <ArrivalsCard />
+        <RecoveryRow kind="locked" />
+      </View>
+      {mine.current.length > 0 ? (
+        <BrandTitle size={23} color={colors.text} style={[side, { marginTop: spacing.md, marginBottom: spacing.sm }]}>
+          {t('onboarding.ways.future.title')}
+        </BrandTitle>
+      ) : null}
     </>
   );
   const bottom = (
-    <View style={side}>
-          <SectionHeader title={t('home.more')} />
-          <Card padding="none">
-            <InstallRow hasTrips={!empty} />
-            <ListRow
-              title={t('account.join.entry')}
-              subtitle={t('home.joinHint')}
-              left={<Icon name="people-outline" tone="primary" />}
-              onPress={() => router.push('/join')}
-              accessibilityLabel={t('account.join.entryA11y')}
-              chevron
-              testID="open-join"
-            />
-            <Divider inset={56} />
-            {/* L'exemple ne sert qu'avant le premier voyage (ensuite : Réglages). */}
-            {empty ? (
-              <>
-                <ListRow
-                  title={t('home.example')}
-                  subtitle={t('home.exampleHint')}
-                  left={<Icon name="sparkles-outline" tone="primary" />}
-                  onPress={() => void loadDemo()}
-                  disabled={loadingDemo}
-                  chevron
-                  testID="load-demo"
-                />
-                <Divider inset={56} />
-              </>
-            ) : null}
-            <ListRow
-              title={t('tops.entry')}
-              subtitle={t('tops.entryHint')}
-              left={<TopsThumb />}
-              onPress={() => router.push('/tops')}
-              chevron
-              testID="open-tops"
-            />
-            <Divider inset={56} />
-            <ListRow
-              title={t('globe.title')}
-              subtitle={t('globe.entryHint')}
-              left={<Icon name="earth" tone="primary" />}
-              onPress={() => router.push('/globe')}
-              accessibilityLabel={t('globe.entryA11y')}
-              chevron
-              testID="open-globe"
-            />
-          </Card>
+    <View style={[side, { marginTop: mine.current.length > 0 ? spacing.xs : spacing.md }]}>
+      <HomeTiles hasTrips={!empty} onExample={empty ? () => void loadDemo() : null} loadingExample={loadingDemo} />
     </View>
   );
 
