@@ -11,6 +11,7 @@ import { newMontagePath } from '@/features/montage/montagePaths';
 import { t, tn } from '@/i18n';
 import { addMediaToAlbum, deleteAlbum, setAlbumShare } from '@/services/albums';
 import { haptics } from '@/services/haptics';
+import { isFleeting } from '@/services/files';
 import { captureWithCamera, deleteImportedMedia, pickFromLibrary } from '@/services/media';
 import {
   ActionSheet,
@@ -150,7 +151,9 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
       try {
         await addMediaToAlbum(albumId, result.items, me.id);
         haptics.success();
-        toast.show(tn('albums.add.done', result.items.length), { tone: 'success' });
+        // Site : plus de place dans le navigateur. On le dit tout de suite, plutôt que de laisser découvrir un album vide.
+        if (result.items.some((item) => isFleeting(item.file))) toast.show(t('albums.add.fleeting'), { tone: 'danger' });
+        else toast.show(tn('albums.add.done', result.items.length), { tone: 'success' });
       } catch (error) {
         // L'album n'accepte plus mes médias (supprimé, repassé en privé) : pas de fichiers orphelins.
         await Promise.all(result.items.map((item) => deleteImportedMedia(item)));

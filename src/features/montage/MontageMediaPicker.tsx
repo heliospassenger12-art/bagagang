@@ -5,6 +5,7 @@ import { FlatList, Pressable, StyleSheet, useWindowDimensions, View } from 'reac
 import { MAX_MONTAGE_MEDIA, type MontageCandidateGroup } from '@/domain/montage';
 import type { ID, MediaItem, User } from '@/domain/types';
 import { previewFile } from '@/features/albums/albumModel';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t, tn } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { a11yState, Avatar, Button, Icon, Sheet, Text, useTheme, VisibilityBadge } from '@/ui';
@@ -43,6 +44,7 @@ interface PickerTileProps {
 
 /** Vignette à cocher : le numéro affiché est la place du média dans le film. */
 const PickerTile = memo(function PickerTile({ media, size, order, author, onToggle }: PickerTileProps) {
+  useFilesArrival();
   const { colors, spacing } = useTheme();
   const uri = uriFor(previewFile(media));
   const selected = order > 0;

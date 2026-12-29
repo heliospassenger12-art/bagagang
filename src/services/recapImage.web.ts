@@ -6,42 +6,13 @@ import { RECAP_BORDER, RECAP_CREDIT, type RecapEarth, type RecapPicture } from '
 import { globeColors } from '@/ui/globeColors';
 import { lightTheme } from '@/ui/theme';
 
+import { loadImage, wrap } from './canvasTools';
+
 export const drawsRecap = true;
 
 /** Largeur de l'image finale, en pixels (4:5, la taille d'une publication). */
 const OUTPUT_WIDTH = 1080;
 const FONT = '-apple-system, system-ui, "Segoe UI", Roboto, sans-serif';
-
-function loadImage(url: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const image = new window.Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error('recap/background'));
-    image.src = url;
-  });
-}
-
-/** Coupe le texte en lignes ; la dernière finit par « … » s'il en reste. */
-function wrap(ctx: CanvasRenderingContext2D, text: string, width: number, maxLines: number): string[] {
-  const fit = (line: string) => {
-    if (ctx.measureText(line).width <= width) return line;
-    let cut = line;
-    while (cut.length > 1 && ctx.measureText(`${cut}…`).width > width) cut = cut.slice(0, -1);
-    return `${cut.trimEnd()}…`;
-  };
-  const lines: string[] = [];
-  let line = '';
-  const words = text.split(' ');
-  for (let index = 0; index < words.length; index += 1) {
-    const next = line ? `${line} ${words[index]}` : (words[index] as string);
-    if (line && ctx.measureText(next).width > width) {
-      if (lines.length === maxLines - 1) return [...lines, fit([line, ...words.slice(index)].join(' '))];
-      lines.push(fit(line));
-      line = words[index] as string;
-    } else line = next;
-  }
-  return [...lines, fit(line)];
-}
 
 function drawStops(ctx: CanvasRenderingContext2D, stops: readonly { x: number; y: number }[]): void {
   stops.forEach((stop, index) => {

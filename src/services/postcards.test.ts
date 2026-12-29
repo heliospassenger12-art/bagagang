@@ -24,6 +24,7 @@ jest.mock('./files', () => {
   let counter = 0;
   return {
     deleteFile: jest.fn(async () => undefined),
+    localUri: jest.fn(async (path: string | null | undefined) => (path ? `file:///app/${path}` : null)),
     // Chaque copie reçoit un nouveau nom dans le dossier demandé.
     importFile: jest.fn(async (_source: string, folder: string, options?: { extension?: string }) => {
       counter += 1;

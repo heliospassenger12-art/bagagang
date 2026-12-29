@@ -5,6 +5,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 
 import type { SocialFormat } from '@/domain/social';
 import type { MediaItem } from '@/domain/types';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { Icon, motion, Text, useTheme } from '@/ui';
@@ -30,6 +31,7 @@ function naturalRatio(media: Pick<MediaItem, 'width' | 'height'>): number {
  * le média entier.
  */
 export function FormatPreview({ media, format }: FormatPreviewProps) {
+  useFilesArrival();
   const { colors, spacing, radius } = useTheme();
   const [available, setAvailable] = useState(0);
 

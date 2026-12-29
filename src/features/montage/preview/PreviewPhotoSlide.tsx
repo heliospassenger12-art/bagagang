@@ -7,6 +7,7 @@ import Svg, { Defs, FeColorMatrix, Filter, Image as SvgImage } from 'react-nativ
 import type { KenBurnsMotion } from '@/domain/montageEdit';
 import { matrixValues, montageFilter } from '@/domain/montageLook';
 import type { MediaItem, MontageFilterId } from '@/domain/types';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { uriFor } from '@/services/files';
 import { darkColors, Icon } from '@/ui';
 
@@ -31,6 +32,7 @@ export interface PreviewPhotoSlideProps {
  * normale sous un voile de couleur proche.
  */
 export function PreviewPhotoSlide({ media, fit, durationMs, moving, motion, filter, width, height }: PreviewPhotoSlideProps) {
+  useFilesArrival();
   const uri = uriFor(media.file);
   const filterId = `mtf${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   // 0 → 1 pendant le passage de la photo ; se fige en pause.

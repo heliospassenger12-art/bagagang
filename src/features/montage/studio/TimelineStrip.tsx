@@ -5,6 +5,7 @@ import { clockDuration } from '@/domain/montage';
 import { clipFor } from '@/domain/montageEdit';
 import type { ID, MediaItem, MontageEdit } from '@/domain/types';
 import { previewFile } from '@/features/albums/albumModel';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { Icon, PressableScale, Text, useTheme } from '@/ui';
@@ -23,6 +24,7 @@ const HEIGHT = 104;
 
 /** La « pellicule » du film : chaque média dans l'ordre, avec sa durée, sa transition et sa légende. */
 export function TimelineStrip({ items, edit, onOpen }: TimelineStripProps) {
+  useFilesArrival();
   const { colors, spacing, radius } = useTheme();
   return (
     <ScrollView

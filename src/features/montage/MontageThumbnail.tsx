@@ -3,6 +3,7 @@ import { StyleSheet, View, type DimensionValue, type StyleProp, type ViewStyle }
 
 import type { MediaItem, Montage } from '@/domain/types';
 import { previewFile } from '@/features/albums/albumModel';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { uriFor } from '@/services/files';
 import { Icon, useTheme } from '@/ui';
 
@@ -23,6 +24,7 @@ export interface MontageThumbnailProps {
  * visible de la sélection, sinon une icône. Un rond « lecture » signale une vidéo terminée.
  */
 export function MontageThumbnail({ montage, cover, width, height, square = false, style }: MontageThumbnailProps) {
+  useFilesArrival();
   const { colors, radius } = useTheme();
   const uri = uriFor(montage.resultThumbnailFile) ?? (cover ? uriFor(previewFile(cover)) : null);
   const done = !!montage.resultFile;

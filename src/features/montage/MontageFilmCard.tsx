@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { clockDuration } from '@/domain/montage';
 import type { MontageEdit, MediaItem } from '@/domain/types';
 import { previewFile } from '@/features/albums/albumModel';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { Button, Card, Chip, Icon, PressableScale, Text, useTheme } from '@/ui';
@@ -30,6 +31,7 @@ const COVER_HEIGHT = 196;
  * style, de la musique et de la transition ; l'auteur peut tout régler.
  */
 export function MontageFilmCard({ cover, edit, durationMs, empty, isOwner, onPlay, onStudio }: MontageFilmCardProps) {
+  useFilesArrival();
   const { colors, spacing, radius } = useTheme();
   const uri = cover ? uriFor(previewFile(cover)) : null;
   const duration = clockDuration(durationMs);

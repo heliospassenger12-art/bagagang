@@ -274,13 +274,14 @@ sans rien installer. La publication se fait sur GitHub Pages (gratuit), par vous
    depuis l'iPhone utiliseront ce lien).
 
 Dans le navigateur, les fichiers (photos, PDF des billets) des autres ne s'affichent pas encore : seulement dans l'app.
+Les vôtres y restent, chiffrés, même page fermée.
 
 ## Passer sur bagagang.com (prêt depuis le 26 décembre 2026, à faire par vous)
 
 Le site prend l'adresse réglée dans GitHub (`actions/configure-pages` dans `web.yml`) : aucun code à changer ce jour-là.
 
 **Attention, avant de commencer.** Sur le site, un voyage est rangé dans le navigateur, pour UNE adresse. Sur
-`bagagang.com`, on repart d'un navigateur vide : seuls reviennent les voyages en ligne (compte + code de secours). L'ancienne
+`bagagang.com`, on repart d'un navigateur vide : seuls reviennent les voyages en ligne (compte + code de secours), sans leurs photos. L'ancienne
 adresse renvoie vers la nouvelle dès l'étape 3 : mettre AVANT en ligne les voyages à garder, et noter le code de secours.
 
 1. **GitHub** (profil → Settings → Pages → Add a domain) : prouver que `bagagang.com` est à vous. GitHub donne une ligne TXT.

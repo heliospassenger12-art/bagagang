@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { ID, MediaItem, User } from '@/domain/types';
 import { previewFile } from '@/features/albums/albumModel';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { Icon, IconButton, Text, useTheme, hairline } from '@/ui';
@@ -28,6 +29,7 @@ const THUMB = 52;
  * monter / descendre / retirer. L'ordre de la liste est l'ordre du film.
  */
 export function MontageMediaList({ items, usersById, meId, onMove, onRemove, disabled }: MontageMediaListProps) {
+  useFilesArrival();
   const { colors, spacing, radius } = useTheme();
   const total = items.length;
 

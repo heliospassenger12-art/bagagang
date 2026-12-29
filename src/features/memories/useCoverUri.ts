@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import type { TripCover } from '@/domain/memories';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { uriFor } from '@/services/files';
 
 /**
@@ -9,6 +10,7 @@ import { uriFor } from '@/services/files';
  * puis perdue…), `onError` la met de côté : on revient à l'illustration au lieu d'un cadre vide.
  */
 export function useCoverUri(cover: TripCover | undefined): { uri: string | null; onError: () => void } {
+  useFilesArrival();
   const [failedUri, setFailedUri] = useState<string | null>(null);
   const uri = cover ? uriFor(cover.file) : null;
   return {

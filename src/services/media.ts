@@ -22,9 +22,11 @@ import * as ImagePicker from 'expo-image-picker';
 import type { VideoPlayer, VideoThumbnail } from 'expo-video';
 import { Platform } from 'react-native';
 
+import { readJpegDates } from '@/domain/jpegExif';
 import type { ISODateTime, MediaKind } from '@/domain/types';
 
 import { deleteFile, fileSize, importFile, uriFor, type FileFolder } from './files';
+import { shrinkPhoto } from './photoShrink';
 import {
   MAX_PHOTO_EDGE,
   PHOTO_JPEG_QUALITY,
@@ -192,13 +194,21 @@ async function importPhoto(
   asset: ImagePicker.ImagePickerAsset,
   folder: FileFolder,
 ): Promise<ImportedMedia> {
-  const takenAt = takenAtOf(asset);
+  const takenAt = (await webTakenAt(asset)) ?? takenAtOf(asset);
   let file: string | null = null;
   let width = asset.width;
   let height = asset.height;
   let reencoded = false;
 
-  // Dans un navigateur on garde le fichier choisi tel quel (blob:/data:).
+  if (Platform.OS === 'web') {
+    const shrunk = await shrinkPhoto(asset.uri, MAX_PHOTO_EDGE, PHOTO_JPEG_QUALITY);
+    if (shrunk) {
+      file = await importFile(shrunk.uri, folder, { extension: 'jpg' });
+      // Gardée par le navigateur : la copie de travail ne sert plus.
+      if (file !== shrunk.uri) URL.revokeObjectURL(shrunk.uri);
+      return { kind: 'photo', file, thumbnailFile: null, width: shrunk.width, height: shrunk.height, durationMs: null, sizeBytes: shrunk.sizeBytes, takenAt };
+    }
+  }
   const plan = Platform.OS === 'web' ? null : planPhotoImport(asset);
   if (plan?.action === 'reencode') {
     let encoded: EncodedImage | null = null;
@@ -330,6 +340,19 @@ async function importVideo(
 // ---------------------------------------------------------------------------
 // Import commun
 // ---------------------------------------------------------------------------
+
+/** Les dates sont au début du fichier : inutile de le lire en entier. */
+const EXIF_HEAD_BYTES = 256 * 1024;
+
+/** Site : le sélecteur ne donne pas la date de prise de vue, on la lit dans la photo avant de la réduire. */
+async function webTakenAt(asset: ImagePicker.ImagePickerAsset): Promise<ISODateTime | null> {
+  if (Platform.OS !== 'web' || !asset.file) return null;
+  try {
+    return parseExifDate(readJpegDates(new Uint8Array(await asset.file.slice(0, EXIF_HEAD_BYTES).arrayBuffer())));
+  } catch {
+    return null;
+  }
+}
 
 /** Date de prise de vue : EXIF, sinon date du fichier (navigateur), sinon maintenant. */
 function takenAtOf(asset: ImagePicker.ImagePickerAsset): ISODateTime {

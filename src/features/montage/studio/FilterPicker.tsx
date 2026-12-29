@@ -7,6 +7,7 @@ import { MONTAGE_FILTERS } from '@/domain/montageEdit';
 import { matrixValues, montageFilter } from '@/domain/montageLook';
 import type { MediaItem, MontageFilterId } from '@/domain/types';
 import { previewFile } from '@/features/albums/albumModel';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { a11yState, Icon, PressableScale, Text, useTheme } from '@/ui';
@@ -53,6 +54,7 @@ function Swatch({ id, uri }: { id: MontageFilterId; uri: string | null }) {
 
 /** Filtres de couleur, chacun montré sur une vraie photo du film. */
 export function FilterPicker({ value, onChange, sample }: FilterPickerProps) {
+  useFilesArrival();
   const { colors, spacing, radius } = useTheme();
   const uri = sample ? uriFor(previewFile(sample)) : null;
   return (

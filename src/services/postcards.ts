@@ -34,7 +34,7 @@ import {
 import type { ID, Postcard, PostcardSend, PostcardSendChannel } from '@/domain/types';
 
 import { ServiceError } from './errors';
-import { deleteFile, extensionOf, importFile, uriFor } from './files';
+import { deleteFile, extensionOf, importFile, localUri } from './files';
 import { applyShare, requireCanManage, requireRow, requireText, requireTripMember } from './guards';
 import { captureWithCamera, pickFromLibrary, type PickResult } from './media';
 import { routeLabel } from '@/domain/roadTrip';
@@ -187,7 +187,7 @@ export async function duplicatePostcard(postcardId: ID, actorId: ID, options: { 
   const copies = new Map<string, string | null>();
   for (const file of postcardDesignFiles(source)) {
     try {
-      const uri = uriFor(file);
+      const uri = await localUri(file);
       copies.set(file, uri ? await importFile(uri, FOLDER, { extension: extensionOf(file, 'jpg') }) : null);
     } catch {
       copies.set(file, null);
@@ -284,7 +284,7 @@ export async function importPostcardPhotoFromMedia(
   if (decision.needsAuthorConsent && options.authorConsent !== true) {
     throw new ServiceError('needs-author', 'author consent required');
   }
-  const source = uriFor(media.file);
+  const source = await localUri(media.file);
   if (!source) throw new ServiceError('not-found', 'media file');
   const file = await importFile(source, FOLDER, { extension: extensionOf(media.file, 'jpg') });
   const photo: PostcardPhoto = { file, width: media.width, height: media.height };

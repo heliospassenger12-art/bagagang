@@ -6,8 +6,9 @@
  * change d'adresse à chaque mise à jour : un chemin complet deviendrait faux.
  * `uriFor` reconstruit l'adresse complète au moment de l'affichage.
  *
- * Dans un navigateur (tests automatiques), il n'y a pas de dossier d'app :
- * on garde l'adresse d'origine (blob:, data:, http:) telle quelle.
+ * Dans un navigateur, il n'y a pas de dossier d'app : le fichier est gardé chiffré dans la base du
+ * navigateur (`webFiles.ts`), sous le même chemin relatif. S'il ne peut pas l'être (plus de place,
+ * trop lourd, « Mes papiers »), on garde l'adresse d'origine (blob:), qui meurt avec la page.
  *
  * Demain, avec le backend, ces fonctions enverront aussi le fichier vers le
  * stockage en ligne ; les écrans n'auront rien à changer.
@@ -16,6 +17,9 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
 import { newId } from '@/data/ids';
+import { mimeTypeOf } from '@/domain/sync';
+
+import { askToStay, webFiles } from './webFiles';
 
 export type FileFolder = 'media' | 'thumbnails' | 'tickets' | 'chat' | 'exports' | 'postcards' | 'montages' | 'papers';
 
@@ -77,6 +81,27 @@ export function extensionOf(uriOrName: string, fallback: string): string {
   return /^[a-z0-9]{1,8}$/.test(extension) ? extension : fallback;
 }
 
+async function keepInBrowser(sourceUri: string, folder: FileFolder, wanted?: string): Promise<string> {
+  try {
+    const blob = await (await fetch(sourceUri)).blob();
+    const extension = (wanted ?? extensionOf(sourceUri, blob.type.split('/')[1] ?? 'bin')).replace(/^\./, '').toLowerCase();
+    const path = `${folder}/${newId()}.${extension}`;
+    const type = blob.type || mimeTypeOf(path);
+    if (await webFiles.keep(path, new Uint8Array(await blob.arrayBuffer()), type)) {
+      askToStay();
+      return path;
+    }
+  } catch (error) {
+    console.warn('[fichiers] copie impossible', error instanceof Error ? error.message : '');
+  }
+  return sourceUri;
+}
+
+/** Vrai si ce fichier disparaîtra à la fermeture de la page (le navigateur n'a pas pu le garder). */
+export function isFleeting(path: string): boolean {
+  return isWeb && /^blob:/i.test(path);
+}
+
 /**
  * Copie un fichier dans le dossier de l'app et renvoie son chemin RELATIF
  * (`dossier/identifiant.extension`). Le fichier d'origine n'est pas touché.
@@ -86,7 +111,7 @@ export async function importFile(
   folder: FileFolder,
   options: { extension?: string } = {},
 ): Promise<string> {
-  if (isWeb) return sourceUri;
+  if (isWeb) return folder === 'papers' ? sourceUri : keepInBrowser(sourceUri, folder, options.extension);
   const extension = (options.extension ?? extensionOf(sourceUri, 'bin')).replace(/^\./, '').toLowerCase();
   const directory = ensureDirectory(new Directory(Paths.document, ROOT, folder));
   const name = `${newId()}.${extension}`;
@@ -103,15 +128,25 @@ export async function importFile(
 export function uriFor(relativePath: string | null | undefined): string | null {
   if (!relativePath) return null;
   if (isAbsoluteUri(relativePath)) return isOnDeviceUri(relativePath) ? relativePath : null;
-  // Navigateur : ses propres fichiers sont des adresses complètes (blob:) ; un chemin relatif est
-  // le fichier d'un autre participant, resté sur son téléphone.
-  if (isWeb) return null;
+  // Navigateur : lu et déchiffré à la demande (l'écran se redessine quand il est prêt, `useLocalFileUri`) ;
+  // rien si c'est le fichier d'un autre participant, resté sur son téléphone.
+  if (isWeb) return isSafeRelativePath(relativePath) ? webFiles.peek(relativePath) : null;
   try {
     const file = fileFor(relativePath);
     return file.exists ? file.uri : null;
   } catch {
     return null;
   }
+}
+
+/** Comme `uriFor`, mais attend que le navigateur ait lu le fichier. Pour les actions, pas pour l'affichage. */
+export async function localUri(relativePath: string | null | undefined): Promise<string | null> {
+  if (isWeb && relativePath) {
+    if (isSafeRelativePath(relativePath)) return webFiles.load(relativePath);
+    // Photo ajoutée avant que le site ne garde les fichiers : son adresse est morte avec la page d'alors.
+    if (/^blob:/i.test(relativePath)) return fetch(relativePath).then(() => relativePath, () => null);
+  }
+  return uriFor(relativePath);
 }
 
 /** Vrai si le fichier est bien sur ce téléphone. */
@@ -137,8 +172,12 @@ export function localFileAt(relativePath: string): File | null {
 
 /** Supprime un fichier de l'app. Ne lève jamais d'erreur (fichier déjà absent, navigateur…). */
 export async function deleteFile(relativePath: string | null | undefined): Promise<void> {
-  if (!relativePath || isWeb || isAbsoluteUri(relativePath)) return;
+  if (!relativePath || isAbsoluteUri(relativePath)) return;
   try {
+    if (isWeb) {
+      if (isSafeRelativePath(relativePath)) await webFiles.remove(relativePath);
+      return;
+    }
     const file = fileFor(relativePath);
     if (file.exists) file.delete();
   } catch {
@@ -172,7 +211,8 @@ function safeFileName(fileName: string): string {
  * de partage : le destinataire voit un vrai nom, pas un identifiant.
  */
 export async function copyToCache(relativePath: string, fileName: string): Promise<string> {
-  if (isWeb || isAbsoluteUri(relativePath)) return relativePath;
+  if (isAbsoluteUri(relativePath)) return relativePath;
+  if (isWeb) return (await localUri(relativePath)) ?? relativePath;
   const directory = ensureDirectory(new Directory(Paths.cache, SHARE_CACHE));
   const destination = new File(directory, safeFileName(fileName));
   if (destination.exists) destination.delete();
@@ -182,7 +222,10 @@ export async function copyToCache(relativePath: string, fileName: string): Promi
 
 /** Supprime tous les fichiers de l'app (réinitialisation). Ne lève jamais d'erreur. */
 export async function deleteAllFiles(): Promise<void> {
-  if (isWeb) return;
+  if (isWeb) {
+    await webFiles.clear().catch(() => console.warn('[fichiers] ménage impossible'));
+    return;
+  }
   const folders = [rootDirectory(), new Directory(Paths.cache, SHARE_CACHE), new Directory(Paths.cache, BOOKLET_CACHE)];
   for (const directory of folders) {
     try {

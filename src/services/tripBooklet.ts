@@ -701,7 +701,7 @@ function openInBrowserTab(html: string): boolean {
 }
 
 /** Donne au PDF un nom lisible (le fichier créé par le téléphone porte un identifiant). */
-async function renamePdf(uri: string, fileName: string): Promise<string> {
+export async function renamePdf(uri: string, fileName: string): Promise<string> {
   try {
     const directory = new Directory(Paths.cache, CACHE_FOLDER);
     if (!directory.exists) directory.create({ intermediates: true, idempotent: true });

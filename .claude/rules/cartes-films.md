@@ -7,6 +7,9 @@ paths:
   - "src/domain/montage*"
   - "src/services/postcard*"
   - "src/services/montage*"
+  - "src/features/book/**"
+  - "src/domain/tripBook*"
+  - "src/services/tripBook*"
 ---
 
 # Cartes postales et films souvenirs
@@ -34,3 +37,13 @@ paths:
 - Autocollants illustrés : `docs/autocollants/CONSIGNE.md` puis `python3 -I docs/autocollants/decouper.py <planche.png>`
   (écrit les webp, `postcardPictures.ts` et `stickers.ts` ; ne pas les modifier à la main).
 - `samples` de `PostcardFront` = dessins d'exemple, sur l'écran de choix d'un modèle seulement : jamais enregistrés.
+
+- **Livre du voyage** (`/trip/<id>/book`, 29 décembre 2026) : gratuit, PDF A4 fabriqué sur l'appareil, rien n'est envoyé.
+  Mise en page PURE dans `src/domain/tripBook.ts` (une page = une liste d'éléments), dessinée trois fois à l'identique :
+  aperçu (`BookPageView`), site (`tripBookPdf.web.ts`, canvas + `pdfWriter.ts`), téléphone (`tripBookHtml.ts` +
+  `expo-print`) ; changer la mise en page = seulement le domaine. Choix des photos : `bookSelection` (→
+  `canBroadcastMedia`) ; photos d'un autre : son accord confirmé auteur par auteur ; mon album privé n'est pas coché
+  d'office en groupe ; étapes citées = titres vus par TOUT le groupe, jamais adresse, référence, note ni logement ;
+  aller simple = ni retour ni durée ; 100 photos au plus, favoris d'abord. Une photo absente de l'appareil est retirée
+  AVANT la mise en page et comptée à l'écran. Deux touchers (« Créer » puis « Partager ») : Safari n'ouvre le partage
+  que juste après un geste.

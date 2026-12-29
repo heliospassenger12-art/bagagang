@@ -1,13 +1,24 @@
+import { useSyncExternalStore } from 'react';
+
 import { useSyncState } from '@/data/syncState';
 import { uriFor } from '@/services/files';
+import { onWebFilesReady, webFilesVersion } from '@/services/webFiles';
 
 /**
- * Adresse d'un fichier de l'app pour l'afficher, ou `null` s'il n'est pas (encore) sur ce
- * téléphone : photo ou billet d'un autre participant en cours de réception. L'écran se met à jour
- * tout seul quand le fichier arrive.
+ * Redessine le composant quand un fichier arrive : reçu d'un autre participant (téléphone) ou lu dans la
+ * base du navigateur (site). À poser dans tout composant qui appelle `uriFor` pour afficher.
+ */
+export function useFilesArrival(): void {
+  useSyncState((state) => state.filesVersion);
+  // Un compteur relu à l'abonnement : au démarrage, un fichier peut être prêt AVANT que l'écran n'écoute.
+  useSyncExternalStore(onWebFilesReady, webFilesVersion, webFilesVersion);
+}
+
+/**
+ * Adresse d'un fichier de l'app pour l'afficher, ou `null` s'il n'est pas (encore) là. L'écran se met à
+ * jour tout seul quand le fichier arrive.
  */
 export function useLocalFileUri(relativePath: string | null | undefined): string | null {
-  // Relu à chaque fichier reçu : le composant se redessine quand la copie arrive.
-  useSyncState((state) => state.filesVersion);
+  useFilesArrival();
   return uriFor(relativePath);
 }

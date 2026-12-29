@@ -16,6 +16,7 @@ import {
 import type { PictureStickerId } from '@/domain/postcardPictures';
 import type { Album, ID, User } from '@/domain/types';
 import { firstParam } from '@/features/albums/albumModel';
+import { BookBanner } from '@/features/book/BookBanner';
 import { CurrentUserChip } from '@/features/trip';
 import { t, tn, type TKey } from '@/i18n';
 import { Button, EmptyState, memoryColors, Screen, ScreenHeader, StickerTop, useTheme } from '@/ui';
@@ -269,6 +270,7 @@ function TripFolderContent({ me, tripId, initialFilter }: TripFolderContentProps
             onOpenTrip={() => router.push(tripPath(trip.id))}
             onOpenOffline={() => router.push(tripOfflinePath(trip.id))}
           />
+          {group.albums.some((entry) => entry.photos > 0) ? <BookBanner tripId={trip.id} /> : null}
         </View>
         {hasMemories ? <MemoryFilterBar value={filter} onChange={changeFilter} counts={counts} /> : null}
         <View style={{ paddingHorizontal: spacing.lg, gap: spacing.xl }}>

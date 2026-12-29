@@ -8,6 +8,7 @@ import { canBroadcastMedia } from '@/domain/permissions';
 import type { PostcardPhoto } from '@/domain/postcards';
 import type { Album, MediaItem } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
 import {
@@ -61,6 +62,7 @@ interface AlbumPhotoTileProps {
 
 /** Vignette d'une photo d'album ; celle d'un autre participant garde son prénom bien visible. */
 const AlbumPhotoTile = memo(function AlbumPhotoTile({ choice, size, disabled, onPick }: AlbumPhotoTileProps) {
+  useFilesArrival();
   const { colors, radius } = useTheme();
   const uri = uriFor(choice.media.file);
   const label =

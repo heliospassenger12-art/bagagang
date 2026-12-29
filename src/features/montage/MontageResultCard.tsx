@@ -3,6 +3,7 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { clockDuration, fitFrame } from '@/domain/montage';
 import type { Montage } from '@/domain/types';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { Button, Card, darkColors, Icon, Text, useTheme } from '@/ui';
@@ -26,6 +27,7 @@ const MAX_PLAYER_HEIGHT = 420;
 
 /** La vidéo terminée (rapportée de CapCut) : lecture, partage, enregistrement dans Photos. */
 export function MontageResultCard({ montage, busy, sharing, saving, onShare, onSave }: MontageResultCardProps) {
+  useFilesArrival();
   const { spacing, radius } = useTheme();
   const [width, setWidth] = useState(0);
   const uri = uriFor(montage.resultFile);

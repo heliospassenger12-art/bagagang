@@ -66,6 +66,7 @@ export const albums = {
   add: {
     done: { one: '{count} élément ajouté', other: '{count} éléments ajoutés' },
     nothing: 'Aucun élément n’a pu être importé.',
+    fleeting: 'Trop lourd pour ce navigateur : visible seulement jusqu’à la fermeture de la page.',
     cameraDenied: 'Autorisez l’appareil photo pour prendre une photo ou filmer.',
     cameraBlocked: 'Accès à l’appareil photo refusé. Autorisez-le dans Réglages › BagaGang.',
     cameraUnavailable: 'L’appareil photo n’est pas disponible sur cet appareil.',

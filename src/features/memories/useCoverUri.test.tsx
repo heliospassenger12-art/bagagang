@@ -10,6 +10,7 @@ import type { MediaItem } from '@/domain/types';
 
 import { useCoverUri } from './useCoverUri';
 
+jest.mock('@/features/common/useLocalFileUri', () => ({ useFilesArrival: () => undefined }));
 jest.mock('@/services/files', () => ({
   uriFor: (path: string | null | undefined) => (path ? `file:///app/${path}` : null),
 }));

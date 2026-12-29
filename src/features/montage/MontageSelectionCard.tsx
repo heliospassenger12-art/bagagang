@@ -5,6 +5,7 @@ import type { MontageMedia } from '@/domain/montage';
 import type { Montage } from '@/domain/types';
 import { previewFile } from '@/features/albums/albumModel';
 import { Notice } from '@/features/share/Notice';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t, tn } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { Button, Card, Icon, Text, useTheme } from '@/ui';
@@ -32,6 +33,7 @@ const THUMB = 64;
  * partagés avec lui ; rien n'est dit des autres.
  */
 export function MontageSelectionCard({ selection, montage, isOwner, onPreview, onEdit }: MontageSelectionCardProps) {
+  useFilesArrival();
   const { colors, spacing, radius } = useTheme();
   const { items, unavailable } = selection;
   const kinds = kindsSummary(items);

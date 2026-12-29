@@ -6,6 +6,7 @@ import Svg, { Defs, FeColorMatrix, Filter, Image as SvgImage } from 'react-nativ
 import { POSTCARD_FILTERS, filterMatrixValues } from '@/domain/postcardFilters';
 import { photoPlacement, type PhotoCrop } from '@/domain/postcardLayouts';
 import type { PostcardFilterId, PostcardPhoto } from '@/domain/postcards';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { uriFor } from '@/services/files';
 
 export interface FilteredPhotoProps {
@@ -34,6 +35,7 @@ export interface FilteredPhotoProps {
  * Le dessin SVG fait partie de l'image de la vue : il est donc repris tel quel dans la capture.
  */
 export const FilteredPhoto = memo(function FilteredPhoto({ photo, width, height, crop, filter, fast = false }: FilteredPhotoProps) {
+  useFilesArrival();
   // Identifiant unique du filtre SVG : deux cartes à l'écran ne doivent pas partager le même.
   const filterId = `pcf${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const uri = uriFor(photo.file);

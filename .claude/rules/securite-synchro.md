@@ -94,3 +94,10 @@ paths:
 - **Alertes** : `ArrivalsCard` (quelqu'un a rejoint, sans base), `NewDeviceCard` et `DevicesRow` (`my_devices()`, sans adresse IP).
 
 - Tests d'attaque de la base : rejoués sur un Postgres local (procédure dans `docs/SECURITE.md`).
+
+- **Fichiers dans le navigateur** (29 décembre 2026) : `src/services/webFiles.ts` garde photos, billets et images de cartes
+  dans IndexedDB (`bagagang-fichiers`), toujours chiffrés (clé des données) ; sans clé, le fichier ne vit que le temps de
+  la page et l'écran le dit. « Mes papiers » n'y vont JAMAIS. Photos réduites et sans position (`photoShrink.web.ts`).
+  Affichage : `useFilesArrival` dans tout composant qui appelle `uriFor` ; action : `await localUri(...)`. Le site n'envoie
+  et ne reçoit toujours aucun fichier. « Réinitialiser » vide tout. Safari peut effacer un site non visité pendant 7 jours,
+  sauf s'il est posé sur l'écran d'accueil ; à dire, avec le changement d'adresse (rien ne suit vers `bagagang.com`).

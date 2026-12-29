@@ -36,6 +36,7 @@ import { tickets } from './tickets';
 import { transport } from './transport';
 import { trip } from './trip';
 import { recap } from './recap';
+import { book } from './book';
 import { wishes } from './wishes';
 import { earth } from './earth';
 import { globe } from './globe';
@@ -82,6 +83,7 @@ export const fr = {
   arrival,
   account,
   recap,
+  book,
   wishes,
   feedback,
   entry,

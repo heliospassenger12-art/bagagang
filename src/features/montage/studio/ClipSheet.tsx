@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { CAPTION_MAX, clipFor, PHOTO_DURATIONS } from '@/domain/montageEdit';
 import type { ID, MediaItem, MontageClipEdit, MontageEdit } from '@/domain/types';
 import { previewFile } from '@/features/albums/albumModel';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { Button, Chip, Sheet, Text, TextField, useTheme } from '@/ui';
@@ -25,6 +26,7 @@ export interface ClipSheetProps {
 
 /** Réglages d'un média du film : légende, durée à l'écran, transition, place dans le film. */
 export function ClipSheet({ visible, onClose, media, index, count, edit, onChange, onMove }: ClipSheetProps) {
+  useFilesArrival();
   const { colors, spacing, radius } = useTheme();
   const clip = media ? clipFor(edit, media.id) : null;
   const uri = media ? uriFor(previewFile(media)) : null;

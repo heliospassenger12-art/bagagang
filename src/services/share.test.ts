@@ -85,7 +85,7 @@ jest.mock('expo-file-system', () => {
 jest.mock(
   './files',
   () => ({
-    uriFor: (path: string | null | undefined) => {
+    localUri: async (path: string | null | undefined) => {
       if (!path) return null;
       return /^[a-z]+:/.test(path) ? path : `file:///documents/escale/${path}`;
     },

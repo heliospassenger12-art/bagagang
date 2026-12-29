@@ -13,6 +13,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { Notice } from '@/features/share/Notice';
 import { TripUnavailable } from '@/features/trip';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t, tn } from '@/i18n';
 import { serviceErrorCode } from '@/services/errors';
 import { uriFor } from '@/services/files';
@@ -340,6 +341,7 @@ const THUMB = 44;
  * d'office. Toucher le bandeau les retire (modèles sans photo) ou les remet.
  */
 function TripPhotosBanner({ photos, active, onToggle }: TripPhotosBannerProps) {
+  useFilesArrival();
   const { colors, spacing, radius } = useTheme();
   const shown = photos.slice(0, 3);
   const title = active ? tn('postcards.create.tripPhotos', photos.length) : t('postcards.create.tripPhotosOff');

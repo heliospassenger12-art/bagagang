@@ -5,6 +5,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { cancelAnimation, Easing, withTiming, type SharedValue } from 'react-native-reanimated';
 
 import type { MediaItem } from '@/domain/types';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { darkColors, Icon, Text } from '@/ui';
@@ -37,6 +38,7 @@ const STALL_MARGIN_MS = 8000;
 
 /** Une vidéo de l'aperçu : lue en entier, puis l'aperçu continue. */
 export function PreviewVideoSlide(props: PreviewVideoSlideProps) {
+  useFilesArrival();
   const uri = uriFor(props.media.file);
   if (!uri) return <MissingVideo {...props} />;
   return <PlayingVideo {...props} uri={uri} />;

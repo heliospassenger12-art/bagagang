@@ -6,6 +6,7 @@ import type { MontageCandidateGroup } from '@/domain/montage';
 import { allIdsOf, MAX_CAPCUT_MEDIA, toggleGroup } from '@/domain/montageEdit';
 import type { ID, MediaItem, User } from '@/domain/types';
 import { previewFile } from '@/features/albums/albumModel';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { uriFor } from '@/services/files';
@@ -42,6 +43,7 @@ interface TileProps {
 
 /** Vignette à cocher ; le numéro est la place du média dans l'album envoyé à Photos. */
 const Tile = memo(function Tile({ media, size, order, onToggle }: TileProps) {
+  useFilesArrival();
   const { colors, spacing } = useTheme();
   const selected = order > 0;
   const uri = uriFor(previewFile(media));

@@ -32,7 +32,7 @@ d'envoi, la devise et le type de déplacement du voyage, la taille des fichiers.
   par le créateur du voyage. Ce que cette personne avait déjà vu ou copié ne peut pas être repris.
 - Un voyage mis en ligne avant le 25 décembre 2026 n'est pas chiffré de cette façon.
 - La position cachée dans les photos et les vidéos est effacée avant l'envoi au groupe.
-- Sur le site internet, les fichiers (photos, vidéos, PDF) ne sont pas envoyés : ils restent dans votre navigateur.
+- Sur le site internet, les fichiers (photos, vidéos, PDF) ne sont pas envoyés : ils restent dans votre navigateur, chiffrés.
 - Le site garde aussi dans votre navigateur une copie de ses propres fichiers (écrans, dessins), pour s'ouvrir sans réseau. Elle ne contient aucune donnée personnelle.
 
 ## Quelles données, pourquoi

@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
 import type { ID, MediaItem, User } from '@/domain/types';
+import { useFilesArrival } from '@/features/common/useLocalFileUri';
 import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { a11yState, Avatar, hairline, Icon, IconButton, useTheme } from '@/ui';
@@ -26,6 +27,7 @@ export interface MediaStripProps {
 
 /** Bande horizontale des médias choisis : toucher pour voir en grand, croix pour retirer. */
 export function MediaStrip({ items, previewId, onPreview, onRemove, usersById, meId, disabled = false }: MediaStripProps) {
+  useFilesArrival();
   const { colors, spacing, radius } = useTheme();
 
   return (

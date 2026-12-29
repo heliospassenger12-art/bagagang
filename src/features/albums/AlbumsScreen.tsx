@@ -7,6 +7,7 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { canViewMedia } from '@/domain/permissions';
 import type { Album, MediaItem } from '@/domain/types';
 import { memoriesPath } from '@/features/memories/memoriesPaths';
+import { BookBanner } from '@/features/book/BookBanner';
 import { MemoriesTop, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { EmptyState, Fab, FAB_CLEARANCE, RoundIcon, Screen, useTheme } from '@/ui';
@@ -40,6 +41,8 @@ function AlbumsContent({ ctx }: { ctx: TripContext }) {
     return groupByAlbum(allMedia.filter((media) => canViewMedia(media, albumsById.get(media.albumId), me.id, trip)));
   }, [allMedia, albums, me.id, trip]);
 
+  const hasPhotos = Object.values(mediaByAlbum).some((items) => items.some((item) => item.kind === 'photo'));
+
   const gridWidth = Math.min(windowWidth, MAX_GRID_WIDTH);
   const cardWidth = Math.floor((gridWidth - spacing.lg * 2 - spacing.md) / 2);
 
@@ -67,11 +70,18 @@ function AlbumsContent({ ctx }: { ctx: TripContext }) {
         keyExtractor={(album) => album.id}
         numColumns={2}
         ListHeaderComponent={
+          <View style={{ gap: spacing.lg }}>
           <MemoriesTop
             trip={trip}
             value="memories"
             right={<RoundIcon icon="heart" tone="accent" onPress={() => router.push(memoriesPath({ tripId }))} accessibilityLabel={t('trip.sections.memoriesLabel')} testID="albums-memories" />}
           />
+          {hasPhotos ? (
+            <View style={[styles.book, { paddingHorizontal: spacing.lg }]}>
+              <BookBanner tripId={tripId} />
+            </View>
+          ) : null}
+          </View>
         }
         renderItem={({ item, index }) => (
           <AlbumCard
@@ -107,6 +117,7 @@ function AlbumsContent({ ctx }: { ctx: TripContext }) {
 
 const styles = StyleSheet.create({
   content: { flexGrow: 1 },
+  book: { width: '100%', maxWidth: MAX_GRID_WIDTH, alignSelf: 'center' },
   row: { width: '100%', alignSelf: 'center' },
   empty: { flex: 1, justifyContent: 'center' },
 });

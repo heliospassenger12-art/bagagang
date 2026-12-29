@@ -20,7 +20,7 @@ import { Platform } from 'react-native';
 import { getSocialFormat, type SocialFormatId } from '@/domain/social';
 import type { MediaKind } from '@/domain/types';
 
-import { uriFor } from './files';
+import { localUri } from './files';
 import {
   SHARE_JPEG_QUALITY,
   errorMessage,
@@ -197,7 +197,7 @@ export async function prepareForShare(
   formatId: SocialFormatId,
   index = 0,
 ): Promise<PreparedShare> {
-  const sourceUri = uriFor(media.file);
+  const sourceUri = await localUri(media.file);
   if (!sourceUri) throw new Error('share/file-missing');
 
   if (media.kind === 'photo' && formatId !== 'original') {
