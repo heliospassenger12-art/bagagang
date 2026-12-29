@@ -107,7 +107,7 @@ function MessageBubbleBase({
       {/* Colonne de l'avatar : toujours réservée pour que les bulles d'un même auteur restent alignées. */}
       {mine ? null : (
         <View style={[styles.avatarColumn, { marginRight: spacing.sm }]}>
-          {grouped ? null : <Avatar name={sender?.name ?? '?'} color={sender?.color ?? colors.textTertiary} size={AVATAR} />}
+          {grouped ? null : <Avatar name={sender?.name ?? '?'} color={sender?.color ?? colors.textTertiary} avatar={sender?.avatar} size={AVATAR} />}
         </View>
       )}
 

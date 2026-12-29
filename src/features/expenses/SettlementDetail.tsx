@@ -64,9 +64,9 @@ export function SettlementDetail({ ctx, settlement }: SettlementDetailProps) {
       testID="settlement-detail">
       <Card style={[styles.card, { gap: spacing.md }]}>
         <View style={[styles.row, { gap: spacing.md }]}>
-          {from ? <Avatar name={from.name} color={from.color} size={48} /> : null}
+          {from ? <Avatar name={from.name} color={from.color} avatar={from.avatar} size={48} /> : null}
           <Icon name="arrow-forward" size={22} tone="tertiary" />
-          {to ? <Avatar name={to.name} color={to.color} size={48} /> : null}
+          {to ? <Avatar name={to.name} color={to.color} avatar={to.avatar} size={48} /> : null}
         </View>
         <Text variant="title2" align="center">
           {settlementLabel(settlement, usersById, me.id)}

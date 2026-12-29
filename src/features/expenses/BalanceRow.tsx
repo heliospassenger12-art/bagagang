@@ -45,7 +45,7 @@ export function BalanceRow({ user, name, netMinor, percent, currency, testID }: 
       style={{ gap: spacing.sm, paddingVertical: spacing.sm }}
       testID={testID}>
       <View style={[styles.row, { gap: spacing.md }]}>
-        <Avatar name={user?.name ?? name} color={user?.color ?? colors.textTertiary} size={32} />
+        <Avatar name={user?.name ?? name} color={user?.color ?? colors.textTertiary} avatar={user?.avatar} size={32} />
         <Text variant="callout" numberOfLines={1} style={styles.flex}>
           {name}
         </Text>

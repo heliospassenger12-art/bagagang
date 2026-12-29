@@ -134,7 +134,7 @@ export function SplitEditor({ draft, evaluation, members, usersById, meId, onCha
                     size={24}
                     color={included ? colors.primary : colors.textTertiary}
                   />
-                  <Avatar name={member.name} color={member.color} size={28} />
+                  <Avatar name={member.name} color={member.color} avatar={member.avatar} size={28} />
                   <View style={styles.texts}>
                     <Text variant="callout" tone={included ? 'default' : 'tertiary'} numberOfLines={1}>
                       {name}

@@ -39,7 +39,7 @@ export function MontageConsentCard({ authors, confirmed, onToggle, onRemove, dis
       <View style={[styles.authors, { gap: spacing.sm }]}>
         {authors.map((author) => (
           <View key={author.id} style={[styles.row, { gap: spacing.xs + 2 }]}>
-            <Avatar name={author.name} color={author.color} size={24} />
+            <Avatar name={author.name} color={author.color} avatar={author.avatar} size={24} />
             <Text variant="subhead" weight="medium">
               {author.name}
             </Text>

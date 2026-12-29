@@ -59,6 +59,8 @@ export { CheckCircle, type CheckCircleProps } from './CheckCircle';
 // Listes et informations
 export { ListRow, type ListRowProps } from './ListRow';
 export { Avatar, type AvatarProps } from './Avatar';
+export { AvatarPicture } from './AvatarPicture';
+export { figureOf } from './avatarPictures';
 export { initialsOf } from './initials';
 export { AvatarStack, type AvatarStackProps, type AvatarStackUser } from './AvatarStack';
 export { Badge, type BadgeProps } from './Badge';

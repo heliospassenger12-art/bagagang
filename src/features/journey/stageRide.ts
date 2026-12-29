@@ -29,7 +29,7 @@ export function sameStage(a: readonly StageRide[], b: readonly StageRide[]): boo
     one.mine?.id === other.mine?.id &&
     one.mine?.journey === other.mine?.journey &&
     one.messageIds.join() === other.messageIds.join() &&
-    one.people.every(({ id, name, color }, i) => other.people[i]?.id === id && other.people[i].name === name && other.people[i].color === color);
+    one.people.every(({ id, name, color, avatar }, i) => other.people[i]?.id === id && other.people[i].name === name && other.people[i].color === color && other.people[i].avatar === avatar);
   return a.length === b.length && a.every((one, i) => same(one, b[i]));
 }
 
@@ -40,7 +40,7 @@ export function stageRides(rides: readonly Ride[], usersById: Record<ID, User>, 
       id: lead.id,
       journey: lead.journey,
       names: rideNames(people, usersById, me.id),
-      people: users.map(({ id, name, color }) => ({ id, name, color })),
+      people: users.map(({ id, name, color, avatar }) => ({ id, name, color, avatar })),
       color: (usersById[lead.userId] ?? me).color,
       mine: people.find(({ userId }) => userId === me.id) ?? null,
       messageIds: people.map(({ id }) => id),

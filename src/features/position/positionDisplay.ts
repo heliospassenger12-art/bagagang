@@ -10,6 +10,7 @@ export interface MapPerson {
   id: ID;
   name: string;
   color: string;
+  avatar?: string | null;
   fix: Fix;
   at: number;
 }

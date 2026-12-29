@@ -141,7 +141,7 @@ export function SettingsScreen() {
             <ListRow
               title={fullNameOf(me)}
               subtitle={me.email ?? t('settings.profileHint')}
-              left={<Avatar name={me.name} color={me.color} size={36} />}
+              left={<Avatar name={me.name} color={me.color} avatar={me.avatar} size={36} />}
               onPress={() => router.push('/profile')}
               accessibilityLabel={t('profile.rowA11y', { name: fullNameOf(me) })}
               chevron

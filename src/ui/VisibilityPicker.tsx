@@ -136,7 +136,7 @@ export function VisibilityPicker({
             </Text>
             {audience.map((member) => (
               <View key={member.id} style={[styles.person, { gap: spacing.md }]}>
-                <Avatar name={member.name} color={member.color} size={32} />
+                <Avatar name={member.name} color={member.color} avatar={member.avatar} size={32} />
                 <Text variant="body" style={styles.flex} numberOfLines={1}>
                   {member.name}
                 </Text>
@@ -201,7 +201,7 @@ export function VisibilityPicker({
               key={member.id}
               kind="checkbox"
               title={member.name}
-              left={<Avatar name={member.name} color={member.color} size={32} />}
+              left={<Avatar name={member.name} color={member.color} avatar={member.avatar} size={32} />}
               selected={draft.sharedWith.includes(member.id)}
               onPress={() => togglePerson(member.id)}
             />

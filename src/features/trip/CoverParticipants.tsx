@@ -89,7 +89,7 @@ export function CoverParticipants({ trip, members, me, deviceUserId }: CoverPart
               accessibilityLabel={isMe ? label : `${label}. ${t('calls.open', { name: user.name })}`}
               testID={`participant-${user.name}`}
               style={[styles.chip, chip]}>
-              <Avatar name={user.name} color={user.color} size={28} />
+              <Avatar name={user.name} color={user.color} avatar={user.avatar} size={28} />
               <Text variant="footnote" weight="semibold" tone="inverse" numberOfLines={1}>
                 {user.name}
               </Text>

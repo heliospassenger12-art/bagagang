@@ -49,7 +49,7 @@ export function PeopleCard({ people, mine, now, selectedId, onPick, invented }: 
                   accessibilityLabel={t('position.personA11y', { name: person.name, where })}
                   style={[styles.person, { gap: spacing.md, paddingLeft: spacing.lg }]}
                   testID={`position-row-${person.id}`}>
-                  <Avatar name={person.name} color={person.color} size={40} />
+                  <Avatar name={person.name} color={person.color} avatar={person.avatar} size={40} />
                   <View style={styles.flex}>
                     <Text variant="subhead" weight="semibold" numberOfLines={1}>
                       {person.name}

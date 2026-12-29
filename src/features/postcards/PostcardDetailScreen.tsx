@@ -249,7 +249,7 @@ function PostcardDetail({ ctx, postcard, onBack }: { ctx: TripContext; postcard:
             testID="postcard-detail-visibility"
           />
           <View style={[styles.author, { gap: spacing.xs }]} testID="postcard-detail-author">
-            {!mine && owner ? <Avatar name={owner.name} color={owner.color} size={24} /> : null}
+            {!mine && owner ? <Avatar name={owner.name} color={owner.color} avatar={owner.avatar} size={24} /> : null}
             <Text variant="footnote" tone="secondary" numberOfLines={1} style={styles.shrink}>
               {mine ? t('postcards.detail.byMe') : t('postcards.detail.by', { name: owner?.name ?? '' })}
             </Text>

@@ -41,7 +41,7 @@ export function ArrivalsCard({ tripId }: { tripId?: string }) {
       {shown.map(({ user, trip }) => (
         <Card key={`${trip.id}:${user.id}`} testID="arrival" style={{ gap: spacing.md }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-            <Avatar name={user.name} color={user.color} size={36} />
+            <Avatar name={user.name} color={user.color} avatar={user.avatar} size={36} />
             <View style={{ flex: 1 }}>
               <Text variant="headline">{t('account.arrivals.joined', { name: user.name, trip: trip.name })}</Text>
               <Text variant="footnote" tone="secondary">

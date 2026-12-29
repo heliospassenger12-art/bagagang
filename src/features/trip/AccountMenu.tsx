@@ -52,7 +52,7 @@ export function AccountMenu({ me, tripId, onOpen, onRecovery }: AccountMenuProps
         <ListRow
           title={fullName}
           subtitle={t(alerts.email ? 'trip.account.emailTodo' : 'trip.account.infoHint')}
-          left={<Avatar name={me.name} color={me.color} size={36} />}
+          left={<Avatar name={me.name} color={me.color} avatar={me.avatar} size={36} />}
           onPress={() => onOpen('/profile')}
           right={alerts.email ? <AlertDot testID="alert-email" /> : undefined}
           accessibilityLabel={`${t('trip.account.info')}, ${fullName}${alerts.email ? `, ${t('trip.account.emailTodo')}` : ''}`}

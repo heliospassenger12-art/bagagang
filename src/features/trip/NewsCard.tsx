@@ -68,7 +68,7 @@ export function NewsCard({ ctx, fallback = null }: { ctx: TripContext; /** Affic
             accessibilityLabel={text}
             style={[styles.row, { gap: spacing.sm, paddingVertical: spacing.xs }]}
             testID={`trip-news-${line.kind}`}>
-            <Avatar name={author.name} color={author.color} size={28} />
+            <Avatar name={author.name} color={author.color} avatar={author.avatar} size={28} />
             <Text variant="subhead" style={styles.flex} numberOfLines={2}>
               {text}
             </Text>

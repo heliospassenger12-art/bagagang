@@ -72,6 +72,7 @@ export function AlbumCard({ album, media, owner, mine, index = 0, width, onPress
             <Avatar
               name={owner.name}
               color={owner.color}
+              avatar={owner.avatar}
               size={28}
               ring
               ringColor={colors.surface}

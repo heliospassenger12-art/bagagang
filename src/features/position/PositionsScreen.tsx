@@ -50,10 +50,10 @@ function Positions({ ctx }: { ctx: TripContext }) {
   const myFix = useMyPosition((state) => state.mine);
 
   const people = useMemo(
-    () => seen.flatMap(({ userId, fix, at }): MapPerson[] => (usersById[userId] ? [{ id: userId, name: usersById[userId].name, color: usersById[userId].color, fix, at }] : [])),
+    () => seen.flatMap(({ userId, fix, at }): MapPerson[] => (usersById[userId] ? [{ id: userId, name: usersById[userId].name, color: usersById[userId].color, avatar: usersById[userId].avatar, fix, at }] : [])),
     [seen, usersById],
   );
-  const own: MapPerson | null = mine.length > 0 && myFix ? { id: ME, name: t('position.you'), color: me.color, fix: myFix, at: myFix.at } : null;
+  const own: MapPerson | null = mine.length > 0 && myFix ? { id: ME, name: t('position.you'), color: me.color, avatar: me.avatar, fix: myFix, at: myFix.at } : null;
   const back = () => goBackOr(`/trip/${tripId}`);
 
   if (example) return <ExampleStage people={example} destination={trip.destination} onBack={() => setExample(null)} />;

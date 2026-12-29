@@ -50,7 +50,7 @@ export function MemberPicker({ members, value, onChange, meId, itemLabelKey, tes
               },
             ]}
             testID={`${testID}-${member.name}`}>
-            <Avatar name={member.name} color={member.color} size={30} />
+            <Avatar name={member.name} color={member.color} avatar={member.avatar} size={30} />
             <Text variant="body" weight={checked ? 'semibold' : 'regular'} style={styles.flex} numberOfLines={1}>
               {name}
             </Text>

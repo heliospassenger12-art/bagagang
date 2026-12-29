@@ -36,7 +36,7 @@ export function MemberChip({ user, label, selected, onPress, testID }: MemberChi
           gap: spacing.sm,
         },
       ]}>
-      <Avatar name={user.name} color={user.color} size={28} />
+      <Avatar name={user.name} color={user.color} avatar={user.avatar} size={28} />
       <Text variant="subhead" weight={selected ? 'semibold' : 'regular'} numberOfLines={1}>
         {label}
       </Text>

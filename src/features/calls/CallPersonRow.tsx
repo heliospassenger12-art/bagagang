@@ -19,7 +19,7 @@ export function CallPersonRow({ person, viewerId, onPress }: CallPersonRowProps)
     <ListRow
       title={person.name}
       subtitle={phone ? formatPhone(phone) : t('calls.picker.noNumber')}
-      left={<Avatar name={person.name} color={person.color} size={40} />}
+      left={<Avatar name={person.name} color={person.color} avatar={person.avatar} size={40} />}
       onPress={onPress}
       chevron
       accessibilityLabel={t(phone ? 'calls.open' : 'calls.openNoNumber', { name: person.name })}

@@ -56,7 +56,7 @@ export function ChecklistCard({ list, items, owner, mine, onPress }: ChecklistCa
           </Text>
           {!mine && owner ? (
             <View style={[styles.owner, { gap: spacing.xs + 2 }]}>
-              <Avatar name={owner.name} color={owner.color} size={20} />
+              <Avatar name={owner.name} color={owner.color} avatar={owner.avatar} size={20} />
               <Text variant="footnote" tone="secondary" numberOfLines={1} style={styles.flex}>
                 {t('checklists.ownerList', { de: dePrefix(owner.name), name: owner.name })}
               </Text>

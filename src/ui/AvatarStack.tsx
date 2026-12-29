@@ -10,6 +10,7 @@ export interface AvatarStackUser {
   id: string;
   name: string;
   color: string;
+  avatar?: string | null;
 }
 
 export interface AvatarStackProps {
@@ -45,6 +46,7 @@ export function AvatarStack({ users, max = 4, size = 28, ringColor, style }: Ava
           key={user.id}
           name={user.name}
           color={user.color}
+          avatar={user.avatar}
           size={size}
           ring
           ringColor={ring}

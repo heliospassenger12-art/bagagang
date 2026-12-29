@@ -389,7 +389,7 @@ export function ChecklistDetailContent({ ctx, list, frozenItems, onFreeze, onBac
           </Text>
         ) : (
           <View style={[styles.owner, { gap: spacing.xs + 2 }]}>
-            {owner ? <Avatar name={owner.name} color={owner.color} size={22} /> : null}
+            {owner ? <Avatar name={owner.name} color={owner.color} avatar={owner.avatar} size={22} /> : null}
             <Text variant="footnote" tone="secondary" numberOfLines={1} style={styles.shrink} testID="list-owner">
               {t('checklists.ownerList', { de: dePrefix(ownerName), name: ownerName })}
             </Text>

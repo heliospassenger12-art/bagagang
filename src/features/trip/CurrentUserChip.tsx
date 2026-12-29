@@ -74,6 +74,7 @@ export function CurrentUserChip({ size = 36, ringColor, hideNearby = false, onPh
         <Avatar
           name={current.name}
           color={current.color}
+          avatar={current.avatar}
           size={size}
           ring={ringColor !== undefined}
           ringColor={ringColor}

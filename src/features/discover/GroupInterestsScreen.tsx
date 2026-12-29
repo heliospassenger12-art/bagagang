@@ -204,7 +204,7 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
             return (
               <Card key={member.id} testID={`group-person-${member.id}`}>
                 <View style={[styles.row, { gap: spacing.md }]}>
-                  <Avatar name={member.name} color={member.color} size={36} />
+                  <Avatar name={member.name} color={member.color} avatar={member.avatar} size={36} />
                   <Text variant="headline" style={styles.flex}>
                     {nameOf(member.id)}
                   </Text>

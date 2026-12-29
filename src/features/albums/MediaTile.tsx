@@ -72,6 +72,7 @@ export const MediaTile = memo(function MediaTile({
         <Avatar
           name={author.name}
           color={author.color}
+          avatar={author.avatar}
           size={22}
           ring
           ringColor={colors.surface}

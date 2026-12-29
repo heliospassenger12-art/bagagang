@@ -78,6 +78,7 @@ const PickerTile = memo(function PickerTile({ media, size, order, author, onTogg
         <Avatar
           name={author.name}
           color={author.color}
+          avatar={author.avatar}
           size={20}
           ring
           ringColor={colors.surface}

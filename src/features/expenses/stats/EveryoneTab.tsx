@@ -100,7 +100,7 @@ export function EveryoneTab({ stats, groupExpenses, usersById, meId, currency, o
             style={{ gap: spacing.md }}
             testID={`everyone-${nameOf(usersById, row.userId)}`}>
             <View style={[styles.row, { gap: spacing.md }]}>
-              <Avatar name={user?.name ?? name} color={user?.color ?? colors.textTertiary} size={40} />
+              <Avatar name={user?.name ?? name} color={user?.color ?? colors.textTertiary} avatar={user?.avatar} size={40} />
               <View style={[styles.flex, { gap: spacing.xs }]}>
                 <Text variant="headline" numberOfLines={1}>
                   {name}

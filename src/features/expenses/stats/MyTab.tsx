@@ -107,7 +107,7 @@ export function MyTab({ position, cost, usersById, meId, currency, onSettle }: M
                   accessibilityLabel={`${label}, ${value}`}
                   style={[styles.row, { gap: spacing.md }]}
                   testID={`me-transfer-${index}`}>
-                  <Avatar name={other?.name ?? name} color={other?.color ?? colors.textTertiary} size={36} />
+                  <Avatar name={other?.name ?? name} color={other?.color ?? colors.textTertiary} avatar={other?.avatar} size={36} />
                   <Text variant="callout" numberOfLines={2} style={styles.flex}>
                     {label}
                   </Text>

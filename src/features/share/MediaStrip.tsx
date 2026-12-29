@@ -83,6 +83,7 @@ export function MediaStrip({ items, previewId, onPreview, onRemove, usersById, m
                 <Avatar
                   name={author.name}
                   color={author.color}
+                  avatar={author.avatar}
                   size={22}
                   ring
                   ringColor={colors.surface}

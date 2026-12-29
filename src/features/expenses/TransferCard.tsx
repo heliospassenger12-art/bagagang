@@ -37,9 +37,9 @@ export function TransferCard({ transfer, usersById, currency, onMarkPaid, onPay,
         style={[styles.row, { gap: spacing.sm }]}>
         {/* Les deux avatars se chevauchent pour laisser la place aux prénoms sur un petit écran. */}
         <View style={styles.row}>
-          {from ? <Avatar name={from.name} color={from.color} size={32} /> : null}
+          {from ? <Avatar name={from.name} color={from.color} avatar={from.avatar} size={32} /> : null}
           {to ? (
-            <Avatar name={to.name} color={to.color} size={32} ring ringColor={colors.surface} style={styles.overlap} />
+            <Avatar name={to.name} color={to.color} avatar={to.avatar} size={32} ring ringColor={colors.surface} style={styles.overlap} />
           ) : null}
         </View>
         <Text variant="headline" numberOfLines={1} style={styles.flex} testID={testID ? `${testID}-label` : undefined}>

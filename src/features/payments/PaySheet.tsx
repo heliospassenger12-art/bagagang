@@ -87,7 +87,7 @@ export function PaySheet({ visible, onClose, tripId, currency, transfer, me, rec
       <View style={{ gap: spacing.lg, paddingBottom: spacing.md }}>
         {/* --- Qui et combien ------------------------------------------------- */}
         <View style={[styles.row, { gap: spacing.md }]}>
-          <Avatar name={name} color={recipient.color} size={44} />
+          <Avatar name={name} color={recipient.color} avatar={recipient.avatar} size={44} />
           <Text variant="title" style={styles.flex} testID="pay-amount">
             {amount}
           </Text>

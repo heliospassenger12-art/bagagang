@@ -42,7 +42,7 @@ export function DivergingBarRow({
   return (
     <View accessible accessibilityLabel={accessibilityLabel} style={{ gap: spacing.sm }} testID={testID}>
       <View style={[styles.row, { gap: spacing.sm }]}>
-        <Avatar name={user?.name ?? name} color={user?.color ?? colors.textTertiary} size={28} />
+        <Avatar name={user?.name ?? name} color={user?.color ?? colors.textTertiary} avatar={user?.avatar} size={28} />
         <Text variant="callout" numberOfLines={1} style={styles.flex}>
           {name}
         </Text>

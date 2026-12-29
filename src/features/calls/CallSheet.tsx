@@ -175,7 +175,7 @@ export function CallSheet({ visible, onClose, viewer, person, people = [] }: Cal
     content = (
       <View style={{ gap: spacing.md }}>
         <View style={[styles.identity, { gap: spacing.md }]}>
-          <Avatar name={target.name} color={target.color} size={56} />
+          <Avatar name={target.name} color={target.color} avatar={target.avatar} size={56} />
           <View style={styles.flex}>
             <Text variant="caption" tone="secondary">
               {t('calls.number.label')}

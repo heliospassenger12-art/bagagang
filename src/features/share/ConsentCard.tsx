@@ -46,7 +46,7 @@ export function ConsentCard({ groups, usersById, names, confirmed, onToggle, onR
           const name = author?.name ?? '?';
           return (
             <View key={group.authorId} style={[styles.row, { gap: spacing.sm }]}>
-              <Avatar name={name} color={author?.color ?? colors.textTertiary} size={24} />
+              <Avatar name={name} color={author?.color ?? colors.textTertiary} avatar={author?.avatar} size={24} />
               <Text variant="body" weight="medium" style={styles.flex}>
                 {consentAuthorLine(group, name)}
               </Text>

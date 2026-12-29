@@ -206,13 +206,13 @@ function ShareForm({ ctx: { trip, tripId, me, members }, positions: { mine, now,
   );
 }
 
-function ShareRow({ share, person, now, onStop }: { share: MyShare; person: { name: string; color: string } | undefined; now: number; onStop: () => void }) {
+function ShareRow({ share, person, now, onStop }: { share: MyShare; person: { name: string; color: string; avatar?: string | null } | undefined; now: number; onStop: () => void }) {
   const { colors, spacing } = useTheme();
   const until = untilText(share.endsAt, now);
   const name = person?.name ?? '?';
   return (
     <View style={[styles.row, styles.share, { gap: spacing.md }]}>
-      <Avatar name={name} color={person?.color ?? colors.border} size={36} />
+      <Avatar name={name} color={person?.color ?? colors.border} avatar={person?.avatar} size={36} />
       <View style={styles.flex}>
         <Text variant="subhead" weight="semibold" numberOfLines={1}>
           {name}
