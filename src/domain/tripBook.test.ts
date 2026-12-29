@@ -186,6 +186,19 @@ describe('le livre pour l’imprimeur', () => {
     }
   });
 
+  it('laisse au dos la place de l’étiquette de FlexiLivre, loin de notre code', () => {
+    const mm = (value: number) => (value / 25.4) * 72;
+    // Mesurée sur leur image : de 23 à 42 mm du dos du livre, de 16 à 47 mm du bas. Trois millimètres d'air autour.
+    const label = { left: BOOK_PAGE.width - mm(45), right: BOOK_PAGE.width - mm(20), top: BOOK_PAGE.height - mm(50), bottom: BOOK_PAGE.height - mm(13) };
+    for (const site of ['https://exemple.test/app', null]) {
+      for (const element of printerBook(input(24, { site })).pages.at(-1)!.elements) {
+        if (element.kind === 'rays') continue;
+        const outside = element.x >= label.right || element.x + element.w <= label.left || element.y >= label.bottom || element.y + element.h <= label.top;
+        expect(outside).toBe(true);
+      }
+    }
+  });
+
   it('est au format A4 exact, sans bord en plus', () => {
     expect([PRINT_PAPER.width, PRINT_PAPER.height].map((side) => Math.round((side / 72) * 2540) / 100)).toEqual([210, 297]);
     const file = Buffer.concat(imagePdf([{ jpeg: new Uint8Array([0xff, 0xd8, 0xff, 0xd9]), width: 10, height: 20 }], PRINT_PAPER, 'x')).toString('latin1');

@@ -62,10 +62,10 @@ export function PrintSheet({ visible, onClose, input, photos, cover }: PrintShee
           </Step>
           <Step number={2} title={t('book.printSend')}>
             <Card padding="none">
-              {PRINTERS.map(({ id, name, link }, index) => (
+              {PRINTERS.map(({ id, name, language, link }, index) => (
                 <View key={id}>
                   {index > 0 ? <Divider /> : null}
-                  <ListRow title={name} right={<Icon name="open-outline" size={18} tone="secondary" />} onPress={() => void open(link)} testID={`book-printer-${id}`} />
+                  <ListRow title={name} subtitle={t(language === 'fr' ? 'book.printFrench' : 'book.printEnglish')} right={<Icon name="open-outline" size={18} tone="secondary" />} onPress={() => void open(link)} testID={`book-printer-${id}`} />
                   {link.partner ? <PartnerMention kind="link" name={link.partner.name} /> : null}
                 </View>
               ))}

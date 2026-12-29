@@ -402,11 +402,11 @@ function gangPage({ trip, names, photos, labels }: BookInput): BookPage | null {
 }
 
 /**
- * Le petit carton du dos : un code vers l'accueil du site, pour qui veut organiser son propre voyage. Plus bas, les deux
- * coins restent vides : l'imprimeur y met ses codes-barres.
+ * Le petit carton du dos : un code vers l'accueil du site, pour qui veut organiser son propre voyage. Dessous, cinq
+ * centimètres restent vides : les imprimeurs y mettent leurs codes-barres ou leur étiquette.
  */
 function ownCard(site: string, labels: BookLabels): BookElement[] {
-  const card = { x: 132, y: 648, w: 331, h: 116 };
+  const card = { x: 132, y: 584, w: 331, h: 116 };
   const beside = { x: card.x + 124, w: card.w - 140 };
   return [
     { kind: 'rect', ...card, x: card.x + 3, y: card.y + 6, color: BOOK_COLORS.night, opacity: 0.14, radius: 24 },
@@ -420,7 +420,7 @@ function ownCard(site: string, labels: BookLabels): BookElement[] {
 function endPage({ trip, labels, site }: BookInput): BookPage {
   const { fill, ink } = BOOK_COLORS.soleil;
   // Le carton prend le bas de la page : le reste remonte un peu.
-  const up = site ? 74 : 0;
+  const up = site ? 138 : 0;
   return {
     background: fill,
     elements: [
