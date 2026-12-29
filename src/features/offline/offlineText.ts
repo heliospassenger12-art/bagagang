@@ -77,6 +77,8 @@ export const NETWORK_NEEDS: readonly NetworkNeed[] = [
     title: 'offline.needsNetwork.postcard',
     hint: 'offline.needsNetwork.postcardHint',
   },
+  // « Le faire imprimer » : le livre se fabrique sans réseau ; l'imprimeur, lui, a un site.
+  { id: 'book-print', icon: 'print-outline', title: 'offline.needsNetwork.bookPrint', hint: 'offline.needsNetwork.bookPrintHint' },
   // Feuille de partage du téléphone (photos, cartes postales, montages) vers WhatsApp, Mail, réseaux.
   { id: 'share-out', icon: 'share-outline', title: 'offline.needsNetwork.shareOut', hint: 'offline.needsNetwork.shareOutHint' },
   // « Organiser le séjour » : météo d'Open-Meteo (le brouillon se fait sans elle hors ligne).

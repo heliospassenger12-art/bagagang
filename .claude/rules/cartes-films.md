@@ -10,6 +10,7 @@ paths:
   - "src/features/book/**"
   - "src/domain/tripBook*"
   - "src/services/tripBook*"
+  - "src/data/bookPrinters.ts"
 ---
 
 # Cartes postales et films souvenirs
@@ -45,5 +46,15 @@ paths:
   `canBroadcastMedia`) ; photos d'un autre : son accord confirmé auteur par auteur ; mon album privé n'est pas coché
   d'office en groupe ; étapes citées = titres vus par TOUT le groupe, jamais adresse, référence, note ni logement ;
   aller simple = ni retour ni durée ; 100 photos au plus, favoris d'abord. Une photo absente de l'appareil est retirée
-  AVANT la mise en page et comptée à l'écran. Deux touchers (« Créer » puis « Partager ») : Safari n'ouvre le partage
-  que juste après un geste.
+  AVANT la mise en page et comptée à l'écran. Deux touchers (« Créer » puis « Partager », `useBookFile`) : Safari
+  n'ouvre le partage que juste après un geste. Le code du dos (« Organisez le vôtre ») mène à l'accueil du site, JAMAIS
+  au voyage.
+- **« Le faire imprimer »** (`PrintSheet`, visible une fois le livre créé) : l'app prépare un fichier, donne deux liens
+  NEUTRES (`src/data/bookPrinters.ts`, ordre alphabétique) et dit quoi choisir ; elle ne vend rien, n'envoie rien,
+  n'affiche aucun prix. Un contrat signé (`PARTNER_PROGRAMS`) fait apparaître `PartnerMention` tout seul.
+  Le fichier (`printerBook`) convient aux deux imprimeurs, d'après leurs pages d'aide relevées le 29 décembre 2026 (à
+  relire avant tout changement) : A4 exact (`PRINT_PAPER`), aucun fond perdu ni trait de coupe, couverture en première
+  page et dos en dernière, pages par quatre et 24 au moins (`spreadPages` aère les photos, puis viennent des pages à
+  remplir au stylo ; sinon l'écran dit combien de photos manquent), 300 points par pouce, rien qui se lise à moins de
+  1 cm du bord, coins du bas du dos vides (codes-barres : 20 × 25 mm à gauche, 50 × 25 mm à droite), nom et titre sans le
+  voyage. Un autre imprimeur demandera sans doute 3 mm de fond perdu : à ajouter ce jour-là, pas avant.

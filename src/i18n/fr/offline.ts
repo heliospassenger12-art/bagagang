@@ -221,6 +221,8 @@ export const offline = {
       '« Y aller » et « Ouvrir la journée » calculent le trajet en ligne, sauf si la carte de la région est téléchargée dans ces apps.',
     postcard: 'Envoi d’une carte postale par message',
     postcardHint: 'La carte se crée et s’enregistre sans réseau ; seul l’envoi attend la connexion.',
+    bookPrint: 'Faire imprimer le livre du voyage',
+    bookPrintHint: 'Le livre se crée sans réseau ; seul le site de l’imprimeur demande une connexion.',
     shareOut: 'Partager vers une autre app',
     shareOutHint: 'WhatsApp, Mail, réseaux sociaux : le partage se prépare sans réseau et part au retour de la connexion.',
     calls: 'Appels entre voyageurs',

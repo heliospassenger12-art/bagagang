@@ -21,10 +21,11 @@ import type { Album, ID, ISODate, MediaItem, PlanEvent, Trip } from './types';
 /** A4 en points, comme le PDF. */
 export const BOOK_PAGE = { width: 595, height: 842 } as const;
 /**
- * Pour un imprimeur : 3 mm de décor de plus de chaque côté (le « fond perdu », coupé à la fin), et un nombre de pages
- * multiple de quatre, sinon des pages blanches s'ajoutent.
+ * Pour un imprimeur : l'A4 au centième, sans bord en plus ; au moins 24 pages, sinon le livre ne se relie pas ; un
+ * multiple de quatre, sinon des pages blanches s'ajoutent. Exigences relevées : `.claude/rules/cartes-films.md`.
  */
-export const BOOK_BLEED = 8.5;
+export const PRINT_PAPER = { width: 595.276, height: 841.89 } as const;
+export const PRINT_LEAST = 24;
 const PRINT_MULTIPLE = 4;
 /** Au-delà, le fichier devient trop lourd à fabriquer et à envoyer depuis un téléphone. */
 export const BOOK_MAX_PHOTOS = 100;
@@ -273,9 +274,8 @@ export function placePhotos(photos: readonly Pick<BookPhoto, 'width' | 'height'>
   return best.boxes;
 }
 
-/** 5 photos → 3 + 2, plutôt que 4 + 1. */
-export function splitPages<T>(items: readonly T[]): T[][] {
-  const pages = Math.ceil(items.length / PER_PAGE);
+/** 5 photos sur 2 pages → 3 + 2, plutôt que 4 + 1. */
+export function splitPages<T>(items: readonly T[], pages = Math.ceil(items.length / PER_PAGE)): T[][] {
   const out: T[][] = [];
   let from = 0;
   for (let index = 0; index < pages; index += 1) {
@@ -284,6 +284,21 @@ export function splitPages<T>(items: readonly T[]): T[][] {
     from += count;
   }
   return out;
+}
+
+/**
+ * Combien de pages pour chaque journée : quatre photos par page. S'il faut étoffer le livre (`least` pages en tout), la
+ * journée la plus serrée s'aère d'abord, jusqu'à une photo par page.
+ */
+export function spreadPages(photos: readonly number[], least: number): number[] {
+  const pages = photos.map((count) => Math.ceil(count / PER_PAGE));
+  for (let missing = least - pages.reduce((sum, count) => sum + count, 0); missing > 0; missing -= 1) {
+    const dense = photos.map((count, index) => count / pages[index]!);
+    const fullest = dense.indexOf(Math.max(...dense));
+    if (!(dense[fullest]! > 1)) break;
+    pages[fullest]! += 1;
+  }
+  return pages;
 }
 
 const TILTS = [-2.2, 1.8, 1.4, -1.6];
@@ -296,9 +311,9 @@ interface Chapter {
   photos: BookPhoto[];
 }
 
-function chapterPages(chapter: Chapter, index: number): BookPage[] {
+function chapterPages(chapter: Chapter, index: number, pages: number): BookPage[] {
   const tint = TINTS[index % TINTS.length]!;
-  return splitPages(chapter.photos).map((photos, page) => {
+  return splitPages(chapter.photos, pages).map((photos, page) => {
     const first = page === 0;
     const top = first ? (chapter.steps ? 190 : 164) : MARGIN + 6;
     const area = { x: MARGIN, y: top, w: BOOK_PAGE.width - 2 * MARGIN, h: BOOK_PAGE.height - top - MARGIN };
@@ -315,7 +330,7 @@ function chapterPages(chapter: Chapter, index: number): BookPage[] {
       const spot = i + page + index;
       elements.push(...glued({ kind: 'photo', mediaId: photos[i]!.id, ...box }, tint, TILTS[spot % TILTS.length]! * (photos.length === 1 ? 0.7 : 1), spot % 2 ? 0.75 : 0.25));
     });
-    if (first) elements.push(sticker(DAY_STICKERS[index % DAY_STICKERS.length]!, 430, 28, 124, index % 2 ? 6 : -6));
+    if (first) elements.push(sticker(DAY_STICKERS[index % DAY_STICKERS.length]!, 430, 30, 124, index % 2 ? 6 : -6));
     return { background: tint.fill, elements };
   });
 }
@@ -386,9 +401,12 @@ function gangPage({ trip, names, photos, labels }: BookInput): BookPage | null {
   return { background: BOOK_COLORS.cream, elements };
 }
 
-/** Le petit carton du dos : un code vers l'accueil du site, pour qui veut organiser son propre voyage. */
+/**
+ * Le petit carton du dos : un code vers l'accueil du site, pour qui veut organiser son propre voyage. Plus bas, les deux
+ * coins restent vides : l'imprimeur y met ses codes-barres.
+ */
 function ownCard(site: string, labels: BookLabels): BookElement[] {
-  const card = { x: 132, y: 678, w: 331, h: 116 };
+  const card = { x: 132, y: 648, w: 331, h: 116 };
   const beside = { x: card.x + 124, w: card.w - 140 };
   return [
     { kind: 'rect', ...card, x: card.x + 3, y: card.y + 6, color: BOOK_COLORS.night, opacity: 0.14, radius: 24 },
@@ -402,7 +420,7 @@ function ownCard(site: string, labels: BookLabels): BookElement[] {
 function endPage({ trip, labels, site }: BookInput): BookPage {
   const { fill, ink } = BOOK_COLORS.soleil;
   // Le carton prend le bas de la page : le reste remonte un peu.
-  const up = site ? 60 : 0;
+  const up = site ? 74 : 0;
   return {
     background: fill,
     elements: [
@@ -410,13 +428,16 @@ function endPage({ trip, labels, site }: BookInput): BookPage {
       sticker('selfie', 118, 180 - up, 360, -3),
       text(labels.end, { x: MARGIN, y: 510 - up, w: 515 }, { size: fitSize(labels.end, 515, 2, 52, 28), color: ink, align: 'center', lines: 2 }),
       text(trip.name, { x: MARGIN, y: 650 - up, w: 515 }, { size: fitSize(trip.name, 515, 1, 22, 12), color: ink, align: 'center' }),
-      ...(site ? ownCard(site, labels) : [text(labels.brand, { x: MARGIN, y: BOOK_PAGE.height - 46, w: 515 }, { size: 14, color: ink, align: 'center' })]),
+      ...(site ? ownCard(site, labels) : [text(labels.brand, { x: 150, y: BOOK_PAGE.height - 46, w: 295 }, { size: 14, color: ink, align: 'center' })]),
     ],
   };
 }
 
-/** Toutes les pages du livre. Vide sans photo : un livre de photos sans photo n'a pas de sens. */
-export function buildTripBook(input: BookInput): BookPage[] {
+/**
+ * Toutes les pages du livre. Vide sans photo : un livre de photos sans photo n'a pas de sens. `least` : nombre de pages
+ * à atteindre si possible, en aérant les photos.
+ */
+export function buildTripBook(input: BookInput, least = 0): BookPage[] {
   const { trip, viewerId, photos, events, labels } = input;
   if (photos.length === 0) return [];
   const days = new Map<ISODate, BookPhoto[]>();
@@ -432,7 +453,9 @@ export function buildTripBook(input: BookInput): BookPage[] {
   if (outside.length > 0) chapters.push({ title: labels.others, date: '', steps: '', photos: outside });
   const wide = photos.find((photo) => photo.width >= photo.height);
   const gang = gangPage(input);
-  return [coverPage(input, wide ?? photos[0]), ...(gang ? [gang] : []), ...chapters.flatMap(chapterPages), endPage(input)];
+  const start = [coverPage(input, wide ?? photos[0]), ...(gang ? [gang] : [])];
+  const counts = spreadPages(chapters.map((chapter) => chapter.photos.length), least - start.length - 1);
+  return [...start, ...chapters.flatMap((chapter, index) => chapterPages(chapter, index, counts[index]!)), endPage(input)];
 }
 
 // ---------------------------------------------------------------------------
@@ -505,23 +528,24 @@ function gluePage(labels: BookLabels): BookPage {
 }
 
 export interface PrinterBook {
-  /** La feuille, fond perdu compris. */
-  sheet: { width: number; height: number };
+  /** Vide s'il manque des photos. */
   pages: BookPage[];
+  /** Photos à ajouter pour atteindre le minimum d'un livre relié. */
+  missing: number;
 }
 
-/** Le même livre, prêt pour un imprimeur : pages à écrire pour tomber juste, décor qui dépasse de la coupe. */
-export function printerBook(pages: readonly BookPage[], names: readonly string[], labels: BookLabels): PrinterBook {
+/** Le même livre, prêt pour un imprimeur : assez de pages pour être relié, et des pages à écrire pour tomber juste. */
+export function printerBook(input: BookInput): PrinterBook {
+  const { labels, names } = input;
+  const toWrite = [notesPage(labels), bestPage(names, labels), gluePage(labels)];
+  const least = PRINT_LEAST - toWrite.length;
+  const pages = buildTripBook(input, least);
   const last = pages.at(-1);
-  if (!last) return { sheet: { ...BOOK_PAGE }, pages: [] };
-  const missing = (PRINT_MULTIPLE - (pages.length % PRINT_MULTIPLE)) % PRINT_MULTIPLE;
-  const extra = [notesPage(labels), bestPage(names, labels), gluePage(labels)].slice(0, missing);
-  const move = (page: BookPage): BookPage => ({ ...page, elements: page.elements.map((element) => ({ ...element, x: element.x + BOOK_BLEED, y: element.y + BOOK_BLEED })) });
-  return {
-    sheet: { width: BOOK_PAGE.width + 2 * BOOK_BLEED, height: BOOK_PAGE.height + 2 * BOOK_BLEED },
-    // La dernière page reste le dos du livre.
-    pages: [...pages.slice(0, -1), ...extra, last].map(move),
-  };
+  // Au plus aéré, une photo de plus fait une page de plus.
+  if (!last || pages.length < least) return { pages: [], missing: least - pages.length };
+  const extra = (PRINT_MULTIPLE - (pages.length % PRINT_MULTIPLE)) % PRINT_MULTIPLE;
+  // La dernière page reste le dos du livre.
+  return { pages: [...pages.slice(0, -1), ...toWrite.slice(0, extra), last], missing: 0 };
 }
 
 /** Rayons de lumière en éventail, dans un carré de côté `size` (même dessin que `Rays`). */

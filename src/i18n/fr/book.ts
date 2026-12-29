@@ -42,4 +42,18 @@ export const book = {
   ready: 'Votre livre est prêt !',
   downloaded: 'Livre enregistré dans vos téléchargements',
   failed: 'Le livre n’a pas pu être créé.',
+  // --- « Le faire imprimer »
+  print: 'Le faire imprimer',
+  /** Nom du fichier : ni voyage, ni prénom. */
+  printFile: 'Livre à imprimer',
+  printKeep: 'Gardez le fichier',
+  printPrepare: 'Préparer le fichier',
+  printSave: 'Enregistrer le fichier',
+  printSend: 'Déposez-le chez un imprimeur',
+  printChoose: 'Choisissez',
+  printOptions: 'A4 portrait · {count} pages · souple ou rigide',
+  printFree: 'L’application est gratuite. BagaGang ne touche rien sur ces liens.',
+  printPhotos: 'Vos photos partent chez l’imprimeur que vous choisissez.',
+  printMissing: { one: 'Encore {count} photo pour un livre relié (24 pages).', other: 'Encore {count} photos pour un livre relié (24 pages).' },
+  printHome: 'En attendant, votre PDF s’imprime chez vous.',
 } as const;

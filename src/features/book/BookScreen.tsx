@@ -1,23 +1,21 @@
 import { router } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { BOOK_PAGE, bookAlbums, bookFileName, bookSelection, buildTripBook, type BookLabels } from '@/domain/tripBook';
+import { BOOK_PAGE, bookAlbums, bookSelection, buildTripBook, type BookLabels } from '@/domain/tripBook';
 import type { ID } from '@/domain/types';
 import { dePrefix } from '@/features/albums/albumModel';
 import { TripUnavailable } from '@/features/trip';
 import { tripCover } from '@/features/trip/tripCover';
 import { t, tn } from '@/i18n';
-import { haptics } from '@/services/haptics';
 import { publicSite } from '@/services/publicSite';
-import { downloadRecap } from '@/services/recapImage';
-import { shareFile } from '@/services/share';
-import { dropTripBook, makeTripBook } from '@/services/tripBookPdf';
-import { Button, CheckCircle, confirm, EmptyState, Icon, memoryColors, PressableScale, ProgressBar, Screen, StickerTop, SwitchRow, Text, useBrandFont, useTheme, useToast, VisibilityBadge } from '@/ui';
+import { Button, CheckCircle, confirm, EmptyState, Icon, memoryColors, PressableScale, ProgressBar, Screen, StickerTop, SwitchRow, Text, useBrandFont, useTheme, VisibilityBadge } from '@/ui';
 
 import { BookPageView } from './BookPageView';
+import { PrintSheet } from './PrintSheet';
+import { useBookFile } from './useBookFile';
 import { useBookPhotos } from './useBookPhotos';
 
 const LABELS: BookLabels = {
@@ -49,7 +47,6 @@ export function BookScreen() {
 function BookContent({ ctx }: { ctx: TripContext }) {
   const { trip, tripId, me, members } = ctx;
   const { colors, spacing, radius } = useTheme();
-  const toast = useToast();
   const { width } = useWindowDimensions();
   useBrandFont();
   const albums = useRows('albums', (row) => row.tripId === tripId, [tripId]);
@@ -74,57 +71,18 @@ function BookContent({ ctx }: { ctx: TripContext }) {
     [trip, me.id, albums, media, choices, picked, agreed],
   );
   const { here, uris, missing, ready } = useBookPhotos(selection.photos);
-  const pages = useMemo(
-    () => (ready ? buildTripBook({ trip, viewerId: me.id, names: members.map((user) => user.name), events, photos: here, site: publicSite(), labels: LABELS }) : []),
-    [ready, trip, me.id, members, events, here],
+  const input = useMemo(
+    () => ({ trip, viewerId: me.id, names: members.map((user) => user.name), events, photos: here, site: publicSite(), labels: LABELS }),
+    [trip, me.id, members, events, here],
   );
-
+  const pages = useMemo(() => (ready ? buildTripBook(input) : []), [ready, input]);
   const [current, setCurrent] = useState(0);
-  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
-  const [made, setMade] = useState<{ uri: string; pages: typeof pages } | null>(null);
-  // Un livre fabriqué avant un changement ne se partage plus.
-  const book = made && made.pages === pages ? made.uri : null;
-  useEffect(() => (made ? () => dropTripBook(made.uri) : undefined), [made]);
-  const alive = useRef(true);
-  useEffect(() => {
-    alive.current = true;
-    return () => {
-      alive.current = false;
-    };
-  }, []);
-
+  const [printing, setPrinting] = useState(false);
   const pageWidth = Math.min(Math.round(width * 0.74), 340);
   const step = pageWidth + spacing.md;
-  const cover = tripCover(trip);
-
-  const create = async () => {
-    if (progress) return;
-    setProgress({ done: 0, total: pages.length });
-    const uri = await makeTripBook({ pages, photos: uris, cover: cover as number, tripName: trip.name, title: t('book.title') }, (done, total) => {
-      if (alive.current) setProgress({ done, total });
-    });
-    if (!alive.current) {
-      if (uri) dropTripBook(uri);
-      return;
-    }
-    setProgress(null);
-    if (!uri) {
-      toast.show(t('book.failed'), { tone: 'danger' });
-      return;
-    }
-    haptics.success();
-    setMade({ uri, pages });
-  };
-
-  // Un deuxième toucher exprès : Safari n'ouvre le partage que juste après un geste.
-  const share = async (uri: string) => {
-    const fileName = bookFileName(trip.name, t('book.title'));
-    const outcome = await shareFile({ uri, mimeType: 'application/pdf', fileName }, { dialogTitle: t('book.title') });
-    if (outcome.status === 'shared') return;
-    // Pas de feuille de partage (ordinateur) : le livre va dans les téléchargements.
-    if (downloadRecap(uri, fileName)) toast.show(t('book.downloaded'), { tone: 'success' });
-    else toast.show(t('book.failed'), { tone: 'danger' });
-  };
+  const cover = tripCover(trip) as number;
+  const book = useBookFile({ pages, photos: uris, cover, tripName: trip.name, title: t('book.title'), printer: false });
+  const { progress } = book;
 
   const toggleOthers = async (authorId: ID, name: string, on: boolean) => {
     if (on && !(await confirm({ title: t('book.consentTitle', { de: dePrefix(name), name }), message: t('book.consentMessage'), confirmLabel: t('book.consentConfirm') }))) return;
@@ -163,13 +121,14 @@ function BookContent({ ctx }: { ctx: TripContext }) {
         <View style={{ gap: spacing.sm }}>
           {progress ? <ProgressBar value={progress.done / Math.max(1, progress.total)} /> : null}
           <Button
-            title={progress ? t('book.creating', { done: Math.min(progress.done + 1, progress.total), total: progress.total }) : book ? t('book.share') : t('book.create')}
-            icon={book ? 'share-outline' : 'book-outline'}
-            onPress={() => void (book ? share(book) : create())}
+            title={progress ? t('book.creating', { done: Math.min(progress.done + 1, progress.total), total: progress.total }) : book.ready ? t('book.share') : t('book.create')}
+            icon={book.ready ? 'share-outline' : 'book-outline'}
+            onPress={() => void (book.ready ? book.share() : book.create())}
             disabled={pages.length === 0 || !!progress}
             fullWidth
-            testID={book ? 'book-share' : 'book-create'}
+            testID={book.ready ? 'book-share' : 'book-create'}
           />
+          {book.ready ? <Button title={t('book.print')} icon="print-outline" variant="tonal" onPress={() => setPrinting(true)} fullWidth testID="book-print" /> : null}
         </View>
       }
       testID="book-screen">
@@ -202,7 +161,7 @@ function BookContent({ ctx }: { ctx: TripContext }) {
               testID="book-pages"
             />
             <Text variant="footnote" weight="semibold" tone="secondary" align="center" testID="book-count">
-              {book ? `${t('book.ready')} ` : ''}
+              {book.ready ? `${t('book.ready')} ` : ''}
               {t('book.page', { page: Math.min(current, pages.length - 1) + 1, total: pages.length })}
             </Text>
           </View>
@@ -265,6 +224,7 @@ function BookContent({ ctx }: { ctx: TripContext }) {
           </View>
         </View>
       </View>
+      {book.ready ? <PrintSheet visible={printing} onClose={() => setPrinting(false)} input={input} photos={uris} cover={cover} /> : null}
     </Screen>
   );
 }
