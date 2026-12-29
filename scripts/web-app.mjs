@@ -25,6 +25,9 @@ if (!script || !html.includes('</head>') || !html.includes('name="viewport"')) {
   process.exit(1);
 }
 const app = `${script[1]}/app`;
+const ABOUT = 'Tout le voyage du gang, au même endroit. Gratuit.';
+const address = process.env.EXPO_PUBLIC_WEB_URL?.trim().replace(/\/+$/, '') ?? '';
+const site = /^https:\/\/[\w.-]+(\/[\w.-]+)*$/.test(address) ? address : null;
 
 const tags = [
   `<link rel="manifest" href="${app}/manifest.webmanifest" />`,
@@ -38,10 +41,31 @@ const tags = [
   '<meta name="theme-color" content="#FEF3E7" />',
   `<script src="${app}/plein-ecran.js"></script>`,
   `<script src="${app}/hors-ligne.js"></script>`,
+  // Ce qui s'affiche quand on reçoit le lien (WhatsApp, Messages, réseaux). L'image doit porter son adresse entière ; sans adresse
+  // de site connue (copie d'essai), les mots seuls.
+  `<meta name="description" content="${ABOUT}" />`,
+  '<meta property="og:type" content="website" />',
+  '<meta property="og:site_name" content="BagaGang" />',
+  '<meta property="og:title" content="BagaGang" />',
+  `<meta property="og:description" content="${ABOUT}" />`,
+  '<meta property="og:locale" content="fr_FR" />',
+  ...(site
+    ? [
+        `<meta property="og:url" content="${site}/" />`,
+        `<meta property="og:image" content="${site}/app/partage.jpg?v=1" />`,
+        '<meta property="og:image:width" content="1200" />',
+        '<meta property="og:image:height" content="630" />',
+        '<meta property="og:image:alt" content="Trois amis partent en voyage, valise à la main." />',
+        '<meta name="twitter:card" content="summary_large_image" />',
+      ]
+    : []),
 ].join('\n    ');
 
 // La page est en français (VoiceOver la lit avec la bonne voix, le navigateur ne propose pas de la traduire).
-html = html.replace(/<html lang="[^"]*"/, '<html lang="fr"').replace('</head>', `  ${tags}\n  </head>`);
+html = html
+  .replace(/<html lang="[^"]*"/, '<html lang="fr"')
+  .replace(/<noscript>[^<]*<\/noscript>/, '<noscript>Activez JavaScript pour ouvrir BagaGang.</noscript>')
+  .replace('</head>', `  ${tags}\n  </head>`);
 writeFileSync(page, html);
 
 // --- Ouvrir sans réseau : la liste des fichiers, rangée dans `sw.js` ---
