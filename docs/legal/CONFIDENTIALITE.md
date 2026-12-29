@@ -9,6 +9,7 @@
 
 L'équipe BagaGang, éditrice de l'application (projet personnel, sans activité commerciale à ce jour).
 Contact : contact@bagagang.com
+Hébergeur du site : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.
 
 ## Le principe
 

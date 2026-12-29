@@ -1,30 +1,39 @@
 # Mentions légales — BagaGang (MODÈLE À COMPLÉTER)
 
-> Obligatoires pour tout éditeur d'un service en ligne (loi pour la confiance dans l'économie numérique, art. 6).
-> Remplacer chaque [À COMPLÉTER], puis publier sur une page web accessible depuis l'app et la fiche App Store.
-> À faire relire par un professionnel.
+> À publier le jour où BagaGang gagne son premier euro (lien partenaire compris) : loi n° 2004-575 du 21 juin 2004, article 1-1
+> (et article 19 pour la vente). Jusque-là, le site est un projet personnel non professionnel : la page de confidentialité suffit.
+> Remplacer chaque [À COMPLÉTER], puis publier sur une page accessible depuis l'app et la fiche App Store.
+> À faire relire par un professionnel. Ne rien publier tant qu'il reste un crochet.
 
-## Éditeur de l'application
+## Éditeur de l'application et du site
 
-- Nom et prénom : [À COMPLÉTER]
-- Statut : entrepreneur individuel (micro-entreprise), mention « EI » après le nom
-- Adresse : [À COMPLÉTER — adresse personnelle ou de domiciliation]
-- SIRET : [À COMPLÉTER]
-- Courriel de contact : contact@bagagang.com
-- TVA : TVA non applicable, art. 293 B du CGI (tant que l'entreprise reste en franchise)
-- Directeur de la publication : [À COMPLÉTER — vous-même]
+[À COMPLÉTER — nom de la société], [À COMPLÉTER — forme de la société, par exemple « société par actions simplifiée à associé unique »]
+au capital de [À COMPLÉTER] €
+
+- Siège social : [À COMPLÉTER — adresse du siège, jamais celle du domicile si la société est domiciliée ailleurs], France
+- Immatriculée au registre du commerce et des sociétés de [À COMPLÉTER — ville du greffe] sous le numéro [À COMPLÉTER]
+- Numéro de TVA intracommunautaire : [À COMPLÉTER — quand il est attribué]
+- Téléphone : [À COMPLÉTER — numéro de la société, pas le numéro personnel]
+- Courriel : contact@bagagang.com
+- Directeur de la publication : [À COMPLÉTER — nom du président ; demander à l'avocat si le nom de famille suffit], président
+
+> Si le statut choisi est finalement une micro-entreprise : nom et prénom suivis de « EI », adresse, SIRET, et « TVA non
+> applicable » avec l'article en vigueur (293 B du CGI jusqu'à fin 2026 ; sa nouvelle place au 1er janvier 2027 est à vérifier).
 
 ## Hébergement
 
-- Application : distribuée par l'App Store (Apple Distribution International, Irlande) et Google Play
-  (Google Ireland Limited, Irlande).
-- Données des voyages (quand la synchronisation sera active) : [À COMPLÉTER — nom, adresse et pays de
-  l'hébergeur, ex. Supabase, région de l'Union européenne choisie].
-- Page web des documents légaux : [À COMPLÉTER — hébergeur du site].
+- Site et page des documents légaux : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis ;
+  téléphone : [À COMPLÉTER — sur une page officielle].
+- Données des voyages partagés : [À COMPLÉTER — nom exact, adresse et téléphone de Supabase], serveurs situés dans l'Union
+  européenne.
+- Messagerie : [À COMPLÉTER — nom exact, adresse et téléphone d'OVHcloud].
+- [À COMPLÉTER — seulement quand l'app y sera publiée] Application distribuée par l'App Store (Apple Distribution
+  International, Irlande) et Google Play (Google Ireland Limited, Irlande).
 
 ## Propriété intellectuelle
 
-Le nom BagaGang, le logo, les illustrations et les textes de l'application appartiennent à l'éditeur
+Le nom BagaGang, le logo, les illustrations et les textes de l'application [À COMPLÉTER — « appartiennent à » ou « sont
+exploités sous licence par », selon le contrat entre l'auteur et la société] [À COMPLÉTER — nom de la société].
 [À COMPLÉTER une fois la marque déposée : « marque déposée à l'INPI sous le n° … »]. Les musiques ont été créées
 pour l'application. Les données cartographiques des lieux hors sélection viennent d'OpenStreetMap
 (© les contributeurs d'OpenStreetMap, licence ODbL). Les cartes en 3D réunissent : OpenFreeMap © OpenMapTiles, données
@@ -63,3 +72,8 @@ leur auteur et leur licence (Creative Commons ou domaine public) sont affichés 
 
 Les critères de classement des suggestions et la liste des partenaires sont expliqués dans l'application :
 Réglages › « Suggestions et partenaires ».
+
+## Médiation
+
+[À COMPLÉTER — seulement si la société vend elle-même à des particuliers] En cas de litige, vous pouvez saisir gratuitement le
+médiateur de la consommation : nom, adresse postale et site du médiateur.

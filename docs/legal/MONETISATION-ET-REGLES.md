@@ -34,6 +34,9 @@
 
 ## 3. Les étapes, dans l'ordre
 
+> Relu le 29/12/2026 : l'article 293 B du CGI cité plus bas change de place au 1er janvier 2027. Vérifier l'article en vigueur avant
+> d'écrire une facture.
+
 1. **Créer la micro-entreprise** (gratuit, sur le guichet unique de l'INPI : formalites.entreprises.gouv.fr).
    - Activité à déclarer : à faire confirmer, mais l'apport d'affaires / l'affiliation relève en général des
      **prestations de services commerciales (BIC)**.
