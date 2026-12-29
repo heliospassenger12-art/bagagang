@@ -12,7 +12,7 @@ import { a11yState, useTheme } from '@/ui';
 
 import { patternBox } from './CardBackground';
 import { CARD_CLIP } from './webFixes';
-import { fitSingleLine, postcardFontStyle, usePostcardFonts } from './fonts';
+import { fitSingleLine, postcardFontStyle, usePostcardFonts, writingSize } from './fonts';
 import type { PostcardRenderMode } from './PhotoSlotView';
 import { PostmarkView } from './PostmarkView';
 import { StampView } from './StampView';
@@ -71,7 +71,7 @@ export const PostcardBack = memo(function PostcardBack({
   });
 
   // --- Message -----------------------------------------------------------------
-  const messageSize = back.size * card.unit;
+  const messageSize = useMemo(() => writingSize(design), [design]) * card.unit;
   const messageFont = postcardFontStyle(back.font, messageSize, fontsReady);
   const lineHeight = messageFont.lineHeight ?? messageSize * 1.2;
   const messageHeight = zones.message.h * card.height;
@@ -104,7 +104,7 @@ export const PostcardBack = memo(function PostcardBack({
   const rowHeight = (zones.address.h * card.height) / ADDRESS_ROWS;
   const addressWidth = zones.address.w * card.width;
   const addressRows = [back.recipient.name, ...back.recipient.lines];
-  const addressSize = Math.min(messageSize * 0.95, rowHeight * 0.62);
+  const addressSize = Math.min(back.size * card.unit * 0.95, rowHeight * 0.62);
   const emptyAddress = addressRows.every((row) => row.trim() === '');
 
   // --- Étiquette « PAR AVION » ------------------------------------------------------

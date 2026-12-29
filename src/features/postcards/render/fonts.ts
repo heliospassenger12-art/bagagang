@@ -18,7 +18,8 @@ import { isLoaded, loadAsync } from 'expo-font';
 import { useEffect, useSyncExternalStore } from 'react';
 import type { TextStyle } from 'react-native';
 
-import type { PostcardFontId } from '@/domain/postcards';
+import { backZones } from '@/domain/postcardBack';
+import { cardSize, type PostcardDesign, type PostcardFontId } from '@/domain/postcards';
 
 interface FontSpec {
   /** Nom sous lequel la police est enregistrée (`null` : police du téléphone). */
@@ -27,18 +28,20 @@ interface FontSpec {
   lineHeight: number;
   /** Largeur moyenne d'une lettre, en multiple de la taille (sert à faire tenir un texte sur une ligne). */
   glyph: number;
+  /** Largeur moyenne d'une minuscule et d'une majuscule, mesurée sur un message en français (police du téléphone : estimée). */
+  letters: readonly [number, number];
 }
 
 export const POSTCARD_FONTS: Record<PostcardFontId, FontSpec> = {
-  system: { family: null, lineHeight: 1.22, glyph: 0.58 },
-  caveat: { family: 'EscaleCaveat', lineHeight: 1.18, glyph: 0.44 },
-  pacifico: { family: 'EscalePacifico', lineHeight: 1.62, glyph: 0.52 },
-  playfair: { family: 'EscalePlayfair', lineHeight: 1.26, glyph: 0.6 },
-  bebas: { family: 'EscaleBebas', lineHeight: 1.12, glyph: 0.44 },
-  elite: { family: 'EscaleElite', lineHeight: 1.24, glyph: 0.58 },
-  marker: { family: 'EscaleMarker', lineHeight: 1.36, glyph: 0.66 },
-  dancing: { family: 'EscaleDancing', lineHeight: 1.3, glyph: 0.46 },
-  fredoka: { family: 'EscaleFredoka', lineHeight: 1.22, glyph: 0.58 },
+  system: { family: null, lineHeight: 1.22, glyph: 0.58, letters: [0.54, 0.72] },
+  caveat: { family: 'EscaleCaveat', lineHeight: 1.18, glyph: 0.44, letters: [0.35, 0.52] },
+  pacifico: { family: 'EscalePacifico', lineHeight: 1.62, glyph: 0.52, letters: [0.43, 0.82] },
+  playfair: { family: 'EscalePlayfair', lineHeight: 1.26, glyph: 0.6, letters: [0.49, 0.7] },
+  bebas: { family: 'EscaleBebas', lineHeight: 1.12, glyph: 0.44, letters: [0.37, 0.4] },
+  elite: { family: 'EscaleElite', lineHeight: 1.24, glyph: 0.58, letters: [0.56, 0.61] },
+  marker: { family: 'EscaleMarker', lineHeight: 1.36, glyph: 0.66, letters: [0.55, 0.71] },
+  dancing: { family: 'EscaleDancing', lineHeight: 1.3, glyph: 0.46, letters: [0.37, 0.64] },
+  fredoka: { family: 'EscaleFredoka', lineHeight: 1.22, glyph: 0.58, letters: [0.49, 0.65] },
 };
 
 const FONT_FILES: Record<string, number> = {
@@ -178,4 +181,58 @@ export function fitSingleLine(text: string, font: PostcardFontId, width: number,
   const byWidth = width / (letters * (spec.glyph + spacing));
   const byHeight = height / spec.lineHeight;
   return Math.max(1, Math.min(byWidth, byHeight));
+}
+
+/** Un espace, puis un émoji, en multiple de la taille : les plus larges des polices ci-dessus. */
+const SPACE = 0.3;
+const EMOJI = 1.3;
+
+function wordWidth(word: string, [lower, upper]: readonly [number, number]): number {
+  let width = 0;
+  for (const letter of word) width += (letter.codePointAt(0) ?? 0) > 0x2100 ? EMOJI : letter === letter.toLowerCase() ? lower : upper;
+  return width;
+}
+
+/** Nombre de lignes d'un texte dans une colonne de `room` fois la taille des lettres. Estimation, plutôt large. */
+function countLines(text: string, font: PostcardFontId, room: number): number {
+  const { letters } = POSTCARD_FONTS[font] ?? POSTCARD_FONTS.system;
+  let lines = 0;
+  for (const paragraph of text.split('\n')) {
+    lines += 1;
+    let used = 0;
+    for (const word of paragraph.split(' ')) {
+      const width = wordWidth(word, letters);
+      if (used > 0 && used + SPACE + width > room) {
+        lines += 1;
+        used = 0;
+      }
+      used += (used > 0 ? SPACE : 0) + width;
+      // Un mot plus long que la ligne est coupé.
+      while (used > room) {
+        lines += 1;
+        used -= room;
+      }
+    }
+  }
+  return lines;
+}
+
+/** Environ 6,5 points sur une carte A6 imprimée : plus petit, on ne lirait plus. */
+const SMALLEST_WRITING = 0.022;
+
+/**
+ * Taille d'écriture du verso, en fraction du petit côté : celle choisie, réduite quand le message ne tiendrait pas en
+ * entier avec la formule et la signature. L'écran et l'image finale font le même calcul.
+ */
+export function writingSize({ orientation, back }: PostcardDesign): number {
+  if (back.message.trim() === '') return back.size;
+  const zone = backZones(orientation).message;
+  const card = cardSize(orientation, 1);
+  const [width, height] = [(zone.w * card.width) / card.unit, (zone.h * card.height) / card.unit];
+  const { lineHeight } = POSTCARD_FONTS[back.font] ?? POSTCARD_FONTS.system;
+  // La signature en texte est un peu plus grande que le message.
+  const ending = (back.closing.trim() ? 1 : 0) + (back.signatureText.trim() ? 1.18 : 0);
+  let size = back.size;
+  while (size > SMALLEST_WRITING && (countLines(back.message, back.font, width / size) + ending) * lineHeight * size > height - 0.001) size *= 0.97;
+  return Math.min(back.size, Math.max(SMALLEST_WRITING, size));
 }

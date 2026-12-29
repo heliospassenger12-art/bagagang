@@ -18,6 +18,9 @@ import type { ISODateTime, PostcardSend, PostcardSendChannel } from './types';
 /** `front` : recto · `back` : verso · `both` : les deux faces réunies sur UNE image. */
 export type PostcardImageKind = 'front' | 'back' | 'both';
 
+/** Site : adresses `blob:` des images d'une carte, gardées en mémoire et jamais rangées. */
+export type DrawnPostcard = Record<PostcardImageKind, string>;
+
 export interface PixelSize {
   width: number;
   height: number;

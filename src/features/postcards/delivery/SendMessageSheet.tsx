@@ -204,8 +204,7 @@ export function SendMessageSheet({ visible, onClose, onClosed, postcard, trip, a
   const done = result?.kind === 'sent';
   const asking = result?.kind === 'unknown';
   const imagesWaiting = renders.status === 'preparing' || renders.status === 'failed';
-  // Dans un navigateur, l'explication « sur le téléphone » suffit : inutile d'ajouter « pas de messages ».
-  const showUnavailable = available === false && renders.status !== 'unsupported' && result?.kind !== 'unavailable';
+  const showUnavailable = available === false && result?.kind !== 'unavailable';
 
   const shareButton = (
     <Button
@@ -303,15 +302,6 @@ export function SendMessageSheet({ visible, onClose, onClosed, postcard, trip, a
             {t('postcards.send.intro')}
           </Text>
 
-          {renders.status === 'unsupported' ? (
-            <Notice
-              icon="phone-portrait-outline"
-              tone="primary"
-              title={t('postcards.images.unsupportedTitle')}
-              lines={[t('postcards.images.unsupported')]}
-              testID="postcard-send-unsupported"
-            />
-          ) : null}
           {renders.status === 'preparing' ? (
             <Notice icon="hourglass-outline" lines={[t('postcards.images.wait')]} testID="postcard-send-wait" />
           ) : null}

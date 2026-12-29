@@ -23,6 +23,16 @@ paths:
   COPIÉE dans le dossier `postcards`. Images finales : jamais enregistrées sans les polices dont la carte a besoin
   (`postcardRenderFonts`) ; si elles manquent, statut d'échec et nouvelle tentative automatique à leur arrivée. Le numéro d'un destinataire n'est JAMAIS enregistré
   (`PostcardSend` ne garde que prénom facultatif, moyen et date).
+- **La carte sort aussi du site** (29 décembre 2026). Le téléphone photographie la vue (`PostcardCaptureStage`) ; le site, lui,
+  redessine la carte dans un canvas : `render/cardCanvas.ts` (images) et `render/cardPdf.ts` (PDF A6 ou A4). **Toute nouveauté
+  d'une carte (cadre, motif, timbre, autocollant, police…) s'ajoute donc aux DEUX endroits**, avec les mêmes mesures
+  (`frameMetrics`, `TEXT_OUTLINE`, `fonts.ts`), sinon l'image envoyée ne ressemble plus à l'écran. Images et PDF sont préparés
+  D'AVANCE, car Safari n'ouvre le partage que juste après un geste, et restent en mémoire : jamais gardés dans le navigateur,
+  jamais écrits dans `frontFile` / `backFile`. Sur le site : un seul grand bouton « Envoyer la carte », pas de SMS
+  automatique, pas de « Enregistrer dans Photos » ; sans feuille de partage, le fichier se télécharge.
+- Le message du verso n'est JAMAIS coupé : `writingSize` (`render/fonts.ts`) réduit l'écriture jusqu'à ce que tout tienne avec
+  la formule et la signature. La taille choisie est un maximum ; l'éditeur le dit en une ligne. Même calcul à l'écran et sur
+  l'image. Une nouvelle police a besoin de ses largeurs mesurées (`letters`).
 - Montages : privés par défaut ; seul l'auteur modifie, envoie vers Photos ou supprime un montage. Un média n'y entre
   que si `canBroadcastMedia` l'autorise (sinon `forbidden`) ; le média d'un autre participant demande
   `authorConsent: true` (sinon `needs-author`). Dans un montage partagé, chacun ne voit que les médias qu'il a le droit de voir

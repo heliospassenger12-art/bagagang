@@ -23,6 +23,7 @@ import { copyToCache, deleteFile, fileSize, importFile } from './files';
 import { saveToPhotoLibrary } from './media';
 import * as delivery from './postcardDelivery';
 import * as postcards from './postcards';
+import { downloadRecap } from './recapImage';
 import { shareFile } from './share';
 import { removeMember } from './trips';
 
@@ -54,6 +55,8 @@ jest.mock('./media', () => ({
   saveToPhotoLibrary: jest.fn(async (paths: string[]) => ({ status: 'ok', saved: paths.length, failed: 0 })),
 }));
 jest.mock('./share', () => ({ shareFile: jest.fn(async () => ({ status: 'shared' })) }));
+// Téléchargement : dans un navigateur seulement.
+jest.mock('./recapImage', () => ({ downloadRecap: jest.fn(() => false) }));
 // Retirer un participant reprogramme les rappels : pas de vraies notifications dans les tests.
 jest.mock('./notifications', () => ({
   syncScheduledReminders: jest.fn(async () => ({ permission: 'granted', scheduled: 0, cancelled: 0, skipped: 0 })),
@@ -146,6 +149,7 @@ const deleteFileMock = deleteFile as jest.MockedFunction<typeof deleteFile>;
 const fileSizeMock = fileSize as jest.MockedFunction<typeof fileSize>;
 const copyToCacheMock = copyToCache as jest.MockedFunction<typeof copyToCache>;
 const shareFileMock = shareFile as jest.MockedFunction<typeof shareFile>;
+const downloadMock = downloadRecap as jest.MockedFunction<typeof downloadRecap>;
 const savePhotosMock = saveToPhotoLibrary as jest.MockedFunction<typeof saveToPhotoLibrary>;
 const smsAvailableMock = SMS.isAvailableAsync as jest.MockedFunction<typeof SMS.isAvailableAsync>;
 const sendSmsMock = SMS.sendSMSAsync as jest.MockedFunction<typeof SMS.sendSMSAsync>;
@@ -526,6 +530,29 @@ describe('feuille de partage', () => {
   });
 });
 
+describe('partage depuis le site', () => {
+  beforeEach(() => setPlatform('web'));
+
+  it('partage l’image dessinée par l’écran, sans lire ni ranger de fichier', async () => {
+    const rendered = await card('me');
+    expect(await delivery.sharePostcardImage(rendered.id, { image: 'both', drawnUri: 'blob:deux', labels: LABELS }, 'me')).toEqual({ status: 'shared' });
+    expect(shareFileMock).toHaveBeenCalledWith(
+      { uri: 'blob:deux', mimeType: 'image/jpeg', fileName: 'Carte postale - Bons baisers de Rome - recto et verso.jpg' },
+      { dialogTitle: undefined },
+    );
+    expect(await delivery.sharePostcardImage(rendered.id, { image: 'front', labels: LABELS }, 'me')).toEqual({ status: 'no-image' });
+    expect(copyToCacheMock).not.toHaveBeenCalled();
+  });
+
+  it('ordinateur sans feuille de partage : l’image va dans les téléchargements', async () => {
+    const rendered = await card('me');
+    shareFileMock.mockImplementationOnce(async () => ({ status: 'unavailable' }));
+    downloadMock.mockReturnValueOnce(true);
+    expect(await delivery.sharePostcardImage(rendered.id, { image: 'front', drawnUri: 'blob:recto', labels: LABELS }, 'me')).toEqual({ status: 'downloaded' });
+    expect(downloadMock).toHaveBeenCalledWith('blob:recto', 'Carte postale - Bons baisers de Rome - recto.jpg');
+  });
+});
+
 describe('app Photos', () => {
   it('enregistre le recto et le verso, et le note dans l’historique', async () => {
     const rendered = await card('me');
@@ -608,8 +635,20 @@ describe('impression', () => {
     setPlatform('web');
     const rendered = await card('me');
     expect(await delivery.printPostcard(rendered.id, printInput, 'me')).toEqual({ status: 'unavailable' });
-    expect(await delivery.exportPostcardPdf(rendered.id, printInput, 'me')).toEqual({ status: 'unavailable' });
     expect(printMock).not.toHaveBeenCalled();
+  });
+
+  it('navigateur : partage le PDF déjà dessiné par l’écran, sinon dit qu’il manque ; toujours réservé à l’auteur', async () => {
+    setPlatform('web');
+    const rendered = await card('me');
+    expect(await delivery.exportPostcardPdf(rendered.id, printInput, 'me')).toEqual({ status: 'no-image' });
+    const drawn = { ...printInput, drawnUri: 'blob:pdf' };
+    expect(await delivery.exportPostcardPdf(rendered.id, drawn, 'me')).toEqual({ status: 'shared' });
+    expect(shareFileMock).toHaveBeenCalledWith(
+      { uri: 'blob:pdf', mimeType: 'application/pdf', fileName: 'Carte postale - Bons baisers de Rome.pdf' },
+      { dialogTitle: 'Carte postale - Bons baisers de Rome.pdf' },
+    );
+    await expectError(delivery.exportPostcardPdf(rendered.id, drawn, 'lea'), 'forbidden');
     expect(printToFileMock).not.toHaveBeenCalled();
   });
 

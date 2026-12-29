@@ -7,6 +7,8 @@
  * - enregistrement dans l'app Photos ;
  * - impression et export en PDF.
  *
+ * Sur le site, l'écran dessine l'image ou le PDF en mémoire et le donne ici (`drawnUri`) : rien n'est rangé.
+ *
  * Règles revérifiées ici à chaque appel (l'écran seul ne protège rien) :
  * - SEUL L'AUTEUR d'une carte la fait sortir de l'app. Un participant avec qui elle est partagée
  *   peut la regarder, rien de plus ; une carte privée d'un autre se comporte comme une carte interdite ;
@@ -42,6 +44,7 @@ import { copyToCache, fileSize, importFile, uriFor } from './files';
 import { requireCanManage, requireRow, requireTripMember } from './guards';
 import { saveToPhotoLibrary } from './media';
 import { discardPostcardFiles, recordPostcardSend, setPostcardRenders } from './postcards';
+import { downloadRecap } from './recapImage';
 import { shareFile } from './share';
 
 const FOLDER = 'postcards';
@@ -203,20 +206,21 @@ interface ReadyImage {
 /**
  * Prépare l'image à faire sortir de l'app, sous un nom lisible. `front` et `back` viennent TOUJOURS
  * des images finales enregistrées ; `both` (recto + verso sur une image) vient de la capture
- * fournie par l'écran. Renvoie `null` si l'image n'existe pas (encore).
+ * fournie par l'écran, comme toutes les images du site. Renvoie `null` si l'image n'existe pas (encore).
  */
 async function readyImage(
   postcard: Postcard,
   kind: PostcardImageKind,
   labels: PostcardFileLabels,
-  combinedUri: string | null | undefined,
+  drawnUri: string | null | undefined,
 ): Promise<ReadyImage | null> {
   const fileName = fileNameFor(postcard, kind, labels, 'jpg');
+  if (Platform.OS === 'web') return drawnUri ? { uri: drawnUri, fileName } : null;
   try {
     if (kind === 'both') {
-      if (!combinedUri) return null;
+      if (!drawnUri) return null;
       const orientation = normalizeDesign(postcard.design).orientation;
-      const fitted = await fitToSize(toFileUri(combinedUri), expectedImageSize('both', orientation));
+      const fitted = await fitToSize(toFileUri(drawnUri), expectedImageSize('both', orientation));
       return { uri: await copyUriToCache(fitted, fileName), fileName };
     }
     const relative = kind === 'front' ? postcard.frontFile : postcard.backFile;
@@ -305,10 +309,20 @@ export async function sendPostcardByMessage(
 // Feuille de partage
 // ---------------------------------------------------------------------------
 
+/** Feuille de partage ; dans un navigateur qui n'en a pas (ordinateur), le fichier va dans les téléchargements. */
+async function handOver(
+  file: { uri: string; mimeType: string; fileName: string },
+  dialogTitle: string | undefined,
+): Promise<{ status: 'shared' | 'downloaded' | 'unavailable' | 'error' }> {
+  const { status } = await shareFile(file, { dialogTitle });
+  if (status === 'unavailable' && downloadRecap(file.uri, file.fileName)) return { status: 'downloaded' };
+  return { status };
+}
+
 export interface PostcardShareInput {
   image: PostcardImageKind;
-  /** Capture « recto + verso » (fichier temporaire), nécessaire quand `image` vaut `both`. */
-  combinedUri?: string | null;
+  /** Image fabriquée par l'écran : la capture « recto + verso » sur téléphone (`image` = `both`), n'importe laquelle sur le site. */
+  drawnUri?: string | null;
   labels: PostcardFileLabels;
   /** Titre de la fenêtre (Android et navigateur seulement). */
   dialogTitle?: string;
@@ -317,6 +331,8 @@ export interface PostcardShareInput {
 export type PostcardShareOutcome =
   /** La feuille s'est ouverte puis refermée. Le téléphone ne dit pas si la carte est vraiment partie. */
   | { status: 'shared' }
+  /** Ordinateur : l'image est dans les téléchargements. */
+  | { status: 'downloaded' }
   | { status: 'unavailable' }
   | { status: 'no-image' }
   | { status: 'error' };
@@ -324,13 +340,9 @@ export type PostcardShareOutcome =
 /** Ouvre la feuille de partage du téléphone avec UNE image de la carte. Réservé à l'auteur. */
 export async function sharePostcardImage(postcardId: ID, input: PostcardShareInput, actorId: ID): Promise<PostcardShareOutcome> {
   const postcard = requireAuthor(postcardId, actorId);
-  const image = await readyImage(postcard, input.image, input.labels, input.combinedUri);
+  const image = await readyImage(postcard, input.image, input.labels, input.drawnUri);
   if (!image) return { status: 'no-image' };
-  const outcome = await shareFile(
-    { uri: image.uri, mimeType: 'image/jpeg', fileName: image.fileName },
-    { dialogTitle: input.dialogTitle },
-  );
-  return outcome.status === 'error' ? { status: 'error' } : { status: outcome.status };
+  return handOver({ ...image, mimeType: 'image/jpeg' }, input.dialogTitle);
 }
 
 // ---------------------------------------------------------------------------
@@ -370,6 +382,8 @@ export interface PostcardPrintInput {
   /** Légende de la feuille A4 (« Découpez en suivant les traits »), déjà traduite. */
   caption: string;
   labels: PostcardFileLabels;
+  /** Site : le PDF déjà fabriqué par l'écran (`useCardPdf`). */
+  drawnUri?: string | null;
 }
 
 export type PostcardPrintOutcome =
@@ -386,6 +400,7 @@ export type PostcardPrintOutcome =
 export type PostcardPdfOutcome =
   /** Le PDF a été fabriqué et la feuille de partage s'est ouverte. */
   | { status: 'shared' }
+  | { status: 'downloaded' }
   | { status: 'unavailable' }
   | { status: 'no-image' }
   | { status: 'error' };
@@ -468,7 +483,10 @@ export async function printPostcard(postcardId: ID, input: PostcardPrintInput, a
 export async function exportPostcardPdf(postcardId: ID, input: PostcardPrintInput, actorId: ID): Promise<PostcardPdfOutcome> {
   const postcard = requireAuthor(postcardId, actorId);
   requirePrintLayout(input.layout);
-  if (Platform.OS === 'web') return { status: 'unavailable' };
+  const fileName = fileNameFor(postcard, null, input.labels, 'pdf');
+  if (Platform.OS === 'web') {
+    return input.drawnUri ? handOver({ uri: input.drawnUri, mimeType: 'application/pdf', fileName }, fileName) : { status: 'no-image' };
+  }
 
   try {
     const document = await printDocument(postcard, input);
@@ -479,15 +497,13 @@ export async function exportPostcardPdf(postcardId: ID, input: PostcardPrintInpu
       height: document.plan.heightPt,
       margins: NO_MARGINS,
     });
-    const fileName = fileNameFor(postcard, null, input.labels, 'pdf');
     let uri = printed.uri;
     try {
       uri = await copyUriToCache(printed.uri, fileName);
     } catch {
       // Copie impossible : on partage le fichier d'origine, qui garde son nom technique.
     }
-    const outcome = await shareFile({ uri, mimeType: 'application/pdf', fileName }, { dialogTitle: fileName });
-    return outcome.status === 'error' ? { status: 'error' } : { status: outcome.status };
+    return await handOver({ uri, mimeType: 'application/pdf', fileName }, fileName);
   } catch {
     return { status: 'error' };
   }

@@ -34,7 +34,7 @@ export interface PhotoSlotViewProps {
   testID?: string;
 }
 
-interface FrameMetrics {
+export interface FrameMetrics {
   /** Marges entre le bord de l'emplacement et la photo. */
   top: number;
   side: number;
@@ -47,7 +47,7 @@ interface FrameMetrics {
 }
 
 /** Marges et décor d'un cadre, pour une carte de petit côté `unit`. */
-function frameMetrics(frame: PostcardFrameId, frameColor: string, unit: number, circle: boolean): FrameMetrics {
+export function frameMetrics(frame: PostcardFrameId, frameColor: string, unit: number, circle: boolean): FrameMetrics {
   const none: FrameMetrics = { top: 0, side: 0, bottom: 0, radius: 0, mat: null, shadow: false };
   // Un polaroïd ou un timbre ronds n'existent pas : sur une photo ronde, ce sont de simples bordures.
   const effective = circle && (frame === 'polaroid' || frame === 'stamp') ? 'white' : frame;

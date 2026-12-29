@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 
-import { captureSettleMs, postcardRenderFonts } from '@/domain/postcardDelivery';
+import { captureSettleMs, postcardRenderFonts, type DrawnPostcard } from '@/domain/postcardDelivery';
 import { isPictureSticker } from '@/domain/postcardPictures';
 import { postcardDesignFiles, type PostcardDesign } from '@/domain/postcards';
 import type { ID, Postcard } from '@/domain/types';
-import { canCaptureViews } from '@/services/capture';
 import { useIsOffline } from '@/services/network';
 import { hasPostcardRenders, savePostcardRenders } from '@/services/postcardDelivery';
 
@@ -12,14 +11,13 @@ import { loadPostcardFonts, usePostcardFontsState, type PostcardCaptureHandle } 
 
 /**
  * État des images finales (recto et verso en haute définition) :
- * - `unsupported` : cet appareil ne sait pas « photographier » la carte (navigateur) ;
  * - `preparing` : les images se fabriquent, ou attendent que l'écran soit prêt ;
  * - `ready` : les deux images existent et correspondent au dessin actuel ;
  * - `failed` : la fabrication a échoué ; on ne réessaie pas tout seul, la personne peut le demander.
  *   Cas particulier (`fontsMissing`) : les polices de la carte ne sont pas chargées ; aucune image
  *   n'est enregistrée sans elles, et la fabrication repart toute seule dès qu'elles arrivent.
  */
-export type PostcardRenderStatus = 'unsupported' | 'preparing' | 'ready' | 'failed';
+export type PostcardRenderStatus = 'preparing' | 'ready' | 'failed';
 
 export interface PostcardRenders {
   status: PostcardRenderStatus;
@@ -29,6 +27,8 @@ export interface PostcardRenders {
   retry: () => void;
   /** Fabrique l'image unique « recto + verso » (fichier temporaire). `null` si c'est impossible. */
   captureCombined: () => Promise<string | null>;
+  /** Site : les images, dessinées d'avance (`usePostcardRenders.web.ts`). Sur téléphone, `null` : elles sont dans des fichiers. */
+  drawn: DrawnPostcard | null;
 }
 
 /** Qualité de l'image « recto + verso » : un peu plus légère, elle part mieux par message. */
@@ -39,7 +39,7 @@ function sleep(ms: number): Promise<void> {
 }
 
 /**
- * Fabrique et tient à jour les images finales d'une carte.
+ * Fabrique et tient à jour les images finales d'une carte, sur téléphone (site : `usePostcardRenders.web.ts`).
  *
  * Les images sont refaites toutes seules quand elles manquent : première ouverture de la fiche, ou
  * carte modifiée depuis (le service les oublie dès que le dessin change). On attend que l'écran soit
@@ -69,7 +69,7 @@ export function usePostcardRenders(
   const fontsOk = !needsFonts || fontsState === 'ready';
   // Échec ou délai dépassé : on ne reste pas bloqué sur « préparation », on dit ce qui manque.
   const fontsLacking = needsFonts && fontsState === 'failed';
-  const [status, setStatus] = useState<PostcardRenderStatus>(canCaptureViews ? 'preparing' : 'unsupported');
+  const [status, setStatus] = useState<PostcardRenderStatus>('preparing');
   // Demandes manuelles (« Refaire les images ») : `request` compte les demandes, `handled` celles traitées.
   const [request, setRequest] = useState(0);
   const handled = useRef(0);
@@ -83,7 +83,7 @@ export function usePostcardRenders(
   const settleMs = captureSettleMs(
     postcardDesignFiles(design).length + design.front.layers.filter((layer) => layer.kind === 'sticker' && layer.mode === 'art' && isPictureSticker(layer.art)).length,
   );
-  const active = enabled && fontsOk && canCaptureViews;
+  const active = enabled && fontsOk;
 
   // Retour du réseau (Expo Go : le lien avec l'ordinateur revient) : on relance les polices si elles
   // avaient échoué. Sans effet si elles sont prêtes ou déjà en route.
@@ -101,7 +101,6 @@ export function usePostcardRenders(
   }, [active, design, settleMs]);
 
   useEffect(() => {
-    if (!canCaptureViews) return;
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | null = null;
 
@@ -166,7 +165,6 @@ export function usePostcardRenders(
   }, []);
 
   const captureCombined = useCallback(async (): Promise<string | null> => {
-    if (!canCaptureViews) return null;
     // Sans les polices de la carte, l'image partirait dans la police du téléphone : on ne la fait pas.
     if (!fontsOk) return null;
     // La scène vient peut-être d'être affichée : on laisse aux photos le temps d'apparaître.
@@ -179,5 +177,5 @@ export function usePostcardRenders(
     }
   }, [fontsOk, stageRef]);
 
-  return { status, fontsMissing: status === 'failed' && fontsLacking, retry, captureCombined };
+  return { status, fontsMissing: status === 'failed' && fontsLacking, retry, captureCombined, drawn: null };
 }

@@ -209,7 +209,7 @@ Dans ces parcours, **toucher** les onglets, cartes et boutons comme un utilisate
 ne suffit pas (un défaut des onglets est passé inaperçu ainsi).
 Ce qui ne se vérifie **que sur un vrai téléphone** : haptique, notifications, appareil photo, photothèque,
 feuille de partage, clavier, zones sûres, Terre en 3D et vue « À bord » dans l'app (WebView) et leur fluidité, position et adresses, répertoire, Messages (SMS),
-impression et PDF, capture d'image des cartes postales, ouverture de FaceTime / WhatsApp / CapCut, gestes à deux doigts.
+impression et PDF, capture d'image des cartes postales (le site, lui, les redessine dans un canvas), ouverture de FaceTime / WhatsApp / CapCut, gestes à deux doigts.
 Le dire clairement dans tout compte rendu.
 
 ## Qui fait quoi

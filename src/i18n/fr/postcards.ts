@@ -494,6 +494,7 @@ export const postcards = {
       placeholder: 'Chère Mamie, il fait un temps magnifique…',
       empty: 'Pas encore de message.',
       counter: '{count} / {max} caractères',
+      shrunk: 'Écriture réduite pour que tout le message tienne.',
       font: 'Écriture',
       ink: 'Encre',
       align: 'Alignement',
@@ -587,6 +588,11 @@ export const postcards = {
     sendSection: 'Envoyer, imprimer, garder',
     message: 'Envoyer par message',
     messageHint: 'Un numéro de téléphone suffit, pas besoin d’adresse mail',
+    // Site : la feuille de partage du téléphone fait tout (messages, Photos, autres apps).
+    send: 'Envoyer la carte',
+    sendHint: 'Messages, WhatsApp, Photos… : choisissez dans la fenêtre qui s’ouvre',
+    oneSide: 'Une seule face',
+    oneSideHint: 'Le recto seul, ou le verso seul',
     share: 'Partager…',
     shareHint: 'WhatsApp, Mail, AirDrop et les autres apps du téléphone',
     print: 'Imprimer',
@@ -621,10 +627,6 @@ export const postcards = {
     notReady: 'Les images de la carte ne sont pas prêtes. Touchez « Refaire les images » sur la fiche.',
     // Versions courtes pour les bandeaux (trois lignes au plus).
     notReadyShort: 'Images pas encore prêtes : touchez « Refaire les images ».',
-    unsupportedShort: 'Impossible dans un navigateur : ouvrez BagaGang sur votre téléphone.',
-    unsupportedTitle: 'Envoi et impression : sur le téléphone',
-    unsupported:
-      'Dans un navigateur, BagaGang ne peut pas fabriquer l’image de la carte. Ouvrez l’app sur votre téléphone pour l’envoyer, l’imprimer ou l’enregistrer.',
   },
 
   /** Noms des fichiers qui sortent de l'app (« Carte postale - Rome - recto.jpg »). */
@@ -691,6 +693,7 @@ export const postcards = {
     both: 'Recto et verso sur une image',
     front: 'Le recto seul',
     back: 'Le verso seul',
+    downloaded: 'Carte enregistrée dans vos téléchargements.',
     unavailable: 'Le partage n’est pas disponible sur cet appareil.',
     error: 'La feuille de partage n’a pas pu s’ouvrir.',
   },
@@ -719,6 +722,8 @@ export const postcards = {
     print: 'Imprimer',
     pdf: 'Exporter en PDF',
     pdfHint: 'Le PDF sert à un imprimeur, ou à garder la carte dans Fichiers.',
+    // Site : la feuille de partage du téléphone sait imprimer un PDF.
+    siteTip: 'Dans la fenêtre qui s’ouvre, touchez « Imprimer » ou « Enregistrer dans Fichiers ». Papier au format de la page, échelle 100 %.',
     caption: 'Découpez en suivant les traits. Carte postale 10,5 × 14,8 cm.',
     printed: 'Impression lancée. Elle est notée dans l’historique.',
     openedTitle: 'Fenêtre d’impression ouverte',
@@ -729,6 +734,7 @@ export const postcards = {
     unavailable: 'L’impression n’est pas disponible sur cet appareil.',
     error: 'L’impression n’a pas pu être lancée.',
     pdfShared: 'PDF prêt : il a été confié à la feuille de partage.',
+    pdfDownloaded: 'PDF enregistré dans vos téléchargements.',
     pdfUnavailable: 'Le PDF n’a pas pu être partagé sur cet appareil.',
     pdfError: 'Le PDF n’a pas pu être fabriqué.',
   },

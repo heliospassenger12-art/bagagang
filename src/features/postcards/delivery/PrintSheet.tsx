@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
+import { postcardFileBaseName } from '@/domain/postcardDelivery';
 import { PRINT_LAYOUT_IDS, printPlan, type PrintLayoutId } from '@/domain/postcardPrint';
 import type { PostcardDesign } from '@/domain/postcards';
 import type { ID, Postcard } from '@/domain/types';
@@ -13,6 +14,7 @@ import { Button, SelectRow, Sheet, Text, useTheme, type IconName, type Tone } fr
 
 import { fileLabels } from './deliveryLabels';
 import { PrintPreview } from './PrintPreview';
+import { useCardPdf } from './useCardPdf';
 import type { PostcardRenders } from './usePostcardRenders';
 
 export interface PrintSheetProps {
@@ -33,6 +35,9 @@ const LAYOUT_TEXTS: Record<PrintLayoutId, { title: TKey; hint: TKey }> = {
   'a4-sheet': { title: 'postcards.print.a4Sheet', hint: 'postcards.print.a4SheetHint' },
 };
 
+/** Un navigateur imprimerait l'écran, pas la carte : le site passe par le PDF. */
+const canPrint = Platform.OS !== 'web';
+
 /** Hauteur réservée à l'aperçu : elle ne bouge pas quand on change de mise en page. */
 const PREVIEW_HEIGHT = 180;
 
@@ -48,7 +53,8 @@ interface Result {
 
 /**
  * Impression d'une carte : on choisit la mise en page (carte A6 recto seul, recto et verso sur deux
- * pages, ou feuille A4 à découper), on voit ce qui sortira, puis on imprime ou on exporte un PDF.
+ * pages, ou feuille A4 à découper), on voit ce qui sortira, puis on imprime ou on exporte un PDF
+ * (sur le site : le PDF seulement, que la feuille de partage du téléphone sait imprimer).
  */
 export function PrintSheet({ visible, onClose, onClosed, postcard, design, actorId, renders }: PrintSheetProps) {
   const { spacing } = useTheme();
@@ -58,7 +64,10 @@ export function PrintSheet({ visible, onClose, onClosed, postcard, design, actor
   const [boxWidth, setBoxWidth] = useState(0);
   const plan = useMemo(() => printPlan(layout, design.orientation), [layout, design.orientation]);
 
-  const input = () => ({ layout, caption: t('postcards.print.caption'), labels: fileLabels() });
+  const caption = t('postcards.print.caption');
+  const drawnPdf = useCardPdf(visible ? renders.drawn : null, plan, { title: postcardFileBaseName(fileLabels().prefix, postcard.title), caption });
+
+  const input = () => ({ layout, caption, labels: fileLabels(), drawnUri: drawnPdf });
   const notReady: Result = { icon: 'warning-outline', tone: 'warning', text: t('postcards.images.notReady') };
 
   const print = async () => {
@@ -87,7 +96,9 @@ export function PrintSheet({ visible, onClose, onClosed, postcard, design, actor
     setResult(null);
     try {
       const outcome = await exportPostcardPdf(postcard.id, input(), actorId);
-      if (outcome.status === 'shared') setResult({ icon: 'checkmark-circle-outline', tone: 'success', text: t('postcards.print.pdfShared') });
+      if (outcome.status === 'shared' || outcome.status === 'downloaded') {
+        setResult({ icon: 'checkmark-circle-outline', tone: 'success', text: t(outcome.status === 'shared' ? 'postcards.print.pdfShared' : 'postcards.print.pdfDownloaded') });
+      }
       else if (outcome.status === 'unavailable') setResult({ icon: 'warning-outline', tone: 'warning', text: t('postcards.print.pdfUnavailable') });
       else if (outcome.status === 'no-image') setResult(notReady);
       else setResult({ icon: 'alert-circle-outline', tone: 'danger', text: t('postcards.print.pdfError') });
@@ -128,21 +139,23 @@ export function PrintSheet({ visible, onClose, onClosed, postcard, design, actor
           {result?.canLog ? (
             <Button title={t('postcards.print.logPrint')} icon="checkmark" variant="tonal" onPress={() => void logPrint()} testID="postcard-print-log" />
           ) : null}
-          <Button
-            title={t('postcards.print.print')}
-            icon="print-outline"
-            onPress={() => void print()}
-            loading={busy === 'print'}
-            disabled={waiting || busy === 'pdf'}
-            fullWidth
-            testID="postcard-print-go"
-          />
+          {canPrint ? (
+            <Button
+              title={t('postcards.print.print')}
+              icon="print-outline"
+              onPress={() => void print()}
+              loading={busy === 'print'}
+              disabled={waiting || busy === 'pdf'}
+              fullWidth
+              testID="postcard-print-go"
+            />
+          ) : null}
           <Button
             title={t('postcards.print.pdf')}
             icon="document-outline"
-            variant="secondary"
+            variant={canPrint ? 'secondary' : 'primary'}
             onPress={() => void exportPdf()}
-            loading={busy === 'pdf'}
+            loading={busy === 'pdf' || drawnPdf === undefined}
             disabled={waiting || busy === 'print'}
             fullWidth
             testID="postcard-print-pdf"
@@ -152,15 +165,6 @@ export function PrintSheet({ visible, onClose, onClosed, postcard, design, actor
       testID="postcard-print-sheet">
       <View style={{ gap: spacing.md, paddingBottom: spacing.sm }}>
         <View style={{ paddingHorizontal: spacing.lg, gap: spacing.md }}>
-          {renders.status === 'unsupported' ? (
-            <Notice
-              icon="phone-portrait-outline"
-              tone="primary"
-              title={t('postcards.images.unsupportedTitle')}
-              lines={[t('postcards.images.unsupported')]}
-              testID="postcard-print-unsupported"
-            />
-          ) : null}
           {renders.status === 'preparing' ? <Notice icon="hourglass-outline" lines={[t('postcards.images.wait')]} testID="postcard-print-wait" /> : null}
           {renders.status === 'failed' ? (
             <View style={{ gap: spacing.sm }}>
@@ -206,7 +210,7 @@ export function PrintSheet({ visible, onClose, onClosed, postcard, design, actor
         </View>
 
         <Text variant="footnote" tone="secondary" style={{ paddingHorizontal: spacing.lg }}>
-          {t('postcards.print.tip')} {t('postcards.print.pdfHint')}
+          {canPrint ? `${t('postcards.print.tip')} ${t('postcards.print.pdfHint')}` : t('postcards.print.siteTip')}
         </Text>
       </View>
     </Sheet>

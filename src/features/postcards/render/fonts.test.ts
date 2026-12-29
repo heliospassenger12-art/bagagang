@@ -2,6 +2,8 @@
  * Chargement des polices des cartes : un seul chargement pour toute l'app, un délai d'attente,
  * et une nouvelle tentative possible après un échec (ex. Expo Go sans réseau).
  */
+import { createBlankDesign, POSTCARD_FONT_IDS, POSTCARD_LIMITS, type PostcardDesign } from '@/domain/postcards';
+
 const mockLoadAsync = jest.fn<Promise<void>, [unknown]>();
 let mockLoaded = false;
 jest.mock('expo-font', () => ({
@@ -105,5 +107,35 @@ describe('polices des cartes postales', () => {
     expect(fonts.getPostcardFontsState()).toBe('ready');
     fonts.loadPostcardFonts();
     expect(mockLoadAsync).not.toHaveBeenCalled();
+  });
+});
+
+describe('taille de l’écriture au verso', () => {
+  const { writingSize } = freshFonts();
+  const card = (back: Partial<PostcardDesign['back']>, orientation: PostcardDesign['orientation'] = 'landscape') => {
+    const blank = createBlankDesign(orientation);
+    return { ...blank, back: { ...blank.back, size: 0.058, closing: 'Bises,', signatureText: 'Camille', ...back } };
+  };
+  const long = 'Chère Mamie, il fait un temps magnifique. '.repeat(20).slice(0, POSTCARD_LIMITS.messageLength);
+
+  it('garde la taille choisie pour un message court, ou sans message', () => {
+    expect(writingSize(card({ message: 'Bons baisers de Rome !' }))).toBe(0.058);
+    expect(writingSize(card({ message: '' }))).toBe(0.058);
+  });
+
+  it.each(POSTCARD_FONT_IDS)('réduit l’écriture %s quand le message est long, sans jamais la rendre illisible', (font) => {
+    for (const orientation of ['landscape', 'portrait'] as const) {
+      const middle = writingSize(card({ font, message: long.slice(0, 300) }, orientation));
+      const most = writingSize(card({ font, message: long }, orientation));
+      expect(middle).toBeLessThan(0.058);
+      expect(most).toBeLessThan(middle);
+      expect(most).toBeGreaterThanOrEqual(0.022);
+    }
+  });
+
+  it('compte les retours à la ligne et la place de la formule et de la signature', () => {
+    const lines = 'Oui\n'.repeat(12);
+    expect(writingSize(card({ message: lines }))).toBeLessThan(writingSize(card({ message: 'Oui '.repeat(12) })));
+    expect(writingSize(card({ message: lines }))).toBeLessThan(writingSize(card({ message: lines, closing: '', signatureText: '' })));
   });
 });

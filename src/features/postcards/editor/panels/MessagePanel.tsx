@@ -7,7 +7,7 @@ import { POSTCARD_FONT_IDS, POSTCARD_LIMITS, TEXT_ALIGNS, defaultBackDesign, typ
 import { t } from '@/i18n';
 import { Button, Chip, SegmentedControl, Text, useTheme } from '@/ui';
 
-import { usePostcardFonts } from '../../render/fonts';
+import { usePostcardFonts, writingSize } from '../../render/fonts';
 import { ColorRow } from '../ColorRow';
 import { FieldsSheet } from '../FieldsSheet';
 import { FontSample } from '../FontSample';
@@ -68,6 +68,11 @@ export function MessagePanel({ editor }: PanelProps) {
         onChange={(size) => apply((current) => updateBack(current, { size }))}
         testID="postcard-message-size"
       />
+      {writingSize(design) < back.size ? (
+        <Text variant="caption" tone="secondary" testID="postcard-message-shrunk">
+          {t('postcards.editor.message.shrunk')}
+        </Text>
+      ) : null}
       <ColorRow
         label={t('postcards.editor.message.ink')}
         value={back.ink}

@@ -14,7 +14,7 @@ export interface TextLayerViewProps {
 }
 
 /** Huit directions pour dessiner le contour d'un texte. */
-const OUTLINE: readonly (readonly [number, number])[] = [
+export const TEXT_OUTLINE: readonly (readonly [number, number])[] = [
   [-1, 0],
   [1, 0],
   [0, -1],
@@ -74,7 +74,7 @@ export const TextLayerView = memo(function TextLayerView({ layer, card, fontsRea
       ) : null}
       <View>
         {layer.effect === 'outline'
-          ? OUTLINE.map(([dx, dy], index) => (
+          ? TEXT_OUTLINE.map(([dx, dy], index) => (
               <Text
                 key={index}
                 allowFontScaling={false}

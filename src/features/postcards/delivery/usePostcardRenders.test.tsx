@@ -17,7 +17,6 @@ jest.mock('../render', () => ({
   usePostcardFontsState: () => mockFontsState,
   loadPostcardFonts: () => mockLoadFonts(),
 }));
-jest.mock('@/services/capture', () => ({ canCaptureViews: true }));
 let mockOffline = false;
 jest.mock('@/services/network', () => ({ useIsOffline: () => mockOffline }));
 /** Polices au moment de chaque enregistrement. */

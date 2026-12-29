@@ -1,6 +1,6 @@
 import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
@@ -78,6 +78,12 @@ export default function PostcardDetailScreen() {
 /** Hauteur maximale de la carte à l'écran (une carte en portrait ne doit pas tout occuper). */
 const MAX_CARD_HEIGHT = 430;
 
+/**
+ * Site : ni Messages ni photothèque accessibles, mais la feuille de partage du téléphone les propose. Un seul bouton
+ * envoie donc la carte.
+ */
+const onSite = Platform.OS === 'web';
+
 type Panel = 'message' | 'share' | 'print' | null;
 
 function PostcardDetail({ ctx, postcard, onBack }: { ctx: TripContext; postcard: Postcard; onBack: () => void }) {
@@ -127,22 +133,20 @@ function PostcardDetail({ ctx, postcard, onBack }: { ctx: TripContext; postcard:
     toast.show(t('postcards.images.wait'));
     return true;
   };
-  const imagesMissing = () =>
-    toast.show(t(renders.status === 'unsupported' ? 'postcards.images.unsupportedShort' : 'postcards.images.notReadyShort'), {
-      icon: 'warning-outline',
-    });
+  const imagesMissing = () => toast.show(t('postcards.images.notReadyShort'), { icon: 'warning-outline' });
 
   const share = async (image: PostcardImageKind) => {
     if (busy || stillPreparing()) return;
     setBusy('share');
     try {
-      const combinedUri = image === 'both' ? await renders.captureCombined() : null;
-      const outcome = await sharePostcardImage(postcard.id, { image, combinedUri, labels: fileLabels(), dialogTitle: postcard.title }, me.id);
+      const drawnUri = renders.drawn?.[image] ?? (image === 'both' ? await renders.captureCombined() : null);
+      const outcome = await sharePostcardImage(postcard.id, { image, drawnUri, labels: fileLabels(), dialogTitle: postcard.title }, me.id);
       if (outcome.status === 'shared') {
         // Le téléphone ne dit pas si la carte est partie : on propose de le noter.
         setLogDraft({ name: shareName.current, channel: 'share', afterShare: true });
         shareName.current = '';
-      } else if (outcome.status === 'no-image') imagesMissing();
+      } else if (outcome.status === 'downloaded') toast.show(t('postcards.shareOut.downloaded'), { tone: 'success' });
+      else if (outcome.status === 'no-image') imagesMissing();
       else if (outcome.status === 'unavailable') toast.show(t('postcards.shareOut.unavailable'), { icon: 'warning-outline' });
       else toast.show(t('postcards.shareOut.error'), { tone: 'danger' });
     } catch (error) {
@@ -279,15 +283,8 @@ function PostcardDetail({ ctx, postcard, onBack }: { ctx: TripContext; postcard:
           <>
             <SectionHeader title={t('postcards.detail.sendSection')} style={{ marginTop: spacing.sm }} />
 
-            {renders.status === 'unsupported' ? (
-              <Notice
-                icon="phone-portrait-outline"
-                tone="primary"
-                title={t('postcards.images.unsupportedTitle')}
-                lines={[t('postcards.images.unsupported')]}
-                testID="postcard-images-unsupported"
-              />
-            ) : (
+            {/* Site : les images se dessinent en un instant, le bouton attend tout seul. On ne parle que d'un échec. */}
+            {onSite && renders.status !== 'failed' ? null : (
               <View style={[styles.status, { gap: spacing.sm }]} testID={`postcard-images-${renders.status}`}>
                 {renders.status === 'preparing' ? (
                   <ActivityIndicator size="small" color={colors.primary} />
@@ -324,22 +321,34 @@ function PostcardDetail({ ctx, postcard, onBack }: { ctx: TripContext; postcard:
               />
             ) : null}
 
-            <Button
-              title={t('postcards.detail.message')}
-              icon="chatbubble-ellipses-outline"
-              size="lg"
-              onPress={() => setPanel('message')}
-              fullWidth
-              testID="postcard-action-message"
-            />
+            {onSite ? (
+              <Button
+                title={t('postcards.detail.send')}
+                icon="share-outline"
+                size="lg"
+                onPress={() => void share('both')}
+                loading={busy === 'share' || renders.status === 'preparing'}
+                fullWidth
+                testID="postcard-action-send"
+              />
+            ) : (
+              <Button
+                title={t('postcards.detail.message')}
+                icon="chatbubble-ellipses-outline"
+                size="lg"
+                onPress={() => setPanel('message')}
+                fullWidth
+                testID="postcard-action-message"
+              />
+            )}
             <Text variant="footnote" tone="secondary" align="center">
-              {t('postcards.detail.messageHint')}
+              {t(onSite ? 'postcards.detail.sendHint' : 'postcards.detail.messageHint')}
             </Text>
 
             <Card padding="none">
               <ListRow
-                title={t('postcards.detail.share')}
-                subtitle={t('postcards.detail.shareHint')}
+                title={t(onSite ? 'postcards.detail.oneSide' : 'postcards.detail.share')}
+                subtitle={t(onSite ? 'postcards.detail.oneSideHint' : 'postcards.detail.shareHint')}
                 left={<Icon name="share-outline" tone="secondary" />}
                 onPress={openShare}
                 disabled={busy === 'share'}
@@ -355,16 +364,20 @@ function PostcardDetail({ ctx, postcard, onBack }: { ctx: TripContext; postcard:
                 chevron
                 testID="postcard-action-print"
               />
-              <Divider inset={54} />
-              <ListRow
-                title={t('postcards.detail.photos')}
-                subtitle={t('postcards.detail.photosHint')}
-                left={<Icon name="images-outline" tone="secondary" />}
-                right={busy === 'photos' ? <ActivityIndicator size="small" color={colors.primary} /> : undefined}
-                onPress={() => void saveToPhotos()}
-                disabled={busy === 'photos'}
-                testID="postcard-action-photos"
-              />
+              {onSite ? null : (
+                <>
+                  <Divider inset={54} />
+                  <ListRow
+                    title={t('postcards.detail.photos')}
+                    subtitle={t('postcards.detail.photosHint')}
+                    left={<Icon name="images-outline" tone="secondary" />}
+                    right={busy === 'photos' ? <ActivityIndicator size="small" color={colors.primary} /> : undefined}
+                    onPress={() => void saveToPhotos()}
+                    disabled={busy === 'photos'}
+                    testID="postcard-action-photos"
+                  />
+                </>
+              )}
             </Card>
 
             <SectionHeader
@@ -453,7 +466,7 @@ function PostcardDetail({ ctx, postcard, onBack }: { ctx: TripContext; postcard:
             onClose={() => setPanel(null)}
             title={t('postcards.shareOut.title')}
             actions={[
-              { key: 'both', label: t('postcards.shareOut.both'), icon: 'albums-outline', onPress: () => void share('both') },
+              ...(onSite ? [] : [{ key: 'both', label: t('postcards.shareOut.both'), icon: 'albums-outline' as const, onPress: () => void share('both') }]),
               { key: 'front', label: t('postcards.shareOut.front'), icon: 'image-outline', onPress: () => void share('front') },
               { key: 'back', label: t('postcards.shareOut.back'), icon: 'mail-outline', onPress: () => void share('back') },
             ]}
