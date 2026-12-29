@@ -18,7 +18,7 @@ Ce que vous créez est **privé par défaut** : vous choisissez ce que vous part
 ## Le chiffrement
 
 Le contenu d'un voyage partagé est **chiffré sur votre téléphone avant de partir** : nom du voyage, destination,
-dates, logement, budget, dépenses, programme, listes, billets, envies, messages, photos et vidéos. Seuls les
+dates, logement, budget, dépenses, programme, listes, billets, envies, messages, photos, vidéos et avatars. Seuls les
 participants ont la clé : ni notre hébergeur, ni l'équipe BagaGang ne peuvent lire ce contenu.
 
 Restent lisibles par le serveur, car il en a besoin pour fonctionner : votre prénom et votre couleur, l'adresse
@@ -46,6 +46,7 @@ d'envoi, la devise et le type de déplacement du voyage, la taille des fichiers.
 | Appareils connectés à votre compte (type d'appareil, dates de connexion) | Vous prévenir d'un nouvel appareil et vous permettre de le déconnecter | Chez notre hébergeur ; visible de vous seul |
 | Photos et vidéos que vous ajoutez | Albums, chat, cartes postales, films souvenirs | Sur votre téléphone ; celles d'un voyage partagé aussi sur le serveur, lisibles des seules personnes qui voient l'album ou le message |
 | Numéro de téléphone (facultatif) | Appeler un participant ; être remboursé par Wero | Visible seulement des personnes qui partagent un voyage avec vous |
+| Avatar (facultatif : un personnage dessiné, réglé à la main, sans aucune photo) | Vous reconnaître d'un coup d'œil dans le groupe | Sur votre téléphone. Si vous partagez un voyage : chiffré avant de partir, visible des seules personnes qui partagent un voyage avec vous, jamais de nous. Une couleur de peau, un foulard ou un fauteuil peuvent dire quelque chose de vous : rien ne vous oblige à vous ressembler, et vous le changez ou le retirez quand vous voulez |
 | Nom de famille (facultatif) | Vous reconnaître dans le groupe | Visible seulement des personnes qui partagent un voyage avec vous |
 | Adresse e-mail du compte (si vous en créez un) | Vous envoyer le code de connexion | Chez notre hébergeur ; jamais montrée aux autres, jamais utilisée pour de la publicité |
 | Message signalé (seulement si vous touchez « Signaler ») | Vérifier un message insultant, illégal ou abusif | Sur notre serveur : une copie du message signalé (texte, photo ou vidéo jointe), son auteur, le voyage, la raison choisie et qui a signalé. Lu par la seule équipe BagaGang, jamais par l'auteur du message. Gardé 12 mois au plus ; qui a signalé est effacé si son compte est supprimé |
@@ -168,4 +169,4 @@ partagé restent pour les autres participants (leurs comptes en dépendent), sou
 Accès, rectification, effacement, portabilité, opposition : écrivez à contact@bagagang.com. Réponse sous un
 mois. Vous pouvez aussi saisir la CNIL (cnil.fr).
 
-Dernière mise à jour : 26 décembre 2026
+Dernière mise à jour : 29 décembre 2026

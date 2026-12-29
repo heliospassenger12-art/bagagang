@@ -34,7 +34,7 @@ l'ouvrir** (un `cat` dans le terminal ne la charge pas). Une décision nouvelle 
 | `cartes-films.md` | Cartes postales et films souvenirs |
 | `envies-programme.md` | Envies, « Organiser », agenda, météo, budget du séjour, valises |
 | `argent-partenaires.md` | Dépenses, remboursements, partenaires et réservations, onglet Groupe |
-| `profil-aeroport-arrivee.md` | Fiche personnelle, aéroport et port, « Je suis arrivé », pastille de l'avatar |
+| `profil-aeroport-arrivee.md` | Fiche personnelle, « Mon avatar », aéroport et port, « Je suis arrivé », pastille de l'avatar |
 | `securite-synchro.md` | Base Supabase, synchro, chiffrement, session, fichiers en ligne, invitations |
 | `site-web.md` | Site installable, sans réseau, icônes |
 
@@ -42,6 +42,7 @@ Décisions à ne jamais défaire, même sans avoir ouvert la fiche :
 - Les cinq onglets du bas, les couleurs, Fredoka, le logo (le nom écrit, sur crème : jamais de valise à visage) et les pochettes (coins ronds, rien d'écrit au-dessus).
 - Ordre du fil : gang, billets, logement, envies, programme, valises. Aucune animation entre deux étapes ; une fête seulement à la fin.
 - Un aller simple est normal : ne jamais inventer ni réclamer un retour. Le bouton du globe ouvre directement la Terre en 3D.
+- Les avatars gardent les yeux et le sourire des personnages des pochettes : jamais de visage réaliste. Jamais obligatoires, jamais de photo demandée.
 - Explorer : une question et de grandes images, rien de plus ; « Ça vous tente ? » : la carte seule, 100 idées. Les activités se voient sans chercher.
 - Rien n'est inventé (prix, horaires, liens, numéros, lieux, matchs, positions). Fichiers GÉNÉRÉS : jamais modifiés à la main.
 - Personne ne doit se sentir surveillé : position et trajets éteints par défaut, montrés seulement par la personne elle-même.
@@ -102,7 +103,7 @@ par des composants simples (modèle : `src/features/itinerary/PointPickerSheet.t
 src/app/         Routes Expo Router. Fichiers FINS : ils importent un écran depuis src/features et l'exportent.
 src/features/    Un dossier par fonctionnalité (écrans, composants, hooks) : home, trip, checklists, expenses,
                  albums, share, chat, planning, tickets, onboarding, settings, itinerary, postcards, montage, discover, transport,
-                 offline, calls, memories, profile (fiche personnelle, « Mon profil »), airport (« Aller à l'aéroport »), arrival (« Je suis arrivé »), partners (mention « Partenaire », page de transparence), live (« En direct » : bus et trams d'une ville, et « Plan des lignes » en 3D), journey (« Qui est en route ? »), radar (avions et trains en direct, sur le globe), payments (Rembourser : PayPal, Wero), launch (animation d'ouverture BagaGang, couleurs de marque dans `src/ui/brand.ts`).
+                 offline, calls, memories, profile (fiche personnelle, « Mon profil »), avatar (« Mon avatar »), airport (« Aller à l'aéroport »), arrival (« Je suis arrivé »), partners (mention « Partenaire », page de transparence), live (« En direct » : bus et trams d'une ville, et « Plan des lignes » en 3D), journey (« Qui est en route ? »), radar (avions et trains en direct, sur le globe), payments (Rembourser : PayPal, Wero), launch (animation d'ouverture BagaGang, couleurs de marque dans `src/ui/brand.ts`).
 src/domain/      Logique métier PURE (aucun import React/Expo) + types. Tout y est testé (fichiers *.test.ts à côté).
 src/data/        Base locale : db.ts (tables + hooks de lecture), session.ts (identité, préférences), ids.ts.
 src/services/    Seul endroit qui ÉCRIT dans la base et qui parle aux API du téléphone (fichiers, médias,

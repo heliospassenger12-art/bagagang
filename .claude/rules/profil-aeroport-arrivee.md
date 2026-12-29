@@ -1,6 +1,10 @@
 ---
 paths:
   - "src/features/profile/**"
+  - "src/features/avatar/**"
+  - "src/domain/avatar/**"
+  - "src/ui/avatar*"
+  - "src/ui/Avatar*"
   - "src/features/account/**"
   - "src/features/airport/**"
   - "src/features/arrival/**"
@@ -15,7 +19,7 @@ paths:
   - "docs/aeroports/**"
 ---
 
-# Fiche personnelle, aéroport et port, « Je suis arrivé », pastille de l'avatar
+# Fiche personnelle, avatar, aéroport et port, « Je suis arrivé », pastille de l'avatar
 
 - Fiche personnelle (`src/domain/profile.ts`, `src/services/profile.ts`, `src/features/profile/`) : `User.lastName` et
   `User.email` suivent les règles de `User.phone` (`setUserLastName`, `setUserEmail`). La devise habituelle et les goûts
@@ -24,6 +28,22 @@ paths:
   voyage, tant que la personne n'a rien réglé, ses goûts de fiche comptent en privé (`withProfileThemes`, jamais dans
   l'accord du groupe) ; sa première retouche crée sa ligne `TripInterests` à partir de la fiche. Tests :
   `src/services/profile.test.ts`.
+
+- **« Mon avatar »** (demande du 29/12 : « tout de réglable », jamais obligatoire) : `src/domain/avatar/` (dessin et choix, pur), `src/features/avatar/`
+  (écran `/avatar`), montré en grand en haut de « Mon compte » et de « Mon profil » (`AvatarBanner`), à la place des initiales partout (`Avatar`), en pied dans
+  « Qui vient ? ». Pas de photo demandée. Facultatif : ni rappel, ni pastille rouge, ni étape.
+  - **Décision du propriétaire (29/12) : les yeux et le sourire sont ceux des personnages d'origine (les pochettes)** : petits ovales foncés ou arcs qui
+    rient, nez d'un seul trait, sourire simple, tête de la même taille que celle des voyageurs. JAMAIS de blanc de l'œil, d'iris clair, de gros cils, de
+    lèvres modelées ni de grosse tête : le premier essai était « flippant ». Trois tests de `avatar.test.ts` le gardent. Tout nouveau morceau reprend ce
+    dessin : à-plats, peu de traits, ombres chaudes, couleurs de `colors.ts`.
+  - Ce qui s'enregistre est une RECETTE (`User.avatar` : un court texte, une lettre par réglage, `options.ts`), jamais une image. Une fois en ligne, on
+    n'ajoute un choix qu'À LA FIN de sa liste ; on n'en retire, n'en renomme ni n'en déplace aucun (listes figées dans `avatar.test.ts`) : les avatars déjà
+    faits changeraient de tête. L'ordre d'affichage, lui, est libre (`shownChoices`).
+  - `null` = retiré par la personne, `undefined` = jamais fait. Une fiche venue d'une version plus ancienne n'efface pas l'avatar connu (`pickCard`).
+  - Il voyage CHIFFRÉ, dans la fiche que chacun remet à ses compagnons (`sealing.ts`), jamais en clair ni en colonne : une peau, un foulard ou un
+    fauteuil peuvent dire quelque chose de quelqu'un. Chaque choix est nommé avec respect, sans mot « normal » ni catégorie homme/femme.
+  - Les voyageurs de l'exemple ont le leur (`DEMO_AVATARS`). Vitesse : une vignette se dessine en 1 ms environ (`remember`) ; ne pas ajouter de traits
+    invisibles à petite taille (`forSize`).
 
 - « Aller à l'aéroport » / « Aller au port » (`src/domain/airportAccess.ts`, `src/data/airports.ts`, `src/services/airportAccess.ts`,
   `src/features/airport/`, carte sur la fiche d'un vol) : heure de départ conseillée, essence, péages, parking, taxi.

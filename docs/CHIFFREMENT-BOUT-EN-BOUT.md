@@ -22,7 +22,7 @@ participants ont la clé. L'hébergeur (Supabase) et la titulaire du projet ne v
 |---|---|
 | Voyage (nom, destination, dates, logement, budget), dépenses et montants, programme, listes, billets, envies, messages | Oui |
 | Photos, vidéos, billets, cartes postales (les fichiers) | Oui |
-| Nom de famille, téléphone, e-mail affiché, PayPal, fiche personnelle | Oui |
+| Nom de famille, téléphone, e-mail affiché, PayPal, avatar, fiche personnelle | Oui |
 | Prénom et couleur | Non |
 | Qui participe, qui a le droit de voir quoi, réactions et « lu », heures d'écriture | Non : la base en a besoin pour appliquer les droits |
 | Devise et type de déplacement du voyage, taille des fichiers | Non |
