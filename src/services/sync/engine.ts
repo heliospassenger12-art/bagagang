@@ -20,7 +20,7 @@ import { AppState, type AppStateStatus } from 'react-native';
 import { db, type Change } from '@/data/db';
 import { syncState } from '@/data/syncState';
 import { boxAddress } from '@/domain/keyBoxes';
-import { openCard, pickCard, PRIVATE_USER_COLUMNS, sealCard } from '@/domain/sealing';
+import { isBareCard, openCard, pickCard, sealCard } from '@/domain/sealing';
 import {
   MARK_TABLES,
   myReactions,
@@ -63,8 +63,8 @@ import { isShut, MissingKey, sealedRemote } from './sealedRemote';
 import { followTripKeys, rotateDueKeys } from './tripKeys';
 import { checkSealing, isTripSealed, noteCompanions, syncKeyring, vault } from './vault';
 
-/** Coordonnées privées d'une personne (champs de l'app ; voir `PRIVATE_USER_COLUMNS`). */
-const PRIVATE_USER_FIELDS = ['lastName', 'phone', 'email', 'paypalMe'] as const;
+/** Coordonnées privées et avatar d'une personne (champs de l'app ; voir `pickCard`). */
+const PRIVATE_USER_FIELDS = ['lastName', 'phone', 'email', 'paypalMe', 'avatar'] as const;
 
 const PAGE_SIZE = 500;
 const PUSH_DELAY_MS = 800;
@@ -434,7 +434,7 @@ function applyUser(raw: RemoteRow): void {
 function forgetContacts(userId: ID): void {
   const user = db.get('users', userId);
   if (!user) return;
-  const row: User = { ...user, lastName: null, phone: null, email: null, paypalMe: null };
+  const row: User = { ...user, lastName: null, phone: null, email: null, paypalMe: null, avatar: null };
   db.applyRemote({ table: 'users', op: 'upsert', id: userId, row, at: user.updatedAt }, { serverWins: true });
 }
 
@@ -669,7 +669,7 @@ async function sendCards(remote: Remote, me: ID): Promise<void> {
   const contacts = pickCard(toRemoteRow('users', user));
   // L'adresse de ma boîte : elle sert à me donner la prochaine clé quand quelqu'un quitte le voyage.
   const box = boxAddress(vault.selfKey() as Uint8Array);
-  const empty = PRIVATE_USER_COLUMNS.every((column) => !contacts[column]);
+  const empty = isBareCard(contacts);
   let sent = false;
   for (const tripId of syncState.get().onlineTripIds) {
     const key = vault.tripKey(tripId);

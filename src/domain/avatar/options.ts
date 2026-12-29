@@ -119,8 +119,8 @@ export function readAvatar(recipe: unknown): AvatarLook | null {
   ) as unknown as AvatarLook;
 }
 
-/** Remet une recette reçue en ordre (`null` si elle n'en est pas une). */
-export const cleanAvatar = (recipe: unknown): string | null => {
-  const look = readAvatar(recipe);
-  return look ? writeAvatar(look) : null;
-};
+/**
+ * Recette reçue d'un autre téléphone : gardée telle quelle si elle en est une (des signes et rien d'autre), sinon `null`.
+ * Un réglage que cette version ne connaît pas encore y reste : le téléphone plus récent le retrouvera.
+ */
+export const cleanAvatar = (recipe: unknown): string | null => (readAvatar(recipe) ? (recipe as string) : null);

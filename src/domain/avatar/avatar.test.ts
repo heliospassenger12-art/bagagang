@@ -127,7 +127,8 @@ describe('recette d’un avatar', () => {
     expect(readAvatar('11')?.skin).toBe('s1');
     expect(readAvatar('11')?.backdrop).toBe('mine');
     // Une application plus récente chez un ami : les réglages en trop sont ignorés.
-    expect(cleanAvatar(`${writeAvatar(PLAIN_LOOK)}77`)).toBe(writeAvatar(PLAIN_LOOK));
+    // … et la recette n'est pas raccourcie : le téléphone plus récent y retrouvera ses réglages.
+    expect(cleanAvatar(`${writeAvatar(PLAIN_LOOK)}77`)).toBe(`${writeAvatar(PLAIN_LOOK)}77`);
   });
 
   test.each([null, undefined, 12, {}, '', '1', '2000', '1<svg>', '1 0', 'x'.repeat(40), `1${'0'.repeat(400)}`, 'javascript:alert(1)'])('%p n’est pas une recette', (value) => {

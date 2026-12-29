@@ -91,6 +91,8 @@ create table users (
   last_name    text check (last_name is null or length(btrim(last_name)) between 1 and 40),
   -- E-mail en minuscules, pas encore vérifié (il servira à se connecter avec les comptes).
   email        text check (email is null or (length(email) <= 254 and email = lower(email) and email ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]{2,}$')),
+  -- L'avatar dessiné par la personne (`User.avatar` dans l'app) n'a volontairement PAS de colonne : il peut dire quelque
+  -- chose d'elle. Il ne voyage que chiffré, dans sa carte (`trip_cards.sealed`) et dans sa propre copie (`users.sealed`).
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now()
 );

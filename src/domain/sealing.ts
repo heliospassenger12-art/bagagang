@@ -18,6 +18,7 @@ import { xchacha20poly1305 } from '@noble/ciphers/chacha.js';
 import { hkdf } from '@noble/hashes/hkdf.js';
 import { sha256 } from '@noble/hashes/sha2.js';
 
+import { cleanAvatar } from './avatar/options';
 import { base64ToBytes, bytesToBase64, utf8Decode, utf8Encode } from './bytes';
 import { checkedSecret } from './sealedShape';
 
@@ -359,8 +360,33 @@ function mapGuests(guests: unknown, change: (id: string, name: string) => string
 export const PRIVATE_USER_COLUMNS = ['last_name', 'phone', 'email', 'paypal_me'] as const;
 const CARD_COLUMNS = ['name', 'color', ...PRIVATE_USER_COLUMNS] as const;
 
+/**
+ * L'avatar (couleur de peau, foulard, fauteuil…) peut dire quelque chose de la personne : il n'existe QUE dans sa carte
+ * chiffrée. La table `users` n'a pas cette colonne : la lui envoyer ferait refuser toute la fiche.
+ */
+export function withoutAvatar(user: Row): Row {
+  const { avatar: _avatar, ...rest } = user;
+  return rest;
+}
+
+/** Ma carte, prête à être chiffrée. */
 export function pickCard(user: Row): Row {
-  return Object.fromEntries(CARD_COLUMNS.map((column) => [column, user[column] ?? null]));
+  return { ...Object.fromEntries(CARD_COLUMNS.map((column) => [column, user[column] ?? null])), avatar: cleanAvatar(user.avatar) };
+}
+
+/** Une carte sans rien à dire de plus que le prénom et la couleur. */
+export function isBareCard(card: Row): boolean {
+  return PRIVATE_USER_COLUMNS.every((column) => !card[column]) && !card.avatar;
+}
+
+/** Avatar d'une carte relue. Écrite par une version d'avant les avatars, elle n'en parle pas : celui que l'on connaît reste. */
+function avatarOf(card: Row): Row {
+  return 'avatar' in card ? { avatar: cleanAvatar(card.avatar) } : {};
+}
+
+/** Ma propre carte, relue sur un autre de mes appareils. */
+export function readOwnCard(card: Row): Row {
+  return { ...withoutAvatar(pickCard(card)), ...avatarOf(card) };
 }
 
 export function withoutPrivateColumns(user: Row): Row {
@@ -381,5 +407,5 @@ export function openCardBox(sealed: unknown, tripId: string, userId: string, key
 export function openCard(sealed: unknown, tripId: string, userId: string, key: Uint8Array): Row | null {
   const card = openJson(sealed, key, sealContext('trip_cards', userId, tripId));
   if (!card || typeof card.name !== 'string' || card.name === '') return null;
-  return Object.fromEntries(CARD_COLUMNS.map((column) => [column, typeof card[column] === 'string' ? card[column] : null]));
+  return { ...Object.fromEntries(CARD_COLUMNS.map((column) => [column, typeof card[column] === 'string' ? card[column] : null])), ...avatarOf(card) };
 }

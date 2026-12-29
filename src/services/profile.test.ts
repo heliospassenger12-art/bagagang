@@ -4,13 +4,14 @@
  */
 import { db } from '@/data/db';
 import { session } from '@/data/session';
+import { PLAIN_LOOK, writeAvatar } from '@/domain/avatar/options';
 import { makeTrip } from '@/domain/testing';
 import type { ID, User } from '@/domain/types';
 
 import { setMyInterestsShare, toggleMyTheme } from './discover';
 import { ServiceError } from './errors';
 import { saveMyProfile, setFavoriteThemes, setHomeCurrency, toggleFavoriteTheme } from './profile';
-import { setUserEmail, setUserLastName } from './users';
+import { setUserAvatar, setUserEmail, setUserLastName } from './users';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -104,6 +105,21 @@ describe('nom de famille et e-mail : mêmes droits que le numéro', () => {
     await setUserEmail('me', 'c@exemple.fr', 'me');
     await expectError(setUserEmail('me', 'pas une adresse', 'me'), 'invalid');
     expect(db.get('users', 'me')?.email).toBe('c@exemple.fr');
+  });
+});
+
+describe('avatar : mêmes droits que le numéro', () => {
+  const recipe = writeAvatar({ ...PLAIN_LOOK, hair: 'afro' });
+
+  it('chacun dessine le sien, et peut le retirer', async () => {
+    expect((await setUserAvatar('me', recipe, 'me')).avatar).toBe(recipe);
+    expect((await setUserAvatar('me', null, 'me')).avatar).toBeNull();
+    expect((await setUserAvatar('lea', recipe, 'me')).avatar).toBe(recipe);
+  });
+  it('jamais celui d’un autre, et rien d’autre qu’une recette', async () => {
+    await expectError(setUserAvatar('ami', recipe, 'me'), 'forbidden');
+    await expectError(setUserAvatar('me', 'https://exemple.fr/moi.png', 'me'), 'invalid');
+    expect(db.get('users', 'me')?.avatar).toBeUndefined();
   });
 });
 

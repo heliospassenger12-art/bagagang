@@ -17,10 +17,12 @@ import {
   openJson,
   openRow,
   pickCard,
+  readOwnCard,
   PRIVATE_USER_COLUMNS,
   sealContext,
   sealJson,
   sealRow,
+  withoutAvatar,
   withoutPrivateColumns,
   type RandomBytes,
 } from '@/domain/sealing';
@@ -117,11 +119,11 @@ export function sealedRemote(base: Remote, vault: Vault): Remote {
   }
 
   function openMyself(row: RemoteRow, me: ID): RemoteRow {
-    const { sealed, ...rest } = row;
+    const { sealed, ...rest } = withoutAvatar(row);
     const key = vault.selfKey();
     if (!vault.active()) return rest;
     const card = key && !vault.locked() ? openJson(sealed, key, selfContext(me)) : null;
-    if (card) return { ...rest, ...pickCard(card) };
+    if (card) return { ...rest, ...readOwnCard(card) };
     // Illisible, ou en clair (n'importe qui sur le serveur a pu l'écrire, y compris un faux PayPal) : les colonnes sont ABSENTES (et non vides), le téléphone garde les siennes.
     const known: RemoteRow = { ...rest };
     PRIVATE_USER_COLUMNS.forEach((column) => delete known[column]);
@@ -143,10 +145,10 @@ export function sealedRemote(base: Remote, vault: Vault): Remote {
     return rows.map((row) => {
       const id = row.id as ID;
       if (id === me) return openMyself(row, id);
-      const rest = withoutSealed(row);
+      const rest = withoutAvatar(withoutSealed(row));
       const card = cards.get(id);
       if (card) return { ...rest, ...card };
-      return vault.isSealedCompanion(id) ? withoutPrivateColumns(rest) : rest;
+      return vault.isSealedCompanion(id) ? { ...withoutPrivateColumns(rest), avatar: null } : rest;
     });
   }
 
@@ -158,7 +160,7 @@ export function sealedRemote(base: Remote, vault: Vault): Remote {
   function sealUser(row: RemoteRow): RemoteRow {
     const key = vault.selfReady() ? vault.selfKey() : null;
     const clear = key ? vault.clearContacts() : 'keep';
-    const out: RemoteRow = clear === 'erase' ? withoutPrivateColumns(row) : { ...row };
+    const out: RemoteRow = withoutAvatar(clear === 'erase' ? withoutPrivateColumns(row) : row);
     // `keep`, ou trousseau pas encore ouvert sur cet appareil : on ne touche pas aux coordonnées déjà en ligne.
     if (clear === 'keep') PRIVATE_USER_COLUMNS.forEach((column) => delete out[column]);
     return key ? { ...out, sealed: sealJson(pickCard(row), key, selfContext(row.id as ID), vault.random) } : out;
@@ -191,7 +193,7 @@ export function sealedRemote(base: Remote, vault: Vault): Remote {
   return {
     ...base,
     async save(table, row) {
-      if (table === 'users') return base.save(table, vault.active() ? sealUser(row) : row);
+      if (table === 'users') return base.save(table, vault.active() ? sealUser(row) : withoutAvatar(row));
       if (table === 'profiles') {
         if (!vault.active()) return base.save(table, row);
         const key = vault.selfReady() ? vault.selfKey() : null;

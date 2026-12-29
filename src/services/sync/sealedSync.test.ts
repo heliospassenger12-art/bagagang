@@ -5,6 +5,7 @@
 import { db, useDbStore, type TableState } from '@/data/db';
 import { session, type SessionState } from '@/data/session';
 import { syncState, type SyncState } from '@/data/syncState';
+import { PLAIN_LOOK, writeAvatar } from '@/domain/avatar/options';
 import { keyFromText, openCard, openKeyring, sealContext, sealJson } from '@/domain/sealing';
 import { fromRemoteRow, type RemoteRow } from '@/domain/sync';
 import { makeExpense, makeMessage, makeTrip } from '@/domain/testing';
@@ -272,6 +273,20 @@ describe('un serveur malhonnête', () => {
     expect(db.get('users', ALICE)?.paypalMe ?? null).toBeNull();
   });
 
+  it('un avatar glissé en clair par le serveur n’entre pas', async () => {
+    const link = await aliceShares();
+    const alice = snapshot();
+    await newPhone(BRUNO, 'Bruno');
+    await joinTripWithCode(link, BRUNO);
+    await settle();
+    change('users', ALICE, { avatar: writeAvatar(PLAIN_LOOK) });
+    await settle();
+    expect(db.get('users', ALICE)?.avatar ?? null).toBeNull();
+    await use(alice);
+    await settle();
+    expect(db.get('users', ALICE)?.avatar ?? null).toBeNull();
+  });
+
   it('ne peut pas non plus changer MES coordonnées', async () => {
     await aliceShares();
     change('users', ALICE, { paypal_me: 'pirate', sealed: null });
@@ -306,6 +321,37 @@ describe('coordonnées', () => {
     await settle();
     expect(db.get('users', ALICE)?.phone).toBe('+33633333333');
     expect(wholeServer()).not.toContain('+336');
+  });
+
+  it('l’avatar arrive chez les autres et sur mon autre téléphone ; le serveur ne le voit jamais', async () => {
+    const link = await aliceShares();
+    // Une recette assez particulière pour ne pas sortir par hasard dans un texte chiffré.
+    const avatar = writeAvatar({ ...PLAIN_LOOK, hair: 'afro', top: 'hoodie', hat: 'cap', glasses: 'round' });
+    db.update('users', ALICE, { avatar });
+    await settle();
+    expect(syncState.get().status).toBe('idle');
+    const alice = snapshot();
+    await newPhone(BRUNO, 'Bruno');
+    await joinTripWithCode(link, BRUNO);
+    await settle();
+    const bruno = snapshot();
+    expect(db.get('users', ALICE)?.avatar).toBe(avatar);
+    expect(wholeServer()).not.toContain(avatar);
+    expect(wholeServer()).not.toContain('avatar');
+
+    // Mon autre téléphone le retrouve avec le code de secours.
+    await newPhone(ALICE, 'Alice');
+    expect(db.get('users', ALICE)?.avatar ?? null).toBeNull();
+    await enterRecoveryCode(alice.sync.recoveryCode as string);
+    await settle();
+    expect(db.get('users', ALICE)?.avatar).toBe(avatar);
+
+    // Retiré : les autres retrouvent les initiales.
+    db.update('users', ALICE, { avatar: null });
+    await settle();
+    await use(bruno);
+    await settle();
+    expect(db.get('users', ALICE)?.avatar).toBeNull();
   });
 });
 

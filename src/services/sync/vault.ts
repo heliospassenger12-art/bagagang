@@ -171,7 +171,7 @@ function lockKeyring(me: ID): void {
   syncState.set({
     keyringLocked: true,
     contactsWhenLocked: known
-      ? { lastName: user.lastName ?? null, phone: user.phone ?? null, email: user.email ?? null, paypalMe: user.paypalMe ?? null }
+      ? { lastName: user.lastName ?? null, phone: user.phone ?? null, email: user.email ?? null, paypalMe: user.paypalMe ?? null, avatar: user.avatar ?? null }
       : null,
   });
 }

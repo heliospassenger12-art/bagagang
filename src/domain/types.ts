@@ -79,6 +79,11 @@ export interface User extends BaseEntity {
    * elle servira à se connecter quand les comptes arriveront.
    */
   email?: string | null;
+  /**
+   * Avatar dessiné par la personne (facultatif) : sa « recette » (`src/domain/avatar/`), jamais une image. Mêmes règles que
+   * le numéro. En ligne, il n'existe que chiffré, dans sa carte (`trip_cards`) : la table `users` n'a pas cette colonne.
+   */
+  avatar?: string | null;
 }
 
 /**

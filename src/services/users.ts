@@ -14,6 +14,7 @@ import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
 import { flushStorage, renewStorageKeys } from '@/data/storage';
+import { cleanAvatar } from '@/domain/avatar/options';
 import { checkPaypalMe } from '@/domain/payments';
 import { checkPhone } from '@/domain/phone';
 import { checkEmail, cleanLastName } from '@/domain/profile';
@@ -175,6 +176,16 @@ export async function setUserEmail(userId: ID, input: string | null, actorId: ID
     next = check.email;
   }
   const updated = db.update('users', userId, { email: next });
+  if (!updated) throw new ServiceError('not-found', `users/${userId}`);
+  return updated;
+}
+
+/** Enregistre l'avatar (sa recette, voir `src/domain/avatar/`) ou le retire avec `null`. Mêmes droits que le numéro. */
+export async function setUserAvatar(userId: ID, recipe: string | null, actorId: ID): Promise<User> {
+  requireContactEditor(userId, actorId);
+  const next = recipe === null ? null : cleanAvatar(recipe);
+  if (recipe !== null && next === null) throw new ServiceError('invalid', 'avatar');
+  const updated = db.update('users', userId, { avatar: next });
   if (!updated) throw new ServiceError('not-found', `users/${userId}`);
   return updated;
 }

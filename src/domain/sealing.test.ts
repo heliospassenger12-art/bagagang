@@ -2,11 +2,13 @@ import { randomBytes } from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 
+import { PLAIN_LOOK, writeAvatar } from './avatar/options';
 import {
   CLEAR_COLUMNS,
   drawBytes,
   fileKey,
   formatRecoveryCode,
+  isBareCard,
   keyFromText,
   keyToText,
   NEUTRAL_VALUES,
@@ -18,11 +20,13 @@ import {
   openText,
   parseRecoveryCode,
   pickCard,
+  readOwnCard,
   sealCard,
   sealKeyring,
   sealRow,
   sealText,
   unsealedWritable,
+  withoutAvatar,
 } from './sealing';
 
 const random = (count: number) => new Uint8Array(randomBytes(count));
@@ -172,9 +176,38 @@ it('carte d’une personne : liée à la personne et au voyage, que du texte', (
   const card = pickCard({ name: 'Alice', color: '#F2603F', phone: '+33600000000', email: null, is_simulated: false });
   const sealed = sealCard({ ...card, admin: true, last_name: 12 }, TRIP, ALICE, KEY, random);
   expect(openCard(sealed, TRIP, ALICE, KEY)).toEqual({
-    name: 'Alice', color: '#F2603F', phone: '+33600000000', email: null, last_name: null, paypal_me: null,
+    name: 'Alice', color: '#F2603F', phone: '+33600000000', email: null, last_name: null, paypal_me: null, avatar: null,
   });
   expect(openCard(sealed, TRIP, TRIP, KEY)).toBeNull();
+});
+
+describe('avatar : dans la carte chiffrée, et nulle part ailleurs', () => {
+  const recipe = writeAvatar(PLAIN_LOOK);
+  const open = (card: Record<string, unknown>) => openCard(sealCard({ name: 'Alice', ...card }, TRIP, ALICE, KEY, random), TRIP, ALICE, KEY);
+
+  it('se relit dans la carte ; autre chose qu’une recette devient « pas d’avatar »', () => {
+    expect(open(pickCard({ name: 'Alice', avatar: recipe }))?.avatar).toBe(recipe);
+    expect(open({ avatar: '<svg onload=alert(1)>' })?.avatar).toBeNull();
+    expect(open({ avatar: 'https://exemple.fr/photo.png' })?.avatar).toBeNull();
+    expect(open({ avatar: { toString: 1 } })?.avatar).toBeNull();
+  });
+
+  it('une carte écrite avant les avatars n’en dit rien : celui que l’on connaît reste', () => {
+    expect(open({ phone: '+33600000000' })).not.toHaveProperty('avatar');
+    expect(readOwnCard({ name: 'Alice', phone: '+33600000000' })).not.toHaveProperty('avatar');
+    expect(readOwnCard({ name: 'Alice', avatar: null })).toMatchObject({ avatar: null });
+  });
+
+  it('un avatar seul suffit à remplir une carte', () => {
+    expect(isBareCard(pickCard({ name: 'Alice', color: '#F2603F' }))).toBe(true);
+    expect(isBareCard(pickCard({ name: 'Alice', avatar: recipe }))).toBe(false);
+  });
+
+  it('la table « users » n’a pas de colonne pour lui', () => {
+    const sql = fs.readFileSync(path.join(__dirname, '../../supabase/schema.sql'), 'utf8');
+    expect(/create table (?:if not exists )?users \(\n([\s\S]*?)\n\);/.exec(sql)?.[1]).not.toMatch(/^ *avatar /m);
+    expect(withoutAvatar({ name: 'Alice', avatar: recipe })).toEqual({ name: 'Alice' });
+  });
 });
 
 describe('accord avec la base (supabase/schema.sql)', () => {
