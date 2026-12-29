@@ -50,6 +50,11 @@ async function drawElement(ctx: CanvasRenderingContext2D, element: BookElement, 
       ctx.fill(new Path2D(raysPath(w)));
       break;
     }
+    case 'code':
+      ctx.scale(w / element.cells, h / element.cells);
+      ctx.fillStyle = element.color;
+      ctx.fill(new Path2D(element.path));
+      break;
     case 'text': {
       ctx.font = `700 ${element.size}px ${brand.fontFamily}, sans-serif`;
       ctx.fillStyle = element.color;

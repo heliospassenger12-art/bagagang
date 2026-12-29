@@ -1,4 +1,5 @@
 import { imagePdf } from './pdfWriter';
+import { qrDrawing } from './qrDrawing';
 import { makeAlbum, makeEvent, makeTrip } from './testing';
 import { BOOK_MAX_PHOTOS, BOOK_PAGE, bookAlbums, bookFileName, bookSelection, buildTripBook, placePhotos, splitPages, type BookLabels, type BookPage } from './tripBook';
 import { tripBookHtml } from './tripBookHtml';
@@ -15,10 +16,10 @@ const mine = makeAlbum({ id: 'a-moi', ownerId: 'me', visibility: 'private' });
 const secret = makeAlbum({ id: 'a-lea', ownerId: 'lea', visibility: 'private' });
 const albums = [group, mine, secret];
 const all = new Set(albums.map((album) => album.id));
-const labels: BookLabels = { gang: 'Le gang', day: (n) => `Jour ${n}`, others: 'Et aussi', days: (n) => `${n} jours`, photos: (n) => `${n} photos`, end: 'Fin', brand: 'BagaGang' };
+const labels: BookLabels = { gang: 'Le gang', day: (n) => `Jour ${n}`, others: 'Et aussi', days: (n) => `${n} jours`, photos: (n) => `${n} photos`, end: 'Fin', brand: 'BagaGang', own: 'Le vôtre' };
 const words = (pages: BookPage[]) => pages.flatMap((page) => page.elements).flatMap((element) => (element.kind === 'text' ? [element.text] : []));
 const book = (photos: MediaItem[], overrides: Partial<Parameters<typeof buildTripBook>[0]> = {}) =>
-  buildTripBook({ trip, viewerId: 'me', names: ['Moi', 'Léa'], events: [], photos, labels, ...overrides });
+  buildTripBook({ trip, viewerId: 'me', names: ['Moi', 'Léa'], events: [], photos, site: 'https://exemple.test/app', labels, ...overrides });
 
 describe('ce qui entre dans le livre', () => {
   const media = [photo('p1'), photo('p2', { albumId: 'a-moi' }), photo('p3', { albumId: 'a-lea', authorId: 'lea' }), photo('p4', { authorId: 'lea' }), photo('film', { kind: 'video' })];
@@ -75,6 +76,14 @@ describe('les pages', () => {
     expect(said).toContain('Dès le');
     expect(said).not.toMatch(/\d+ jours/);
     expect(said).not.toContain('15 mai');
+  });
+
+  it('met au dos un code vers l’accueil du site, jamais vers le voyage', () => {
+    const codes = (pages: BookPage[]) => pages.flatMap((page) => page.elements).flatMap((element) => (element.kind === 'code' ? [element.path] : []));
+    expect(codes(book([photo('a')]))).toEqual([qrDrawing('https://exemple.test/app').path]);
+    const without = book([photo('a')], { site: null });
+    expect(codes(without)).toEqual([]);
+    expect(words(without)).not.toContain('Le vôtre');
   });
 
   it('ne fait pas de livre sans photo, ni de page « gang » en solo', () => {

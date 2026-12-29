@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { memo } from 'react';
 import { Image as RNImage, Text as RNText, View, type ImageSourcePropType, type ViewStyle } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
 import { BOOK_COLORS, BOOK_PAGE, type BookElement, type BookPage } from '@/domain/tripBook';
 import type { ID } from '@/domain/types';
@@ -42,6 +43,14 @@ function Element({ element, scale, photos, cover }: { element: BookElement; scal
       return (
         <View style={place}>
           <Rays size={element.w * scale} color={element.color} strength={element.strength} />
+        </View>
+      );
+    case 'code':
+      return (
+        <View style={place}>
+          <Svg width="100%" height="100%" viewBox={`0 0 ${element.cells} ${element.cells}`}>
+            <Path d={element.path} fill={element.color} />
+          </Svg>
         </View>
       );
     case 'text':

@@ -10,6 +10,7 @@ export const book = {
   photos: { one: '{count} photo', other: '{count} photos' },
   end: 'À la prochaine aventure !',
   brand: 'Fait avec BagaGang',
+  own: 'Organisez le\u00a0vôtre',
   // --- L'écran
   page: '{page} / {total}',
   pageA11y: 'Page {page} sur {total}',

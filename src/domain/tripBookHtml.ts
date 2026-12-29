@@ -27,6 +27,8 @@ function elementHtml(element: BookElement, index: number, pictures: BookPictures
         `<svg style="${at}" viewBox="0 0 ${element.w} ${element.h}"><defs><radialGradient id="r${index}"><stop offset="0" stop-color="${element.color}" stop-opacity="${element.strength}"/>` +
         `<stop offset="1" stop-color="${element.color}" stop-opacity="0"/></radialGradient></defs><path d="${raysPath(element.w)}" fill="url(#r${index})"/></svg>`
       );
+    case 'code':
+      return `<svg style="${at}" viewBox="0 0 ${element.cells} ${element.cells}"><path d="${element.path}" fill="${element.color}"/></svg>`;
     case 'text':
       return `<p style="${at};font-size:${vw(element.size)};color:${element.color};text-align:${element.align};-webkit-line-clamp:${element.lines}">${escapeHtml(element.text)}</p>`;
     default: {

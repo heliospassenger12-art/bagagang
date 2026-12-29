@@ -11,6 +11,7 @@ import { TripUnavailable } from '@/features/trip';
 import { tripCover } from '@/features/trip/tripCover';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
+import { publicSite } from '@/services/publicSite';
 import { downloadRecap } from '@/services/recapImage';
 import { shareFile } from '@/services/share';
 import { dropTripBook, makeTripBook } from '@/services/tripBookPdf';
@@ -27,6 +28,7 @@ const LABELS: BookLabels = {
   photos: (count) => tn('book.photos', count),
   end: t('book.end'),
   brand: t('book.brand'),
+  own: t('book.own'),
 };
 
 /**
@@ -69,7 +71,7 @@ function BookContent({ ctx }: { ctx: TripContext }) {
   );
   const { here, uris, missing, ready } = useBookPhotos(selection.photos);
   const pages = useMemo(
-    () => (ready ? buildTripBook({ trip, viewerId: me.id, names: members.map((user) => user.name), events, photos: here, labels: LABELS }) : []),
+    () => (ready ? buildTripBook({ trip, viewerId: me.id, names: members.map((user) => user.name), events, photos: here, site: publicSite(), labels: LABELS }) : []),
     [ready, trip, me.id, members, events, here],
   );
 

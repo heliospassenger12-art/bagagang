@@ -4,7 +4,8 @@
  * Le livre SORT de l'app. Il n'y entre donc que :
  * - les photos que `canBroadcastMedia` autorise, et celles d'un AUTRE seulement après confirmation de son accord ;
  * - les prénoms, les dates, et les titres des étapes vues par TOUT le groupe.
- * Jamais d'adresse, d'heure, de référence, de note, de montant ni de point GPS.
+ * Jamais d'adresse, d'heure, de référence, de note, de montant ni de point GPS. Le code au dos mène à l'accueil du site,
+ * jamais au voyage.
  *
  * Une page est une liste d'éléments posés à une place exacte : l'aperçu, le site (`<canvas>`) et le téléphone (HTML)
  * dessinent la même (`src/features/book/BookPageView.tsx`, `src/services/tripBookPdf*`).
@@ -13,6 +14,7 @@ import { diffDays, formatDayLong, tripDurationDays, zonedDayOf } from './dates';
 import { formatTripDates } from './oneWay';
 import { canBroadcastMedia, canView } from './permissions';
 import { PICTURE_STICKERS, type PictureStickerId } from './postcardPictures';
+import { qrDrawing } from './qrDrawing';
 import { routeLabel } from './roadTrip';
 import type { Album, ID, ISODate, MediaItem, PlanEvent, Trip } from './types';
 
@@ -54,6 +56,8 @@ export type BookElement =
   | ({ kind: 'cover' } & Box)
   | ({ kind: 'sticker'; sticker: PictureStickerId } & Box)
   | ({ kind: 'rays'; color: string; strength: number } & Box)
+  /** Un code QR : `path` se dessine dans un carré de `cells` de côté. */
+  | ({ kind: 'code'; path: string; cells: number; color: string } & Box)
   | ({ kind: 'text'; text: string; size: number; color: string; align: 'left' | 'center'; lines: number } & Box);
 
 export interface BookPage {
@@ -159,6 +163,8 @@ export interface BookLabels {
   photos: (count: number) => string;
   end: string;
   brand: string;
+  /** « Organisez le vôtre », à côté du code. */
+  own: string;
 }
 
 export interface BookInput {
@@ -168,6 +174,8 @@ export interface BookInput {
   names: readonly string[];
   events: readonly PlanEvent[];
   photos: readonly BookPhoto[];
+  /** Accueil du site, pour le code au dos. `null` : pas de code. */
+  site: string | null;
   labels: BookLabels;
 }
 
@@ -366,16 +374,31 @@ function gangPage({ trip, names, photos, labels }: BookInput): BookPage | null {
   return { background: BOOK_COLORS.cream, elements };
 }
 
-function endPage({ trip, labels }: BookInput): BookPage {
+/** Le petit carton du dos : un code vers l'accueil du site, pour qui veut organiser son propre voyage. */
+function ownCard(site: string, labels: BookLabels): BookElement[] {
+  const card = { x: 132, y: 678, w: 331, h: 116 };
+  const beside = { x: card.x + 124, w: card.w - 140 };
+  return [
+    { kind: 'rect', ...card, x: card.x + 3, y: card.y + 6, color: BOOK_COLORS.night, opacity: 0.14, radius: 24 },
+    { kind: 'rect', ...card, color: BOOK_COLORS.paper, radius: 24 },
+    { kind: 'code', ...qrDrawing(site), x: card.x + 18, y: card.y + 14, w: 88, h: 88, color: BOOK_COLORS.night },
+    text(labels.own, { ...beside, y: card.y + 20 }, { size: fitSize(labels.own, beside.w, 2, 23, 14), color: BOOK_COLORS.lagon.fill, lines: 2 }),
+    text(labels.brand, { ...beside, y: card.y + 80 }, { size: 13, color: BOOK_COLORS.night }),
+  ];
+}
+
+function endPage({ trip, labels, site }: BookInput): BookPage {
   const { fill, ink } = BOOK_COLORS.soleil;
+  // Le carton prend le bas de la page : le reste remonte un peu.
+  const up = site ? 60 : 0;
   return {
     background: fill,
     elements: [
-      { kind: 'rays', x: -160, y: -60, w: 915, h: 915, color: '#FFFFFF', strength: 0.7 },
-      sticker('selfie', 118, 180, 360, -3),
-      text(labels.end, { x: MARGIN, y: 510, w: 515 }, { size: fitSize(labels.end, 515, 2, 52, 28), color: ink, align: 'center', lines: 2 }),
-      text(trip.name, { x: MARGIN, y: 650, w: 515 }, { size: fitSize(trip.name, 515, 1, 22, 12), color: ink, align: 'center' }),
-      text(labels.brand, { x: MARGIN, y: BOOK_PAGE.height - 46, w: 515 }, { size: 14, color: ink, align: 'center' }),
+      { kind: 'rays', x: -160, y: -60 - up, w: 915, h: 915, color: '#FFFFFF', strength: 0.7 },
+      sticker('selfie', 118, 180 - up, 360, -3),
+      text(labels.end, { x: MARGIN, y: 510 - up, w: 515 }, { size: fitSize(labels.end, 515, 2, 52, 28), color: ink, align: 'center', lines: 2 }),
+      text(trip.name, { x: MARGIN, y: 650 - up, w: 515 }, { size: fitSize(trip.name, 515, 1, 22, 12), color: ink, align: 'center' }),
+      ...(site ? ownCard(site, labels) : [text(labels.brand, { x: MARGIN, y: BOOK_PAGE.height - 46, w: 515 }, { size: 14, color: ink, align: 'center' })]),
     ],
   };
 }
