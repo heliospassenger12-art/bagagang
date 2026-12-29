@@ -227,6 +227,12 @@ describe('décor', () => {
   test('le fond uni prend la couleur de la personne', () => {
     expect(backdropShapes(PLAIN_LOOK, '#7A5BD6')[0]?.fill).toBe('#7A5BD6');
   });
+
+  test.each(["#F00'/><script>alert(1)</script>", 'url(https://exemple.fr)', '', null])('une fausse couleur (%s) n’entre jamais dans le dessin', (color) => {
+    for (const backdrop of ['mine', 'rays'] as const) {
+      for (const { fill } of backdropShapes({ backdrop }, color as string)) expect(fill).toMatch(/^#[0-9A-Fa-f]{6}$/);
+    }
+  });
 });
 
 describe('au hasard', () => {

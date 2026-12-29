@@ -287,6 +287,28 @@ describe('un serveur malhonnête', () => {
     expect(db.get('users', ALICE)?.avatar ?? null).toBeNull();
   });
 
+  it('un participant ne peut pas glisser de balise par la couleur de sa propre carte', async () => {
+    const link = await aliceShares();
+    const alice = snapshot();
+    await newPhone(BRUNO, 'Bruno');
+    await joinTripWithCode(link, BRUNO);
+    await settle();
+    const key = keyFromText(syncState.get().tripKeys[TRIP]) as Uint8Array;
+    const good = server.tables.users.get(BRUNO)?.color;
+    const avatar = writeAvatar(PLAIN_LOOK);
+    let day = 1;
+    for (const color of ["#F00'/><image href='https://exemple.fr/x'/>", null, 7]) {
+      const at = `2031-02-0${day++}T00:00:00.000Z`;
+      const sealed = sealJson({ name: 'Bruno', color, avatar }, key, sealContext('trip_cards', BRUNO, TRIP), secureRandom);
+      server.cards.set(`${TRIP}/${BRUNO}`, { trip_id: TRIP, user_id: BRUNO, sealed, updated_at: at });
+      server.tables.users.set(BRUNO, { ...(server.tables.users.get(BRUNO) as RemoteRow), updated_at: at, synced_at: at });
+      await use(alice);
+      await settle();
+      // L'avatar prouve que la carte a bien été lue ; la couleur, elle, reste celle que la base a vérifiée.
+      expect(db.get('users', BRUNO)).toMatchObject({ avatar, color: good });
+    }
+  });
+
   it('ne peut pas non plus changer MES coordonnées', async () => {
     await aliceShares();
     change('users', ALICE, { paypal_me: 'pirate', sealed: null });

@@ -20,7 +20,7 @@ import { sha256 } from '@noble/hashes/sha2.js';
 
 import { cleanAvatar } from './avatar/options';
 import { base64ToBytes, bytesToBase64, utf8Decode, utf8Encode } from './bytes';
-import { checkedSecret } from './sealedShape';
+import { checkedCard, checkedSecret } from './sealedShape';
 
 type Row = Record<string, unknown>;
 export type RandomBytes = (count: number) => Uint8Array;
@@ -384,10 +384,13 @@ function avatarOf(card: Row): Row {
   return 'avatar' in card ? { avatar: cleanAvatar(card.avatar) } : {};
 }
 
-/** Ma propre carte, relue sur un autre de mes appareils. */
-export function readOwnCard(card: Row): Row {
-  return { ...withoutAvatar(pickCard(card)), ...avatarOf(card) };
+/** Une carte relue : coordonnées vides par défaut ; prénom et couleur seulement s'ils sont justes (sinon, ceux de la base restent). */
+function readCard(card: Row): Row {
+  return { ...Object.fromEntries(PRIVATE_USER_COLUMNS.map((column) => [column, null])), ...checkedCard(card), ...avatarOf(card) };
 }
+
+/** Ma propre carte, relue sur un autre de mes appareils. */
+export const readOwnCard = readCard;
 
 export function withoutPrivateColumns(user: Row): Row {
   return { ...user, ...Object.fromEntries(PRIVATE_USER_COLUMNS.map((column) => [column, null])) };
@@ -403,9 +406,9 @@ export function openCardBox(sealed: unknown, tripId: string, userId: string, key
   return keyFromText(box) ? (box as string) : null;
 }
 
-/** La carte d'une personne : seulement les colonnes prévues, et seulement du texte. */
+/** La carte d'une personne : seulement les colonnes prévues, et seulement des valeurs que la base aurait acceptées. */
 export function openCard(sealed: unknown, tripId: string, userId: string, key: Uint8Array): Row | null {
   const card = openJson(sealed, key, sealContext('trip_cards', userId, tripId));
-  if (!card || typeof card.name !== 'string' || card.name === '') return null;
-  return { ...Object.fromEntries(CARD_COLUMNS.map((column) => [column, typeof card[column] === 'string' ? card[column] : null])), ...avatarOf(card) };
+  const read = card && readCard(card);
+  return read?.name ? read : null;
 }

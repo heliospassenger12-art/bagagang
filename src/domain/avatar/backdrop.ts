@@ -21,9 +21,13 @@ const palm = (x: number, y: number, k: number, color: string): AvatarShape => ({
   fill: color,
 });
 
-/** `mine` : la couleur de la personne, celle de ses initiales. */
-export function backdropShapes(look: Pick<AvatarLook, 'backdrop'>, mine: string): AvatarShape[] {
+/** La couleur d'une personne vient parfois d'un autre téléphone, et finit dans le texte du dessin : seule une vraie couleur y entre. */
+const colorOnly = (value: string): string => (/^#[0-9A-Fa-f]{6}$/.test(value) ? value : '#0A7E8C');
+
+/** `color` : la couleur de la personne, celle de ses initiales. */
+export function backdropShapes(look: Pick<AvatarLook, 'backdrop'>, color: string): AvatarShape[] {
   const all = box(-4, -4, 208, 208);
+  const mine = colorOnly(color);
   switch (look.backdrop) {
     case 'mine':
       return [{ d: all, fill: mine }, { d: ellipse(100, 96, 84), fill: light(mine, 0.24) }];

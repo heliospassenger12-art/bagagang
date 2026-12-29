@@ -3,8 +3,9 @@ import type { AvatarDrawing } from './draw';
 import type { AvatarShape } from './kit';
 
 /**
- * Les tracés, sans la balise `<svg>`. `id` : début des noms de découpe, unique dans la page. Les tracés et les couleurs
- * viennent toujours de notre dessin (jamais d'un texte reçu) : rien à échapper.
+ * Les tracés, sans la balise `<svg>`. `id` : début des noms de découpe, unique dans la page. Rien n'est échappé : les
+ * tracés et les couleurs viennent de notre dessin. La seule valeur reçue d'un autre, la couleur de la personne, est
+ * vérifiée par `backdropShapes` (et déjà à la réception, `checkedCard`).
  */
 export function svgBody(shapes: readonly AvatarShape[], id: string): string {
   const clips = new Map<string, string>();

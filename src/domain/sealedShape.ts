@@ -6,6 +6,10 @@
  *
  * Fichier PUR. Les règles recopient les contraintes de `supabase/schema.sql` (comparées par un test).
  */
+import { isStoredPaypalMe } from './payments';
+import { isStoredPhone } from './phone';
+import { checkEmail } from './profile';
+
 type Row = Record<string, unknown>;
 type Check = (value: unknown) => boolean;
 
@@ -136,6 +140,34 @@ export function checkedSecret(table: string, secret: Row, neutral: Row): Row | n
     out[column] = value;
   }
   return !WHOLE_ROW[table] || WHOLE_ROW[table](out) ? out : null;
+}
+
+/** De 1 à `max` signes, comme la base les compte (un émoji = un signe). */
+const letters = (max: number): Check => (value) => {
+  if (typeof value !== 'string' || value.length > 8 * max) return false;
+  const count = [...value.trim()].length;
+  return count >= 1 && count <= max;
+};
+
+/** La carte d'une personne : les mêmes règles que les colonnes de `users`. */
+const CARD: Record<string, Check> = {
+  name: letters(60),
+  color: (value) => typeof value === 'string' && /^#[0-9A-Fa-f]{6}$/.test(value),
+  last_name: letters(40),
+  phone: isStoredPhone,
+  email: (value) => {
+    const found = typeof value === 'string' && value.length <= 254 ? checkEmail(value) : null;
+    return !!found?.ok && found.email === value;
+  },
+  paypal_me: isStoredPaypalMe,
+};
+
+/**
+ * Ce qu'une carte déchiffrée dit de vrai : chaque valeur que la base aurait acceptée ; les autres MANQUENT. La couleur
+ * entre dans le dessin de l'avatar et le numéro dans un lien d'appel : une carte trafiquée ne doit rien y glisser.
+ */
+export function checkedCard(card: Row): Row {
+  return Object.fromEntries(Object.entries(CARD).flatMap(([column, check]) => (Object.hasOwn(card, column) && check(card[column]) ? [[column, card[column]]] : [])));
 }
 
 /** Colonnes vérifiées d'une table, pour les tests. */

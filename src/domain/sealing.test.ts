@@ -181,6 +181,24 @@ it('carte d’une personne : liée à la personne et au voyage, que du texte', (
   expect(openCard(sealed, TRIP, TRIP, KEY)).toBeNull();
 });
 
+it('carte trafiquée : ce que la base aurait refusé n’entre pas', () => {
+  const open = (card: Record<string, unknown>) => openCard(sealCard({ name: 'Alice', ...card }, TRIP, ALICE, KEY, random), TRIP, ALICE, KEY);
+  // La couleur finit dans le dessin de l'avatar : fausse, elle MANQUE, et celle de la base reste.
+  for (const color of ["#F00'/><image href='https://exemple.fr/x'/>", 'url(https://exemple.fr/x)', 'red', '#F00', '', null, 12, {}]) {
+    expect(open({ color })).not.toHaveProperty('color');
+    expect(readOwnCard({ name: 'Alice', color })).not.toHaveProperty('color');
+  }
+  expect(open({ color: '#f2603F' })?.color).toBe('#f2603F');
+  const wrong = { phone: '+33 6;ext=1', email: 'Alice@Exemple.fr', paypal_me: '../autre', last_name: 'x'.repeat(41) };
+  expect(open(wrong)).toMatchObject({ phone: null, email: null, paypal_me: null, last_name: null });
+  const right = { phone: '+33600000000', email: 'alice@exemple.fr', paypal_me: 'alice.m', last_name: 'Martin' };
+  expect(open(right)).toMatchObject(right);
+  // Un prénom impossible : la carte entière est écartée. Soixante émojis, eux, sont soixante signes.
+  expect(open({ name: 'x'.repeat(61) })).toBeNull();
+  expect(open({ name: '   ' })).toBeNull();
+  expect(open({ name: '🎒'.repeat(60) })?.name).toHaveLength(120);
+});
+
 describe('avatar : dans la carte chiffrée, et nulle part ailleurs', () => {
   const recipe = writeAvatar(PLAIN_LOOK);
   const open = (card: Record<string, unknown>) => openCard(sealCard({ name: 'Alice', ...card }, TRIP, ALICE, KEY, random), TRIP, ALICE, KEY);

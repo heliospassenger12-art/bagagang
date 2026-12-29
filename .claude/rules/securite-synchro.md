@@ -93,6 +93,11 @@ paths:
   propriétaire.
 - **Alertes** : `ArrivalsCard` (quelqu'un a rejoint, sans base), `NewDeviceCard` et `DevicesRow` (`my_devices()`, sans adresse IP).
 
+- **La carte d'une personne** (prénom, couleur, coordonnées, avatar) arrive scellée par un autre participant : la base n'a rien vérifié.
+  `checkedCard` (`src/domain/sealedShape.ts`) refait les contrôles des colonnes de `users` : une coordonnée fausse devient `null` ; un prénom
+  ou une couleur faux MANQUENT, et la valeur de la base reste. La couleur entre dans le dessin de l'avatar : `backdropShapes` ne laisse passer
+  que `#RRVVBB`. Une nouvelle colonne de la carte s'ajoute à `CARD`.
+
 - Tests d'attaque de la base : rejoués sur un Postgres local (procédure dans `docs/SECURITE.md`).
 
 - **Fichiers dans le navigateur** (29 décembre 2026) : `src/services/webFiles.ts` garde photos, billets et images de cartes

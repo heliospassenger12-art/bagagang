@@ -197,7 +197,7 @@ const LETTER = 0.58;
 
 /** La plus grande taille qui fait tenir le texte dans la largeur, sur `lines` lignes. */
 function fitSize(text: string, width: number, lines: number, largest: number, smallest: number): number {
-  const longest = Math.max(1, ...text.split(/\s+/).map((word) => word.length));
+  const longest = text.split(/\s+/).reduce((most, word) => Math.max(most, word.length), 1);
   // Une ligne ne se remplit jamais tout à fait : les mots ne se coupent pas.
   const byLength = ((width * lines) / Math.max(1, text.length * LETTER)) * (lines > 1 ? 0.84 : 1);
   return Math.max(smallest, Math.floor(Math.min(largest, width / (longest * LETTER), byLength)));
