@@ -6,6 +6,7 @@ import { useSyncState } from '@/data/syncState';
 import type { User } from '@/domain/types';
 import { t, tn } from '@/i18n';
 import { useProfileAlerts } from '@/features/account/useProfileAlerts';
+import { AvatarBanner } from '@/features/avatar/AvatarBanner';
 import { isAccountAvailable } from '@/services/account';
 import { AlertDot, Avatar, Card, Divider, Icon, ListRow, useTheme } from '@/ui';
 
@@ -21,7 +22,7 @@ export interface AccountMenuProps {
 
 /**
  * « Mon compte » (toucher son avatar en haut à droite) : tout ce qu'on a donné à l'app,
- * au même endroit — infos, goûts, papiers, réglages.
+ * au même endroit — avatar, infos, goûts, papiers, réglages.
  */
 export function AccountMenu({ me, tripId, onOpen, onRecovery }: AccountMenuProps) {
   const { spacing } = useTheme();
@@ -34,6 +35,7 @@ export function AccountMenu({ me, tripId, onOpen, onRecovery }: AccountMenuProps
 
   return (
     <View style={{ gap: spacing.lg, paddingBottom: spacing.md }} testID="account-menu">
+      <AvatarBanner me={me} onPress={() => onOpen('/avatar')} testID="account-avatar" />
       <Card padding="none">
         {online ? (
           <>

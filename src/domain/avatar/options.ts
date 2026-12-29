@@ -72,7 +72,9 @@ export const AVATAR_OPTIONS = {
   top: ['tee', 'tank', 'longSleeve', 'polo', 'shirt', 'openShirt', 'hoodie', 'sweater', 'turtleneck', 'jersey', 'dress', 'longDress', 'dungarees', 'jumpsuit'],
   topColor: CLOTH_COLORS,
   pattern: ['plain', 'stripes', 'bands', 'checks', 'dots', 'flowers', 'leaves', 'plane', 'sun', 'heart'],
-  patternColor: ['white', ...CLOTH_COLORS],
+  patternColor: [
+    'white', 'coral', 'sun', 'lagoon', 'sand', 'black', 'navy', 'sky', 'pink', 'lilac', 'green', 'khaki', 'orange', 'red', 'burgundy', 'brown', 'grey', 'denim', 'mint', 'purple',
+  ],
   jacket: ['none', 'overshirt', 'denim', 'puffer', 'vest', 'raincoat', 'blazer', 'cardigan'],
   jacketColor: CLOTH_COLORS,
   bottom: ['jeans', 'chinos', 'joggers', 'cargo', 'shorts', 'skirt', 'longSkirt', 'leggings', 'wide'],

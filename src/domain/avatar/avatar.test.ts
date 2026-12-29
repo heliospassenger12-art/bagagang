@@ -54,7 +54,7 @@ const FROZEN: readonly (readonly [string, string])[] = [
   ['top', 'tee tank longSleeve polo shirt openShirt hoodie sweater turtleneck jersey dress longDress dungarees jumpsuit'],
   ['topColor', CLOTH],
   ['pattern', 'plain stripes bands checks dots flowers leaves plane sun heart'],
-  ['patternColor', `white ${CLOTH}`],
+  ['patternColor', 'white coral sun lagoon sand black navy sky pink lilac green khaki orange red burgundy brown grey denim mint purple'],
   ['jacket', 'none overshirt denim puffer vest raincoat blazer cardigan'],
   ['jacketColor', CLOTH],
   ['bottom', 'jeans chinos joggers cargo shorts skirt longSkirt leggings wide'],
@@ -107,7 +107,7 @@ describe('recette d’un avatar', () => {
     for (const part of AVATAR_PARTS) {
       expect(choicesOf(part).length).toBeLessThanOrEqual(62);
       // Le blanc est en tête des couleurs de motif, puis à sa place dans la liste commune.
-      if (part !== 'patternColor') expect(new Set(choicesOf(part)).size).toBe(choicesOf(part).length);
+      expect(new Set(choicesOf(part)).size).toBe(choicesOf(part).length);
     }
   });
 

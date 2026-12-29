@@ -112,9 +112,25 @@ export function tube(line: readonly Point[], radii: readonly number[]): string {
 export const mapPath = (d: string, change: (x: number, y: number) => readonly [number, number]): string =>
   d.replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g, (_, x: string, y: string) => pair(...change(Number(x), Number(y))));
 
+/**
+ * Garde en mémoire ce qui est déjà calculé pour un tracé : d'une vignette à l'autre, presque tous les morceaux sont les mêmes.
+ * La mémoire se vide toute seule quand elle est pleine.
+ */
+export function remember<T = string>(make: (d: string) => T, most = 600): (d: string) => T {
+  const known = new Map<string, T>();
+  return (d) => {
+    const before = known.get(d);
+    if (before !== undefined) return before;
+    if (known.size >= most) known.clear();
+    const made = make(d);
+    known.set(d, made);
+    return made;
+  };
+}
+
 /** Le même tracé, de l'autre côté de l'axe (x → −x), parcouru à l'envers pour garder le sens de rotation. */
-export function flip(d: string): string {
-  return (d.match(/M[^M]*/g) ?? [])
+export const flip = remember((d) =>
+  (d.match(/M[^M]*/g) ?? [])
     .map((part) => {
       const closed = part.endsWith('Z');
       const steps = [...part.matchAll(/([MLQC])([^MLQCZ]*)/g)].map(([, kind, text]) => ({
@@ -131,8 +147,8 @@ export function flip(d: string): string {
       }
       return closed ? `${back}Z` : back;
     })
-    .join('');
-}
+    .join(''),
+);
 
 /** Une ombre chaude (jamais du gris sale) : la même couleur, plus profonde. */
 export const shade = (color: string, amount = 0.18): string => mixHex(color, '#3A1420', amount);

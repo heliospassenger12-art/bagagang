@@ -14,12 +14,11 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { setInspirationLiked } from '@/services/inspiration';
-import { BrandTitle, Button, EmptyState, Icon, KineticTitle, PressableScale, Screen, ScreenHeader, Text, useBarColor, useSafeInsets, useTheme, useToast, type IconName } from '@/ui';
+import { BrandTitle, Button, EmptyState, GlassButton, Icon, KineticTitle, PressableScale, Screen, ScreenHeader, Text, useBarColor, useSafeInsets, useTheme, useToast, type IconName } from '@/ui';
 import { brand } from '@/ui/brand';
 
 import { DeckCard } from './DeckCard';
 import { lookOf } from './envieLook';
-import { GlassButton } from './GlassButton';
 import { HeartBurst } from './HeartBurst';
 
 const NONE: readonly string[] = [];

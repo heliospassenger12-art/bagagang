@@ -41,6 +41,7 @@ export { Card, type CardPadding, type CardProps } from './Card';
 export { PressableScale, type PressableScaleProps } from './PressableScale';
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './Button';
 export { RoundIcon } from './RoundIcon';
+export { GlassButton, type GlassButtonProps } from './GlassButton';
 export { IconButton, type IconButtonProps, type IconButtonSize } from './IconButton';
 export { Fab, FAB_CLEARANCE, type FabProps } from './Fab';
 
@@ -60,7 +61,8 @@ export { CheckCircle, type CheckCircleProps } from './CheckCircle';
 export { ListRow, type ListRowProps } from './ListRow';
 export { Avatar, type AvatarProps } from './Avatar';
 export { AvatarPicture } from './AvatarPicture';
-export { figureOf } from './avatarPictures';
+export { figureOf, portraitOf, tileOf } from './avatarPictures';
+export { avatarSectionColors, avatarTile } from './avatarColors';
 export { initialsOf } from './initials';
 export { AvatarStack, type AvatarStackProps, type AvatarStackUser } from './AvatarStack';
 export { Badge, type BadgeProps } from './Badge';

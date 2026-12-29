@@ -1,6 +1,6 @@
 import {
-  AVATAR_OPTIONS, AVATAR_PAGES, AVATAR_PARTS, AVATAR_SECTIONS, avatarSvg, avatarUri, choicesOf, DEMO_AVATARS, drawAvatar, drawPortrait, hasEffect, isWorn, pageView, PLAIN_LOOK, randomLook, readAvatar, rowsOf, STARTERS,
-  tileLook, tileView, uncovered, wear, writeAvatar, type AvatarLook, type AvatarPage,
+  AVATAR_OPTIONS, AVATAR_PAGES, AVATAR_PARTS, AVATAR_SECTIONS, avatarSvg, avatarUri, choicesOf, cropTo, DEMO_AVATARS, drawAvatar, drawPortrait, groundShadow, hasEffect, isWorn, pageView, PLAIN_LOOK, randomLook, readAvatar, rowsOf,
+  shownChoices, STARTERS, tileLook, tileShape, tileView, tintOf, uncovered, wear, writeAvatar, type AvatarLook, type AvatarPage,
 } from '.';
 
 const PAGES = Object.keys(AVATAR_PAGES) as AvatarPage[];
@@ -33,6 +33,25 @@ describe('les pages de réglage', () => {
 
   test('« petit, moyen, grand » : trois choix, pas plus', () => {
     for (const page of PAGES) for (const { part, kind } of AVATAR_PAGES[page]) if (kind === 'level') expect(choicesOf(part)).toHaveLength(3);
+  });
+
+  test('rangés autrement à l’écran, les choix sont tous là', () => {
+    for (const part of AVATAR_PARTS) expect([part, [...shownChoices(part)].sort()]).toEqual([part, [...choicesOf(part)].sort()]);
+    expect(shownChoices('eyeGap')).toEqual(['close', 'medium', 'far']);
+    expect(shownChoices('hair')).toBe(choicesOf('hair'));
+  });
+
+  test('chaque couleur a sa pastille, « aucune » n’en a pas', () => {
+    for (const page of PAGES) {
+      for (const { part, kind } of AVATAR_PAGES[page]) {
+        if (kind !== 'color') continue;
+        for (const choice of choicesOf(part)) {
+          const tint = tintOf(PLAIN_LOOK, part, choice);
+          expect([part, choice, tint === null ? 'none' : /^#[0-9A-F]{6}$/i.test(tint)]).toEqual([part, choice, choice === 'none' ? 'none' : true]);
+        }
+      }
+    }
+    expect(tintOf({ ...PLAIN_LOOK, hairColor: 'ginger' }, 'browColor', 'same')).toBe(tintOf(PLAIN_LOOK, 'hairColor', 'ginger'));
   });
 
   test('une rangée affichée change le dessin ; une rangée cachée ne changerait rien', () => {
@@ -79,8 +98,14 @@ describe('choisir', () => {
     expect(uncovered(look, 'top').jacket).toBe('none');
     expect(uncovered(look, 'hat')).toBe(look);
     expect(uncovered({ ...look, hat: 'flowers' }, 'hair').hat).toBe('flowers');
-    // Le foulard ne cache pas les sourcils : il reste.
-    expect(uncovered({ ...look, hat: 'scarf' }, 'brows').hat).toBe('scarf');
+  });
+
+  test('le visage se règle sans casquette ni lunettes noires, mais jamais sans le foulard', () => {
+    for (const page of AVATAR_SECTIONS.face) {
+      expect(uncovered({ ...PLAIN_LOOK, hat: 'straw', glasses: 'sunRound' }, page)).toMatchObject({ hat: 'none', glasses: 'none' });
+      const kept: AvatarLook = { ...PLAIN_LOOK, hat: 'scarf', glasses: 'round' };
+      expect(uncovered(kept, page)).toBe(kept);
+    }
   });
 });
 
@@ -99,7 +124,32 @@ describe('les cadres', () => {
     }
   });
 
-  test('chaque vignette est carrée et montre le choix', () => {
+  test('rien ne dépasse du cadre en pied, du plus haut chapeau à l’ombre au sol', () => {
+    const tall: AvatarLook[] = AVATAR_OPTIONS.hat.flatMap((hat) => (['short', 'afro', 'mohawk', 'bun'] as const).map((hair) => ({ ...PLAIN_LOOK, hat, hair })));
+    for (const look of [...LOOKS, ...tall, ...AVATAR_OPTIONS.item.map((item) => ({ ...PLAIN_LOOK, item }))]) {
+      const { shapes, view } = drawAvatar(look);
+      const [x, y, w, h] = view;
+      for (const { d, clip } of [...shapes, groundShadow(look)]) {
+        if (clip) continue;
+        for (const [, px, py] of d.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)) {
+          expect(Number(py)).toBeGreaterThan(y);
+          expect(Number(py)).toBeLessThan(y + h);
+          expect(Number(px)).toBeGreaterThan(x - 4);
+          expect(Number(px)).toBeLessThan(x + w + 4);
+        }
+      }
+    }
+  });
+
+  test('une vignette ne dessine que ce qu’elle montre', () => {
+    const { shapes } = drawAvatar(PLAIN_LOOK);
+    const eyes = cropTo(shapes, tileView(PLAIN_LOOK, 'eyes') as [number, number, number, number]);
+    expect(eyes.length).toBeGreaterThan(8);
+    expect(eyes.length).toBeLessThan(shapes.length / 2 + 4);
+    expect(cropTo(shapes, drawAvatar(PLAIN_LOOK).view)).toHaveLength(shapes.length);
+  });
+
+  test('chaque vignette a la bonne forme et montre le choix', () => {
     const base: AvatarLook = { ...PLAIN_LOOK, hat: 'cap', glasses: 'sunRound', jacket: 'puffer', neck: 'scarf', bag: 'backpack', item: 'map', beard: 'full', earrings: 'drops', top: 'dress' };
     for (const page of PAGES) {
       for (const { part, kind } of AVATAR_PAGES[page]) {
@@ -107,7 +157,7 @@ describe('les cadres', () => {
         const tiles = choicesOf(part).map((choice) => {
           const look = tileLook(base, part, choice);
           const view = tileView(look, part);
-          if (Array.isArray(view)) expect(view[2]).toBe(view[3]);
+          if (Array.isArray(view)) expect(view[3] / view[2]).toBe(tileShape(part));
           return drawn(look);
         });
         expect([part, new Set(tiles).size]).toEqual([part, tiles.length]);

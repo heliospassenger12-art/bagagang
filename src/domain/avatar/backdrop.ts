@@ -22,7 +22,7 @@ const palm = (x: number, y: number, k: number, color: string): AvatarShape => ({
 });
 
 /** `mine` : la couleur de la personne, celle de ses initiales. */
-export function backdropShapes(look: AvatarLook, mine: string): AvatarShape[] {
+export function backdropShapes(look: Pick<AvatarLook, 'backdrop'>, mine: string): AvatarShape[] {
   const all = box(-4, -4, 208, 208);
   switch (look.backdrop) {
     case 'mine':

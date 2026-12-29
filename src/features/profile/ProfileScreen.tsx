@@ -12,6 +12,7 @@ import {
 } from '@/domain/profile';
 import type { User } from '@/domain/types';
 import { useProfileAlerts } from '@/features/account/useProfileAlerts';
+import { AvatarBanner } from '@/features/avatar/AvatarBanner';
 import { errorMessage } from '@/features/common/errorMessage';
 import { MyPaypalRow } from '@/features/payments';
 import { t } from '@/i18n';
@@ -95,6 +96,8 @@ function ProfileContent({ me }: { me: User }) {
       footer={<Button title={t('profile.save')} onPress={() => void save()} loading={saving} size="lg" fullWidth testID="profile-save" />}
       testID="profile-screen">
       <View style={{ gap: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
+        <AvatarBanner me={me} onPress={() => router.push('/avatar')} testID="profile-avatar" />
+
         <ProfileFields
           value={values}
           onChange={change}

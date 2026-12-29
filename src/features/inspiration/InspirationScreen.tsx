@@ -11,12 +11,11 @@ import { useSession } from '@/data/session';
 import { likedCount } from '@/domain/inspiration';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { a11yState, Icon, PressableScale, Sheet, Text, useBarColor, useSafeInsets } from '@/ui';
+import { a11yState, GlassButton, Icon, PressableScale, Sheet, Text, useBarColor, useSafeInsets } from '@/ui';
 import { brand } from '@/ui/brand';
 
 import { lookOf } from './envieLook';
 import { EnviePage } from './EnviePage';
-import { GlassButton } from './GlassButton';
 
 const NONE: readonly string[] = [];
 const COUNT = INSPIRATION.length;

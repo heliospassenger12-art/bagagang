@@ -1,7 +1,8 @@
 /**
  * Couleurs du dessin de l'avatar. Elles font partie du DESSIN (comme celles d'une carte postale) : les mêmes en clair et en sombre.
  */
-import type { AvatarLook, CLOTH_COLORS, HAIR_COLORS } from './options';
+import { mixHex } from '../postcardPalette';
+import type { AvatarLook, AvatarPart, CLOTH_COLORS, HAIR_COLORS } from './options';
 
 /** L'encre des yeux et des sourires : le bleu nuit des cheveux sur les pochettes, jamais du noir. */
 export const INK = '#14303A';
@@ -44,3 +45,14 @@ export const GLASSES: Record<AvatarLook['glassesColor'], string> = {
 };
 
 export const JEWEL: Record<AvatarLook['jewel'], string> = { gold: '#E5AE3B', silver: '#C3CBD1', pearl: '#F7F0E4', coral: '#F2603F', lagoon: '#1F9AA5' };
+
+const TINTS: Partial<Record<AvatarPart, Readonly<Record<string, string>>>> = {
+  skin: SKIN, eyeColor: EYES, shadow: SHADOW, lipColor: LIPS, browColor: HAIR, hairColor: HAIR, hairTips: HAIR, beardColor: HAIR, glassesColor: GLASSES, jewel: JEWEL,
+};
+/** La couleur que montre la pastille d'un choix. `null` : « aucune ». « Comme les cheveux » montre celle des cheveux. */
+export function tintOf(look: AvatarLook, part: AvatarPart, choice: string): string | null {
+  if (choice === 'none') return null;
+  if (choice === 'same') return HAIR[look.hairColor];
+  if (choice === 'natural') return mixHex(SKIN[look.skin], '#B4432F', 0.42);
+  return (TINTS[part] ?? CLOTH)[choice as keyof typeof CLOTH] ?? null;
+}

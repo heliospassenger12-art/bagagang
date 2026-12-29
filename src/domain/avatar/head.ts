@@ -7,7 +7,7 @@
  */
 import { mixHex } from '../postcardPalette';
 import { EYES, HAIR, INK, LIPS, SHADOW, SKIN } from './colors';
-import { blob, ellipse, flip, luma, mapPath, mirrored, shade, skinShade, tube, type AvatarShape, type Point } from './kit';
+import { blob, ellipse, flip, luma, mapPath, mirrored, remember, shade, skinShade, tube, type AvatarShape, type Point } from './kit';
 import type { AvatarLook } from './options';
 
 /** Centre de la tête dans le dessin. */
@@ -17,7 +17,7 @@ export const HEAD_Y = 109;
 export const HEAD_SCALE = 0.74;
 
 /** Pose un tracé écrit autour du centre de la tête. */
-export const onHead = (d: string): string => mapPath(d, (x, y) => [x * HEAD_SCALE + HEAD_X, y * HEAD_SCALE + HEAD_Y]);
+export const onHead = remember((d) => mapPath(d, (x, y) => [x * HEAD_SCALE + HEAD_X, y * HEAD_SCALE + HEAD_Y]));
 /** Le même calcul pour un cadre : x, y, largeur, hauteur. */
 export const frameOnHead = (x: number, y: number, w: number, h = w): readonly [number, number, number, number] => [x * HEAD_SCALE + HEAD_X, y * HEAD_SCALE + HEAD_Y, w * HEAD_SCALE, h * HEAD_SCALE];
 /** Les traits rapetissent avec la tête. */

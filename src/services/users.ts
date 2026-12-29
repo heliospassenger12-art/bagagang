@@ -15,6 +15,7 @@ import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
 import { flushStorage, renewStorageKeys } from '@/data/storage';
 import { cleanAvatar } from '@/domain/avatar/options';
+import { DEMO_AVATARS } from '@/domain/avatar/starters';
 import { checkPaypalMe } from '@/domain/payments';
 import { checkPhone } from '@/domain/phone';
 import { checkEmail, cleanLastName } from '@/domain/profile';
@@ -203,8 +204,10 @@ export async function ensureSimulatedTravelers(): Promise<User[]> {
   const realNames = db.list('users', (user) => !user.isSimulated).map((user) => user.name);
   return simulatedTravelersFor(realNames).map((traveler) => {
     const existing = simulated.find((user) => user.name === traveler.name);
-    if (existing) return existing;
-    const user: User = { ...newEntity(), name: traveler.name, color: traveler.color, isSimulated: true };
+    const avatar = DEMO_AVATARS[traveler.name] ?? null;
+    // Créé avant l'arrivée des avatars : il reçoit le sien. Retiré à la main (`null`), il reste sans.
+    if (existing) return existing.avatar === undefined && avatar ? (db.update('users', existing.id, { avatar }) ?? existing) : existing;
+    const user: User = { ...newEntity(), name: traveler.name, color: traveler.color, isSimulated: true, avatar };
     return db.insert('users', user);
   });
 }

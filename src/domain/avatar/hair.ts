@@ -1,4 +1,5 @@
 /** Coiffures et barbes. Chaque coiffure est faite d'une partie derrière la tête et d'une partie devant le front. */
+import { mixHex } from '../postcardPalette';
 import { HAIR, SKIN } from './colors';
 import { chinOf, faceOutline, faceWidthAt, onHead } from './head';
 import { blob, curls, detail, ellipse, flip, light, mapPath, mirrored, poly, shade, skinShade, type AvatarShape, type Point } from './kit';
@@ -298,7 +299,8 @@ export function hairLayers(look: AvatarLook, under: boolean): HairLayers {
   return {
     back: [...filled(form.back, behind), ...strandShapes(form.backStrands, behind)],
     front: [
-      ...(form.shaved ? [{ d: onHead(form.shaved), fill: color, opacity: 0.42, clip: under ? UNDER_HAT : faceOutline(look, 1.4) }] : []),
+      // Une couleur pleine, et non transparente : au bord de la tête, on verrait le décor à travers.
+      ...(form.shaved ? [{ d: onHead(form.shaved), fill: mixHex(SKIN[look.skin], color, 0.42), clip: under ? UNDER_HAT : faceOutline(look, 1.4) }] : []),
       ...strandShapes(form.frontStrands, color),
       ...filled(form.front, color),
       ...(form.lines ? [{ d: onHead(form.lines), stroke: fine, width: 1.3, opacity: 0.62, ...clip }] : []),

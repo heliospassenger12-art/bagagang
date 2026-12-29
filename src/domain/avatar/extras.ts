@@ -138,8 +138,8 @@ function hatShapes(look: AvatarLook): { behind: AvatarShape[]; front: AvatarShap
       return {
         behind: [],
         front: [
-          { d: onHead('M-46,4C-54,-86 54,-86 46,4'), stroke: color, width: 7 },
-          { d: onHead('M-40,-34C-26,-66 26,-66 40,-34'), stroke: bright, width: 2, opacity: 0.8 },
+          { d: onHead('M-46,4C-50,-41 -25,-63.5 0,-63.5C25,-63.5 50,-41 46,4'), stroke: color, width: 7 },
+          { d: onHead('M-40,-34C-33,-50 -16.5,-58 0,-58C16.5,-58 33,-50 40,-34'), stroke: bright, width: 2, opacity: 0.8 },
           { d: bothSides(box(39, -8, 15, 32, 7)), fill: color },
           { d: bothSides(box(36, -6, 7, 28, 3.4)), fill: dark },
         ],

@@ -2,22 +2,27 @@
  * Les portraits déjà dessinés, gardés en mémoire : la même personne apparaît souvent dix fois sur un écran.
  * Rien n'est enregistré : c'est la recette (un court texte) qui voyage, le dessin se refait partout.
  */
-import { backdropShapes, drawAvatar, drawPortrait, forSize, placeBackdrop, readAvatar, type AvatarDrawing } from '@/domain/avatar';
+import { backdropShapes, cropTo, drawAvatar, drawPortrait, forSize, placeBackdrop, readAvatar, tileShape, tileView, type AvatarDrawing, type AvatarPart } from '@/domain/avatar';
 
-const MOST = 80;
-const drawn = new Map<string, AvatarDrawing | null>();
+interface Drawn {
+  most: number;
+  kept: Map<string, AvatarDrawing | null>;
+}
+const portraits: Drawn = { most: 80, kept: new Map() };
+/** Les vignettes de l'écran de création, à part : elles sont nombreuses et ne doivent pas chasser les portraits. */
+const tiles: Drawn = { most: 240, kept: new Map() };
 
-function remember(key: string, make: () => AvatarDrawing | null): AvatarDrawing | null {
-  const known = drawn.get(key);
+function remember({ most, kept }: Drawn, key: string, make: () => AvatarDrawing | null): AvatarDrawing | null {
+  const known = kept.get(key);
   if (known !== undefined) {
     // Remis en fin de file : les plus anciens sortent d'abord.
-    drawn.delete(key);
-    drawn.set(key, known);
+    kept.delete(key);
+    kept.set(key, known);
     return known;
   }
   const made = make();
-  drawn.set(key, made);
-  if (drawn.size > MOST) drawn.delete(drawn.keys().next().value as string);
+  kept.set(key, made);
+  if (kept.size > most) kept.delete(kept.keys().next().value as string);
   return made;
 }
 
@@ -26,7 +31,7 @@ export function portraitOf(recipe: string | null | undefined, color: string, siz
   if (!recipe) return null;
   // Trois finesses suffisent : liste, carte, grand.
   const detail = size <= 32 ? 32 : size <= 64 ? 64 : 160;
-  return remember(`${recipe}|${color}|${detail}`, () => {
+  return remember(portraits, `${recipe}|${color}|${detail}`, () => {
     const look = readAvatar(recipe);
     if (!look) return null;
     const { shapes, view } = drawPortrait(look);
@@ -37,8 +42,28 @@ export function portraitOf(recipe: string | null | undefined, color: string, siz
 /** L'avatar en pied, sans décor. */
 export function figureOf(recipe: string | null | undefined): AvatarDrawing | null {
   if (!recipe) return null;
-  return remember(`${recipe}|pied`, () => {
+  return remember(portraits, `${recipe}|pied`, () => {
     const look = readAvatar(recipe);
     return look ? drawAvatar(look) : null;
+  });
+}
+
+/** La vignette d'un choix : l'avatar (déjà habillé de ce choix), cadré sur ce qui change. `width` : largeur en points. */
+export function tileOf(recipe: string, part: AvatarPart, color: string, width: number): AvatarDrawing | null {
+  return remember(tiles, `${recipe}|${part}|${color}|${Math.round(width)}`, () => {
+    const look = readAvatar(recipe);
+    if (!look) return null;
+    const close = tileView(look, part);
+    if (close === 'portrait') {
+      const { shapes, view } = drawPortrait(look);
+      return { shapes: forSize(shapes, width / view[2]), view };
+    }
+    const full = drawAvatar(look);
+    if (close) return { shapes: forSize(cropTo(full.shapes, close), width / close[2]), view: close };
+    const [, top, , tall] = full.view;
+    const wide = tall / tileShape(part);
+    const view = [120 - wide / 2, top, wide, tall] as const;
+    const scene = part === 'backdrop' ? placeBackdrop(backdropShapes(look, color), view) : [];
+    return { shapes: forSize([...scene, ...full.shapes], width / wide), view };
   });
 }

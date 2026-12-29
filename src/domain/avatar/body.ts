@@ -1,12 +1,12 @@
 /** Le corps et les habits : silhouette, bras selon la pose, hauts, motifs, vestes, bas, chaussures, fauteuil. */
 import { CLOTH, SKIN } from './colors';
 import { chinOf, faceOutline, HEAD_SCALE, HEAD_X, HEAD_Y } from './head';
-import { bend, blob, box, curls, detail, ellipse, flip, light, luma, mapPath, mirrored, poly, shade, skinShade, tube, type AvatarShape, type Point } from './kit';
+import { bend, blob, box, curls, detail, ellipse, flip, light, luma, mapPath, mirrored, poly, remember, shade, skinShade, tube, type AvatarShape, type Point } from './kit';
 import type { AvatarLook } from './options';
 
 const MID = HEAD_X;
 /** Pose un tracé écrit autour de l'axe du corps (les hauteurs, elles, sont celles du dessin). */
-export const onBody = (d: string): string => mapPath(d, (x, y) => [x + MID, y]);
+export const onBody = remember((d) => mapPath(d, (x, y) => [x + MID, y]));
 export const pairOf = (d: string): string => onBody(d) + onBody(flip(d));
 
 interface Build {

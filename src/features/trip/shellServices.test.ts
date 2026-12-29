@@ -6,6 +6,7 @@
 import { db } from '@/data/db';
 import { session, useSessionStore } from '@/data/session';
 import { syncState } from '@/data/syncState';
+import { readAvatar } from '@/domain/avatar';
 import { canView } from '@/domain/permissions';
 import { createBlankDesign } from '@/domain/postcards';
 import type { ID, Montage, Postcard, TableName, Visibility } from '@/domain/types';
@@ -119,6 +120,18 @@ describe('utilisateurs', () => {
     expect(first.map((user) => user.name)).toEqual(['Léa', 'Malik', 'Chloé']);
     expect(second.map((user) => user.id)).toEqual(first.map((user) => user.id));
     expect(db.list('users')).toHaveLength(3);
+  });
+
+  it('les voyageurs de l’exemple ont un avatar ; retiré à la main, il ne revient pas', async () => {
+    const [lea, malik] = await ensureSimulatedTravelers();
+    expect(readAvatar(lea.avatar)).not.toBeNull();
+    expect(malik.avatar).not.toBe(lea.avatar);
+    // Créé par une version plus ancienne : il reçoit le sien.
+    db.update('users', lea.id, { avatar: undefined });
+    db.update('users', malik.id, { avatar: null });
+    const [again, bare] = await ensureSimulatedTravelers();
+    expect(again).toMatchObject({ id: lea.id, avatar: lea.avatar });
+    expect(bare.avatar).toBeNull();
   });
 
   it('donne une couleur différente à chaque nouveau voyageur simulé', async () => {

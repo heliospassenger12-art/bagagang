@@ -2,6 +2,7 @@ import { account } from './account';
 import { airport } from './airport';
 import { albums } from './albums';
 import { arrival } from './arrival';
+import { avatar } from './avatar';
 import { budget } from './budget';
 import { calls } from './calls';
 import { chat } from './chat';
@@ -78,6 +79,7 @@ export const fr = {
   partners,
   payments,
   profile,
+  avatar,
   radar,
   airport,
   arrival,

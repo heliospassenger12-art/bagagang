@@ -3,7 +3,7 @@ import { bodyLayers, frameOf } from './body';
 import { aidShapes, bagShapes, glassesShapes, HAT_FIT, hatOf, itemShapes, jewelShapes, neckShapes } from './extras';
 import { beard, hairLayers } from './hair';
 import { ears, faceBase, features, headLines, mouthOf } from './head';
-import type { AvatarShape } from './kit';
+import { ellipse, remember, type AvatarShape } from './kit';
 import type { AvatarLook } from './options';
 
 export interface AvatarDrawing {
@@ -40,6 +40,9 @@ export function forSize(shapes: readonly AvatarShape[], scale: number): AvatarSh
   return shapes.filter((shape) => shape.fill !== undefined || (shape.width ?? 1) * scale >= 0.42);
 }
 
+/** Haut du cadre en pied : juste au-dessus du plus haut chapeau. */
+const TOP = 28;
+
 /** L'avatar en pied. `blink` : les yeux fermés, le temps d'un clignement. */
 export function drawAvatar(look: AvatarLook, blink = false): AvatarDrawing {
   const frame = frameOf(look);
@@ -50,8 +53,34 @@ export function drawAvatar(look: AvatarLook, blink = false): AvatarDrawing {
   const wide = look.item === 'none' && look.stance === 'standing' ? 200 : 244;
   return {
     shapes: [...item.behind, ...head.behind, ...body.behind, ...bag.behind, ...body.legs, ...body.torso, ...neckShapes(look), ...bag.front, ...item.front.filter(() => look.item === 'float'), ...body.arms, ...body.front, ...item.front.filter(() => look.item !== 'float'), ...head.front],
-    view: [120 - wide / 2, 2, wide, frame.floor + 8],
+    view: [120 - wide / 2, TOP, wide, frame.floor + 10 - TOP],
   };
+}
+
+/** L'ombre au sol, sous les pieds ou les roues. */
+export function groundShadow(look: AvatarLook): AvatarShape {
+  const { floor } = frameOf(look);
+  return { d: ellipse(120, floor + 1, look.stance === 'standing' ? 56 : 72, 6.5), fill: '#0B1418', opacity: 0.17 };
+}
+
+/** Le rectangle qui contient tous les points d'un tracé : gauche, haut, droite, bas. */
+const boundsOf = remember((d): readonly [number, number, number, number] => {
+  let [left, up, right, down] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const [, px, py] of d.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)) {
+    left = Math.min(left, Number(px));
+    right = Math.max(right, Number(px));
+    up = Math.min(up, Number(py));
+    down = Math.max(down, Number(py));
+  }
+  return [left, up, right, down];
+});
+
+/** Ne garde que ce qui touche le cadre : la vignette d'un œil n'a pas besoin des chaussures. */
+export function cropTo(shapes: readonly AvatarShape[], [x, y, w, h]: AvatarDrawing['view']): AvatarShape[] {
+  return shapes.filter(({ d, width = 0 }) => {
+    const [left, up, right, down] = boundsOf(d);
+    return right + width >= x && left - width <= x + w && down + width >= y && up - width <= y + h;
+  });
 }
 
 /** Hauteur où le portrait s'arrête, sous les épaules. */

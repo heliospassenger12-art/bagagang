@@ -55,6 +55,24 @@ export const AVATAR_SECTIONS = {
 } as const satisfies Record<string, readonly AvatarPage[]>;
 export type AvatarSection = keyof typeof AVATAR_SECTIONS;
 
+const SIZES = ['small', 'medium', 'large'] as const;
+const HEIGHTS = ['low', 'medium', 'high'] as const;
+/** Rangés autrement à l'écran que dans la recette : les peaux de la plus claire à la plus foncée, les tailles du petit au grand. */
+const SHOWN: { readonly [Part in AvatarPart]?: readonly AvatarLook[Part][] } = {
+  skin: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12'],
+  blush: ['none', 'soft', 'strong'],
+  ears: SIZES,
+  eyeSize: SIZES,
+  eyeGap: ['close', 'medium', 'far'],
+  eyeHeight: HEIGHTS,
+  browHeight: HEIGHTS,
+  noseSize: SIZES,
+  mouthSize: SIZES,
+  height: ['short', 'medium', 'tall'],
+};
+/** Les choix d'un réglage, dans l'ordre où on les montre. */
+export const shownChoices = (part: AvatarPart): readonly string[] => SHOWN[part] ?? choicesOf(part);
+
 /** Un seul vêtement du cou aux pieds : le bas ne se voit pas. */
 const ONE_PIECE: ReadonlySet<AvatarLook['top']> = new Set(['dress', 'longDress', 'jumpsuit']);
 const wearsJewel = (look: AvatarLook) => (look.earrings !== 'none' && look.hat !== 'scarf') || look.piercing !== 'none';
@@ -120,15 +138,21 @@ export function wear(look: AvatarLook, part: AvatarPart, choice: string): Avatar
   return next;
 }
 
+/** Un chapeau posé sur la tête (casquette, paille…). Une fleur ou un casque audio ne gêne pas ; un foulard ne s'enlève pas pour rien. */
+const wearsHat = (look: AvatarLook) => HAT_FIT[look.hat] === 'press';
+const DARK_GLASSES: ReadonlySet<AvatarLook['glasses']> = new Set(['sunRound', 'sunSquare', 'sunAviator', 'heart']);
+const FACE_PAGES: ReadonlySet<AvatarPage> = new Set(['skin', 'shape', 'eyes', 'lashes', 'brows', 'nose', 'mouth']);
+
 /**
- * Ce qu'on enlève le temps d'une page, pour voir ce qu'on règle : le chapeau devant les cheveux ou les sourcils, la veste
- * devant le haut.
+ * Ce qu'on enlève le temps d'une page, pour voir ce qu'on règle : le chapeau et les lunettes de soleil devant le
+ * visage, le chapeau devant les cheveux, la veste devant le haut.
  * Rien n'est changé dans l'avatar : tout revient à la page suivante.
  */
 export function uncovered(look: AvatarLook, page: AvatarPage): AvatarLook {
-  if ((page === 'hair' && HAT_FIT[look.hat] !== 'over') || (page === 'brows' && HAT_FIT[look.hat] === 'press')) return { ...look, hat: 'none' };
-  if (page === 'top' && look.jacket !== 'none') return { ...look, jacket: 'none' };
-  return look;
+  if (page === 'hair') return HAT_FIT[look.hat] === 'over' ? look : { ...look, hat: 'none' };
+  if (page === 'top') return look.jacket === 'none' ? look : { ...look, jacket: 'none' };
+  if (!FACE_PAGES.has(page) || !(wearsHat(look) || DARK_GLASSES.has(look.glasses))) return look;
+  return { ...look, hat: wearsHat(look) ? 'none' : look.hat, glasses: DARK_GLASSES.has(look.glasses) ? 'none' : look.glasses };
 }
 
 export type AvatarView = readonly [x: number, y: number, width: number, height: number];
@@ -144,10 +168,11 @@ export function pageView(look: AvatarLook, page: AvatarPage): AvatarView | null 
     case 'brows':
     case 'nose':
     case 'mouth':
+      return frameOnHead(-68, -74, 136);
     case 'beard':
     case 'glasses':
     case 'jewels':
-      return frameOnHead(-62, -64, 124);
+      return wearsHat(look) ? frameOnHead(-84, -96, 168) : frameOnHead(-68, -74, 136);
     case 'hair':
     case 'hat':
       return frameOnHead(-90, -96, 180);
@@ -169,7 +194,10 @@ export function pageView(look: AvatarLook, page: AvatarPage): AvatarView | null 
   }
 }
 
-/** Ce que montre la vignette d'un réglage : un carré serré sur ce qui change. `null` : en pied, sur une vignette plus haute. */
+/** Hauteur d'une vignette pour une largeur de 1 : carrée, plus haute quand on y voit tout le corps. */
+export const tileShape = (part: AvatarPart): number => (['build', 'height', 'stance', 'pose', 'item', 'backdrop'].includes(part) ? 1.5 : 1);
+
+/** Ce que montre la vignette d'un réglage : un cadre serré sur ce qui change. `null` : en pied, sur une vignette plus haute. */
 export function tileView(look: AvatarLook, part: AvatarPart): AvatarView | 'portrait' | null {
   const { ankle, floor } = frameOf(look);
   switch (part) {
@@ -212,6 +240,12 @@ export function tileView(look: AvatarLook, part: AvatarPart): AvatarView | 'port
       return [120 - (floor - 214) / 2, 216, floor - 214, floor - 214];
     case 'shoes':
       return [72, ankle - 60, 96, 96];
+    case 'build':
+      // Des épaules aux genoux : c'est là que les silhouettes diffèrent.
+      return [56, 149, 128, 192];
+    case 'item':
+      // Ce qui tient dans la main se regarde de près ; une planche ou des skis, en entier.
+      return look.item === 'icecream' || look.item === 'cup' || look.item === 'map' ? [40, 42, 160, 240] : null;
     default:
       return null;
   }
@@ -225,7 +259,7 @@ export function tileLook(look: AvatarLook, part: AvatarPart, choice: string): Av
   const next = wear(look, part, choice);
   switch (part) {
     case 'face':
-      return { ...next, glasses: 'none', beard: 'none', ...(COVERING.has(next.hair) ? { hair: 'lowBun' } : {}) };
+      return { ...next, glasses: 'none', beard: 'none', hat: wearsHat(next) ? 'none' : next.hat, ...(COVERING.has(next.hair) ? { hair: 'lowBun' } : {}) };
     case 'hair':
       return { ...next, hat: HAT_FIT[next.hat] === 'over' ? next.hat : 'none', pose: 'relaxed', item: 'none', neck: 'none' };
     case 'ears':
@@ -238,13 +272,12 @@ export function tileLook(look: AvatarLook, part: AvatarPart, choice: string): Av
     case 'age':
     case 'eyes':
     case 'lashes':
+    case 'brows':
     case 'nose':
     case 'mouth':
     case 'beard':
-      return { ...next, glasses: 'none' };
-    case 'brows':
     case 'piercing':
-      return { ...next, glasses: 'none', hat: HAT_FIT[next.hat] === 'press' ? 'none' : next.hat };
+      return { ...next, glasses: 'none', hat: wearsHat(next) ? 'none' : next.hat };
     case 'top':
     case 'pattern':
       return { ...next, jacket: 'none', neck: 'none', bag: 'none', pose: 'relaxed', item: 'none' };
@@ -253,6 +286,8 @@ export function tileLook(look: AvatarLook, part: AvatarPart, choice: string): Av
     case 'neck':
     case 'bag':
       return { ...next, pose: 'relaxed', item: 'none' };
+    case 'build':
+      return { ...next, jacket: 'none', neck: 'none', bag: 'none', pose: 'relaxed', item: 'none' };
     case 'bottom':
     case 'shoes':
       return { ...next, item: 'none', bag: 'none', pose: 'relaxed' };

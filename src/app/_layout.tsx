@@ -78,6 +78,7 @@ function RootNavigator() {
             <Stack.Screen name="start" options={{ animation: 'slide_from_left', gestureEnabled: false }} />
             <Stack.Screen name="past" />
             <Stack.Screen name="profile" />
+            <Stack.Screen name="avatar" />
             <Stack.Screen name="memories" />
             <Stack.Screen name="suggestions" />
             <Stack.Screen name="account" />
