@@ -12,7 +12,7 @@ export interface AvatarDrawing {
   view: readonly [number, number, number, number];
 }
 
-function headShapes(look: AvatarLook): { behind: AvatarShape[]; front: AvatarShape[] } {
+function headShapes(look: AvatarLook, blink = false): { behind: AvatarShape[]; front: AvatarShape[] } {
   const fit = HAT_FIT[look.hat];
   const hair = fit === 'hide' ? { back: [], front: [], shadow: [] } : hairLayers(look, fit === 'press');
   const hat = hatOf(look);
@@ -24,7 +24,7 @@ function headShapes(look: AvatarLook): { behind: AvatarShape[]; front: AvatarSha
       ...faceBase(look),
       ...hair.shadow,
       ...beard(look),
-      ...features(look),
+      ...features(look, blink),
       ...mouthOf(look),
       ...jewelShapes(covered ? { ...look, earrings: 'none' } : look),
       ...(covered ? [...hat.front, ...glassesShapes(look)] : [...glassesShapes(look), ...hair.front, ...hat.front]),
@@ -40,13 +40,13 @@ export function forSize(shapes: readonly AvatarShape[], scale: number): AvatarSh
   return shapes.filter((shape) => shape.fill !== undefined || (shape.width ?? 1) * scale >= 0.42);
 }
 
-/** L'avatar en pied. */
-export function drawAvatar(look: AvatarLook): AvatarDrawing {
+/** L'avatar en pied. `blink` : les yeux fermés, le temps d'un clignement. */
+export function drawAvatar(look: AvatarLook, blink = false): AvatarDrawing {
   const frame = frameOf(look);
   const body = bodyLayers(look, frame);
   const bag = bagShapes(look, frame);
   const item = itemShapes(look, frame);
-  const head = headShapes(look);
+  const head = headShapes(look, blink);
   const wide = look.item === 'none' && look.stance === 'standing' ? 200 : 244;
   return {
     shapes: [...item.behind, ...head.behind, ...body.behind, ...bag.behind, ...body.legs, ...body.torso, ...neckShapes(look), ...bag.front, ...item.front.filter(() => look.item === 'float'), ...body.arms, ...body.front, ...item.front.filter(() => look.item !== 'float'), ...head.front],

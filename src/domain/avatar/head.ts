@@ -173,7 +173,21 @@ function happyEye(look: AvatarLook, side: 1 | -1): AvatarShape[] {
   return shapes;
 }
 
-function eyes(look: AvatarLook): AvatarShape[] {
+/** Un œil ouvert qui cligne : la paupière descend jusqu'en bas, les cils vers le bas. */
+function shutEye(look: AvatarLook, form: EyeForm, side: 1 | -1): AvatarShape[] {
+  const place = (d: string) => onHead(side === 1 ? d : flip(d));
+  const { x, y, w, h } = eyeBox(look);
+  const curves = eyeCurves(form, eyeBox(look));
+  const skin = SKIN[look.skin];
+  const shapes: AvatarShape[] = [
+    { d: place(curves.white), fill: look.shadow === 'none' ? skin : mixHex(skin, SHADOW[look.shadow], 0.8) },
+    { d: place(curves.low), stroke: INK, width: look.lashes === 'full' ? 3 : 2.3 },
+  ];
+  if (look.lashes !== 'none') shapes.push({ d: place([0.5, 0.78, 1].map((k, i) => `M${p(x + w * k, y + h * (0.72 - i * 0.3))}L${p(x + w * (k + 0.14 + i * 0.08), y + h * (1.3 - i * 0.34))}`).join('')), stroke: INK, width: 1.3 });
+  return shapes;
+}
+
+function eyes(look: AvatarLook, blink: boolean): AvatarShape[] {
   const skin = SKIN[look.skin];
   const eye = eyeBox(look);
   const shapes: AvatarShape[] = [];
@@ -188,8 +202,9 @@ function eyes(look: AvatarLook): AvatarShape[] {
     const peak = y + form.top * h * 0.75 - 3.6;
     shapes.push({ d: bothSides(`M${p(x - w * 0.72, peak + 2.6)}Q${p(x + w * 0.1, peak - 2.2)} ${p(x + w * 0.94, peak + 3.4)}`), stroke: skinShade(skin, 0.5), width: 1.1, opacity: 0.75 });
   }
-  shapes.push(...(form ? openEye(look, form, -1) : happyEye(look, -1)));
-  shapes.push(...(form && look.eyes !== 'wink' ? openEye(look, form, 1) : happyEye(look, 1)));
+  const draw = blink ? shutEye : openEye;
+  shapes.push(...(form ? draw(look, form, -1) : happyEye(look, -1)));
+  shapes.push(...(form && look.eyes !== 'wink' ? draw(look, form, 1) : happyEye(look, 1)));
   return shapes;
 }
 
@@ -378,7 +393,8 @@ export const earLobe = (look: AvatarLook): readonly [number, number] => [faceWid
 export function faceBase(look: AvatarLook): AvatarShape[] {
   return [{ d: faceOutline(look), fill: SKIN[look.skin] }, ...complexion(look)];
 }
-export const features = (look: AvatarLook): AvatarShape[] => [...nose(look), ...eyes(look), ...brows(look)];
+/** `blink` : les yeux fermés, le temps d'un clignement. */
+export const features = (look: AvatarLook, blink = false): AvatarShape[] => [...nose(look), ...eyes(look, blink), ...brows(look)];
 export const mouthOf = mouth;
 /** Hauteur et place des yeux : les lunettes s'y posent. */
 export const eyesOf = eyeBox;
