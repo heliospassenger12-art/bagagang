@@ -1,20 +1,22 @@
 import { router } from 'expo-router';
 import { useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { session, useSession } from '@/data/session';
 import { todayISO, tripStatus } from '@/domain/dates';
-import { nextTripStep, type NextStepKey } from '@/domain/nextStep';
+import { neverOrganized, nextTripStep, type NextStepKey } from '@/domain/nextStep';
 import { canView, canViewMedia } from '@/domain/permissions';
 import { t } from '@/i18n';
+import { DEMO_TRIP_NAME } from '@/services/demo';
 import { Button, Card, Icon, IconButton, Text, useTheme, type IconName } from '@/ui';
 
 const STEP_ICONS: Record<NextStepKey, IconName> = {
   expense: 'wallet-outline',
   book: 'book-outline',
   memories: 'images-outline',
+  own: 'airplane-outline',
 };
 
 const EMPTY: string[] = [];
@@ -27,6 +29,8 @@ function stepHref(key: NextStepKey, tripId: string): string {
       return `/trip/${tripId}/book`;
     case 'memories':
       return `/trip/${tripId}/albums`;
+    case 'own':
+      return '/trip/new';
   }
 }
 
@@ -35,12 +39,18 @@ function stepHref(key: NextStepKey, tripId: string): string {
  * l'identité affichée voit. La croix la range pour de bon (sur ce téléphone, pour ce voyage).
  */
 export function NextStepCard({ ctx }: { ctx: TripContext }) {
-  const { trip, tripId, me } = ctx;
+  const { trip, tripId, me, members } = ctx;
   const { spacing, colors, radius } = useTheme();
   const dismissed = useSession((state) => state.dismissedStepsByTrip?.[tripId] ?? EMPTY);
   const expenses = useRows('expenses', (row) => row.tripId === tripId, [tripId]);
   const albums = useRows('albums', (row) => row.tripId === tripId, [tripId]);
-  const media = useRows('media', (row) => row.tripId === tripId && row.kind === 'photo', [tripId]);
+  // Sur le site, les photos des autres n'arrivent jamais sur l'appareil : seules les miennes feraient un livre.
+  const media = useRows(
+    'media',
+    (row) => row.tripId === tripId && row.kind === 'photo' && (Platform.OS !== 'web' || row.authorId === me.id),
+    [tripId, me.id],
+  );
+  const myTrips = useRows('trips', (row) => row.createdBy === me.id, [me.id]);
 
   const step = useMemo(
     () =>
@@ -48,13 +58,16 @@ export function NextStepCard({ ctx }: { ctx: TripContext }) {
         status: tripStatus(trip, todayISO(new Date(), trip.timezone)),
         expenseCount: expenses.filter((expense) => canView(expense, me.id, trip)).length,
         photoCount: media.filter((item) => canViewMedia(item, albums.find((album) => album.id === item.albumId), me.id, trip)).length,
+        guest: neverOrganized(myTrips, me.id, DEMO_TRIP_NAME),
         dismissed,
       }),
-    [trip, expenses, albums, media, me.id, dismissed],
+    [trip, expenses, albums, media, myTrips, me.id, dismissed],
   );
   if (!step) return null;
 
   const title = t(`trip.nextStep.${step}.title`);
+  // Seul dans son voyage, il n'y a pas de comptes à faire entre amis.
+  const body = t(step === 'expense' && members.length < 2 ? 'trip.nextStep.expense.bodySolo' : `trip.nextStep.${step}.body`);
   return (
     // Couleur d'accent (corail) : la suggestion se distingue des raccourcis, en clair comme en sombre.
     <Card testID={`next-step-${step}`} style={{ backgroundColor: colors.accentSoft, borderColor: colors.accent, borderWidth: 1.5 }}>
@@ -64,11 +77,11 @@ export function NextStepCard({ ctx }: { ctx: TripContext }) {
         </View>
         <View style={[styles.flex, { gap: 2 }]}>
           <Text variant="caption" tone="secondary" weight="semibold">
-            {t('trip.nextStep.label')}
+            {t(step === 'own' ? 'trip.nextStep.after' : 'trip.nextStep.label')}
           </Text>
           <Text variant="headline">{title}</Text>
           <Text variant="footnote" tone="secondary">
-            {t(`trip.nextStep.${step}.body`)}
+            {body}
           </Text>
         </View>
         <IconButton
@@ -84,7 +97,7 @@ export function NextStepCard({ ctx }: { ctx: TripContext }) {
         variant="accent"
         size="sm"
         onPress={() => router.push(stepHref(step, tripId))}
-        accessibilityLabel={`${title}. ${t(`trip.nextStep.${step}.body`)}`}
+        accessibilityLabel={`${title}. ${body}`}
         style={{ marginTop: spacing.md, alignSelf: 'flex-start' }}
         testID="next-step-action"
       />

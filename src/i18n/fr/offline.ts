@@ -228,8 +228,11 @@ export const offline = {
     capcut: 'Montage dans CapCut',
     capcutHint: 'Vos photos et vidéos restent dans BagaGang ; CapCut peut demander une connexion pour ses modèles et sa musique.',
   },
-  sync: {
-    title: 'Synchronisation entre téléphones et sauvegarde en ligne',
-    body: 'Elle arrivera avec le compte en ligne. Aujourd’hui, ce voyage n’existe que sur ce téléphone : s’il est perdu ou réinitialisé, les données le sont aussi. Le carnet PDF permet déjà d’en garder une trace.',
+  copy: {
+    online: 'Ce voyage est aussi en ligne',
+    onlineBody: 'Chiffré, lisible par le gang seul. Un nouveau téléphone le retrouve avec votre compte et votre code de secours.',
+    siteFiles: 'Les photos et les fichiers, eux, restent sur cet appareil.',
+    here: 'Ce voyage n’est que sur ce téléphone',
+    hereBody: 'Perdu ou réinitialisé, il disparaît avec lui. Le carnet PDF en garde une trace.',
   },
 } as const;

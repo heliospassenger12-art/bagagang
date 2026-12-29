@@ -54,7 +54,7 @@ paths:
   2 « Qui vient ? » (`WhoStep` : adultes, enfants, animaux ; chacun est dessiné, `TravelersStage` ; aucune invitation ici) ; 3 « Quel budget ? » (`BudgetStep`). Tout est enregistré au fur et à mesure : le
   chevron revient en arrière sans rien perdre (`where` = la question 1 remplie, elle modifie le voyage). « Je pars en solo »
   règle l'étape Gang du fil ; « Passer » la laisse à faire. Fin : la page du voyage, directement, sans animation (28/12). Ne pas rajouter de question. Ensuite, le fil « Préparer le voyage » guide
-  jusqu'au départ ; pendant et après, UNE suggestion (`NextStepCard`, `nextTripStep` ; au retour : le livre s'il y a des photos, sinon les ajouter), fermée pour de bon par sa croix.
+  jusqu'au départ ; pendant et après, UNE suggestion (`NextStepCard`, `nextTripStep` ; au retour : le livre s'il y a des photos à soi sur l'appareil ; sinon, pour l'invité qui n'a jamais organisé de voyage, « À votre tour ? » vers `/trip/new` ; sinon les photos à ajouter), fermée pour de bon par sa croix.
 
   Destination (« Où allez-vous ? », `DestinationField`) : propositions des villes connues (`DESTINATIONS`,
   `src/data/destinations.ts`, recherche dans `src/domain/destinations.ts`) ; une ville reconnue règle fuseau et devise

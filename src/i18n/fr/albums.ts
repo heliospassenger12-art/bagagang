@@ -143,6 +143,7 @@ export const albums = {
     partial: '{saved} enregistrés dans Photos, {failed} en échec',
     denied: 'Accès à Photos refusé. Autorisez l’ajout de photos dans Réglages › BagaGang.',
     unavailable: 'L’enregistrement dans Photos n’est pas disponible sur cet appareil.',
+    site: 'Ici, ouvrez une photo puis « Partager » : elle s’enregistre dans Photos.',
     nothing: 'Rien à enregistrer.',
   },
   deleteMedia: {

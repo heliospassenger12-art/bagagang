@@ -13,7 +13,7 @@ import { NeedsNetworkCard } from './NeedsNetworkCard';
 import { NetworkStatusRow } from './NetworkStatusRow';
 import { OfflineCategoryRow } from './OfflineCategoryRow';
 import { OfflineHeroCard } from './OfflineHeroCard';
-import { SyncSoonCard } from './SyncSoonCard';
+import { OnlineCopyCard } from './OnlineCopyCard';
 import { useOfflineCheck } from './useOfflineCheck';
 
 export interface OfflineContentProps {
@@ -95,7 +95,7 @@ export function OfflineContent({ ctx }: OfflineContentProps) {
         <MoreOptions title={t('offline.needsNetwork.more')} summary={t('offline.needsNetwork.title')} testID="offline-more-info">
           <View style={{ gap: spacing.md }}>
             <NeedsNetworkCard />
-            <SyncSoonCard />
+            <OnlineCopyCard tripId={tripId} />
           </View>
         </MoreOptions>
       </View>

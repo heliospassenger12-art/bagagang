@@ -17,7 +17,7 @@ export function InstallRow({ hasTrips }: { hasTrips: boolean }) {
     <>
       <ListRow
         title={t('home.install.title')}
-        subtitle={t('home.install.hint')}
+        subtitle={t(guide === 'iphone' && !hasTrips ? 'home.install.hintBefore' : 'home.install.hint')}
         left={<Icon name="download-outline" tone="primary" />}
         onPress={() => setOpen(true)}
         chevron
@@ -39,7 +39,7 @@ export function InstallRow({ hasTrips }: { hasTrips: boolean }) {
           {/* Sur Android, l'appli installée retrouve ce que le navigateur a gardé : seul l'iPhone repart de zéro. */}
           {guide === 'iphone' ? (
             <Text variant="footnote" tone="secondary" testID="install-warning">
-              {t(hasTrips ? 'home.install.trips' : 'home.install.before')}
+              {`${t(hasTrips ? 'home.install.trips' : 'home.install.before')} ${t('home.install.safari')}`}
             </Text>
           ) : null}
         </View>

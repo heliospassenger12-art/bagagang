@@ -43,8 +43,8 @@ export function JoinTripScreen() {
         <EmptyState
           icon="person-circle-outline"
           title={t('account.join.entry')}
-          message={t('common.errors.needsAccount')}
-          actionLabel={t('account.invite.signIn')}
+          message={t('account.join.needAccount')}
+          actionLabel={t('account.join.signIn')}
           onAction={() => router.push('/account')}
         />
       </Screen>

@@ -55,7 +55,7 @@ export const account = {
   errors: {
     email: 'Vérifiez l’adresse e-mail.',
     code: 'Code incorrect ou expiré.',
-    notSent: 'L’e-mail n’a pas pu partir. Le problème vient de BagaGang, pas de votre adresse. Réessayez plus tard.',
+    notSent: 'L’e-mail n’a pas pu partir. Le problème vient de BagaGang, pas de votre adresse. Réessayez plus tard : rien n’est perdu.',
     serverDown: 'Le problème vient de BagaGang. Réessayez dans quelques minutes.',
     noRoom: 'Vos voyages sont là, mais l’appareil manque de place pour les rouvrir. Libérez de la place, puis réessayez.',
     otherAccount: 'Cet appareil est relié à un autre compte. Cachez d’abord ses voyages, avec le bouton du bas.',
@@ -97,7 +97,9 @@ export const account = {
   join: {
     title: 'Rejoindre',
     entry: 'Rejoindre un voyage',
-    entryA11y: 'Rejoindre le voyage d’un ami avec son code',
+    entryA11y: 'Rejoindre le voyage d’un ami avec son lien',
+    needAccount: 'Il faut juste votre e-mail, pas de mot de passe.',
+    signIn: 'Continuer',
     codeLabel: 'Lien ou code reçu',
     codePlaceholder: 'ABCD-2345',
     check: 'Voir le voyage',
@@ -112,7 +114,7 @@ export const account = {
     joined: 'Bienvenue dans le voyage !',
     already: 'Vous êtes déjà dans ce voyage.',
     open: 'Ouvrir le voyage',
-    notFound: 'Ce code ne correspond à aucun voyage.',
+    notFound: 'Ce lien ne marche plus, ou le code est mal écrit. Un lien dure 7 jours au plus : demandez-en un nouveau.',
     invalidCode: 'Le code a 8 lettres et chiffres.',
     needsLink: 'Ce voyage est chiffré. Ouvrez ou collez le lien complet reçu.',
   },

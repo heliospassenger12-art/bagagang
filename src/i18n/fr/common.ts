@@ -64,7 +64,7 @@ export const common = {
   confirmDeleteMessage: 'Cette action est définitive.',
   permissionDeniedTitle: 'Autorisation nécessaire',
   openSettings: 'Ouvrir les réglages',
-  notAvailableOnWeb: 'Disponible uniquement sur téléphone',
+  notAvailableOnWeb: 'Pas possible sur le site',
   remindersChannel: 'Rappels de voyage',
   errors: {
     notFound: 'Cet élément n’existe plus.',

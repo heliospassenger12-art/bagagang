@@ -1,6 +1,8 @@
-import { StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
+import { installGuide } from '@/services/webApp';
 import { Card, Icon, Text, useTheme } from '@/ui';
 
 /**
@@ -9,6 +11,9 @@ import { Card, Icon, Text, useTheme } from '@/ui';
  */
 export function MemoriesNote() {
   const { colors, spacing } = useTheme();
+  /** Safari peut effacer un site resté sept jours sans visite, sauf s'il est posé sur l'écran d'accueil. */
+  const [fragile] = useState(() => installGuide() === 'iphone');
+  const caveat = fragile ? 'caveatSafari' : Platform.OS === 'web' ? 'caveatSite' : 'caveat';
   return (
     <Card elevated={false} padding="md" testID="memories-note">
       <View style={[styles.row, { gap: spacing.md }]}>
@@ -23,7 +28,7 @@ export function MemoriesNote() {
             {t('memories.note.body')}
           </Text>
           <Text variant="footnote" tone="secondary">
-            {t('memories.note.caveat')}
+            {t(`memories.note.${caveat}`)}
           </Text>
           <View style={[styles.row, { gap: spacing.xs + 2, marginTop: spacing.xs }]}>
             <Icon name="lock-closed-outline" size={14} tone="tertiary" style={styles.lock} />

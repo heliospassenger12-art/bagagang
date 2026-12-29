@@ -11,10 +11,12 @@ export const home = {
   example: 'Voir un exemple',
   exampleHint: 'Un voyage déjà rempli, pour essayer',
   more: 'Et aussi',
-  joinHint: 'Avec le lien ou le code d’un ami',
+  joinHint: 'Avec le lien reçu d’un ami',
   install: {
     title: 'Installer l’appli',
     hint: 'Sur l’écran d’accueil, en plein écran',
+    hintBefore: 'À faire avant de créer un voyage',
+    safari: 'Dans Safari, tout peut s’effacer après 7 jours sans visite.',
     iphone: {
       one: 'Dans Safari, touchez « Partager » (le carré avec une flèche).',
       two: 'Choisissez « Sur l’écran d’accueil », puis « Ajouter ».',

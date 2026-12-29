@@ -17,7 +17,7 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
-import { useRows } from '@/data/db';
+import { useDbStore } from '@/data/db';
 import { useStoresHydrated } from '@/data/hydration';
 import { useCurrentUserId, useSession } from '@/data/session';
 import { useSyncStore } from '@/data/syncState';
@@ -62,7 +62,8 @@ export function useBackgroundTasks(): void {
     });
   }, [hydrated]);
 
-  const hasTrip = useRows('trips', () => true, []).length > 0;
+  // Un vrai ou faux : la racine de l'app ne se redessine pas à chaque voyage modifié.
+  const hasTrip = useDbStore((state) => Object.keys(state.trips).length > 0);
   useEffect(() => {
     if (hydrated && hasTrip) void keepSiteData();
   }, [hydrated, hasTrip]);

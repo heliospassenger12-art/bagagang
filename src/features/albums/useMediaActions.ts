@@ -36,7 +36,7 @@ export function useMediaActions(ctx: TripContext) {
         if (result.status === 'denied') {
           toast.show(t('albums.save.denied'), { tone: 'danger' });
         } else if (result.status === 'unavailable') {
-          toast.show(Platform.OS === 'web' ? t('common.notAvailableOnWeb') : t('albums.save.unavailable'));
+          toast.show(t(Platform.OS === 'web' ? 'albums.save.site' : 'albums.save.unavailable'));
         } else if (result.failed > 0) {
           toast.show(t('albums.save.partial', { saved: result.saved, failed: result.failed }), {
             tone: result.saved > 0 ? 'default' : 'danger',

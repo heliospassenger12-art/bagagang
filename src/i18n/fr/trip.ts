@@ -486,9 +486,16 @@ export const trip = {
   },
   nextStep: {
     label: 'À faire maintenant',
+    after: 'Et après ?',
     close: 'Masquer cette suggestion',
-    expense: { title: 'Une dépense ?', body: 'Notez-la : les comptes se font tout seuls.', action: 'Ajouter' },
+    expense: {
+      title: 'Une dépense ?',
+      body: 'Notez-la : les comptes se font tout seuls.',
+      bodySolo: 'Notez-la : vous suivez votre budget.',
+      action: 'Ajouter',
+    },
     book: { title: 'Votre livre du voyage', body: 'Vos photos jour par jour, à garder ou à imprimer.', action: 'Feuilleter' },
     memories: { title: 'Vos plus belles photos', body: 'Ajoutez-les : le livre du voyage se fait tout seul.', action: 'Ajouter' },
+    own: { title: 'À votre tour ?', body: 'Trois questions, et c’est lancé.', action: 'Créer mon voyage' },
   },
 } as const;
