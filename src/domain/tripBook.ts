@@ -20,6 +20,12 @@ import type { Album, ID, ISODate, MediaItem, PlanEvent, Trip } from './types';
 
 /** A4 en points, comme le PDF. */
 export const BOOK_PAGE = { width: 595, height: 842 } as const;
+/**
+ * Pour un imprimeur : 3 mm de décor de plus de chaque côté (le « fond perdu », coupé à la fin), et un nombre de pages
+ * multiple de quatre, sinon des pages blanches s'ajoutent.
+ */
+export const BOOK_BLEED = 8.5;
+const PRINT_MULTIPLE = 4;
 /** Au-delà, le fichier devient trop lourd à fabriquer et à envoyer depuis un téléphone. */
 export const BOOK_MAX_PHOTOS = 100;
 const PER_PAGE = 4;
@@ -165,6 +171,12 @@ export interface BookLabels {
   brand: string;
   /** « Organisez le vôtre », à côté du code. */
   own: string;
+  /** Pages à remplir au stylo, seulement dans le livre pour l'imprimeur. */
+  best: string;
+  notes: string;
+  /** Quatre débuts de phrase. */
+  prompts: readonly string[];
+  glue: string;
 }
 
 export interface BookInput {
@@ -421,6 +433,95 @@ export function buildTripBook(input: BookInput): BookPage[] {
   const wide = photos.find((photo) => photo.width >= photo.height);
   const gang = gangPage(input);
   return [coverPage(input, wide ?? photos[0]), ...(gang ? [gang] : []), ...chapters.flatMap(chapterPages), endPage(input)];
+}
+
+// ---------------------------------------------------------------------------
+// Pour un imprimeur
+// ---------------------------------------------------------------------------
+
+/** Des lignes pour écrire. */
+const rules = (x: number, y: number, w: number, count: number, step: number, color: string): BookElement[] =>
+  Array.from({ length: count }, (_, index) => ({ kind: 'rect', x, y: y + index * step, w, h: 1.4, color, opacity: 0.35 }));
+
+function penTitle(title: string, tint: Tint, id: PictureStickerId): BookElement[] {
+  return [
+    { kind: 'rays', x: 220, y: -330, w: 760, h: 760, color: '#FFFFFF', strength: 0.3 },
+    text(title, { x: MARGIN, y: 46, w: 370 }, { size: fitSize(title, 370, 2, 40, 22), color: tint.ink, lines: 2 }),
+    sticker(id, 430, 30, 124, 6),
+  ];
+}
+
+const card = (box: Box): BookElement[] => [
+  { kind: 'rect', ...box, x: box.x + 3, y: box.y + 6, color: BOOK_COLORS.night, opacity: 0.16, radius: 22 },
+  { kind: 'rect', ...box, color: BOOK_COLORS.paper, radius: 22 },
+];
+
+/** Pas le jaune : illisible sur du blanc. */
+const PEN_NAMES: readonly Tint[] = [BOOK_COLORS.violet, BOOK_COLORS.lagon, BOOK_COLORS.bleu, BOOK_COLORS.corail];
+
+/** « Le meilleur moment de chacun » : un prénom, des lignes. */
+function bestPage(names: readonly string[], labels: BookLabels): BookPage {
+  const tint = BOOK_COLORS.corail;
+  const people = names.map((name) => name.trim()).filter(Boolean).slice(0, 6);
+  const height = Math.min(200, (BOOK_PAGE.height - 170 - MARGIN + 14) / Math.max(1, people.length) - 14);
+  const lines = Math.max(1, Math.floor((height - 50) / 32));
+  return {
+    background: tint.fill,
+    elements: [
+      ...penTitle(labels.best, tint, 'crew'),
+      ...people.flatMap((name, index) => {
+        const y = 170 + index * (height + 14);
+        const color = PEN_NAMES[index % PEN_NAMES.length]!.fill;
+        const size = fitSize(name, 440, 1, 24, 13);
+        return [...card({ x: MARGIN, y, w: 515, h: height }), text(name, { x: MARGIN + 22, y: y + 12, w: 470 }, { size, color }), ...rules(MARGIN + 22, y + 68, 470, lines, 32, BOOK_COLORS.night)];
+      }),
+    ],
+  };
+}
+
+/** Quatre débuts de phrase à finir au stylo. */
+function notesPage(labels: BookLabels): BookPage {
+  const tint = BOOK_COLORS.violet;
+  return {
+    background: tint.fill,
+    elements: [
+      ...penTitle(labels.notes, tint, 'writer'),
+      ...labels.prompts.slice(0, 4).flatMap((prompt, index) => {
+        const y = 170 + index * 160;
+        return [...card({ x: MARGIN, y, w: 515, h: 146 }), text(prompt, { x: MARGIN + 22, y: y + 14, w: 470 }, { size: fitSize(prompt, 470, 1, 22, 13), color: tint.fill }), ...rules(MARGIN + 22, y + 74, 470, 2, 38, BOOK_COLORS.night)];
+      }),
+    ],
+  };
+}
+
+/** Une grande feuille où coller un billet, un ticket, une carte. */
+function gluePage(labels: BookLabels): BookPage {
+  const tint = BOOK_COLORS.bleu;
+  const corner = (x: number, y: number, tilt: number): BookElement => ({ kind: 'rect', x: x - 50, y: y - 13, w: 100, h: 26, tilt, color: tint.tape, opacity: 0.9, radius: 2 });
+  return {
+    background: tint.fill,
+    elements: [...penTitle(labels.glue, tint, 'cones'), ...card({ x: MARGIN, y: 178, w: 515, h: 612 }), corner(62, 196, -45), corner(533, 196, 45), corner(62, 772, 45), corner(533, 772, -45)],
+  };
+}
+
+export interface PrinterBook {
+  /** La feuille, fond perdu compris. */
+  sheet: { width: number; height: number };
+  pages: BookPage[];
+}
+
+/** Le même livre, prêt pour un imprimeur : pages à écrire pour tomber juste, décor qui dépasse de la coupe. */
+export function printerBook(pages: readonly BookPage[], names: readonly string[], labels: BookLabels): PrinterBook {
+  const last = pages.at(-1);
+  if (!last) return { sheet: { ...BOOK_PAGE }, pages: [] };
+  const missing = (PRINT_MULTIPLE - (pages.length % PRINT_MULTIPLE)) % PRINT_MULTIPLE;
+  const extra = [notesPage(labels), bestPage(names, labels), gluePage(labels)].slice(0, missing);
+  const move = (page: BookPage): BookPage => ({ ...page, elements: page.elements.map((element) => ({ ...element, x: element.x + BOOK_BLEED, y: element.y + BOOK_BLEED })) });
+  return {
+    sheet: { width: BOOK_PAGE.width + 2 * BOOK_BLEED, height: BOOK_PAGE.height + 2 * BOOK_BLEED },
+    // La dernière page reste le dos du livre.
+    pages: [...pages.slice(0, -1), ...extra, last].map(move),
+  };
 }
 
 /** Rayons de lumière en éventail, dans un carré de côté `size` (même dessin que `Rays`). */

@@ -488,6 +488,7 @@ export const trip = {
     label: 'À faire maintenant',
     close: 'Masquer cette suggestion',
     expense: { title: 'Une dépense ?', body: 'Notez-la : les comptes se font tout seuls.', action: 'Ajouter' },
-    memories: { title: 'Vos souvenirs', body: 'Photos, cartes et films du voyage, au même endroit.', action: 'Voir' },
+    book: { title: 'Votre livre du voyage', body: 'Vos photos jour par jour, à garder ou à imprimer.', action: 'Feuilleter' },
+    memories: { title: 'Vos plus belles photos', body: 'Ajoutez-les : le livre du voyage se fait tout seul.', action: 'Ajouter' },
   },
 } as const;

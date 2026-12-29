@@ -29,6 +29,10 @@ const LABELS: BookLabels = {
   end: t('book.end'),
   brand: t('book.brand'),
   own: t('book.own'),
+  best: t('book.best'),
+  notes: t('book.notes'),
+  prompts: [t('book.promptLaugh'), t('book.promptMeal'), t('book.promptWords'), t('book.promptNext')],
+  glue: t('book.glue'),
 };
 
 /**

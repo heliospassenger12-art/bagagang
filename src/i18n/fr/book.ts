@@ -11,6 +11,14 @@ export const book = {
   end: 'À la prochaine aventure !',
   brand: 'Fait avec BagaGang',
   own: 'Organisez le\u00a0vôtre',
+  // Les pages à remplir au stylo (livre pour l'imprimeur)
+  best: 'Le meilleur moment de chacun',
+  notes: 'On s’en souviendra',
+  promptLaugh: 'Le plus gros fou rire',
+  promptMeal: 'Le meilleur repas',
+  promptWords: 'La phrase culte',
+  promptNext: 'La prochaine fois, on…',
+  glue: 'Billets et tickets à coller ici',
   // --- L'écran
   page: '{page} / {total}',
   pageA11y: 'Page {page} sur {total}',

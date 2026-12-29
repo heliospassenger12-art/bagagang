@@ -17,8 +17,12 @@ function hexText(text: string): string {
 
 const bytesOf = (text: string) => Uint8Array.from(text, (letter) => letter.charCodeAt(0));
 
-/** Les morceaux du fichier, à mettre bout à bout (`new Blob(morceaux)`) : aucune copie des images. */
-export function imagePdf(pages: readonly PdfImagePage[], sheet: { width: number; height: number }, title: string): Uint8Array[] {
+/**
+ * Les morceaux du fichier, à mettre bout à bout (`new Blob(morceaux)`) : aucune copie des images. `bleed` : ce que
+ * l'imprimeur coupera de chaque côté, écrit dans le fichier (cadre de coupe, « TrimBox »).
+ */
+export function imagePdf(pages: readonly PdfImagePage[], sheet: { width: number; height: number }, title: string, bleed = 0): Uint8Array[] {
+  const cut = bleed > 0 ? ` /BleedBox [0 0 ${sheet.width} ${sheet.height}] /TrimBox [${bleed} ${bleed} ${sheet.width - bleed} ${sheet.height - bleed}]` : '';
   const parts: Uint8Array[] = [];
   const offsets: number[] = [];
   let length = 0;
@@ -47,7 +51,7 @@ export function imagePdf(pages: readonly PdfImagePage[], sheet: { width: number;
   pages.forEach((page, index) => {
     const id = 4 + index * 3;
     object(id, () =>
-      push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${sheet.width} ${sheet.height}] /Contents ${id + 1} 0 R /Resources << /XObject << /Im ${id + 2} 0 R >> >> >>`),
+      push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${sheet.width} ${sheet.height}]${cut} /Contents ${id + 1} 0 R /Resources << /XObject << /Im ${id + 2} 0 R >> >> >>`),
     );
     object(id + 1, () => stream('', bytesOf(`q ${sheet.width} 0 0 ${sheet.height} 0 0 cm /Im Do Q`)));
     object(id + 2, () =>

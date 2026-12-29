@@ -9,16 +9,16 @@ export interface BookPictures {
   font: string | null;
 }
 
-const { width: W, height: H } = BOOK_PAGE;
+type Sheet = { width: number; height: number };
 const pct = (value: number, total: number) => `${Math.round((value / total) * 1e6) / 1e4}%`;
-const vw = (value: number) => `${Math.round((value / W) * 1e5) / 1e3}vw`;
 
-function place(box: { x: number; y: number; w: number; h: number; tilt?: number }): string {
-  return `left:${pct(box.x, W)};top:${pct(box.y, H)};width:${pct(box.w, W)};height:${pct(box.h, H)}${box.tilt ? `;transform:rotate(${box.tilt}deg)` : ''}`;
+function place(box: { x: number; y: number; w: number; h: number; tilt?: number }, sheet: Sheet): string {
+  return `left:${pct(box.x, sheet.width)};top:${pct(box.y, sheet.height)};width:${pct(box.w, sheet.width)};height:${pct(box.h, sheet.height)}${box.tilt ? `;transform:rotate(${box.tilt}deg)` : ''}`;
 }
 
-function elementHtml(element: BookElement, index: number, pictures: BookPictures): string {
-  const at = place(element);
+function elementHtml(element: BookElement, index: number, pictures: BookPictures, sheet: Sheet): string {
+  const at = place(element, sheet);
+  const vw = (value: number) => `${Math.round((value / sheet.width) * 1e5) / 1e3}vw`;
   switch (element.kind) {
     case 'rect':
       return `<i style="${at};background:${element.color};opacity:${element.opacity ?? 1};border-radius:${vw(element.radius ?? 0)}"></i>`;
@@ -38,16 +38,16 @@ function elementHtml(element: BookElement, index: number, pictures: BookPictures
   }
 }
 
-export function tripBookHtml(pages: readonly BookPage[], pictures: BookPictures): string {
+export function tripBookHtml(pages: readonly BookPage[], pictures: BookPictures, sheet: Sheet = BOOK_PAGE): string {
   let count = 0;
   const body = pages
-    .map((page) => `<section style="background:${page.background}">${page.elements.map((element) => elementHtml(element, (count += 1), pictures)).join('')}</section>`)
+    .map((page) => `<section style="background:${page.background}">${page.elements.map((element) => elementHtml(element, (count += 1), pictures, sheet)).join('')}</section>`)
     .join('');
   const font = pictures.font ? `@font-face{font-family:Livre;src:url(${pictures.font})}` : '';
   // Hauteur un rien plus courte que la page : sinon l'arrondi ajoute une page blanche entre deux.
   return (
     `<!doctype html><html><head><meta charset="utf-8"><style>${font}@page{margin:0}html,body{margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}` +
-    `section{position:relative;width:100%;height:0;padding-top:${pct(H * 0.999, W)};overflow:hidden;page-break-inside:avoid;page-break-after:always}section:last-child{page-break-after:auto}` +
+    `section{position:relative;width:100%;height:0;padding-top:${pct(sheet.height * 0.999, sheet.width)};overflow:hidden;page-break-inside:avoid;page-break-after:always}section:last-child{page-break-after:auto}` +
     `section>*{position:absolute;margin:0}p{font-family:Livre,-apple-system,sans-serif;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}</style></head><body>${body}</body></html>`
   );
 }

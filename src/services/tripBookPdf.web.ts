@@ -5,7 +5,7 @@
 import { Asset } from 'expo-asset';
 
 import { imagePdf, type PdfImagePage } from '@/domain/pdfWriter';
-import { BOOK_COLORS, BOOK_PAGE, raysPath, type BookElement, type BookPage } from '@/domain/tripBook';
+import { BOOK_BLEED, BOOK_COLORS, BOOK_PAGE, raysPath, type BookElement, type BookPage } from '@/domain/tripBook';
 import { brand } from '@/ui/brand';
 import { STICKER_PICTURES } from '@/ui/stickers';
 
@@ -14,8 +14,9 @@ import type { TripBookJob } from './tripBookPdf';
 
 export type { TripBookJob };
 
-/** 200 points par pouce : net une fois imprimé. */
-const SCALE = 200 / 72;
+/** 200 points par pouce : net chez soi. Un imprimeur en demande 300, et prévient en dessous. */
+const HOME_SCALE = 200 / 72;
+const PRINTER_SCALE = 300 / 72;
 const JPEG_QUALITY = 0.86;
 
 type Pictures = (element: Extract<BookElement, { kind: 'photo' | 'cover' | 'sticker' }>) => Promise<HTMLImageElement | null>;
@@ -75,13 +76,14 @@ async function drawElement(ctx: CanvasRenderingContext2D, element: BookElement, 
   ctx.restore();
 }
 
-async function drawPage(canvas: HTMLCanvasElement, page: BookPage, pictures: Pictures): Promise<PdfImagePage> {
+async function drawPage(canvas: HTMLCanvasElement, page: BookPage, scale: number, pictures: Pictures): Promise<PdfImagePage> {
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('canvas indisponible');
-  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.imageSmoothingQuality = 'high';
   ctx.fillStyle = page.background;
-  ctx.fillRect(0, 0, BOOK_PAGE.width, BOOK_PAGE.height);
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
   for (const element of page.elements) await drawElement(ctx, element, pictures);
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', JPEG_QUALITY));
   if (!blob) throw new Error('page non dessinée');
@@ -92,8 +94,10 @@ async function drawPage(canvas: HTMLCanvasElement, page: BookPage, pictures: Pic
 export async function makeTripBook(job: TripBookJob, onProgress: (done: number, total: number) => void): Promise<string | null> {
   // Une seule toile, réutilisée : Safari limite la mémoire des canvas.
   const canvas = document.createElement('canvas');
-  canvas.width = Math.round(BOOK_PAGE.width * SCALE);
-  canvas.height = Math.round(BOOK_PAGE.height * SCALE);
+  const sheet = job.sheet ?? BOOK_PAGE;
+  const scale = job.sheet ? PRINTER_SCALE : HOME_SCALE;
+  canvas.width = Math.round(sheet.width * scale);
+  canvas.height = Math.round(sheet.height * scale);
   const drawings = new Map<string, Promise<HTMLImageElement | null>>();
   const drawing = (key: string, source: number) => {
     const known = drawings.get(key) ?? loadImage(Asset.fromModule(source).uri).catch(() => null);
@@ -111,10 +115,10 @@ export async function makeTripBook(job: TripBookJob, onProgress: (done: number, 
     await document.fonts.load(`700 40px ${brand.fontFamily}`).catch(() => undefined);
     const drawn: PdfImagePage[] = [];
     for (const page of job.pages) {
-      drawn.push(await drawPage(canvas, page, pictures));
+      drawn.push(await drawPage(canvas, page, scale, pictures));
       onProgress(drawn.length, job.pages.length);
     }
-    return URL.createObjectURL(new Blob(imagePdf(drawn, BOOK_PAGE, `${job.tripName} - ${job.title}`) as BlobPart[], { type: 'application/pdf' }));
+    return URL.createObjectURL(new Blob(imagePdf(drawn, sheet, `${job.tripName} - ${job.title}`, job.sheet ? BOOK_BLEED : 0) as BlobPart[], { type: 'application/pdf' }));
   } catch (error) {
     console.warn('[livre] PDF impossible', error instanceof Error ? error.message : '');
     return null;

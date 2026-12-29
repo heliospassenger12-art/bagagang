@@ -7,13 +7,13 @@ import type { TripContext } from '@/data/hooks';
 import { session, useSession } from '@/data/session';
 import { todayISO, tripStatus } from '@/domain/dates';
 import { nextTripStep, type NextStepKey } from '@/domain/nextStep';
-import { canView } from '@/domain/permissions';
-import { memoriesPath } from '@/features/memories';
+import { canView, canViewMedia } from '@/domain/permissions';
 import { t } from '@/i18n';
 import { Button, Card, Icon, IconButton, Text, useTheme, type IconName } from '@/ui';
 
 const STEP_ICONS: Record<NextStepKey, IconName> = {
   expense: 'wallet-outline',
+  book: 'book-outline',
   memories: 'images-outline',
 };
 
@@ -23,8 +23,10 @@ function stepHref(key: NextStepKey, tripId: string): string {
   switch (key) {
     case 'expense':
       return `/trip/${tripId}/expense/new`;
+    case 'book':
+      return `/trip/${tripId}/book`;
     case 'memories':
-      return memoriesPath({ tripId });
+      return `/trip/${tripId}/albums`;
   }
 }
 
@@ -37,15 +39,18 @@ export function NextStepCard({ ctx }: { ctx: TripContext }) {
   const { spacing, colors, radius } = useTheme();
   const dismissed = useSession((state) => state.dismissedStepsByTrip?.[tripId] ?? EMPTY);
   const expenses = useRows('expenses', (row) => row.tripId === tripId, [tripId]);
+  const albums = useRows('albums', (row) => row.tripId === tripId, [tripId]);
+  const media = useRows('media', (row) => row.tripId === tripId && row.kind === 'photo', [tripId]);
 
   const step = useMemo(
     () =>
       nextTripStep({
         status: tripStatus(trip, todayISO(new Date(), trip.timezone)),
         expenseCount: expenses.filter((expense) => canView(expense, me.id, trip)).length,
+        photoCount: media.filter((item) => canViewMedia(item, albums.find((album) => album.id === item.albumId), me.id, trip)).length,
         dismissed,
       }),
-    [trip, expenses, me.id, dismissed],
+    [trip, expenses, albums, media, me.id, dismissed],
   );
   if (!step) return null;
 

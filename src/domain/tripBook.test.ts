@@ -1,7 +1,7 @@
 import { imagePdf } from './pdfWriter';
 import { qrDrawing } from './qrDrawing';
 import { makeAlbum, makeEvent, makeTrip } from './testing';
-import { BOOK_MAX_PHOTOS, BOOK_PAGE, bookAlbums, bookFileName, bookSelection, buildTripBook, placePhotos, splitPages, type BookLabels, type BookPage } from './tripBook';
+import { BOOK_BLEED, BOOK_MAX_PHOTOS, BOOK_PAGE, bookAlbums, bookFileName, bookSelection, buildTripBook, placePhotos, printerBook, splitPages, type BookLabels, type BookPage } from './tripBook';
 import { tripBookHtml } from './tripBookHtml';
 import type { MediaItem } from './types';
 
@@ -16,7 +16,7 @@ const mine = makeAlbum({ id: 'a-moi', ownerId: 'me', visibility: 'private' });
 const secret = makeAlbum({ id: 'a-lea', ownerId: 'lea', visibility: 'private' });
 const albums = [group, mine, secret];
 const all = new Set(albums.map((album) => album.id));
-const labels: BookLabels = { gang: 'Le gang', day: (n) => `Jour ${n}`, others: 'Et aussi', days: (n) => `${n} jours`, photos: (n) => `${n} photos`, end: 'Fin', brand: 'BagaGang', own: 'Le vôtre' };
+const labels: BookLabels = { gang: 'Le gang', day: (n) => `Jour ${n}`, others: 'Et aussi', days: (n) => `${n} jours`, photos: (n) => `${n} photos`, end: 'Fin', brand: 'BagaGang', own: 'Le vôtre', best: 'Le meilleur', notes: 'Souvenirs', prompts: ['Un', 'Deux', 'Trois', 'Quatre'], glue: 'À coller' };
 const words = (pages: BookPage[]) => pages.flatMap((page) => page.elements).flatMap((element) => (element.kind === 'text' ? [element.text] : []));
 const book = (photos: MediaItem[], overrides: Partial<Parameters<typeof buildTripBook>[0]> = {}) =>
   buildTripBook({ trip, viewerId: 'me', names: ['Moi', 'Léa'], events: [], photos, site: 'https://exemple.test/app', labels, ...overrides });
@@ -114,6 +114,42 @@ describe('les pages', () => {
 
   it('donne un nom de fichier propre', () => {
     expect(bookFileName('Rome / été', 'Livre')).toBe('Rome été - Livre.pdf');
+  });
+});
+
+describe('le livre pour l’imprimeur', () => {
+  const text = (page: BookPage) => page.elements.flatMap((element) => (element.kind === 'text' ? [element.text] : []));
+
+  it('tombe sur un multiple de quatre pages, le dos toujours en dernier', () => {
+    for (const count of [1, 5, 9, 13, 60]) {
+      const pages = book(Array.from({ length: count }, (_, i) => photo(`p${String(i).padStart(2, '0')}`)));
+      const made = printerBook(pages, ['Moi', 'Léa'], labels).pages;
+      expect(made.length % 4).toBe(0);
+      expect(made.length - pages.length).toBeLessThan(4);
+      expect(text(made.at(-1)!)).toContain('Fin');
+      expect(text(made[0]!)).toEqual(text(pages[0]!));
+    }
+    expect(printerBook([], [], labels).pages).toEqual([]);
+  });
+
+  it('garde tout ce qui se lit à l’intérieur de la coupe', () => {
+    const { pages, sheet } = printerBook(book([photo('a')]), ['Alexandrine-Joséphine de La Tour', 'Bo', 'Cléo', 'Dan', 'Eve', 'Fay', 'Gus'], labels);
+    expect(sheet).toEqual({ width: BOOK_PAGE.width + 2 * BOOK_BLEED, height: BOOK_PAGE.height + 2 * BOOK_BLEED });
+    const safe = BOOK_BLEED + 14; // 5 mm après la coupe
+    for (const element of pages.flatMap((page) => page.elements)) {
+      if (element.kind !== 'text' && element.kind !== 'code') continue;
+      expect(element.x).toBeGreaterThanOrEqual(safe);
+      expect(element.x + element.w).toBeLessThanOrEqual(sheet.width - safe);
+      expect(element.y).toBeGreaterThanOrEqual(safe);
+      expect(element.y + element.h).toBeLessThanOrEqual(sheet.height - safe);
+    }
+  });
+
+  it('écrit le cadre de coupe dans le fichier, seulement pour l’imprimeur', () => {
+    const page = { jpeg: new Uint8Array([0xff, 0xd8, 0xff, 0xd9]), width: 10, height: 20 };
+    const file = (bleed?: number) => Buffer.concat(imagePdf([page], { width: 612, height: 859 }, 'x', bleed)).toString('latin1');
+    expect(file(BOOK_BLEED)).toContain('/TrimBox [8.5 8.5 603.5 850.5]');
+    expect(file()).not.toContain('TrimBox');
   });
 });
 
