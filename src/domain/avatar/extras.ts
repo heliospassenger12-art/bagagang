@@ -1,7 +1,7 @@
 /** Ce qu'on porte en plus : chapeaux, lunettes, bijoux, appareil auditif, tour de cou, sacs, objets de voyage. */
 import { armsOf, onBody, pairOf, type Frame } from './body';
 import { CLOTH, GLASSES, JEWEL } from './colors';
-import { bothSides, chinOf, earLobe, eyesOf, faceWidthAt, onHead } from './head';
+import { bothSides, chinOf, earLobe, eyesOf, faceWidthAt, HEAD_SCALE, onHead } from './head';
 import { blob, box, curls, detail, ellipse, light, mapPath, mirrored, poly, shade, type AvatarShape, type Point } from './kit';
 import type { AvatarLook } from './options';
 
@@ -176,7 +176,15 @@ function reversedFace(look: AvatarLook): string {
   return mapPath(blob(mirrored(right)), (x, y) => [-x, y]);
 }
 
-export const hatOf = hatShapes;
+/** Un chapeau à bord se pose assez haut pour laisser voir les sourcils : sans eux, le regard perd son sourire. */
+const LIFT: Partial<Record<AvatarLook['hat'], number>> = { cap: 12, capBack: 5, bucket: 12, straw: 9, explorer: 9, beanie: 7, helmet: 4 };
+export function hatOf(look: AvatarLook): { behind: AvatarShape[]; front: AvatarShape[] } {
+  const hat = hatShapes(look);
+  const up = (LIFT[look.hat] ?? 0) * HEAD_SCALE;
+  if (!up) return hat;
+  const lift = (shapes: readonly AvatarShape[]) => shapes.map((shape) => ({ ...shape, d: mapPath(shape.d, (x, y) => [x, y - up]) }));
+  return { behind: lift(hat.behind), front: lift(hat.front) };
+}
 
 // ---------------------------------------------------------------------------
 // Lunettes, bijoux, appareil auditif
@@ -201,11 +209,12 @@ export function glassesShapes(look: AvatarLook): AvatarShape[] {
     heart: `M${x + 0.6},${y + 15}C${x - 20},${y + 1} ${x - 14},${y - 17} ${x + 0.6},${y - 7}C${x + 15.2},${y - 17} ${x + 21.2},${y + 1} ${x + 0.6},${y + 15}Z`,
   };
   const d = lens[look.glasses];
-  const width = look.glasses === 'aviator' || look.glasses === 'sunAviator' ? 1.8 : look.glasses === 'sunSquare' || look.glasses === 'cat' || look.glasses === 'heart' ? 3.4 : 2.6;
+  const width = look.glasses === 'aviator' || look.glasses === 'sunAviator' ? 2.4 : look.glasses === 'sunSquare' || look.glasses === 'cat' || look.glasses === 'heart' ? 3.4 : 2.6;
   const ear = faceWidthAt(look, 0) + 1;
   const bridge = `M${-(x - 13)},${y - 3}Q0,${y - 7.6} ${x - 13},${y - 3}${look.glasses === 'aviator' || look.glasses === 'sunAviator' ? `M${-(x - 10)},${y - 9.4}L${x - 10},${y - 9.4}` : ''}`;
   return [
-    { d: bothSides(d), fill: sun ? '#26303C' : '#FFFFFF', opacity: sun ? 0.9 : 0.1 },
+    // Un verre clair ne se teinte pas : l'œil garde son encre.
+    ...(sun ? [{ d: bothSides(d), fill: '#26303C', opacity: 0.92 }] : []),
     // Le reflet passe devant un verre teinté ; sur un verre clair, il reste au bord et laisse voir l'œil.
     { d: bothSides(sun ? `M${x - 6},${y + 4}L${x + 2},${y - 6}M${x - 1},${y + 6}L${x + 7},${y - 4}` : `M${x + 5.6},${y + 7.4}L${x + 10.4},${y + 1.6}`), stroke: '#FFFFFF', width: 1.8, opacity: sun ? 0.42 : 0.75 },
     ...(look.glasses === 'half'
@@ -237,11 +246,11 @@ export function jewelShapes(look: AvatarLook): AvatarShape[] {
     case 'none':
       break;
   }
-  if (look.piercing === 'nose') shapes.push({ d: onHead(ellipse(6.4, 16.4, 1.4)), fill: tone, stroke: edge, width: 0.5 });
-  if (look.piercing === 'septum') shapes.push({ d: onHead('M-2.8,20C-4,25 4,25 2.8,20'), stroke: tone, width: 1.7 });
+  if (look.piercing === 'nose') shapes.push({ d: onHead(ellipse(7, 14.4, 1.8)), fill: tone, stroke: edge, width: 0.6 });
+  if (look.piercing === 'septum') shapes.push({ d: onHead('M-2.6,17.4C-3.6,22 3.8,22 2.8,17.4'), stroke: tone, width: 1.9 });
   if (look.piercing === 'brow') {
     const eye = eyesOf(look);
-    shapes.push({ d: onHead(ellipse(eye.x + 8, eye.y - 17.4, 1.4) + ellipse(eye.x + 9.4, eye.y - 9.6, 1.4)), fill: tone, stroke: edge, width: 0.5 });
+    shapes.push({ d: onHead(ellipse(eye.x + 7.4, eye.y - 22.4, 1.8) + ellipse(eye.x + 9, eye.y - 12.6, 1.8)), fill: tone, stroke: edge, width: 0.6 });
   }
   return shapes;
 }

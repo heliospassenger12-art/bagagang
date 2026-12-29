@@ -4,6 +4,7 @@
  */
 import { frameOf } from './body';
 import { HAT_FIT } from './extras';
+import { frameOnHead } from './head';
 import { choicesOf, type AvatarLook, type AvatarPart } from './options';
 
 /** `color` : des pastilles ; `tile` : son propre avatar avec chaque choix ; `level` : petit, moyen, grand. */
@@ -25,7 +26,7 @@ export const AVATAR_PAGES = {
   lashes: [...colors('shadow'), ...tiles('lashes')],
   brows: [...colors('browColor'), ...tiles('brows'), ...levels('browHeight')],
   nose: [...tiles('nose'), ...levels('noseSize')],
-  mouth: [...colors('lipColor'), ...tiles('mouth'), ...levels('lips')],
+  mouth: [...colors('lipColor'), ...tiles('mouth'), ...levels('mouthSize')],
   hair: [...colors('hairColor', 'hairTips'), ...tiles('hair')],
   beard: [...colors('beardColor'), ...tiles('beard')],
   hat: [...colors('hatColor'), ...tiles('hat')],
@@ -68,7 +69,7 @@ const showsSocks = (look: AvatarLook) => {
 export function hasEffect(look: AvatarLook, page: AvatarPage, part: AvatarPart): boolean {
   switch (part) {
     case 'eyeColor':
-      return look.eyes !== 'smiling';
+      return look.eyes !== 'smiling' && look.eyes !== 'calm';
     case 'ears':
     case 'aid':
     case 'earrings':
@@ -146,15 +147,16 @@ export function pageView(look: AvatarLook, page: AvatarPage): AvatarView | null 
     case 'beard':
     case 'glasses':
     case 'jewels':
-      return [58, 38, 124, 124];
+      return frameOnHead(-62, -64, 124);
     case 'hair':
     case 'hat':
-      return [30, 4, 180, 196];
+      return frameOnHead(-90, -96, 180);
     case 'top':
     case 'jacket':
     case 'neck':
     case 'bag':
-      return [30, 118, 180, 172];
+      // Du haut de la tête aux hanches : couper le visage en deux serait laid.
+      return [28, 40, 184, 232];
     case 'bottom':
       return [30, 212, 180, floor - 204];
     case 'shoes':
@@ -173,40 +175,39 @@ export function tileView(look: AvatarLook, part: AvatarPart): AvatarView | 'port
   switch (part) {
     case 'eyes':
     case 'lashes':
-      return [86, 72, 68, 68];
+      return frameOnHead(-34, -33, 68);
     case 'brows':
-      return [84, 58, 72, 72];
+      return frameOnHead(-36, -44, 72);
     case 'nose':
-      return [93, 84, 54, 54];
+      return frameOnHead(-27, -16, 54);
     case 'mouth':
-      return [92, 104, 56, 56];
+      return frameOnHead(-28, 3, 56);
     case 'piercing':
-      return [86, 62, 72, 72];
-    case 'ears':
-    case 'earrings':
-      return [136, 82, 62, 62];
+      return frameOnHead(-36, -38, 72);
     case 'freckles':
     case 'spot':
     case 'blush':
-      return [80, 82, 80, 80];
+      return frameOnHead(-40, -22, 80);
+    case 'ears':
+    case 'earrings':
     case 'face':
     case 'age':
     case 'glasses':
     case 'beard':
-      return [66, 48, 108, 108];
+      return frameOnHead(-55, -54, 110);
     case 'hair':
-      return [36, 10, 168, 168];
+      return frameOnHead(-84, -92, 168);
     case 'hat':
       return 'portrait';
     case 'top':
-      // Une robe se reconnaît à sa longueur : on recule un peu.
-      return ONE_PIECE.has(look.top) || look.top === 'dungarees' ? [20, 132, 200, 200] : [50, 134, 140, 140];
+      // Une robe se reconnaît à sa longueur : on recule un peu. Toujours sous le menton.
+      return ONE_PIECE.has(look.top) || look.top === 'dungarees' ? [22, 149, 196, 196] : [52, 149, 136, 136];
     case 'pattern':
     case 'jacket':
     case 'neck':
-      return [50, 134, 140, 140];
+      return [52, 149, 136, 136];
     case 'bag':
-      return [34, 124, 172, 172];
+      return [34, 149, 172, 172];
     case 'bottom':
       return [120 - (floor - 214) / 2, 216, floor - 214, floor - 214];
     case 'shoes':
@@ -229,7 +230,7 @@ export function tileLook(look: AvatarLook, part: AvatarPart, choice: string): Av
       return { ...next, hat: HAT_FIT[next.hat] === 'over' ? next.hat : 'none', pose: 'relaxed', item: 'none', neck: 'none' };
     case 'ears':
     case 'earrings':
-      // De près, l'oreille seule : aucune mèche ne la cache.
+      // Aucune mèche devant l'oreille.
       return { ...next, hair: 'crop', hat: 'none', glasses: 'none', ...(part === 'ears' ? { earrings: 'none', aid: 'none' } : {}) };
     case 'freckles':
     case 'spot':

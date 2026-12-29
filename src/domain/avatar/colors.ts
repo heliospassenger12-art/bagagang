@@ -3,13 +3,17 @@
  */
 import type { AvatarLook, CLOTH_COLORS, HAIR_COLORS } from './options';
 
+/** L'encre des yeux et des sourires : le bleu nuit des cheveux sur les pochettes, jamais du noir. */
+export const INK = '#14303A';
+
+/** Les peaux des pochettes (`s4` et `s8`), prolongées des deux côtés : chaudes, jamais grises. */
 export const SKIN: Record<AvatarLook['skin'], string> = {
-  s1: '#FCE4D6', s2: '#F9D5BD', s3: '#F3BC98', s4: '#EDB183', s5: '#E09E6C', s6: '#CF8A57', s7: '#B87447', s8: '#A0623B', s9: '#8A5136',
-  s10: '#734129', s11: '#5B3323', s12: '#452720',
+  s1: '#FFE3D0', s2: '#FED2B4', s3: '#FBBE94', s4: '#F6AC7A', s5: '#E69A65', s6: '#D08451', s7: '#B66E44', s8: '#9B5A3A', s9: '#844A30',
+  s10: '#74422D', s11: '#613726', s12: '#4F2D21',
 };
 
 export const HAIR: Record<(typeof HAIR_COLORS)[number], string> = {
-  black: '#1D2630', darkBrown: '#3B2620', brown: '#5B3726', chestnut: '#7E4C2C', lightBrown: '#A26C3E', darkBlond: '#C1914F', blond: '#E6BE68',
+  black: '#17323D', darkBrown: '#3B2620', brown: '#5B3726', chestnut: '#7E4C2C', lightBrown: '#A26C3E', darkBlond: '#C1914F', blond: '#E6BE68',
   platinum: '#F3E2B8', ginger: '#CF5F2C', auburn: '#8F3D28', grey: '#8F969C', white: '#EFEDE8', pink: '#F28AA6', lagoon: '#1C98A2', blue: '#3D6FC4',
   purple: '#8759BC', red: '#C8342F', green: '#4C9A62',
 };
@@ -20,9 +24,10 @@ export const CLOTH: Record<(typeof CLOTH_COLORS)[number], string> = {
   grey: '#AAB1B7', denim: '#4B73A0', mint: '#9ADBC5', purple: '#7B55B4',
 };
 
+/** Des teintes profondes : quelle que soit sa couleur, l'œil reste un petit ovale foncé, comme sur les pochettes. */
 export const EYES: Record<AvatarLook['eyeColor'], string> = {
-  dark: '#3A2418', brown: '#7A4A26', hazel: '#9A7234', amber: '#C08A2C', green: '#55904C', sea: '#3F9C8C', blue: '#3B7CC4', lightBlue: '#77B6E2',
-  grey: '#7D8B96', violet: '#8361BD',
+  dark: INK, brown: '#653A1D', hazel: '#745620', amber: '#96641A', green: '#2A6841', sea: '#176F6B', blue: '#22558F', lightBlue: '#397BAC',
+  grey: '#55646F', violet: '#5B3F92',
 };
 
 export const LIPS: Record<Exclude<AvatarLook['lipColor'], 'natural'>, string> = {

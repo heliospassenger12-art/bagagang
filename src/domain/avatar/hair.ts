@@ -261,7 +261,7 @@ const HAIR_FORMS: Record<AvatarLook['hair'], () => HairForm> = {
 };
 
 /** Au-dessus de cette ligne, un chapeau posé cache les cheveux ; sur les côtés, ils sont aplatis par le bord. */
-const UNDER_HAT = onHead(blob([[-120, 24], [-66, 2], [-46, -20], [0, -24], [46, -20], [66, 2], [120, 24], [120, 320, 1], [-120, 320, 1]]));
+const UNDER_HAT = onHead(blob([[-120, 14], [-66, -10], [-46, -31], [0, -36], [46, -31], [66, -10], [120, 14], [120, 320, 1], [-120, 320, 1]]));
 
 /** Bord irrégulier : des pointes colorées ne s'arrêtent pas sur une ligne droite. */
 const tipsZone = (from: number, top: boolean): string => {
@@ -320,14 +320,15 @@ function beardShape(look: AvatarLook, grow: number, drop: number, cheek: number)
   return onHead(
     blob(
       mirrored([
-        [0, 21.6], [7, 22.4], [15, 24.6], [22, cheek], [29, cheek - 9], [34, cheek - 18], [faceWidthAt(look, 4) - 3.4, 4, 1], [faceWidthAt(look, 4) + 0.6, 3, 1],
+        [0, 19.6], [7, 20], [15.4, 23], [22, cheek], [29, cheek - 9], [34, cheek - 18], [faceWidthAt(look, 4) - 3.4, 4, 1], [faceWidthAt(look, 4) + 0.6, 3, 1],
         side(14, grow * 0.4), side(26, grow * 0.8), side(36, grow), [faceWidthAt(look, 42) * 0.86 + grow, chin - 3 + drop * 0.5], [faceWidthAt(look, 45) * 0.5, chin - 1 + drop * 0.9], [0, chin + drop],
       ]),
     ),
   );
 }
-const MOUSTACHE = blob([[0, 22.6], [6, 21.4], [13, 24], [17.6, 29, 1], [10, 28.6], [3, 27.4], [0, 26.4], [-3, 27.4], [-10, 28.6], [-17.6, 29, 1], [-13, 24], [-6, 21.4]]);
-const HANDLEBAR = blob([[0, 22.4], [7, 21.2], [14, 24.6], [20, 26], [25, 21, 1], [24, 27.6], [17, 30.6], [9, 28.6], [3, 27.4], [0, 26.4], [-3, 27.4], [-9, 28.6], [-17, 30.6], [-24, 27.6], [-25, 21, 1], [-20, 26], [-14, 24.6], [-7, 21.2]]);
+/** La moustache se pose entre le nez et le sourire. */
+const MOUSTACHE = blob([[0, 21], [5.6, 18.8], [12.4, 20.4], [18.4, 26.4, 1], [11, 27.2], [4, 26.6], [0, 25.6], [-4, 26.6], [-11, 27.2], [-18.4, 26.4, 1], [-12.4, 20.4], [-5.6, 18.8]]);
+const HANDLEBAR = blob([[0, 21], [6, 18.8], [13, 21], [19.6, 23.4], [24.6, 18, 1], [24.4, 24.4], [17.6, 28.4], [9, 27.4], [3, 26.4], [0, 25.6], [-3, 26.4], [-9, 27.4], [-17.6, 28.4], [-24.4, 24.4], [-24.6, 18, 1], [-19.6, 23.4], [-13, 21], [-6, 18.8]]);
 
 export function beard(look: AvatarLook): AvatarShape[] {
   if (look.beard === 'none') return [];
@@ -338,7 +339,7 @@ export function beard(look: AvatarLook): AvatarShape[] {
   if (look.beard === 'handlebar') return [{ d: onHead(HANDLEBAR), fill: color }];
   if (look.beard === 'stubble') return [{ d: beardShape(look, 0.2, 0.3, 27), fill: color, opacity: 0.3 }];
   if (look.beard === 'goatee') {
-    return [{ d: onHead(blob([[-16, 28], [-11, 23], [0, 22.4], [11, 23], [16, 28], [15.4, 38], [10.6, chin], [0, chin + 4], [-10.6, chin], [-15.4, 38]])), fill: color }];
+    return [{ d: onHead(blob([[-18.6, 28], [-13, 21.4], [0, 19.8], [13, 21.4], [18.6, 28], [17.4, 39], [11.6, chin], [0, chin + 3.4], [-11.6, chin], [-17.4, 39]])), fill: color }];
   }
   const long = look.beard === 'long';
   const d = beardShape(look, long ? 4.2 : look.beard === 'full' ? 3.6 : 2.4, long ? 34 : look.beard === 'full' ? 12 : 2.6, look.beard === 'short' ? 28 : 25);

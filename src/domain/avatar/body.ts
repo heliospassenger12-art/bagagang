@@ -1,6 +1,6 @@
 /** Le corps et les habits : silhouette, bras selon la pose, hauts, motifs, vestes, bas, chaussures, fauteuil. */
 import { CLOTH, SKIN } from './colors';
-import { chinOf, faceOutline, HEAD_X, HEAD_Y } from './head';
+import { chinOf, faceOutline, HEAD_SCALE, HEAD_X, HEAD_Y } from './head';
 import { bend, blob, box, curls, detail, ellipse, flip, light, luma, mapPath, mirrored, poly, shade, skinShade, tube, type AvatarShape, type Point } from './kit';
 import type { AvatarLook } from './options';
 
@@ -63,7 +63,7 @@ export interface Arm {
 /** Les deux bras : à droite du dessin, puis à gauche. */
 export function armsOf(look: AvatarLook, frame: Frame): { right: Arm; left: Arm } {
   const { shoulder: s, hip } = frame;
-  const joint: Point = [s - frame.arm + 0.6, frame.top + 7];
+  const joint: Point = [s - frame.arm + 0.6, frame.top + 9.6];
   const make = (elbow: Point, wrist: Point, hand: Point, open = false): Arm => ({ shoulder: joint, elbow, wrist, hand, open });
   const relaxed = frame.seated ? make([s + 15, 214], [hip + 20, 246], [hip + 20, 253]) : make([s + 7, 210], [s + 5, 246], [s + 4, 254]);
   const up = make([s + 21, 194], [s + 29, 158], [s + 31, 147], true);
@@ -169,7 +169,7 @@ function patternShapes(look: AvatarLook, clip: string, bottom: number, base: str
     case 'dots':
       return [{ d: scatter(15, bottom, (px, py) => ellipse(px, py, 2.7)), fill: color, clip }];
     case 'flowers':
-      return [{ d: scatter(24, bottom, (px, py) => flower(px, py, 3.7)), fill: color, clip }, { d: scatter(24, bottom, (px, py) => ellipse(px, py, 2)), fill: shade(color, 0.3), clip }];
+      return [{ d: scatter(24, bottom, (px, py) => flower(px, py, 3.7)), fill: color, clip }, { d: scatter(24, bottom, (px, py) => ellipse(px, py, 2)), fill: color === CLOTH.sun ? '#FBF7F0' : CLOTH.sun, clip }];
     case 'leaves':
       return [{ d: scatter(21, bottom, (px, py, i) => leaf(px, py, 8, ((i * 47) % 180) * (Math.PI / 180))), fill: color, clip }];
     case 'plane':
@@ -199,7 +199,7 @@ type Sleeves = 'none' | 'short' | 'rolled' | 'long';
 function torso(frame: Frame, neck: 'crew' | 'open' | 'strap', loose: number, hem: number, flare = 0): string {
   const { shoulder, chest, waist, hip, top, waistY, hipY } = frame;
   const neckline: Point[] = neck === 'crew' ? [[0, 167.5], [8.6, 164.6], [14.4, 156.6, 1]] : neck === 'open' ? [[0, 181, 1], [15, 156, 1]] : [[0, 181], [12, 177], [17, 161, 1], [25.4, 162.4, 1]];
-  const upper: Point[] = neck === 'strap' ? [[28, 176], [chest + loose * 0.4, 191]] : [[shoulder - 10, 161.4], [shoulder - 1, top + 4], [shoulder - 0.4 + loose * 0.3, 180], [chest + loose, 194]];
+  const upper: Point[] = neck === 'strap' ? [[28, 176], [chest + loose * 0.4, 191]] : [[shoulder - 11, 162.4], [shoulder - 1, top + 7], [shoulder - 0.4 + loose * 0.3, 181], [chest + loose, 194]];
   const lower: Point[] =
     hem <= hipY + 8
       ? [[waist + loose, waistY], [hip + loose, hem, 1], [0, hem + 2.4]]
@@ -227,6 +227,8 @@ function sleevePath(outfit: Outfit, kind: Sleeves, extra: number): string {
   const r = frame.arm + extra;
   return [arms.right, arms.left].map((arm) => armTube(arm, 0, end, r, kind === 'long' ? r * 0.9 : r + 0.8) + onBody(ellipse(arm.shoulder[0], arm.shoulder[1], r))).join('');
 }
+/** La couture de l'épaule : elle détache le bras du buste. */
+const armholes = ({ shoulder: s, chest }: Frame): string => pairOf(`M${s - 10.6},165C${s - 14.6},174 ${s - 14},185 ${Math.min(chest - 1, s - 8)},196`);
 const sleeveRings = (outfit: Outfit, at: number, extra: number): string => [outfit.arms.right, outfit.arms.left].map((arm) => armRing(arm, at, outfit.frame.arm + extra)).join('');
 
 function topForm(look: AvatarLook, frame: Frame): TopForm {
@@ -288,7 +290,7 @@ function topShapes(look: AvatarLook, outfit: Outfit): { behind: AvatarShape[]; f
   } else front.push(...patternShapes(look, body, bottom, color));
   if (sleeve) {
     sleeves.push({ d: sleeve, fill: color }, ...(['plane', 'sun', 'heart', 'plain'].includes(look.pattern) ? [] : patternShapes(look, sleeve, 262, color)));
-    sleeves.push({ d: sleeveRings(outfit, long ? 0.9 : 0.33, extra - 0.6), stroke: fine, width: 1.2, opacity: 0.7 });
+    sleeves.push({ d: sleeveRings(outfit, long ? 0.9 : 0.33, extra - 0.6), stroke: fine, width: 1.2, opacity: 0.7 }, { d: armholes(frame), stroke: fine, width: 1.2, opacity: 0.5 });
   }
   const crease = (d: string, opacity = 0.55): AvatarShape => ({ d: onBody(d), stroke: fine, width: 1.2, opacity });
 
@@ -405,6 +407,7 @@ function jacketShapes(look: AvatarLook, outfit: Outfit): { behind: AvatarShape[]
     }
   }
   if (kind === 'long') sleeves.push({ d: sleeveRings(outfit, 0.9, extra - 0.8), stroke: fine, width: 1.3, opacity: 0.8 });
+  if (kind !== 'none') sleeves.push({ d: armholes(frame), stroke: fine, width: 1.2, opacity: 0.5 });
   return { behind, front, sleeves, hides: kind };
 }
 
@@ -465,13 +468,13 @@ function bottomShapes(look: AvatarLook, frame: Frame): AvatarShape[] {
     const hem = frame.seated ? 300 : frame.knee - 12;
     const d = trouserPath(frame, 1.16, 1.2, hem);
     const x = line.ankle[0];
-    return [{ d, fill: color }, { d: onBody(`M0,${hipY + 6}L0,268`) + pairOf(`M${x - frame.leg * 0.96},${hem - 5}L${x + frame.leg * 1.04},${hem - 5}M${waist - 8},${waistY + 16}Q${waist - 6},${hipY} ${hip},${hipY + 3}`), stroke: fine, width: 1.2, opacity: 0.65 }];
+    return [{ d, fill: color }, { d: onBody(`M0,${hipY + 6}L0,263`) + pairOf(`M${x - frame.leg * 0.96},${hem - 5}L${x + frame.leg * 1.04},${hem - 5}M${waist - 8},${waistY + 16}Q${waist - 6},${hipY} ${hip},${hipY + 3}`), stroke: fine, width: 1.2, opacity: 0.65 }];
   }
   const form = TROUSERS[kind] ?? { knee: 1, cuff: 0.86, end: 0 };
   const bottom = frame.ankle + form.end + 2;
   const d = trouserPath(frame, form.knee, form.cuff, bottom);
   const x = line.ankle[0];
-  const shapes: AvatarShape[] = [{ d, fill: color }, { d: onBody(`M0,${hipY + 4}L0,270`) + pairOf(`M${waist - 8},${waistY + 16}Q${waist - 6},${hipY} ${hip},${hipY + 3}`), stroke: fine, width: 1.2, opacity: 0.65 }];
+  const shapes: AvatarShape[] = [{ d, fill: color }, { d: onBody(`M0,${hipY + 4}L0,263`) + pairOf(`M${waist - 8},${waistY + 16}Q${waist - 6},${hipY} ${hip},${hipY + 3}`), stroke: fine, width: 1.2, opacity: 0.65 }];
   const kneeY = frame.seated ? 296 : frame.knee;
   if (kind !== 'leggings') shapes.push({ d: pairOf(`M${line.knee[0] - 6},${kneeY + 2}Q${line.knee[0]},${kneeY + 5} ${line.knee[0] + 7},${kneeY}`), stroke: fine, width: 1.1, opacity: 0.45 });
   if (kind === 'jeans' && look.top !== 'dungarees') shapes.push({ d: tubeCuff(x, bottom, frame.leg * form.cuff), fill: light(color, 0.32) });
@@ -565,7 +568,7 @@ function chair(frame: Frame): { behind: AvatarShape[]; front: AvatarShape[] } {
 function neck(look: AvatarLook, frame: Frame): AvatarShape[] {
   const skin = SKIN[look.skin];
   const d = onBody(blob(mirrored([[0, 128], [12.6, 130, 1], [12.8, 148], [16, 158], [frame.shoulder - 10, 164], [frame.shoulder - 2, 172], [frame.chest - 1, 192], [0, 196]])));
-  return [{ d, fill: skin }, { d: mapPath(faceOutline(look), (x, y) => [HEAD_X + (x - HEAD_X) * 0.92, y + Math.min(12, 164 - HEAD_Y - chinOf(look))]), fill: skinShade(skin, 0.42), opacity: 0.55, clip: d }];
+  return [{ d, fill: skin }, { d: mapPath(faceOutline(look), (x, y) => [HEAD_X + (x - HEAD_X) * 0.92, y + Math.min(10, 164 - HEAD_Y - chinOf(look) * HEAD_SCALE)]), fill: skinShade(skin, 0.42), opacity: 0.55, clip: d }];
 }
 
 export interface BodyLayers {

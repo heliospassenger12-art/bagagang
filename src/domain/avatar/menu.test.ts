@@ -14,7 +14,7 @@ function dice(seed: number): () => number {
 }
 /** Des avatars variés, y compris ce que le hasard ne tire jamais (foulard, turban, fauteuil, crâne rasé). */
 const LOOKS: AvatarLook[] = [
-  PLAIN_LOOK, ...STARTERS.slice(0, 10), randomLook(dice(21)), { ...PLAIN_LOOK, hat: 'scarf', earrings: 'hoops' }, { ...PLAIN_LOOK, hat: 'turban', hair: 'bald' }, { ...PLAIN_LOOK, eyes: 'smiling', shoes: 'bare', bottom: 'shorts' },
+  PLAIN_LOOK, ...STARTERS.slice(0, 10), randomLook(dice(21)), { ...PLAIN_LOOK, hat: 'scarf', earrings: 'hoops' }, { ...PLAIN_LOOK, hat: 'turban', hair: 'bald' }, { ...PLAIN_LOOK, eyes: 'smiling', shoes: 'bare', bottom: 'shorts' }, { ...PLAIN_LOOK, eyes: 'calm' },
   { ...PLAIN_LOOK, stance: 'wheelchair', top: 'dungarees' },
 ];
 const drawn = (look: AvatarLook) => JSON.stringify(drawAvatar(look).shapes);
@@ -156,7 +156,7 @@ describe('écrit en SVG', () => {
     for (const eyes of AVATAR_OPTIONS.eyes) {
       const look: AvatarLook = { ...PLAIN_LOOK, eyes };
       const same = JSON.stringify(drawAvatar(look)) === JSON.stringify(drawAvatar(look, true));
-      expect([eyes, same]).toEqual([eyes, eyes === 'smiling']);
+      expect([eyes, same]).toEqual([eyes, eyes === 'smiling' || eyes === 'calm']);
     }
   });
 });

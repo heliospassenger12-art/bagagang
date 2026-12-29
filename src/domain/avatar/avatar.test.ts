@@ -1,7 +1,9 @@
 import {
-  AVATAR_OPTIONS, AVATAR_PARTS, backdropShapes, choicesOf, cleanAvatar, drawAvatar, drawPortrait, forSize, placeBackdrop, PLAIN_LOOK, randomLook, readAvatar, writeAvatar,
+  AVATAR_OPTIONS, AVATAR_PARTS, backdropShapes, choicesOf, cleanAvatar, drawAvatar, drawPortrait, EYES, forSize, INK, placeBackdrop, PLAIN_LOOK, randomLook, readAvatar, writeAvatar,
   type AvatarDrawing, type AvatarLook, type AvatarPart, type AvatarShape,
 } from '.';
+import { features, onHead } from './head';
+import { ellipse, luma } from './kit';
 
 /**
  * L'ordre des réglages et de leurs choix au 29 décembre 2026. Des avatars sont enregistrés avec : on peut en AJOUTER à la fin,
@@ -17,20 +19,20 @@ const FROZEN: readonly (readonly [string, string])[] = [
   ['spot', 'none left right lip chin'],
   ['blush', 'soft none strong'],
   ['age', 'none soft marked'],
-  ['eyes', 'almond round wide droopy upturned narrow sleepy smiling wink'],
-  ['eyeColor', 'brown dark hazel amber green sea blue lightBlue grey violet'],
+  ['eyes', 'oval round dot big bright cheeky upturned droopy smiling calm wink'],
+  ['eyeColor', 'dark brown hazel amber green sea blue lightBlue grey violet'],
   ['eyeSize', 'medium small large'],
   ['eyeGap', 'medium close far'],
   ['eyeHeight', 'medium high low'],
-  ['lashes', 'none fine long wing full'],
+  ['lashes', 'none fine long wing'],
   ['shadow', 'none rose gold lagoon violet smoke green'],
-  ['brows', 'natural arched straight round bold thin angled mono'],
+  ['brows', 'natural arched straight round bold thin short mono'],
   ['browHeight', 'medium high low'],
   ['browColor', `same ${HAIR}`],
-  ['nose', 'button round straight wide hook snub thin long'],
+  ['nose', 'soft button round wide hook snub thin long'],
   ['noseSize', 'medium small large'],
-  ['mouth', 'smile grin soft laugh smirk calm kiss tongue oh teeth'],
-  ['lips', 'medium thin full'],
+  ['mouth', 'smile soft laugh teeth smirk calm tongue oh'],
+  ['mouthSize', 'medium small large'],
   ['lipColor', 'natural rose coral red berry brown plum'],
   ['hair', 'short side crop quiff fade spiky curlyShort afroShort afro pixie bowl mullet mohawk shaved bald balding bob bobFringe wavyMid curlyMid long longFringe longWavy longCurly bun lowBun pony pigtails braids sideBraid cornrows locs boxBraids puffs'],
   ['hairColor', HAIR],
@@ -122,7 +124,7 @@ describe('recette d’un avatar', () => {
     expect(writeAvatar(PLAIN_LOOK)).toMatch(/^1[0-9a-zA-Z]{50,99}$/);
   });
 
-  test('un choix inconnu ou manquant redevient le premier', () => {
+  test('un choix inconnu ou manquant redevient celui du départ', () => {
     expect(readAvatar('1ZZZ')).toEqual(PLAIN_LOOK);
     expect(readAvatar('11')?.skin).toBe('s1');
     expect(readAvatar('11')?.backdrop).toBe('mine');
@@ -177,9 +179,9 @@ describe('dessin d’un avatar', () => {
         const [x, y, w, h] = drawPortrait({ ...PLAIN_LOOK, hat, hair }).view;
         expect(w).toBe(h);
         expect(x + w / 2).toBe(120);
-        expect(y + h).toBe(172);
-        expect(w).toBeGreaterThanOrEqual(128);
-        expect(w).toBeLessThanOrEqual(178);
+        expect(y + h).toBe(168);
+        expect(w).toBeGreaterThanOrEqual(105);
+        expect(w).toBeLessThanOrEqual(140);
       }
     }
   });
@@ -189,6 +191,29 @@ describe('dessin d’un avatar', () => {
     const small = forSize(shapes, 32 / view[2]);
     expect(small.length).toBeLessThan(shapes.length);
     expect(forSize(shapes, 4)).toHaveLength(shapes.length);
+  });
+});
+
+/** Décision du propriétaire (29/12/2026) : un premier essai, avec des yeux détaillés, faisait peur. */
+describe('les yeux et le sourire des pochettes', () => {
+  test('un œil est un petit ovale plein et foncé, quelle que soit sa couleur', () => {
+    expect(features(PLAIN_LOOK).filter(({ fill }) => fill === INK)).toHaveLength(2);
+    expect(features(PLAIN_LOOK).some(({ d }) => d === onHead(ellipse(16.6, 1.6, 4.6, 7.4)))).toBe(true);
+    for (const color of Object.values(EYES)) expect(luma(color)).toBeLessThan(0.46);
+  });
+
+  test('jamais de blanc autour de l’œil : au plus un petit reflet', () => {
+    for (const eyes of AVATAR_OPTIONS.eyes) {
+      for (const eyeColor of AVATAR_OPTIONS.eyeColor) {
+        const pale = features({ ...PLAIN_LOOK, eyes, eyeColor }).filter(({ fill }) => fill !== undefined && luma(fill) > 0.8);
+        expect([eyes, pale.length]).toEqual([eyes, eyes === 'bright' ? 2 : 0]);
+      }
+    }
+  });
+
+  test('au hasard, tout le monde sourit', () => {
+    const next = dice(8);
+    for (let i = 0; i < 200; i += 1) expect(['smile', 'soft', 'laugh', 'teeth']).toContain(randomLook(next).mouth);
   });
 });
 

@@ -3,7 +3,7 @@
  *
  * La recette commence par le numéro de version, puis donne UN signe par réglage, dans l'ordre de `AVATAR_PARTS`.
  * Pour ne jamais abîmer un avatar déjà créé : on AJOUTE des choix et des réglages À LA FIN, on n'en retire pas, on ne change pas
- * l'ordre. Un signe inconnu (application plus récente chez un ami) redevient le premier choix.
+ * l'ordre. Un signe inconnu ou absent (application plus récente ou plus ancienne chez un ami) prend la valeur de départ.
  */
 
 /** Couleurs de cheveux, de sourcils et de barbe. */
@@ -27,22 +27,22 @@ export const AVATAR_OPTIONS = {
   spot: ['none', 'left', 'right', 'lip', 'chin'],
   blush: ['soft', 'none', 'strong'],
   age: ['none', 'soft', 'marked'],
-  // Yeux
-  eyes: ['almond', 'round', 'wide', 'droopy', 'upturned', 'narrow', 'sleepy', 'smiling', 'wink'],
-  eyeColor: ['brown', 'dark', 'hazel', 'amber', 'green', 'sea', 'blue', 'lightBlue', 'grey', 'violet'],
+  // Yeux : toujours ceux des personnages de BagaGang, de petits ovales ou des arcs (voir `head.ts`)
+  eyes: ['oval', 'round', 'dot', 'big', 'bright', 'cheeky', 'upturned', 'droopy', 'smiling', 'calm', 'wink'],
+  eyeColor: ['dark', 'brown', 'hazel', 'amber', 'green', 'sea', 'blue', 'lightBlue', 'grey', 'violet'],
   eyeSize: ['medium', 'small', 'large'],
   eyeGap: ['medium', 'close', 'far'],
   eyeHeight: ['medium', 'high', 'low'],
-  lashes: ['none', 'fine', 'long', 'wing', 'full'],
+  lashes: ['none', 'fine', 'long', 'wing'],
   shadow: ['none', 'rose', 'gold', 'lagoon', 'violet', 'smoke', 'green'],
-  brows: ['natural', 'arched', 'straight', 'round', 'bold', 'thin', 'angled', 'mono'],
+  brows: ['natural', 'arched', 'straight', 'round', 'bold', 'thin', 'short', 'mono'],
   browHeight: ['medium', 'high', 'low'],
   browColor: ['same', ...HAIR_COLORS],
   // Nez et bouche
-  nose: ['button', 'round', 'straight', 'wide', 'hook', 'snub', 'thin', 'long'],
+  nose: ['soft', 'button', 'round', 'wide', 'hook', 'snub', 'thin', 'long'],
   noseSize: ['medium', 'small', 'large'],
-  mouth: ['smile', 'grin', 'soft', 'laugh', 'smirk', 'calm', 'kiss', 'tongue', 'oh', 'teeth'],
-  lips: ['medium', 'thin', 'full'],
+  mouth: ['smile', 'soft', 'laugh', 'teeth', 'smirk', 'calm', 'tongue', 'oh'],
+  mouthSize: ['medium', 'small', 'large'],
   lipColor: ['natural', 'rose', 'coral', 'red', 'berry', 'brown', 'plum'],
   // Cheveux et barbe
   hair: [
@@ -104,8 +104,17 @@ const MOST_SIGNS = 120;
 
 export const choicesOf = (part: AvatarPart): readonly string[] => AVATAR_OPTIONS[part];
 
-/** Le premier choix partout : point de départ, et valeur de secours. */
-export const PLAIN_LOOK = Object.fromEntries(AVATAR_PARTS.map((part) => [part, AVATAR_OPTIONS[part][0]])) as unknown as AvatarLook;
+/** Point de départ et valeur de secours : le premier choix partout, sauf quelques couleurs (sinon, tout serait corail). */
+export const PLAIN_LOOK: AvatarLook = {
+  ...(Object.fromEntries(AVATAR_PARTS.map((part) => [part, AVATAR_OPTIONS[part][0]])) as unknown as AvatarLook),
+  hatColor: 'sun',
+  jacketColor: 'lagoon',
+  bottomColor: 'denim',
+  shoesColor: 'white',
+  neckColor: 'sun',
+  bagColor: 'lagoon',
+  itemColor: 'sun',
+};
 
 export function writeAvatar(look: AvatarLook): string {
   return VERSION + AVATAR_PARTS.map((part) => SIGNS[Math.max(0, choicesOf(part).indexOf(look[part]))]).join('');
@@ -115,7 +124,10 @@ export function writeAvatar(look: AvatarLook): string {
 export function readAvatar(recipe: unknown): AvatarLook | null {
   if (typeof recipe !== 'string' || recipe.length < 2 || recipe.length > MOST_SIGNS || !/^1[0-9a-zA-Z]+$/.test(recipe)) return null;
   return Object.fromEntries(
-    AVATAR_PARTS.map((part, index) => [part, choicesOf(part)[SIGNS.indexOf(recipe[index + 1] ?? '0')] ?? choicesOf(part)[0]]),
+    AVATAR_PARTS.map((part, index) => {
+      const sign = recipe[index + 1];
+      return [part, (sign && choicesOf(part)[SIGNS.indexOf(sign)]) || PLAIN_LOOK[part]];
+    }),
   ) as unknown as AvatarLook;
 }
 

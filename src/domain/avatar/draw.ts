@@ -2,7 +2,7 @@
 import { bodyLayers, frameOf } from './body';
 import { aidShapes, bagShapes, glassesShapes, HAT_FIT, hatOf, itemShapes, jewelShapes, neckShapes } from './extras';
 import { beard, hairLayers } from './hair';
-import { ears, faceBase, features, mouthOf } from './head';
+import { ears, faceBase, features, headLines, mouthOf } from './head';
 import type { AvatarShape } from './kit';
 import type { AvatarLook } from './options';
 
@@ -18,8 +18,8 @@ function headShapes(look: AvatarLook, blink = false): { behind: AvatarShape[]; f
   const hat = hatOf(look);
   const covered = look.hat === 'scarf';
   return {
-    behind: [...hat.behind, ...hair.back],
-    front: [
+    behind: headLines([...hat.behind, ...hair.back]),
+    front: headLines([
       ...(covered ? [] : [...ears(look), ...aidShapes(look)]),
       ...faceBase(look),
       ...hair.shadow,
@@ -28,7 +28,7 @@ function headShapes(look: AvatarLook, blink = false): { behind: AvatarShape[]; f
       ...mouthOf(look),
       ...jewelShapes(covered ? { ...look, earrings: 'none' } : look),
       ...(covered ? [...hat.front, ...glassesShapes(look)] : [...glassesShapes(look), ...hair.front, ...hat.front]),
-    ],
+    ]),
   };
 }
 
@@ -55,23 +55,23 @@ export function drawAvatar(look: AvatarLook, blink = false): AvatarDrawing {
 }
 
 /** Hauteur où le portrait s'arrête, sous les épaules. */
-const BUST = 172;
+const BUST = 168;
 
 /**
  * Le plus petit rond posé sur `BUST` qui contient toute la tête, coiffure et chapeau compris : le visage reste le plus
  * grand possible. Ce qui tombe à côté du cou (cheveux longs) peut être coupé.
  */
 function roundCrop(shapes: readonly AvatarShape[]): number {
-  let radius = 64;
+  let radius = 51;
   for (const { d } of shapes) {
     for (const [, px, py] of d.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)) {
       const up = BUST - Number(py);
-      if (up < 74) continue;
+      if (up < 56) continue;
       const aside = Number(px) - 120;
       radius = Math.max(radius, (aside * aside + up * up) / (2 * up));
     }
   }
-  return Math.min(178, Math.ceil(radius * 2) + 3);
+  return Math.min(140, Math.ceil(radius * 2) + 3);
 }
 
 /** Le portrait rond : tête et épaules seulement. */
