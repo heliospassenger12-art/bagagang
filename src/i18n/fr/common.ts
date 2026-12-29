@@ -16,6 +16,17 @@ export const common = {
     startOverConfirm: 'Tout effacer sur cet appareil',
     startOverHelp: 'Les voyages en ligne reviendront en vous reconnectant. Ceux restés sur cet appareil seront perdus.',
   },
+  /** Site ouvert dans le mini-navigateur de TikTok, Instagram… */
+  inApp: {
+    iphone: { title: 'On continue dans Safari ?', open: 'Ouvrir dans Safari' },
+    android: { title: 'On continue dans le navigateur ?', open: 'Ouvrir le navigateur' },
+    why: 'Un voyage créé dans {app} resterait enfermé dans {app}.',
+    help: 'Rien ne se passe ? Touchez les trois points de {app}, puis « Ouvrir dans le navigateur ».',
+    copy: 'Copier le lien',
+    copied: 'Copié : collez-le dans le navigateur',
+    copyFailed: 'Copie impossible ici',
+    stay: 'Rester ici quand même',
+  },
   ok: 'OK',
   cancel: 'Annuler',
   save: 'Enregistrer',

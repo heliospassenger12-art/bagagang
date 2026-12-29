@@ -5,6 +5,8 @@ paths:
   - "scripts/web-security.mjs"
   - "public/app/**"
   - "src/services/webApp.ts"
+  - "src/domain/inAppBrowser.ts"
+  - "src/features/common/InAppGate*"
   - "src/domain/loginCode.ts"
   - "src/features/home/InstallRow*"
   - "src/ui/barColor.ts"
@@ -24,3 +26,11 @@ paths:
 - **Site sans réseau** (27/12) : `scripts/web-app/sw.js` (posé à la racine par `web-app.mjs`, inscrit par `public/app/hors-ligne.js`) garde les fichiers
   de l'app, jamais les données. La page vient toujours du réseau d'abord : ne pas inverser, sinon d'anciennes versions restent sur les téléphones.
   Pour tout arrêter : publier un `sw.js` qui vide `caches` et appelle `self.registration.unregister()` (le supprimer ne suffit pas).
+- **Aperçu du lien** (29/12) : reçu par WhatsApp, Messages ou un réseau, le lien montre `public/app/partage.jpg` (fabriquée par
+  `docs/logo/partage.py`) et « Tout le voyage du gang, au même endroit. Gratuit. » ; balises posées par `web-app.mjs`, adresse lue dans
+  `EXPO_PUBLIC_WEB_URL`. Image changée : augmenter son `?v=`. Rien de personnel n'y figure, jamais le nom d'un voyage.
+- **Ouvert depuis TikTok, Instagram…** (29/12) : leur mini-navigateur ne partage rien avec Safari ou Chrome, un voyage créé là ne se retrouve plus.
+  `InAppGate` propose d'abord de continuer dans le vrai navigateur (`openOutside`, « Copier le lien », « Rester ici quand même ») ; plus rien une fois un
+  voyage créé. Appli inconnue : on se tait. Sur iPhone, l'ouverture directe n'a rien d'officiel et peut être refusée : garder le mode d'emploi à côté.
+  Une invitation est continuée ENTIÈRE (sa clé est au bout de l'adresse), jamais affichée ; toute autre adresse devient l'accueil.
+- `keepSiteData` : dès le premier voyage, on demande au navigateur de garder les données même quand il manque de place (sans question à l'écran).

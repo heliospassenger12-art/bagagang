@@ -10,12 +10,14 @@
  * - lance la synchronisation entre téléphones (si un compte est connecté) ;
  * - envoie les avis (« Donner mon avis ») écrits sans réseau ;
  * - version web : termine la connexion quand on arrive par le lien de l'e-mail ;
- * - chiffre les papiers d'identité encore rangés en clair.
+ * - chiffre les papiers d'identité encore rangés en clair ;
+ * - version web : demande au navigateur de garder les voyages, dès qu'il y en a un.
  */
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
+import { useRows } from '@/data/db';
 import { useStoresHydrated } from '@/data/hydration';
 import { useCurrentUserId, useSession } from '@/data/session';
 import { useSyncStore } from '@/data/syncState';
@@ -29,6 +31,7 @@ import { addNotificationResponseListener, configureNotifications } from '@/servi
 import { sealStoredPapers } from '@/services/paperVault';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
 import { startSync, stopSync } from '@/services/sync/engine';
+import { keepSiteData } from '@/services/webApp';
 import { orientation } from '@/services/orientation';
 
 /**
@@ -58,6 +61,11 @@ export function useBackgroundTasks(): void {
       if (tripId && eventId) router.push(`/trip/${tripId}/planning/${eventId}`);
     });
   }, [hydrated]);
+
+  const hasTrip = useRows('trips', () => true, []).length > 0;
+  useEffect(() => {
+    if (hydrated && hasTrip) void keepSiteData();
+  }, [hydrated, hasTrip]);
 
   // « Mes papiers » rangés en clair par une ancienne version : chiffrés une fois pour toutes.
   useEffect(() => {

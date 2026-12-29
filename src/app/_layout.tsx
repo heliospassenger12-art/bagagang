@@ -10,6 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useStorageLocked, useStoresHydrated } from '@/data/hydration';
 import { useSession } from '@/data/session';
 import { AppLockGate } from '@/features/common/AppLockGate';
+import { InAppGate } from '@/features/common/InAppGate';
 import { WebLockGate } from '@/features/common/WebLockGate';
 import { StorageLockedScreen } from '@/features/common/StorageLockedScreen';
 import { useBackgroundTasks } from '@/features/common/useBackgroundTasks';
@@ -94,6 +95,7 @@ function RootNavigator() {
           <Stack.Screen name="dev/ui" />
         </Stack>
         <StartVeil />
+        <InAppGate />
         {launching ? <LaunchVideo onDone={() => setLaunching(false)} /> : null}
         {/* Verrou de l'app (Réglages › Sécurité) : par-dessus tout le reste. */}
         {Platform.OS === 'web' ? <WebLockGate /> : <AppLockGate />}
