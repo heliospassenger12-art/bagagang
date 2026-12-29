@@ -52,3 +52,11 @@ sont listés dans le `README.md` du projet.
 `.claude/agents/haiku-collecte.md` et `sonnet-verif.md` (28 décembre 2026) : textes du guide « graph » de damyx.ai, donné par le propriétaire et lu en
 entier. Lecture seule (fichiers et web), aucune commande, aucune écriture. Ajouté par nous : jamais de `.env` ni de clé, rien de personnel dans une
 recherche. Pour annuler : supprimer ces deux fichiers et la partie « Qui fait quoi » de `CLAUDE.md`.
+
+## L'équipe du business plan
+
+`.claude/agents/equipe-*.md` et `.claude/skills/equipe/` (29 décembre 2026) : écrits pour ce projet, à la demande du propriétaire. Sept rôles (livre,
+partenaires, société, boutique, communication, voyageurs, contrôle), des règles communes (`REGLES.md`) et la réunion d'équipe (`/equipe`). Seul
+`equipe-communication` peut écrire des fichiers et lancer des commandes, dans le dossier temporaire, pour fabriquer les vidéos ; les autres lisent. Aucun
+ne crée de compte, ne signe, ne paie, ne publie ni ne contacte quelqu'un. Ce dépôt étant public, la stratégie et les chiffres n'y sont pas : ils sont dans
+les documents privés du propriétaire. Pour annuler : supprimer ces fichiers et la ligne « Business plan » de `CLAUDE.md`.
