@@ -44,14 +44,6 @@ export function sharedOptions(cityKey: string) {
         url: 'https://www.blablacar.fr/',
         ...o,
       }),
-    blablacarBus: (o: Overrides = {}) =>
-      opt('blablacar-bus', 'coach', 'BlaBlaCar Bus', {
-        summary: 'Cars longue distance à petit prix vers les autres villes, réservés dans l’app BlaBlaCar.',
-        price: 'Dès quelques euros, selon la date',
-        pros: ['Très économique', 'Bagage en soute inclus', 'Wi-Fi à bord'],
-        url: 'https://www.blablacar.fr/bus',
-        ...o,
-      }),
     flixbus: (o: Overrides = {}) =>
       opt('flixbus', 'coach', 'FlixBus', {
         summary: 'Le plus grand réseau de cars en Europe : pratique pour une excursion ou changer de ville.',

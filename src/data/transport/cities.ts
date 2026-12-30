@@ -149,7 +149,7 @@ export const PARIS_TRANSPORT: TransportCity = {
       url: 'https://www.sncf-connect.com/',
     }),
     parisShared.blablacar(),
-    parisShared.blablacarBus(),
+    parisShared.flixbus(),
     paris('batobus', 'ferry', 'Batobus', {
       summary: 'Bateau-bus sur la Seine : 9 escales (tour Eiffel, Louvre, Notre-Dame…), montez et descendez librement.',
       price: 'Pass 1 jour : environ 23 €',

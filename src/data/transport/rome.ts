@@ -221,7 +221,6 @@ export const ROME_TRANSPORT: TransportCity = {
     }),
     shared.blablacar(),
     shared.flixbus({ summary: 'Cars depuis la gare routière Tiburtina vers toute l’Italie et l’Europe.' }),
-    shared.blablacarBus(),
 
     // --- Bateau ---------------------------------------------------------------------------------------
     opt('ferries', 'ferry', 'Ferries vers la Sardaigne, la Sicile ou la Corse', {
