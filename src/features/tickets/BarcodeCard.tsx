@@ -19,11 +19,10 @@ export interface BarcodeCardProps {
 }
 
 /**
- * Le code du billet, en grand, sur une carte BLANCHE dans les deux thèmes :
- * un lecteur de QR code a besoin de noir sur blanc. Seuls les QR codes sont
- * redessinés ; pour les autres formats (Aztec, PDF417…) on montre le contenu
- * et on renvoie au fichier d'origine. L'interrupteur monte la luminosité de
- * l'écran le temps du contrôle.
+ * Le code du billet, en grand, sur une carte BLANCHE dans les deux thèmes : un lecteur de QR code a besoin de noir sur blanc.
+ * Seuls les QR codes sont redessinés ; les autres (Aztec, PDF417…) se scannent sur le billet d'origine, qu'on ouvre juste en
+ * dessous : leur contenu, illisible, n'est écrit que s'il ne reste que lui. L'interrupteur monte la luminosité de l'écran le temps
+ * du contrôle ; un navigateur ne le permet pas, il n'y est donc pas.
  */
 export function BarcodeCard({ barcode, hasFile }: BarcodeCardProps) {
   const { radius, spacing } = useTheme();
@@ -36,6 +35,14 @@ export function BarcodeCard({ barcode, hasFile }: BarcodeCardProps) {
   const drawable = isQr && barcode.value.length <= MAX_QR_LENGTH && !drawFailed;
   // Le code tient toujours dans l'écran, même sur un petit iPhone.
   const size = Math.max(160, Math.min(240, width - 2 * spacing.lg - 2 * spacing.xl));
+
+  if (!drawable && hasFile) {
+    return (
+      <Text variant="subhead" tone="secondary" testID="ticket-barcode-on-file">
+        {t('tickets.detail.rawCodeHint', { format })}
+      </Text>
+    );
+  }
 
   return (
     <View style={{ gap: spacing.sm }}>
@@ -74,22 +81,21 @@ export function BarcodeCard({ barcode, hasFile }: BarcodeCardProps) {
       </View>
       {drawable ? null : (
         <Text variant="footnote" tone="secondary">
-          {isQr ? t('tickets.detail.qrTooLong') : hasFile ? t('tickets.detail.rawCodeHint') : t('tickets.detail.rawCodeNoFile')}
+          {t('tickets.detail.rawCodeNoFile')}
         </Text>
       )}
-      <Card elevated={false} padding="none">
-        <SwitchRow
-          label={t('tickets.detail.brightness')}
-          description={
-            brightness.available ? t('tickets.detail.brightnessHint') : t('tickets.detail.brightnessUnavailable')
-          }
-          icon="sunny-outline"
-          value={brightness.on}
-          onValueChange={brightness.setOn}
-          disabled={!brightness.available}
-          testID="ticket-brightness"
-        />
-      </Card>
+      {brightness.available ? (
+        <Card elevated={false} padding="none">
+          <SwitchRow
+            label={t('tickets.detail.brightness')}
+            description={t('tickets.detail.brightnessHint')}
+            icon="sunny-outline"
+            value={brightness.on}
+            onValueChange={brightness.setOn}
+            testID="ticket-brightness"
+          />
+        </Card>
+      ) : null}
     </View>
   );
 }

@@ -5,7 +5,6 @@ import {
   excursionSearchQuery,
   addressRouteUrls,
   isExcursion,
-  meetingTimeKnown,
   readExcursion,
   splitBring,
   writeExcursionNotes,
@@ -15,7 +14,6 @@ import { firstFreeSlot } from './freeSlot';
 import { draftProgram } from './programDraft';
 import { concurrentIds, isBackgroundEvent } from './subgroups';
 import { makeEvent } from './testing';
-import type { PlanEvent } from './types';
 
 const full: ExcursionDetails = {
   kind: 'safari',
@@ -128,13 +126,6 @@ it('recherche web : le type, la ville et le mois, rien d’autre', () => {
 });
 
 describe('fiche d’une excursion', () => {
-  it('heure du rendez-vous inconnue : minuit sans rappel', () => {
-    const at = (startsAt: string, reminders: PlanEvent['reminders'] = []) => makeEvent({ type: 'activity', startsAt, startTimezone: 'Europe/Paris', reminders });
-    expect(meetingTimeKnown(at('2027-06-11T22:00:00.000Z'))).toBe(false);
-    expect(meetingTimeKnown(at('2027-06-11T22:00:00.000Z', [{ id: 'r', offsetMinutes: 60, label: '' }]))).toBe(true);
-    expect(meetingTimeKnown(at('2027-06-12T06:30:00.000Z'))).toBe(true);
-  });
-
   it('itinéraire par l’adresse écrite, et rien sans adresse', () => {
     expect(addressRouteUrls('  ')).toBeNull();
     const urls = addressRouteUrls('Parking Essai & port');

@@ -4,7 +4,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { dateToZonedParts, deviceTimeZone, tzOffsetMinutes, zonedPartsToDate, zonedWallTimeToUtc, type WallTime } from '@/domain/dates';
+import { dateToZonedParts, deviceTimeZone, tzOffsetMinutes, zonedDayOf, zonedPartsToDate, zonedWallTimeToUtc, type WallTime } from '@/domain/dates';
 import { JOURNEY_VEHICLES, type JourneyPlace, type JourneyVehicle } from '@/domain/journey';
 import { draftJourney, draftOf, draftProblem, journeyOf, usualArrival, type DraftProblem, type JourneyDraft } from '@/domain/journeyPlan';
 import { sourceOfEvent, sourceOfTicket } from '@/domain/myTransports';
@@ -98,6 +98,7 @@ function Loader({ ctx }: { ctx: TripContext }) {
       editId={asked.edit}
       eventId={event?.id ?? null}
       ticketId={event ? null : (ticket?.id ?? null)}
+      day={source ? new Date(`${zonedDayOf(source.startsAt, source.startTimezone)}T12:00:00`) : null}
     />
   );
 }
@@ -114,6 +115,8 @@ interface ShareFormProps {
   editId: ID | null;
   eventId: ID | null;
   ticketId: ID | null;
+  /** Le jour du billet : la roue des dates s'y ouvre quand l'heure manque. */
+  day: Date | null;
 }
 
 /** « À l'heure d'Ajaccio » : seulement si ce n'est pas celle du téléphone. */
@@ -123,7 +126,7 @@ function localHint(place: JourneyPlace | null, time: WallTime | null): string | 
   return tzOffsetMinutes(iso, place.timezone) === tzOffsetMinutes(iso, deviceTimeZone()) ? undefined : t('journey.form.local', { name: place.name });
 }
 
-function ShareForm({ ctx: { trip, tripId, me }, files, initial, number, numbered, fixedVehicle, editId, eventId, ticketId }: ShareFormProps) {
+function ShareForm({ ctx: { trip, tripId, me }, files, initial, number, numbered, fixedVehicle, editId, eventId, ticketId, day }: ShareFormProps) {
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
   const [draft, setDraft] = useState<JourneyDraft>({ ...initial, number: '' });
@@ -214,7 +217,7 @@ function ShareForm({ ctx: { trip, tripId, me }, files, initial, number, numbered
 
         <Card elevated={false} style={{ gap: spacing.md }}>
           <PlaceField label={t('journey.form.from')} vehicle={vehicle} book={book} value={from} onChange={(place) => change({ from: place })} error={errorOf('from', 'same')} testID="journey-form-from" />
-          <DateField label={t('journey.form.leaves')} mode="datetime" short value={departure ? zonedPartsToDate(departure) : null} onChange={pickDeparture} error={errorOf('departure')} helper={localHint(from, departure)} testID="journey-form-leaves" />
+          <DateField label={t('journey.form.leaves')} mode="datetime" short value={departure ? zonedPartsToDate(departure) : null} openAt={day} onChange={pickDeparture} error={errorOf('departure')} helper={localHint(from, departure)} testID="journey-form-leaves" />
         </Card>
         <Card elevated={false} style={{ gap: spacing.md }}>
           <PlaceField label={t('journey.form.to')} vehicle={vehicle} book={book} value={to} onChange={(place) => change({ to: place })} error={errorOf('to')} testID="journey-form-to" />

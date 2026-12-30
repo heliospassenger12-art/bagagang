@@ -26,11 +26,13 @@ import {
   formatDateRange,
   formatDateTime,
   formatDayLong,
+  formatDayShort,
   formatTime,
   timeZoneLabel,
   tripDurationDays,
   zonedDayOf,
 } from '@/domain/dates';
+import { atMidnight, endTimeKnown, startTimeKnown } from '@/domain/eventTime';
 import { formatTripDates } from '@/domain/oneWay';
 import { buildItinerary, formatCoordinates, isTransport, type ItineraryDay, type ItineraryStep } from '@/domain/itinerary';
 import { formatMoney } from '@/domain/money';
@@ -303,12 +305,12 @@ function stepHtml(step: ItineraryStep, trip: Trip, labels: BookletLabels): strin
 
   if (event.endsAt) {
     const endZone = event.endTimezone ?? event.startTimezone;
-    const endTime = formatTime(event.endsAt, endZone);
-    if (endTime) {
-      // Si la fin tombe un autre jour (vol de nuit, hôtel), on écrit le jour avec l'heure.
-      const sameDay = zonedDayOf(event.endsAt, endZone) === step.day;
-      const shown = sameDay ? endTime : formatDateTime(event.endsAt, endZone);
-      const zoneNote = endZone !== trip.timezone ? ` (${fill(e(labels.program.localTime), { place: e(timeZoneLabel(endZone)) })})` : '';
+    const endDay = zonedDayOf(event.endsAt, endZone);
+    const timed = endTimeKnown(event);
+    // Si la fin tombe un autre jour (vol de nuit, hôtel), on écrit le jour avec l'heure ; sans heure connue, le jour seul.
+    const shown = endDay !== step.day ? (timed ? formatDateTime(event.endsAt, endZone) : formatDayShort(endDay)) : timed ? formatTime(event.endsAt, endZone) : '';
+    if (shown) {
+      const zoneNote = timed && endZone !== trip.timezone ? ` (${fill(e(labels.program.localTime), { place: e(timeZoneLabel(endZone)) })})` : '';
       lines.push(
         `<p class="line">${fill(e(transport ? labels.program.arrival : labels.program.until), { time: e(shown) })}${zoneNote}</p>`,
       );
@@ -326,9 +328,10 @@ function stepHtml(step: ItineraryStep, trip: Trip, labels: BookletLabels): strin
   }
   if (event.notes.trim()) lines.push(`<p class="line muted">${multiline(event.notes)}</p>`);
 
-  const time = formatTime(event.startsAt, event.startTimezone);
+  // Réservation dont on ne sait que le jour : rien dans la colonne des heures, jamais « 00:00 ».
+  const time = startTimeKnown(event) ? formatTime(event.startsAt, event.startTimezone) : '';
   const zone =
-    event.startTimezone !== trip.timezone
+    time && event.startTimezone !== trip.timezone
       ? `<p class="line small muted">${fill(e(labels.program.localTime), { place: e(timeZoneLabel(event.startTimezone)) })}</p>`
       : '';
   return `<div class="step">
@@ -385,7 +388,8 @@ function ticketsHtml(data: VisibleTripData, input: BookletInput): string {
   const l = labels.tickets;
   if (data.tickets.length === 0) return `<section><h2>${e(l.title)}</h2><p class="empty">${e(l.empty)}</p></section>`;
   const cards = sortTickets(data.tickets).map((ticket) => {
-    const when = ticket.startsAt ? formatDateTime(ticket.startsAt, ticket.timezone ?? trip.timezone) : '';
+    const zone = ticket.timezone ?? trip.timezone;
+    const when = !ticket.startsAt ? '' : atMidnight(ticket.startsAt, zone) ? formatDayShort(zonedDayOf(ticket.startsAt, zone)) : formatDateTime(ticket.startsAt, zone);
     const facts = [
       fact(l.date, when),
       fact(l.place, ticket.location),

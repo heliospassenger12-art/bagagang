@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { emptyOuting, type BookingDraft, type BookingKind } from '@/domain/bookingImport';
+import { emptyOuting, isJourneyKind, type BookingDraft, type BookingKind } from '@/domain/bookingImport';
+import { emptyLeg, type BookingLeg } from '@/domain/bookingLegs';
 import { addDays, deviceTimeZone, formatDateRange, formatDateTime, formatDayShort, parseISODate, toISODate } from '@/domain/dates';
 import { splitBring } from '@/domain/excursion';
 import type { CurrencyCode } from '@/domain/types';
@@ -55,6 +56,13 @@ export interface ImportItemCardProps {
   onRemove: () => void;
 }
 
+/** L'heure d'arrivée, et le lendemain quand elle est plus tôt que celle du départ (« 23:40 → 06:10 »). */
+const arriving = (leg: BookingLeg, arrival: string, departure: string | null): BookingLeg => ({
+  ...leg,
+  arrival,
+  arrivalDays: departure !== null && arrival < departure ? 1 : 0,
+});
+
 /** Une réservation reconnue : l'essentiel sur deux lignes ; toucher pour vérifier ou corriger. */
 export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: ImportItemCardProps) {
   const { colors, spacing } = useTheme();
@@ -67,14 +75,32 @@ export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: Impor
   const help = needsHelp(item);
   const excursion = booking.kind === 'excursion';
   const outing = booking.outing ?? emptyOuting();
-  // Excursion : l'heure du rendez-vous est l'essentiel. On le dit si elle manque, ou si c'est celle du départ.
-  const timeNote = !excursion || help
+  // Une voiture louée se rend et se reprend au même endroit : ni gares ni heure de départ à ne pas manquer.
+  const journey = isJourneyKind(booking.kind) && booking.kind !== 'car';
+  const roundTrip = isRoundTrip(booking);
+  const out = booking.outbound ?? emptyLeg();
+  const back = booking.inbound ?? emptyLeg();
+  /** Une gare corrigée à l'aller l'est aussi au retour, quand c'était la même. */
+  const rename = (side: 'from' | 'to', name: string) => {
+    const other = side === 'from' ? 'to' : 'from';
+    edit({ outbound: { ...out, [side]: name }, ...(booking.inbound && back[other] === out[side] ? { inbound: { ...back, [other]: name } } : {}) });
+  };
+  // Train, vol, excursion : l'heure est l'essentiel. On le dit si elle manque, ou si c'est celle du départ de la sortie.
+  const timeNote = help
     ? null
-    : booking.startTime === null
-      ? t('trip.import.meetingMissing')
-      : booking.startTime === outing.startTime
-        ? t('trip.import.departureTaken')
-        : null;
+    : journey
+      ? booking.startTime === null
+        ? t('trip.import.leavesMissing')
+        : roundTrip && booking.endTime === null
+          ? t('trip.import.backMissing')
+          : null
+      : !excursion
+        ? null
+        : booking.startTime === null
+          ? t('trip.import.meetingMissing')
+          : booking.startTime === outing.startTime
+            ? t('trip.import.departureTaken')
+            : null;
   const details = help
     ? t('trip.import.toComplete')
     : [whenText(item), itemPrice(item, tripCurrency), item.tickets.length > 1 ? tn('trip.import.files', item.tickets.length) : '']
@@ -131,7 +157,7 @@ export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: Impor
           </View>
           <View style={[styles.row, styles.top, { gap: spacing.md }]}>
             <DateField
-              label={t('trip.import.start')}
+              label={t(journey ? 'trip.import.out' : 'trip.import.start')}
               value={booking.startDate ? parseISODate(booking.startDate) : null}
               onChange={(date) => {
                 const startDate = toISODate(date);
@@ -140,7 +166,7 @@ export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: Impor
                 edit({
                   startDate,
                   dateChoices: undefined,
-                  ...(late && booking.kind === 'lodging' ? { endDate: addDays(startDate, 1) } : booking.endDate && booking.endDate < startDate ? { endDate: null, endTime: null } : {}),
+                  ...(late && booking.kind === 'lodging' ? { endDate: addDays(startDate, 1) } : booking.endDate && booking.endDate < startDate ? { endDate: null, endTime: null, inbound: undefined } : {}),
                 });
               }}
               style={styles.flex}
@@ -148,16 +174,72 @@ export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: Impor
               testID="import-start"
             />
             <DateField
-              label={t('trip.import.end')}
-              value={booking.endDate ? parseISODate(booking.endDate) : null}
+              label={t(journey ? 'trip.import.back' : 'trip.import.end')}
+              value={booking.endDate && (!journey || roundTrip) ? parseISODate(booking.endDate) : null}
               openAt={booking.startDate ? parseISODate(booking.kind === 'lodging' ? addDays(booking.startDate, 1) : booking.startDate) : null}
-              onChange={(date) => edit({ endDate: toISODate(date) })}
+              onChange={(date) =>
+                edit({
+                  endDate: toISODate(date),
+                  // Un retour ajouté à la main : la même route, à l'envers ; son heure reste à écrire.
+                  ...(journey && !roundTrip ? { endTime: null, inbound: { ...emptyLeg(), from: out.to, to: out.from } } : {}),
+                })
+              }
               minimumDate={booking.startDate ? parseISODate(booking.startDate) : undefined}
               style={styles.flex}
               short
               testID="import-end"
             />
           </View>
+          {journey ? (
+            <>
+              <View style={[styles.row, styles.top, { gap: spacing.md }]}>
+                <DateField
+                  label={t('trip.import.leaves')}
+                  mode="time"
+                  value={clockDate(booking.startTime)}
+                  onChange={(date) => edit({ startTime: clockOf(date) })}
+                  style={styles.flex}
+                  testID="import-leaves"
+                />
+                <DateField
+                  label={t('trip.import.arrives')}
+                  mode="time"
+                  value={clockDate(out.arrival)}
+                  onChange={(date) => edit({ outbound: arriving(out, clockOf(date), booking.startTime) })}
+                  style={styles.flex}
+                  testID="import-arrives"
+                />
+              </View>
+              {roundTrip ? (
+                <View style={[styles.row, styles.top, { gap: spacing.md }]}>
+                  <DateField
+                    label={t('trip.import.backLeaves')}
+                    mode="time"
+                    value={clockDate(booking.endTime)}
+                    onChange={(date) => edit({ endTime: clockOf(date) })}
+                    style={styles.flex}
+                    testID="import-back-leaves"
+                  />
+                  <DateField
+                    label={t('trip.import.backArrives')}
+                    mode="time"
+                    value={clockDate(back.arrival)}
+                    onChange={(date) => edit({ inbound: arriving(back, clockOf(date), booking.endTime) })}
+                    style={styles.flex}
+                    testID="import-back-arrives"
+                  />
+                </View>
+              ) : null}
+              <View style={[styles.row, styles.top, { gap: spacing.md }]}>
+                <View style={styles.flex}>
+                  <TextField label={t('trip.import.from')} value={out.from} onChangeText={(name) => rename('from', name)} testID="import-from" />
+                </View>
+                <View style={styles.flex}>
+                  <TextField label={t('trip.import.to')} value={out.to} onChangeText={(name) => rename('to', name)} testID="import-to" />
+                </View>
+              </View>
+            </>
+          ) : null}
           {excursion ? (
             <>
               <View style={[styles.row, styles.top, { gap: spacing.md }]}>
@@ -195,7 +277,9 @@ export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: Impor
               />
             </>
           ) : null}
-          <TextField label={t(excursion ? 'trip.import.meetingPlace' : 'trip.import.address')} value={booking.address} onChangeText={(address) => edit({ address })} testID="import-address" />
+          {journey ? null : (
+            <TextField label={t(excursion ? 'trip.import.meetingPlace' : 'trip.import.address')} value={booking.address} onChangeText={(address) => edit({ address })} testID="import-address" />
+          )}
           <View style={[styles.row, styles.top, { gap: spacing.md }]}>
             <View style={styles.flex}>
               <TextField

@@ -1,16 +1,15 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { formatTime } from '@/domain/dates';
+import { useTripContext } from '@/data/hooks';
 import type { Place } from '@/domain/places';
-import type { PlanEvent, TimeZone } from '@/domain/types';
+import type { ISODate, PlanEvent, TimeZone } from '@/domain/types';
 import { PlaceThumb } from '@/features/discover/PlaceThumb';
 import { t, tn } from '@/i18n';
 import { Card, Icon, Text, useTheme, VisibilityBadge } from '@/ui';
 
 import { planEventIcon, planEventLabel, planEventWhen } from './excursionDisplay';
 import { eventTimeRange, routeLabel } from './planModel';
-import { useIsRoadTrip } from './useIsRoadTrip';
 
 export interface PlanEventCardProps {
   event: PlanEvent;
@@ -18,6 +17,8 @@ export interface PlanEventCardProps {
   deviceTz: TimeZone;
   /** Nom du propriétaire quand ce n'est pas l'identité affichée (« Événement de Léa »). */
   ownerName?: string;
+  /** Jour sous lequel la carte est rangée : le logement commencé hier dit « Jusqu'au … ». */
+  shownOn?: ISODate;
   /** Événement terminé : carte atténuée. */
   past?: boolean;
   /** Ligne « Qui y va ? » (pastille de sous-groupe ou prénoms). */
@@ -34,20 +35,17 @@ export interface PlanEventCardProps {
  * du lieu, trajet, référence, puis l'état privé / partagé, le nombre de rappels
  * et un petit billet quand l'événement vient d'un billet.
  */
-export function PlanEventCard({ event, deviceTz, ownerName, past = false, attendees, compact = false, place = null, onPress }: PlanEventCardProps) {
+export function PlanEventCard({ event, deviceTz, ownerName, shownOn, past = false, attendees, compact = false, place = null, onPress }: PlanEventCardProps) {
   const { colors, radius, spacing } = useTheme();
-  const road = useIsRoadTrip();
-  const when = planEventWhen(event, eventTimeRange(event, deviceTz), road);
+  const trip = useTripContext()?.trip;
+  const when = planEventWhen(event, eventTimeRange(event, deviceTz, shownOn), trip);
   const route = routeLabel(event);
   const reminderCount = event.reminders.length;
 
   if (compact) {
     // Côte à côte : l'essentiel seulement (heure, titre, lieu, qui y va, partage). Les deux activités
     // ont lieu au même endroit et au même moment : l'heure seule, sans le fuseau, suffit.
-    const endTz = event.endTimezone ?? event.startTimezone;
-    const shortWhen = event.endsAt
-      ? `${formatTime(event.startsAt, event.startTimezone)} → ${formatTime(event.endsAt, endTz)}`
-      : formatTime(event.startsAt, event.startTimezone);
+    const shortWhen = eventTimeRange(event, event.startTimezone, shownOn);
     return (
       <Card
         onPress={onPress}
@@ -59,7 +57,7 @@ export function PlanEventCard({ event, deviceTz, ownerName, past = false, attend
           <View style={[styles.metaItem, { gap: spacing.xs }]}>
             <Icon name={planEventIcon(event)} size={15} tone="primary" />
             <Text variant="footnote" weight="semibold" tone="primary" numberOfLines={2} style={styles.owner} testID={`plan-event-time-${event.id}`}>
-              {planEventWhen(event, shortWhen, road)}
+              {planEventWhen(event, shortWhen, trip)}
             </Text>
           </View>
           <Text variant="subhead" weight="semibold" numberOfLines={3}>

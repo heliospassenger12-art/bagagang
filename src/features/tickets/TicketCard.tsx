@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import type { Ticket, TimeZone } from '@/domain/types';
-import { dateTimeWithZone } from '@/features/planning/planModel';
+import { dayWithTime } from '@/features/planning/planModel';
 import { t } from '@/i18n';
 import { Card, Chip, Icon, Text, useTheme, VisibilityBadge } from '@/ui';
 
@@ -27,7 +27,7 @@ export interface TicketCardProps {
 export function TicketCard({ ticket, deviceTz, tripTimezone, ownerName, onPress }: TicketCardProps) {
   const { colors, radius, spacing } = useTheme();
   const when = ticket.startsAt
-    ? dateTimeWithZone(ticket.startsAt, ticket.timezone ?? tripTimezone, deviceTz)
+    ? dayWithTime(ticket.startsAt, ticket.timezone ?? tripTimezone, deviceTz)
     : t('tickets.list.noDate');
   const kind = fileKindOf(ticket);
 

@@ -1,3 +1,4 @@
+import { formatDayLong } from '@/domain/dates';
 import { PREP_STEPS, type PrepMissing, type PrepProgress, type PrepStep } from '@/domain/prepThread';
 import type { ID } from '@/domain/types';
 import { swipePath, themesPath } from '@/features/discover/discoverDisplay';
@@ -54,7 +55,7 @@ export function prepFinishPath(step: PrepStep, tripId: ID, missing: PrepMissing)
   if (step === 'bags') return `${base}/lists`;
   if (step === 'tickets') return `${base}/tickets/new`;
   if (step === 'wishes') return swipePath(tripId);
-  if (step === 'lodging' && missing.lodging) return planEventPath(tripId, missing.lodging.eventId);
+  if (step === 'lodging' && missing.lodging && 'eventId' in missing.lodging) return planEventPath(tripId, missing.lodging.eventId);
   return prepActionPath(step, tripId);
 }
 
@@ -63,9 +64,7 @@ export function prepMissingLine(step: PrepStep, missing: PrepMissing): string {
   if (step === 'bags' && missing.bags) return missing.bags.left > 0 ? tn('trip.prep.missing.bags', missing.bags.left) : t('trip.prep.missing.bagsEmpty');
   if (step === 'tickets' && missing.tickets) return t('trip.prep.missing.tickets', { title: missing.tickets.title });
   if (step === 'lodging' && missing.lodging) {
-    const parts = missing.lodging.parts.map((part) => t(`trip.prep.missing.${part}`));
-    const last = parts.pop() ?? '';
-    return t('trip.prep.missing.lodging', { what: parts.length > 0 ? `${parts.join(', ')}${t('trip.prep.and')}${last}` : last });
+    return 'eventId' in missing.lodging ? t('trip.prep.missing.lodging') : tn('trip.prep.missing.nights', missing.lodging.nights, { day: formatDayLong(missing.lodging.from) });
   }
   return step === 'wishes' ? t('trip.prep.missing.wishes') : '';
 }

@@ -142,7 +142,8 @@ describe('arrivées', () => {
       ['train', 'rome-termini'],
     ]);
     expect(arrivals[0].at).toBe(flightToRome.endsAt);
-    expect(arrivals[1].at).toBe(train.startsAt);
+    // Heure d'arrivée inconnue : jamais celle du départ à la place.
+    expect(arrivals[1].at).toBeNull();
   });
 
   it('ignore les arrivées hors des villes données', () => {

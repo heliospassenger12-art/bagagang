@@ -2,11 +2,11 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { useRow, useRows } from '@/data/db';
+import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { deviceTimeZone, formatDayLong, formatTime, zonedDayOf } from '@/domain/dates';
-import { addressRouteUrls, excursionDeparture, meetingTimeKnown, type ExcursionDetails } from '@/domain/excursion';
-import { canView } from '@/domain/permissions';
+import { startTimeKnown } from '@/domain/eventTime';
+import { addressRouteUrls, excursionDeparture, type ExcursionDetails } from '@/domain/excursion';
 import { sameTimeAs } from '@/domain/subgroups';
 import type { Checklist, PlanEvent } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -19,8 +19,10 @@ import { haptics } from '@/services/haptics';
 import { ActionSheet, Button, Card, Divider, Icon, Sheet, Text, useTheme, useToast } from '@/ui';
 
 import { DetailRow } from './DetailRow';
-import { capitalize, ticketPath } from './planDisplay';
+import { EventTickets } from './EventTickets';
+import { capitalize } from './planDisplay';
 import { dateTimeWithZone, zoneSuffix } from './planModel';
+import { useEventTickets } from './useEventTickets';
 import { useMyProgram } from './useMyProgram';
 
 /**
@@ -28,22 +30,21 @@ import { useMyProgram } from './useMyProgram';
  * le billet, puis ce qu'il faut emporter.
  */
 export function ExcursionSummary({ ctx, event, details, mine }: { ctx: TripContext; event: PlanEvent; details: ExcursionDetails; mine: boolean }) {
-  const { tripId, trip, me } = ctx;
+  const { tripId } = ctx;
   const { spacing } = useTheme();
   const deviceTz = useMemo(() => deviceTimeZone(), []);
   const [goOpen, setGoOpen] = useState(false);
   const [addressOpen, setAddressOpen] = useState(false);
-  const ticket = useRow('tickets', event.ticketId);
+  const { tickets, hidden } = useEventTickets(ctx, event);
   const myProgram = useMyProgram(ctx);
   const together = useMemo(() => sameTimeAs(event, myProgram), [event, myProgram]);
 
   const tz = event.startTimezone;
-  const known = meetingTimeKnown(event);
+  const known = startTimeKnown(event);
   const place = event.location.trim();
   const targets = goTargetsOf(event);
   const routes = targets.length === 0 ? addressRouteUrls(place) : null;
   const departure = excursionDeparture(event, details.startTime);
-  const ticketVisible = !!ticket && canView(ticket, me.id, trip);
   const endTz = event.endTimezone ?? tz;
   const sameDay = !!event.endsAt && zonedDayOf(event.endsAt, endTz) === zonedDayOf(event.startsAt, tz);
 
@@ -62,7 +63,7 @@ export function ExcursionSummary({ ctx, event, details, mine }: { ctx: TripConte
             {capitalize(formatDayLong(zonedDayOf(event.startsAt, tz)))}
           </Text>
           <Text variant={known ? 'largeTitle' : 'title2'} testID="excursion-meeting-time">
-            {known ? formatTime(event.startsAt, tz) : t('planning.excursion.detail.timeMissing')}
+            {known ? formatTime(event.startsAt, tz) : t('planning.timeMissing')}
           </Text>
           {known && zoneSuffix(event.startsAt, tz, deviceTz) ? (
             <Text variant="footnote" tone="secondary">
@@ -120,22 +121,19 @@ export function ExcursionSummary({ ctx, event, details, mine }: { ctx: TripConte
             <DetailRow icon="pricetag-outline" label={t('planning.detail.reference')} value={event.reference} />
           </>
         ) : null}
-        {ticketVisible || (mine && !event.ticketId) ? (
+        {mine && !event.ticketId ? (
           <Button
-            title={t(ticketVisible ? 'planning.detail.seeTicket' : 'planning.excursion.detail.addTicket')}
+            title={t('planning.excursion.detail.addTicket')}
             icon="ticket-outline"
             variant="tonal"
             fullWidth
-            onPress={() => router.push(ticketVisible ? ticketPath(tripId, ticket.id) : `/trip/${tripId}/tickets/new?for=program&event=${event.id}`)}
+            onPress={() => router.push(`/trip/${tripId}/tickets/new?for=program&event=${event.id}`)}
             style={{ marginTop: spacing.sm }}
-            testID={ticketVisible ? 'plan-event-ticket' : 'excursion-add-ticket'}
+            testID="excursion-add-ticket"
           />
-        ) : null}
-        {event.ticketId && !ticketVisible && ticket ? (
-          <Text variant="footnote" tone="secondary">
-            {t('planning.detail.ticketHidden')}
-          </Text>
-        ) : null}
+        ) : (
+          <EventTickets tripId={tripId} tickets={tickets} hidden={hidden} style={{ marginTop: spacing.sm }} />
+        )}
       </Card>
 
       {/* --- 3. À emporter ------------------------------------------------------- */}

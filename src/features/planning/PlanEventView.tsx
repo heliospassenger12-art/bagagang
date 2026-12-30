@@ -5,9 +5,10 @@ import { StyleSheet, View } from 'react-native';
 import { useRow } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { deviceTimeZone, formatDateTime, tzOffsetMinutes } from '@/domain/dates';
+import { endTimeKnown, startTimeKnown } from '@/domain/eventTime';
 import { readExcursion } from '@/domain/excursion';
 import { sourceOfEvent } from '@/domain/myTransports';
-import { canManage, canView, GROUP } from '@/domain/permissions';
+import { canManage, GROUP } from '@/domain/permissions';
 import { reminderFireDate } from '@/domain/reminders';
 import { attendanceOf, hiddenAttendees, isAttending } from '@/domain/subgroups';
 import type { ISODateTime, PlanEvent, TimeZone } from '@/domain/types';
@@ -21,6 +22,7 @@ import { OwnJourneyCard } from '@/features/journey/OwnJourneyCard';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { deletePlanEvent, setPlanEventShare } from '@/services/planning';
+import { deleteTicket } from '@/services/tickets';
 import {
   Button,
   Card,
@@ -38,12 +40,14 @@ import {
 
 import { AttendeesLine } from './AttendeesLine';
 import { DetailRow } from './DetailRow';
-import { isRoadTrip } from '@/domain/roadTrip';
-import { isHomeStay, planEventIcon, planEventLabel } from './excursionDisplay';
+import { EventTickets } from './EventTickets';
+import { coversTrip, isHomeStay, planEventIcon, planEventLabel } from './excursionDisplay';
 import { ExcursionSummary } from './ExcursionSummary';
-import { goBackOr, planningPath, ticketPath } from './planDisplay';
-import { dateTimeWithZone, isTransport, reminderLine } from './planModel';
+import { goBackOr, planningPath } from './planDisplay';
+import { dayWithTime, isTransport, reminderLine } from './planModel';
+import { StayDocuments } from './StayDocuments';
 import { joinNames, peopleNames, useSubgroups } from './subgroupDisplay';
+import { useEventTickets } from './useEventTickets';
 
 export interface PlanEventViewProps {
   ctx: TripContext;
@@ -65,11 +69,16 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
 
   const mine = canManage(event, me.id);
   const ownerName = usersById[event.ownerId]?.name ?? '?';
-  const ticketVisible = !!linkedTicket && canView(linkedTicket, me.id, trip);
+  const { tickets, hidden: ticketHidden } = useEventTickets(ctx, event);
+  const stay = event.type === 'lodging';
   const transport = isTransport(event.type);
   const excursion = readExcursion(event);
-  // Chez soi ou chez des proches (créé sans rappel ni billet) : ni dates ni rappels à l'écran, seulement l'adresse.
-  const homeStay = isHomeStay(event, isRoadTrip(trip.destination));
+  // Chez soi ou chez des proches (créé sans rappel ni billet) : ni heures ni rappels à l'écran ; ses jours, seulement
+  // s'il ne vaut pas pour tout le voyage.
+  const homeStay = isHomeStay(event);
+  const datesHidden = homeStay && coversTrip(event, trip);
+  // Réservation dont on ne sait que le jour : jamais « 00:00 ».
+  const timed = startTimeKnown(event) && !homeStay;
   const back = () => goBackOr(planningPath(tripId));
   const subgroups = useSubgroups(tripId);
   const going = isAttending(event, me.id, trip, subgroups);
@@ -102,7 +111,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
   const remove = async () => {
     const confirmed = await confirm({
       title: t('planning.detail.deleteTitle', { title: event.title }),
-      message: event.ticketId ? t('planning.detail.deleteMessageTicket') : t('planning.detail.deleteMessage'),
+      message: t(event.ticketId ? (stay ? 'planning.detail.deleteMessageStay' : 'planning.detail.deleteMessageTicket') : 'planning.detail.deleteMessage'),
       confirmLabel: t('common.delete'),
       destructive: true,
     });
@@ -111,6 +120,8 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
       // On quitte d'abord la fiche : elle ne doit pas afficher « indisponible » pendant la suppression.
       back();
       await deletePlanEvent(event.id, me.id);
+      // Un logement et sa confirmation n'ont qu'une fiche : ils partent ensemble.
+      if (stay) for (const ticket of tickets) if (canManage(ticket, me.id)) await deleteTicket(ticket.id, me.id);
       haptics.success();
       toast.show(t('planning.detail.deleted'), { tone: 'success' });
     } catch (error) {
@@ -174,30 +185,30 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
         {excursion ? <ExcursionSummary ctx={ctx} event={event} details={excursion} mine={mine} /> : (
         /* --- Horaires et lieux ------------------------------------------ */
         <Card elevated={false} padding="md">
-          {homeStay ? null : (
+          {datesHidden ? null : (
             <DetailRow
               icon="time-outline"
               label={t('planning.detail.start')}
-              value={dateTimeWithZone(event.startsAt, event.startTimezone, deviceTz)}
-              hint={phoneHint(event.startsAt, event.startTimezone)}
+              value={dayWithTime(event.startsAt, event.startTimezone, deviceTz, timed)}
+              hint={timed ? phoneHint(event.startsAt, event.startTimezone) : homeStay ? undefined : t('planning.timeMissing')}
               testID="plan-event-start"
             />
           )}
-          {event.endsAt && !homeStay ? (
+          {event.endsAt && !datesHidden ? (
             <>
               <Divider />
               <DetailRow
                 icon="flag-outline"
                 label={t('planning.detail.end')}
-                value={dateTimeWithZone(event.endsAt, endTz, deviceTz)}
-                hint={phoneHint(event.endsAt, endTz)}
+                value={dayWithTime(event.endsAt, endTz, deviceTz, endTimeKnown(event) && !homeStay)}
+                hint={endTimeKnown(event) && !homeStay ? phoneHint(event.endsAt, endTz) : undefined}
                 testID="plan-event-end"
               />
             </>
           ) : null}
           {event.location ? (
             <>
-              {homeStay ? null : <Divider />}
+              {datesHidden ? null : <Divider />}
               <DetailRow
                 icon="location-outline"
                 label={transport ? t('planning.detail.from') : t('planning.detail.location')}
@@ -225,6 +236,9 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
           ) : null}
         </Card>
         )}
+
+        {/* --- Logement : sa confirmation, ici même --------------------------- */}
+        {stay && !homeStay ? <StayDocuments ctx={ctx} event={event} tickets={tickets} mine={mine} /> : null}
 
         {/* --- Qui y va ? ------------------------------------------------------- */}
         {trip.memberIds.length > 1 ? (
@@ -260,7 +274,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
 
         {/* --- Point GPS : aperçu, coordonnées, « Y aller » ---------------- */}
         {/* Un logement sans point : on ne réclame pas de point GPS (l'adresse suffit, 24/12). */}
-        {event.type === 'lodging' && typeof event.latitude !== 'number' ? null : <PlacePreview ctx={ctx} event={event} mine={mine} ownerName={ownerName} />}
+        {stay && typeof event.latitude !== 'number' ? null : <PlacePreview ctx={ctx} event={event} mine={mine} ownerName={ownerName} />}
 
         {/* --- Où manger ensuite ? (activité placée sur la carte) ---------------- */}
         <NextMealCard key={me.id} ctx={ctx} event={event} />
@@ -301,21 +315,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
 
         {/* --- Actions ---------------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>
-          {event.ticketId && ticketVisible && !excursion ? (
-            <Button
-              title={t('planning.detail.seeTicket')}
-              icon="ticket-outline"
-              variant="tonal"
-              onPress={() => router.push(ticketPath(tripId, event.ticketId ?? ''))}
-              fullWidth
-              testID="plan-event-ticket"
-            />
-          ) : null}
-          {event.ticketId && !ticketVisible && linkedTicket && !excursion ? (
-            <Text variant="footnote" tone="secondary">
-              {t('planning.detail.ticketHidden')}
-            </Text>
-          ) : null}
+          {excursion || stay ? null : <EventTickets tripId={tripId} tickets={tickets} hidden={ticketHidden} />}
           {excursion ? (
             <Button
               title={t('planning.excursion.detail.price')}

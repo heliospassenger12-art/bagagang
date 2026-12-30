@@ -7,7 +7,7 @@ import { slotOf } from '@/domain/places';
 import type { ISODate, TimeZone } from '@/domain/types';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { Chip, Text, useTheme, useToast, type IconName, type Tone } from '@/ui';
+import { Chip, Icon, PressableScale, Text, useTheme, useToast, type IconName, type Tone } from '@/ui';
 
 import { AGENDA_GUTTER, DayAgenda, type AgendaBlock } from './DayAgenda';
 
@@ -22,6 +22,18 @@ export interface AgendaEntry {
   testID: string;
   /** Présent : le bloc se déplace (appui long puis glisser). Reçoit ses nouvelles heures. */
   onMove?: (span: { startsAt: string; endsAt: string }) => void;
+}
+
+/** Prévu ce jour-là, sans heure connue : une ligne au-dessus de la grille, jamais un bloc à minuit. */
+export interface AgendaNote {
+  key: string;
+  day: ISODate;
+  title: string;
+  /** « Heure à préciser ». */
+  note: string;
+  icon: IconName;
+  onPress: () => void;
+  testID: string;
 }
 
 interface DayRect {
@@ -47,6 +59,7 @@ export function AgendaBoard({
   today,
   timezone,
   entries,
+  notes = [],
   initialDay,
   testID,
 }: {
@@ -54,6 +67,7 @@ export function AgendaBoard({
   today: ISODate;
   timezone: TimeZone;
   entries: readonly AgendaEntry[];
+  notes?: readonly AgendaNote[];
   initialDay?: ISODate;
   testID: string;
 }) {
@@ -68,6 +82,9 @@ export function AgendaBoard({
   const tabs = useRef(new Map<string, { measureInWindow: (callback: (x: number, y: number, width: number, height: number) => void) => void } | null>());
   const rects = useRef<DayRect[]>([]);
 
+  const notesOf = (day: ISODate) => notes.filter((item) => item.day === day);
+  // Côte à côte, chaque colonne garde la même place au-dessus de sa grille : les heures restent alignées.
+  const noteRows = Math.max(0, ...days.map((day) => notesOf(day).length));
   const shown = picked && days.includes(picked) ? picked : initialDay && days.includes(initialDay) ? initialDay : days[0];
   const dayOf = (entry: AgendaEntry) => slotOf(entry.startsAt, timezone).day;
 
@@ -148,6 +165,13 @@ export function AgendaBoard({
               <Text variant="subhead" weight="semibold" tone={day === today ? 'primary' : 'default'} numberOfLines={1} accessibilityRole="header" style={{ marginLeft: index === 0 ? AGENDA_GUTTER : 4 }}>
                 {capitalize(formatDayShort(day))}
               </Text>
+              {noteRows > 0 ? (
+                <View style={{ height: noteRows * NOTE_HEIGHT, marginLeft: index === 0 ? AGENDA_GUTTER : 4 }}>
+                  {notesOf(day).map((item) => (
+                    <NoteLine key={item.key} item={item} short />
+                  ))}
+                </View>
+              ) : null}
               <DayAgenda day={day} today={today} timezone={timezone} blocks={blocksOf(day)} skip={skip} compact={index > 0} hourHeight={WIDE_HOUR} testID={`${testID}-grid-${day}`} />
             </View>
           ))}
@@ -174,11 +198,40 @@ export function AgendaBoard({
         </ScrollView>
       ) : null}
       {hint}
+      {notesOf(shown).map((item) => (
+        <NoteLine key={item.key} item={item} />
+      ))}
       <DayAgenda day={shown} today={today} timezone={timezone} blocks={blocksOf(shown)} testID={`${testID}-grid`} />
     </View>
   );
 }
 
+const NOTE_HEIGHT = 44;
+
+function NoteLine({ item, short = false }: { item: AgendaNote; short?: boolean }) {
+  const { colors, radius, spacing } = useTheme();
+  return (
+    <PressableScale
+      onPress={item.onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${item.note} : ${item.title}`}
+      style={[styles.note, { gap: spacing.sm, paddingHorizontal: spacing.sm, borderColor: colors.border, borderRadius: radius.md, backgroundColor: colors.surface }]}
+      testID={item.testID}>
+      <Icon name={item.icon} size={18} tone="secondary" />
+      <Text variant="subhead" weight="semibold" numberOfLines={1} style={styles.noteTitle}>
+        {item.title}
+      </Text>
+      {short ? null : (
+        <Text variant="caption" tone="secondary">
+          {item.note}
+        </Text>
+      )}
+    </PressableScale>
+  );
+}
+
 const styles = StyleSheet.create({
+  note: { height: NOTE_HEIGHT, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderStyle: 'dashed' },
+  noteTitle: { flex: 1, minWidth: 0 },
   dayTab: { borderWidth: 2, borderRadius: 999, padding: 1 },
 });

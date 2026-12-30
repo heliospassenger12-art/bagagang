@@ -55,15 +55,24 @@ paths:
   le fichier (JPEG, ou pixels gris/couleur/palette), données au même lecteur. Un code DESSINÉ en traits ou en police n'est
   pas vu ; dans l'app iPhone rien n'est lu (`pdfBarcode.ts` rend une liste vide). Essayé sur deux PDF fabriqués, aucun vrai billet. Dans un trajet, « Départ » est le début et « Arrivée » la fin
   (l'inverse d'un logement) ; un second départ un autre jour est le retour. Un billet de l'import dont le jour ET
-  l'heure sont lus dans son document est daté (à l'heure du lieu du voyage : on ne connaît pas le fuseau de départ)
-  et mis au planning, sauf si la réservation importée y est déjà pour lui (même sorte, même jour : pas de doublon).
+  l'heure sont lus dans son document est daté (à l'heure de la VILLE de la gare ou de l'aéroport quand on la connaît, `zoneOfPlace` ;
+  sinon à celle du voyage) et mis au planning, sauf si la réservation importée y est déjà pour lui (même sorte, même jour : pas de doublon).
   L'import remplit destination (ville connue citée), nom (s'il est vide) et dates ; à « Suivant » (question 1),
   il ajoute en PRIVÉ l'événement du planning (sans heure écrite : 0 h et aucun rappel ; trajet avec deux dates = un
-  « aller » et un « retour »), une dépense PERSO et les billets. Chaque élément est ajouté indépendamment (un échec
+  « aller » et un « retour », chacun avec SES gares et SON arrivée, `bookingLegs.ts`), une dépense PERSO et les billets, chacun attaché à l'étape de son jour. Chaque élément est ajouté indépendamment (un échec
   n'annule pas le reste, `failed` le compte ; le fichier d'un billet non créé est effacé). Ensuite, sans faire attendre
   l'écran, l'adresse est cherchée par le téléphone (`placeImportedEvent`, comme « Placer sur la carte ») pour poser
   l'étape sur la carte ; introuvable ou sans réseau : rien ne change. Même import dans un voyage existant : carte
   « Importer une réservation » en tête de Billets (`saveImport`).
 
+- **Heure inconnue** (essai du 30/12, `src/domain/eventTime.ts`) : une étape dont on ne sait que le jour est rangée à 0 h SANS rappel ;
+  `startTimeKnown` / `endTimeKnown` disent si l'heure est vraie. On n'écrit JAMAIS « 00:00 » : « Heure à préciser ». Donner l'heure plus tard
+  remet les rappels conseillés ; la retirer les enlève. Un formulaire ne demande jamais une heure pour enregistrer (`DayTimeField`, `TicketForm`).
+- **Rouvrir un billet** : `DocumentViewer` montre l'image ou le PDF en grand (toucher ou deux doigts = zoom) ; sur le site, le PDF est dessiné par
+  `public/pdf/` (pdf.js de Mozilla, copies exactes, `LISEZMOI.md`), chargé au premier PDF puis gardé pour le hors-ligne. iPhone trop ancien
+  (avant iOS 16.4) ou fichier refusé : « Partager ou enregistrer ». `TicketFile` = le même bouton partout (billet, logement).
+- **Un document, une étape** (`src/domain/ticketLinks.ts`) : le lien se lit des DEUX côtés (`ticket.planEventId`, `event.ticketId`) ; un logement ou une
+  excursion vit par lui-même (`livesByItself` : supprimer le document ne supprime pas l'étape, et l'inverse), un trajet et son billet vont ensemble.
+  `relinkMyTickets` répare une fois par ouverture les liens des anciens imports (mes lignes seulement). Nom d'un logement lu dans le document : `lodgingName`.
 - **Fichiers importés piégés** : lecteur PDF borné (`MAX_TOTAL_DECODED`, `MAX_SCANNED`, `MAX_FORMS`), carte Wallet
   limitée à 2 Mo décompressés par texte (`readEntry`), mail collé tronqué (`MAX_IMPORT_TEXT`). Garder ces bornes.

@@ -4,8 +4,9 @@ import type { Checklist, ChecklistItem, PlanEvent, Ticket, Trip, TripInterests }
 const ME = 'essai-camille';
 const LEA = 'essai-lea';
 const share = { ownerId: ME, visibility: 'private', sharedWith: [], tripId: 'essai-voyage' } as const;
-const trip = { id: 'essai-voyage', name: 'Essai Lisbonne', memberIds: [ME], createdBy: ME } as unknown as Trip;
-const event = (patch: Partial<PlanEvent>) => ({ ...share, id: 'essai-etape', type: 'activity', title: 'Essai visite', location: '', endsAt: null, reference: '', ticketId: null, ...patch }) as PlanEvent;
+const trip = { id: 'essai-voyage', name: 'Essai Lisbonne', memberIds: [ME], createdBy: ME, startDate: '2027-05-14', endDate: '2027-05-16' } as unknown as Trip;
+const event = (patch: Partial<PlanEvent>) =>
+  ({ ...share, id: 'essai-etape', type: 'activity', title: 'Essai visite', location: '', startsAt: '2027-05-14T13:00:00.000Z', startTimezone: 'Europe/Lisbon', endsAt: null, reference: '', ticketId: null, ...patch }) as PlanEvent;
 const ticket = (patch: Partial<Ticket> = {}) => ({ ...share, id: 'essai-billet', type: 'train', title: 'Essai billet', planEventId: null, ...patch }) as Ticket;
 const list = (patch: Partial<Checklist> = {}) => ({ ...share, id: 'essai-liste', title: 'Essai valise', kind: 'packing', ...patch }) as Checklist;
 const tastes = (patch: Partial<TripInterests> = {}) => ({ ...share, themes: [], wishes: [], ...patch }) as TripInterests;
@@ -79,11 +80,23 @@ describe('prepCounts : ce qui compte pour chaque étape', () => {
     expect(look({ events: [stay({ location: ' ', latitude: null, longitude: null })] }).lodging).toBe('done');
     const noEnd = { events: [stay({ endsAt: null })] };
     expect(look(noEnd).lodging).toBe('started');
-    expect(prepMissing(input(noEnd)).lodging).toEqual({ eventId: 'essai-toit', parts: ['end'] });
+    expect(prepMissing(input(noEnd)).lodging).toEqual({ eventId: 'essai-toit' });
     expect(look({ tickets: [ticket({ type: 'hotel' })] })).toMatchObject({ lodging: 'done', tickets: 'todo' });
     // On me renvoie vers MON hébergement, pas vers celui d'un autre.
     const duo = { trip: { ...trip, memberIds: [ME, LEA] }, events: [stay({ id: 'essai-lea', ownerId: LEA, visibility: 'group', endsAt: null }), stay({ endsAt: null })] };
-    expect(prepMissing(input(duo)).lodging?.eventId).toBe('essai-toit');
+    expect(prepMissing(input(duo)).lodging).toEqual({ eventId: 'essai-toit' });
+  });
+
+  it('logement : une partie des nuits ne fait que commencer l’étape, et le fil dit lesquelles manquent', () => {
+    const long = { ...trip, endDate: '2027-05-23' };
+    expect(look({ trip: long, events: [stay()] }).lodging).toBe('started');
+    expect(prepMissing(input({ trip: long, events: [stay()] })).lodging).toEqual({ from: '2027-05-16', nights: 7 });
+    const rest = stay({ id: 'essai-suite', startsAt: '2027-05-16T13:00:00.000Z', endsAt: '2027-05-23T09:00:00.000Z' });
+    expect(prepCounts(input({ trip: long, events: [stay(), rest] })).lodging).toBe(2);
+    // Le toit partagé par une autre personne du gang compte ; celui qu'elle garde pour elle, non.
+    const gang = { ...long, memberIds: [ME, LEA] };
+    expect(look({ trip: gang, events: [stay(), { ...rest, ownerId: LEA, visibility: 'group' }] }).lodging).toBe('done');
+    expect(look({ trip: gang, events: [stay(), { ...rest, ownerId: LEA }] }).lodging).toBe('started');
   });
 
   it('valises : commencée dès que la liste existe, faite quand tout est coché', () => {
@@ -123,7 +136,7 @@ describe('prepCounts : ce qui compte pour chaque étape', () => {
 
 describe('prepProgress', () => {
   it('une étape commencée reste à finir ; les valises viennent en dernier', () => {
-    const missing = { bags: { left: 3 }, lodging: { eventId: 'essai-toit', parts: ['end' as const] } };
+    const missing = { bags: { left: 3 }, lodging: { eventId: 'essai-toit' } };
     expect(prepProgress({ ...NONE, gang: 2, tickets: 1 }, [], missing)).toMatchObject({ settled: 2, current: 'lodging', states: { bags: 'started', lodging: 'started' } });
     expect(prepProgress({ ...ALL, bags: 0 }, [], missing).current).toBe('bags');
     expect(prepProgress(NONE, ['lodging'], missing).states.lodging).toBe('skipped');

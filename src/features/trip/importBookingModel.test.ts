@@ -9,6 +9,7 @@ import {
   itemFromDocument,
   itemFromText,
   needsHelp,
+  needsWholeBooking,
   sortItems,
   toImportInputs,
   tripDays,
@@ -119,6 +120,48 @@ describe('importer plusieurs documents', () => {
     expect(destinationOf([itemFromText('m', 'Vol\nDépart de Paris le 11/06/2027', TODAY)])).toBeNull();
   });
 
+  it('gares écrites : l’aller et le retour portent leur route, leurs heures et leurs arrivées', () => {
+    const items = all(
+      doc(`Votre e-billet
+Référence dossier : QXKTRP
+Aller – vendredi 22 janvier 2027
+TGV INOUI n° 2407
+08:20 PARIS EST
+10:06 STRASBOURG
+Retour – lundi 25 janvier 2027
+TGV INOUI n° 2446
+17:46 STRASBOURG
+19:34 PARIS EST
+Prix total : 164,00 €`),
+    );
+    expect(formPatchFrom({ items }, EMPTY_FORM)).toMatchObject({ destination: 'Strasbourg', startDate: '2027-01-22', endDate: '2027-01-25' });
+    const [input] = toImportInputs({ items }, 'EUR');
+    expect(input.event).toMatchObject({
+      title: 'Train Paris Est → Strasbourg',
+      returnTitle: 'Train Strasbourg → Paris Est',
+      startTime: '08:20',
+      endTime: '17:46',
+      outbound: { arrival: '10:06' },
+      inbound: { arrival: '19:34' },
+    });
+    expect(input.tickets[0]).toMatchObject({ day: '2027-01-22', time: '08:20', location: 'Paris Est' });
+  });
+
+  it('aller simple avec son heure d’arrivée : jamais un retour inventé', () => {
+    const items = all(doc('SNCF\nVendredi 5 mars 2027\n08:20 PARIS EST\n10:06 STRASBOURG'));
+    const patch = formPatchFrom({ items }, EMPTY_FORM);
+    expect(patch).toMatchObject({ destination: 'Strasbourg', startDate: '2027-03-05' });
+    expect(patch.endDate ?? null).toBeNull();
+    const [input] = toImportInputs({ items }, 'EUR');
+    expect(input.event?.returnTitle).toBeUndefined();
+    expect(input.event?.title).toBe('Train Paris Est → Strasbourg');
+  });
+
+  it('aller et retour le même jour : deux trajets', () => {
+    const items = all(doc('SNCF\nSamedi 6 mars 2027\nAller\n08:20 PARIS EST\n10:06 STRASBOURG\nRetour\n18:46 STRASBOURG\n20:34 PARIS EST'));
+    expect(toImportInputs({ items }, 'EUR')[0].event).toMatchObject({ endDate: '2027-03-06', endTime: '18:46', returnTitle: 'Train Strasbourg → Paris Est' });
+  });
+
   it('un vieux billet choisi par erreur ne change pas les dates du voyage', () => {
     const old = doc(MUSEUM.replace('14 juin 2027', '3 octobre 2026'));
     expect(tripDays(all(old, doc(HOTEL)))).toEqual({ start: '2027-06-12', end: '2027-06-19' });
@@ -157,6 +200,21 @@ describe('importer plusieurs documents', () => {
     // Un second document de la même réservation comble les trous sans rien effacer.
     const [merged] = all(doc('Safari\nDate : 14 juin 2027\nRéférence : ESSAI-77\nPrestataire : Essai Savane'), doc(mail));
     expect(merged.booking).toMatchObject({ kind: 'excursion', outing: { provider: 'Essai Savane', bring: ['eau', 'jumelles'] } });
+  });
+});
+
+describe('un seul document choisi dans « Billets » ou « Programme »', () => {
+  it('ce que le formulaire d’un billet perdrait passe par la réservation entière', () => {
+    // Le départ et l'arrivée d'un aller simple, l'aller et le retour, les deux dates d'un logement.
+    expect(needsWholeBooking(doc('SNCF\nVendredi 5 mars 2027\n08:20 PARIS EST\n10:06 STRASBOURG'))).toBe(true);
+    expect(needsWholeBooking(doc(FLIGHT))).toBe(true);
+    expect(needsWholeBooking(doc(HOTEL))).toBe(true);
+  });
+
+  it('une sortie, un document illisible ou un logement sans départ : le formulaire suffit', () => {
+    expect(needsWholeBooking(doc(MUSEUM))).toBe(false);
+    expect(needsWholeBooking(doc('', emptyDetection()))).toBe(false);
+    expect(needsWholeBooking(doc('Hotel Miradouro\nArrivée : 12 juin 2027'))).toBe(false);
   });
 });
 

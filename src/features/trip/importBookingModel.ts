@@ -10,11 +10,14 @@ import {
   emptyBooking,
   emptyOuting,
   isEmptyBooking,
+  isJourneyKind,
   parseBooking,
+  stationCity,
   ticketTypeOfBooking,
   type BookingDraft,
   type BookingKind,
 } from '@/domain/bookingImport';
+import { shortPlace, type BookingLeg } from '@/domain/bookingLegs';
 import { addDays, diffDays, formatDateRange, todayISO } from '@/domain/dates';
 import { destinationDefaults, type Destination } from '@/domain/destinations';
 import { formatMoney, parseAmountInput } from '@/domain/money';
@@ -81,7 +84,9 @@ export function itemFromDocument(id: string, ticket: PendingTicket, text: string
   const booking = text.trim() ? parseBooking(text, today) : emptyBooking();
   if (booking.kind === 'other') booking.kind = KIND_OF_TICKET[detection.type];
   if (detection.source === 'boardingPass') {
-    // Le code-barres est sûr, le texte lu sur l'image l'est moins.
+    // Le code-barres est sûr, le texte lu sur l'image l'est moins : gares et heures d'un autre jour ne sont pas les siennes.
+    if (booking.startDate !== detection.day) delete booking.outbound;
+    delete booking.inbound;
     booking.kind = 'flight';
     booking.startDate = detection.day;
     booking.startTime = detection.time;
@@ -121,6 +126,13 @@ function mergedOuting(a: BookingDraft, b: BookingDraft): Pick<BookingDraft, 'out
   };
 }
 
+/** Gares et arrivées : celles du document qui mène, complétées par l'autre s'il parle du même départ. */
+function legsOf(a: BookingDraft, b: BookingDraft, sameStart: boolean): Pick<BookingDraft, 'outbound' | 'inbound'> {
+  const outbound = a.outbound ?? (sameStart ? b.outbound : undefined);
+  const inbound = a.inbound ?? (sameStart && (!a.endDate || a.endDate === b.endDate) ? b.inbound : undefined);
+  return { ...(outbound ? { outbound } : {}), ...(inbound ? { inbound } : {}) };
+}
+
 function mergeItems(first: PendingItem, second: PendingItem): PendingItem {
   // La confirmation complète (deux dates, ou une date tout court) mène ; l'autre comble les trous.
   const score = ({ booking }: PendingItem) => (hasTwoDates(booking) ? 2 : booking.startDate ? 1 : 0);
@@ -134,6 +146,7 @@ function mergeItems(first: PendingItem, second: PendingItem): PendingItem {
     text: [main.text, other.text].filter((text) => text.trim()).join('\n'),
     booking: {
       kind: a.kind === 'other' ? b.kind : a.kind,
+      ...(a.name || b.name ? { name: a.name || b.name } : {}),
       provider: a.provider || b.provider,
       startDate: a.startDate ?? b.startDate,
       endDate: a.endDate ?? (sameStart ? b.endDate : null),
@@ -143,6 +156,7 @@ function mergeItems(first: PendingItem, second: PendingItem): PendingItem {
       currency: priced.currency,
       address: a.address || b.address,
       reference: a.reference || b.reference,
+      ...legsOf(a, b, sameStart),
       ...mergedOuting(a, b),
       // L'autre document donne un jour sûr : plus rien à demander.
       ...(a.dateChoices && (b.dateChoices || !b.startDate) ? { dateChoices: a.dateChoices } : {}),
@@ -225,8 +239,17 @@ export function hasImportContent(item: PendingItem, tripCurrency: CurrencyCode):
   return item.tickets.length > 0 || !isEmptyBooking({ ...booking, amountMinor: amountOf(item, tripCurrency) });
 }
 
+/** « Train Paris Est → Strasbourg », quand les deux gares sont écrites. */
+function routeTitle(kind: BookingKind, leg: BookingLeg | undefined): string | null {
+  if (!isJourneyKind(kind) || !leg?.from || !leg.to) return null;
+  return t('trip.import.route', { kind: t(`trip.import.kind.${kind}`), from: shortPlace(leg.from), to: shortPlace(leg.to) });
+}
+
 export function itemTitle(item: PendingItem): string {
-  const { kind, outing } = item.booking;
+  const { kind, name, outing, outbound } = item.booking;
+  const route = routeTitle(kind, outbound);
+  if (route) return route;
+  if (kind === 'lodging' && name) return name;
   const provider = (kind === 'excursion' && outing?.provider) || item.booking.provider;
   // « Safari » en dit plus que « Excursion ».
   const label = kind === 'excursion' && outing ? excursionKindLabel(outing.kind) : t(`trip.import.kind.${kind}`);
@@ -302,7 +325,7 @@ export function destinationOf(items: readonly PendingItem[]): { name: string; ma
   }
   const journeys = of(['flight', 'train', 'bus', 'boat', 'car']);
   for (const item of journeys) {
-    const city = arrivalCityIn(item.text, DESTINATIONS);
+    const city = stationCity(item.booking.outbound?.to ?? '', DESTINATIONS) ?? arrivalCityIn(item.text, DESTINATIONS);
     if (city) return { name: city.name, main: city };
   }
   // Voiture louée sur place : la seule ville citée.
@@ -328,7 +351,7 @@ export function formPatchFrom(pending: PendingImport, values: TripFormValues): P
     patch.startDate = range.start;
     // Un seul billet d'aller : son jour n'est pas un retour. Un retour déjà choisi est gardé s'il tient encore.
     const only = pending.items.length === 1 ? pending.items[0].booking : null;
-    const outbound = only !== null && !only.endDate && !['lodging', 'activity', 'excursion', 'other'].includes(only.kind);
+    const outbound = only !== null && isJourneyKind(only.kind) && !isRoundTrip(only);
     if (!outbound) Object.assign(patch, { endDate: range.end, oneWay: false });
     else if (!values.endDate || values.endDate <= range.start) Object.assign(patch, { endDate: null, oneWay: true });
   }
@@ -339,9 +362,26 @@ export function formPatchFrom(pending: PendingImport, values: TripFormValues): P
 // Ce qu'on demande au service d'enregistrer
 // ---------------------------------------------------------------------------
 
-/** Trajet avec deux dates : un aller et un retour (un logement, lui, couvre tout le séjour). */
+/** Trajet avec deux dates, ou avec un retour écrit le même jour : un aller et un retour (un logement, lui, couvre tout le séjour). */
 export function isRoundTrip(booking: BookingDraft): boolean {
-  return !['lodging', 'activity', 'excursion', 'other'].includes(booking.kind) && hasTwoDates(booking);
+  return isJourneyKind(booking.kind) && booking.endDate !== null && (hasTwoDates(booking) || booking.inbound !== undefined);
+}
+
+/**
+ * Le formulaire d'un billet n'a qu'une date et un lieu : le retour, l'arrivée ou le départ du logement y seraient perdus sans
+ * qu'on le voie. Quand le document les dit, on garde toute la réservation.
+ */
+export function needsWholeBooking({ booking }: PendingItem): boolean {
+  if (booking.kind === 'lodging') return hasTwoDates(booking);
+  return isRoundTrip(booking) || (isJourneyKind(booking.kind) && booking.startDate !== null && booking.outbound !== undefined);
+}
+
+/** « … (aller) » et « … (retour) », ou les deux routes quand les gares sont écrites. */
+function roundTripTitles(booking: BookingDraft, title: string): { title: string; returnTitle: string } {
+  const out = routeTitle(booking.kind, booking.outbound);
+  const back = routeTitle(booking.kind, booking.inbound);
+  if (out && back) return { title: out, returnTitle: back };
+  return { title: t('trip.import.outbound', { title }), returnTitle: t('trip.import.return', { title }) };
 }
 
 function ticketInput(item: PendingItem, { document, detection }: PendingTicket, planned: boolean): ImportTicketInput {
@@ -359,7 +399,7 @@ function ticketInput(item: PendingItem, { document, detection }: PendingTicket, 
     startsAt: detection.startsAt,
     day: follows ? booking.startDate : detection.day,
     time: follows ? booking.startTime : detection.time,
-    location: follows ? booking.address.trim() : detection.location,
+    location: follows ? (isJourneyKind(booking.kind) && booking.outbound?.from) || booking.address.trim() : detection.location,
     reference: follows ? booking.reference.trim() : detection.reference,
     seat: detection.seat,
     passengerName: detection.passengerName,
@@ -409,9 +449,8 @@ export function toImportInputs(pending: PendingImport, tripCurrency: CurrencyCod
               address: booking.address.trim(),
               reference: booking.reference.trim(),
               ...outingInput(booking),
-              ...(isRoundTrip(booking)
-                ? { title: t('trip.import.outbound', { title }), returnTitle: t('trip.import.return', { title }) }
-                : {}),
+              ...(isJourneyKind(booking.kind) ? { outbound: booking.outbound, inbound: booking.inbound } : {}),
+              ...(isRoundTrip(booking) ? roundTripTitles(booking, title) : {}),
             }
           : null,
       expense:

@@ -6,6 +6,8 @@
  */
 import { db } from '@/data/db';
 import { newEntity, newId } from '@/data/ids';
+import { atMidnight, startTimeKnown } from '@/domain/eventTime';
+import { EXCURSION_REMINDERS, isExcursion } from '@/domain/excursion';
 import { isTransport, isValidLatitude, isValidLongitude, roundCoordinate } from '@/domain/itinerary';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import { defaultReminders } from '@/domain/reminders';
@@ -194,18 +196,27 @@ export async function updatePlanEvent(
   if (patch.notes !== undefined) next.notes = patch.notes.trim();
   if (patch.ticketId !== undefined) next.ticketId = patch.ticketId;
   if (patch.reminders !== undefined) next.reminders = buildReminders(patch.reminders, event.reminders);
+  // On n'en savait que le jour, voici son heure : ses rappels habituels.
+  else if (patch.startsAt !== undefined && !startTimeKnown(event) && !atMidnight(startsAt, patch.startTimezone ?? event.startTimezone)) {
+    next.reminders = buildReminders(isExcursion(event) ? [...EXCURSION_REMINDERS] : defaultReminders(patch.type ?? event.type));
+  }
   const updated = db.update('planEvents', eventId, next) ?? event;
 
   // Le billet lié suit l'événement (titre, horaire, lieu, référence) : sans cela le billet
   // afficherait encore l'ancien horaire après une correction faite dans le planning.
-  const ticket = updated.ticketId ? db.get('tickets', updated.ticketId) : undefined;
-  if (ticket && ticket.ownerId === actorId && ticket.planEventId === eventId) {
+  for (const ticket of db.list('tickets', (one) => one.planEventId === eventId && one.ownerId === actorId)) {
+    const main = ticket.id === updated.ticketId;
     const mirror: Partial<Ticket> = {};
-    if (patch.title !== undefined) mirror.title = updated.title;
-    if (patch.startsAt !== undefined) mirror.startsAt = updated.startsAt;
-    if (patch.startTimezone !== undefined) mirror.timezone = updated.startTimezone;
-    if (patch.location !== undefined) mirror.location = updated.location;
-    if (patch.reference !== undefined) mirror.reference = updated.reference;
+    // Le billet d'un autre voyageur pour le même train : il garde son nom et sa référence, et suit l'heure si c'était la même.
+    if (main || ticket.startsAt === event.startsAt) {
+      if (patch.startsAt !== undefined) mirror.startsAt = updated.startsAt;
+      if (patch.startTimezone !== undefined) mirror.timezone = updated.startTimezone;
+    }
+    if (main) {
+      if (patch.title !== undefined) mirror.title = updated.title;
+      if (patch.location !== undefined) mirror.location = updated.location;
+      if (patch.reference !== undefined) mirror.reference = updated.reference;
+    }
     // Les points GPS ne concernent que l'événement : un billet n'en porte pas.
     if (Object.keys(mirror).length > 0) db.update('tickets', ticket.id, mirror);
   }
@@ -226,9 +237,9 @@ export async function deletePlanEvent(eventId: ID, actorId: ID): Promise<void> {
   const event = requireRow('planEvents', eventId);
   requireCanManage(event, actorId);
   db.remove('planEvents', eventId);
-  // Le billet d'origine, s'il existe, n'est pas supprimé : on retire seulement le lien.
+  // Le billet d'origine, s'il existe, n'est pas supprimé : on retire seulement le lien (ou il passe au retour, qu'il couvre aussi).
   const tickets = db.list('tickets', (ticket) => ticket.planEventId === eventId);
-  tickets.forEach((ticket) => db.update('tickets', ticket.id, { planEventId: null }));
+  tickets.forEach((ticket) => db.update('tickets', ticket.id, { planEventId: db.list('planEvents', (other) => other.ticketId === ticket.id)[0]?.id ?? null }));
   // Le trajet montré au gang suit ce billet, sinon il disparaît avec l'événement.
   releaseJourneys(eventId, tickets.find((ticket) => ticket.ownerId === actorId && ticket.startsAt)?.id ?? null, actorId);
   void syncRemindersForCurrentUser();

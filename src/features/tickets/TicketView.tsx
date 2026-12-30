@@ -1,14 +1,14 @@
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { useRow } from '@/data/db';
+import { db, useRow, useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
-import { deviceTimeZone } from '@/domain/dates';
-import { isExcursion } from '@/domain/excursion';
+import { deviceTimeZone, formatDayShort } from '@/domain/dates';
+import { eventDay } from '@/domain/eventTime';
 import { sourceOfEvent, sourceOfTicket } from '@/domain/myTransports';
 import { canManage, canView, GROUP } from '@/domain/permissions';
+import { eventsLeavingWith, eventsOfTicket, livesByItself } from '@/domain/ticketLinks';
 import { isTransportTicket } from '@/domain/tickets';
 import type { Ticket } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -16,10 +16,8 @@ import { shareItemToChat } from '@/features/common/shareToChat';
 import { OwnJourneyCard } from '@/features/journey/OwnJourneyCard';
 import { DetailRow } from '@/features/planning/DetailRow';
 import { goBackOr, planEventPath, ticketsPath } from '@/features/planning/planDisplay';
-import { dateTimeWithZone } from '@/features/planning/planModel';
-import { t } from '@/i18n';
-import { useLocalFileUri } from '@/features/common/useLocalFileUri';
-import { previewDocument, shareDocument } from '@/services/documents';
+import { dayWithTime } from '@/features/planning/planModel';
+import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { addTicketToPlanning, deleteTicket, setTicketShare } from '@/services/tickets';
 import {
@@ -39,7 +37,8 @@ import {
 
 import { BarcodeCard } from './BarcodeCard';
 import { FILE_KIND_ICONS, fileKindLabel, TICKET_TYPE_ICONS, ticketTypeLabel } from './ticketDisplay';
-import { fileKindOf } from './ticketModel';
+import { TicketFile } from './TicketFile';
+import { fileKindOf, isQrFormat } from './ticketModel';
 import { WalletSection } from './WalletSection';
 
 export interface TicketViewProps {
@@ -60,43 +59,15 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
   const toast = useToast();
   const deviceTz = useMemo(() => deviceTimeZone(), []);
   const linkedEvent = useRow('planEvents', ticket.planEventId);
+  // L'aller et le retour tiennent souvent sur le même billet.
+  const linkedEvents = useRows('planEvents', (event) => event.ticketId === ticket.id || event.id === ticket.planEventId, [ticket.id, ticket.planEventId]);
+  const steps = eventsOfTicket(ticket, linkedEvents).filter((event) => canView(event, me.id, trip));
   const [working, setWorking] = useState(false);
 
   const mine = canManage(ticket, me.id);
   const ownerName = usersById[ticket.ownerId]?.name ?? '?';
-  const eventVisible = !!linkedEvent && canView(linkedEvent, me.id, trip);
   const kind = fileKindOf(ticket);
-  const fileUri = useLocalFileUri(ticket.file);
-  const imageUri = kind === 'image' ? fileUri : null;
   const back = () => goBackOr(ticketsPath(tripId));
-
-  const openFile = async () => {
-    if (!ticket.file) return;
-    if (!fileUri) {
-      toast.show(t('tickets.detail.fileComing'));
-      return;
-    }
-    const opened = await previewDocument(ticket.file, ticket.title);
-    if (!opened) {
-      toast.show(Platform.OS === 'web' ? t('tickets.detail.fileOnPhoneOnly') : t('tickets.detail.openFailed'), {
-        tone: Platform.OS === 'web' ? 'default' : 'danger',
-      });
-    }
-  };
-
-  const shareFile = async () => {
-    if (!ticket.file) return;
-    if (!fileUri) {
-      toast.show(t('tickets.detail.fileComing'));
-      return;
-    }
-    const shared = await shareDocument(ticket.file, ticket.fileName || ticket.title);
-    if (!shared) {
-      toast.show(Platform.OS === 'web' ? t('tickets.detail.fileOnPhoneOnly') : t('tickets.detail.shareFailed'), {
-        tone: Platform.OS === 'web' ? 'default' : 'danger',
-      });
-    }
-  };
 
   const addToPlanning = async () => {
     if (working) return;
@@ -137,12 +108,13 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
       destructive: true,
     });
     if (!confirmed) return;
-    // Un événement du planning vient de ce billet : on demande s'il doit partir avec lui.
+    // Des étapes du programme viennent de ce billet : on demande si elles doivent partir avec lui.
     let keepPlanEvent = false;
-    if (linkedEvent && canManage(linkedEvent, me.id)) {
+    const leaving = eventsLeavingWith(ticket, linkedEvents, db.list('tickets', (other) => other.tripId === tripId));
+    if (leaving.length > 0) {
       const removeEvent = await confirm({
         title: t('tickets.detail.deleteEventTitle'),
-        message: t('tickets.detail.deleteEventMessage'),
+        message: tn('tickets.detail.deleteEventMessage', leaving.length),
         confirmLabel: t('tickets.detail.deleteEventConfirm'),
         cancelLabel: t('tickets.detail.deleteEventKeep'),
         destructive: true,
@@ -165,7 +137,7 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
     rows.push({
       icon: 'time-outline',
       label: t('tickets.detail.when'),
-      value: dateTimeWithZone(ticket.startsAt, ticket.timezone ?? trip.timezone, deviceTz),
+      value: dayWithTime(ticket.startsAt, ticket.timezone ?? trip.timezone, deviceTz),
       testID: 'ticket-when',
     });
   }
@@ -231,8 +203,8 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
                 </Text>
               )}
             </View>
-            {/* Le billet a un événement au planning : on prévient que les deux se partagent ensemble. */}
-            {mine && ticket.planEventId && !(linkedEvent && isExcursion(linkedEvent)) ? (
+            {/* Une étape du programme suit ce billet : on prévient que les deux se partagent ensemble. */}
+            {mine && steps.some((event) => event.ticketId === ticket.id && event.ownerId === me.id && !livesByItself(event)) ? (
               <Text variant="footnote" tone="secondary" testID="ticket-share-note">
                 {t('tickets.detail.shareNote')}
               </Text>
@@ -266,57 +238,23 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
           />
         ) : null}
 
-        {/* --- Fichier d'origine ------------------------------------------- */}
-        {imageUri ? (
-          <View style={[styles.preview, { backgroundColor: colors.surfaceAlt, borderRadius: radius.lg }]}>
-            <Image
-              source={{ uri: imageUri }}
-              contentFit="contain"
-              accessibilityLabel={t('tickets.detail.previewLabel')}
-              style={styles.previewImage}
-              testID="ticket-image"
-            />
-          </View>
-        ) : null}
-        {kind ? (
-          <View style={{ gap: spacing.sm }}>
-            <Button
-              title={t('tickets.detail.open')}
-              icon="open-outline"
-              onPress={openFile}
-              fullWidth
-              testID="ticket-open"
-            />
-            <Button
-              title={t('tickets.detail.shareFile')}
-              icon="share-outline"
-              variant="secondary"
-              onPress={shareFile}
-              fullWidth
-              testID="ticket-share-file"
-            />
-            {Platform.OS === 'web' ? (
-              <Text variant="footnote" tone="secondary">
-                {t('tickets.detail.fileOnPhoneOnly')}
-              </Text>
-            ) : null}
-          </View>
-        ) : null}
+        <TicketFile ticket={ticket} ownerName={mine ? undefined : ownerName} />
 
-        <WalletSection isPkpass={kind === 'pkpass'} />
+        <WalletSection isPkpass={kind === 'pkpass'} codeShown={!!ticket.barcode && isQrFormat(ticket.barcode.format)} />
 
         {/* --- Planning et actions ------------------------------------------ */}
         <View style={{ gap: spacing.sm }}>
-          {ticket.planEventId && eventVisible ? (
+          {steps.map((event) => (
             <Button
-              title={t('tickets.detail.seeInPlanning')}
+              key={event.id}
+              title={steps.length > 1 ? t('tickets.detail.seeDayInPlanning', { day: formatDayShort(eventDay(event)) }) : t('tickets.detail.seeInPlanning')}
               icon="calendar-outline"
               variant="tonal"
-              onPress={() => router.push(planEventPath(tripId, ticket.planEventId ?? ''))}
+              onPress={() => router.push(planEventPath(tripId, event.id))}
               fullWidth
               testID="ticket-see-planning"
             />
-          ) : null}
+          ))}
           {mine && ticket.startsAt && !linkedEvent ? (
             <Button
               title={t('tickets.detail.addToPlanning')}
@@ -367,6 +305,4 @@ const styles = StyleSheet.create({
   bubble: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
   shareRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
-  preview: { height: 280, overflow: 'hidden' },
-  previewImage: { width: '100%', height: '100%' },
 });

@@ -4,7 +4,8 @@
  */
 import { db } from '@/data/db';
 import { session } from '@/data/session';
-import { isExcursion, meetingTimeKnown, readExcursion } from '@/domain/excursion';
+import { startTimeKnown } from '@/domain/eventTime';
+import { isExcursion, readExcursion } from '@/domain/excursion';
 import { GROUP } from '@/domain/permissions';
 import { makeTrip } from '@/domain/testing';
 import type { ID, User } from '@/domain/types';
@@ -14,7 +15,7 @@ import { addToPackingList } from './checklists';
 import { deleteFile } from './files';
 import { geocodeAddress } from './places';
 import { createPlanEvent } from './planning';
-import { attachTicketToEvent, createTicket, setTicketShare, updateTicket } from './tickets';
+import { attachTicketToEvent, createTicket, deleteTicket, relinkMyTickets, setTicketShare, updateTicket } from './tickets';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -172,7 +173,9 @@ describe('importer une réservation', () => {
     const [train, hotel, show] = result.ticketIds.map((id) => db.get('tickets', id)!);
     expect(train).toMatchObject({ startsAt: '2027-03-12T08:14:00.000Z', timezone: 'Europe/Lisbon', visibility: 'private' });
     expect(db.get('planEvents', train.planEventId!)).toMatchObject({ type: 'train', startsAt: '2027-03-12T08:14:00.000Z', reference: 'QX7R2M', visibility: 'private' });
-    expect(hotel).toMatchObject({ startsAt: '2027-03-12T15:00:00.000Z', planEventId: null });
+    // La confirmation s'ouvre depuis le logement : une seule fiche.
+    expect(hotel).toMatchObject({ startsAt: '2027-03-12T15:00:00.000Z', planEventId: result.eventId });
+    expect(db.get('planEvents', result.eventId!)?.ticketId).toBe(hotel.id);
     expect(show).toMatchObject({ startsAt: null, planEventId: null });
     // Deux événements en tout : le logement et le train.
     expect(db.list('planEvents', (event) => event.tripId === 'trip-1')).toHaveLength(2);
@@ -198,9 +201,64 @@ describe('importer une réservation', () => {
     );
     const tickets = result.ticketIds.map((id) => db.get('tickets', id)!);
     expect(tickets.map((ticket) => Boolean(ticket.startsAt))).toEqual([true, true, true, true]);
-    expect(tickets.map((ticket) => Boolean(ticket.planEventId))).toEqual([false, false, false, true]);
+    // Chacun s'ouvre depuis son trajet ; l'aller garde le premier de ses deux billets.
+    expect(tickets.slice(0, 3).map((ticket) => ticket.planEventId)).toEqual([result.eventId, result.returnEventId, result.eventId]);
+    expect(db.get('planEvents', result.eventId!)?.ticketId).toBe(tickets[0].id);
+    expect(db.get('planEvents', result.returnEventId!)?.ticketId).toBe(tickets[1].id);
+    expect([result.eventId, result.returnEventId]).not.toContain(tickets[3].planEventId);
     // Aller, retour, et l'excursion.
     expect(db.list('planEvents', (event) => event.tripId === 'trip-1')).toHaveLength(3);
+  });
+
+  it('un seul document pour l’aller et le retour : les deux trajets l’ouvrent, partagent son réglage et partent avec lui', async () => {
+    const result = await importBooking(
+      'trip-1',
+      {
+        event: { kind: 'train', title: 'Aller', returnTitle: 'Retour', startDate: '2027-03-12', endDate: '2027-03-19', startTime: '08:14', endTime: '17:02', address: '', reference: 'QX7R2M' },
+        expense: null,
+        tickets: [{ type: 'train', title: 'Billet', file: 'tickets/a.pdf', fileKind: 'pdf', day: '2027-03-12', time: '08:14', planned: true }],
+      },
+      'me',
+    );
+    const [ticketId] = result.ticketIds;
+    const both = () => [result.eventId, result.returnEventId].map((id) => db.get('planEvents', id));
+    expect(both().map((event) => event?.ticketId)).toEqual([ticketId, ticketId]);
+    expect(db.get('tickets', ticketId)?.planEventId).toBe(result.eventId);
+
+    await setTicketShare(ticketId, GROUP, 'me');
+    expect(both().map((event) => event?.visibility)).toEqual(['group', 'group']);
+
+    await deleteTicket(ticketId, 'me');
+    expect(db.list('planEvents')).toHaveLength(0);
+  });
+
+  it('supprimer la confirmation d’un logement garde le logement ; la partager ne le partage pas', async () => {
+    const result = await importBooking('trip-1', { event: LODGING, expense: null, tickets: [{ type: 'hotel', title: 'Confirmation', file: 'tickets/h.pdf', fileKind: 'pdf', planned: true }] }, 'me');
+    const [ticketId] = result.ticketIds;
+    expect(db.get('tickets', ticketId)).toMatchObject({ planEventId: result.eventId, startsAt: '2027-03-12T15:00:00.000Z' });
+    await setTicketShare(ticketId, GROUP, 'me');
+    expect(db.get('planEvents', result.eventId)).toMatchObject({ type: 'lodging', visibility: 'private' });
+    await updateTicket(ticketId, { type: 'other' }, 'me');
+    expect(db.get('planEvents', result.eventId)?.type).toBe('lodging');
+    await deleteTicket(ticketId, 'me');
+    expect(db.get('planEvents', result.eventId)).toMatchObject({ type: 'lodging', ticketId: null });
+  });
+
+  it('réservations importées avant cette version : reliées au démarrage, une seule fois, et seulement les miennes', async () => {
+    const event = await createPlanEvent('trip-1', { type: 'train', title: 'Aller', startsAt: '2027-03-12T08:14:00.000Z', startTimezone: 'Europe/Lisbon', reference: 'QX7R2M' }, 'me');
+    const ticket = await createTicket('trip-1', { type: 'train', title: 'Billet', reference: 'QX7R2M' }, 'me');
+    const hers = await createTicket('trip-1', { type: 'train', title: 'Le sien', reference: 'QX7R2M' }, 'lea');
+    relinkMyTickets();
+    expect(db.get('planEvents', event.id)?.ticketId).toBeNull();
+
+    session.set({ currentUserId: 'me' });
+    relinkMyTickets();
+    expect(db.get('planEvents', event.id)?.ticketId).toBe(ticket.id);
+    expect(db.get('tickets', ticket.id)).toMatchObject({ planEventId: event.id, startsAt: event.startsAt, visibility: 'private' });
+    expect(db.get('tickets', hers.id)?.planEventId).toBeNull();
+    const before = db.get('tickets', ticket.id);
+    relinkMyTickets();
+    expect(db.get('tickets', ticket.id)).toBe(before);
   });
 
   it('trajet aller-retour : deux événements, chacun à son heure', async () => {
@@ -226,6 +284,54 @@ describe('importer une réservation', () => {
     // Lisbonne en juin : UTC+1.
     expect(db.get('planEvents', result.eventId!)).toMatchObject({ type: 'train', title: 'Train · SNCF (aller)', startsAt: '2027-06-12T06:52:00.000Z', endsAt: null, visibility: 'private' });
     expect(db.get('planEvents', result.returnEventId!)).toMatchObject({ title: 'Train · SNCF (retour)', startsAt: '2027-06-15T17:04:00.000Z', visibility: 'private' });
+  });
+
+  it('vol Paris → Lisbonne : chaque heure est celle de sa ville, avec sa gare et son arrivée', async () => {
+    const result = await importBooking(
+      'trip-1',
+      {
+        event: {
+          kind: 'flight',
+          title: 'Vol Paris Orly → Lisbonne',
+          returnTitle: 'Vol Lisbonne → Paris Orly',
+          startDate: '2027-05-14',
+          endDate: '2027-05-23',
+          startTime: '11:35',
+          endTime: '18:05',
+          address: '',
+          reference: 'ZK7L2M',
+          outbound: { from: 'Paris Orly (ORY) Terminal 1', to: 'Lisbonne (LIS) Terminal 1', arrival: '13:10', arrivalDays: 0 },
+          inbound: { from: 'Lisbonne (LIS) Terminal 1', to: 'Paris Orly (ORY) Terminal 1', arrival: '21:35', arrivalDays: 0 },
+        },
+        expense: null,
+        tickets: [],
+      },
+      'me',
+    );
+    // Paris en mai : UTC+2 ; Lisbonne : UTC+1.
+    expect(db.get('planEvents', result.eventId!)).toMatchObject({
+      startsAt: '2027-05-14T09:35:00.000Z',
+      startTimezone: 'Europe/Paris',
+      endsAt: '2027-05-14T12:10:00.000Z',
+      endTimezone: 'Europe/Lisbon',
+      location: 'Paris Orly (ORY) Terminal 1',
+      endLocation: 'Lisbonne (LIS) Terminal 1',
+    });
+    expect(db.get('planEvents', result.returnEventId!)).toMatchObject({
+      startsAt: '2027-05-23T17:05:00.000Z',
+      startTimezone: 'Europe/Lisbon',
+      endsAt: '2027-05-23T19:35:00.000Z',
+      endTimezone: 'Europe/Paris',
+      location: 'Lisbonne (LIS) Terminal 1',
+    });
+  });
+
+  it('arrivée le lendemain, puis arrivée sans heure de départ : rien n’est inventé', async () => {
+    const base = { kind: 'bus' as const, title: 'Bus', startDate: '2027-03-12', endDate: null, startTime: '22:40', endTime: null, address: '', reference: '' };
+    const night = await importBooking('trip-1', { event: { ...base, outbound: { from: 'Porto', to: 'Lisbonne', arrival: '06:10', arrivalDays: 1 } }, expense: null, tickets: [] }, 'me');
+    expect(db.get('planEvents', night.eventId!)).toMatchObject({ startsAt: '2027-03-12T22:40:00.000Z', endsAt: '2027-03-13T06:10:00.000Z' });
+    const unknown = await importBooking('trip-1', { event: { ...base, startTime: null, outbound: { from: 'Porto', to: 'Lisbonne', arrival: '06:10', arrivalDays: 0 } }, expense: null, tickets: [] }, 'me');
+    expect(db.get('planEvents', unknown.eventId!)).toMatchObject({ endsAt: null, reminders: [], endLocation: 'Lisbonne' });
   });
 });
 
@@ -274,7 +380,7 @@ describe('importer une excursion', () => {
     const { eventId } = await importBooking('trip-1', { event: { ...EXCURSION, startTime: null, endTime: null, endDate: null }, expense: null, tickets: [] }, 'me');
     const event = db.get('planEvents', eventId!)!;
     expect(event.reminders).toEqual([]);
-    expect(meetingTimeKnown(event)).toBe(false);
+    expect(startTimeKnown(event)).toBe(false);
   });
 });
 
@@ -303,11 +409,16 @@ describe('billet et valise d’une excursion', () => {
     expect(db.get('tickets', ticket.id)?.planEventId).toBeNull();
   });
 
-  it('refuse un second billet et le billet d’un autre', async () => {
+  it('le second voyageur a aussi son billet, l’étape garde le premier ; jamais celui d’un autre', async () => {
     const event = await excursion();
     const [first, second] = [await createTicket('trip-1', { type: 'other', title: 'Essai 1' }, 'me'), await createTicket('trip-1', { type: 'other', title: 'Essai 2' }, 'me')];
     await attachTicketToEvent(first.id, event.id, 'me');
-    await expect(attachTicketToEvent(second.id, event.id, 'me')).rejects.toMatchObject({ code: 'invalid' });
+    await attachTicketToEvent(second.id, event.id, 'me');
+    expect(db.get('planEvents', event.id)?.ticketId).toBe(first.id);
+    expect(db.get('tickets', second.id)).toMatchObject({ planEventId: event.id, startsAt: event.startsAt });
+    // Le premier supprimé, l'excursion ouvre le second.
+    await deleteTicket(first.id, 'me');
+    expect(db.get('planEvents', event.id)?.ticketId).toBe(second.id);
     const hers = await createTicket('trip-1', { type: 'other', title: 'Essai 3' }, 'lea');
     await expect(attachTicketToEvent(hers.id, event.id, 'me')).rejects.toMatchObject({ code: 'forbidden' });
   });

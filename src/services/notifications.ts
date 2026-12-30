@@ -40,8 +40,6 @@ type NotificationsModule = typeof ExpoNotifications;
 const CHANNEL_ID = 'escale-reminders';
 /** Nom du canal par défaut ; l'écran peut fournir un nom traduit. */
 const DEFAULT_CHANNEL_NAME = 'BagaGang';
-/** Marqueur de la notification de test dans `content.data`. */
-export const TEST_NOTIFICATION_FIELD = 'escaleTest';
 
 let loadedModule: NotificationsModule | null | undefined;
 
@@ -276,47 +274,6 @@ export async function cancelAllReminders(): Promise<void> {
       console.warn('[notifications] annulation des rappels impossible', error);
     }
   });
-}
-
-export interface TestNotificationContent {
-  title: string;
-  body: string;
-}
-
-/**
- * Programme une notification d'essai dans quelques secondes pour que
- * l'utilisateur vérifie que tout fonctionne. Demande l'autorisation si elle
- * n'a jamais été demandée. `content` = textes traduits fournis par l'écran.
- */
-export async function scheduleTestNotification(
-  seconds = 5,
-  content?: TestNotificationContent,
-): Promise<{ permission: NotificationPermission; ok: boolean }> {
-  const Notifications = loadNotifications();
-  if (!Notifications) return { permission: 'unavailable', ok: false };
-  const permission = await requestNotificationPermission();
-  if (permission !== 'granted') return { permission, ok: false };
-  try {
-    const trigger: ExpoNotifications.TimeIntervalTriggerInput = {
-      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-      seconds: Number.isFinite(seconds) ? Math.max(1, Math.round(seconds)) : 5,
-      repeats: false,
-    };
-    if (Platform.OS === 'android') trigger.channelId = CHANNEL_ID;
-    await Notifications.scheduleNotificationAsync({
-      content: {
-        title: content?.title ?? 'BagaGang',
-        body: content?.body ?? 'Test',
-        sound: true,
-        data: { [TEST_NOTIFICATION_FIELD]: '1' },
-      },
-      trigger,
-    });
-    return { permission, ok: true };
-  } catch (error) {
-    console.warn('[notifications] notification de test impossible', error);
-    return { permission, ok: false };
-  }
 }
 
 /** Réponse déjà transmise (évite de traiter deux fois l'ouverture de l'app). */

@@ -8,6 +8,7 @@
  *
  * Les textes des options (prix, avantages) sont dans le catalogue `src/data/transport/` : prix INDICATIFS.
  */
+import { endTimeKnown } from './eventTime';
 import type { ISODateTime, PlanEvent, PlanEventType, Trip, TripMobility } from './types';
 import { mainDestination, parseRoute } from './roadTrip';
 
@@ -409,8 +410,8 @@ export interface TransportArrival {
   /** Titre de l'événement (« Vol Paris → Rome »). */
   title: string;
   type: PlanEventType;
-  /** Heure d'arrivée (ou de départ si l'arrivée n'est pas connue). */
-  at: ISODateTime;
+  /** Heure d'arrivée ; `null` quand on ne la connaît pas (jamais celle du départ à la place). */
+  at: ISODateTime | null;
   city: TransportCity;
   /** Aéroport / gare reconnu, ou `null` (on connaît seulement la ville). */
   hub: TransportHub | null;
@@ -422,7 +423,10 @@ type ArrivalEvent = Pick<
   | 'type'
   | 'title'
   | 'startsAt'
+  | 'startTimezone'
   | 'endsAt'
+  | 'endTimezone'
+  | 'reminders'
   | 'endLocation'
   | 'latitude'
   | 'longitude'
@@ -460,7 +464,7 @@ export function tripArrivals(events: readonly ArrivalEvent[], cities: readonly T
       eventId: event.id,
       title: event.title,
       type: event.type,
-      at: event.endsAt ?? event.startsAt,
+      at: endTimeKnown(event) ? event.endsAt : null,
       city,
       hub,
     });

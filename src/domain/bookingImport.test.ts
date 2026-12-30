@@ -1,6 +1,6 @@
 import { DESTINATIONS } from '@/data/destinations';
 
-import { arrivalCityIn, destinationIn, isEmptyBooking, parseBooking } from './bookingImport';
+import { arrivalCityIn, destinationIn, isEmptyBooking, parseBooking, stationCity } from './bookingImport';
 
 const TODAY = '2027-01-10';
 
@@ -220,6 +220,100 @@ describe('parseBooking : trajets (on part avant d’arriver)', () => {
   it('un logement garde son sens : arrivée puis départ', () => {
     const draft = parseBooking('Votre hôtel\nDépart avant 11h le 14 mars 2027\nArrivée le 12 mars 2027 à partir de 15h', TODAY);
     expect(draft).toMatchObject({ kind: 'lodging', startDate: '2027-03-12', startTime: '15:00', endDate: '2027-03-14' });
+  });
+});
+
+describe('parseBooking : gares et heures d’un aller-retour', () => {
+  it('e-billet de train : l’heure de chaque départ, les gares, le dossier', () => {
+    const draft = parseBooking(
+      `Votre e-billet
+Référence dossier : QXKTRP
+Voyageur : Personne ESSAI, 34 ans – Autre ESSAI, 36 ans
+Aller – vendredi 22 janvier 2027
+TGV INOUI n° 2407
+08:20 PARIS EST
+10:06 STRASBOURG
+Voiture 12 – Places 61 et 62 – 2e classe
+Retour – lundi 25 janvier 2027
+TGV INOUI n° 2446
+17:46 STRASBOURG
+19:34 PARIS EST
+Voiture 7 – Places 21 et 22 – 2e classe
+Prix total : 164,00 €
+Animal domestique : 1 petit chien, 10,00 €`,
+      TODAY,
+    );
+    expect(draft).toMatchObject({
+      kind: 'train',
+      startDate: '2027-01-22',
+      startTime: '08:20',
+      endDate: '2027-01-25',
+      endTime: '17:46',
+      amountMinor: 16400,
+      reference: 'QXKTRP',
+      outbound: { from: 'Paris Est', to: 'Strasbourg', arrival: '10:06', arrivalDays: 0 },
+      inbound: { from: 'Strasbourg', to: 'Paris Est', arrival: '19:34', arrivalDays: 0 },
+    });
+  });
+
+  it('billet d’avion : départs et arrivées de l’aller et du retour', () => {
+    const draft = parseBooking(
+      `Confirmation de réservation – Billet électronique
+Référence de réservation : ZK7L2M
+Vol aller
+TP 439 – vendredi 14 mai 2027
+Départ 11:35 Paris Orly (ORY) Terminal 1
+Arrivée 13:10 Lisbonne (LIS) Terminal 1
+Vol retour
+TP 440 – dimanche 23 mai 2027
+Départ 18:05 Lisbonne (LIS) Terminal 1
+Arrivée 21:35 Paris Orly (ORY) Terminal 1
+Montant total payé : 312,48 EUR`,
+      TODAY,
+    );
+    expect(draft).toMatchObject({
+      kind: 'flight',
+      startDate: '2027-05-14',
+      startTime: '11:35',
+      endDate: '2027-05-23',
+      endTime: '18:05',
+      outbound: { from: 'Paris Orly (ORY) Terminal 1', to: 'Lisbonne (LIS) Terminal 1', arrival: '13:10' },
+      inbound: { to: 'Paris Orly (ORY) Terminal 1', arrival: '21:35' },
+    });
+  });
+
+  it('aller et retour le même jour', () => {
+    const draft = parseBooking('SNCF\nSamedi 6 mars 2027\nAller\n08:20 PARIS EST\n10:06 STRASBOURG\nRetour\n18:46 STRASBOURG\n20:34 PARIS EST', TODAY);
+    expect(draft).toMatchObject({ startDate: '2027-03-06', startTime: '08:20', endDate: '2027-03-06', endTime: '18:46', inbound: { from: 'Strasbourg', arrival: '20:34' } });
+  });
+
+  it('aller simple : l’arrivée du jour même, et pas de retour', () => {
+    const draft = parseBooking('SNCF\nVendredi 5 mars 2027\n08:20 PARIS EST\n10:06 STRASBOURG', TODAY);
+    expect(draft).toMatchObject({ startTime: '08:20', endDate: '2027-03-05', endTime: '10:06', outbound: { to: 'Strasbourg' } });
+    expect(draft.inbound).toBeUndefined();
+  });
+
+  it('un logement ou un spectacle n’a pas de gares', () => {
+    const stay = parseBooking('Réservation confirmée\nAppartement\nAdresse : 14 rue des Essais, 67000 Strasbourg, France\nArrivée : ven. 22 janv. 2027 à partir de 16:00\nDépart : lun. 25 janv. 2027 avant 11:00', TODAY);
+    expect(stay).toMatchObject({ kind: 'lodging', startTime: '16:00', endTime: '11:00' });
+    expect(stay.outbound).toBeUndefined();
+  });
+});
+
+describe('stationCity', () => {
+  const city = (place: string) => stationCity(place, DESTINATIONS)?.name ?? null;
+
+  it('la ville écrite dans une gare ou un aéroport', () => {
+    expect(city('Paris Orly (ORY) Terminal 1')).toBe('Paris');
+    expect(city('Lyon Part Dieu')).toBe('Lyon');
+    expect(city('Strasbourg')).toBe('Strasbourg');
+    expect(city('Lisbonne (LIS) Terminal 1')).toBe('Lisbonne');
+  });
+
+  it('« Paris Gare de Lyon » est à Paris ; un nom inconnu ne donne rien', () => {
+    expect(city('Paris Gare de Lyon')).toBe('Paris');
+    expect(city('Gare Essai')).toBeNull();
+    expect(city('')).toBeNull();
   });
 });
 

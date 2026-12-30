@@ -28,8 +28,9 @@ paths:
   l'INVITATION vient à la fin, quand tout est réglé (« Inviter le gang », `hasGuestsToInvite`), ou par le « + » de la couverture. Valises : tout coché. Billets : un billet de
   TRANSPORT, un trajet avec sa référence, ou « On se débrouille » (`setPrepByCar`, sur le
   téléphone) : plus aucun bouton « Ajouter un billet », et `OwnWayPicker` demande le moyen (facultatif, `ownWay.ts`) puis ouvre une dépense
-  commune déjà nommée (péages, essence…), montant à écrire. Logement : une date de
-  fin suffit (un document sans adresse compte ; illisible, il prend les dates du voyage, `asStay`), puis on enchaîne sur les ENVIES. Envies : une envie à moi
+  commune déjà nommée (péages, essence…), montant à écrire. Logement : TOUTES
+  les nuits du voyage ont un toit (`src/domain/stayNights.ts` ; un trajet de nuit compte, une adresse n'est pas exigée ; document
+  illisible = les dates du voyage, `asStay`), sinon le fil dit combien de nuits manquent et dès quel jour (essai du 30/12 : 3 nuits sur 9 cochaient l'étape) ; puis on enchaîne sur les ENVIES. Envies : une envie à moi
   (thèmes seuls = commencée). Programme : une chose prévue hors transport et logement. Ajouter une étape = donner son critère.
   Une étape ouverte depuis le fil montre une COCHE en bas à droite (`PrepReturnFab`, posée dans la mise en page du voyage, `prepReturn.ts` :
   retenu en mémoire seulement) : elle passe DIRECTEMENT à l'étape suivante qui reste à faire (`useNextPrepStep` ; après la dernière, la page
@@ -42,7 +43,8 @@ paths:
   RIEN d'autre (demande du 28/12 : une animation à chaque étape cassait le rythme) ; la fête (`PrepMomentModal`) n'a lieu qu'UNE fois, les six étapes
   réglées : « Prêt à partir ! » (seul) ou « Le gang est prêt ! » (2 et plus), les étapes passées en autocollants pointillés.
   « Billets et papiers » = le TRANSPORT (`isTransportTicket`), les papiers à part ; concerts, musées, hôtels s'ajoutent depuis
-  Programme (`/tickets/new?for=program`) et restent lisibles sous « Autres billets ». Un seul bouton d'ajout par écran.
+  Programme (`/tickets/new?for=program`) et restent lisibles sous « Autres billets ». La réservation d'un logement se lit et s'ouvre
+  sur la fiche du LOGEMENT (`StayDocuments`), jamais dans une seconde fiche. Un seul bouton d'ajout par écran.
 
   Menu (`TripMenu`, `tripMenu`) : « Billets et papiers » (pastille rouge « ! » s'il manque un papier), « Listes et
   valises », « Transports », « Sur place », « Hors ligne », et « Photos et souvenirs » : une ligne avant le départ, en tête et déplié
@@ -80,10 +82,11 @@ paths:
 - **« Où dormez-vous ? »** (`StayHomeCard`, « Sur place ») : tout le monde ne réserve pas (amis, famille). Sans
   logement visible (adresse écrite ou point), la carte ouvre l'écran « Où dormez-vous ? » (`/planning/new?stay=1`, `StayForm`, refait le 24/12) :
   DEUX choix (« Chez moi, chez des proches » / « Location »), puis un menu de la sorte de logement (`KINDS` : elle ne donne que le
-  TITRE, aucune colonne en base). Chez soi ou des proches : l'ADRESSE, « Enregistrer », AUCUN rappel (le « check-in » ne vaut que pour une location). Sa fiche ne montre alors ni dates ni rappels (`isHomeStay` : logement sans rappel ni billet ; carte du Programme : « Tout le séjour » ; en road trip, les dates demandées restent affichées), et on n'y est pas envoyé après « Enregistrer ». Location : « Ajouter ma réservation »
+  TITRE, aucune colonne en base). Chez soi ou des proches : l'ADRESSE, « Enregistrer », AUCUN rappel (le « check-in » ne vaut que pour une location). Ni heure ni rappel à l'écran (`isHomeStay` : logement sans rappel ni billet) : « Tout le séjour », ou ses JOURS s'il ne vaut que pour une partie du voyage (`coversTrip`), et on n'y est pas envoyé après « Enregistrer ». Location : « Ajouter ma réservation »
   (capture, PDF, mail : le même import que les billets, `ImportBookingSheet`), ou l'adresse à la main. Voyage à UN endroit : AUCUNE
-  date demandée (tout le séjour) ; road trip : arrivée et départ. Étape privée. Le point GPS n'est plus demandé nulle part pour un
-  logement (ni ici, ni dans le fil : `lodgingMissing` = lieu et fin, ni sur sa fiche) ; sur le téléphone, l'adresse est cherchée
+  date demandée (tout le séjour), SAUF quand un autre toit est déjà réservé pour une partie des nuits ; road trip : arrivée et départ.
+  Les dates sont alors remplies d'avance avec les premières nuits sans toit (`firstGap`). Étape privée. Le point GPS n'est plus demandé nulle part pour un
+  logement (ni ici, ni dans le fil, ni sur sa fiche) ; sur le téléphone, l'adresse est cherchée
   ensuite sans attendre (`placeImportedEvent`) ; sur le site, pas de recherche d'adresse : sans point, « Sur place » part du centre. Ce logement sert ensuite à « Sur place » (15 km), aux transports et à
   « Je suis arrivé ». L'adresse exacte ne part jamais : dans un navigateur, on place le point sur la carte (pas de
   recherche d'adresse en ligne tant que la propriétaire n'a pas choisi un service).

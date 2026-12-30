@@ -13,6 +13,7 @@ import {
   timeZoneLabel,
   zonedDayOf,
 } from '@/domain/dates';
+import { endTimeKnown, startTimeKnown } from '@/domain/eventTime';
 import { endPointOf, startPointOf, type GeoPoint } from '@/domain/itinerary';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import { defaultReminders } from '@/domain/reminders';
@@ -28,9 +29,10 @@ import { haptics } from '@/services/haptics';
 import { reverseGeocode } from '@/services/places';
 import { createPlanEvent, updatePlanEvent } from '@/services/planning';
 import { setPlanEventAttendance } from '@/services/planningGroups';
-import { Button, Chip, DateField, MoreOptions, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
+import { Button, Chip, MoreOptions, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
 
 import { AttendeesField } from './AttendeesField';
+import { DayTimeField } from './DayTimeField';
 import { ExcursionForm } from './ExcursionForm';
 import { defaultStart } from './planDefaults';
 import { capitalize, goBackOr, PLAN_TYPE_ICONS, planEventPath, planningPath, planTypeLabel } from './planDisplay';
@@ -104,6 +106,9 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   const [start, setStart] = useState<Date | null>(() =>
     event ? utcToPickerDate(event.startsAt, event.startTimezone) : defaultStart(trip, myProgram, preset?.day),
   );
+  // Réservation importée dont on ne sait que le jour : l'heure reste à donner.
+  const [startTimed, setStartTimed] = useState(!event || startTimeKnown(event));
+  const [endTimed, setEndTimed] = useState(!event?.endsAt || endTimeKnown(event));
   // Jour repris de l'itinéraire : on rappelle que l'heure reste à régler, jusqu'à ce qu'elle le soit.
   const [startTouched, setStartTouched] = useState(false);
   const [startError, setStartError] = useState<string | undefined>(undefined);
@@ -153,6 +158,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   const [excursion, setExcursion] = useState(false);
 
   const transport = isTransport(type);
+  const stay = type === 'lodging';
   // « Plus d'options » s'ouvre d'office si l'événement en a déjà de remplies (ou si un point vient de la carte).
   const [optionsOpen, setOptionsOpen] = useState(
     () =>
@@ -167,6 +173,20 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
     haptics.selection();
     setType(next);
     if (!remindersTouched) setReminders(sortReminders(defaultReminders(next)));
+  };
+
+  const chooseStart = (date: Date, timed: boolean) => {
+    // La fin suit le début : une visite de deux heures en dure toujours deux. Un séjour garde son départ, s'il reste possible.
+    if (end && stay) {
+      if (end.getTime() <= date.getTime()) setEnd(morningAfter(date));
+    } else if (end && start) setEnd(new Date(end.getTime() + date.getTime() - start.getTime()));
+    // L'heure est enfin connue : ses rappels habituels, sauf si l'on en a déjà choisi.
+    if (timed && !startTimed && reminders.length === 0) setReminders(sortReminders(defaultReminders(type)));
+    setStart(date);
+    setStartTimed(timed);
+    setStartTouched(true);
+    setStartError(undefined);
+    setEndError(undefined);
   };
 
   const chooseStartTz = (tz: TimeZone) => {
@@ -197,14 +217,14 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
 
   const submit = async () => {
     if (saving) return;
-    let valid = true;
+    const missing: string[] = [];
     if (title.trim().length === 0) {
       setTitleError(t('planning.form.titleRequired'));
-      valid = false;
+      missing.push(t('planning.form.titleRequired'));
     }
     if (!start) {
       setStartError(t('planning.form.startRequired'));
-      valid = false;
+      missing.push(t('planning.form.startRequired'));
     }
     // Une heure laissée telle quelle garde l'instant enregistré (pas de décalage au ré-enregistrement).
     const startsAt = start
@@ -217,10 +237,12 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
       setEndError(t('planning.form.endBeforeStart'));
       // La fin est rangée dans « Plus d'options » : on l'ouvre pour montrer l'erreur.
       setOptionsOpen(true);
-      valid = false;
+      missing.push(t('planning.form.endBeforeStart'));
     }
-    if (!valid || !startsAt) {
+    if (missing.length || !startsAt) {
+      // Le champ en cause est parfois plus haut, hors de l'écran : on dit ce qui manque.
       haptics.warning();
+      toast.show(missing[0], { tone: 'danger' });
       return;
     }
     setSaving(true);
@@ -236,7 +258,8 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
       endLocation: transport ? endLocation : '',
       reference,
       notes,
-      reminders,
+      // Heure inconnue : rangée à 0 h SANS rappel (voir `eventTime.ts`).
+      reminders: startTimed ? reminders : [],
       latitude: startPoint ? startPoint.latitude : null,
       longitude: startPoint ? startPoint.longitude : null,
       // Seul un transport a un point d'arrivée.
@@ -279,16 +302,16 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   };
 
   // Un logement n'est complet qu'avec son dernier jour et son point : on ne les cache pas dans « Plus d'options ».
-  const stay = type === 'lodging';
   const endField = (
     <View style={{ gap: spacing.md }}>
-      <DateField
+      <DayTimeField
         label={stay ? t('planning.form.stayEndLabel') : t('planning.form.endLabel')}
-        mode="datetime"
         value={end}
+        timed={endTimed}
         openAt={start ? (stay ? morningAfter(start) : start) : null}
-        onChange={(date) => {
+        onChange={(date, timed) => {
           setEnd(date);
+          setEndTimed(timed);
           setEndError(undefined);
         }}
         placeholder={t('planning.form.endPlaceholder')}
@@ -316,6 +339,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
             size="sm"
             onPress={() => {
               setEnd(null);
+              setEndTimed(true);
               setEndError(undefined);
             }}
             style={styles.start}
@@ -418,18 +442,11 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
           testID="plan-form-title"
         />
 
-        <DateField
+        <DayTimeField
           label={t('planning.form.startLabel')}
-          mode="datetime"
           value={start}
-          onChange={(date) => {
-            setStart(date);
-            // Un séjour finit au plus tôt le lendemain : une fin devenue impossible suit l'arrivée.
-            if (end && end.getTime() <= date.getTime()) setEnd(stay ? morningAfter(date) : null);
-            setStartTouched(true);
-            setStartError(undefined);
-            setEndError(undefined);
-          }}
+          timed={startTimed}
+          onChange={chooseStart}
           error={startError}
           helper={!editing && preset?.day && !preset.title && !startTouched ? t('planning.form.startPresetHelper') : undefined}
           testID="plan-form-start"
@@ -526,13 +543,15 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
             testID="plan-form-notes"
           />
 
-          <RemindersEditor
-            value={reminders}
-            onChange={(next) => {
-              setReminders(next);
-              setRemindersTouched(true);
-            }}
-          />
+          {startTimed ? (
+            <RemindersEditor
+              value={reminders}
+              onChange={(next) => {
+                setReminders(next);
+                setRemindersTouched(true);
+              }}
+            />
+          ) : null}
         </MoreOptions>
       </View>
     </Screen>

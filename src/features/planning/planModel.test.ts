@@ -3,6 +3,7 @@ import type { PlanEvent } from '@/domain/types';
 import {
   buildTimeline,
   dateTimeWithZone,
+  dayWithTime,
   eventTimeRange,
   isTransport,
   reminderLine,
@@ -76,6 +77,27 @@ describe('horaires avec fuseau', () => {
     expect(eventTimeRange(lodging, PARIS)).toBe('15:00 → dim. 10 janv. · 11:00 · Rome (UTC+1)');
     expect(eventTimeRange(event({}), PARIS)).toBe('09:30');
   });
+
+  it('n’écrit jamais « 00:00 » pour une réservation dont on ne sait que le jour', () => {
+    const train = event({ startsAt: '2027-01-07T23:00:00.000Z' });
+    expect(eventTimeRange(train, PARIS)).toBe('Heure à préciser');
+    expect(eventTimeRange({ ...train, reminders: [{ id: 'r', offsetMinutes: 60, label: '' }] }, PARIS)).toBe('00:00');
+    expect(dayWithTime(train.startsAt, PARIS, PARIS)).toBe('ven. 8 janv.');
+    expect(dayWithTime('2027-01-08T08:30:00.000Z', PARIS, PARIS)).toBe('ven. 8 janv. · 09:30');
+    // Appartement importé : arrivée à 16 h, jour de départ seul ; puis l'inverse.
+    const flat = event({ type: 'lodging', startsAt: '2027-01-08T15:00:00.000Z', endsAt: '2027-01-10T23:00:00.000Z' });
+    expect(eventTimeRange(flat, PARIS)).toBe('16:00 → lun. 11 janv.');
+    const early = event({ type: 'lodging', startsAt: '2027-01-07T23:00:00.000Z', endsAt: '2027-01-11T10:00:00.000Z' });
+    expect(eventTimeRange(early, PARIS)).toBe('Jusqu’au lun. 11 janv. · 11:00');
+  });
+
+  it('le logement commencé un autre jour dit jusqu’à quand il dure', () => {
+    const flat = event({ type: 'lodging', startsAt: '2027-01-08T15:00:00.000Z', endsAt: '2027-01-11T10:00:00.000Z' });
+    expect(eventTimeRange(flat, PARIS, '2027-01-08')).toBe('16:00 → lun. 11 janv. · 11:00');
+    expect(eventTimeRange(flat, PARIS, '2027-01-09')).toBe('Jusqu’au lun. 11 janv. · 11:00');
+    expect(eventTimeRange(flat, PARIS, '2027-01-11')).toBe('Jusqu’à 11:00');
+    expect(eventTimeRange({ ...flat, endsAt: '2027-01-10T23:00:00.000Z' }, PARIS, '2027-01-11')).toBe('Dernier jour');
+  });
 });
 
 describe('trajet', () => {
@@ -96,7 +118,7 @@ describe('frise du planning', () => {
   const now = new Date('2027-01-09T12:00:00.000Z');
   const past = event({ id: 'past', startsAt: '2027-01-08T06:10:00.000Z' });
   const older = event({ id: 'older', startsAt: '2027-01-05T06:10:00.000Z' });
-  // Commencé hier mais pas terminé : reste « à venir » tant que la fin n'est pas passée.
+  // Commencé hier mais pas terminé : rangé aujourd'hui tant que la fin n'est pas passée, jamais sous « Hier ».
   const ongoing = event({ id: 'ongoing', startsAt: '2027-01-08T14:00:00.000Z', endsAt: '2027-01-10T10:00:00.000Z' });
   const later = event({ id: 'later', startsAt: '2027-01-10T18:00:00.000Z' });
   // 23:30 à New York le 9 = déjà le 10 en UTC : classé au jour du LIEU.
@@ -107,10 +129,24 @@ describe('frise du planning', () => {
     expect(timeline.pastCount).toBe(2);
     expect(timeline.past.map((day) => day.day)).toEqual(['2027-01-08', '2027-01-05']);
     expect(timeline.upcoming.map((day) => [day.day, day.events.map((item) => item.id)])).toEqual([
-      ['2027-01-08', ['ongoing']],
-      ['2027-01-09', ['night']],
+      ['2027-01-09', ['ongoing', 'night']],
       ['2027-01-10', ['later']],
     ]);
+  });
+
+  it('le matin du départ, le train sans heure est encore à venir ; le logement de ce soir ferme la journée', () => {
+    const train = event({ id: 'train', startsAt: '2027-01-08T23:00:00.000Z' });
+    const early = event({ id: 'early', startsAt: '2027-01-09T07:10:00.000Z' });
+    const lunch = event({ id: 'lunch', type: 'activity', startsAt: '2027-01-09T12:30:00.000Z' });
+    const flat = event({ id: 'flat', type: 'lodging', startsAt: '2027-01-08T15:00:00.000Z', endsAt: '2027-01-11T10:00:00.000Z' });
+    // 09:00 à Paris : ni le train du jour, ni celui de 08:10 (encore à bord) ne sont « passés ».
+    const morning = buildTimeline([flat, lunch, early, train], new Date('2027-01-09T08:00:00.000Z'));
+    expect(morning.pastCount).toBe(0);
+    expect(morning.upcoming.map((day) => [day.day, day.events.map((item) => item.id)])).toEqual([['2027-01-09', ['train', 'early', 'lunch', 'flat']]]);
+    // Le jour du départ, le logement est à l'heure où on le quitte.
+    const last = event({ id: 'last', type: 'activity', startsAt: '2027-01-11T14:00:00.000Z' });
+    const leaving = buildTimeline([last, flat], new Date('2027-01-11T06:00:00.000Z'));
+    expect(leaving.upcoming.map((day) => [day.day, day.events.map((item) => item.id)])).toEqual([['2027-01-11', ['flat', 'last']]]);
   });
 
   it('replie la section « Passés » tant qu’elle n’est pas ouverte', () => {
@@ -118,6 +154,10 @@ describe('frise du planning', () => {
     expect(timelineRows(timeline, false).map((row) => row.kind)).toEqual(['day', 'event', 'pastToggle']);
     expect(timelineRows(timeline, true).map((row) => row.kind)).toEqual(['day', 'event', 'pastToggle', 'day', 'event']);
     expect(timelineRows(buildTimeline([later], now), true).some((row) => row.kind === 'pastToggle')).toBe(false);
+  });
+
+  it('pendant le voyage, les raccourcis passent après les journées, avant « Passés »', () => {
+    expect(timelineRows(buildTimeline([later, past], now), false, true).map((row) => row.kind)).toEqual(['day', 'event', 'shortcuts', 'pastToggle']);
   });
 
   it('met côte à côte deux activités à la même heure (deux programmes), pas l’hébergement', () => {

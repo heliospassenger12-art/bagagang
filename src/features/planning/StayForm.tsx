@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
-import { addDays, parseISODate, pickerDateToUtc, toISODate, utcToPickerDate } from '@/domain/dates';
-import { isRoadTrip } from '@/domain/roadTrip';
+import { addDays, parseISODate, pickerDateToUtc, toISODate } from '@/domain/dates';
+import { datedStops, isRoadTrip, parseRoute, stopOnDay } from '@/domain/roadTrip';
+import { firstGap, nightsLeft } from '@/domain/stayNights';
 import { errorMessage } from '@/features/common/errorMessage';
 import { leaveUnsaved, useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { ImportBookingSheet, saveImport, useNextPrepStep, usePrepReturn } from '@/features/trip';
@@ -49,9 +50,9 @@ function dayAt(day: string | null | undefined, hour: number): Date | null {
 
 /**
  * « Où dormez-vous ? » : chez soi ou des proches (on donne l'adresse) ou une location (on importe la réservation :
- * capture, PDF, mail). Dans un voyage à UN endroit, le logement dure tout le séjour : aucune date n'est demandée ;
- * dans un road trip, on dit quand on y est. L'étape créée est PRIVÉE. Pas de point à placer ici : sur le téléphone,
- * l'adresse est cherchée ensuite, sans faire attendre.
+ * capture, PDF, mail). Dans un voyage à UN endroit, le logement dure tout le séjour : aucune date n'est demandée. Un
+ * road trip, ou des nuits déjà réservées ailleurs : on dit quand on y est, à partir de la première nuit sans toit.
+ * L'étape créée est PRIVÉE. Pas de point à placer ici : sur le téléphone, l'adresse est cherchée ensuite, sans faire attendre.
  */
 export function StayForm({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me } = ctx;
@@ -63,14 +64,16 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   const [menu, setMenu] = useState(false);
   const [other, setOther] = useState('');
   const [address, setAddress] = useState('');
-  // Road trip : le logement suivant commence quand le dernier finit, et dure au moins une nuit.
   const program = useMyProgram(ctx);
-  const [start, setStart] = useState<Date | null>(() => {
-    const ends = program.filter((event) => event.type === 'lodging' && event.endsAt).map((event) => toISODate(utcToPickerDate(event.endsAt!, event.endTimezone ?? event.startTimezone)));
-    const last = ends.sort().at(-1);
-    return dayAt(last && last < trip.endDate ? last : trip.startDate, 15);
+  const [gap] = useState(() => firstGap(nightsLeft(trip, program)));
+  const [dated] = useState(() => road || (gap !== null && program.some((event) => event.type === 'lodging')));
+  const [start, setStart] = useState<Date | null>(() => dayAt(gap?.from ?? trip.startDate, 15));
+  const [end, setEnd] = useState<Date | null>(() => {
+    if (!gap) return start ? morningAfter(start) : null;
+    // Jusqu'à la prochaine nuit réservée ; en road trip, tant qu'on reste dans cette ville (une nuit si on ne le sait pas).
+    const leaves = road ? (stopOnDay(datedStops(parseRoute(trip.destination), trip.startDate), gap.from)?.departure ?? addDays(gap.from, 1)) : gap.to;
+    return dayAt(leaves < gap.to ? leaves : gap.to, 11);
   });
-  const [end, setEnd] = useState<Date | null>(() => (start ? morningAfter(start) : null));
   const [importOpen, setImportOpen] = useState(false);
   const [importKey, setImportKey] = useState(0);
   const [manual, setManual] = useState(false);
@@ -82,7 +85,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   // `thread=1` : le même renseignement, qui survit à un rechargement de la page.
   const { thread } = useLocalSearchParams<{ thread?: string }>();
   const fromThread = usePrepReturn()?.step === 'lodging' || thread === '1';
-  const nights = road && start ? { start: toISODate(start), end: end && end > start ? toISODate(end) : addDays(toISODate(start), 1) } : { start: trip.startDate, end: trip.oneWay ? trip.startDate : trip.endDate };
+  const nights = dated && start ? { start: toISODate(start), end: end && end > start ? toISODate(end) : addDays(toISODate(start), 1) } : { start: trip.startDate, end: trip.oneWay ? trip.startDate : trip.endDate };
   const goNext = useNextPrepStep(ctx, 'lodging');
   const chooseWho = (next: StayWho) => {
     haptics.selection();
@@ -92,6 +95,8 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   };
   const title = kind === 'other' ? other.trim() : who === 'own' && kind === 'home' ? t('stay.where.titleOwn') : t(`stay.where.kinds.${kind}`);
   const askAddress = who === 'own' || manual;
+  // Le « check-in » ne vaut que pour une location : ailleurs, les jours suffisent.
+  const dateMode = who === 'own' ? 'date' : 'datetime';
 
   const submit = async () => {
     if (saving) return;
@@ -99,8 +104,10 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
       setError(t('stay.where.otherMissing'));
       return;
     }
-    const from = (road ? start : null) ?? dayAt(trip.startDate, 15) ?? new Date();
-    const to = (road ? end : null) ?? (trip.oneWay ? null : dayAt(trip.endDate, 11));
+    // Chez soi ou chez des proches, on n'a demandé que les jours : les heures sont celles de l'app, jamais montrées.
+    const chosen = (date: Date | null, hour: number) => (date && who === 'own' ? dayAt(toISODate(date), hour) : date);
+    const from = (dated ? chosen(start, 15) : null) ?? dayAt(trip.startDate, 15) ?? new Date();
+    const to = (dated ? chosen(end, 11) : null) ?? (trip.oneWay ? null : dayAt(trip.endDate, 11));
     if (to && to.getTime() <= from.getTime()) {
       setError(t('stay.where.datesWrong'));
       return;
@@ -209,10 +216,10 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
           ) : null}
         </View>
 
-        {road ? (
+        {dated ? (
           <View style={{ gap: spacing.md }}>
-            <DateField label={t('stay.where.arrival')} mode="datetime" short value={start} onChange={(date) => { setStart(date); if (!end || end.getTime() <= date.getTime()) setEnd(morningAfter(date)); setError(undefined); }} testID="stay-start" />
-            <DateField label={t('stay.where.departure')} mode="datetime" short value={end} openAt={start ? morningAfter(start) : null} onChange={(date) => { setEnd(date); setError(undefined); }} testID="stay-end" />
+            <DateField label={t('stay.where.arrival')} mode={dateMode} short value={start} onChange={(date) => { setStart(date); if (!end || end.getTime() <= date.getTime()) setEnd(morningAfter(date)); setError(undefined); }} testID="stay-start" />
+            <DateField label={t('stay.where.departure')} mode={dateMode} short value={end} openAt={start ? morningAfter(start) : null} onChange={(date) => { setEnd(date); setError(undefined); }} testID="stay-end" />
           </View>
         ) : null}
 

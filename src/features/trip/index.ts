@@ -8,6 +8,7 @@ export { NotFoundScreen } from './NotFoundScreen';
 export { TripUnavailable, type TripUnavailableProps } from './TripUnavailable';
 export { ImportBookingCard, type ImportBookingCardProps } from './ImportBookingCard';
 export { ImportBookingSheet, type ImportBookingSheetProps } from './ImportBookingSheet';
+export { itemFromDocument, needsWholeBooking, type PendingImport } from './importBookingModel';
 export { saveImport } from './saveImport';
 export { MemoriesTop, type MemoriesView } from './MemoriesTop';
 export { ProgramSwitch, type ProgramView } from './ProgramSwitch';

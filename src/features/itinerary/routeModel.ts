@@ -6,6 +6,7 @@
  * (`buildItinerary`) : rien d'autre ne peut donc apparaître sur la carte.
  */
 import { formatTime } from '@/domain/dates';
+import { endTimeKnown, startTimeKnown } from '@/domain/eventTime';
 import {
   haversineMeters,
   regionForPoints,
@@ -50,8 +51,8 @@ export function routeMarkers(sequence: Pick<StepSequence, 'steps'>): RouteMarker
   for (const step of sequence.steps) {
     const { event } = step;
     const base = { stepId: event.id, number: step.number, title: event.title };
-    const startTime = formatTime(event.startsAt, event.startTimezone);
-    const endTime = event.endsAt ? formatTime(event.endsAt, event.endTimezone ?? event.startTimezone) : '';
+    const startTime = startTimeKnown(event) ? formatTime(event.startsAt, event.startTimezone) : '';
+    const endTime = event.endsAt && endTimeKnown(event) ? formatTime(event.endsAt, event.endTimezone ?? event.startTimezone) : '';
     if (step.start) markers.push({ ...base, key: `${event.id}-stop`, role: 'stop', point: step.start, time: startTime });
     if (step.end) markers.push({ ...base, key: `${event.id}-arrival`, role: 'arrival', point: step.end, time: endTime });
   }

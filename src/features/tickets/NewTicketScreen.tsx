@@ -1,22 +1,26 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
-import { useRow } from '@/data/db';
+import { db, useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { todayISO } from '@/domain/dates';
 import { canManage } from '@/domain/permissions';
+import { isTransportTicket } from '@/domain/tickets';
+import type { PlanEvent } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
-import { goBackOr, planningPath, ticketsPath } from '@/features/planning/planDisplay';
-import { ImportBookingSheet, saveImport, TripUnavailable } from '@/features/trip';
+import { goBackOr, planEventPath, planningPath, ticketsPath } from '@/features/planning/planDisplay';
+import { ImportBookingSheet, itemFromDocument, needsWholeBooking, saveImport, TripUnavailable, type PendingImport } from '@/features/trip';
 import { t } from '@/i18n';
 import { pickTicketDocument, pickTicketImage, type DocumentResult, type PickedDocument } from '@/services/documents';
 import { deleteFile } from '@/services/files';
 import { haptics } from '@/services/haptics';
+import { attachTicketToEvent, createTicket } from '@/services/tickets';
 import { ActionSheet, Button, Card, Divider, Icon, ListRow, Screen, ScreenHeader, Text, useTheme, useToast, type IconName } from '@/ui';
 
 import { TicketForm } from './TicketForm';
 import { WalletImportSheet } from './WalletImportSheet';
-import { analyseTicket } from './analyseTicket';
+import { analyseTicketFile } from './analyseTicket';
 import { emptyDetection, scopeAfterImport, type TicketDetection, type TicketScope } from './ticketModel';
 
 type Source = 'document' | 'library' | 'camera';
@@ -36,7 +40,7 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
   const params = useLocalSearchParams<{ for?: string; event?: string; mail?: string }>();
-  // Billet d'une excursion déjà au programme : il s'y relie au lieu de créer un second événement.
+  // Billet d'une excursion ou d'un logement déjà au programme : il s'y relie au lieu de créer un second événement.
   const linked = useRow('planEvents', params.event);
   const forEvent = linked && linked.tripId === tripId && canManage(linked, me.id) && !linked.ticketId ? linked : null;
   const [scope, setScope] = useState<TicketScope>(params.for === 'program' ? 'program' : 'transport');
@@ -45,7 +49,10 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
   // `?mail=1` (« Lire ma confirmation » d'Excursions) l'ouvre tout de suite.
   const [severalOpen, setSeveralOpen] = useState(params.mail === '1');
   const [severalKey, setSeveralKey] = useState(0);
-  const openSeveral = () => {
+  // Réservation déjà lue (`read`) : un aller-retour sur un seul PDF, un hôtel avec ses deux dates.
+  const [read, setRead] = useState<PendingImport | null>(null);
+  const openSeveral = (found: PendingImport | null = null) => {
+    setRead(found);
     setSeveralKey((key) => key + 1);
     setSeveralOpen(true);
   };
@@ -72,6 +79,33 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
     pendingFile.current = null;
   };
 
+  const leave = () => goBackOr(forEvent ? planEventPath(tripId, forEvent.id) : scope === 'program' ? planningPath(tripId) : ticketsPath(tripId));
+
+  /** La confirmation d'un logement déjà au programme : il a son titre, ses dates et son adresse, il ne manque que le document. */
+  const joinStay = async (stay: PlanEvent, document: PickedDocument, found: TicketDetection) => {
+    const { startsAt, startTimezone: timezone, title, location } = stay;
+    const ticket = await createTicket(
+      tripId,
+      {
+        type: 'hotel',
+        title,
+        location,
+        startsAt,
+        timezone,
+        file: document.file,
+        fileKind: document.fileKind,
+        fileName: document.fileName,
+        barcode: found.barcode,
+        reference: found.reference || stay.reference,
+      },
+      me.id,
+    );
+    pendingFile.current = null;
+    await attachTicketToEvent(ticket.id, stay.id, me.id);
+    toast.show(t('planning.document.added'), { tone: 'success' });
+    leave();
+  };
+
   const handleResult = async (result: DocumentResult, source: Source) => {
     switch (result.status) {
       case 'cancelled':
@@ -95,12 +129,16 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
       case 'ok': {
         dropPending();
         pendingFile.current = result.document.file;
-        const detected = await analyseTicket(result.document);
+        const { detection: detected, text } = await analyseTicketFile(result.document);
+        haptics.light();
+        if (forEvent?.type === 'lodging') return joinStay(forEvent, result.document, detected);
+        // Le formulaire d'un billet n'a qu'une date : une réservation entière passe par l'import, déjà rempli.
+        const item = forEvent ? null : itemFromDocument('read', { document: result.document, detection: detected }, text, todayISO());
+        if (item && needsWholeBooking(item)) return openSeveral({ items: [item] });
         setPicked(result.document);
         setDetection(detected);
         setScope((current) => scopeAfterImport(current, detected.type));
         setStep('form');
-        haptics.light();
       }
     }
   };
@@ -153,6 +191,7 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
   }
 
   const web = Platform.OS === 'web';
+  const joining = forEvent?.type === 'lodging';
   // Navigateur : le sélecteur s'ouvre PENDANT le toucher (Safari le refuse ensuite), et propose lui-même les photos.
   const importFile = () => (web ? void pick('document') : setImportMenu(true));
   const fromWallet = (source: Source) => {
@@ -163,21 +202,21 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
   return (
     <Screen
       scroll
-      header={<ScreenHeader title={t(`tickets.source.${scope}.title`)} back={() => goBackOr(scope === 'program' ? planningPath(tripId) : ticketsPath(tripId))} />}
+      header={<ScreenHeader title={t(joining ? 'planning.document.add' : `tickets.source.${scope}.title`)} back={leave} />}
       testID="ticket-source-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm }}>
         {/* Le geste principal, seul ; le reste vient après, en petit. */}
         <Card style={{ gap: spacing.md }}>
           <View style={[styles.row, { gap: spacing.md }]}>
             <View style={[styles.bubble, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-              <Icon name={forEvent ? 'ticket-outline' : scope === 'program' ? 'musical-notes-outline' : 'airplane-outline'} size={22} tone="primary" />
+              <Icon name={joining ? 'bed-outline' : forEvent ? 'ticket-outline' : scope === 'program' ? 'musical-notes-outline' : 'airplane-outline'} size={22} tone="primary" />
             </View>
             <View style={styles.flex}>
               <Text variant="headline" accessibilityRole="header">
                 {forEvent ? forEvent.title : t(`tickets.source.${scope}.intro`)}
               </Text>
               <Text variant="footnote" tone="secondary">
-                {t('tickets.source.importHint')}
+                {t(joining ? 'planning.document.addHint' : 'tickets.source.importHint')}
               </Text>
             </View>
           </View>
@@ -189,23 +228,13 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
             {t('tickets.source.other')}
           </Text>
           <Card padding="none">
-            <SourceRow title={t('tickets.source.wallet')} icon="wallet-outline" onPress={() => setWalletOpen(true)} disabled={busy} testID="ticket-source-wallet" />
-            <Divider inset={spacing.lg} />
+            <SourceRow first title={t('tickets.source.wallet')} icon="wallet-outline" onPress={() => setWalletOpen(true)} disabled={busy} testID="ticket-source-wallet" />
             {/* Sur le site, « Prendre une photo » est déjà dans le menu de l'iPhone. */}
-            {web ? null : (
-              <>
-                <SourceRow title={t('tickets.source.camera')} icon="camera-outline" onPress={() => void pick('camera')} disabled={busy} testID="ticket-source-camera" />
-                <Divider inset={spacing.lg} />
-              </>
-            )}
-            {/* Relier un billet à une excursion : un seul fichier, sinon l'import créerait un second événement. */}
-            {forEvent ? null : (
-              <>
-                <SourceRow title={t('tickets.source.several')} icon="documents-outline" onPress={openSeveral} disabled={busy} testID="import-open" />
-                <Divider inset={spacing.lg} />
-              </>
-            )}
-            <SourceRow title={t('tickets.source.manual')} icon="create-outline" onPress={manual} disabled={busy} testID="ticket-source-manual" />
+            {web ? null : <SourceRow title={t('tickets.source.camera')} icon="camera-outline" onPress={() => void pick('camera')} disabled={busy} testID="ticket-source-camera" />}
+            {/* Relier un billet à une étape : un seul fichier, sinon l'import en créerait une seconde. */}
+            {forEvent ? null : <SourceRow title={t('tickets.source.several')} icon="documents-outline" onPress={() => openSeveral()} disabled={busy} testID="import-open" />}
+            {/* Un logement déjà au programme n'attend que son document : rien à écrire. */}
+            {joining ? null : <SourceRow title={t('tickets.source.manual')} icon="create-outline" onPress={manual} disabled={busy} testID="ticket-source-manual" />}
           </Card>
         </View>
 
@@ -253,15 +282,24 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
       <ImportBookingSheet
         key={`import-${severalKey}`}
         visible={severalOpen}
-        initial={null}
+        initial={read}
         tripCurrency={trip.baseCurrency}
-        onClose={() => setSeveralOpen(false)}
+        onClose={() => {
+          setSeveralOpen(false);
+          // Déjà lue puis abandonnée : on ne laisse pas traîner sa copie.
+          if (read) dropPending();
+        }}
         onUse={(pending) => {
           setSeveralOpen(false);
+          // Le document est gardé avec la réservation (ou déjà effacé par la feuille, si on l'a retiré).
+          pendingFile.current = null;
           void saveImport(tripId, pending, trip.baseCurrency, me.id)
-            .then(({ failed }) => {
+            .then(({ failed, ticketIds }) => {
               toast.show(t(failed ? 'trip.import.failed' : 'trip.import.added'), { tone: failed ? 'danger' : 'success' });
-              goBackOr(scope === 'program' ? planningPath(tripId) : ticketsPath(tripId));
+              // Un seul billet de transport : la liste propose, une fois, de montrer ce trajet au gang.
+              const only = ticketIds.length === 1 ? db.get('tickets', ticketIds[0]) : undefined;
+              if (scope === 'transport' && only && isTransportTicket(only)) router.dismissTo(`${ticketsPath(tripId)}?offer=${only.id}`);
+              else leave();
             })
             .catch((error: unknown) => toast.show(errorMessage(error), { tone: 'danger' }));
         }}
@@ -281,8 +319,15 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
   );
 }
 
-function SourceRow({ title, icon, onPress, disabled, testID }: { title: string; icon: IconName; onPress: () => void; disabled: boolean; testID: string }) {
-  return <ListRow title={title} left={<Icon name={icon} size={22} tone="secondary" />} onPress={onPress} disabled={disabled} chevron testID={testID} />;
+/** Une façon d'ajouter un billet ; un trait la sépare de celle du dessus. */
+function SourceRow({ first = false, title, icon, onPress, disabled, testID }: { first?: boolean; title: string; icon: IconName; onPress: () => void; disabled: boolean; testID: string }) {
+  const { spacing } = useTheme();
+  return (
+    <>
+      {first ? null : <Divider inset={spacing.lg} />}
+      <ListRow title={title} left={<Icon name={icon} size={22} tone="secondary" />} onPress={onPress} disabled={disabled} chevron testID={testID} />
+    </>
+  );
 }
 
 const styles = StyleSheet.create({

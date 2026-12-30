@@ -3,13 +3,11 @@ import { Platform } from 'react-native';
 
 import {
   REMINDER_KEY_FIELD,
-  TEST_NOTIFICATION_FIELD,
   addNotificationResponseListener,
   cancelAllReminders,
   configureNotifications,
   getNotificationPermission,
   requestNotificationPermission,
-  scheduleTestNotification,
   syncScheduledReminders,
   type ReminderToSchedule,
 } from './notifications';
@@ -214,7 +212,7 @@ describe('syncScheduledReminders', () => {
   });
 
   it('ne touche pas aux notifications qui ne sont pas des rappels', async () => {
-    mockPhone.scheduled.set('autre', { identifier: 'autre', content: { data: { [TEST_NOTIFICATION_FIELD]: '1' } }, trigger: null });
+    mockPhone.scheduled.set('autre', { identifier: 'autre', content: { data: { autreMarque: '1' } }, trigger: null });
     await syncScheduledReminders([]);
     expect(mockPhone.scheduled.has('autre')).toBe(true);
   });
@@ -279,7 +277,6 @@ describe('syncScheduledReminders', () => {
     await configureNotifications();
     await requestNotificationPermission();
     await syncScheduledReminders([reminder('a', 30)]);
-    await scheduleTestNotification(1);
     await cancelAllReminders();
     expect(mocked.getExpoPushTokenAsync).not.toHaveBeenCalled();
     expect(mocked.getDevicePushTokenAsync).not.toHaveBeenCalled();
@@ -294,36 +291,6 @@ describe('cancelAllReminders', () => {
     await cancelAllReminders();
     expect(Array.from(mockPhone.scheduled.keys())).toEqual(['autre']);
     expect(mocked.cancelAllScheduledNotificationsAsync).not.toHaveBeenCalled();
-  });
-});
-
-describe('scheduleTestNotification', () => {
-  it('programme une notification dans quelques secondes avec les textes fournis', async () => {
-    const result = await scheduleTestNotification(3, { title: 'Ça marche', body: 'Les rappels sont actifs.' });
-    expect(result).toEqual({ permission: 'granted', ok: true });
-    const request = mocked.scheduleNotificationAsync.mock.calls[0]?.[0];
-    expect(request?.content).toMatchObject({ title: 'Ça marche', body: 'Les rappels sont actifs.' });
-    expect(request?.trigger).toEqual({ type: 'timeInterval', seconds: 3, repeats: false });
-  });
-
-  it('borne le délai à 1 seconde minimum et 5 secondes par défaut', async () => {
-    await scheduleTestNotification(0);
-    await scheduleTestNotification();
-    expect(mocked.scheduleNotificationAsync.mock.calls[0]?.[0].trigger).toMatchObject({ seconds: 1 });
-    expect(mocked.scheduleNotificationAsync.mock.calls[1]?.[0].trigger).toMatchObject({ seconds: 5 });
-  });
-
-  it('demande l’autorisation si besoin et s’arrête en cas de refus', async () => {
-    mockPhone.permission = { granted: false, status: 'undetermined', canAskAgain: true };
-    mockPhone.afterRequest = { granted: false, status: 'denied', canAskAgain: false };
-    expect(await scheduleTestNotification()).toEqual({ permission: 'denied', ok: false });
-    expect(mocked.scheduleNotificationAsync).not.toHaveBeenCalled();
-  });
-
-  it('n’est pas annulée par la synchronisation des rappels', async () => {
-    await scheduleTestNotification(5);
-    await syncScheduledReminders([]);
-    expect(mockPhone.scheduled.size).toBe(1);
   });
 });
 

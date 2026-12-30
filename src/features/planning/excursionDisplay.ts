@@ -1,6 +1,8 @@
 /** Icônes et libellés des excursions guidées, et des événements en général (une excursion est rangée comme une activité). */
-import { isExcursion, meetingTimeKnown, readExcursion, type ExcursionKind } from '@/domain/excursion';
-import type { ID, PlanEvent } from '@/domain/types';
+import { formatDayShort, zonedDayOf } from '@/domain/dates';
+import { eventDay, startTimeKnown } from '@/domain/eventTime';
+import { readExcursion, type ExcursionKind } from '@/domain/excursion';
+import type { ID, PlanEvent, Trip } from '@/domain/types';
 import { t } from '@/i18n';
 import type { IconName } from '@/ui';
 
@@ -40,14 +42,27 @@ export function excursionsPath(tripId: ID): string {
   return `/trip/${tripId}/discover/excursions`;
 }
 
-/** Chez soi ou chez des proches : un logement créé sans rappel ni billet. Ni heures ni rappels à l'écran, seulement l'adresse. */
-export function isHomeStay(event: PlanEvent, road = false): boolean {
-  // Road trip : on a demandé l'arrivée et le départ de chaque logement, on les montre donc.
-  return !road && event.type === 'lodging' && event.reminders.length === 0 && !event.ticketId;
+/**
+ * Chez soi ou chez des proches : un logement créé sans rappel ni billet, à une heure posée par l'app (jamais 0 h, qui dit
+ * une réservation importée sans heure d'arrivée). Ni heures ni rappels à l'écran : on n'y fait pas de « check-in ».
+ */
+export function isHomeStay(event: PlanEvent): boolean {
+  return event.type === 'lodging' && event.reminders.length === 0 && !event.ticketId && startTimeKnown(event);
 }
 
-/** Heure d'une carte ; « Heure à préciser » pour une excursion dont le rendez-vous n'est pas encore connu (jamais « 00:00 ») ; « Tout le séjour » chez soi. */
-export function planEventWhen(event: PlanEvent, time: string, road = false): string {
-  if (isHomeStay(event, road)) return t('stay.where.allStay');
-  return isExcursion(event) && !meetingTimeKnown(event) ? t('planning.excursion.detail.timeMissing') : time;
+type TripDates = Pick<Trip, 'startDate' | 'endDate' | 'oneWay'>;
+
+/** Ce logement vaut-il pour tout le voyage ? (Sinon — road trip, nuits partagées entre deux toits — on dit ses jours.) */
+export function coversTrip(event: PlanEvent, trip: TripDates): boolean {
+  if (eventDay(event) > trip.startDate) return false;
+  return !event.endsAt || trip.oneWay === true || zonedDayOf(event.endsAt, event.endTimezone ?? event.startTimezone) >= trip.endDate;
+}
+
+/** Heure d'une carte : « Tout le séjour » (ou ses jours) chez soi, « Heure à préciser » quand on ne sait que le jour (jamais « 00:00 »). */
+export function planEventWhen(event: PlanEvent, time: string, trip: TripDates | undefined): string {
+  if (isHomeStay(event)) {
+    if (!event.endsAt || !trip || coversTrip(event, trip)) return t('stay.where.allStay');
+    return `${formatDayShort(eventDay(event))} → ${formatDayShort(zonedDayOf(event.endsAt, event.endTimezone ?? event.startTimezone))}`;
+  }
+  return startTimeKnown(event) || event.type === 'lodging' ? time : t('planning.timeMissing');
 }

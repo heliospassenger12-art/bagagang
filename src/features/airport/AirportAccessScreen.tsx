@@ -23,6 +23,7 @@ import {
 } from '@/domain/airportAccess';
 import { airportInfoOf, hasAccessInfo } from '@/domain/airportInfo';
 import { formatTime, zonedDayOf } from '@/domain/dates';
+import { startTimeKnown } from '@/domain/eventTime';
 import { appleMapsRouteUrl, googleMapsRouteUrl, isValidLatitude, isValidLongitude, type GeoPoint } from '@/domain/itinerary';
 import { formatMoney } from '@/domain/money';
 import { neutralSearchUrl } from '@/domain/partners';
@@ -100,6 +101,8 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
   const profile = useMyProfile(me.id);
   const currency = trip.baseCurrency;
   const tz = flight.startTimezone;
+  // Un vol dont on ne sait que le jour est rangé à 0 h : « Départ conseillé 21:15 », la veille, ferait n'importe quoi.
+  const timed = startTimeKnown(flight);
   const isPort = flight.type === 'boat';
   const tx = (key: string) => (isPort ? `airport.port.${key}` : `airport.${key}`) as TKey;
 
@@ -234,7 +237,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
     >
       <View style={{ gap: spacing.lg, paddingBottom: spacing.xl }}>
         <Text variant="subhead" tone="secondary">
-          {`${flight.title} · ${formatTime(flight.startsAt, tz)}`}
+          {timed ? `${flight.title} · ${formatTime(flight.startsAt, tz)}` : flight.title}
         </Text>
 
         {/* --- Aéroport et point de départ ------------------------------- */}
@@ -369,12 +372,20 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
             </View>
             <Card padding="md">
               <View style={{ gap: spacing.xs }}>
-                <Text variant="title2" testID="airport-leave">
-                  {t('airport.leaveAt', { time: formatTime(plan.leaveAt, tz) })}
-                </Text>
-                <Text variant="footnote" tone="secondary">
-                  {t(tx('arriveAt'), { time: formatTime(plan.arriveAt, tz), takeoff: formatTime(flight.startsAt, tz) })}
-                </Text>
+                {timed ? (
+                  <>
+                    <Text variant="title2" testID="airport-leave">
+                      {t('airport.leaveAt', { time: formatTime(plan.leaveAt, tz) })}
+                    </Text>
+                    <Text variant="footnote" tone="secondary">
+                      {t(tx('arriveAt'), { time: formatTime(plan.arriveAt, tz), takeoff: formatTime(flight.startsAt, tz) })}
+                    </Text>
+                  </>
+                ) : (
+                  <Text variant="headline" testID="airport-time-missing">
+                    {t(tx('timeMissing'))}
+                  </Text>
+                )}
                 <Text variant="footnote" tone="secondary" testID="airport-road">
                   {t('airport.road', { km: plan.road.km, duration: durationLabel(plan.road.minutes) })}
                 </Text>
@@ -439,14 +450,8 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
                 testID="airport-tolls-calc"
               />
             ) : null}
-            <Button
-              title={t('airport.add')}
-              icon="add-circle-outline"
-              onPress={() => void add()}
-              loading={saving}
-              fullWidth
-              testID="airport-add"
-            />
+            {/* Sans l'heure du vol, celle du départ de chez soi serait inventée. */}
+            {timed ? <Button title={t('airport.add')} icon="add-circle-outline" onPress={() => void add()} loading={saving} fullWidth testID="airport-add" /> : null}
           </View>
         ) : null}
 

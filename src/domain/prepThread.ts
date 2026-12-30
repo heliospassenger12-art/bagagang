@@ -18,18 +18,19 @@
  * - Billets : un billet de TRANSPORT, ou un trajet au programme avec son numéro de réservation. Un vol ou un train
  *   au programme sans billet ni numéro : commencée. Un concert n'y compte pas. « On se débrouille » (dit par la
  *   personne) : il n'y a pas de billet, l'étape est faite ;
- * - Logement : un hébergement avec un dernier jour, ou son bon de réservation. L'adresse aide, mais n'est pas exigée
- *   Aller simple : le dernier jour n'est pas demandé non plus.
- *   (retour d'une testeuse, 25/12 : l'étape restait incomplète après l'import de sa réservation) ;
+ * - Logement : un toit pour TOUTES les nuits du voyage (essai du 30/12 : trois nuits sur neuf la cochaient ; `stayNights.ts`),
+ *   ou, sans fiche, un bon de réservation. L'adresse aide, mais n'est pas exigée (retour d'une testeuse, 25/12). Aller
+ *   simple : un hébergement suffit, son dernier jour n'est pas demandé ;
  * - Envies : ELLE a noté une envie (lieu aimé ou idée écrite). Ses thèmes seuls : commencée. Ni ses « pourquoi
  *   pas », ni les envies des autres ne comptent ;
  * - Programme : au moins une activité placée, hors logement et trajets (pas d'état « commencé »).
  */
 import { canView } from './permissions';
 import { tripHeadcount } from './plannedGuests';
+import { nightsLeft } from './stayNights';
 import { isTransportTicket } from './tickets';
 import type { OwnWay } from './ownWay';
-import type { Checklist, ChecklistItem, ID, PlanEvent, PlanEventType, Ticket, Trip, TripInterests } from './types';
+import type { Checklist, ChecklistItem, ID, ISODate, PlanEvent, PlanEventType, Ticket, Trip, TripInterests } from './types';
 
 export const PREP_STEPS = ['gang', 'tickets', 'lodging', 'wishes', 'program', 'bags'] as const;
 export type PrepStep = (typeof PREP_STEPS)[number];
@@ -41,15 +42,14 @@ export type PrepCounts = Record<PrepStep, number> & {
   byCar?: true;
 };
 
-export type LodgingPart = 'end';
-
 /** Ce qu'il manque aux étapes commencées. Une étape absente n'est pas commencée. */
 export interface PrepMissing {
   /** Lignes pas encore cochées ; 0 : la liste est vide. */
   bags?: { left: number };
   /** Trajet au programme sans billet ni numéro. */
   tickets?: { eventId: ID; title: string };
-  lodging?: { eventId: ID; parts: LodgingPart[] };
+  /** Un hébergement sans dernier jour (`eventId`), sinon des nuits sans toit. */
+  lodging?: { eventId: ID } | { from: ISODate; nights: number };
   wishes?: { themes: number };
 }
 
@@ -72,11 +72,6 @@ export interface PrepInput {
 const TRIP_TYPES: readonly PlanEventType[] = ['flight', 'train', 'bus', 'boat', 'car'];
 const isTrip = (event: PlanEvent) => TRIP_TYPES.includes(event.type);
 
-/** Ce qu'il manque à un hébergement : son dernier jour (sauf aller simple). Ni le point sur la carte (24/12) ni l'adresse (25/12) ne sont exigés. */
-export function lodgingMissing(event: PlanEvent, trip: Pick<Trip, 'oneWay'>): LodgingPart[] {
-  return event.endsAt || trip.oneWay ? [] : ['end'];
-}
-
 /** Ce que la personne voit dans CE voyage, rangé par étape. */
 function gather({ trip, userId, interests, events, tickets, checklists, checklistItems }: PrepInput) {
   const visible = <T extends Parameters<typeof canView>[0] & { tripId: ID }>(rows: readonly T[]) =>
@@ -89,12 +84,16 @@ function gather({ trip, userId, interests, events, tickets, checklists, checklis
   const bagIds = new Set(bags.map((list) => list.id));
   const bagItems = checklistItems.filter((item) => bagIds.has(item.checklistId));
   const linked = new Set(seenTickets.map((ticket) => ticket.planEventId));
+  const stays = seenEvents.filter((event) => event.type === 'lodging');
   return {
     mine: interests.find((row) => row.tripId === trip.id && row.ownerId === userId),
     bags,
     bagItems,
     bagsLeft: bagItems.filter((item) => !item.done).length,
-    stays: seenEvents.filter((event) => event.type === 'lodging'),
+    stays,
+    // Hébergements complets (avec leur dernier jour, sauf aller simple). Ni le point sur la carte (24/12) ni l'adresse (25/12) ne sont exigés.
+    fullStays: stays.filter((event) => event.endsAt || trip.oneWay),
+    nightsLeft: nightsLeft(trip, seenEvents),
     trips: seenEvents.filter(isTrip),
     outings: seenEvents.filter((event) => event.type !== 'lodging' && !isTrip(event)),
     tickets: seenTickets.filter(isTransportTicket),
@@ -114,7 +113,7 @@ export function prepCounts(input: PrepInput): PrepCounts {
     gang: Math.max(tripHeadcount(input.trip), input.people ?? 0),
     bags: seen.bagItems.length > 0 && seen.bagsLeft === 0 ? seen.bags.length : 0,
     tickets: byCar ? 1 : booked,
-    lodging: seen.stays.filter((stay) => lodgingMissing(stay, input.trip).length === 0).length || (seen.stays.length === 0 ? seen.hotelTickets.length : 0),
+    lodging: seen.stays.length === 0 ? seen.hotelTickets.length : seen.nightsLeft.length === 0 ? seen.fullStays.length : 0,
     wishes: seen.mine ? seen.mine.wishes.length + (seen.mine.ideas ?? []).length : 0,
     program: seen.outings.length,
   };
@@ -132,9 +131,9 @@ export function prepMissing(input: PrepInput): PrepMissing {
     const bare = seen.trips.filter((event) => event.type !== 'car' && !seen.hasTicket(event)).sort(mineFirst)[0];
     if (bare) missing.tickets = { eventId: bare.id, title: bare.title };
   }
-  if (counts.lodging === 0) {
-    const best = [...seen.stays].sort((a, b) => mineFirst(a, b) || lodgingMissing(a, input.trip).length - lodgingMissing(b, input.trip).length)[0];
-    if (best) missing.lodging = { eventId: best.id, parts: lodgingMissing(best, input.trip) };
+  if (counts.lodging === 0 && seen.stays.length > 0) {
+    const endless = seen.stays.filter((stay) => !seen.fullStays.includes(stay)).sort(mineFirst)[0];
+    missing.lodging = endless ? { eventId: endless.id } : { from: seen.nightsLeft[0], nights: seen.nightsLeft.length };
   }
   const themes = (seen.mine?.themes.length ?? 0) + (input.eventTastes ?? 0);
   if (counts.wishes === 0 && themes > 0) missing.wishes = { themes };

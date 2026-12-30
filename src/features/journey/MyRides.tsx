@@ -2,17 +2,18 @@ import { router, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
-import { formatDateTime } from '@/domain/dates';
+import { formatDateTime, formatDayShort, zonedDayOf } from '@/domain/dates';
+import { sourceTimes } from '@/domain/journeyPlan';
 import { t } from '@/i18n';
 import { Button, Card, Divider, SwitchRow, Text, useTheme } from '@/ui';
 
 import { journeySharePath, rideTitle, VEHICLE_ICONS } from './journeyDisplay';
 import { useMyRides, useShowRide, type MyRide } from './useMyRides';
 
-/** Le jour et l'heure de départ, à l'heure de la ville. */
+/** Le jour et l'heure de départ, à l'heure de la ville ; le jour seul si le billet n'en dit pas plus. */
 function whenOf({ journey, transport: { source } }: MyRide): string {
-  const [iso, zone] = journey ? [journey.departsAt, journey.from.timezone] : [source!.startsAt, source!.startTimezone];
-  return formatDateTime(iso, zone);
+  if (journey) return formatDateTime(journey.departsAt, journey.from.timezone);
+  return sourceTimes(source!).start ? formatDateTime(source!.startsAt, source!.startTimezone) : formatDayShort(zonedDayOf(source!.startsAt, source!.startTimezone));
 }
 
 export interface MyRidesProps {

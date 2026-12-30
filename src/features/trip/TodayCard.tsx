@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { formatTime } from '@/domain/dates';
+import { startTimeKnown } from '@/domain/eventTime';
 import { todayPlan } from '@/domain/todayPlan';
 import type { PlanEvent } from '@/domain/types';
 import { useNow, useWatching } from '@/features/live/useLiveTransit';
@@ -23,15 +24,16 @@ export function TodayCard({ ctx }: { ctx: TripContext }) {
   const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
   const subgroups = useRows('subgroups', (row) => row.tripId === tripId, [tripId]);
   const plan = useMemo(() => todayPlan(events, me.id, trip, subgroups, time), [events, me.id, trip, subgroups, time]);
-  if (!plan.now && !plan.next) return null;
+  if (!plan.now && !plan.next && !plan.someTime) return null;
 
-  const line = (event: PlanEvent, label: string, when: string, strong: boolean) => (
+  const timeOf = (event: PlanEvent) => (startTimeKnown(event) ? formatTime(event.startsAt, event.startTimezone) : t('planning.timeMissing'));
+  const line = (event: PlanEvent, label: string, when: string, strong: boolean, testID = strong ? 'today-now' : 'today-next') => (
     <PressableScale
       onPress={() => router.push(planEventPath(tripId, event.id))}
       accessibilityRole="button"
       accessibilityLabel={`${label}, ${when} : ${event.title}`}
       style={[styles.row, { gap: spacing.md }]}
-      testID={strong ? 'today-now' : 'today-next'}>
+      testID={testID}>
       <View style={styles.flex}>
         <Text variant="caption" weight="semibold" tone={strong ? 'primary' : 'secondary'}>
           {`${label} · ${when}`}
@@ -44,12 +46,17 @@ export function TodayCard({ ctx }: { ctx: TripContext }) {
     </PressableScale>
   );
 
+  const rule = <View style={[styles.rule, { backgroundColor: colors.border, marginVertical: spacing.sm }]} />;
+  const first = plan.someTime && !plan.now;
+
   return (
     <Card testID="today-card">
       {plan.now?.endsAt ? line(plan.now, t('trip.today.now'), t('trip.today.until', { time: formatTime(plan.now.endsAt, plan.now.endTimezone ?? plan.now.startTimezone) }), true) : null}
-      {plan.now && plan.next ? <View style={[styles.rule, { backgroundColor: colors.border, marginVertical: spacing.sm }]} /> : null}
+      {plan.now && plan.someTime ? rule : null}
+      {plan.someTime ? line(plan.someTime, t('trip.today.first'), timeOf(plan.someTime), !plan.now, 'today-some-time') : null}
+      {(plan.now || plan.someTime) && plan.next ? rule : null}
       {plan.next
-        ? line(plan.next, t(plan.nextIsTomorrow ? 'trip.today.tomorrow' : plan.now ? 'trip.today.next' : 'trip.today.first'), formatTime(plan.next.startsAt, plan.next.startTimezone), !plan.now)
+        ? line(plan.next, t(plan.nextIsTomorrow ? 'trip.today.tomorrow' : plan.now || plan.someTime ? 'trip.today.next' : 'trip.today.first'), timeOf(plan.next), !plan.now && !first)
         : null}
     </Card>
   );

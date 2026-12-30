@@ -30,8 +30,6 @@ export const planning = {
     showPast: 'Afficher les événements passés',
     hidePast: 'Masquer les événements passés',
     nothingUpcoming: 'Aucun événement à venir.',
-    menu: 'Plus d’actions',
-    testNotification: 'Tester une notification',
     ownerLine: 'Événement de {name}',
     reminders: {
       one: '{count} rappel',
@@ -39,7 +37,13 @@ export const planning = {
     },
     linkedTicket: 'Billet lié',
     cardLabel: '{type}, {title}, {when}',
+    /** Étape commencée un jour d'avant (le logement de ce soir) : seule sa fin compte. */
+    until: 'Jusqu’au {when}',
+    untilTime: 'Jusqu’à {time}',
+    lastDay: 'Dernier jour',
   },
+  /** Un billet ou une réservation dont on ne sait que le jour : jamais « 00:00 ». */
+  timeMissing: 'Heure à préciser',
   /** Excursion guidée : rangée comme une activité, avec son rendez-vous et son retour. */
   excursion: {
     label: 'Excursion',
@@ -95,7 +99,6 @@ export const planning = {
     },
     detail: {
       meeting: 'Rendez-vous',
-      timeMissing: 'Heure à préciser',
       placeMissing: 'Lieu à préciser',
       route: 'Itinéraire',
       routeA11y: 'Itinéraire vers le rendez-vous : {place}',
@@ -156,11 +159,6 @@ export const planning = {
     deniedMessage:
       'Les notifications sont refusées pour cette app. Pour les activer : Réglages de l’iPhone → Notifications → BagaGang (ou Expo Go) → Autoriser les notifications.',
     stillDenied: 'Notifications refusées : activez-les dans les Réglages de l’iPhone.',
-    webNote: 'Les rappels sont des notifications : ils ne fonctionnent que sur téléphone, pas dans un navigateur.',
-    testScheduled: 'Notification de test dans 5 secondes. Vous pouvez verrouiller l’écran.',
-    testFailed: 'Impossible de programmer la notification de test.',
-    testTitle: 'BagaGang',
-    testBody: 'Tout fonctionne : vos rappels de voyage arriveront ici.',
   },
   form: {
     createTitle: 'Nouvel événement',
@@ -171,6 +169,7 @@ export const planning = {
     titleRequired: 'Donnez un titre à l’événement.',
     startLabel: 'Début (date et heure)',
     startRequired: 'Choisissez la date et l’heure de début.',
+    timeLabel: 'Heure',
     startPresetHelper: 'Jour repris du programme : réglez l’heure.',
     startZoneLabel: 'Fuseau horaire du lieu de départ',
     endLabel: 'Fin (facultatif)',
@@ -267,8 +266,10 @@ export const planning = {
     deleteTitle: 'Supprimer « {title} » ?',
     deleteMessage: 'L’événement et ses rappels seront supprimés pour tous ceux qui le voient.',
     deleteMessageTicket: 'L’événement et ses rappels seront supprimés. Le billet lié est conservé.',
+    deleteMessageStay: 'Le logement et le document joint seront supprimés.',
     deleted: 'Événement supprimé',
     seeTicket: 'Voir le billet',
+    seeTicketOf: 'Billet : {name}',
     ticketHidden: 'Cet événement vient d’un billet que vous ne pouvez pas voir.',
     sendToChat: 'Envoyer dans le chat',
     gpsSection: 'Sur la carte',
@@ -285,6 +286,18 @@ export const planning = {
     placeEnd: 'Placer l’arrivée',
     previewLabel: 'Aperçu du lieu sur la carte',
     sharedHint: 'Les personnes qui y vont reçoivent aussi ses rappels.',
+  },
+  /** La confirmation d'un logement, sur la fiche du logement. */
+  document: {
+    title: 'Réservation',
+    open: 'Ouvrir la réservation',
+    add: 'Ajouter la réservation',
+    addHint: 'PDF, capture ou photo : elle s’ouvrira depuis le logement.',
+    added: 'Réservation ajoutée',
+    remove: 'Retirer ce document',
+    removeTitle: 'Retirer ce document ?',
+    removeMessage: 'Le logement reste au programme. Le fichier sera supprimé de l’app.',
+    removed: 'Document retiré',
   },
   /** Programmes : « Mon programme », « Tout le groupe », un sous-groupe. */
   program: {

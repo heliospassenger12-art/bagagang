@@ -66,7 +66,6 @@ import {
 import { WIDE_HOUR } from '@/features/common/AgendaBoard';
 import { AGENDA_GUTTER, DayAgenda, type AgendaBlock } from '@/features/common/DayAgenda';
 import { LocalEventsSection } from './LocalEventsSection';
-import { isRoadTrip } from '@/domain/roadTrip';
 import { knownStopPoint } from '@/features/roadtrip/routePoints';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 import { dayLegs, legPoints, plannedPoints, RideLine, rideText, stayBases, useRideSheet, withAnswer } from '@/features/rides';
@@ -161,7 +160,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const plannedTime = (item: PlannedItem) => {
     const event = eventById.get(item.id);
     const time = `${formatTime(item.startsAt, trip.timezone)} – ${formatTime(item.endsAt, trip.timezone)}`;
-    return event ? planEventWhen(event, time, isRoadTrip(trip.destination)) : time;
+    return event ? planEventWhen(event, time, trip) : time;
   };
   // Revenu sur la proposition : la case qu'on voulait remplir n'est plus en attente.
   useEffect(() => clearSlotTarget(), []);

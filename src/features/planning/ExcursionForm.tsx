@@ -4,12 +4,12 @@ import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { addDays, parseISODate, pickerDateToUtc, pickerDateToUtcKeeping, toISODate, utcToPickerDate, zonedDayOf } from '@/domain/dates';
+import { startTimeKnown } from '@/domain/eventTime';
 import {
   BRING_MAX,
   EXCURSION_KINDS,
   EXCURSION_REMINDERS,
   excursionDeparture,
-  meetingTimeKnown,
   PROVIDER_MAX,
   readExcursion,
   splitBring,
@@ -93,7 +93,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
   const [day, setDay] = useState<Date | null>(() =>
     event ? utcToPickerDate(event.startsAt, event.startTimezone) : defaultStart(trip, myProgram, preset?.day),
   );
-  const timeKnown = !!event && (!stored || meetingTimeKnown(event));
+  const timeKnown = !!event && startTimeKnown(event);
   const [meetTime, setMeetTime] = useState<Date | null>(() => (event && timeKnown ? utcToPickerDate(event.startsAt, event.startTimezone) : null));
   const start = useMemo(() => (day ? at(day, meetTime ?? MIDNIGHT) : null), [day, meetTime]);
   const [startError, setStartError] = useState<string>();
@@ -181,6 +181,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
     if (lateStart) setOptionsOpen(true);
     if (!startsAt || backProblem || lateStart) {
       haptics.warning();
+      toast.show(!startsAt ? t('planning.form.startRequired') : (backProblem ?? t('planning.excursion.form.departureInvalid')), { tone: 'danger' });
       return;
     }
     setSaving(true);

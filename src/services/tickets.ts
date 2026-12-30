@@ -6,9 +6,11 @@
  */
 import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
+import { session } from '@/data/session';
 import { utcToZonedParts } from '@/domain/dates';
-import { isExcursion } from '@/domain/excursion';
+import { atMidnight } from '@/domain/eventTime';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
+import { eventsLeavingWith, eventsOfTicket, livesByItself, missingLinks } from '@/domain/ticketLinks';
 import { ticketTypeToPlanType } from '@/domain/tickets';
 import type {
   ID,
@@ -99,13 +101,16 @@ export async function addTicketToPlanning(ticketId: ID, actorId: ID): Promise<Pl
   if (existing) return existing;
   if (!ticket.startsAt) throw new ServiceError('invalid', 'ticket has no date');
   const trip = requireRow('trips', ticket.tripId);
+  const startTimezone = ticket.timezone ?? trip.timezone;
   const event = await createPlanEvent(
     ticket.tripId,
     {
       type: ticketTypeToPlanType(ticket.type),
       title: ticket.title,
       startsAt: ticket.startsAt,
-      startTimezone: ticket.timezone ?? trip.timezone,
+      startTimezone,
+      // On ne sait que le jour : aucun rappel à minuit.
+      ...(atMidnight(ticket.startsAt, startTimezone) ? { reminders: [] } : {}),
       location: ticket.location,
       reference: ticket.reference,
       ticketId: ticket.id,
@@ -118,25 +123,45 @@ export async function addTicketToPlanning(ticketId: ID, actorId: ID): Promise<Pl
 }
 
 /**
- * Relie un billet à un événement DÉJÀ au programme (excursion saisie avant d'avoir le billet, ou importée avec lui).
- * L'événement garde ses heures ; le billet prend son horaire, mais garde son
- * partage (un billet privé ne devient jamais visible parce que l'excursion l'est). Refusé si l'événement a déjà un billet.
+ * Relie un billet à une étape DÉJÀ au programme (excursion saisie avant d'avoir le billet, ou réservation importée avec lui).
+ * L'étape garde ses heures ; le billet prend son horaire, mais garde son partage (un billet privé ne devient jamais visible
+ * parce que l'étape l'est). L'étape a déjà un billet (celui d'un autre voyageur) : elle le garde, et celui-ci garde son heure.
  */
 export async function attachTicketToEvent(ticketId: ID, eventId: ID, actorId: ID): Promise<Ticket> {
   const ticket = requireRow('tickets', ticketId);
   const event = requireRow('planEvents', eventId);
   requireCanManage(ticket, actorId);
   requireCanManage(event, actorId);
-  if (event.ticketId === ticketId) return ticket;
-  if (event.tripId !== ticket.tripId || event.ticketId || ticket.planEventId) throw new ServiceError('invalid', 'ticket');
-  await updatePlanEvent(eventId, { ticketId }, actorId);
+  if (ticket.planEventId === eventId) return ticket;
+  if (event.tripId !== ticket.tripId || ticket.planEventId) throw new ServiceError('invalid', 'ticket');
+  const first = !event.ticketId || event.ticketId === ticketId;
+  if (!event.ticketId) await updatePlanEvent(eventId, { ticketId }, actorId);
   return (
     db.update('tickets', ticketId, {
       planEventId: eventId,
-      startsAt: event.startsAt,
-      timezone: event.startTimezone,
+      ...(first || !ticket.startsAt ? { startsAt: event.startsAt, timezone: event.startTimezone } : {}),
     }) ?? ticket
   );
+}
+
+/**
+ * Réservations importées avant que l'étape et son document soient reliés : on les relie, sans rien demander. Au démarrage,
+ * pour la personne qui tient ce téléphone et seulement pour ce qui est à elle. Ne lève jamais d'erreur.
+ */
+export function relinkMyTickets(): void {
+  const me = session.get().currentUserId;
+  if (!me) return;
+  try {
+    const { tickets, events } = missingLinks(db.list('planEvents'), db.list('tickets'), me);
+    for (const { eventId, ticketId } of events) db.update('planEvents', eventId, { ticketId });
+    for (const { ticketId, eventId } of tickets) {
+      const event = db.get('planEvents', eventId);
+      const dated = db.get('tickets', ticketId)?.startsAt;
+      db.update('tickets', ticketId, { planEventId: eventId, ...(event && !dated ? { startsAt: event.startsAt, timezone: event.startTimezone } : {}) });
+    }
+  } catch (error) {
+    console.warn('[billets] réservations non reliées', error);
+  }
 }
 
 export async function updateTicket(
@@ -172,8 +197,8 @@ export async function updateTicket(
   const event = ticket.planEventId ? db.get('planEvents', ticket.planEventId) : undefined;
   if (event && event.ownerId === actorId && startsAt) {
     const eventPatch: Parameters<typeof updatePlanEvent>[1] = {};
-    // Une excursion reste une excursion, quel que soit le type de son billet.
-    if (next.type !== undefined && next.type !== ticket.type && !isExcursion(event)) eventPatch.type = ticketTypeToPlanType(next.type);
+    // Une excursion reste une excursion et un logement un logement, quel que soit le type de leur billet.
+    if (next.type !== undefined && next.type !== ticket.type && !livesByItself(event)) eventPatch.type = ticketTypeToPlanType(next.type);
     if (next.title !== undefined && next.title !== ticket.title) eventPatch.title = next.title;
     if (next.location !== undefined && next.location !== ticket.location) eventPatch.location = next.location;
     if (next.reference !== undefined && next.reference !== ticket.reference) eventPatch.reference = next.reference;
@@ -182,6 +207,8 @@ export async function updateTicket(
     }
     if (next.startsAt !== undefined && next.startsAt !== ticket.startsAt) {
       eventPatch.startsAt = startsAt;
+      // Heure retirée : plus de rappel à minuit.
+      if (atMidnight(startsAt, next.timezone ?? ticket.timezone ?? trip.timezone)) eventPatch.reminders = [];
       // L'heure de fin (arrivée) saisie dans le planning se décale d'autant : la durée est conservée.
       // Exception : si seul le fuseau a été corrigé (même heure affichée), l'arrivée reste l'instant saisi,
       // tant qu'elle ne se retrouve pas avant le nouveau départ.
@@ -206,9 +233,9 @@ export async function updateTicket(
   else syncJourneysForCurrentUser();
   if (next.file !== undefined) await deleteFile(ticket.file);
 
-  // Plus de date sur le billet : l'événement n'a plus de sens. Une excursion, si : elle a son propre rendez-vous.
+  // Plus de date sur le billet : l'événement n'a plus de sens. Une excursion ou un logement, si : ils ont leurs propres jours.
   if (event && event.ownerId === actorId && !updated.startsAt) {
-    if (isExcursion(event)) {
+    if (livesByItself(event)) {
       await updatePlanEvent(event.id, { ticketId: null }, actorId);
       db.update('tickets', ticketId, { planEventId: null });
     } else await deletePlanEvent(event.id, actorId);
@@ -224,21 +251,18 @@ function sameWallTime(isoA: ISODateTime, tzA: TimeZone, isoB: ISODateTime, tzB: 
 }
 
 /**
- * Passe le billet en privé, partagé au groupe ou à certains. L'événement lié
- * du planning prend le même réglage : un billet redevenu privé ne laisse pas
- * traîner un horaire visible de tous.
+ * Passe le billet en privé, partagé au groupe ou à certains. Ses étapes du programme (l'aller, et le retour s'il tient sur le même
+ * billet) prennent le même réglage : un billet redevenu privé ne laisse pas traîner un horaire visible de tous.
  */
 export async function setTicketShare(ticketId: ID, share: ShareSettings, actorId: ID): Promise<Ticket> {
   const updated = applyShare('tickets', ticketId, share, actorId);
-  const event = updated.planEventId ? db.get('planEvents', updated.planEventId) : undefined;
-  // Une excursion garde son propre partage : elle existait avant son billet.
-  if (event && event.ownerId === actorId && !isExcursion(event)) {
-    await setPlanEventShare(event.id, { visibility: updated.visibility, sharedWith: updated.sharedWith }, actorId);
-  }
+  // Une excursion ou un logement garde son propre partage ; et l'étape de deux voyageurs suit le billet qu'elle ouvre.
+  const events = db.list('planEvents', (event) => event.ticketId === ticketId && event.ownerId === actorId && !livesByItself(event));
+  for (const event of events) await setPlanEventShare(event.id, { visibility: updated.visibility, sharedWith: updated.sharedWith }, actorId);
   return updated;
 }
 
-/** Supprime le billet, son fichier et (par défaut) l'événement du planning qui en venait. */
+/** Supprime le billet, son fichier et (par défaut) les étapes du programme qui en venaient. */
 export async function deleteTicket(
   ticketId: ID,
   actorId: ID,
@@ -246,14 +270,16 @@ export async function deleteTicket(
 ): Promise<void> {
   const ticket = requireRow('tickets', ticketId);
   requireCanManage(ticket, actorId);
+  const others = db.list('tickets', (one) => one.tripId === ticket.tripId && one.id !== ticketId);
+  const events = eventsOfTicket(ticket, db.list('planEvents', (event) => event.tripId === ticket.tripId));
+  const leaving = new Set(options.keepPlanEvent ? [] : eventsLeavingWith(ticket, events, others).map((event) => event.id));
   db.remove('tickets', ticketId);
   await deleteFile(ticket.file);
-  const event = ticket.planEventId ? db.get('planEvents', ticket.planEventId) : undefined;
-  releaseJourneys(ticketId, (options.keepPlanEvent && event?.id) || null, actorId);
-  if (!event) return;
-  if (options.keepPlanEvent || event.ownerId !== actorId) {
-    db.update('planEvents', event.id, { ticketId: null });
-  } else {
-    await deletePlanEvent(event.id, actorId);
+  const kept = events.filter((event) => !leaving.has(event.id));
+  releaseJourneys(ticketId, kept.find((event) => event.id === ticket.planEventId)?.id ?? null, actorId);
+  // L'étape gardée ouvre le billet de l'autre voyageur, s'il y en a un.
+  for (const event of kept) {
+    if (event.ticketId === ticketId) db.update('planEvents', event.id, { ticketId: others.find((one) => one.planEventId === event.id)?.id ?? null });
   }
+  for (const id of leaving) await deletePlanEvent(id, actorId);
 }

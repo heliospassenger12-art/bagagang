@@ -11,6 +11,7 @@ import type { PlanSource } from './journeyPlan';
 import { journeyIn, myJourney } from './onTheWay';
 import { canView } from './permissions';
 import { isAttending } from './subgroups';
+import { ticketsOfEvent } from './ticketLinks';
 import { isTransportTicket, ticketTypeToPlanType } from './tickets';
 import type { ChatMessage, ID, JourneyAttachment, PlanEvent, Subgroup, Ticket, Trip } from './types';
 
@@ -47,9 +48,10 @@ function isAhead(startsAt: string, endsAt: string | null | undefined, now: numbe
   return (end > start ? end + AFTER_MS : start + LONGEST_MS) > now;
 }
 
-/** Un événement du programme, avec le code-barres de MON billet s'il lui est relié. */
-export function sourceOfEvent(event: PlanEvent, ticket: Pick<Ticket, 'barcode' | 'ownerId'> | null | undefined, me: ID): PlanSource {
-  return { ...event, barcode: ticket?.ownerId === me ? (ticket.barcode?.value ?? null) : null };
+/** Un événement du programme, avec le code-barres de MON billet s'il est le sien (un aller-retour sur un billet : le code est celui de l'aller). */
+export function sourceOfEvent(event: PlanEvent, ticket: Pick<Ticket, 'barcode' | 'ownerId' | 'planEventId'> | null | undefined, me: ID): PlanSource {
+  const mine = ticket?.ownerId === me && (!ticket.planEventId || ticket.planEventId === event.id);
+  return { ...event, barcode: mine ? (ticket.barcode?.value ?? null) : null };
 }
 
 /** Un billet daté, sans événement au programme. */
@@ -69,8 +71,9 @@ export function myTransports({ events, tickets, messages, trip, me, subgroups, n
   for (const event of events) {
     if (event.tripId !== trip.id || !VEHICLE_OF_EVENT[event.type] || !isAhead(event.startsAt, event.endsAt, now)) continue;
     if (!canView(event, me, trip) || !isAttending(event, me, trip, subgroups)) continue;
-    const ticket = mine.find(({ id, planEventId }) => id === event.ticketId || planEventId === event.id);
-    if (ticket) told.add(ticket.id);
+    const linked = ticketsOfEvent(event, mine);
+    linked.forEach(({ id }) => told.add(id));
+    const ticket = linked[0];
     found.push({ id: event.id, eventId: event.id, ticketId: ticket?.id ?? null, source: sourceOfEvent(event, ticket, me), shown: myJourney(messages, me, [event.id, event.ticketId]) });
   }
   for (const ticket of mine) {

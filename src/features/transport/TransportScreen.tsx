@@ -251,7 +251,7 @@ export default function TransportScreen() {
             </View>
             <Text variant="footnote" tone="secondary">
               {t('transport.arrival.hint', { title: arrival.title })}
-              {` · ${formatTime(arrival.at, trip.timezone)}`}
+              {arrival.at ? ` · ${formatTime(arrival.at, trip.timezone)}` : ''}
             </Text>
           </View>
           {fromHub.length > 0 ? (

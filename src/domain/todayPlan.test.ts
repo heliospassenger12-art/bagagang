@@ -43,6 +43,15 @@ describe('maintenant et ensuite', () => {
     expect(plan('10:20', [event('cafe', '2027-01-16T10:00:00+01:00', null)])).toEqual([null, null, false]);
   });
 
+  it('dit à part ce qui est prévu aujourd’hui sans heure, et ne le fait pas commencer à minuit', () => {
+    const train = event('train', '2027-01-16T00:00:00+01:00', null, { type: 'train', reminders: [] });
+    const today = todayPlan([train, square], 'lea', trip, [], at('08:00'));
+    expect([today.now, today.someTime?.id, today.next?.id]).toEqual([null, 'train', 'place']);
+    // Avant minuit, il est « demain ».
+    const eve = todayPlan([train], 'lea', trip, [], Date.parse('2027-01-15T20:00:00+01:00'));
+    expect([eve.someTime, eve.next?.id, eve.nextIsTomorrow]).toEqual([null, 'train', true]);
+  });
+
   it('ne montre pas aux autres ce qui est privé ou ce où ils ne vont pas', () => {
     expect(plan('10:20', [{ ...museum, visibility: 'private' }], 'max')).toEqual([null, null, false]);
     expect(plan('10:20', [{ ...museum, attendeeMode: 'people', attendeeIds: ['lea'] }], 'max')).toEqual([null, null, false]);

@@ -726,6 +726,21 @@ describe('billets', () => {
     });
   });
 
+  it('billet dont on ne sait que le jour : aucun rappel à minuit ; l’heure donnée, ils arrivent ; l’heure retirée, ils partent', async () => {
+    const dayOnly = { type: 'train' as const, title: 'Train', startsAt: '2027-05-11T22:00:00.000Z', timezone: 'Europe/Paris' };
+    const ticket = await tickets.createTicket(TRIP, dayOnly, 'me', { addToPlanning: true });
+    const reminders = () => db.get('planEvents', ticket.planEventId)?.reminders ?? [];
+    expect(reminders()).toHaveLength(0);
+    await tickets.updateTicket(ticket.id, { startsAt: '2027-05-12T06:20:00.000Z' }, 'me');
+    expect(db.get('planEvents', ticket.planEventId)?.startsAt).toBe('2027-05-12T06:20:00.000Z');
+    expect(reminders().length).toBeGreaterThan(0);
+    await tickets.updateTicket(ticket.id, { startsAt: dayOnly.startsAt }, 'me');
+    expect(reminders()).toHaveLength(0);
+    // Des rappels choisis à la main restent ceux qu'on a choisis.
+    await planning.updatePlanEvent(ticket.planEventId as ID, { startsAt: '2027-05-12T06:20:00.000Z', reminders: [{ offsetMinutes: 15, label: '' }] }, 'me');
+    expect(reminders().map((reminder) => reminder.offsetMinutes)).toEqual([15]);
+  });
+
   it('un billet sans date ne peut pas aller au planning', async () => {
     const ticket = await tickets.createTicket(TRIP, { type: 'concert', title: 'Concert' }, 'me', { addToPlanning: true });
     expect(ticket.planEventId).toBeNull();

@@ -3,10 +3,13 @@
  * des horaires avec fuseau, découpage « à venir / passés », rappels en cours
  * de saisie). Aucune dépendance à React : tout est testé dans planModel.test.ts.
  */
-import { formatDateTime, formatTime, formatTzOffset, groupByDay, timeZoneLabel, zonedDayOf } from '@/domain/dates';
+import { formatDateTime, formatDayShort, formatTime, formatTzOffset, groupByDay, timeZoneLabel, zonedDayOf } from '@/domain/dates';
+import { atMidnight, endTimeKnown, eventDay, eventEnd, startTimeKnown, type EventSpan } from '@/domain/eventTime';
+import { slotInstant } from '@/domain/places';
 import { formatOffset } from '@/domain/reminders';
 import { parallelBlocks } from '@/domain/subgroups';
 import type { ISODate, ISODateTime, PlanEvent, PlanEventType, TimeZone } from '@/domain/types';
+import { t } from '@/i18n';
 
 /** Ordre des types dans le formulaire. */
 export const PLAN_TYPES: readonly PlanEventType[] = [
@@ -53,19 +56,32 @@ export function dateTimeWithZone(iso: ISODateTime, tz: TimeZone, deviceTz: TimeZ
   return `${formatDateTime(iso, tz)}${zoneSuffix(iso, tz, deviceTz)}`;
 }
 
-type EventTimes = Pick<PlanEvent, 'startsAt' | 'startTimezone' | 'endsAt' | 'endTimezone'>;
+/** Jour, et heure si on la connaît : « ven. 22 janv. · 08:20 », ou « ven. 22 janv. » pour un billet dont on ne sait que le jour. */
+export function dayWithTime(iso: ISODateTime, tz: TimeZone, deviceTz: TimeZone, known = !atMidnight(iso, tz)): string {
+  return known ? dateTimeWithZone(iso, tz, deviceTz) : formatDayShort(zonedDayOf(iso, tz));
+}
 
 /**
  * Horaires d'une carte du planning, toujours à l'heure du lieu :
  * « 07:10 », « 07:10 → 09:15 », « 15:00 → dim. 10 janv. · 11:00 » (fin un autre jour),
  * « 18:05 · New York (UTC−5) → 07:40 · Paris (UTC+1) » (fuseaux différents).
+ * `shownOn` : le jour sous lequel la carte est rangée ; après celui du début (le logement de ce soir), « Jusqu'au … ».
  */
-export function eventTimeRange(event: EventTimes, deviceTz: TimeZone): string {
+export function eventTimeRange(event: EventSpan, deviceTz: TimeZone, shownOn?: ISODate): string {
   const { startsAt, startTimezone, endsAt } = event;
-  if (!endsAt) return timeWithZone(startsAt, startTimezone, deviceTz);
+  const known = startTimeKnown(event);
+  if (!endsAt) return known ? timeWithZone(startsAt, startTimezone, deviceTz) : t('planning.timeMissing');
   const endTimezone = event.endTimezone ?? startTimezone;
-  const sameDay = zonedDayOf(startsAt, startTimezone) === zonedDayOf(endsAt, endTimezone);
-  const end = sameDay ? formatTime(endsAt, endTimezone) : formatDateTime(endsAt, endTimezone);
+  const [startDay, endDay] = [eventDay(event), zonedDayOf(endsAt, endTimezone)];
+  const sameDay = startDay === endDay;
+  const endKnown = endTimeKnown(event);
+  if (!known || (shownOn && shownOn > startDay)) {
+    const lastDay = sameDay || shownOn === endDay;
+    if (!endKnown) return lastDay ? t(sameDay ? 'planning.timeMissing' : 'planning.list.lastDay') : t('planning.list.until', { when: formatDayShort(endDay) });
+    const zone = zoneSuffix(endsAt, endTimezone, deviceTz);
+    return lastDay ? t('planning.list.untilTime', { time: `${formatTime(endsAt, endTimezone)}${zone}` }) : t('planning.list.until', { when: `${formatDateTime(endsAt, endTimezone)}${zone}` });
+  }
+  const end = sameDay ? formatTime(endsAt, endTimezone) : endKnown ? formatDateTime(endsAt, endTimezone) : formatDayShort(endDay);
   if (endTimezone === startTimezone) {
     // Même fuseau au départ et à l'arrivée : on ne l'écrit qu'une fois, à la fin.
     return `${formatTime(startsAt, startTimezone)} → ${end}${zoneSuffix(startsAt, startTimezone, deviceTz)}`;
@@ -95,25 +111,40 @@ export interface Timeline {
   pastCount: number;
 }
 
-/** Un événement est « passé » quand sa fin (ou son début s'il n'a pas de fin) est derrière nous. */
-export function isPastEvent(event: Pick<PlanEvent, 'startsAt' | 'endsAt'>, now: Date): boolean {
-  const ms = Date.parse(event.endsAt ?? event.startsAt);
-  return !Number.isNaN(ms) && ms < now.getTime();
+/** Un événement est « passé » quand sa fin est derrière nous (sans heure connue : le soir de son jour, voir `eventEnd`). */
+export function isPastEvent(event: EventSpan, now: Date): boolean {
+  return eventEnd(event) < now.getTime();
+}
+
+/**
+ * Moment qui range un événement dans la frise. Commencé un jour d'avant et pas fini, il est rangé AUJOURD'HUI, jamais
+ * sous « Hier » : à l'heure où il finit si c'est aujourd'hui, sinon ce soir, après le reste de la journée.
+ */
+function timelineMoment(event: PlanEvent, now: Date): { iso: ISODateTime; tz: TimeZone } {
+  const tz = event.endTimezone ?? event.startTimezone;
+  const today = zonedDayOf(now.toISOString(), tz);
+  if (eventDay(event) >= today) return { iso: event.startsAt, tz: event.startTimezone };
+  const end = event.endsAt ? Date.parse(event.endsAt) : eventEnd(event);
+  return { iso: new Date(Math.min(end, Date.parse(slotInstant(today, 24 * 60 - 1, tz)))).toISOString(), tz };
 }
 
 /** Range les événements par jour (dans le fuseau de chacun) et sépare ceux qui sont passés. */
 export function buildTimeline(events: readonly PlanEvent[], now: Date): Timeline {
   const pastEvents = events.filter((event) => isPastEvent(event, now));
-  const upcomingEvents = events.filter((event) => !isPastEvent(event, now));
-  const group = (list: PlanEvent[]): TimelineDay[] =>
-    groupByDay(
-      list,
+  const upcoming = events.filter((event) => !isPastEvent(event, now)).map((event) => ({ event, ...timelineMoment(event, now) }));
+  return {
+    upcoming: groupByDay(
+      upcoming,
+      ({ iso }) => iso,
+      ({ tz }) => tz,
+    ).map(({ day, items }) => ({ day, events: items.map(({ event }) => event) })),
+    past: groupByDay(
+      pastEvents,
       (event) => event.startsAt,
       (event) => event.startTimezone,
-    ).map(({ day, items }) => ({ day, events: items }));
-  return {
-    upcoming: group(upcomingEvents),
-    past: group(pastEvents).reverse(),
+    )
+      .map(({ day, items }) => ({ day, events: items }))
+      .reverse(),
     pastCount: pastEvents.length,
   };
 }
@@ -121,23 +152,26 @@ export function buildTimeline(events: readonly PlanEvent[], now: Date): Timeline
 /** Lignes de la liste du planning (une seule `FlatList` pour les titres de jour et les cartes). */
 export type TimelineRow =
   | { kind: 'day'; key: string; day: ISODate; past: boolean }
-  | { kind: 'event'; key: string; event: PlanEvent; past: boolean }
+  | { kind: 'event'; key: string; day: ISODate; event: PlanEvent; past: boolean }
   /** Activités qui ont lieu EN MÊME TEMPS (deux programmes) : affichées côte à côte. */
-  | { kind: 'parallel'; key: string; events: PlanEvent[]; past: boolean }
+  | { kind: 'parallel'; key: string; day: ISODate; events: PlanEvent[]; past: boolean }
+  /** « Proposition de séjour », billets, excursions : pendant le voyage, après les journées (avant, en haut de l'écran). */
+  | { kind: 'shortcuts'; key: string }
   | { kind: 'pastToggle'; key: string; count: number; open: boolean };
 
-export function timelineRows(timeline: Timeline, pastOpen: boolean): TimelineRow[] {
+export function timelineRows(timeline: Timeline, pastOpen: boolean, shortcuts = false): TimelineRow[] {
   const rows: TimelineRow[] = [];
   const pushDays = (days: TimelineDay[], past: boolean) => {
     for (const { day, events } of days) {
       rows.push({ kind: 'day', key: `${past ? 'past' : 'next'}-${day}`, day, past });
       for (const block of parallelBlocks(events)) {
-        if (block.length === 1) rows.push({ kind: 'event', key: block[0].id, event: block[0], past });
-        else rows.push({ kind: 'parallel', key: `parallel-${block.map((event) => event.id).join('-')}`, events: block, past });
+        if (block.length === 1) rows.push({ kind: 'event', key: block[0].id, day, event: block[0], past });
+        else rows.push({ kind: 'parallel', key: `parallel-${block.map((event) => event.id).join('-')}`, day, events: block, past });
       }
     }
   };
   pushDays(timeline.upcoming, false);
+  if (shortcuts) rows.push({ kind: 'shortcuts', key: 'shortcuts' });
   if (timeline.pastCount > 0) {
     rows.push({ kind: 'pastToggle', key: 'past-toggle', count: timeline.pastCount, open: pastOpen });
     if (pastOpen) pushDays(timeline.past, true);

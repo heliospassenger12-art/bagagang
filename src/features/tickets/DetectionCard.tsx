@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
-import { formatDateTime, formatDayLong } from '@/domain/dates';
+import { formatDateTime, formatDayLong, zonedDayOf } from '@/domain/dates';
+import { atMidnight } from '@/domain/eventTime';
 import type { TimeZone } from '@/domain/types';
 import { capitalize } from '@/features/planning/planDisplay';
 import { t } from '@/i18n';
@@ -69,7 +70,10 @@ export function DetectionCard({ detection, fileName, timezone, onChangeFile }: D
     add(t('tickets.detected.fields.place'), detection.location);
     add(t('tickets.detected.fields.reference'), detection.reference);
   }
-  if (detection.startsAt) add(t('tickets.detected.fields.date'), formatDateTime(detection.startsAt, timezone));
+  if (detection.startsAt) {
+    const dayOnly = atMidnight(detection.startsAt, timezone);
+    add(t('tickets.detected.fields.date'), dayOnly ? capitalize(formatDayLong(zonedDayOf(detection.startsAt, timezone))) : formatDateTime(detection.startsAt, timezone));
+  }
   if (detection.source === 'boardingPass' || detection.source === 'pkpass') {
     add(t('tickets.detected.fields.passenger'), detection.passengerName);
     add(t('tickets.detected.fields.seat'), detection.seat);

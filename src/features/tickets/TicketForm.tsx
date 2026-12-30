@@ -6,8 +6,9 @@ import { useRow } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import type { BookingDate } from '@/domain/bookingImport';
 import { parseISODate, pickerDateToUtcKeeping, toISODate, utcToPickerDate } from '@/domain/dates';
-import { isExcursion } from '@/domain/excursion';
+import { atMidnight } from '@/domain/eventTime';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
+import { livesByItself } from '@/domain/ticketLinks';
 import type { ISODateTime, PlanEvent, Ticket, TicketType, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
@@ -60,16 +61,16 @@ export interface TicketFormProps {
   onDone?: () => void;
 }
 
-/** Jour (minuit, heure du téléphone) et heure à donner aux deux sélecteurs pour un instant vu depuis un fuseau. */
-function splitInstant(iso: ISODateTime, tz: TimeZone): { day: Date; time: Date } {
+/** Jour (minuit, heure du téléphone) et heure à donner aux deux sélecteurs pour un instant vu depuis un fuseau. Rangé à 0 h : heure inconnue. */
+function splitInstant(iso: ISODateTime, tz: TimeZone): { day: Date; time: Date | null } {
   const time = utcToPickerDate(iso, tz);
-  return { day: new Date(time.getFullYear(), time.getMonth(), time.getDate()), time };
+  return { day: new Date(time.getFullYear(), time.getMonth(), time.getDate()), time: atMidnight(iso, tz) ? null : time };
 }
 
 /**
- * Formulaire d'un billet (création et modification). La date est facultative ;
- * si elle est donnée, l'heure l'est aussi (elle est saisie à l'heure DU LIEU,
- * puis convertie avec le fuseau choisi). Un nouveau billet est PRIVÉ par défaut.
+ * Formulaire d'un billet (création et modification). La date est facultative, et son heure aussi :
+ * elle est saisie à l'heure DU LIEU, puis convertie avec le fuseau choisi ; inconnue, le billet est
+ * rangé à 0 h, sans rappel (« Heure à préciser »). Un nouveau billet est PRIVÉ par défaut.
  */
 export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'transport', forEvent = null, onChangeFile, onSaved, onDone }: TicketFormProps) {
   const { tripId, trip, me, members } = ctx;
@@ -102,9 +103,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
     const at = parseISODate(date);
     setDay(at);
     setTime(clock ? new Date(at.getFullYear(), at.getMonth(), at.getDate(), Number(clock.slice(0, 2)), Number(clock.slice(3)), 0, 0) : null);
-    setTimeError(undefined);
   };
-  const [timeError, setTimeError] = useState<string | undefined>(undefined);
   const [tz, setTz] = useState<TimeZone>(initialTz);
   const [location, setLocation] = useState(ticket?.location ?? (forEvent?.location || detected.location));
   const [reference, setReference] = useState(ticket?.reference ?? (forEvent?.reference || detected.reference));
@@ -114,9 +113,9 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
   const [share, setShare] = useState<ShareSettings>(PRIVATE);
   const [addToPlanning, setAddToPlanning] = useState(true);
   const { saving, setSaving, askFirst } = useUnsavedGuard([title, day, time, location, reference, seat, passengerName, notes]);
-  // Une excursion garde son rendez-vous même si son billet perd sa date.
+  // Une excursion garde son rendez-vous, un logement ses nuits, même si leur billet perd sa date.
   const linkedEvent = useRow('planEvents', ticket?.planEventId);
-  const keepsEvent = !!linkedEvent && isExcursion(linkedEvent);
+  const keepsEvent = !!linkedEvent && livesByItself(linkedEvent);
   // Champs facultatifs rangés ; ouverts d'office s'ils sont déjà remplis (billet lu ou modifié).
   const [optionsOpen, setOptionsOpen] = useState(
     () =>
@@ -124,16 +123,15 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
       [location, reference, seat, passengerName, notes].some((value) => value.trim() !== ''),
   );
 
-  /** Instant UTC du billet : le jour et l'heure saisis, lus dans le fuseau du lieu. */
-  const startsAt: ISODateTime | null =
-    day && time
-      ? pickerDateToUtcKeeping(
-          new Date(day.getFullYear(), day.getMonth(), day.getDate(), time.getHours(), time.getMinutes(), 0, 0),
-          tz,
-          // Date laissée telle quelle : on garde l'instant enregistré (pas de décalage au ré-enregistrement).
-          { iso: ticket?.startsAt, tz: ticket?.timezone },
-        )
-      : null;
+  /** Instant UTC du billet : le jour et l'heure saisis (0 h si on ne la sait pas), lus dans le fuseau du lieu. */
+  const startsAt: ISODateTime | null = day
+    ? pickerDateToUtcKeeping(
+        new Date(day.getFullYear(), day.getMonth(), day.getDate(), time?.getHours() ?? 0, time?.getMinutes() ?? 0, 0, 0),
+        tz,
+        // Date laissée telle quelle : on garde l'instant enregistré (pas de décalage au ré-enregistrement).
+        { iso: ticket?.startsAt, tz: ticket?.timezone },
+      )
+    : null;
 
   const leave = () => {
     if (onDone) onDone();
@@ -143,24 +141,17 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
   const clearDate = () => {
     setDay(null);
     setTime(null);
-    setTimeError(undefined);
   };
 
   const submit = async () => {
     if (saving) return;
-    let valid = true;
-    if (title.trim().length === 0) {
-      setTitleError(t('tickets.form.titleRequired'));
-      valid = false;
-    }
+    const untitled = title.trim().length === 0;
+    if (untitled) setTitleError(t('tickets.form.titleRequired'));
     if (!type) setTypeError(true);
-    // Un billet daté doit avoir une heure : c'est elle qui place l'événement et ses rappels.
-    if (day && !time) {
-      setTimeError(t('tickets.form.timeRequired'));
-      valid = false;
-    }
-    if (!valid || !type) {
+    if (untitled || !type) {
+      // Le champ en cause est parfois plus haut, hors de l'écran : on dit ce qui manque.
       haptics.warning();
+      toast.show(t(type ? 'tickets.form.titleRequired' : 'tickets.form.typeRequired'), { tone: 'danger' });
       return;
     }
     // Sans date, l'événement du planning qui vient de ce billet disparaît : on prévient avant.
@@ -316,12 +307,8 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
                 label={t('tickets.form.timeLabel')}
                 mode="time"
                 value={time}
-                onChange={(next) => {
-                  setTime(next);
-                  setTimeError(undefined);
-                }}
-                placeholder={t('tickets.form.timePlaceholder')}
-                error={timeError}
+                onChange={setTime}
+                placeholder={t('planning.timeMissing')}
                 testID="ticket-form-time"
               />
               <Button

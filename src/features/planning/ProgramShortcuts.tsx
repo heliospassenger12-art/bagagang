@@ -7,9 +7,9 @@ import { Card, Divider, Icon, ListRow, useTheme } from '@/ui';
 import { excursionsPath } from './excursionDisplay';
 
 /**
- * En tête de « Programme » : la « Proposition de séjour » (son seul accès avec l'étape du fil) et l'invitation à
- * importer les billets qui ne sont pas des transports (concert, musée, événement) : ils rejoignent le séjour ; puis les
- * excursions guidées (en trouver une, ou ranger celle qu'on a réservée).
+ * Raccourcis de « Programme » (avant le départ en tête, pendant le voyage après les jours) : la « Proposition de séjour »
+ * (son seul accès avec l'étape du fil), l'invitation à importer les billets qui ne sont pas des transports (concert, musée,
+ * événement), puis les excursions guidées (en trouver une, ou ranger celle qu'on a réservée).
  */
 export function ProgramShortcuts({ tripId, propose }: { tripId: ID; propose: boolean }) {
   const { spacing } = useTheme();

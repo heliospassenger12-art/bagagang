@@ -10,6 +10,7 @@
 import { airportInText, airportNear, foldText, type Airport } from './airportAccess';
 import { lastAirportInText } from './arrival';
 import { utcToZonedParts, zonedWallTimeToUtc, type WallTime } from './dates';
+import { endTimeKnown, startTimeKnown } from './eventTime';
 import { endPointOf, startPointOf, type GeoPoint } from './itinerary';
 import { journeyNumber, kmBetween, readJourney, usualMinutes, VEHICLE_OF_EVENT, type Journey, type JourneyPlace, type JourneyVehicle } from './journey';
 import { parseBCBP } from './tickets';
@@ -34,7 +35,7 @@ export interface PlaceBook {
 
 /** Ce qu'on lit d'un événement du programme ou d'un billet. */
 export type PlanSource = Pick<PlanEvent, 'type' | 'title' | 'startsAt' | 'startTimezone'> &
-  Partial<Pick<PlanEvent, 'endsAt' | 'endTimezone' | 'location' | 'endLocation' | 'reference' | 'latitude' | 'longitude' | 'endLatitude' | 'endLongitude'>> & {
+  Partial<Pick<PlanEvent, 'endsAt' | 'endTimezone' | 'location' | 'endLocation' | 'reference' | 'reminders' | 'latitude' | 'longitude' | 'endLatitude' | 'endLongitude'>> & {
     /** Texte du code-barres du billet. */
     barcode?: string | null;
   };
@@ -234,17 +235,26 @@ const wallTime = (iso: ISODateTime, zone: TimeZone): WallTime => {
   return { year, month, day, hour, minute };
 };
 
+/** Heures vraiment écrites : ni l'une ni l'autre pour un billet dont on ne connaît que le jour. */
+export function sourceTimes(source: PlanSource): { start: boolean; end: boolean } {
+  const event = { ...source, endsAt: source.endsAt ?? null, endTimezone: source.endTimezone ?? null, reminders: source.reminders ?? [] };
+  const start = startTimeKnown(event);
+  return { start, end: start && endTimeKnown(event) };
+}
+
 /** `null` : ce n'est pas un transport. */
 export function draftJourney(source: PlanSource, book: PlaceBook): JourneyDraft | null {
   const vehicle = VEHICLE_OF_EVENT[source.type];
   if (!vehicle) return null;
   const [from, to] = endsOf(vehicle, source, book);
+  // Un billet dont on ne sait que le jour : l'heure du départ se demande, elle ne s'invente pas.
+  const written = sourceTimes(source);
   const draft: JourneyDraft = {
     vehicle,
     from,
     to,
-    departure: wallTime(source.startsAt, source.startTimezone),
-    arrival: source.endsAt ? wallTime(source.endsAt, source.endTimezone ?? source.startTimezone) : null,
+    departure: written.start ? wallTime(source.startsAt, source.startTimezone) : null,
+    arrival: written.end ? wallTime(source.endsAt!, source.endTimezone ?? source.startTimezone) : null,
     number: numberOf(vehicle, source),
   };
   // Une arrivée avant le départ, ou une semaine après (c'est le retour) : on ne la croit pas.

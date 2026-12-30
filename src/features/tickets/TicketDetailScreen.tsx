@@ -1,11 +1,11 @@
-import { useLocalSearchParams } from 'expo-router';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
 import { useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { canManage, canView } from '@/domain/permissions';
 import { ItemUnavailable } from '@/features/planning/ItemUnavailable';
-import { goBackOr, ticketsPath } from '@/features/planning/planDisplay';
+import { goBackOr, planEventPath, ticketsPath } from '@/features/planning/planDisplay';
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 
@@ -24,6 +24,7 @@ function TicketDetail({ ctx }: { ctx: TripContext }) {
   const params = useLocalSearchParams<{ ticketId?: string | string[] }>();
   const ticketId = Array.isArray(params.ticketId) ? params.ticketId[0] : params.ticketId;
   const ticket = useRow('tickets', ticketId);
+  const event = useRow('planEvents', ticket?.planEventId);
   const [editing, setEditing] = useState(false);
 
   // Supprimé, repassé en privé par son propriétaire, ou identité changée : on explique au lieu de planter.
@@ -39,6 +40,9 @@ function TicketDetail({ ctx }: { ctx: TripContext }) {
       />
     );
   }
+
+  // La confirmation d'un logement s'ouvre sur la fiche du logement : une réservation, une seule page.
+  if (event?.type === 'lodging' && canView(event, me.id, trip)) return <Redirect href={planEventPath(tripId, event.id)} />;
 
   if (editing && canManage(ticket, me.id)) {
     return <TicketForm ctx={ctx} ticket={ticket} onDone={() => setEditing(false)} />;

@@ -11,6 +11,7 @@
  * - envoie les avis (« Donner mon avis ») écrits sans réseau ;
  * - version web : termine la connexion quand on arrive par le lien de l'e-mail ;
  * - chiffre les papiers d'identité encore rangés en clair ;
+ * - relie à leur document les réservations importées par une ancienne version ;
  * - version web : demande au navigateur de garder les voyages, dès qu'il y en a un.
  */
 import { router } from 'expo-router';
@@ -20,7 +21,7 @@ import { AppState } from 'react-native';
 import { useDbStore } from '@/data/db';
 import { useStoresHydrated } from '@/data/hydration';
 import { useCurrentUserId, useSession } from '@/data/session';
-import { useSyncStore } from '@/data/syncState';
+import { syncState, useSyncStore } from '@/data/syncState';
 import { t } from '@/i18n';
 import { checkAccountSession, completeLinkSignIn } from '@/services/account';
 import { cancelSimulatedReplies, flushPendingMessages } from '@/services/chat';
@@ -31,6 +32,7 @@ import { addNotificationResponseListener, configureNotifications } from '@/servi
 import { sealStoredPapers } from '@/services/paperVault';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
 import { startSync, stopSync } from '@/services/sync/engine';
+import { relinkMyTickets } from '@/services/tickets';
 import { keepSiteData } from '@/services/webApp';
 import { orientation } from '@/services/orientation';
 
@@ -72,6 +74,22 @@ export function useBackgroundTasks(): void {
   useEffect(() => {
     if (hydrated) void sealStoredPapers().catch(() => 0);
   }, [hydrated]);
+
+  // Réservations d'avant, sans lien avec leur document : une fois par ouverture. Avec un compte, après la première synchro
+  // seulement : un téléphone resté longtemps fermé n'écrit pas par-dessus ce qui a changé sur un autre.
+  useEffect(() => {
+    if (!hydrated) return undefined;
+    if (!syncState.get().accountUserId) {
+      relinkMyTickets();
+      return undefined;
+    }
+    const stop = useSyncStore.subscribe((state, before) => {
+      if (state.lastSyncAt === before.lastSyncAt) return;
+      stop();
+      relinkMyTickets();
+    });
+    return stop;
+  }, [hydrated, currentUserId]);
 
   // Rappels et messages en attente : au démarrage et à chaque changement d'identité.
   useEffect(() => {

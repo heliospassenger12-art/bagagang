@@ -33,8 +33,3 @@ export async function analyseTicketFile(document: PickedDocument): Promise<Ticke
   const fromCode = detectFromImage(barcode, document.fileName, new Date(), read.text);
   return { detection: fromCode.source === 'boardingPass' ? fromCode : { ...fromPdf, barcode }, text: read.text };
 }
-
-/** Comme `analyseTicketFile`, pour qui ne veut que les champs reconnus. */
-export async function analyseTicket(document: PickedDocument): Promise<TicketDetection> {
-  return (await analyseTicketFile(document)).detection;
-}

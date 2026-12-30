@@ -7,6 +7,7 @@ import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { applyBudget } from '@/domain/budget';
 import { formatTime } from '@/domain/dates';
+import { startTimeKnown } from '@/domain/eventTime';
 import { profilesForViewer } from '@/domain/interests';
 import { withProfileThemes } from '@/domain/profile';
 import { DEFAULT_DURATION_BY_KIND, isMealAnchor, localHour, mealMoment, mealSuggestions, nextMealStart } from '@/domain/places';
@@ -45,7 +46,8 @@ export function NextMealCard({ ctx, event }: NextMealCardProps) {
   const tz = event.endTimezone ?? event.startTimezone;
   const moment = mealMoment(localHour(start, tz));
   const time = formatTime(start, tz);
-  const anchored = isMealAnchor(event);
+  // Heure de l'activité inconnue : celle du repas serait inventée.
+  const anchored = isMealAnchor(event) && startTimeKnown(event);
   const latitude = event.latitude ?? null;
   const longitude = event.longitude ?? null;
   // Calcul léger (quelques dizaines de lieux) : refait à chaque affichage, sans mémoïsation manuelle.

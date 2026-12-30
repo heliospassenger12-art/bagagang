@@ -37,6 +37,9 @@ paths:
   veille/lendemain, ou lâché sur une date = ce jour aux mêmes heures ; `moveSpan`, `moves` dans `OrganizeScreen`). Téléphone tourné :
   plusieurs jours côte à côte. L'app est verrouillée en portrait au démarrage (`services/orientation.ts`), cet écran seul libère le paysage.
 
+- **Programme pendant le voyage** (essai du 30/12) : il s'ouvre sur AUJOURD'HUI ; le train de ce matin y reste tant qu'il n'est pas arrivé, le
+  logement de ce soir est sous aujourd'hui (« Jusqu'au … »), et les raccourcis (`ProgramShortcuts`) passent après les jours. Sans heure, une
+  étape n'est passée que le soir de son jour (`eventEnd`) ; à l'agenda, elle est au-dessus de la grille. Décaler le début d'une étape garde sa durée.
 - **Journées par quartier** (28/12, demande de la personne) : `draftProgram` place d'abord les envies les plus demandées, puis `arrangeStay`
   (`src/domain/stayDays.ts`) déplace et échange les visites tant que le séjour y gagne : trajet de la journée du logement au logement (sinon
   centre de l'étape, `stayBases`), météo, journées trop pleines, deux visites du même genre, heure d'un café, d'un glacier, d'un marché.

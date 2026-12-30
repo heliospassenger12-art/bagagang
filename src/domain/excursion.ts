@@ -154,14 +154,6 @@ export const EXCURSION_REMINDERS: readonly { offsetMinutes: number; label: strin
   { offsetMinutes: 60, label: 'Départ pour le rendez-vous' },
 ];
 
-/**
- * Une réservation importée sans heure écrite est rangée à 0 h, sans rappel : la fiche dit alors « heure à préciser »
- * plutôt que d'afficher minuit.
- */
-export function meetingTimeKnown(event: Pick<PlanEvent, 'startsAt' | 'startTimezone' | 'reminders'>): boolean {
-  return event.reminders.length > 0 || slotOf(event.startsAt, event.startTimezone).minutes !== 0;
-}
-
 /** Itinéraire vers une ADRESSE ÉCRITE (rendez-vous pas encore placé sur la carte), dans Plans ou Google Maps. */
 export function addressRouteUrls(address: string): { apple: string; google: string } | null {
   const text = oneLine(address);
