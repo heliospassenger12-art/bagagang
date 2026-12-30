@@ -46,7 +46,7 @@ paths:
   à toucher (`ExpensesEmpty`, `/expense/new?category=`). Le bouton orange s'écarte pendant qu'on descend et revient en
   remontant ou tout en bas ; à sa place, la liste s'efface sous lui (`useFabAside`) : ni montant ni bouton à moitié caché. « Groupe » : visages et « Inviter » sous le titre (`GroupBar`) ;
   vide, trois phrases qui remplissent le champ SANS rien envoyer (`ChatEmpty`). La coupure de réseau simulée est dans
-  Réglages › Démonstration (`OfflineDemoSetting`).
+  Réglages › Démonstration (`WorkshopSettings`, en développement seulement).
 
 - **Une seule vérité** (30/12/2026) : à l'écran, le solde et les virements conseillés (`simplifyDebts`, le moins possible),
   JAMAIS de comptes deux à deux (« Camille me doit 5 €, je dois 8 € à Thomas ») : ils donnent d'autres montants et font

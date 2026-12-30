@@ -10,7 +10,7 @@ import { InstallSheet } from './InstallSheet';
 
 export interface HomeTilesProps {
   hasTrips: boolean;
-  /** L'exemple, seulement avant le premier voyage (ensuite : Réglages). */
+  /** L'exemple, seulement avant le premier voyage. */
   onExample: (() => void) | null;
   loadingExample: boolean;
 }

@@ -30,10 +30,10 @@ export interface ChatTransport {
   send(message: ChatMessage): Promise<void>;
 }
 
-/** Transport local : rien ne quitte le téléphone. Échoue si le mode « hors ligne simulé » est activé. */
+/** Transport local : rien ne quitte le téléphone. Échoue si le mode « hors ligne simulé » est activé (en développement seulement). */
 export const localChatTransport: ChatTransport = {
   async send() {
-    if (session.get().simulateOffline) throw new Error('offline');
+    if (__DEV__ && session.get().simulateOffline) throw new Error('offline');
   },
 };
 
@@ -227,11 +227,12 @@ function later(delayMs: number, action: () => void): void {
 
 /**
  * Fait « vivre » le chat pendant les tests : les faux voyageurs lisent le
- * message, et l'un d'eux répond quelques secondes plus tard. Désactivable
- * dans les réglages. N'existe plus dès qu'un vrai backend est branché.
+ * message, et l'un d'eux répond quelques secondes plus tard. En développement
+ * SEULEMENT, et éteint d'office (Réglages › Démonstration) : dans l'app livrée,
+ * personne ne reçoit de fausse réponse, même si son téléphone a gardé l'ancien réglage.
  */
 function scheduleSimulatedReply(message: ChatMessage): void {
-  if (!session.get().simulateReplies || transport !== localChatTransport) return;
+  if (!__DEV__ || !session.get().simulateReplies || transport !== localChatTransport) return;
   const trip = db.get('trips', message.tripId);
   if (!trip) return;
   // Seuls les faux voyageurs « absents » réagissent : ni l'auteur, ni la personne dont on affiche la vue

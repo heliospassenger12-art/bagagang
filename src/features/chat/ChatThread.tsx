@@ -73,7 +73,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
   const toast = useToast();
   const insets = useSafeInsets();
   const { width: windowWidth } = useWindowDimensions();
-  const offline = useSession((state) => state.simulateOffline);
+  const offline = useSession((state) => __DEV__ && state.simulateOffline);
   // Personnes que l'identité affichée a bloquées : leurs messages sont masqués (sur ce téléphone).
   const blockedIds = useSession((state) => state.blockedByUser[me.id]);
   const blocked = useMemo(() => new Set(blockedIds ?? []), [blockedIds]);

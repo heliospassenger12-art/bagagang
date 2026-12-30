@@ -44,6 +44,7 @@ export const settings = {
     vibrations: 'Petites vibrations',
     vibrationsHint: 'Sur iPhone, sous le doigt.',
   },
+  /** Notre atelier : en développement seulement (`WorkshopSettings`). */
   demo: {
     section: 'Démonstration',
     simulateReplies: 'Réponses simulées dans le chat',
@@ -52,6 +53,8 @@ export const settings = {
     offlineHint: 'Simule une coupure : vos messages attendent, puis partent tout seuls.',
     loadDemo: 'Charger le voyage de démonstration',
     loadDemoHint: 'Un week-end à Rome déjà rempli, avec trois faux voyageurs.',
+    gallery: 'Composants (dev)',
+    galleryHint: 'Galerie de contrôle visuel du design system.',
   },
   data: {
     section: 'Données',
@@ -70,7 +73,5 @@ export const settings = {
     version: 'Version',
     versionUnknown: 'inconnue',
     tagline: 'BagaGang, pour organiser vos voyages à plusieurs.',
-    devGallery: 'Composants (dev)',
-    devGalleryHint: 'Galerie de contrôle visuel du design system.',
   },
 } as const;

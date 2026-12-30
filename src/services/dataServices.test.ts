@@ -609,6 +609,22 @@ describe('chat', () => {
     }
   });
 
+  it('app livrée : ni fausse réponse ni fausse coupure, même si le téléphone a gardé les anciens réglages', async () => {
+    const build = globalThis as unknown as { __DEV__: boolean };
+    jest.useFakeTimers();
+    try {
+      build.__DEV__ = false;
+      session.set({ simulateReplies: true, simulateOffline: true });
+      const message = await chat.sendTextMessage(TRIP, 'me', 'Coucou');
+      jest.advanceTimersByTime(10000);
+      expect(db.list('messages')).toHaveLength(1);
+      expect(db.get('messages', message.id)).toMatchObject({ status: 'sent', readBy: ['me'] });
+    } finally {
+      build.__DEV__ = true;
+      jest.useRealTimers();
+    }
+  });
+
   it('ne fait répondre personne quand l’option est coupée', async () => {
     jest.useFakeTimers();
     try {

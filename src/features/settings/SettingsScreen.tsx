@@ -1,6 +1,5 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { useState } from 'react';
 import { View } from 'react-native';
 
 import { useCurrentUser } from '@/data/hooks';
@@ -12,9 +11,7 @@ import { MyPaypalRow } from '@/features/payments';
 import { AccountRow } from '@/features/account/AccountRow';
 import { DiscoverRadiusSetting } from '@/features/discover/DiscoverRadiusSetting';
 import { CatalogSetting } from '@/features/stay/CatalogSetting';
-import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { createDemoTrip } from '@/services/demo';
 import { confirmHidden } from '@/features/position/confirmHidden';
 import { resetApp } from '@/services/users';
 import { sounds } from '@/services/sounds';
@@ -37,7 +34,7 @@ import {
 } from '@/ui';
 
 import { SecuritySettings } from './SecuritySettings';
-import { OfflineDemoSetting } from './OfflineDemoSetting';
+import { WorkshopSettings } from './WorkshopSettings';
 
 const THEME_OPTIONS: SegmentedOption<ThemePreference>[] = [
   { value: 'system', label: t('settings.theme.system'), icon: 'phone-portrait-outline' },
@@ -45,35 +42,18 @@ const THEME_OPTIONS: SegmentedOption<ThemePreference>[] = [
   { value: 'dark', label: t('settings.theme.dark'), icon: 'moon-outline' },
 ];
 
-/** Réglages : apparence, outils de démonstration, réinitialisation, à propos. */
+/** Réglages : apparence, sons, compte, sécurité, réinitialisation, à propos. */
 export function SettingsScreen() {
   const theme = useTheme();
   const toast = useToast();
   const themePreference = useSession((state) => state.themePreference);
-  const simulateReplies = useSession((state) => state.simulateReplies);
   const soundsOn = useSession((state) => state.sounds !== false);
   const vibrationsOn = useSession((state) => state.vibrations !== false);
   const deviceUserId = useSession((state) => state.deviceUserId);
   const codeToNote = useSyncState((state) => !state.recoveryNoted && Object.keys(state.tripKeys).length > 0);
   const me = useCurrentUser();
-  const [busy, setBusy] = useState(false);
   const { spacing } = theme;
   const version = Constants.expoConfig?.version ?? t('settings.about.versionUnknown');
-
-  const loadDemo = async () => {
-    const ownerId = deviceUserId ?? me?.id;
-    if (!ownerId || busy) return;
-    setBusy(true);
-    try {
-      const trip = await createDemoTrip(ownerId);
-      toast.show(t('home.demoLoaded'), { tone: 'success' });
-      router.push(`/trip/${trip.id}`);
-    } catch (error) {
-      toast.show(errorMessage(error), { tone: 'danger' });
-    } finally {
-      setBusy(false);
-    }
-  };
 
   const reset = async () => {
     const shelved = await hasShelves().catch(() => false);
@@ -160,29 +140,7 @@ export function SettingsScreen() {
       <CatalogSetting />
       <SecuritySettings />
 
-      <SectionHeader title={t('settings.demo.section')} />
-      <Card padding="none">
-        <SwitchRow
-          label={t('settings.demo.simulateReplies')}
-          description={t('settings.demo.simulateRepliesHint')}
-          value={simulateReplies}
-          onValueChange={(value) => session.set({ simulateReplies: value })}
-          icon="chatbubbles-outline"
-          testID="simulate-replies"
-        />
-        <Divider inset={spacing.lg} />
-        <OfflineDemoSetting />
-        <Divider inset={spacing.lg} />
-        <ListRow
-          title={t('settings.demo.loadDemo')}
-          subtitle={t('settings.demo.loadDemoHint')}
-          left={<Icon name="sparkles-outline" tone="primary" />}
-          onPress={() => void loadDemo()}
-          disabled={busy}
-          chevron
-          testID="settings-load-demo"
-        />
-      </Card>
+      {__DEV__ ? <WorkshopSettings ownerId={deviceUserId ?? me?.id ?? null} /> : null}
 
       <SectionHeader title={t('settings.data.section')} />
       <Card padding="none">
@@ -215,15 +173,6 @@ export function SettingsScreen() {
           onPress={() => router.push('/suggestions')}
           chevron
           testID="settings-suggestions-rules"
-        />
-        <Divider inset={spacing.lg} />
-        <ListRow
-          title={t('settings.about.devGallery')}
-          subtitle={t('settings.about.devGalleryHint')}
-          left={<Icon name="color-palette-outline" tone="secondary" />}
-          onPress={() => router.push('/dev/ui')}
-          chevron
-          testID="settings-dev-ui"
         />
       </Card>
     </Screen>
