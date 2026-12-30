@@ -7,6 +7,7 @@ import { CURRENCY_CODES, formatMoney, getCurrency } from '@/domain/money';
 import type { Expense, ExpenseCategory, ISODate } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
+import { leaveUnsaved, useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { OptionSheet } from '@/features/trip/OptionSheet';
 import { PickerField } from '@/features/trip/PickerField';
 import { t, tn } from '@/i18n';
@@ -84,7 +85,7 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
   // Brouillon tel qu'il était à l'ouverture : sert à savoir si des changements attendent d'être enregistrés.
   const [openedDraft] = useState(() => JSON.stringify(draft));
   const [showErrors, setShowErrors] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const { saving, setSaving, askFirst } = useUnsavedGuard([draft]);
   const [currencyOpen, setCurrencyOpen] = useState(false);
   // Date, catégorie, répartition et note sont rangées : ouvertes d'office si la dépense en a de particulières.
   const [optionsOpen, setOptionsOpen] = useState(
@@ -157,7 +158,6 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
         }),
         { tone: 'danger' },
       );
-    } finally {
       setSaving(false);
     }
   };
@@ -166,6 +166,7 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
     if (!expense) return;
     try {
       if (!(await removeExpense(expense, ctx))) return;
+      leaveUnsaved();
       haptics.success();
       toast.show(t('expenses.form.deleted'));
       leave();
@@ -224,7 +225,7 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
   return (
     <Screen
       padded={false}
-      header={<ScreenHeader title={t(expense ? 'expenses.form.editTitle' : 'expenses.form.newTitle')} back={leave} />}
+      header={<ScreenHeader title={t(expense ? 'expenses.form.editTitle' : 'expenses.form.newTitle')} back={() => void askFirst(leave)} />}
       footer={
         <Button
           title={t(expense ? 'expenses.form.save' : 'expenses.form.create')}
