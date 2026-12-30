@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
+import { atPlace } from '@/data/destinations';
 import { webSearchUrl } from '@/data/transport/build';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { hasPet } from '@/domain/companions';
 import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl } from '@/domain/itinerary';
+import { shortPlaceName } from '@/domain/placeNames';
 import { dailyGroupsFor, type DailyGroup } from '@/domain/places';
 import { dailyPlaces, type DailyPlace } from '@/domain/tripCatalog';
 import { kindLabel } from '@/features/discover/discoverDisplay';
@@ -68,7 +70,7 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
     if (!focus || !(await openEventLink(webSearchUrl(onCallSearchQuery(focus.name))))) fail();
   };
 
-  const subtitle = focus ? (focus.spot?.lodging ? t('stay.daily.aroundLodging') : t('stay.daily.aroundCenter', { place: focus.name })) : undefined;
+  const subtitle = focus ? (focus.spot?.lodging ? t('stay.daily.aroundLodging') : t('stay.daily.aroundCenter', { place: shortPlaceName(focus.name) })) : undefined;
   const info = (
     <InfoButton title={t('stay.daily.infoTitle')} lines={[t('stay.daily.info1'), t('stay.daily.info2'), t('stay.daily.info3')]} testID="daily-info" />
   );
@@ -175,7 +177,7 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
                         label={t('stay.daily.onCall')}
                         icon="search-outline"
                         onPress={() => void onCall()}
-                        accessibilityLabel={t('stay.daily.onCallA11y', { place: focus.name })}
+                        accessibilityLabel={t('stay.daily.onCallA11y', { at: atPlace(focus.name) })}
                         testID="daily-on-call"
                       />
                       <Text variant="caption" tone="tertiary" style={styles.flex}>

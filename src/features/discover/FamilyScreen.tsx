@@ -51,7 +51,7 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
   const [filters, setFilters] = useState(false);
   const explorer = useExplorer(ctx, { around, allPrices });
   const { anchor, anchors, reachKm, placesOf, peopleWithThemes, stayCatalog, candidates, noDog } = explorer;
-  const { resort, stay, radiusKm, placeName, profiles } = explorer.data;
+  const { resort, stay, radiusKm, placeName, at, profiles } = explorer.data;
 
   const all = placesOf(family);
   const brands = brandsOf(all.map((entry) => entry.place));
@@ -135,7 +135,7 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
 
   if (family === 'events')
     return (
-      <PicturePage title={placeName && placeName.length <= 22 ? t('discover.explore.eventsAt', { city: placeName }) : familyLabel('events')} colors={familyColors.events} testID="family-screen">
+      <PicturePage title={at && at.length <= 24 ? t('discover.explore.eventsAt', { at }) : familyLabel('events')} colors={familyColors.events} testID="family-screen">
         <SlotTargetBanner tripId={tripId} userId={me.id} />
         <EventsList ctx={ctx} explorer={explorer} />
       </PicturePage>

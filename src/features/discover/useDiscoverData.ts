@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 
 import { catalogCityFor, catalogPlacesOf } from '@/data/catalog';
+import { atPlace, placeLabel } from '@/data/destinations';
 import { SEASONAL_EVENTS } from '@/data/catalog/seasonalEvents';
 import { skiResortFor } from '@/data/ski';
 import { useRows } from '@/data/db';
@@ -67,9 +68,10 @@ export function useDiscoverData(ctx: TripContext) {
     // Road trip : les jours de l'étape regardée quand ils sont connus, sinon tout le voyage.
     const stay = stayAt(trip.destination, trip.startDate, trip.endDate, focus);
     const seasonal = splitByStay(SEASONAL_EVENTS, city?.key, stay, todayISO(new Date(), trip.timezone));
-    // Nom du lieu pour les recherches web « sur le moment » : la ville connue, sinon l'étape telle qu'écrite.
-    const placeName = city?.name ?? focus;
-    return { city, places, profiles, agreement, myRow, steps, center, radiusKm, rows, seasonal, stay, placeName, resort, centerKnown: known !== null || !!around, reachKm };
+    // Le nom à dire et à chercher sur le web (« Faro », même si ses lieux sont rangés sous l'Algarve), et sa phrase (« en Corse »).
+    const placeName = placeLabel(focus, city?.name);
+    const at = placeName ? atPlace(placeName === city?.name ? placeName : focus) : '';
+    return { city, places, profiles, agreement, myRow, steps, center, radiusKm, rows, seasonal, stay, placeName, at, resort, centerKnown: known !== null || !!around, reachKm };
   }, [storedRows, profile, events, trip, tripId, me.id, radiusKm, focus, around]);
 }
 

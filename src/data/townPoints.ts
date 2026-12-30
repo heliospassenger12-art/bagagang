@@ -1,11 +1,11 @@
 /**
- * Point des villes connues de l'app qui ne sont pas dans son catalogue de lieux (Toulon, Ajaccio, Montréal…).
+ * Point des villes connues de l'app qui ne sont pas dans son catalogue de lieux (Toulon, Ajaccio, Montréal…), des régions et des pays
+ * (`zones.ts`), et des villes déjà lues.
  * Relevé du 26 décembre 2026 sur Open-Meteo (base GeoNames, CC BY 4.0) : latitude et longitude du centre, à 1 km près.
  */
 import type { GeoPoint } from '@/domain/itinerary';
 
 import { knownDestination } from './destinations';
-import { townInBook } from './townBook';
 
 const POINTS: Readonly<Record<string, readonly [latitude: number, longitude: number]>> = {
   toulon: [43.12, 5.93],
@@ -47,6 +47,10 @@ const POINTS: Readonly<Record<string, readonly [latitude: number, longitude: num
 };
 
 export function townPoint(name: string): GeoPoint | null {
-  const point = POINTS[knownDestination(name)?.key ?? ''];
-  return point ? { latitude: point[0], longitude: point[1] } : (townInBook(name)?.point ?? null);
+  const place = knownDestination(name);
+  if (!place) return null;
+  // Une ville lue ou une région porte son point.
+  if ('point' in place) return (place as { point: GeoPoint }).point;
+  const point = POINTS[place.key];
+  return point ? { latitude: point[0], longitude: point[1] } : null;
 }

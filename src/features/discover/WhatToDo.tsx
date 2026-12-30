@@ -19,7 +19,7 @@ export function WhatToDo({ ctx }: { ctx: TripContext }) {
   const data = useDiscoverData(ctx);
   const families = useFamilies(ctx, data);
   if (families.length < 2) return null;
-  const title = data.placeName && data.placeName.length <= 24 ? t('discover.shelves.question', { city: data.placeName }) : t('discover.shelves.questionHere');
+  const title = data.at && data.at.length <= 26 ? t('discover.shelves.question', { at: data.at }) : t('discover.shelves.questionHere');
   return (
     <View style={{ gap: spacing.sm, paddingTop: spacing.lg }} testID="trip-what-to-do">
       <Text variant="title2" accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit style={{ paddingHorizontal: spacing.lg }}>

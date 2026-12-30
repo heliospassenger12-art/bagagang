@@ -186,6 +186,8 @@ export interface TransportCity {
   options: TransportOption[];
   /** Vrai pour une ville hors catalogue : options génériques (recherche de l'opérateur local). */
   generic?: boolean;
+  /** Ce qu'écrit la destination (« Lagos, Portugal ») : sert à retrouver la bonne ville, jamais à la nommer. */
+  place?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -300,10 +302,10 @@ export function cityNearPoint(point: TransportPoint, cities: readonly TransportC
   return best?.city ?? null;
 }
 
-/** Nom de la ville saisi dans la destination : « Rome, Italie » → « Rome ». */
+/** Nom de la ville saisi dans la destination : « Rome, Italie » → « Rome ». Un tiret ne sépare deux villes qu'entre des espaces : « Saint-Malo ». */
 export function destinationCityName(destination: string): string {
   // Road trip (« Lisbonne → Porto ») : la première étape.
-  const first = mainDestination(destination).split(/[,(/–—-]/)[0] ?? '';
+  const first = mainDestination(destination).split(/[,(/–—]|\s-\s/)[0] ?? '';
   return first.replace(/\s+/g, ' ').trim();
 }
 
@@ -317,13 +319,15 @@ type VisitedEvent = Pick<
  * des étapes (dans l'ordre des heures), reconnues par leur nom ou leur point GPS. Une destination
  * hors catalogue donne une ville « générique » (options de recherche de l'opérateur local).
  *
- * `events` : UNIQUEMENT les événements que l'identité affichée a le droit de voir.
+ * `events` : UNIQUEMENT les événements que l'identité affichée a le droit de voir. `isThat` : cette ville du guide est-elle bien celle de
+ * la destination (« Paris (Texas) » n'est pas Paris) ?
  */
 export function tripTransportCities(
   destination: string,
   events: readonly VisitedEvent[],
   cities: readonly TransportCity[],
-  makeGeneric: (name: string) => TransportCity,
+  makeGeneric: (name: string, place: string) => TransportCity,
+  isThat: (place: string, city: TransportCity) => boolean = () => true,
 ): TransportCity[] {
   const found: TransportCity[] = [];
   const add = (city: TransportCity | null) => {
@@ -333,10 +337,10 @@ export function tripTransportCities(
   const stops = parseRoute(destination).map((stop) => stop.name);
   for (const text of stops.length > 0 ? stops : [destination]) {
     const fromDestination = cityFromText(text, cities);
-    if (fromDestination) add(fromDestination);
+    if (fromDestination && isThat(text, fromDestination)) add(fromDestination);
     else {
       const name = destinationCityName(text);
-      if (name !== '') add(makeGeneric(name));
+      if (name !== '') add({ ...makeGeneric(name, text), place: text });
     }
   }
   const sorted = [...events].sort((a, b) => a.startsAt.localeCompare(b.startsAt));

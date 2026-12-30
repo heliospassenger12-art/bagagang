@@ -2,8 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { areaFor } from '@/data/aroundAreas';
 import { catalogCityFor } from '@/data/catalog';
+import { knownDestination } from '@/data/destinations';
 import { INSPIRATION } from '@/data/inspirationThemes';
 import { skiResortFor } from '@/data/ski';
+import { useTownBook } from '@/data/townBook';
 import { townPoint } from '@/data/townPoints';
 import { normalizeDestination } from '@/domain/destinations';
 import type { GeoPoint } from '@/domain/itinerary';
@@ -13,12 +15,7 @@ import { findPlace } from '@/services/weather';
 
 let ideaPoints: Map<string, GeoPoint> | null = null;
 
-/** Point d'une étape que l'app connaît déjà (ville du catalogue, idée de « Où partir ? », station de ski, pays ou région), sans réseau. */
-export function knownStopPoint(name: string): GeoPoint | null {
-  const city = catalogCityFor(name);
-  if (city) return city.center;
-  const town = townPoint(name);
-  if (town) return town;
+function ideaPoint(name: string): GeoPoint | undefined {
   if (!ideaPoints) {
     ideaPoints = new Map();
     for (const theme of INSPIRATION) {
@@ -27,13 +24,24 @@ export function knownStopPoint(name: string): GeoPoint | null {
       }
     }
   }
-  const idea = ideaPoints.get(normalizeDestination(name));
-  if (idea) return idea;
+  return ideaPoints.get(normalizeDestination(name));
+}
+
+/**
+ * Point d'une étape que l'app connaît déjà, sans réseau : le SIEN d'abord (région, pays, ville déjà lue), puis celui de la ville du
+ * catalogue qu'elle cite, d'une idée de « Où partir ? », d'une station de ski, enfin de la zone des tops.
+ */
+export function knownStopPoint(name: string): GeoPoint | null {
+  const own = townPoint(name) ?? catalogCityFor(name)?.center ?? ideaPoint(name);
+  if (own) return own;
   const resort = skiResortFor(name);
   if (resort) return { latitude: resort.latitude, longitude: resort.longitude };
   // Un pays ou une région (« Laponie », « Islande ») : sa ville la plus connue.
   return areaFor(name)?.center ?? null;
 }
+
+/** L'app sait déjà de quel endroit il s'agit. Sinon ce n'est qu'une ville citée dans un texte : nos villes ont peut-être la bonne. */
+const isSure = (name: string): boolean => knownDestination(name) !== null || ideaPoint(name) !== undefined;
 
 export type StopPoint = GeoPoint | null | 'searching';
 
@@ -44,14 +52,16 @@ export type StopPoint = GeoPoint | null | 'searching';
 export function useRoutePoints(names: readonly string[]): StopPoint[] {
   const key = names.join('\n');
   const [found, setFound] = useState<Record<string, GeoPoint | null>>({});
+  // Une ville lue ailleurs dans l'app donne aussitôt son point ici.
+  const book = useTownBook((state) => state.byName);
 
   useEffect(() => {
     let alive = true;
     for (const name of key === '' ? [] : key.split('\n')) {
-      if (knownStopPoint(name)) continue;
+      if (isSure(name)) continue;
       // Nos villes d'abord (rien ne part) ; Open-Meteo seulement pour un nom que nous n'avons pas.
       void findTown(name)
-        .then((town) => town?.point ?? findPlace(name))
+        .then((town) => town?.point ?? knownStopPoint(name) ?? findPlace(name))
         .then((point) => {
           if (alive) setFound((current) => (name in current ? current : { ...current, [name]: point }));
         });
@@ -63,7 +73,8 @@ export function useRoutePoints(names: readonly string[]): StopPoint[] {
 
   return useMemo(
     () => (key === '' ? [] : key.split('\n')).map((name) => knownStopPoint(name) ?? (name in found ? (found[name] ?? null) : 'searching')),
-    [key, found],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [key, found, book],
   );
 }
 
@@ -71,8 +82,8 @@ export function useRoutePoints(names: readonly string[]): StopPoint[] {
  * Centre de chaque ville de « Transports ». Une ville hors catalogue (`generic`) n'a pas de point dans les données : il est retrouvé
  * par son nom, comme une étape. `null` : pas encore trouvé, ou introuvable.
  */
-export function useTransportCenters(cities: readonly Pick<TransportCity, 'name' | 'center' | 'generic'>[]): (GeoPoint | null)[] {
-  const points = useRoutePoints(cities.map((city) => city.name));
+export function useTransportCenters(cities: readonly Pick<TransportCity, 'name' | 'place' | 'center' | 'generic'>[]): (GeoPoint | null)[] {
+  const points = useRoutePoints(cities.map((city) => city.place ?? city.name));
   return cities.map((city, index) => {
     const point = city.generic ? points[index] : city.center;
     return point === 'searching' ? null : (point ?? null);

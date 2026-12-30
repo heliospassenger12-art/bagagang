@@ -37,7 +37,7 @@ const FIRST = 12;
  * le téléphone (elles se relisent sans réseau). Numéro, terminus et couleur seulement : ni horaires
  * ni prix. Seul le centre de la ville part.
  */
-export function TransitLinesCard({ center, city }: { /** `null` : ville pas encore trouvée, ou introuvable. */ center: GeoPoint | null; city: string }) {
+export function TransitLinesCard({ center, at }: { /** `null` : ville pas encore trouvée, ou introuvable. */ center: GeoPoint | null; /** « à Lyon », « en Corse ». */ at: string }) {
   const { colors, spacing } = useTheme();
   const toast = useToast();
   const offline = useIsOffline();
@@ -76,7 +76,7 @@ export function TransitLinesCard({ center, city }: { /** `null` : ville pas enco
         {!entry ? (
           <>
             <Text variant="callout" tone="secondary">
-              {t('transport.lines.hint', { city })}
+              {t('transport.lines.hint')}
             </Text>
             <Button
               title={t('transport.lines.download')}
@@ -90,7 +90,7 @@ export function TransitLinesCard({ center, city }: { /** `null` : ville pas enco
           </>
         ) : known.length === 0 ? (
           <Text variant="callout" tone="secondary" testID="transit-lines-none">
-            {t('transport.lines.none', { city })}
+            {t('transport.lines.none', { at })}
           </Text>
         ) : (
           <>

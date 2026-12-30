@@ -3,7 +3,8 @@
  * réseau ne publie pas ses positions, ou l'app ne sait pas encore les lire. Liste et plans fabriqués depuis
  * OpenStreetMap par `docs/transports/direct/osm.py`.
  */
-import { knownDestination } from '@/data/destinations';
+import { knownPlace } from '@/data/destinations';
+import { townInBook } from '@/data/townBook';
 import { destinationCityPart, normalizeDestination } from '@/domain/destinations';
 import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
 
@@ -24,7 +25,7 @@ export const planNetworkById = (id: string): PlanNetwork | null => PLAN_NETWORKS
 
 /** Le plan d'une ville écrite à la main (« Lyon, France », « Grenoble »), sinon `null`. */
 export function planNetworkOfCity(name: string): PlanNetwork | null {
-  const key = knownDestination(name)?.key;
+  const key = knownPlace(name)?.key;
   const known = key && PLAN_NETWORKS.find((network) => network.cityKey === key);
   if (known) return known;
   // « Cagliari » mène à la Sardaigne dans la liste des destinations : son nom suffit.
@@ -38,4 +39,9 @@ export const cityNetworkOf = (name: string): LiveNetwork | PlanNetwork | null =>
 /** Un endroit cherché sur le globe : la ville dont il est au cœur (son nom ne suffit pas, il y a deux Valence). */
 export const cityNetworkAt = (point: GeoPoint, km = 5): LiveNetwork | PlanNetwork | null =>
   [...LIVE_NETWORKS, ...PLAN_NETWORKS].find((network) => haversineMeters(network.center, point) <= km * 1000) ?? null;
+/** Le réseau d'une destination ou d'une étape : celui de son point quand la ville est déjà lue (il y a deux Valence), sinon celui de son nom. */
+export function cityNetworkFor(place: string): LiveNetwork | PlanNetwork | null {
+  const town = knownPlace(place) ? null : townInBook(place);
+  return town ? cityNetworkAt(town.point) : cityNetworkOf(place);
+}
 export const isLive = (network: LiveNetwork | PlanNetwork): network is LiveNetwork => 'vehicles' in network;

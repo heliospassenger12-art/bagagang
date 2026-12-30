@@ -17,11 +17,11 @@ export const transport = {
   indicative: 'Prix relevés fin 2026 : à vérifier sur le site officiel.',
   lines: {
     title: 'Plans des lignes',
-    hint: 'Métro, tram, bus, bateau… Gardez les lignes de {city} et leurs arrêts sur ce téléphone, même sans réseau.',
+    hint: 'Métro, tram, bus, bateau… Gardez les lignes et leurs arrêts sur ce téléphone, même sans réseau.',
     download: 'Télécharger',
     refresh: 'Mettre à jour',
     kept: 'Sur ce téléphone · {date}',
-    none: 'OpenStreetMap ne connaît aucune ligne à {city}.',
+    none: 'OpenStreetMap ne connaît aucune ligne {at}.',
     busMissing: 'Les bus n’ont pas pu être lus. Touchez « Mettre à jour » plus tard.',
     stops: { one: '{count} arrêt', other: '{count} arrêts' },
     noStops: 'Arrêts non renseignés dans OpenStreetMap.',
@@ -95,7 +95,7 @@ export const transport = {
   },
 
   arrival: {
-    fromCity: 'En arrivant à {city}',
+    fromCity: 'En arrivant {at}',
     hint: '{title}',
     alsoApps: 'Aussi : taxis, VTC, location',
   },

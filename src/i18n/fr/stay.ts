@@ -100,7 +100,7 @@ export const stay = {
   daily: {
     title: 'Sur place',
     aroundLodging: 'Autour de votre logement',
-    aroundCenter: 'Autour du centre de {place}',
+    aroundCenter: 'Autour du centre : {place}',
     mapA11y: 'Carte des commerces autour de vous',
     home: 'Votre logement',
     waiting: 'En cours de téléchargement…',
@@ -129,7 +129,7 @@ export const stay = {
     birdCenter: 'Distances à vol d’oiseau depuis le centre. Placez votre logement dans le programme pour partir de chez vous.',
     onCall: 'Pharmacie de garde',
     onCallHint: 'L’app ne connaît pas les gardes : une recherche web.',
-    onCallA11y: 'Chercher sur le web la pharmacie de garde à {place}',
+    onCallA11y: 'Chercher sur le web la pharmacie de garde {at}',
     cannotOpen: 'Impossible d’ouvrir.',
     empty: 'Pas encore de commerces',
     emptyHint: 'Le téléchargement se fait dès que le réseau est là.',
@@ -139,7 +139,7 @@ export const stay = {
     info3: 'Seul le quartier de votre logement (arrondi à 1 km environ) est envoyé pour la recherche.',
   },
   matches: {
-    question: 'Quel match à {city} ?',
+    question: 'Quel match {at} ?',
     questionHere: 'Quel match ?',
     during: 'Pendant votre séjour',
     unsure: 'Vers le {day}',

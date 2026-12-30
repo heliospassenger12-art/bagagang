@@ -2,10 +2,11 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { AppState } from 'react-native';
 
 import { useRows } from '@/data/db';
+import { isThatCity } from '@/data/destinations';
 import type { TripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { skiResortFor } from '@/data/ski';
-import { genericTransportCity, TRANSPORT_CITIES } from '@/data/transport';
+import { stopTransportCity, TRANSPORT_CITIES } from '@/data/transport';
 import { todayISO, tripStatus } from '@/domain/dates';
 import type { GeoPoint } from '@/domain/itinerary';
 import { canView } from '@/domain/permissions';
@@ -145,7 +146,7 @@ export function useStayCatalog(ctx: TripContext, options: { auto?: boolean } = {
   // Les plans des réseaux (métro, tram, bus, bateau…) font partie du catalogue : ils partent une fois
   // les lieux arrivés, pour ne pas charger deux fois le serveur. Seul le centre de la VILLE est envoyé.
   const transitCities = useMemo(
-    () => (wantsTransportIdeas(trip) ? tripTransportCities(trip.destination, events.filter((event) => canView(event, me.id, trip)), TRANSPORT_CITIES, genericTransportCity) : []),
+    () => (wantsTransportIdeas(trip) ? tripTransportCities(trip.destination, events.filter((event) => canView(event, me.id, trip)), TRANSPORT_CITIES, stopTransportCity, isThatCity) : []),
     [trip, events, me.id],
   );
   const transitCenters = useTransportCenters(transitCities).filter((center) => center !== null);

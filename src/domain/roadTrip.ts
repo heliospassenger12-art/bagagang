@@ -9,12 +9,13 @@
  */
 import { addDays, diffDays, isValidISODate } from './dates';
 import { haversineMeters, type GeoPoint } from './itinerary';
+import { shortPlaceName } from './placeNames';
 import type { ISODate } from './types';
 
 export const ROUTE_ARROW = '→';
 /** Au-delà, la liste devient illisible sur un téléphone (et Plans n'accepte pas plus d'arrêts). */
 export const MAX_ROUTE_STOPS = 8;
-export const MAX_STOP_NAME = 40;
+export const MAX_STOP_NAME = 60;
 export const MAX_STOP_NIGHTS = 30;
 
 export interface RouteStop {
@@ -26,14 +27,19 @@ export interface RouteStop {
 const ARROWS = /→|->/;
 const NIGHTS = /^(.*?)\s*\(\s*(\d{1,2})\s*nuits?\s*\)\s*$/i;
 
-/** Nom d'étape propre : sans flèche ni parenthèses (réservées à l'écriture des étapes), espaces simples. */
+/**
+ * Nom d'étape propre : sans flèche ni nombre de nuits, espaces simples. Ce qui précise la ville reste : « Sagres (Faro) » n'est pas celle
+ * du Brésil. Une parenthèse toute seule s'en va.
+ */
 export function cleanStopName(text: string): string {
-  return text
-    .replace(/->|[→()]/g, ' ')
+  const name = text
+    .replace(/->|→|\(\s*\d{1,2}\s*nuits?\s*\)/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, MAX_STOP_NAME)
     .trim();
+  if (/^[^()]*(?:\([^()]+\)[^()]*)*$/.test(name)) return name;
+  return name.replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function readStop(part: string): RouteStop | null {
@@ -72,10 +78,24 @@ export function formatRoute(stops: readonly RouteStop[]): string {
     .join(` ${ROUTE_ARROW} `);
 }
 
-/** « Lisbonne → Porto → Braga » : les étapes sans les nuits. Une destination simple revient telle quelle. */
+/** « Lisbonne → Sagres → Faro » : le nom court des étapes, sans les nuits. Une destination simple revient telle quelle. */
 export function routeLabel(destination: string): string {
   const stops = parseRoute(destination);
-  return stops.length > 0 ? stops.map((stop) => stop.name).join(` ${ROUTE_ARROW} `) : destination;
+  return stops.length > 0 ? stops.map((stop) => shortPlaceName(stop.name)).join(` ${ROUTE_ARROW} `) : destination;
+}
+
+/**
+ * La même chose dans une petite place (cachet, timbre, titre) : toutes les étapes si elles tiennent, sinon la première et la dernière, sinon
+ * la première. Jamais un nom coupé au milieu, sauf un nom seul plus long que la place : il s'arrête à un mot.
+ */
+export function routeSummary(destination: string, max: number): string {
+  const names = (isRoadTrip(destination) ? parseRoute(destination).map((stop) => stop.name) : [destination]).map(shortPlaceName);
+  const [first = ''] = names;
+  const ends = names.length > 2 ? [[first, names[names.length - 1] ?? '']] : [];
+  const fits = [names, ...ends, [first]].map((list) => list.join(` ${ROUTE_ARROW} `)).find((text) => text.length <= max);
+  if (fits !== undefined) return fits;
+  const cut = first.slice(0, max + 1).replace(/[\s-][^\s-]*$/, '');
+  return cut.length <= max && cut !== '' ? cut : first.slice(0, max);
 }
 
 /** La première étape d'un road trip ; une destination simple revient telle quelle. */

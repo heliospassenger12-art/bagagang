@@ -52,7 +52,7 @@ function MatchesContent({ ctx }: { ctx: TripContext }) {
   const { spacing } = useTheme();
   const toast = useToast();
   const stay = useStayCatalog(ctx);
-  const { placeName, stay: dates, center } = useDiscoverData(ctx);
+  const { placeName, at, stay: dates, center } = useDiscoverData(ctx);
   const venues = useMemo(() => areaVenues(stay.area), [stay.area]);
   const [allSports, setAllSports] = useState(false);
   const [allVenues, setAllVenues] = useState(false);
@@ -88,7 +88,7 @@ function MatchesContent({ ctx }: { ctx: TripContext }) {
   };
 
   const shownVenues = allVenues ? venues : venues.slice(0, FIRST);
-  const title = placeName && placeName.length <= 22 ? t('stay.matches.question', { city: placeName }) : t('stay.matches.questionHere');
+  const title = at && at.length <= 24 ? t('stay.matches.question', { at }) : t('stay.matches.questionHere');
 
   return (
     <PicturePage

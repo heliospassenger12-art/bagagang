@@ -53,7 +53,7 @@ export const live = {
   toDay: 'Voir la ville de jour',
   lodging: 'Logement',
   me: 'Vous',
-  farAway: 'Vous n’êtes pas à {city} pour l’instant.',
+  farAway: 'Vous n’êtes pas {at} pour l’instant.',
   noPosition: 'Position introuvable. Vérifiez qu’elle est autorisée dans les réglages.',
 
   hint: 'Touchez un véhicule ou un arrêt',

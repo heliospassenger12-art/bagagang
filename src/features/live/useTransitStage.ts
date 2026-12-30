@@ -3,6 +3,7 @@ import type { LayoutChangeEvent } from 'react-native';
 
 import type { CityNetwork } from '@/data/transport/liveNetworks';
 import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
+import { atTown } from '@/domain/placeNames';
 import type { EarthPadding } from '@/earth/protocol';
 import { t } from '@/i18n';
 import { getCurrentPosition } from '@/services/places';
@@ -55,7 +56,7 @@ export function useTransitStage(network: CityNetwork): TransitStage {
       return null;
     }
     if (haversineMeters(found.point, network.center) > network.radiusKm * 1000) {
-      toast.show(t('live.farAway', { city: network.city }));
+      toast.show(t('live.farAway', { at: atTown(network.city) }));
       return null;
     }
     setHere(found.point);

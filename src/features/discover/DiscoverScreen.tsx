@@ -60,8 +60,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   };
   if (onMap && anchor) return <ExplorerMap ctx={ctx} explorer={explorer} query={query} onQuery={setQuery} onTiles={leaveMap} />;
 
-  const place = data.placeName ?? '';
-  const title = place && place.length <= 22 ? t('discover.explore.question', { city: place }) : t('discover.explore.questionHere');
+  const { at } = data;
+  const title = at && at.length <= 24 ? t('discover.explore.question', { at }) : t('discover.explore.questionHere');
   const eventCount = data.city ? data.seasonal.during.length : 0;
 
   const results =

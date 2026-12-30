@@ -4,9 +4,11 @@
  * docs/destinations/). Une ville peut avoir les deux : les lieux écrits à la main passent d'abord.
  * Pour toute autre ville, l'écran « Découvrir » complète avec OpenStreetMap (src/services/discoverOsm.ts).
  */
+import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
 import { matchCity, type CatalogCity, type Place } from '@/domain/places';
-import { FAR_PARKS } from './farParks';
+import { mainDestination } from '@/domain/roadTrip';
 
+import { isThatCity, knownDestination } from '../destinations';
 import {
   AMSTERDAM_CITY,
   AMSTERDAM_PLACES,
@@ -21,6 +23,7 @@ import {
   PARIS_CITY,
   PARIS_PLACES,
 } from './cities';
+import { FAR_PARKS } from './farParks';
 import { GENERATED_CITIES } from './generated';
 import { ROME_CITY, ROME_PLACES } from './rome';
 
@@ -65,9 +68,30 @@ export function catalogPlacesOf(cityKey: string | null | undefined): readonly Pl
   return cityKey ? (PLACES_BY_CITY[cityKey] ?? []) : [];
 }
 
-/** Ville du catalogue qui correspond à la destination du voyage (« Rome, Italie » → Rome). */
+/** De vraies villes que le relevé range sous leur région (« Lagos » sous l'Algarve, centrée sur Faro) : elles ont leur propre point. */
+const OTHER_TOWNS = new Set(
+  'lagos|albufeira|heraklion|la canee|chania|funchal|sorrente|sorrento|cagliari|olbia|alghero|las palmas'.split('|'),
+);
+const NAMED_CITIES = CATALOG_CITIES.map((city) => ({ ...city, city, aliases: city.aliases.filter((alias) => !OTHER_TOWNS.has(alias)) }));
+/** Celle dont un mot du texte est le nom : « Week-end à Lisboa ». */
+const cited = (text: string) => matchCity(text, NAMED_CITIES) as (typeof NAMED_CITIES)[number] | null;
+
+/**
+ * Ville du catalogue qui correspond à la destination du voyage (« Rome, Italie » → Rome), jamais une voisine ni un homonyme : ce qui est
+ * entre parenthèses précise la ville, ce n'est pas elle (« Sagres (Faro) »).
+ */
 export function catalogCityFor(destination: string): CatalogCity | null {
-  return matchCity(destination, CATALOG_CITIES);
+  const stop = mainDestination(destination);
+  const place = knownDestination(stop);
+  if (place && !('point' in place)) return NAMED_CITIES.find((city) => isThatCity(stop, city))?.city ?? null;
+  const [name = '', ...after] = stop.replace(/\([^()]*\)/g, ' ').split(',');
+  const city = cited(name) ?? cited(after.join(' '));
+  return city && isThatCity(stop, city) ? city.city : null;
+}
+
+/** Les lieux du catalogue près d'un point, d'où qu'ils viennent : Lagos a ceux de l'Algarve qui l'entourent. */
+export function catalogPlacesNear(point: GeoPoint, km: number): Place[] {
+  return ALL_CATALOG_PLACES.filter((place) => haversineMeters(point, place) <= km * 1000);
 }
 
 /** Un lieu du catalogue par son identifiant (grands parcs « à une journée » compris). */

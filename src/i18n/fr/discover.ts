@@ -270,9 +270,9 @@ export const discover = {
   },
 
   explore: {
-    question: 'Envie de quoi à {city} ?',
+    question: 'Envie de quoi {at} ?',
     questionHere: 'Envie de quoi ?',
-    eventsAt: 'Ça se passe à {city}',
+    eventsAt: 'Ça se passe {at}',
     surprise: 'Surprends-moi !',
     surpriseHint: 'Des idées une par une',
     search: 'Un lieu, une idée…',
@@ -444,7 +444,7 @@ export const discover = {
     all: 'Tout voir',
   },
   shelves: {
-    question: 'Que faire à {city} ?',
+    question: 'Que faire {at} ?',
     questionHere: 'Que faire sur place ?',
     see: 'À ne pas manquer',
     odd: 'Insolite',

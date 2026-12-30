@@ -120,7 +120,7 @@ export const planning = {
     /** « Trouver une excursion » : recherches web et guides d'OpenStreetMap. */
     find: {
       title: 'Excursions',
-      question: 'Quelle sortie à {city} ?',
+      question: 'Quelle sortie {at} ?',
       questionHere: 'Quelle sortie ?',
       hint: 'Une image ouvre une recherche web pour vos dates.',
       tiles: {

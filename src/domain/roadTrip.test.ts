@@ -13,6 +13,7 @@ import {
   parseRoute,
   routeLabel,
   routeLegs,
+  routeSummary,
   routeTotal,
   stepNights,
   stopOnDay,
@@ -55,9 +56,37 @@ describe('étapes écrites dans la destination', () => {
   });
 
   it('nettoie un nom d\'étape et borne le nombre d\'étapes', () => {
-    expect(cleanStopName('  Saint-Jacques (Galice) → ')).toBe('Saint-Jacques Galice');
+    expect(cleanStopName('  Saint-Jacques (Galice) → ')).toBe('Saint-Jacques (Galice)');
+    expect(cleanStopName('Sagres (2 nuits) (Faro)')).toBe('Sagres (Faro)');
+    expect(cleanStopName('Sagres (Fa')).toBe('Sagres Fa');
+    expect(cleanStopName('Sagres ()')).toBe('Sagres');
     const many = Array.from({ length: 12 }, (_, index) => ({ name: `Ville ${index + 1}`, nights: 1 }));
     expect(parseRoute(formatRoute(many))).toHaveLength(MAX_ROUTE_STOPS);
+  });
+
+  it('garde ce qui précise une ville, et ne le montre pas', () => {
+    const text = formatRoute([
+      { name: 'Sagres (Faro)', nights: 2 },
+      { name: 'Lagos, Portugal', nights: null },
+    ]);
+    expect(text).toBe('Sagres (Faro) (2 nuits) → Lagos, Portugal');
+    expect(parseRoute(text)).toEqual([
+      { name: 'Sagres (Faro)', nights: 2 },
+      { name: 'Lagos, Portugal', nights: null },
+    ]);
+    expect(routeLabel(text)).toBe('Sagres → Lagos');
+    expect(mainDestination(text)).toBe('Sagres (Faro)');
+  });
+
+  it('tient dans une petite place sans couper un nom', () => {
+    const route = 'Lisbonne (2 nuits) → Évora (1 nuit) → Sagres (Faro) (2 nuits) → Lagos, Portugal';
+    expect(routeSummary(route, 60)).toBe('Lisbonne → Évora → Sagres → Lagos');
+    expect(routeSummary(route, 24)).toBe('Lisbonne → Lagos');
+    expect(routeSummary(route, 10)).toBe('Lisbonne');
+    expect(routeSummary('Saint-Rémy-de-Provence', 24)).toBe('Saint-Rémy-de-Provence');
+    expect(routeSummary('Saint-Rémy-de-Provence', 15)).toBe('Saint-Rémy-de');
+    expect(routeSummary('Split, Croatie', 24)).toBe('Split');
+    expect(routeSummary('', 24)).toBe('');
   });
 
   it('donne un libellé sans les nuits, et la première étape', () => {

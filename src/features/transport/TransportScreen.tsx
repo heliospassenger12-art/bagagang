@@ -2,8 +2,10 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { genericTransportCity, TRANSPORT_CITIES } from '@/data/transport';
-import { cityNetworkOf, isLive } from '@/data/transport/planNetworks';
+import { atPlace, isThatCity } from '@/data/destinations';
+import { useTownBook } from '@/data/townBook';
+import { stopTransportCity, TRANSPORT_CITIES } from '@/data/transport';
+import { cityNetworkFor, isLive } from '@/data/transport/planNetworks';
 import { useRows } from '@/data/db';
 import { useTripContext } from '@/data/hooks';
 import { formatTime } from '@/domain/dates';
@@ -77,13 +79,16 @@ export default function TransportScreen() {
 
   const meId = ctx?.me.id ?? '';
   const trip = ctx?.trip ?? null;
+  const book = useTownBook((state) => state.byName);
   const visible = useMemo(
     () => (trip ? tripEvents.filter((event) => canView(event, meId, trip)) : []),
     [tripEvents, meId, trip],
   );
   const cities = useMemo(
-    () => (trip ? tripTransportCities(trip.destination, visible, TRANSPORT_CITIES, genericTransportCity) : []),
-    [trip, visible],
+    () => (trip ? tripTransportCities(trip.destination, visible, TRANSPORT_CITIES, stopTransportCity, isThatCity) : []),
+    // Une ville lue entre-temps dit laquelle des deux « Valence » c'est.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [trip, visible, book],
   );
   const arrivals = useMemo(() => tripArrivals(visible, cities), [visible, cities]);
   const centers = useTransportCenters(cities);
@@ -186,8 +191,8 @@ export default function TransportScreen() {
   ) : null;
 
   // La ville sur la carte en 3D, à la place de son illustration : ses bus en direct si son réseau les donne, sinon ses lignes.
-  const network = cityNetworkOf(city.name);
-  const banner = <CityBanner name={city.name} />;
+  const network = cityNetworkFor(city.place ?? city.name);
+  const banner = <CityBanner name={city.name} place={city.place} />;
   const seeNetwork = () => network && router.push(`/trip/${tripId}/live?network=${network.id}`);
   const place = (
     <>
@@ -246,7 +251,7 @@ export default function TransportScreen() {
             <View style={[styles.note, { gap: spacing.sm }]}>
               <Icon name={arrival.type === 'flight' ? 'airplane' : arrival.type === 'boat' ? 'boat' : 'train'} size={20} tone="accent" />
               <Text variant="title2" style={styles.flex} accessibilityRole="header">
-                {arrival.hub ? arrival.hub.name : t('transport.arrival.fromCity', { city: arrival.city.name })}
+                {arrival.hub ? arrival.hub.name : t('transport.arrival.fromCity', { at: atPlace(arrival.city.place ?? arrival.city.name) })}
               </Text>
             </View>
             <Text variant="footnote" tone="secondary">
@@ -358,7 +363,7 @@ export default function TransportScreen() {
         ) : tab === 'arrival' ? (
           arrivalPanel
         ) : tab === 'lines' ? (
-          <TransitLinesCard key={city.key} center={centers[cities.indexOf(city)] ?? null} city={city.name} />
+          <TransitLinesCard key={city.key} center={centers[cities.indexOf(city)] ?? null} at={atPlace(city.place ?? city.name)} />
         ) : (
           place
         )}

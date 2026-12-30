@@ -5,8 +5,8 @@
  * Bordeaux est la clé publique écrite dans le catalogue national, transport.data.gouv.fr), et un plan des lignes
  * fabriqué par `docs/transports/direct/gen.py`. L'app les lit directement ; elle n'y envoie rien sur la personne.
  */
-import { knownDestination } from '@/data/destinations';
-import { destinationCityPart, normalizeDestination } from '@/domain/destinations';
+import { knownPlace } from '@/data/destinations';
+import { destinationCityPart, isZone, normalizeDestination } from '@/domain/destinations';
 import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
 import type { LiveKind } from '@/domain/liveTransit';
 
@@ -594,7 +594,8 @@ export const liveNetworkById = (id: string): LiveNetwork | null => LIVE_NETWORKS
 
 /** Le réseau en direct d'une ville écrite à la main (« Bordeaux, France »), sinon `null`. */
 export function liveNetworkOfCity(name: string): LiveNetwork | null {
-  const key = knownDestination(name)?.key;
+  const place = knownPlace(name);
+  const key = place && !isZone(place) ? place.key : null;
   if (key) {
     const known = LIVE_NETWORKS.find((network) => network.cityKey === key);
     if (known) return known;

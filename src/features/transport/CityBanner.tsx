@@ -6,10 +6,10 @@ import { knownDestination } from '@/data/destinations';
 import { townArt } from '@/services/townArt';
 import { RemoteImage, Text, useTheme } from '@/ui';
 
-/** Le nom de la ville sur son illustration ; ville pas dessinée : le nom seul. */
-export function CityBanner({ name }: { name: string }) {
+/** Le nom de la ville sur son illustration ; ville pas dessinée : le nom seul. `place` : ce qu'écrit la destination (« Lagos, Portugal »). */
+export function CityBanner({ name, place = name }: { name: string; place?: string }) {
   const { colors, radius, spacing } = useTheme();
-  const known = knownDestination(name);
+  const known = knownDestination(place);
   const [failed, setFailed] = useState(false);
   const art = known ? townArt(known.name, known.country) : null;
   if (!art || failed) {

@@ -4,7 +4,7 @@
  * Séparée de l'écran pour pouvoir être testée facilement.
  */
 import { deviceTimeZone } from '@/domain/dates';
-import { isRoadTrip, routeLabel } from '@/domain/roadTrip';
+import { isRoadTrip, routeSummary } from '@/domain/roadTrip';
 import { normalizeMobility } from '@/domain/transport';
 import type { CoverKey, CurrencyCode, ID, ISODate, TimeZone, Trip, TripMobility, TripType, User } from '@/domain/types';
 import { sameName, simulatedTravelersFor } from '@/domain/users';
@@ -114,9 +114,9 @@ export function tripToStartValues(trip: Trip, members: readonly User[]): TripFor
   };
 }
 
-/** Nom donné d'office : celui de la destination (« Lisbonne → Porto »). */
+/** Nom donné d'office : celui de la destination (« Lisbonne → Porto », « Lagos » pour « Lagos, Portugal »). */
 export function autoTripName(destination: string): string {
-  return routeLabel(destination).replace(/\s+/g, ' ').trim().slice(0, 60).trim();
+  return routeSummary(destination.replace(/\s+/g, ' ').trim(), 60);
 }
 
 /** Plusieurs prénoms d'un coup : « Léa, Malik, Zoé ». */

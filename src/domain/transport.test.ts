@@ -1,4 +1,5 @@
-import { genericTransportCity, TRANSPORT_CITIES } from '@/data/transport';
+import { isThatCity } from '@/data/destinations';
+import { genericTransportCity, stopTransportCity, TRANSPORT_CITIES } from '@/data/transport';
 
 import { makeEvent, makeTrip } from './testing';
 import {
@@ -91,6 +92,24 @@ describe('textes et villes', () => {
   it('extrait le nom de ville d’une destination', () => {
     expect(destinationCityName('Naples, Italie')).toBe('Naples');
     expect(destinationCityName('  Porto  ')).toBe('Porto');
+    // Un tiret dans un nom ne le coupe pas ; entre deux espaces, il sépare deux villes.
+    expect(destinationCityName('Saint-Malo')).toBe('Saint-Malo');
+    expect(destinationCityName('Aix-en-Provence, France')).toBe('Aix-en-Provence');
+    expect(destinationCityName('Minneapolis-Saint Paul')).toBe('Minneapolis-Saint Paul');
+    expect(destinationCityName('Lisbonne - Porto')).toBe('Lisbonne');
+    expect(destinationCityName('Lisbonne – Porto')).toBe('Lisbonne');
+    expect(destinationCityName('Sagres (Faro) (2 nuits) → Lagos, Portugal')).toBe('Sagres');
+  });
+
+  it('ne prend pas un homonyme, et garde ce que dit la destination', () => {
+    const named = (text: string) => tripTransportCities(text, [], TRANSPORT_CITIES, stopTransportCity, isThatCity).map(({ key, name, place }) => [key, name, place]);
+    expect(named('Paris, France')).toEqual([['paris', 'Paris', undefined]]);
+    expect(named('Paris (Texas)')).toEqual([['generic-paris', 'Paris', 'Paris (Texas)']]);
+    expect(named('Saint-Malo')).toEqual([['generic-saint-malo', 'Saint-Malo', 'Saint-Malo']]);
+    expect(named('Sagres (Faro) (2 nuits) → Lagos, Portugal')).toEqual([
+      ['generic-sagres', 'Sagres', 'Sagres (Faro)'],
+      ['generic-lagos', 'Lagos', 'Lagos, Portugal'],
+    ]);
   });
 
   it('liste les villes du voyage : destination puis étapes, sans doublon', () => {
@@ -99,17 +118,17 @@ describe('textes et villes', () => {
       makeEvent({ id: 'louvre', type: 'activity', startsAt: '2027-05-14T08:00:00.000Z', location: 'Musée du Louvre, Paris' }),
       makeEvent({ id: 'colisee', type: 'activity', startsAt: '2027-05-13T08:00:00.000Z', location: 'Colisée', latitude: 41.89, longitude: 12.49 }),
     ];
-    const keys = tripTransportCities('Rome, Italie', events, TRANSPORT_CITIES, genericTransportCity).map((city) => city.key);
+    const keys = tripTransportCities('Rome, Italie', events, TRANSPORT_CITIES, stopTransportCity).map((city) => city.key);
     // Le vol compte pour sa ville d'ARRIVÉE : Paris n'apparaît que grâce au Louvre.
     expect(keys).toEqual(['rome', 'paris']);
   });
 
   it('une destination hors catalogue donne une ville générique', () => {
-    const cities = tripTransportCities('Naples, Italie', [], TRANSPORT_CITIES, genericTransportCity);
+    const cities = tripTransportCities('Naples, Italie', [], TRANSPORT_CITIES, stopTransportCity);
     expect(cities).toHaveLength(1);
     expect(cities[0].generic).toBe(true);
     expect(cities[0].name).toBe('Naples');
-    expect(tripTransportCities('', [], TRANSPORT_CITIES, genericTransportCity)).toEqual([]);
+    expect(tripTransportCities('', [], TRANSPORT_CITIES, stopTransportCity)).toEqual([]);
   });
 
   it('la ville d’une étape est celle de son arrivée pour un transport', () => {

@@ -128,8 +128,9 @@ export const trip = {
     destination: 'Où allez-vous ?',
     destinationPlaceholder: 'Ex. Lisbonne',
     destinationClear: 'Effacer la destination',
-    destinationRecognized: '{place} : ville reconnue, fuseau et devise réglés',
+    destinationRecognized: '{place} : destination reconnue, fuseau et devise réglés',
     destinationRecognizedSki: '{place} : station de ski reconnue, fuseau et devise réglés',
+    placeKind: { country: 'Pays', region: 'Région', department: 'Département', island: 'Île' },
     destinationReady: {
       transport: 'transports',
       airport: 'aéroport',

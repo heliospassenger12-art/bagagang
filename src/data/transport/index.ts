@@ -2,6 +2,7 @@
  * Catalogue des transports : Rome (très complet), Paris, Barcelone, Lisbonne, Londres,
  * Amsterdam, New York, et des options génériques pour toute autre ville.
  */
+import { knownDestination, knownPlace } from '@/data/destinations';
 import type { TransportCity } from '@/domain/transport';
 
 import {
@@ -12,7 +13,8 @@ import {
   NEW_YORK_TRANSPORT,
   PARIS_TRANSPORT,
 } from './cities';
-import { genericTransportCity } from './generic';
+import { CITY_TRANSIT } from './cityTransit';
+import { cityTransitFor, genericTransportCity } from './generic';
 import { ROME_TRANSPORT } from './rome';
 
 export const TRANSPORT_CITIES: readonly TransportCity[] = [
@@ -26,3 +28,15 @@ export const TRANSPORT_CITIES: readonly TransportCity[] = [
 ];
 
 export { genericTransportCity };
+
+/** La ville d'une étape hors guide. Son réseau n'est pas celui d'un homonyme : « Valence (Drôme) » n'a pas celui de Valence, en Espagne. */
+export function stopTransportCity(name: string, place: string): TransportCity {
+  const network = cityTransitFor(name);
+  const same = !network || isThatNetwork(network.city, place);
+  return genericTransportCity(name, same ? CITY_TRANSIT : []);
+}
+
+function isThatNetwork(city: string, place: string): boolean {
+  const [ours, theirs] = [knownPlace(city), knownDestination(place)];
+  return !ours || !theirs || ours.key === theirs.key;
+}

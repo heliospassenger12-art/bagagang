@@ -6,12 +6,30 @@
  * grandes destinations dont le fuseau est déjà proposé dans les formulaires.
  * Seulement des faits stables : nom, pays, fuseau officiel, monnaie du pays.
  * Une ville absente n'est PAS bloquante : le voyage se crée quand même avec le texte tapé.
+ * Les régions, îles, pays et parcs sont dans `zones.ts` ; toutes les autres villes, dans `public/villes/`.
  */
-import { findDestination, type Destination, type DestinationCountry } from '@/domain/destinations';
+import {
+  agrees,
+  findDestination,
+  isZone,
+  namesOf,
+  normalizeDestination,
+  placeQueries,
+  spelledOut,
+  withoutArticle,
+  type Destination,
+  type DestinationCountry,
+  type Zone,
+} from '@/domain/destinations';
+import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
+import { atTown, shortPlaceName } from '@/domain/placeNames';
+import { formatRoute, mainDestination, parseRoute } from '@/domain/roadTrip';
 
+import { AREA_CENTERS } from './catalog/tops/around/centers';
 import { skiDestinations } from './ski';
 import { townInBook } from './townBook';
 import { TOWN_COUNTRIES } from './townCountries';
+import { buildZones, CITY_ZONES } from './zones';
 
 export const DESTINATION_COUNTRIES: Readonly<Record<string, DestinationCountry>> = {
   FR: { name: 'France', timezone: 'Europe/Paris', currency: 'EUR' },
@@ -141,7 +159,7 @@ export const DESTINATIONS: readonly Destination[] = [
   city('palma', 'Palma de Majorque', 'ES', ['palma', 'majorque', 'mallorca', 'palma de mallorca']),
   city('lisbonne', 'Lisbonne', 'PT', ['lisboa', 'lisbon']),
   city('porto', 'Porto', 'PT', ['oporto']),
-  city('faro', 'Faro', 'PT', ['algarve']),
+  city('faro', 'Faro', 'PT'),
   // Îles britanniques
   city('londres', 'Londres', 'GB', ['london']),
   city('manchester', 'Manchester', 'GB'),
@@ -197,19 +215,19 @@ export const DESTINATIONS: readonly Destination[] = [
   city('los-angeles', 'Los Angeles', 'US', [], 'America/Los_Angeles'),
   city('montreal', 'Montréal', 'CA'),
   // Destinations du « top 100 » d'Europe et Toscane (docs/destinations/top100.json)
-  city('santorini', 'Santorin', 'GR', ['santorini', 'thira']),
+  city('santorini', 'Santorin', 'GR', ['santorini', 'thira', 'fira', 'oia']),
   city('mykonos', 'Mykonos', 'GR', []),
   city('ibiza', 'Ibiza', 'ES', ['eivissa']),
   city('tenerife', 'Tenerife', 'ES', [], 'Atlantic/Canary'),
-  city('gran-canaria', 'Grande Canarie', 'ES', ['gran canaria', 'las palmas'], 'Atlantic/Canary'),
-  city('crete', 'Crète', 'GR', ['heraklion', 'la canee', 'chania']),
+  city('gran-canaria', 'Grande Canarie', 'ES', ['gran canaria'], 'Atlantic/Canary'),
+  city('crete', 'Crète', 'GR', []),
   city('rhodes', 'Rhodes', 'GR', ['rodos']),
   city('corfu', 'Corfou', 'GR', ['corfu', 'kerkyra']),
-  city('madeira', 'Madère', 'PT', ['madeira', 'funchal'], 'Atlantic/Madeira'),
+  city('madeira', 'Madère', 'PT', ['madeira'], 'Atlantic/Madeira'),
   city('turin', 'Turin', 'IT', ['torino']),
   city('verona', 'Vérone', 'IT', ['verona']),
-  city('amalfi-coast', 'Côte amalfitaine', 'IT', ['amalfi', 'positano', 'sorrente', 'sorrento', 'ravello']),
-  city('cinque-terre', 'Cinque Terre', 'IT', ['vernazza', 'manarola', 'riomaggiore', 'monterosso']),
+  city('amalfi-coast', 'Côte amalfitaine', 'IT', ['costiera amalfitana']),
+  city('cinque-terre', 'Cinque Terre', 'IT', ['vernazza', 'manarola']),
   city('palermo', 'Palerme', 'IT', ['palermo']),
   city('granada', 'Grenade', 'ES', ['granada']),
   city('cordoba', 'Cordoue', 'ES', ['cordoba']),
@@ -217,7 +235,7 @@ export const DESTINATIONS: readonly Destination[] = [
   city('lanzarote', 'Lanzarote', 'ES', [], 'Atlantic/Canary'),
   city('fuerteventura', 'Fuerteventura', 'ES', [], 'Atlantic/Canary'),
   city('menorca', 'Minorque', 'ES', ['menorca']),
-  city('sardinia', 'Sardaigne', 'IT', ['sardegna', 'sardinia', 'cagliari', 'olbia', 'alghero']),
+  city('sardinia', 'Sardaigne', 'IT', ['sardegna', 'sardinia']),
   city('dresden', 'Dresde', 'DE', ['dresden']),
   city('salzburg', 'Salzbourg', 'AT', ['salzburg']),
   city('innsbruck', 'Innsbruck', 'AT', []),
@@ -250,17 +268,137 @@ export const DESTINATIONS: readonly Destination[] = [
   city('tuscany', 'Toscane', 'IT', ['toscana', 'tuscany']),
 ];
 
+/** Comme on les dit ; le relevé officiel écrit « R.A.S. chinoise de Hong Kong ». */
+const SAID: Readonly<Record<string, string>> = {
+  BB: 'La Barbade',
+  DM: 'La Dominique',
+  GD: 'La Grenade',
+  HK: 'Hong Kong',
+  MM: 'Birmanie',
+  MO: 'Macao',
+  MU: 'Île Maurice',
+  SV: 'El Salvador',
+  VA: 'Vatican',
+};
+
 /** Tous les pays du monde (nom, fuseau, monnaie) : ceux d'au-dessus, puis ceux de toutes les villes (`docs/villes/`). */
 export const ALL_COUNTRIES: Readonly<Record<string, DestinationCountry>> = {
-  ...Object.fromEntries(Object.entries(TOWN_COUNTRIES).map(([code, [name, timezone, currency]]) => [code, { name, timezone, ...(currency ? { currency } : null) }])),
+  ...Object.fromEntries(
+    Object.entries(TOWN_COUNTRIES).map(([code, [name, timezone, currency]]) => [code, { name: SAID[code] ?? name, timezone, ...(currency ? { currency } : null) }]),
+  ),
   ...DESTINATION_COUNTRIES,
 };
 
+/** Régions, îles, pays et parcs (`zones.ts`). */
+export const ZONES: readonly Zone[] = buildZones(ALL_COUNTRIES, DESTINATIONS);
+
+/** Tout ce que « Où allez-vous ? » propose sans lire de fichier. */
+export const PLACES: readonly Destination[] = [...DESTINATIONS, ...ZONES];
+
+let hints: Map<string, string | null> | null = null;
+
+/** Le pays que dit une précision : « Portugal », « Texas », « Drôme », « Toscane » ; `null` si elle ne dit rien, ou plusieurs pays. */
+export function countryHint(hint: string): string | null {
+  if (!hints) {
+    hints = new Map();
+    // Un pays ou une zone écrits ici passent avant une région des tops ; un nom porté par deux pays (« Centre ») ne dit rien.
+    for (const key of Object.keys(AREA_CENTERS)) {
+      const name = withoutArticle(normalizeDestination(key.slice(3)));
+      if (name) hints.set(name, hints.has(name) && hints.get(name) !== key.slice(0, 2) ? null : key.slice(0, 2));
+    }
+    const say = (names: readonly string[], country: string) => {
+      for (const name of names) hints?.set(withoutArticle(normalizeDestination(name)), country);
+    };
+    for (const zone of ZONES) if (zone.kind !== 'country') say([zone.name, ...(zone.aliases ?? [])], zone.country);
+    for (const [code, { name }] of Object.entries(ALL_COUNTRIES)) say([name], code);
+    for (const zone of ZONES) if (zone.kind === 'country') say([zone.name, ...(zone.aliases ?? [])], zone.country);
+  }
+  return hints.get(withoutArticle(hint)) ?? null;
+}
+
+/** Déjà cherchés : les écrans redemandent sans cesse la même destination. */
+const seen = new Map<string, Destination | null>();
+const SEEN_MAX = 400;
+
+/** Une destination écrite EN ENTIER que l'app connaît sans lire de fichier : ville, puis région ou pays, puis station de ski. */
+export function knownPlace(text: string): Destination | null {
+  const before = seen.get(text);
+  if (before !== undefined) return before;
+  const place =
+    findDestination(text, DESTINATIONS, countryHint) ?? findDestination(text, ZONES, countryHint) ?? findDestination(text, skiDestinations(), countryHint);
+  if (seen.size >= SEEN_MAX) seen.clear();
+  seen.set(text, place);
+  return place;
+}
+
 /**
- * La destination d'un voyage écrite EN ENTIER : une ville connue, sinon une station de ski
+ * La destination d'un voyage écrite EN ENTIER : une ville connue, une région ou un pays (`zones.ts`), sinon une station de ski
  * (`src/data/ski/`), sinon une ville déjà lue (`townBook.ts`). Sert à retrouver son pays (fuseau, devise, papiers d'entrée, valise).
  * Jamais pour chercher un nom au milieu d'un texte : des stations portent des noms très courts.
  */
 export function knownDestination(text: string): Destination | null {
-  return findDestination(text, DESTINATIONS) ?? findDestination(text, skiDestinations()) ?? townInBook(text);
+  return knownPlace(text) ?? townInBook(text);
+}
+
+/** Où est cette destination : le point d'une région ou d'une ville déjà lue. Les villes de cette liste ont le leur ailleurs (`townPoints.ts`). */
+const pointOf = (place: Destination): GeoPoint | null => ('point' in place ? (place as { point: GeoPoint }).point : null);
+
+/** Plus loin, c'est une autre ville. */
+const SAME_CITY_M = 12_000;
+
+/**
+ * Cette ville de nos catalogues est-elle bien celle qui est écrite ? « Porto-Vecchio » n'est pas Porto, « Lagos » n'est pas Faro, et
+ * « Paris (Texas) » n'est pas Paris. Un texte libre (« Week-end à Lisboa ») garde la ville qu'il cite.
+ */
+export function isThatCity(text: string, city: { aliases: readonly string[]; center: GeoPoint }): boolean {
+  const place = knownDestination(text);
+  if (!place) {
+    // Pas encore lue (ou pas de réseau) : le pays écrit à côté suffit à écarter un homonyme.
+    const country = knownPlace(city.aliases[0] ?? '')?.country;
+    const [query] = placeQueries(text, countryHint);
+    return !country || !query || [query.inside, ...query.after].every((hint) => !hint || agrees(hint, country, '', countryHint) !== false);
+  }
+  const point = pointOf(place);
+  return point ? haversineMeters(point, city.center) <= SAME_CITY_M : namesOf(place).some((name) => city.aliases.includes(name));
+}
+
+/**
+ * Le nom propre de ce qui a été tapé : « usa » → « États-Unis », « cote d'azur » → « Côte d’Azur », « st malo » → « Saint-Malo ». Une autre
+ * écriture voulue reste (« Firenze »), une précision aussi (« Lagos, Portugal »), et un endroit inconnu n'est jamais corrigé.
+ */
+export function properName(text: string): string {
+  const typed = text.replace(/\s+/g, ' ').trim();
+  const place = knownDestination(typed);
+  if (!place || /[,(]/.test(typed)) return typed;
+  if (isZone(place)) return place.name;
+  const short = shortPlaceName(place.name);
+  const same = spelledOut(normalizeDestination(typed)) === normalizeDestination(short);
+  return same ? short : typed;
+}
+
+/**
+ * Le nom court à montrer (« Sagres », « Côte d’Azur »). `catalog` : la ville du catalogue trouvée ; son nom ne sert que si c'est le même
+ * endroit (« Florence » pour « Firenze », pas « Algarve » pour « Faro ») ou si le texte est libre (« Week-end à Lisboa »).
+ */
+export function placeLabel(text: string, catalog?: string): string {
+  const said = mainDestination(text);
+  const place = knownDestination(said);
+  if (catalog && (!place || namesOf(place).includes(normalizeDestination(catalog)))) return catalog;
+  return shortPlaceName(place && isZone(place) ? place.name : said);
+}
+
+/** La destination à enregistrer : chaque étape avec son nom propre. */
+export function tidyDestination(text: string): string {
+  const stops = parseRoute(text);
+  return stops.length > 0 ? formatRoute(stops.map((stop) => ({ ...stop, name: properName(stop.name) }))) : properName(text);
+}
+
+/** « à Lyon », « en Corse », « au Japon », « sur l'île de Ré » : la destination, ou l'étape, dans une phrase. */
+export function atPlace(text: string): string {
+  const said = mainDestination(text);
+  const place = knownPlace(said);
+  if (!place) return atTown(said);
+  if (isZone(place)) return place.at;
+  // « Vienne Autriche », « à Lyon » : le nom de la ville ; « Firenze » reste comme la personne l'écrit.
+  return CITY_ZONES[place.key] ?? atTown(namesOf(place).includes(normalizeDestination(shortPlaceName(said))) ? said : place.name);
 }

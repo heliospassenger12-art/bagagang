@@ -56,7 +56,7 @@ function ExcursionsContent({ ctx }: { ctx: TripContext }) {
   const { radius, spacing } = theme;
   const toast = useToast();
   const stay = useStayCatalog(ctx);
-  const { placeName, stay: dates, center } = useDiscoverData(ctx);
+  const { placeName, at, stay: dates, center } = useDiscoverData(ctx);
   const guides = useMemo(() => areaGuides(stay.area), [stay.area]);
   const [all, setAll] = useState(false);
   const kinds = useMemo(() => excursionKindsFor(center, dates?.start ?? null), [center, dates?.start]);
@@ -73,7 +73,7 @@ function ExcursionsContent({ ctx }: { ctx: TripContext }) {
 
   return (
     <PicturePage
-      title={placeName && placeName.length <= 22 ? t('planning.excursion.find.question', { city: placeName }) : t('planning.excursion.find.questionHere')}
+      title={at && at.length <= 24 ? t('planning.excursion.find.question', { at }) : t('planning.excursion.find.questionHere')}
       colors={outingColors.excursions}
       info={{
         title: t('planning.excursion.find.infoTitle'),

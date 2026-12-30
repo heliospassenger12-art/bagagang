@@ -1,4 +1,5 @@
-import { exactTown, readTowns, regionBeside, searchTowns, townArtKey, townShard } from './towns';
+import type { CountryOf, Zone } from './destinations';
+import { exactTown, homonyms, readTowns, regionBeside, searchTowns, townArtKey, townShards, townsNamedLike } from './towns';
 
 const rows = [
   ['Saint-Denis', 'FR', 'La Réunion', -20.88, 55.45, 153000, 'Indian/Reunion'],
@@ -14,12 +15,15 @@ describe('toutes les villes', () => {
   it('saute les lignes abîmées et range par deux lettres', () => {
     expect(towns).toHaveLength(5);
     expect(readTowns({})).toEqual([]);
-    expect(townShard('Annecy, France')).toBe('an');
-    expect(townShard('É')).toBeNull();
-    expect(townShard('Évian')).toBe('ev');
-    expect(townShard('Ho Chi Minh')).toBe('ho');
-    expect(townShard('Y')).toBeNull();
-    expect(townShard('Y (Somme)')).toBe('y_');
+    expect(townShards('Annecy, France')).toEqual(['an']);
+    expect(townShards('É')).toEqual([]);
+    expect(townShards('Évian')).toEqual(['ev']);
+    expect(townShards('Ho Chi Minh')).toEqual(['ho']);
+    expect(townShards('Y')).toEqual([]);
+    expect(townShards('Y s')).toEqual(['y_']);
+    // « st » se cherche aussi à « saint », « à Lyon » à « Lyon ».
+    expect(townShards('St Malo')).toEqual(['st', 'sa']);
+    expect(townShards('à Lyon')).toEqual(['a_', 'ly']);
   });
 
   it('reconnaît une ville écrite en entier, dans sa langue aussi', () => {
@@ -46,13 +50,77 @@ describe('toutes les villes', () => {
   it('propose pendant la saisie, sans article, et les homonymes une fois le nom écrit', () => {
     expect(searchTowns('ann', towns).map((town) => town.name)).toEqual(['Annecy']);
     expect(searchTowns('grand bor', towns).map((town) => town.name)).toEqual(['Le Grand-Bornand']);
-    expect(searchTowns('saint-denis', towns).map((town) => town.name)).toEqual(['Saint-Denis (Seine-Saint-Denis)']);
-    expect(searchTowns('annecy', towns)).toEqual([]);
     expect(searchTowns('a', towns)).toEqual([]);
+    expect(homonyms('Saint-Denis', 'FR', towns, exactTown('saint-denis', towns)).map((town) => town.name)).toEqual(['Saint-Denis (Seine-Saint-Denis)']);
+    expect(homonyms('Annecy', 'FR', towns, exactTown('annecy', towns))).toEqual([]);
   });
 
   it('retrouve le dessin d’une ville comme le script qui l’a rangé', () => {
     expect(townArtKey('FR', 'L’Haÿ-les-Roses')).toBe('fr-l-hay-les-roses');
     expect(townArtKey('AE', 'Hatta (Dubaï)')).toBe('ae-hatta-dubai');
+  });
+
+  // Vraies lignes de `public/villes/` (nom, pays, région, point, habitants).
+  const world = readTowns([
+    ['Lagos', 'NG', 'Lagos', 6.455, 3.394, 15388000, ''],
+    ['Lagos (Faro)', 'PT', 'Faro', 37.102, -8.674, 33494, ''],
+    ['Lagos (Pyrénées-Atlantiques)', 'FR', 'Pyrénées-Atlantiques', 43.227, -0.223, 473, ''],
+    ['Sagres', 'BR', 'São Paulo', -21.883, -50.957, 2474, ''],
+    ['Sagres (Faro)', 'PT', 'Faro', 37.009, -8.943, 1939, ''],
+    ['Strasbourg', 'FR', 'Bas-Rhin', 48.573, 7.752, 293771, ''],
+    ['Strasbourg (Canada)', 'CA', '', 51.07, -104.957, 0, ''],
+    ['Saint-Malo', 'FR', 'Ille-et-Vilaine', 48.649, -2.026, 47439, ''],
+    ['St. Malo', 'CA', 'Manitoba', 49.315, -96.95, 1323, ''],
+    ['Saint-Louis (La Réunion)', 'FR', 'La Réunion', -21.286, 55.411, 54941, 'Indian/Reunion'],
+    ['Saint-Louis', 'US', 'Missouri', 38.627, -90.198, 279695, 'America/Chicago', 'St. Louis'],
+    ['Paris (Texas)', 'US', 'Texas', 33.661, -95.556, 24782, 'America/Chicago'],
+    ['Paris', 'FR', 'Paris', 48.853, 2.349, 2102650, ''],
+    ['Valence', 'ES', 'Communauté valencienne', 39.47, -0.376, 824340, ''],
+    ['Valence (Drôme)', 'FR', 'Drôme', 44.933, 4.892, 64458, ''],
+    ['Biarritz', 'FR', 'Pyrénées-Atlantiques', 43.481, -1.557, 26206, ''],
+    ['Ontario', 'US', 'Californie', 34.063, -117.651, 171214, ''],
+    ['Cherbourg', 'AU', 'Queensland', -26.292, 151.952, 1277, 'Australia/Brisbane'],
+    ['Cherbourg-en-Cotentin', 'FR', 'Manche', 49.639, -1.625, 78258, ''],
+  ]);
+  const countryOf: CountryOf = (hint) => ({ portugal: 'PT', canada: 'CA', france: 'FR', texas: 'US', espagne: 'ES', nigeria: 'NG' })[hint] ?? null;
+  const named = (text: string) => exactTown(text, world, countryOf)?.name ?? null;
+
+  it('l’homonyme d’Europe passe devant un village lointain, pas devant une très grande ville', () => {
+    expect(named('Sagres')).toBe('Sagres (Faro)');
+    expect(named('Lagos')).toBe('Lagos');
+    expect(named('Strasbourg')).toBe('Strasbourg');
+    expect(named('Cherbourg')).toBe('Cherbourg-en-Cotentin');
+    expect(named('Cherbourg, Queensland')).toBe('Cherbourg');
+  });
+
+  it('respecte ce qui précise le nom', () => {
+    expect(named('Lagos, Portugal')).toBe('Lagos (Faro)');
+    expect(named('Lagos Portugal')).toBe('Lagos (Faro)');
+    expect(named('Lagos (Faro)')).toBe('Lagos (Faro)');
+    expect(named('Lagos, Faro')).toBe('Lagos (Faro)');
+    // Écrit par une ancienne version, qui perdait les parenthèses.
+    expect(named('Sagres Faro')).toBe('Sagres (Faro)');
+    expect(named('Strasbourg (Canada)')).toBe('Strasbourg (Canada)');
+    expect(named('Strasbourg, Canada')).toBe('Strasbourg (Canada)');
+    expect(named('Paris, Texas')).toBe('Paris (Texas)');
+    // Un mot inconnu après la virgule ne gêne pas ; un pays où la ville n'est pas ne la trouve pas.
+    expect(named('Biarritz, chez Mamie')).toBe('Biarritz');
+    expect(named('Biarritz, Portugal')).toBeNull();
+  });
+
+  it('comprend « st », et rattrape une faute de frappe', () => {
+    expect(named('st malo')).toBe('Saint-Malo');
+    expect(named('St Louis')).toBe('Saint-Louis');
+    expect(named('Saint-Louis')).toBe('Saint-Louis (La Réunion)');
+    expect(searchTowns('Biaritz', world).map((town) => town.name)).toEqual(['Biarritz']);
+    expect(searchTowns('Xyzzyx', world)).toEqual([]);
+  });
+
+  it('ne propose que les homonymes où l’on peut vouloir aller', () => {
+    expect(homonyms('Lagos', 'NG', world, exactTown('Lagos', world)).map((town) => town.name)).toEqual(['Lagos (Faro)']);
+    expect(homonyms('Strasbourg', 'FR', world)).toEqual([]);
+    expect(homonyms('Valence', 'ES', world).map((town) => town.name)).toEqual(['Valence (Drôme)']);
+    const ontario: Zone = { key: 'region-ontario', name: 'Ontario', country: 'CA', kind: 'region', at: 'en Ontario', point: { latitude: 45.4, longitude: -75.7 }, town: 'Ottawa' };
+    expect(townsNamedLike(ontario, world).map((town) => town.region)).toEqual(['Californie']);
   });
 });
