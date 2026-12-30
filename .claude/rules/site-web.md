@@ -5,6 +5,8 @@ paths:
   - "scripts/web-security.mjs"
   - "public/app/**"
   - "src/services/webApp.ts"
+  - "src/services/calendar.ts"
+  - "src/domain/calendarFile.ts"
   - "src/domain/inAppBrowser.ts"
   - "src/features/common/InAppGate*"
   - "src/domain/loginCode.ts"
@@ -38,4 +40,8 @@ paths:
 - **Gestes sur le site** (essai du 30/12) : `useBackCloses` (`src/ui/backStack.ts`) écoute le « retour » du navigateur avant expo-router : il remet la page
   en place PUIS ferme la fenêtre du dessus (dans l'autre ordre, une adresse écrite en fermant irait sur la page d'avant). `useFreshTouch` : le doigt
   encore posé quand une feuille s'ouvre (appui long) ne touche pas son premier bouton. Bandeau (`Toast`) sous l'en-tête, jamais sur la flèche.
+- **Rappels** (essai du 30/12) : le site n'envoie AUCUNE notification et ne le promet nulle part. La fiche d'une étape propose « Ajouter à mon calendrier »
+  (`AddToCalendar`, `services/calendar.ts`, fichier `.ics` écrit sur l'appareil par `domain/calendarFile.ts`) : l'agenda du téléphone sonne à sa place. Safari
+  ouvre lui-même la fiche « Ajouter » ; depuis l'icône ou un autre navigateur de l'iPhone, on passe par la feuille de partage (ouvrir le fichier dans l'icône
+  donnerait une page blanche sans retour). Jamais les notes ni le numéro de réservation : un agenda se partage. L'app iPhone garde ses notifications.
 - `keepSiteData` : dès le premier voyage, on demande au navigateur de garder les données même quand il manque de place (sans question à l'écran).

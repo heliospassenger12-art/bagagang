@@ -229,6 +229,7 @@ export const planning = {
   reminders: {
     section: 'Rappels',
     hint: 'Notifications envoyées sur ce téléphone avant le début.',
+    siteHint: 'Sur le site, un rappel ne sonne pas tout seul. Enregistrez l’étape, puis touchez « Ajouter à mon calendrier » sur sa fiche : votre calendrier sonnera pour vous.',
     empty: 'Aucun rappel pour cet événement.',
     add: 'Ajouter un rappel',
     remove: 'Retirer le rappel {label}',
@@ -309,11 +310,24 @@ export const planning = {
     emptyMine: 'Rien de prévu pour vous dans ce programme. Touchez « Tout voir » pour voir le reste.',
     emptySubgroup: 'Rien de prévu pour « {name} » pour l’instant.',
   },
+  /** Sur le site seulement : il n'envoie pas de notification, le calendrier du téléphone sonne à sa place. */
+  calendar: {
+    add: 'Ajouter à mon calendrier',
+    hint: 'C’est votre calendrier qui sonnera.',
+    shareHint: 'Choisissez Calendrier dans la feuille qui s’ouvre : c’est lui qui sonnera.',
+    downloaded: 'Fichier téléchargé : ouvrez-le pour l’ajouter.',
+    failed: 'Le calendrier n’a pas pu s’ouvrir.',
+    endUnknown: 'Heure de fin non connue.',
+    arrival: 'Arrivée : {place}',
+    why: 'Le site ne sait pas envoyer de notification. Votre calendrier, lui, sonne même quand BagaGang est fermé.',
+    what: 'Il reçoit le titre, les heures, le lieu et les rappels. Jamais vos notes ni votre numéro de réservation.',
+    changes: 'Si l’heure change ici, il ne le saura pas : ajoutez l’étape à nouveau et supprimez l’ancienne.',
+  },
   /** « Qui y va ? » sur un événement. */
   attendees: {
     section: 'Qui y va ?',
     and: 'et',
-    hint: 'Seuls ceux qui y vont reçoivent les rappels.',
+    hint: 'Les rappels sont pour ceux qui y vont.',
     me: 'Moi',
     all: 'Tout le groupe',
     people: 'Certaines personnes',

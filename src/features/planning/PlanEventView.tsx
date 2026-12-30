@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useRow } from '@/data/db';
@@ -20,6 +20,7 @@ import { NextMealCard } from '@/features/discover/NextMealCard';
 import { PlacePreview } from '@/features/itinerary/PlacePreview';
 import { OwnJourneyCard } from '@/features/journey/OwnJourneyCard';
 import { t, tn } from '@/i18n';
+import { NO_REMINDERS_HERE } from '@/services/calendar';
 import { haptics } from '@/services/haptics';
 import { deletePlanEvent, setPlanEventShare } from '@/services/planning';
 import { deleteTicket } from '@/services/tickets';
@@ -30,6 +31,7 @@ import {
   Divider,
   Icon,
   IconButton,
+  InfoButton,
   Screen,
   ScreenHeader,
   Text,
@@ -38,13 +40,14 @@ import {
   VisibilityControl,
 } from '@/ui';
 
+import { AddToCalendar } from './AddToCalendar';
 import { AttendeesLine } from './AttendeesLine';
 import { DetailRow } from './DetailRow';
 import { EventTickets } from './EventTickets';
 import { coversTrip, isHomeStay, planEventIcon, planEventLabel } from './excursionDisplay';
 import { ExcursionSummary } from './ExcursionSummary';
 import { goBackOr, planningPath } from './planDisplay';
-import { dayWithTime, isTransport, reminderLine } from './planModel';
+import { dayWithTime, isPastEvent, isTransport, reminderLine } from './planModel';
 import { StayDocuments } from './StayDocuments';
 import { joinNames, peopleNames, useSubgroups } from './subgroupDisplay';
 import { useEventTickets } from './useEventTickets';
@@ -65,6 +68,8 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
   const deviceTz = useMemo(() => deviceTimeZone(), []);
+  const [openedAt] = useState(() => new Date());
+  const over = isPastEvent(event, openedAt);
   const linkedTicket = useRow('tickets', event.ticketId);
 
   const mine = canManage(event, me.id);
@@ -282,7 +287,16 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
         {/* --- Rappels ---------------------------------------------------- */}
         {homeStay ? null : (
         <View style={{ gap: spacing.sm }}>
-          <Text variant="headline">{t('planning.reminders.section')}</Text>
+          <View style={styles.titleRow}>
+            <Text variant="headline">{t('planning.reminders.section')}</Text>
+            {NO_REMINDERS_HERE ? (
+              <InfoButton
+                title={t('planning.calendar.add')}
+                lines={[t('planning.calendar.why'), t('planning.calendar.what'), t('planning.calendar.changes')]}
+                testID="plan-event-calendar-info"
+              />
+            ) : null}
+          </View>
           <Card elevated={false} padding="md">
             {event.reminders.length === 0 ? (
               <Text variant="subhead" tone="secondary">
@@ -307,9 +321,13 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
               ))
             )}
           </Card>
-          <Text variant="footnote" tone="secondary">
-            {event.visibility === 'private' ? t('planning.reminders.hint') : t('planning.detail.sharedHint')}
-          </Text>
+          {!NO_REMINDERS_HERE ? (
+            <Text variant="footnote" tone="secondary">
+              {event.visibility === 'private' ? t('planning.reminders.hint') : t('planning.detail.sharedHint')}
+            </Text>
+          ) : over ? null : (
+            <AddToCalendar event={event} />
+          )}
         </View>
         )}
 
@@ -365,4 +383,5 @@ const styles = StyleSheet.create({
   bubble: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
   shareRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });

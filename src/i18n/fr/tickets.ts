@@ -173,7 +173,7 @@ export const tickets = {
     seeInPlanning: 'Voir dans le programme',
     seeDayInPlanning: 'Voir au programme : {day}',
     addToPlanning: 'Ajouter au programme',
-    addedToPlanning: 'Ajouté au programme, avec ses rappels',
+    addedToPlanning: 'Ajouté au programme',
     sendToChat: 'Envoyer dans le chat',
     edit: 'Modifier',
     delete: 'Supprimer le billet',

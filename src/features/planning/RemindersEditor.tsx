@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { t, type TKey } from '@/i18n';
+import { NO_REMINDERS_HERE } from '@/services/calendar';
 import { haptics } from '@/services/haptics';
 import { Button, Card, Chip, Divider, Icon, IconButton, InfoButton, Sheet, Text, TextField, useTheme } from '@/ui';
 
@@ -64,7 +65,11 @@ export function RemindersEditor({ value, onChange }: RemindersEditorProps) {
     <View style={{ gap: spacing.sm }}>
       <View style={styles.titleRow}>
         <Text variant="headline">{t('planning.reminders.section')}</Text>
-        <InfoButton title={t('planning.reminders.section')} lines={[t('planning.reminders.hint')]} testID="reminders-info" />
+        <InfoButton
+          title={t('planning.reminders.section')}
+          lines={[t(NO_REMINDERS_HERE ? 'planning.reminders.siteHint' : 'planning.reminders.hint')]}
+          testID="reminders-info"
+        />
       </View>
       <Card elevated={false} padding="none">
         {value.length === 0 ? (

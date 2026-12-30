@@ -26,6 +26,18 @@ function phone(): InstallGuide | null {
   return /Android/.test(agent) ? 'android' : null;
 }
 
+/** Site ouvert sur un iPhone ou un iPad (icône comprise). */
+export function onIphone(): boolean {
+  return phone() === 'iphone';
+}
+
+/** Safari lui-même : ni l'icône de l'écran d'accueil, ni Chrome ou Firefox pour iPhone, ni le navigateur d'une autre appli. */
+export function isPlainSafari(): boolean {
+  if (!onSite() || isInstalledSite()) return false;
+  const agent = navigator.userAgent ?? '';
+  return /Safari\//.test(agent) && !/Chrome|CriOS|FxiOS|EdgiOS|OPT\/|OPiOS|DuckDuckGo|GSA\/|Android/.test(agent);
+}
+
 /** Quel mode d'emploi montrer ; `null` si c'est déjà fait, sur un ordinateur ou dans l'app. */
 export function installGuide(): InstallGuide | null {
   return isInstalledSite() ? null : phone();
