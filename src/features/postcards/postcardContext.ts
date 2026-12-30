@@ -2,10 +2,15 @@
  * Ce que l'on sait du voyage pour pré-remplir une carte (destination, dates, prénom), et les
  * adresses des écrans des cartes postales.
  */
+import { fromPlace } from '@/data/destinations';
+import { shortPlaceName } from '@/domain/placeNames';
 import type { TemplateContext } from '@/domain/postcardTemplates';
+import { isRoadTrip, routeSummary } from '@/domain/roadTrip';
 import type { ID, Trip, User } from '@/domain/types';
 import { t } from '@/i18n';
-import { routeLabel } from '@/domain/roadTrip';
+
+/** Ce qui tient sur UNE ligne au recto d'une carte (`fitTextLayerSize`). */
+const TITLE_MAX = 28;
 
 /** « mai 2027 » et « 12.05.2027 » à partir d'un jour `YYYY-MM-DD` (chaînes vides si la date est illisible). */
 function dateLabels(iso: string): { dateLabel: string; dayLabel: string } {
@@ -21,15 +26,18 @@ function dateLabels(iso: string): { dateLabel: string; dayLabel: string } {
 
 /** Textes de pré-remplissage d'une carte pour ce voyage et cette personne. */
 export function templateContextFor(trip: Trip, me: User): TemplateContext {
-  const destination = (routeLabel(trip.destination) || trip.name || '').trim();
+  // Road trip : toutes les étapes si elles tiennent, sinon la première et la dernière. Une ville : son nom entier, sans ce qui la précise.
+  const destination = isRoadTrip(trip.destination) ? routeSummary(trip.destination, TITLE_MAX) : shortPlaceName(trip.destination || trip.name || '');
+  const from = fromPlace(destination);
   const { dateLabel, dayLabel } = dateLabels(trip.startDate);
   return {
     destination,
     dateLabel,
     dayLabel,
     name: me.name.trim(),
-    lead: destination ? t('postcards.context.lead') : '',
-    greeting: destination ? t('postcards.context.greeting', { destination }) : t('postcards.context.greetingNoPlace'),
+    // « Bons baisers d’ » au-dessus de « Italie » ; « Bons baisers » au-dessus de « Le Havre ».
+    lead: destination ? t('postcards.context.greeting', { from: from.endsWith(destination) ? from.slice(0, -destination.length).trim() : '' }).trim() : '',
+    greeting: destination ? t('postcards.context.greeting', { from }) : t('postcards.context.greetingNoPlace'),
     closing: t('postcards.context.closing'),
     stampValue: t('postcards.context.stampValue'),
   };
@@ -37,8 +45,8 @@ export function templateContextFor(trip: Trip, me: User): TemplateContext {
 
 /** Titre proposé pour une nouvelle carte. */
 export function defaultPostcardTitle(trip: Trip): string {
-  const destination = routeLabel(trip.destination || '').trim();
-  return destination ? t('postcards.context.defaultTitle', { destination }) : t('postcards.context.defaultTitleNoPlace');
+  const from = fromPlace(trip.destination, TITLE_MAX);
+  return from ? t('postcards.context.defaultTitle', { from }) : t('postcards.context.defaultTitleNoPlace');
 }
 
 export function postcardsPath(tripId: ID): string {

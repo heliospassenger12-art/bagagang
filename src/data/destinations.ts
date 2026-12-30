@@ -22,8 +22,8 @@ import {
   type Zone,
 } from '@/domain/destinations';
 import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
-import { atTown, shortPlaceName } from '@/domain/placeNames';
-import { formatRoute, mainDestination, parseRoute } from '@/domain/roadTrip';
+import { atTown, placeFrom, shortPlaceName } from '@/domain/placeNames';
+import { formatRoute, mainDestination, parseRoute, ROUTE_ARROW, routeSummary } from '@/domain/roadTrip';
 
 import { AREA_CENTERS } from './catalog/tops/around/centers';
 import { skiDestinations } from './ski';
@@ -433,4 +433,11 @@ export function atPlace(text: string): string {
   if (isZone(place)) return place.at;
   // « Vienne Autriche », « à Lyon » : le nom de la ville ; « Firenze » reste comme la personne l'écrit.
   return CITY_ZONES[place.key] ?? atTown(namesOf(place).includes(normalizeDestination(shortPlaceName(said))) ? said : place.name);
+}
+
+/** « de Lyon », « d’Annecy », « du Japon », « de Lisbonne → Faro » : le voyage dans un titre (« Souvenirs de… »), en `max` caractères au plus. */
+export function fromPlace(destination: string, max = Infinity): string {
+  const summary = routeSummary(destination, max);
+  const [first = ''] = summary.split(` ${ROUTE_ARROW} `);
+  return first ? placeFrom(atPlace(first)) + summary.slice(first.length) : '';
 }

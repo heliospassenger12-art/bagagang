@@ -85,7 +85,8 @@ describe('étapes écrites dans la destination', () => {
     expect(routeSummary(route, 24)).toBe('Lisbonne → Lagos');
     expect(routeSummary(route, 10)).toBe('Lisbonne');
     expect(routeSummary('Saint-Rémy-de-Provence', 24)).toBe('Saint-Rémy-de-Provence');
-    expect(routeSummary('Saint-Rémy-de-Provence', 15)).toBe('Saint-Rémy-de');
+    expect(routeSummary('Saint-Rémy-de-Provence', 15)).toBe('Saint-Rémy');
+    expect(routeSummary('Saint-Quentin-en-Yvelines', 24)).toBe('Saint-Quentin');
     expect(routeSummary('Split, Croatie', 24)).toBe('Split');
     expect(routeSummary('', 24)).toBe('');
   });

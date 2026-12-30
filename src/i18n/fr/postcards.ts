@@ -27,12 +27,11 @@ export const postcards = {
 
   /** Pré-remplissage à partir du voyage. */
   context: {
-    lead: 'Bons baisers de',
-    greeting: 'Bons baisers de {destination}',
+    greeting: 'Bons baisers {from}',
     greetingNoPlace: 'Bons baisers',
     closing: 'Je vous embrasse,',
     stampValue: 'Lettre verte',
-    defaultTitle: 'Carte de {destination}',
+    defaultTitle: 'Carte {from}',
     defaultTitleNoPlace: 'Ma carte postale',
     copyTitle: 'Copie de {title}',
     months: 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre',
@@ -653,7 +652,7 @@ export const postcards = {
     nameHelper: 'Facultatif. Seul ce prénom est gardé dans votre historique, jamais le numéro.',
     note: 'Petit mot d’accompagnement',
     noteHelper: 'Vous pourrez encore le modifier dans Messages.',
-    defaultNote: 'Une carte postale de {destination} pour toi !',
+    defaultNote: 'Une carte postale {from} pour toi !',
     defaultNoteNoPlace: 'Une carte postale pour toi !',
     image: 'Image envoyée',
     imageBoth: 'Recto et verso',

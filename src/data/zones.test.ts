@@ -3,10 +3,11 @@ import { join } from 'node:path';
 
 import { catalogCityFor } from '@/data/catalog';
 import { AREA_CENTERS } from '@/data/catalog/tops/around/centers';
-import { ALL_COUNTRIES, atPlace, countryHint, DESTINATIONS, knownDestination, knownPlace, PLACES, placeLabel, tidyDestination, ZONES } from '@/data/destinations';
+import { ALL_COUNTRIES, atPlace, countryHint, fromPlace, DESTINATIONS, knownDestination, knownPlace, PLACES, placeLabel, tidyDestination, ZONES } from '@/data/destinations';
 import { CITY_ZONES } from '@/data/zones';
-import { namesOf, searchDestinations } from '@/domain/destinations';
+import { namesOf, normalizeDestination, searchDestinations } from '@/domain/destinations';
 import { haversineMeters } from '@/domain/itinerary';
+import { shortPlaceName } from '@/domain/placeNames';
 import { exactTown, joinTowns, readTowns, searchTowns, townShards, type Town } from '@/domain/towns';
 
 const read = new Map<string, Town[]>();
@@ -53,13 +54,15 @@ describe('régions, îles, pays et parcs', () => {
     for (const key of Object.keys(CITY_ZONES)) expect(DESTINATIONS.some((city) => city.key === key)).toBe(true);
   });
 
-  it('prennent leur point dans nos données : la ville citée est bien là', () => {
+  it('prennent leur point dans nos données : celui des tops, sinon celui de la ville citée', () => {
     const wrong = ZONES.flatMap((zone) => {
-      if (!zone.town) return [];
-      // Le centre d'une très grande ville n'est pas au même endroit dans les deux relevés (Mexico, Hô Chi Minh-Ville).
-      const near = townsFor(zone.town).some((town) => haversineMeters(town.point, zone.point) < 10_000);
-      const known = DESTINATIONS.some((city) => namesOf(city).includes(namesOf({ key: '', name: zone.town, country: '' })[0] ?? ''));
-      return near || known ? [] : [`${zone.name} : ${zone.town}`];
+      const center = zone.area ? AREA_CENTERS[zone.area] : undefined;
+      if (!zone.town || (center && haversineMeters({ latitude: center[1], longitude: center[2] }, zone.point) < 1000)) return [];
+      const name = normalizeDestination(zone.town);
+      const named = townsFor(zone.town).filter((town) => namesOf({ ...town, name: shortPlaceName(town.name) }).includes(name));
+      const points = [...named.map(({ point }) => point), catalogCityFor(zone.town)?.center];
+      const nearest = Math.min(...points.map((point) => (point ? haversineMeters(point, zone.point) / 1000 : Infinity)));
+      return nearest < 10 ? [] : [`${zone.name} : ${zone.town}, ${Math.round(nearest)} km`];
     });
     expect(wrong).toEqual([]);
   });
@@ -94,6 +97,22 @@ describe('régions, îles, pays et parcs', () => {
       'Ontario (Californie)': 'à Ontario',
     };
     expect(Object.fromEntries(Object.keys(said).map((text) => [text, atPlace(text)]))).toEqual(said);
+  });
+
+  it('avec « de » dans un titre, étapes comprises', () => {
+    const said: Record<string, string> = {
+      Lyon: 'de Lyon',
+      Annecy: 'd’Annecy',
+      'Le Havre': 'du Havre',
+      Italie: 'd’Italie',
+      Corse: 'de Corse',
+      Japon: 'du Japon',
+      'Île de Ré': 'de l’île de Ré',
+      'Rome, Italie': 'de Rome',
+      'Lisbonne (2 nuits) → Porto (3 nuits)': 'de Lisbonne → Porto',
+      '': '',
+    };
+    expect(Object.fromEntries(Object.keys(said).map((text) => [text, fromPlace(text)]))).toEqual(said);
   });
 });
 

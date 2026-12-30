@@ -11,7 +11,7 @@
  */
 import { canBroadcastMedia, canView, canViewMedia, isTripMember } from './permissions';
 import type { Album, ID, ISODate, MediaItem, Montage, MontageFormat, MontageStatus, Trip } from './types';
-import { routeLabel } from './roadTrip';
+import { routeSummary } from './roadTrip';
 
 // ---------------------------------------------------------------------------
 // Limites et formats
@@ -73,9 +73,9 @@ const MONTHS = [
   'décembre',
 ];
 
-/** « Rome, Italie » → « Rome » : le nom court du lieu, pour les titres. */
+/** « Rome, Italie » → « Rome » : le nom court du lieu, pour les titres. Un long road trip : sa première et sa dernière étape. */
 export function shortDestination(destination: string): string {
-  return routeLabel(destination).split(',')[0].replace(/\s+/g, ' ').trim();
+  return routeSummary(destination.replace(/\s+/g, ' ').trim(), 28);
 }
 
 /** Carton de titre proposé : « Rome · mai 2027 » (lieu et mois du départ). */

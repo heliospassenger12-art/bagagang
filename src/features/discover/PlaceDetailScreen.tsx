@@ -156,7 +156,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
   };
 
   // « Réserver » : lien d'un partenaire signé, sinon recherche neutre ; rien pour un lieu gratuit en plein air.
-  const booking = placeBookingLink(place, data.city?.name ?? trip.destination ?? '', PARTNER_PROGRAMS, {
+  const booking = placeBookingLink(place, data.city?.name ?? data.placeName, PARTNER_PROGRAMS, {
     activities: t('partners.book.searchActivities'),
     restaurants: t('partners.book.searchRestaurants'),
   });

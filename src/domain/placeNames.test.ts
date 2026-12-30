@@ -1,4 +1,4 @@
-import { atTown, placeAt, shortPlaceName } from './placeNames';
+import { atTown, placeAt, placeFrom, shortPlaceName } from './placeNames';
 
 describe('dire un endroit', () => {
   it('raccourcit le nom à montrer, jamais au milieu d’un mot', () => {
@@ -31,5 +31,13 @@ describe('dire un endroit', () => {
     expect(placeAt('dans l’', 'Ain')).toBe('dans l’Ain');
     expect(placeAt('à', 'Les Saintes')).toBe('aux Saintes');
     expect(placeAt('à la Barbade', 'La Barbade')).toBe('à la Barbade');
+  });
+
+  it('dit aussi d’où l’on vient', () => {
+    const from = (texts: string[]) => texts.map(placeFrom);
+    expect(from(['à Lyon', 'à Annecy', 'à Évora', 'au Havre', 'aux Sables-d’Olonne', 'à La Rochelle'])).toEqual(['de Lyon', 'd’Annecy', 'd’Évora', 'du Havre', 'des Sables-d’Olonne', 'de La Rochelle']);
+    expect(from(['en Italie', 'en Corse', 'au Japon', 'aux Pays-Bas', 'à la Barbade'])).toEqual(['d’Italie', 'de Corse', 'du Japon', 'des Pays-Bas', 'de la Barbade']);
+    expect(from(['sur l’île de Ré', 'dans les Alpes', 'dans le Verdon', 'dans l’Ain', 'sur la Côte d’Azur'])).toEqual(['de l’île de Ré', 'des Alpes', 'du Verdon', 'de l’Ain', 'de la Côte d’Azur']);
+    expect(from(['à Hyères', 'à Hambourg', 'à Yvoire', 'à Yaoundé', 'en Hongrie'])).toEqual(['d’Hyères', 'de Hambourg', 'd’Yvoire', 'de Yaoundé', 'de Hongrie']);
   });
 });

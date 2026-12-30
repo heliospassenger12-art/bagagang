@@ -575,6 +575,17 @@ describe('modèles', () => {
     }
   });
 
+  it('timbre et cachet d’un road trip : des noms entiers, jamais « SAGRES FA »', () => {
+    const marks = (destination: string) => {
+      const { stamp, postmark } = buildTemplateDesign('roadtrip', { ...CTX, destination }, 'landscape').back;
+      return [stamp.label, postmark.place];
+    };
+    expect(marks('Lisbonne → Evora → Sagres')).toEqual(['LISBONNE → SAGRES', 'Lisbonne → Sagres']);
+    expect(marks('Nice → Gênes')).toEqual(['NICE → GÊNES', 'Nice → Gênes']);
+    expect(marks('Saint-Quentin-en-Yvelines')).toEqual(['SAINT-QUENTIN', 'Saint-Quentin-en-Yvelines']);
+    expect(buildBlankDesign({ ...CTX, destination: 'Lisbonne → Evora → Sagres' }).back.postmark.place).toBe('Lisbonne → Sagres');
+  });
+
   it('un voyage sans destination ne crée pas de texte vide', () => {
     const design = buildTemplateDesign('minimal', { ...CTX, destination: '', greeting: '', dateLabel: '' }, 'landscape');
     expect(design.front.layers).toEqual([]);

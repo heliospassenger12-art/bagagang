@@ -264,6 +264,7 @@ describe('partage social', () => {
     expect(buildHashtags(trip, 'Colisée')).toEqual(['#Rome', '#Colisee', '#CityTrip', '#Voyage', '#BagaGang']);
     expect(buildHashtags(trip, 'Jour 1')).toEqual(['#Rome', '#CityTrip', '#Voyage', '#BagaGang']);
     expect(buildHashtags(makeTrip({ destination: 'Lisbonne', type: 'other' }))).toEqual(['#Lisbonne', '#Voyage', '#BagaGang']);
+    expect(buildHashtags(makeTrip({ destination: 'Sagres (Faro) (2 nuits) → Lagos, Portugal', type: 'other' }))[0]).toBe('#Sagres');
   });
 
   it('pré-remplit une légende avec lieu, dates, album et hashtags', () => {

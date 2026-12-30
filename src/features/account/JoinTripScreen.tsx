@@ -7,6 +7,7 @@ import { useSession } from '@/data/session';
 import { syncState, useSyncState } from '@/data/syncState';
 import { db } from '@/data/db';
 import { formatTripDates, OPEN_END } from '@/domain/oneWay';
+import { routeLabel } from '@/domain/roadTrip';
 import type { ISODate } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t, tn } from '@/i18n';
@@ -123,7 +124,7 @@ export function JoinTripScreen() {
                 <Text variant="headline">
                   {preview.name}
                 </Text>
-                {preview.destination ? <Text tone="secondary">{preview.destination}</Text> : null}
+                {preview.destination ? <Text tone="secondary">{routeLabel(preview.destination)}</Text> : null}
                 <Text variant="footnote" tone="secondary">
                   {formatTripDates({ startDate: preview.start_date as ISODate, endDate: preview.end_date as ISODate, oneWay: preview.end_date === OPEN_END })}
                   {' · '}

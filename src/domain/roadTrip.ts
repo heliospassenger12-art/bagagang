@@ -86,7 +86,7 @@ export function routeLabel(destination: string): string {
 
 /**
  * La même chose dans une petite place (cachet, timbre, titre) : toutes les étapes si elles tiennent, sinon la première et la dernière, sinon
- * la première. Jamais un nom coupé au milieu, sauf un nom seul plus long que la place : il s'arrête à un mot.
+ * la première. Jamais un nom coupé au milieu ; un nom seul plus long que la place s'arrête à un mot (« Saint-Rémy »).
  */
 export function routeSummary(destination: string, max: number): string {
   const names = (isRoadTrip(destination) ? parseRoute(destination).map((stop) => stop.name) : [destination]).map(shortPlaceName);
@@ -94,7 +94,10 @@ export function routeSummary(destination: string, max: number): string {
   const ends = names.length > 2 ? [[first, names[names.length - 1] ?? '']] : [];
   const fits = [names, ...ends, [first]].map((list) => list.join(` ${ROUTE_ARROW} `)).find((text) => text.length <= max);
   if (fits !== undefined) return fits;
-  const cut = first.slice(0, max + 1).replace(/[\s-][^\s-]*$/, '');
+  const cut = first
+    .slice(0, max + 1)
+    .replace(/[\s-][^\s-]*$/, '')
+    .replace(/(?:[\s-](?:de|du|des|d|en|la|le|les|lès|sur|sous|aux?|et))+$/i, '');
   return cut.length <= max && cut !== '' ? cut : first.slice(0, max);
 }
 

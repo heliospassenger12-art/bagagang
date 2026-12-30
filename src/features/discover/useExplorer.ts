@@ -42,16 +42,16 @@ export interface ExplorerChoice {
 /** Tout ce qu'Explorer sait montrer : lieux connus, catalogue du séjour et recherches gardées, rangés selon les goûts. */
 export function useExplorer(ctx: TripContext, { around, allPrices = false }: ExplorerChoice = {}) {
   const data = useDiscoverData(ctx);
-  const { city, places, profiles, myRow, steps, center, radiusKm, placeName, resort, centerKnown, seasonal, stay, reachKm: aroundKm } = data;
+  const { city, places, profiles, myRow, steps, center, radiusKm, placeName, wide, resort, centerKnown, seasonal, stay, reachKm: aroundKm } = data;
   const style = tripStyle(ctx.trip);
   const counts = useCompanions(ctx.tripId, ctx.me.id);
   const noDog = withoutDog(counts);
 
   const anchors = useMemo(() => {
     const list: Anchor[] = [];
-    if (city) list.push({ key: 'city', label: t('discover.screen.aroundCity', { city: city.name }), ...city.center });
-    // Lieu connu hors catalogue (station de ski, idée de « Où partir ? ») : son nom ; sinon le milieu des étapes.
-    else if (center) list.push({ key: 'city', label: centerKnown ? t('discover.screen.aroundCity', { city: placeName }) : t('discover.screen.aroundPosition'), ...center });
+    // Lieu connu : son nom (« Lyon, centre », « Corse ») ; sinon le milieu des étapes.
+    const name = wide ? placeName : t('discover.screen.aroundCity', { city: placeName });
+    if (center) list.push({ key: 'city', label: centerKnown ? name : t('discover.screen.aroundPosition'), ...center });
     for (const step of steps) {
       list.push({ key: `event:${step.event.id}`, label: `${formatTime(step.event.startsAt, step.event.startTimezone)} · ${step.event.title}`, ...step.point });
     }
@@ -62,7 +62,7 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false }: Exp
       if (place) list.splice(1, 0, { key: place.id, label: place.name, latitude: place.latitude, longitude: place.longitude, placeId: place.id });
     }
     return list;
-  }, [city, center, centerKnown, placeName, steps, myRow, around]);
+  }, [center, centerKnown, placeName, wide, steps, myRow, around]);
   const anchor: Anchor | null = anchors.find((item) => item.key === around) ?? anchors[0] ?? null;
 
   // Lieux OpenStreetMap déjà trouvés autour de ce point (gardés sur le téléphone, voir `OsmCard`).

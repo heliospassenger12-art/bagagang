@@ -9,6 +9,7 @@ import { fillEmptySlots } from '@/domain/postcardDefaults';
 import { setSlotPhoto } from '@/domain/postcardEdit';
 import { POSTCARD_TEMPLATE_IDS, buildBlankDesign, buildTemplateDesign, surpriseDesign, type PostcardTemplateId } from '@/domain/postcardTemplates';
 import { cardSize, POSTCARD_LIMITS, type PostcardDesign, type PostcardOrientation, type PostcardPhoto } from '@/domain/postcards';
+import { routeLabel } from '@/domain/roadTrip';
 import { errorMessage } from '@/features/common/errorMessage';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { Notice } from '@/features/share/Notice';
@@ -212,7 +213,7 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
         contentContainerStyle={{ paddingBottom: spacing.xxl }}>
         <StickerTop
           title={t('postcards.create.question')}
-          subtitle={trip.destination || trip.name}
+          subtitle={routeLabel(trip.destination) || trip.name}
           colors={memoryColors.postcards}
           sticker="mailer"
           back={() => goBackOr(postcardsPath(tripId))}

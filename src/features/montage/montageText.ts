@@ -1,5 +1,6 @@
 /** Phrases des montages construites à partir du dictionnaire (états, formats, compteurs, prénoms). */
-import { clockDuration, countKinds, estimateDurationMs, shortDestination } from '@/domain/montage';
+import { fromPlace } from '@/data/destinations';
+import { clockDuration, countKinds, estimateDurationMs } from '@/domain/montage';
 import { filmDurationMs } from '@/domain/montageEdit';
 import type { MediaItem, Montage, MontageFormat, MontageStatus, Trip } from '@/domain/types';
 import { dePrefix } from '@/features/albums/albumModel';
@@ -50,8 +51,7 @@ export function formatHint(format: MontageFormat): string {
 
 /** Titre proposé à la création : « Souvenirs de Rome », « Souvenirs d’Amsterdam ». */
 export function defaultMontageTitle(trip: Pick<Trip, 'destination' | 'name'>): string {
-  const place = shortDestination(trip.destination) || trip.name.trim();
-  return t('montage.form.defaultTitle', { de: dePrefix(place), place });
+  return t('montage.form.defaultTitle', { from: fromPlace(trip.destination || trip.name, 40) });
 }
 
 /** « 12 médias · environ 0:45 », ou « Aucun média ». */

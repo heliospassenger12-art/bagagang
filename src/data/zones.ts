@@ -169,7 +169,7 @@ const REGIONS: readonly Row[] = [
   ['Kerry', 'IE', 'dans le', [52.06, -9.509, 'Killarney'], 'ring of kerry|anneau du kerry'],
   ['Cyclades', 'GR', 'dans les', [37.106, 25.376, 'Náxos']],
   ['Péloponnèse', 'GR', 'dans le', [37.569, 22.807, 'Nauplie', 'GR:Péloponnèse']],
-  ['Îles Ioniennes', 'GR', 'dans les', [39.667, 19.75, 'Corfou', 'GR:Périphérie des Îles Ioniennes']],
+  ['Îles Ioniennes', 'GR', 'dans les', [39.624, 19.92, 'Corfou', 'GR:Périphérie des Îles Ioniennes']],
   ['Dodécanèse', 'GR', 'dans le', [36.893, 27.288, 'Kos']],
   ['Chalcidique', 'GR', 'en', [40.377, 23.441, 'Polýgyros'], 'halkidiki'],
   ['Eubée', 'GR', 'en', [38.464, 23.603, 'Chalcis'], 'evia'],

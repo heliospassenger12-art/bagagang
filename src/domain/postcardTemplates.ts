@@ -28,6 +28,7 @@ import {
   type PostcardStickerLayer,
   type PostcardTextLayer,
 } from './postcards';
+import { isRoadTrip, routeSummary } from './roadTrip';
 
 /** Ce que l'on sait du voyage pour pré-remplir une carte. Tous les textes viennent de l'écran (traductions). */
 export interface TemplateContext {
@@ -733,6 +734,9 @@ function buildLayers(specs: LayerSpec[], orientation: PostcardOrientation): Post
   return layers;
 }
 
+/** Le lieu du timbre et du cachet, écrit tout petit : un nom entier, ou le début et la fin d'un road trip. Jamais « SAGRES FA ». */
+const markOf = (destination: string, max: number): string => routeSummary(destination, isRoadTrip(destination) ? 20 : max);
+
 /** Carte complète créée à partir d'un modèle, sans photo, pré-remplie avec le voyage. */
 export function buildTemplateDesign(
   templateId: PostcardTemplateId,
@@ -767,10 +771,10 @@ export function buildTemplateDesign(
         mode: 'art',
         art: spec.back.stamp,
         color: spec.back.stampColor,
-        label: ctx.destination.toUpperCase().slice(0, 24),
+        label: markOf(ctx.destination, 24).toUpperCase(),
         value: ctx.stampValue,
       },
-      postmark: { enabled: true, place: ctx.destination, date: ctx.dayLabel, color: spec.back.ink },
+      postmark: { enabled: true, place: markOf(ctx.destination, 28), date: ctx.dayLabel, color: spec.back.ink },
       airmail: spec.back.airmail,
     },
   });
@@ -788,8 +792,8 @@ export function buildBlankDesign(ctx: TemplateContext, orientation: PostcardOrie
       ...blank.back,
       closing: ctx.closing,
       signatureText: ctx.name,
-      stamp: { ...blank.back.stamp, label: ctx.destination.toUpperCase().slice(0, 24), value: ctx.stampValue },
-      postmark: { ...blank.back.postmark, place: ctx.destination, date: ctx.dayLabel },
+      stamp: { ...blank.back.stamp, label: markOf(ctx.destination, 24).toUpperCase(), value: ctx.stampValue },
+      postmark: { ...blank.back.postmark, place: markOf(ctx.destination, 28), date: ctx.dayLabel },
     },
   });
 }

@@ -61,7 +61,7 @@ export const montage = {
     moreSummary: 'Texte d’ouverture',
     createTitle: 'Nouveau montage',
     editTitle: 'Modifier le montage',
-    defaultTitle: 'Souvenirs {de}{place}',
+    defaultTitle: 'Souvenirs {from}',
     titleLabel: 'Titre',
     titlePlaceholder: 'Ex. Souvenirs de Rome',
     titleRequired: 'Donnez un titre au montage.',

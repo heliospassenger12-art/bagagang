@@ -117,6 +117,7 @@ describe('textes par défaut', () => {
   it('garde le nom court du lieu', () => {
     expect(shortDestination('Rome, Italie')).toBe('Rome');
     expect(shortDestination('  New   York ')).toBe('New York');
+    expect(shortDestination('Lisbonne (3 nuits) → Evora (2 nuits) → Sagres (Faro) → Lagos, Portugal')).toBe('Lisbonne → Lagos');
   });
 
   it('propose « lieu · mois année » pour le carton de titre', () => {

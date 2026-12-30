@@ -1,13 +1,14 @@
 import { useMemo } from 'react';
 
 import { catalogCityFor, catalogPlacesOf } from '@/data/catalog';
-import { atPlace, placeLabel } from '@/data/destinations';
+import { atPlace, knownDestination, placeLabel } from '@/data/destinations';
 import { SEASONAL_EVENTS } from '@/data/catalog/seasonalEvents';
 import { skiResortFor } from '@/data/ski';
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { todayISO } from '@/domain/dates';
+import { isZone } from '@/domain/destinations';
 import { groupAgreement, interestsOf, profilesForViewer } from '@/domain/interests';
 import { sortByStart, startPointOf, type GeoPoint } from '@/domain/itinerary';
 import { canView } from '@/domain/permissions';
@@ -71,7 +72,10 @@ export function useDiscoverData(ctx: TripContext) {
     // Le nom à dire et à chercher sur le web (« Faro », même si ses lieux sont rangés sous l'Algarve), et sa phrase (« en Corse »).
     const placeName = placeLabel(focus, city?.name);
     const at = placeName ? atPlace(placeName === city?.name ? placeName : focus) : '';
-    return { city, places, profiles, agreement, myRow, steps, center, radiusKm, rows, seasonal, stay, placeName, at, resort, centerKnown: known !== null || !!around, reachKm };
+    // Une région, une île ou un pays n'a pas de « centre ».
+    const said = knownDestination(focus);
+    const wide = !!said && isZone(said);
+    return { city, places, profiles, agreement, myRow, steps, center, radiusKm, rows, seasonal, stay, placeName, at, wide, resort, centerKnown: !!city || known !== null || !!around, reachKm };
   }, [storedRows, profile, events, trip, tripId, me.id, radiusKm, focus, around]);
 }
 

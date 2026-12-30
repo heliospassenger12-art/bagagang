@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { fromPlace } from '@/data/destinations';
 import { MESSAGE_NOTE_LENGTH, RECIPIENT_NAME_LENGTH, cleanRecipientNumber, recipientFirstName } from '@/domain/postcardDelivery';
 import type { ID, Postcard, Trip } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -15,7 +16,6 @@ import { Button, Icon, SegmentedControl, SelectRow, Sheet, Text, TextField, useT
 
 import { fileLabels } from './deliveryLabels';
 import type { PostcardRenders } from './usePostcardRenders';
-import { routeLabel } from '@/domain/roadTrip';
 
 export interface SendMessageSheetProps {
   visible: boolean;
@@ -60,8 +60,8 @@ type Result =
   | { kind: 'refused'; message: string };
 
 function defaultNote(trip: Trip): string {
-  const destination = routeLabel(trip.destination || '').split(',')[0].trim();
-  return destination ? t('postcards.send.defaultNote', { destination }) : t('postcards.send.defaultNoteNoPlace');
+  const from = fromPlace(trip.destination, 28);
+  return from ? t('postcards.send.defaultNote', { from }) : t('postcards.send.defaultNoteNoPlace');
 }
 
 /**
