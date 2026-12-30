@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { useRef } from 'react';
 import { StyleSheet, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
@@ -25,7 +26,10 @@ export interface FabProps {
    * Passer `false` dans un écran à onglets : la barre d'onglets occupe déjà cette zone.
    */
   safeArea?: boolean;
-  /** 1 : le bouton s'écarte vers le bas ; 0 : il est à sa place. Voir `useFabAside`. */
+  /**
+   * 1 : le bouton s'écarte vers le bas ; 0 : il est à sa place, et la liste s'efface sous lui au lieu d'être à moitié
+   * cachée. Voir `useFabAside`.
+   */
   aside?: SharedValue<number>;
   /** Vibration à l'appui (par défaut `'light'`). */
   haptic?: HapticKind;
@@ -42,12 +46,12 @@ const FAB_SIZE = 56;
  */
 export const FAB_CLEARANCE = 16 + FAB_SIZE + 40;
 
-/** De quoi disparaître sous le bord de l'écran, ombre comprise. */
-const ASIDE_SHIFT = FAB_SIZE + 60;
+/** Hauteur sur laquelle la liste s'efface, au-dessus du bouton. */
+const FADE = 28;
 
 /**
- * Écarte le bouton pendant qu'on descend dans la liste, où il cacherait des montants et des boutons, et le
- * ramène dès qu'on remonte, ou tout en bas : là, la liste lui laisse sa place (`FAB_CLEARANCE`).
+ * Écarte le bouton pendant qu'on descend dans la liste, pour la lire en entier, et le ramène dès qu'on remonte,
+ * ou tout en bas : là, la liste lui laisse sa place (`FAB_CLEARANCE`).
  * Donner `onScroll` à la liste et `aside` au `Fab` ; `show()` quand le contenu change d'un coup (autre volet).
  */
 export function useFabAside() {
@@ -88,9 +92,14 @@ export function Fab({
   const theme = useTheme();
   const insets = useSafeInsets();
   const { colors, spacing, radius } = theme;
+  const place: ViewStyle = {
+    right: spacing.lg + insets.right,
+    bottom: spacing.lg + bottomOffset + (safeArea ? insets.bottom : 0),
+  };
+  const veil = Number(place.bottom) + FAB_SIZE + spacing.sm + FADE;
   const asideStyle = useAnimatedStyle(() => {
     const shift = aside ? aside.get() : 0;
-    return { opacity: 1 - shift, transform: [{ translateY: shift * ASIDE_SHIFT }] };
+    return { opacity: 1 - shift, transform: [{ translateY: shift * veil }] };
   });
 
   const button = (
@@ -103,12 +112,11 @@ export function Fab({
       testID={testID}
       style={[
         styles.base,
+        aside ? null : [styles.floating, place],
         theme.shadow.lg,
         {
           backgroundColor: colors.accent,
           borderRadius: radius.pill,
-          right: spacing.lg + insets.right,
-          bottom: spacing.lg + bottomOffset + (safeArea ? insets.bottom : 0),
           paddingHorizontal: label ? spacing.xl - 4 : 0,
           gap: spacing.sm,
         },
@@ -123,19 +131,30 @@ export function Fab({
       ) : null}
     </PressableScale>
   );
-  return aside ? <Animated.View style={[StyleSheet.absoluteFill, styles.layer, asideStyle]}>{button}</Animated.View> : button;
+  if (!aside) return button;
+  // Deux calques à leur juste taille, jamais un seul sur tout l'écran : il prendrait les touchers de la liste.
+  return (
+    <>
+      <Animated.View style={[styles.floating, styles.veil, { height: veil }, asideStyle]} pointerEvents="none">
+        <LinearGradient
+          colors={[`${colors.background}00`, colors.background, colors.background]}
+          locations={[0, FADE / veil, 1]}
+          style={StyleSheet.absoluteFill}
+        />
+      </Animated.View>
+      <Animated.View style={[styles.floating, place, asideStyle]}>{button}</Animated.View>
+    </>
+  );
 }
 
 const styles = StyleSheet.create({
   base: {
-    position: 'absolute',
     minHeight: FAB_SIZE,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 10,
   },
+  floating: { position: 'absolute', zIndex: 10 },
   round: { width: FAB_SIZE },
-  // Calque transparent au toucher : seul le bouton répond.
-  layer: { zIndex: 10, pointerEvents: 'box-none' },
+  veil: { left: 0, right: 0, bottom: 0 },
 });

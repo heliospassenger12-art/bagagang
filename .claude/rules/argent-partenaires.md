@@ -40,7 +40,7 @@ paths:
   « Dépenses » (`MyTab`) : UNE carte colorée dit où j'en suis et avec qui le régler, trois chiffres, le calcul rangé sous
   « Voir le détail », puis la liste ; une catégorie garde partout sa couleur (`CategoryBubble`). Vide : quatre catégories
   à toucher (`ExpensesEmpty`, `/expense/new?category=`). Le bouton orange s'écarte pendant qu'on descend et revient en
-  remontant ou tout en bas (`useFabAside`) : il ne cache ni montant ni bouton. « Groupe » : visages et « Inviter » sous le titre (`GroupBar`) ;
+  remontant ou tout en bas ; à sa place, la liste s'efface sous lui (`useFabAside`) : ni montant ni bouton à moitié caché. « Groupe » : visages et « Inviter » sous le titre (`GroupBar`) ;
   vide, trois phrases qui remplissent le champ SANS rien envoyer (`ChatEmpty`). La coupure de réseau simulée est dans
   Réglages › Démonstration (`OfflineDemoSetting`).
 

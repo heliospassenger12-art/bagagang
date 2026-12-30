@@ -234,7 +234,6 @@ export const expenses = {
       one: '{count} virement suffit pour tout équilibrer.',
       other: '{count} virements suffisent pour tout équilibrer.',
     },
-    transfer: '{from} → {to}',
     transferA11y: '{from} doit {amount} à {to}',
     markPaid: 'Marquer comme remboursé',
     sheetTitle: 'C’est remboursé ?',

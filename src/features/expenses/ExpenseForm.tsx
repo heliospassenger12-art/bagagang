@@ -245,27 +245,27 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.lg }}>
         {/* Privé ou partagé : toujours visible en haut, et mis à jour dès qu'on touche l'interrupteur. */}
-        <View style={[styles.row, { gap: spacing.sm }]}>
-          <VisibilityBadge
-            visibility={draft.isPrivate ? 'private' : 'group'}
-            long
-            editable={false}
-            testID="expense-visibility"
-          />
-          {expense ? (
-            <View style={styles.flex}>
-              <Text variant="footnote" tone="secondary" numberOfLines={1} testID="expense-owner">
+        <View style={{ gap: spacing.xs }}>
+          <View style={[styles.row, { gap: spacing.sm }]}>
+            <VisibilityBadge
+              visibility={draft.isPrivate ? 'private' : 'group'}
+              long
+              editable={false}
+              testID="expense-visibility"
+            />
+            {expense ? (
+              <Text variant="footnote" tone="secondary" numberOfLines={1} style={styles.flex} testID="expense-owner">
                 {expense.ownerId === me.id
                   ? t('expenses.form.createdByYou')
                   : t('expenses.form.createdBy', { name: ownerName })}
               </Text>
-              {/* Tout le monde peut corriger une dépense commune : on voit qui l'a fait. */}
-              {edited ? (
-                <Text variant="footnote" tone="secondary" testID="expense-edited">
-                  {edited}
-                </Text>
-              ) : null}
-            </View>
+            ) : null}
+          </View>
+          {/* Tout le monde peut corriger une dépense commune : on voit qui l'a fait. */}
+          {edited ? (
+            <Text variant="footnote" tone="secondary" testID="expense-edited">
+              {edited}
+            </Text>
           ) : null}
         </View>
 
