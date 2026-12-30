@@ -71,7 +71,8 @@ paths:
 
 - **« Résumé du voyage »** (`src/features/recap/`, `src/domain/recap.ts`, `/trip/<id>/recap`, entrée dans Souvenirs et sur
   la page d'un voyage terminé) : UNE image 4:5 à partager. Seulement des NOMBRES (jours, voyageurs, étapes, souvenirs)
-  comptés sur ce que la personne voit : jamais de prénom, de montant ni de titre. Fond = illustration du voyage ou une
+  comptés sur ce que la personne voit : jamais de prénom, de montant ni de titre. Voyageurs = `partyOf` (personnes prévues et enfants compris) ; étapes = celles
+  du road trip, sinon ce qui est au programme (30/12). Fond = illustration du voyage ou une
   de SES photos (jamais celle d'un autre). Petite carte du trajet (`useRecapMap`, `recapMap`) : le dessin d'abord, remplacé par une
   image de la Terre en 3D dès qu'elle est prête (`recapView.ts`, `EarthMap onPicture` ; ville connue = vue de biais, plusieurs
   étapes = le trajet, région = le pays autour) ; crédits des cartes écrits dessus. Les étapes de la

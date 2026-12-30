@@ -18,6 +18,7 @@ paths:
   - "src/data/*Tiles.ts"
   - "src/data/*Packs.ts"
   - "src/data/town*"
+  - "src/data/zones*"
   - "src/data/inspiration*"
   - "src/data/placePhotos.ts"
   - "src/data/polarPhotos.ts"
@@ -72,6 +73,11 @@ paths:
   habitants, GeoNames puis Wikidata et OpenStreetMap : `docs/villes/monde/autres.py` ; une ville ajoutée ne prend jamais le nom d'une ville déjà là ; `src/domain/towns.ts`, `src/services/towns.ts`, retenues dans `src/data/townBook.ts` pour que `knownDestination` les trouve) et
   `public/lieux/` (lieux connus avec photo, `src/domain/sights.ts`, `useAround`). GÉNÉRÉS : ne pas les éditer. Autour d'une ville on montre
   30 km, et une AUTRE ville n'est jamais une activité (Genève n'est pas « à ne pas manquer » à Annecy).
+- **Régions, îles, pays, parcs** (30/12, `src/data/zones.ts`, écrit À LA MAIN, `zones.test.ts`) : une ligne = nom, pays, sa façon de dire (« en », « au »,
+  « sur l’île de »), le point de la ville où l'on va, autres écritures. Un point se RELÈVE (`public/villes`, `tops/around/centers.ts`, Wikidata), jamais de
+  mémoire : le test le compare à nos données. Pays : `ALL_COUNTRIES`. `catalogCityFor` ne donne que la ville écrite (jamais une voisine ni un homonyme :
+  « Lagos » n'est pas l'Algarve) ; une ville hors catalogue montre aussi les lieux du catalogue tout proches (`catalogPlacesNear`). L'import d'un
+  billet lit `BOOKING_PLACES` (villes qu'une réservation cite souvent), pas les fichiers.
 - **« Je cherche des idées »** (28/12, `/ideas`, `src/features/ideas/`, `src/domain/ideas.ts`, `src/services/ideas.ts`) : la pochette ouvre le
   monde entier. Une recherche (pays, villes), UNE rangée de continents, puis des rangées de photos : à ne pas manquer, insolite, pays, tops 100,
   « Où partir ? ». Page d'un pays (`/ideas/JP`), d'une ville (`/ideas/city`), listes entières ; tout mène à « Nouveau voyage », destination écrite.

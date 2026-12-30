@@ -9,9 +9,12 @@ paths:
   - "src/domain/oneWay.ts"
   - "src/domain/roadTrip.ts"
   - "src/domain/destinations.ts"
+  - "src/domain/placeNames.ts"
   - "src/ui/dateAnchor.ts"
   - "src/ui/DateField.tsx"
   - "src/data/destinations.ts"
+  - "src/data/zones.ts"
+  - "src/services/towns.ts"
   - "docs/pochettes/**"
   - "docs/kling-ouverture/**"
   - "docs/logo/**"
@@ -61,8 +64,11 @@ paths:
   jusqu'au départ ; pendant et après, UNE suggestion (`NextStepCard`, `nextTripStep` ; au retour : le livre s'il y a des photos à soi sur l'appareil ; sinon, pour l'invité qui n'a jamais organisé de voyage, « À votre tour ? » vers `/trip/new` ; sinon les photos à ajouter), fermée pour de bon par sa croix.
 
   Destination (« Où allez-vous ? », `DestinationField`) : propositions des villes connues (`DESTINATIONS`,
-  `src/data/destinations.ts`, recherche dans `src/domain/destinations.ts`) ; une ville reconnue règle fuseau et devise
-  (jamais une devise que l'app ne gère pas) ; une ville INCONNUE ne bloque jamais la création.
+  `src/data/destinations.ts`, recherche dans `src/domain/destinations.ts`), des régions, îles, pays et parcs (`ZONES`, liste écrite à la main dans
+  `src/data/zones.ts` : « Bretagne », « Italie », « Disneyland ») et de toutes les villes (`useDestinationSearch`) ; un endroit reconnu règle fuseau et devise
+  (jamais une devise que l'app ne gère pas) ; un endroit INCONNU ne bloque jamais la création et n'est jamais corrigé. « st malo » et une faute légère se
+  retrouvent. Un nom partagé (30/12) : la ville que tout le monde connaît, les autres sont proposées ; « , Portugal » ou « (Canada) » écrit est respecté.
+  Titres : `atPlace` (« en Corse », « au Japon ») et `fromPlace` (« d’Annecy »), jamais « à » ou « de » collé à la main devant une destination.
 
 - **Dates : on repart toujours de la dernière date vue** (`src/ui/dateAnchor.ts`, `DateField`) : valeur, sinon `openAt`, sinon la dernière
   choisie dans CE voyage, sinon son début ; jamais aujourd'hui. Une fin s'ouvre au lendemain du début. Billet importé avec plusieurs
@@ -70,13 +76,18 @@ paths:
 
 - **Road trip** (`src/domain/roadTrip.ts`, `src/features/roadtrip/`, `/trip/<id>/route`) : un voyage à plusieurs étapes.
   Les étapes sont ÉCRITES DANS LA DESTINATION (« Lisbonne (2 nuits) → Porto → Braga ») : aucune colonne en base, rien
-  à migrer. Ne jamais afficher `trip.destination` brut : `routeLabel(…)` (sans les nuits). Formulaire : bascule
+  à migrer. Ne jamais afficher `trip.destination` brut : `routeLabel(…)` (sans les nuits), ou `routeSummary(…, max)` là où la place est comptée (timbre,
+  cachet, titre d'une carte : les noms entiers, sinon la première et la dernière étape, jamais une moitié de nom). Une étape garde sa parenthèse
+  quand elle la distingue d'une autre ville (« Sagres (Faro) »), affichée « Sagres ». Formulaire : bascule
   « Un endroit / Road trip » (`WhereField`, `RouteStopsEditor` ; 2 étapes au moins, 8 au plus). Ce qui veut UNE ville
   prend la première étape (`mainDestination`, déjà dans `findDestination`, `destinationCityName`, `matchCity`) ou
-  l'étape regardée (`useFocusDestination` : choisie sur ce téléphone avec `StopSwitcher`, sinon celle du jour, sinon
+  l'étape regardée (`useFocusDestination` : celle du créneau qu'on remplit, sinon choisie sur ce téléphone avec `StopSwitcher`, sinon celle du jour, sinon
   la première) pour Activités, Organiser et la météo ; Transports liste toutes les étapes. Distances TOUJOURS « à vol
   d'oiseau » (`routeLegs`), jamais de temps de route inventé : « Voir la route » ouvre Plans / Google Maps. Point
-  d'une étape : ville du catalogue ou idée connue, sinon cherché par son nom (Open-Meteo, comme la météo). La route
+  d'une étape (30/12) : TOUJOURS le sien (`knownStopPoint` ; villes lues à l'ouverture du voyage, `TripTowns`), jamais celui d'une voisine du catalogue
+  (Sagres et Lagos ne sont pas Faro) ; un nom partagé prend la ville qui est sur la route (`onTheWay` : Lagos après Sagres est au Portugal) ;
+  sinon cherché par son nom (Open-Meteo, comme la météo). Ville du jour : `stopOnDay`, `daysByStop` (nuits non décidées : on y est le jour d'arrivée,
+  et la dernière étape jusqu'au bout). La route
   est tracée sur la Terre en 3D (`EarthCard`, étapes numérotées ; toucher une étape y vole). Valise : activité `roadTrip` (papiers,
   chargeur… ; les règles d'un pays ne sont jamais affirmées, ce sont des vérifications à faire). Plusieurs idées
   cochées dans « Mes idées » donnent un road trip.

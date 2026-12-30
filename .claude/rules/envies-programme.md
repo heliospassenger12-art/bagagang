@@ -45,6 +45,9 @@ paths:
   centre de l'étape, `stayBases`), météo, journées trop pleines, deux visites du même genre, heure d'un café, d'un glacier, d'un marché.
   En road trip, une visite se fait le jour où l'on dort dans sa ville. Un repas choisi va là où il fait faire le moins de détour ; un lieu de
   restauration rapide est un repas, pas une visite.
+- **La ville du jour** (30/12, road trip) : « Ajouter au programme » propose un jour où l'on est dans la ville du lieu, l'après-midi le jour où l'on y
+  arrive (`daysNearPlace`, `firstFreeSlot`) ; il propose, la personne choisit. « Pour mercredi matin » et « Pour le déjeuner de mercredi » ouvrent la
+  ville de mercredi (`slotTarget`, `PendingSlot.stop`). Dans la proposition, le jour porte sa ville et SA météo (`useDayWeather`).
 - **Comment y aller** (28/12) : entre deux endroits de la proposition (liste et agenda) et du Programme (liste), `RideLine` dit « Métro 12 ou
   Bus 85 ou à pied 26 min », toucher donne où monter, la direction, où descendre (`src/features/rides`, calcul `src/domain/rides.ts` : direct ou
   un changement, trois lignes au plus, jamais une ligne qui fait marcher presque autant). JAMAIS d'horaire ni de durée en bus : on ne les connaît
