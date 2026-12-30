@@ -2,17 +2,21 @@
  * « Résumé du voyage » : quelques chiffres pour une image à partager. Rien de privé n'en sort : seulement
  * des NOMBRES (jamais un prénom, un montant ou un titre), calculés sur ce que la personne a le droit de voir.
  */
+import { partyOf, type CompanionCounts } from './companions';
 import { tripDurationDays } from './dates';
 import { cameraToFit, landPaths, linePaths, projectPoint, routePath, type GlobeLayer, type GlobePoint, type GlobeViewport } from './globe';
 import { haversineMeters, type GeoPoint } from './itinerary';
 import { canView, canViewMedia } from './permissions';
+import { tripHeadcount } from './plannedGuests';
+import { parseRoute } from './roadTrip';
 import { isAttending } from './subgroups';
 import type { Album, ID, MediaItem, PlanEvent, Subgroup, Trip } from './types';
 
 export interface TripRecap {
   days: number;
+  /** Tout le monde : participants, personnes prévues, enfants de « Qui vient ? » (`partyOf`). */
   travellers: number;
-  /** Étapes du programme visibles (hors transports et logements). */
+  /** Road trip : ses étapes. Sinon ce qui est au programme et visible (hors transports et logements). */
   steps: number;
   /** Photos et vidéos visibles. */
   photos: number;
@@ -21,8 +25,10 @@ export interface TripRecap {
 const NOT_A_STEP: readonly PlanEvent['type'][] = ['flight', 'train', 'bus', 'boat', 'car', 'lodging'];
 
 export function tripRecap(input: {
-  trip: Pick<Trip, 'id' | 'startDate' | 'endDate' | 'oneWay' | 'memberIds'>;
+  trip: Pick<Trip, 'id' | 'destination' | 'startDate' | 'endDate' | 'oneWay' | 'memberIds' | 'plannedGuests'>;
   viewerId: ID;
+  /** Ce que la personne a dit dans « Qui vient ? ». */
+  companions: CompanionCounts;
   events: readonly PlanEvent[];
   media: readonly MediaItem[];
   albums: readonly Album[];
@@ -32,8 +38,10 @@ export function tripRecap(input: {
   return {
     // Sans retour prévu, on ne connaît pas la durée : 0, le chiffre n'est pas montré.
     days: trip.oneWay ? 0 : tripDurationDays(trip.startDate, trip.endDate),
-    travellers: trip.memberIds.length,
-    steps: input.events.filter((event) => event.tripId === trip.id && !NOT_A_STEP.includes(event.type) && canView(event, viewerId, trip)).length,
+    travellers: partyOf(input.companions, tripHeadcount(trip)).total,
+    steps:
+      parseRoute(trip.destination).length ||
+      input.events.filter((event) => event.tripId === trip.id && !NOT_A_STEP.includes(event.type) && canView(event, viewerId, trip)).length,
     photos: input.media.filter((item) => item.tripId === trip.id && canViewMedia(item, albumsById.get(item.albumId), viewerId, trip)).length,
   };
 }

@@ -1,11 +1,12 @@
 import { GLOBE_WORLD } from '@/data/globe/world';
 
 import { buildGlobeLayer } from './globe';
+import { NO_COMPANIONS } from './companions';
 import { recapDeparture, recapMap, recapPhotoChoices, tripRecap } from './recap';
-import type { Album, MediaItem, PlanEvent } from './types';
+import type { Album, MediaItem, PlanEvent, Trip } from './types';
 
 const AT = '2026-06-01T10:00:00.000Z';
-const trip = { id: 't', startDate: '2026-06-01', endDate: '2026-06-03', memberIds: ['me', 'lea'] };
+const trip = { id: 't', destination: 'Rome', startDate: '2026-06-01', endDate: '2026-06-03', memberIds: ['me', 'lea'], plannedGuests: [] };
 const album = (id: string, ownerId: string, visibility: 'private' | 'group'): Album =>
   ({ id, tripId: 't', ownerId, visibility, sharedWith: [], createdAt: AT, updatedAt: AT, name: id, coverMediaId: null }) as unknown as Album;
 const media = (id: string, albumId: string, authorId: string, kind: 'photo' | 'video' = 'photo', takenAt = AT): MediaItem =>
@@ -21,11 +22,28 @@ describe('résumé du voyage', () => {
     const recap = tripRecap({
       trip,
       viewerId: 'me',
+      companions: NO_COMPANIONS,
       albums,
       media: all,
       events: [event('vol', 'flight', 'me', 'group'), event('colisée', 'activity', 'lea', 'group'), event('surprise', 'activity', 'lea', 'private'), event('resto', 'other', 'me', 'private')],
     });
     expect(recap).toEqual({ days: 3, travellers: 2, steps: 2, photos: 4 });
+  });
+
+  it('compte tout le monde : personnes prévues et enfants, sans compter deux fois les mêmes', () => {
+    const count = (alone: Pick<Trip, 'plannedGuests'> & Partial<Pick<Trip, 'memberIds'>>, said: Partial<typeof NO_COMPANIONS> = {}) =>
+      tripRecap({ trip: { ...trip, memberIds: ['me'], ...alone }, viewerId: 'me', companions: { ...NO_COMPANIONS, ...said }, events: [], media: [], albums: [] }).travellers;
+    const chloe = [{ id: 'g1', name: 'Chloé' }];
+    expect(count({ plannedGuests: [] })).toBe(1);
+    expect(count({ plannedGuests: chloe })).toBe(2);
+    expect(count({ plannedGuests: chloe }, { adult: 2 })).toBe(2);
+    expect(count({ plannedGuests: chloe }, { adult: 2, child: 1, baby: 1, dog: 1 })).toBe(4);
+    expect(count({ plannedGuests: [], memberIds: ['me', 'lea', 'tom'] }, { adult: 2 })).toBe(3);
+  });
+
+  it('road trip : ses étapes, comme sur l’accueil', () => {
+    const recap = tripRecap({ trip: { ...trip, destination: 'Lisbonne (3 nuits) → Evora → Sagres (Faro) → Lagos' }, viewerId: 'me', companions: NO_COMPANIONS, events: [event('visite', 'activity', 'me', 'group')], media: [], albums: [] });
+    expect(recap.steps).toBe(4);
   });
 
   it('fond de l’image : mes photos seulement, jamais celle d’un autre ni une vidéo', () => {

@@ -13,6 +13,7 @@ import { TripUnavailable } from '@/features/trip';
 import { tripCover } from '@/features/trip/tripCover';
 import { t, tn } from '@/i18n';
 import { canCaptureViews, captureView } from '@/services/capture';
+import { useCompanions } from '@/services/companions';
 import { haptics } from '@/services/haptics';
 import { downloadRecap, drawRecap, drawsRecap } from '@/services/recapImage';
 import { shareFile } from '@/services/share';
@@ -46,7 +47,8 @@ function RecapContent({ ctx }: { ctx: TripContext }) {
   const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
   const media = useRows('media', (row) => row.tripId === tripId, [tripId]);
   const albums = useRows('albums', (row) => row.tripId === tripId, [tripId]);
-  const recap = useMemo(() => tripRecap({ trip, viewerId: me.id, events, media, albums }), [trip, me.id, events, media, albums]);
+  const companions = useCompanions(tripId, me.id);
+  const recap = useMemo(() => tripRecap({ trip, viewerId: me.id, companions, events, media, albums }), [trip, me.id, companions, events, media, albums]);
   const choices = useMemo(() => recapPhotoChoices(media, albums, trip, me.id), [media, albums, trip, me.id]);
   const [photoId, setPhotoId] = useState<string | null>(null);
   const photo = choices.find((item) => item.id === photoId) ?? null;
