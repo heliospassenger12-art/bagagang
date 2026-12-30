@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 
-import { knownDestination } from '@/data/destinations';
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { isRoadTrip } from '@/domain/roadTrip';
@@ -10,6 +9,7 @@ import { withProfileThemes } from '@/domain/profile';
 import { useMyProgram } from '@/features/planning/useMyProgram';
 import { useMyProfile } from '@/features/profile/useMyProfile';
 import { useParty } from '@/services/companions';
+import { useDestination } from '@/services/towns';
 
 /**
  * Contexte de la valise sur mesure pour l'identité affichée : dates du voyage, pays reconnu,
@@ -24,12 +24,13 @@ export function usePackingContext(ctx: Pick<TripContext, 'tripId' | 'trip' | 'me
   const events = useMyProgram(ctx);
   const tickets = useRows('tickets', (row) => row.tripId === tripId, [tripId]);
   const people = useParty(trip, me.id).total;
+  const countryCode = useDestination(trip.destination)?.country ?? null;
   return useMemo(() => {
     const rows = withProfileThemes(storedRows, tripId, me.id, profile, profile?.updatedAt ?? trip.createdAt);
     return packingContext({
       startDate: trip.startDate,
       endDate: trip.endDate,
-      countryCode: knownDestination(trip.destination)?.country ?? null,
+      countryCode,
       themes: interestsOf(rows, tripId, me.id)?.themes ?? [],
       tripType: trip.type,
       roadTrip: isRoadTrip(trip.destination),
@@ -43,5 +44,5 @@ export function usePackingContext(ctx: Pick<TripContext, 'tripId' | 'trip' | 'me
           /ticketmaster\.|livenation\./i.test(event.notes),
       })),
     });
-  }, [storedRows, profile, events, tickets, trip, tripId, me.id, people]);
+  }, [storedRows, profile, events, tickets, trip, tripId, me.id, people, countryCode]);
 }

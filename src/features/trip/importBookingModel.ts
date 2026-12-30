@@ -2,7 +2,7 @@
  * Ce qui a été importé (« Déjà réservé ? Importer »), en attendant d'être ajouté au voyage : une
  * réservation par document choisi, les documents d'une même réservation étant réunis. Tout reste modifiable.
  */
-import { DESTINATION_COUNTRIES, DESTINATIONS } from '@/data/destinations';
+import { BOOKING_PLACES, DESTINATION_COUNTRIES } from '@/data/destinations';
 import {
   arrivalCityIn,
   citiesIn,
@@ -306,7 +306,7 @@ export function destinationOf(items: readonly PendingItem[]): { name: string; ma
 
   const stays: { city: Destination; nights: number | null }[] = [];
   for (const item of of(['lodging'])) {
-    const city = destinationIn(item.booking.address, item.text, DESTINATIONS);
+    const city = destinationIn(item.booking.address, item.text, BOOKING_PLACES);
     const days = itemDays(item);
     const nights = days && days.end > days.start ? diffDays(days.start, days.end) : null;
     const last = stays.at(-1);
@@ -320,17 +320,17 @@ export function destinationOf(items: readonly PendingItem[]): { name: string; ma
   if (stays.length) return { name: stays[0].city.name, main: stays[0].city };
 
   for (const item of of(['activity', 'excursion', 'other'])) {
-    const city = destinationIn(item.booking.address, item.text, DESTINATIONS);
+    const city = destinationIn(item.booking.address, item.text, BOOKING_PLACES);
     if (city) return { name: city.name, main: city };
   }
   const journeys = of(['flight', 'train', 'bus', 'boat', 'car']);
   for (const item of journeys) {
-    const city = stationCity(item.booking.outbound?.to ?? '', DESTINATIONS) ?? arrivalCityIn(item.text, DESTINATIONS);
+    const city = stationCity(item.booking.outbound?.to ?? '', BOOKING_PLACES) ?? arrivalCityIn(item.text, BOOKING_PLACES);
     if (city) return { name: city.name, main: city };
   }
   // Voiture louée sur place : la seule ville citée.
   for (const item of journeys.filter((entry) => entry.booking.kind === 'car')) {
-    const cities = citiesIn(item.text, DESTINATIONS);
+    const cities = citiesIn(item.text, BOOKING_PLACES);
     if (cities.length === 1) return { name: cities[0].name, main: cities[0] };
   }
   return null;

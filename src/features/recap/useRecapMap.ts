@@ -6,7 +6,7 @@ import { GLOBE_WORLD } from '@/data/globe/world';
 import { buildGlobeLayer, type GlobeLayer } from '@/domain/globe';
 import type { GeoPoint } from '@/domain/itinerary';
 import { recapDeparture, recapMap, type RecapMapDrawing } from '@/domain/recap';
-import { parseRoute } from '@/domain/roadTrip';
+import { stopNames } from '@/domain/roadTrip';
 import type { PlanEvent } from '@/domain/types';
 import { catalogCityFor } from '@/data/catalog';
 import { useRoutePoints } from '@/features/roadtrip/routePoints';
@@ -24,10 +24,7 @@ export interface RecapMapPlan {
 /** La carte du trajet : mon départ, puis les étapes de la destination. `null` tant qu'aucun lieu n'est connu. */
 export function useRecapMap(ctx: TripContext, events: readonly PlanEvent[], width: number, height: number): RecapMapPlan | null {
   const { trip, me } = ctx;
-  const names = useMemo(() => {
-    const stops = parseRoute(trip.destination).map((stop) => stop.name);
-    return stops.length > 0 ? stops : trip.destination.trim() ? [trip.destination.trim()] : [];
-  }, [trip.destination]);
+  const names = useMemo(() => stopNames(trip.destination), [trip.destination]);
   const found = useRoutePoints(names);
   const subgroups = useRows('subgroups', (row) => row.tripId === trip.id, [trip.id]);
   // Les contours sont préparés après le premier affichage : la page s'ouvre sans attendre.

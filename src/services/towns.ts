@@ -4,11 +4,15 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 
-import { ALL_COUNTRIES, countryHint, DESTINATIONS, knownDestination, knownPlace } from '@/data/destinations';
+import { catalogCityFor } from '@/data/catalog';
+import { ALL_COUNTRIES, countryHint, DESTINATIONS, knownDestination, knownPlace, tidyDestination } from '@/data/destinations';
 import { rememberTown, townInBook, useTownBook } from '@/data/townBook';
+import { townPoint } from '@/data/townPoints';
 import { findDestination, isZone, type Destination } from '@/domain/destinations';
+import type { GeoPoint } from '@/domain/itinerary';
 import { shortPlaceName } from '@/domain/placeNames';
-import { exactTown, homonyms, joinTowns, readTowns, searchTowns, townShards, townsNamedLike, type Town } from '@/domain/towns';
+import { formatRoute, parseRoute, stopNames } from '@/domain/roadTrip';
+import { exactTown, homonyms, joinTowns, onTheWay, readTowns, searchTowns, townShards, townsNamedLike, type Town } from '@/domain/towns';
 
 import { readOpen, siteFile } from './openFiles';
 
@@ -62,6 +66,18 @@ export function useDestination(text: string): Destination | null {
   return knownDestination(text);
 }
 
+/** Les villes des étapes d'un voyage, lues dès qu'il s'ouvre : chaque écran en connaît alors le point et le pays. */
+export function useTripTowns(destination: string): void {
+  useEffect(() => {
+    for (const name of stopNames(destination)) if (!knownDestination(name)) void findTown(name);
+  }, [destination]);
+}
+
+const NONE: readonly Town[] = [];
+
+/** Les villes déjà lues des fichiers où ce texte se cherche. */
+const loaded = (text: string): readonly Town[] => joinTowns(townShards(text).map((key) => shards.get(key) ?? NONE));
+
 /**
  * Le texte le plus court qui retrouve cette ville : « Sagres », « Lagos, Portugal » (celle du Nigeria est bien plus grande),
  * « Valence (Drôme) ». Ses fichiers viennent d'être lus : elle était proposée.
@@ -69,37 +85,92 @@ export function useDestination(text: string): Destination | null {
 export function townText(town: Town): string {
   const short = shortPlaceName(town.name);
   const country = town.country === 'FR' ? undefined : ALL_COUNTRIES[town.country]?.name;
-  const finds = (text: string) => !knownPlace(text) && exactTown(text, joinTowns(townShards(text).map((key) => shards.get(key) ?? NONE)), countryHint) === town;
+  const finds = (text: string) => !knownPlace(text) && exactTown(text, loaded(text), countryHint) === town;
   return [short, ...(country ? [`${short}, ${country}`] : [])].find(finds) ?? town.name;
 }
 
-const NONE: readonly Town[] = [];
+/** Le point d'une étape déjà connue : le sien, sinon celui de sa ville du catalogue. */
+const pointOf = (name: string): GeoPoint | null => townPoint(name) ?? exactTown(name, loaded(name), countryHint)?.point ?? catalogCityFor(name)?.center ?? null;
 
-/**
- * Pendant la saisie : la ville reconnue, et celles à proposer. Un endroit déjà reconnu ne laisse que ses homonymes ; sans `all`, jamais une
- * ville que l'app propose déjà mieux elle-même.
- */
-export function useTownSearch(text: string, all = false): { exact: Town | null; suggestions: Town[] } {
+/** Une étape au nom partagé, sans rien qui la précise : celle qui est sur la route des autres (`onTheWay`), ou `null`. */
+function stopOnTheWay(name: string, others: readonly string[]): Town | null {
+  if (others.length === 0 || !name.trim() || /[,(]/.test(name)) return null;
+  const place = knownPlace(name);
+  const usual = place && isZone(place) ? null : pointOf(name);
+  const points = usual ? others.map(pointOf).filter((point) => point !== null) : [];
+  return usual && points.length > 0 ? onTheWay(name, usual, points, loaded(name)) : null;
+}
+
+/** La destination à enregistrer : les noms propres et, pour un road trip, la ville qui est vraiment sur la route (« Lagos, Portugal »). */
+export function settledDestination(text: string): string {
+  const stops = parseRoute(text);
+  const names = stops.map((stop) => stop.name);
+  const settled = stops.map((stop, index) => {
+    const town = stopOnTheWay(stop.name, names.filter((_, other) => other !== index));
+    if (!town) return stop;
+    const name = townText(town);
+    rememberTown(name, town);
+    return { ...stop, name };
+  });
+  return tidyDestination(settled.length > 0 ? formatRoute(settled) : text);
+}
+
+/** Les villes des fichiers où ce qui est tapé se cherche ; vide tant qu'on les lit. */
+function useTowns(text: string): readonly Town[] {
   const keys = townShards(text).join(' ');
-  const [loaded, setLoaded] = useState<{ keys: string; towns: readonly Town[] } | null>(null);
+  const [read, setRead] = useState<{ keys: string; towns: readonly Town[] } | null>(null);
   useEffect(() => {
     if (!keys) return undefined;
     let alive = true;
     void Promise.all(keys.split(' ').map(loadShard)).then((lists) => {
-      if (alive) setLoaded({ keys, towns: joinTowns(lists) });
+      if (alive) setRead({ keys, towns: joinTowns(lists) });
     });
     return () => {
       alive = false;
     };
   }, [keys]);
-  const towns = loaded && loaded.keys === keys ? loaded.towns : NONE;
+  return read && read.keys === keys ? read.towns : NONE;
+}
+
+const MOST = 12;
+
+/** Toutes les villes pour ce qui est tapé : celle écrite en entier, et les autres. */
+export function useTownSearch(text: string): { exact: Town | null; suggestions: Town[] } {
+  const towns = useTowns(text);
   return useMemo(() => {
     const exact = exactTown(text, towns, countryHint);
-    if (all) return { exact, suggestions: searchTowns(text, towns, 12).filter((town) => town !== exact) };
+    return { exact, suggestions: searchTowns(text, towns, MOST).filter((town) => town !== exact) };
+  }, [text, towns]);
+}
+
+export interface DestinationSearch {
+  /** La ville que ce texte écrit en entier. */
+  exact: Town | null;
+  /** Road trip : son homonyme qui est sur la route des autres étapes. Il passe devant. */
+  nearby: Town | null;
+  suggestions: Destination[];
+}
+
+/**
+ * « Où allez-vous ? », pendant la saisie : la ville reconnue, et celles à proposer. Un endroit déjà reconnu ne laisse que ses homonymes ;
+ * jamais une ville que l'app propose déjà mieux elle-même. `others` : les autres étapes du road trip.
+ */
+export function useDestinationSearch(text: string, others: readonly string[]): DestinationSearch {
+  const towns = useTowns(text);
+  const book = useTownBook((state) => state.byName);
+  const route = others.join('\n');
+  return useMemo(() => {
+    const exact = exactTown(text, towns, countryHint);
     const place = knownPlace(text);
-    if (place && isZone(place)) return { exact, suggestions: townsNamedLike(place, towns) };
-    if (place) return { exact, suggestions: homonyms(place.name, place.country, towns) };
-    if (exact) return { exact, suggestions: homonyms(exact.name, exact.country, towns, exact) };
-    return { exact, suggestions: searchTowns(text, towns, 12).filter((town) => findDestination(town.name, DESTINATIONS)?.country !== town.country) };
-  }, [text, towns, all]);
+    if (place && isZone(place)) return { exact, nearby: null, suggestions: townsNamedLike(place, towns) };
+    const usual = place ?? exact;
+    if (!usual) {
+      const suggestions = searchTowns(text, towns, MOST).filter((town) => findDestination(town.name, DESTINATIONS)?.country !== town.country);
+      return { exact, nearby: null, suggestions };
+    }
+    const nearby = towns.length > 0 && route ? stopOnTheWay(text, route.split('\n')) : null;
+    const twins = homonyms(usual.name, usual.country, towns, place ? null : exact).filter((town) => town !== nearby);
+    return { exact, nearby, suggestions: nearby ? [usual, ...twins] : twins };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [text, towns, route, book]);
 }

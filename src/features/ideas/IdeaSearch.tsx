@@ -37,7 +37,7 @@ export function IdeaSearchField({ value, onChange }: { value: string; onChange: 
 /** Ce qui correspond : les pays d'abord, puis les villes, les plus grandes en tête. */
 export function IdeaResults({ text, codes }: { text: string; codes: readonly string[] }) {
   const { spacing } = useTheme();
-  const { exact, suggestions } = useTownSearch(text, true);
+  const { exact, suggestions } = useTownSearch(text);
   const countries = useMemo(() => searchCountries(text, NAMES, codes), [text, codes]);
   const towns = useMemo<Town[]>(() => (exact ? [exact, ...suggestions] : suggestions).slice(0, 8), [exact, suggestions]);
   if (countries.length + towns.length === 0) {

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { DESTINATION_COUNTRIES, knownDestination } from '@/data/destinations';
+import { ALL_COUNTRIES, DESTINATION_COUNTRIES } from '@/data/destinations';
 import { ENTRY_ADVICE_SITE, ENTRY_RULES, ENTRY_RULES_PENDING } from '@/data/entryRules';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { entryInfoForCountry } from '@/domain/entryRules';
@@ -10,6 +10,7 @@ import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { OptionSheet, type SheetOption } from '@/features/trip/OptionSheet';
 import { t } from '@/i18n';
 import { openOfficialLink } from '@/services/officialLinks';
+import { useDestination } from '@/services/towns';
 import { Button, Card, Icon, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
 import { EntryDocsContent } from './EntryDocsContent';
@@ -28,13 +29,13 @@ function EntryDocsBody({ ctx }: { ctx: TripContext }) {
   const { trip, tripId, me } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
-  const tripCountry = useMemo(() => knownDestination(trip.destination)?.country ?? null, [trip.destination]);
+  const tripCountry = useDestination(trip.destination)?.country ?? null;
   // Pays affiché : celui du voyage, ou celui choisi à la main pour vérifier une autre destination.
   const [chosen, setChosen] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
   const country = chosen ?? tripCountry;
   const info = country ? entryInfoForCountry(country, ENTRY_RULES) : null;
-  const countryName = country ? (DESTINATION_COUNTRIES[country]?.name ?? country) : null;
+  const countryName = country ? (ALL_COUNTRIES[country]?.name ?? country) : null;
 
   const options = useMemo<SheetOption[]>(
     () =>

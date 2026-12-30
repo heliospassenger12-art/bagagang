@@ -1,12 +1,13 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 
-import { ALL_COUNTRIES, knownDestination, tidyDestination } from '@/data/destinations';
+import { ALL_COUNTRIES, knownDestination } from '@/data/destinations';
 import { destinationDefaults, type Destination } from '@/domain/destinations';
 import { isRoadTrip, mainDestination } from '@/domain/roadTrip';
 import { isSkiDestinationKey, isSkiSeason } from '@/domain/skiResorts';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
+import { settledDestination } from '@/services/towns';
 import { BrandTitle, Button, COVER_BY_TRIP_TYPE, Text, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
 
@@ -71,7 +72,7 @@ export function NewTripForm({ initialValues, onClose, autoFocus = false, extra, 
 
   const submit = async () => {
     if (submitting) return;
-    const destination = tidyDestination(values.destination);
+    const destination = settledDestination(values.destination);
     const named: TripFormValues = {
       ...values,
       destination,

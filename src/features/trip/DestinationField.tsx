@@ -18,7 +18,7 @@ import { rememberTown, useTownBook } from '@/data/townBook';
 import type { Town } from '@/domain/towns';
 import { catalogPhoto } from '@/services/placePhotos';
 import { townArt } from '@/services/townArt';
-import { townText, useTownSearch } from '@/services/towns';
+import { townText, useDestinationSearch } from '@/services/towns';
 import { Icon, IconButton, PressableScale, RemoteImage, Text, TextField, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
 
@@ -37,6 +37,8 @@ export interface DestinationFieldProps {
   /** Le libellé est déjà écrit à côté (carte d'une étape) : il n'est gardé que pour VoiceOver. */
   hideLabel?: boolean;
   autoFocus?: boolean;
+  /** Les autres étapes du road trip : un nom partagé (« Lagos ») est celui qui est sur la route. */
+  others?: readonly string[];
   /** « Nouveau voyage » : barre ronde posée sur le fond lagon, comme celle de l'accueil. L'erreur s'écrit ailleurs. */
   hero?: boolean;
 }
@@ -44,7 +46,7 @@ export interface DestinationFieldProps {
 /** Propositions : ce que l'app connaît le mieux (villes, régions, pays, parcs), puis toutes les autres villes, puis les stations de ski. */
 const SHOWN = 6;
 const PLACES_SHOWN = 4;
-function suggest(text: string, recognized: Destination | null, towns: readonly Town[]): Destination[] {
+function suggest(text: string, recognized: Destination | null, towns: readonly Destination[]): Destination[] {
   const known = searchDestinations(text, PLACES, SHOWN, countryHint);
   // Écrit en entier : il ne reste que les endroits du même nom (« Saint-Denis »).
   const resorts = recognized ? [] : searchSkiResorts(text, skiResorts(), 2).map(skiResortAsDestination);
@@ -56,6 +58,13 @@ function suggest(text: string, recognized: Destination | null, towns: readonly T
 }
 
 const isTown = (destination: Destination): destination is Town => 'population' in destination;
+const NO_STOPS: readonly string[] = [];
+
+/** Ce qui s'écrit quand on touche une proposition. `shared` : le nom seul veut dire une autre ville, plus près des autres étapes. */
+function pickedText(destination: Destination, shared: boolean): string {
+  const text = isTown(destination) ? townText(destination) : destination.name;
+  return shared && !/[,(]/.test(text) ? `${text}, ${ALL_COUNTRIES[destination.country]?.name ?? destination.country}` : text;
+}
 
 /** Ce que l'app a déjà de prêt pour cette ville (transports, aéroport, activités). */
 function readyItems(name: string): string[] {
@@ -82,21 +91,22 @@ export function DestinationField({
   testID = 'trip-destination',
   hideLabel = false,
   autoFocus = false,
+  others = NO_STOPS,
   hero = false,
 }: DestinationFieldProps) {
   const { colors, spacing, radius, shadow, typography } = useTheme();
-  const { exact, suggestions: towns } = useTownSearch(value);
+  const { exact, nearby, suggestions: towns } = useDestinationSearch(value, others);
   // Le livre des villes grandit après la saisie : on relit quand il change.
   const book = useTownBook((state) => state.byName);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const recognized = useMemo(() => knownDestination(value), [value, book]);
+  const recognized = useMemo(() => nearby ?? knownDestination(value), [value, book, nearby]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const suggestions = useMemo(() => suggest(value, recognized, towns), [value, recognized, towns, book]);
   // Ville écrite en entier sans toucher la liste : reconnue dès que son fichier est lu.
-  const typed = exact && recognized === null ? exact : null;
+  const typed = nearby ?? (recognized === null ? exact : null);
   useEffect(() => {
     if (!typed) return;
-    rememberTown(value, typed);
+    rememberTown(typed === nearby ? townText(typed) : value, typed);
     onRecognized(typed);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [typed]);
@@ -180,7 +190,7 @@ export function DestinationField({
             <PressableScale
               key={`${destination.key}-${destination.country}`}
               onPress={() => {
-                const text = isTown(destination) ? townText(destination) : destination.name;
+                const text = pickedText(destination, nearby !== null);
                 if (isTown(destination)) rememberTown(text, destination);
                 onChangeText(text);
                 onRecognized(destination);

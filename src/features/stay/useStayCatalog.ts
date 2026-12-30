@@ -11,7 +11,7 @@ import { todayISO, tripStatus } from '@/domain/dates';
 import type { GeoPoint } from '@/domain/itinerary';
 import { canView } from '@/domain/permissions';
 import { tripTransportCities, wantsTransportIdeas } from '@/domain/transport';
-import { mainDestination, parseRoute } from '@/domain/roadTrip';
+import { stopNames } from '@/domain/roadTrip';
 import {
   catalogCounts,
   catalogDate,
@@ -79,11 +79,7 @@ export interface StayCatalog {
  */
 export function useStayCatalog(ctx: TripContext, options: { auto?: boolean } = {}): StayCatalog {
   const { trip, tripId, me } = ctx;
-  const names = useMemo(() => {
-    const route = parseRoute(trip.destination).map((stop) => stop.name);
-    const single = mainDestination(trip.destination).trim();
-    return route.length > 0 ? route : single ? [single] : [];
-  }, [trip.destination]);
+  const names = useMemo(() => stopNames(trip.destination), [trip.destination]);
   const points = useRoutePoints(names);
   const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
   const focusName = useFocusDestination(trip);

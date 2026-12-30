@@ -108,6 +108,13 @@ export function mainDestination(destination: string): string {
   return '';
 }
 
+/** Les endroits du voyage : ses étapes, ou sa seule destination. */
+export function stopNames(destination: string): string[] {
+  const stops = parseRoute(destination).map((stop) => stop.name);
+  const single = mainDestination(destination).trim();
+  return stops.length > 0 ? stops : single ? [single] : [];
+}
+
 // ---------------------------------------------------------------------------
 // Dates et nuits
 // ---------------------------------------------------------------------------

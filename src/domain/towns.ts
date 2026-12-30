@@ -152,6 +152,28 @@ export function homonyms(name: string, country: string, towns: readonly Town[], 
     .slice(0, limit);
 }
 
+/** Moins loin, ce n'est pas une étape de plus ; plus loin, un nom partagé ne prouve rien. */
+const NEXT_STOP_KM = [20, 300] as const;
+
+/**
+ * Road trip : la ville du même nom qui est vraiment sur la route, quand celle à laquelle on pense d'abord (`usual`) est bien plus loin des
+ * autres étapes. « Sagres → Lagos » reste au Portugal, « Lyon → Valence » va dans la Drôme, « Barcelone → Valence » en Espagne.
+ */
+export function onTheWay(name: string, usual: GeoPoint, others: readonly GeoPoint[], towns: readonly Town[]): Town | null {
+  const km = (point: GeoPoint) => Math.min(...others.map((other) => haversineMeters(point, other))) / 1000;
+  const wanted = normalizeDestination(name);
+  const usually = km(usual);
+  const [nearest, farthest] = NEXT_STOP_KM;
+  // Les plus grandes d'abord (`readTowns`).
+  return (
+    towns.find((town) => {
+      if (plainName(town) !== wanted || town.population === 0) return false;
+      const away = km(town.point);
+      return away >= nearest && away <= farthest && usually > away * 3;
+    }) ?? null
+  );
+}
+
 /** Une ville porte aussi le nom d'une région ou d'un pays (« Ontario ») : proposée si elle est grande et ailleurs que son point. */
 export function townsNamedLike(zone: Zone, towns: readonly Town[], limit = 2): Town[] {
   const name = normalizeDestination(zone.name);

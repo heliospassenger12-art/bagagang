@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
-import { ALL_COUNTRIES, tidyDestination } from '@/data/destinations';
+import { ALL_COUNTRIES } from '@/data/destinations';
 import { COMMON_TIMEZONES, deviceTimeZone, timeZoneLabel } from '@/domain/dates';
 import { destinationDefaults } from '@/domain/destinations';
 import { CURRENCY_CODES, getCurrency } from '@/domain/money';
@@ -12,6 +12,7 @@ import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { t } from '@/i18n';
 import { MobilityField } from '@/features/transport';
 import { haptics } from '@/services/haptics';
+import { settledDestination } from '@/services/towns';
 import {
   Button,
   Chip,
@@ -167,7 +168,7 @@ export function TripForm({
     }
     setSubmitting(true);
     try {
-      await onSubmit({ ...values, destination: tidyDestination(values.destination) });
+      await onSubmit({ ...values, destination: settledDestination(values.destination) });
     } finally {
       setSubmitting(false);
     }

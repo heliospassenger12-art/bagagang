@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { catalogCityFor } from '@/data/catalog';
 import { AREA_CENTERS } from '@/data/catalog/tops/around/centers';
 import { ALL_COUNTRIES, atPlace, countryHint, DESTINATIONS, knownDestination, knownPlace, PLACES, placeLabel, tidyDestination, ZONES } from '@/data/destinations';
 import { CITY_ZONES } from '@/data/zones';
@@ -8,9 +9,12 @@ import { namesOf, searchDestinations } from '@/domain/destinations';
 import { haversineMeters } from '@/domain/itinerary';
 import { exactTown, joinTowns, readTowns, searchTowns, townShards, type Town } from '@/domain/towns';
 
+const read = new Map<string, Town[]>();
 const shard = (key: string): Town[] => {
   const path = join(process.cwd(), 'public/villes', `${key}.json`);
-  return existsSync(path) ? readTowns(JSON.parse(readFileSync(path, 'utf8'))) : [];
+  const towns = read.get(key) ?? (existsSync(path) ? readTowns(JSON.parse(readFileSync(path, 'utf8'))) : []);
+  read.set(key, towns);
+  return towns;
 };
 const townsFor = (text: string) => joinTowns(townShards(text).map(shard));
 /** Ce que l'app reconnaît d'un texte tapé, comme dans « Où allez-vous ? ». */
@@ -174,6 +178,27 @@ describe('ce que les gens tapent', () => {
     expect(placeLabel('Firenze', 'Florence')).toBe('Florence');
     expect(placeLabel('Faro', 'Algarve')).toBe('Faro');
     expect(placeLabel('Week-end à Lisboa', 'Lisbonne')).toBe('Lisbonne');
+  });
+
+  it('ne prend jamais les lieux d’une voisine ou d’un homonyme', () => {
+    const cities: Record<string, string | undefined> = {
+      Rome: 'Rome',
+      'Rome, Italie': 'Rome',
+      'Week-end à Lisboa': 'Lisbonne',
+      'Lisbonne (2 nuits) → Porto': 'Lisbonne',
+      'Paris-Londres': 'Paris',
+      Faro: 'Algarve',
+      Algarve: 'Algarve',
+      'Lagos, Portugal': undefined,
+      'Sagres (Faro)': undefined,
+      'Porto-Vecchio': undefined,
+      'Le Touquet-Paris-Plage': undefined,
+      'Paris (Texas)': undefined,
+      'London, Ontario': undefined,
+      'Valence (Drôme)': undefined,
+      Italie: undefined,
+    };
+    expect(Object.fromEntries(Object.keys(cities).map((text) => [text, catalogCityFor(text)?.name]))).toEqual(cities);
   });
 
   it('règle le bon fuseau et la bonne monnaie', () => {

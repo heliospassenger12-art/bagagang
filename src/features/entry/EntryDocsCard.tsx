@@ -1,9 +1,9 @@
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import { DESTINATION_COUNTRIES, DESTINATIONS } from '@/data/destinations';
-import { destinationCountry } from '@/domain/entryRules';
+import { ALL_COUNTRIES } from '@/data/destinations';
 import { t } from '@/i18n';
+import { useDestination } from '@/services/towns';
 import { Card, Icon, Text, useTheme } from '@/ui';
 
 import { AlertDot } from './AlertDot';
@@ -16,13 +16,14 @@ import { usePapersAlert } from './usePapersAlert';
  */
 export function EntryDocsCard({ tripId, destination, userId }: { tripId: string; destination: string; userId: string }) {
   const { spacing } = useTheme();
+  const place = useDestination(destination);
   const info = useEntryInfo(destination);
   const missing = usePapersAlert(destination, userId);
 
-  const country = info ? (DESTINATION_COUNTRIES[info.country]?.name ?? info.country) : null;
+  const country = info ? (ALL_COUNTRIES[info.country]?.name ?? info.country) : null;
   const summary = info
     ? [t(`entry.document.${info.rule.document}`), info.rule.authorization?.name].filter(Boolean).join(' + ')
-    : t(destinationCountry(destination, DESTINATIONS) === 'FR' ? 'entry.card.france' : 'entry.card.unknown');
+    : t(place?.country === 'FR' ? 'entry.card.france' : 'entry.card.unknown');
   const label = country ? t('entry.card.openA11y', { country, summary }) : `${t('entry.title')}. ${summary}`;
 
   return (

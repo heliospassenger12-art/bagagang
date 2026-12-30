@@ -120,6 +120,7 @@ export function RouteStopsEditor({ value, error, startDate, endDate, onChangeTex
               placeholder={t('roadtrip.stopPlaceholder')}
               maxLength={MAX_STOP_NAME}
               value={row.name}
+              others={named.filter((item) => item !== row).map((item) => item.name)}
               onChangeText={(name) => change(rows.map((item) => (item.id === row.id ? { ...item, name } : item)))}
               onRecognized={(destination) => {
                 if (index === 0) onRecognized(destination);

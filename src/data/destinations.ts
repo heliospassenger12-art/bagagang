@@ -268,6 +268,25 @@ export const DESTINATIONS: readonly Destination[] = [
   city('tuscany', 'Toscane', 'IT', ['toscana', 'tuscany']),
 ];
 
+/** Villes qu'une réservation cite souvent et qui ont leur propre point (`public/villes/`) : l'import de billets lit une liste, pas des fichiers. */
+export const BOOKING_PLACES: readonly Destination[] = [
+  ...DESTINATIONS,
+  city('albufeira', 'Albufeira', 'PT'),
+  city('funchal', 'Funchal', 'PT', [], 'Atlantic/Madeira'),
+  city('las-palmas', 'Las Palmas', 'ES', [], 'Atlantic/Canary'),
+  city('heraklion', 'Héraklion', 'GR', ['Heraklion']),
+  city('la-canee', 'La Canée', 'GR', ['Chania']),
+  city('cagliari', 'Cagliari', 'IT'),
+  city('olbia', 'Olbia', 'IT'),
+  city('alghero', 'Alghero', 'IT'),
+  city('amalfi', 'Amalfi', 'IT'),
+  city('positano', 'Positano', 'IT'),
+  city('ravello', 'Ravello', 'IT'),
+  city('sorrente', 'Sorrente', 'IT', ['Sorrento']),
+  city('riomaggiore', 'Riomaggiore', 'IT'),
+  city('monterosso', 'Monterosso al Mare', 'IT', ['Monterosso']),
+];
+
 /** Comme on les dit ; le relevé officiel écrit « R.A.S. chinoise de Hong Kong ». */
 const SAID: Readonly<Record<string, string>> = {
   BB: 'La Barbade',
@@ -346,6 +365,18 @@ const pointOf = (place: Destination): GeoPoint | null => ('point' in place ? (pl
 /** Plus loin, c'est une autre ville. */
 const SAME_CITY_M = 12_000;
 
+/** « Porto-Vecchio » est un seul nom : Porto n'y est pas citée. « Paris-Londres » en cite deux, que l'app connaît. */
+const joined = (text: string): string =>
+  text.replace(/[^\s,()]+-[^\s,()]+/g, (word) => {
+    const parts = word.split('-');
+    return parts.join(parts.every((part) => knownPlace(part)) ? ' ' : '');
+  });
+
+function cites(text: string, names: readonly string[]): boolean {
+  const words = ` ${normalizeDestination(joined(text))} `;
+  return names.some((name) => words.includes(` ${name} `) || words.includes(` ${name.replace(/ /g, '')} `));
+}
+
 /**
  * Cette ville de nos catalogues est-elle bien celle qui est écrite ? « Porto-Vecchio » n'est pas Porto, « Lagos » n'est pas Faro, et
  * « Paris (Texas) » n'est pas Paris. Un texte libre (« Week-end à Lisboa ») garde la ville qu'il cite.
@@ -353,7 +384,8 @@ const SAME_CITY_M = 12_000;
 export function isThatCity(text: string, city: { aliases: readonly string[]; center: GeoPoint }): boolean {
   const place = knownDestination(text);
   if (!place) {
-    // Pas encore lue (ou pas de réseau) : le pays écrit à côté suffit à écarter un homonyme.
+    if (!cites(text, city.aliases)) return false;
+    // Pas encore lue, ou pas de réseau : le pays écrit à côté suffit à écarter un homonyme.
     const country = knownPlace(city.aliases[0] ?? '')?.country;
     const [query] = placeQueries(text, countryHint);
     return !country || !query || [query.inside, ...query.after].every((hint) => !hint || agrees(hint, country, '', countryHint) !== false);

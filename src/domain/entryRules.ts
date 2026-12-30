@@ -56,11 +56,6 @@ export function entryInfoForCountry(country: string, rules: Readonly<Record<stri
   return rule ? { country, rule } : null;
 }
 
-/** Code pays de la destination tapée, si la ville est connue (« Londres » → « GB »). */
-export function destinationCountry(destinationText: string, destinations: readonly Destination[]): string | null {
-  return findDestination(destinationText, destinations)?.country ?? null;
-}
-
 /** Une démarche en ligne est-elle à faire avant le départ ? */
 export function needsAuthorization(info: EntryInfo | null): boolean {
   return Boolean(info?.rule.authorization);

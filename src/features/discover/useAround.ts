@@ -1,14 +1,18 @@
 import { useEffect, useMemo } from 'react';
 
 import { areaFor, countriesAround } from '@/data/aroundAreas';
-import { catalogCityFor, catalogPlacesOf } from '@/data/catalog';
+import { catalogCityFor, catalogPlacesNear, catalogPlacesOf } from '@/data/catalog';
+import { knownDestination } from '@/data/destinations';
 import { placesAround } from '@/domain/aroundPlaces';
+import { isZone } from '@/domain/destinations';
 import type { GeoPoint } from '@/domain/itinerary';
 import type { Place } from '@/domain/places';
 import { SIGHT_KM, sightsNear, tilesAround } from '@/domain/sights';
 import { useRoutePoints } from '@/features/roadtrip/routePoints';
 import { loadAround, useAroundStore } from '@/services/aroundPlaces';
 import { loadSights, useSightStore } from '@/services/sights';
+
+import { withStayPlaces } from './useShelves';
 
 export interface Around {
   places: Place[];
@@ -23,17 +27,26 @@ const THIN = 40;
 const ENOUGH = 12;
 const NO_TILES: string[] = [];
 
+/** Une région, un département ou un pays se visite en entier ; une île, un parc et une ville, tout autour. */
+function isWide(destination: string): boolean {
+  const place = knownDestination(destination);
+  return place !== null && isZone(place) && (place.kind === 'region' || place.kind === 'department' || place.kind === 'country');
+}
+
 /**
- * Lieux connus autour d'une destination : ceux des environs (toutes les villes du monde, `services/sights.ts`), et, quand il y en a peu ou
- * que la destination est une région, ceux du pays. `null` : ville du catalogue déjà bien remplie, ou endroit introuvable.
+ * Lieux connus autour d'une destination : ceux des environs (toutes les villes du monde, `services/sights.ts` ; le catalogue d'une voisine
+ * compris : Lagos a l'Algarve), et, quand il y en a peu ou que la destination est une région, ceux du pays. `null` : ville du catalogue
+ * déjà bien remplie, ou endroit introuvable.
  */
 export function useAround(destination: string): Around | null {
+  const names = useMemo(() => (destination.trim() === '' ? [] : [destination]), [destination]);
+  // Toujours : la ville se lit ici si l'app ne la connaît pas encore, et ce n'est peut-être pas celle du catalogue.
+  const [found] = useRoutePoints(names);
   const city = catalogCityFor(destination);
   const full = city !== null && catalogPlacesOf(city.key).length >= THIN;
-  const names = useMemo(() => (city || destination.trim() === '' ? [] : [destination]), [city, destination]);
-  const [found] = useRoutePoints(names);
   const point = city ? city.center : found && found !== 'searching' ? found : null;
   const area = useMemo(() => (city ? null : areaFor(destination)), [city, destination]);
+  const wide = !city && isWide(destination);
   const countries = useMemo(() => (city ? [] : area ? [area.country] : point ? countriesAround(point) : []), [city, area, point]);
   const tiles = useMemo(() => (point && !area && !full ? tilesAround(point) : NO_TILES), [point, area, full]);
   useEffect(() => {
@@ -47,11 +60,11 @@ export function useAround(destination: string): Around | null {
   return useMemo(() => {
     const center = area?.center ?? point;
     if (!center || full) return null;
-    const near = sightsNear(tiles.flatMap((tile) => byTile[tile] ?? []), center);
-    if (city || near.length >= ENOUGH) return { center, places: near, reachKm: SIGHT_KM };
+    const sights = sightsNear(tiles.flatMap((tile) => byTile[tile] ?? []), center);
+    const near = city || area ? sights : withStayPlaces(catalogPlacesNear(center, SIGHT_KM), sights);
+    if (city || (!wide && near.length >= ENOUGH)) return { center, places: near, reachKm: SIGHT_KM };
     if (countries.length === 0) return null;
-    const wide = placesAround(countries.flatMap((country) => byCountry[country] ?? []), area, center);
-    const ids = new Set(wide.places.map((place) => place.id));
-    return { center, places: [...wide.places, ...near.filter((place) => !ids.has(place.id))], reachKm: wide.reachKm };
-  }, [city, full, area, point, countries, tiles, byCountry, byTile]);
+    const far = placesAround(countries.flatMap((country) => byCountry[country] ?? []), area, center);
+    return { center, places: withStayPlaces(near, far.places), reachKm: far.reachKm };
+  }, [city, full, area, wide, point, countries, tiles, byCountry, byTile]);
 }

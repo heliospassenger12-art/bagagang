@@ -1,4 +1,5 @@
 import { knownDestination } from '@/data/destinations';
+import { isZone } from '@/domain/destinations';
 import { sanitizeWorldPlaces, type WorldPlace } from '@/domain/worldPlaces';
 
 /** Même service que la météo (Open-Meteo, sans compte) : ne reçoit que le mot tapé. */
@@ -6,7 +7,10 @@ const SEARCH_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const TIMEOUT_MS = 8000;
 
 const LIMIT = 6;
-const isOurs = (name: string, country: string) => knownDestination(name)?.country === country;
+const isOurs = (name: string, country: string) => {
+  const place = knownDestination(name);
+  return place !== null && !isZone(place) && place.country === country;
+};
 
 const known = new Map<string, WorldPlace[]>();
 
