@@ -69,3 +69,7 @@ paths:
 
 - **Pastille rouge de l'avatar** (`useProfileAlerts`, `AlertDot`) : code de secours à noter, ou e-mail à ajouter une fois un
   premier voyage créé. Jamais pour le téléphone (facultatif). Pas de rappel du code sur l'accueil (demande du 25/12).
+
+- **« Mon compte »** (essai du 30/12) : « Se déconnecter » est un bouton ordinaire ; « Supprimer mon compte » un petit lien rouge, tout en bas, après un trait
+  et un grand blanc : jamais deux boutons pareils l'un sous l'autre. Il garde sa confirmation.
+- **Réglages** : notre atelier (démonstration, fausses réponses, composants) est dans `WorkshopSettings`, montré en développement seulement (`__DEV__`).

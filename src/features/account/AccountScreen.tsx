@@ -16,6 +16,7 @@ import {
   Card,
   CheckCircle,
   confirm,
+  Divider,
   EmptyState,
   Icon,
   Screen,
@@ -237,7 +238,7 @@ function SignedIn({ email }: { email: string }) {
     toast.show(...leftToast(await signOut()));
   };
 
-  // Suppression du compte (exigée par Apple) : deux confirmations, car c'est définitif.
+  // Suppression du compte (exigée par Apple), après confirmation : c'est définitif.
   const remove = async () => {
     const ok = await confirm({
       title: t('account.deleteConfirmTitle'),
@@ -277,8 +278,20 @@ function SignedIn({ email }: { email: string }) {
         fullWidth
         testID="account-sync-now"
       />
-      <Button title={t('account.signOut')} variant="ghost" onPress={() => void leave()} testID="account-sign-out" />
-      <Button title={t('account.deleteAccount')} variant="ghost" onPress={() => void remove()} testID="account-delete" />
+      <Button title={t('account.signOut')} icon="log-out-outline" variant="secondary" onPress={() => void leave()} fullWidth testID="account-sign-out" />
+      {/* Plus loin et d'une autre allure : on ne supprime pas son compte en voulant se déconnecter (essai du 30/12). */}
+      <View style={{ marginTop: spacing.xxl * 2, gap: spacing.sm }}>
+        <Divider />
+        <Pressable
+          onPress={() => void remove()}
+          accessibilityRole="button"
+          style={{ alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.lg }}
+          testID="account-delete">
+          <Text variant="footnote" tone="danger">
+            {t('account.deleteAccount')}
+          </Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
