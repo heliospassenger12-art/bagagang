@@ -43,10 +43,26 @@ describe('catalogue du site', () => {
     expect(found[0]).toMatchObject({ id: 'wikidata:Q1', name: 'Grand Stade' });
   });
 
+  it('dans une grande ville, garde aussi les tables d’un régime ou d’une cuisine rares, un peu plus loin', () => {
+    const near = Array.from({ length: 300 }, (_, at) => [...row(at, 'restaurant', 43.7701 + at / 1e6), 'P']);
+    const far = [[...row(900, 'restaurant', 43.785), 'Z'], [...row(901, 'restaurant', 43.785), '+'], [...row(902, 'restaurant', 43.785), 'P'], row(903, 'restaurant', 43.785)];
+    const found = sitePlaces([readSiteTile({ eat: [...near, ...far] })!], 'eat', here, 3).map((place) => place.name);
+    expect(found).toHaveLength(252);
+    expect(found.slice(-2)).toEqual(['Lieu 900', 'Lieu 901']);
+  });
+
+  it('une cuisine rare déjà dans la case lue compte jusqu’à 15 km, une table ordinaire non', () => {
+    const tile = readSiteTile({ eat: [row(1, 'restaurant', 43.771), [...row(2, 'restaurant', 43.83), 'Z'], row(3, 'restaurant', 43.83), [...row(4, 'restaurant', 43.95), 'Z']] })!;
+    expect(sitePlaces([tile], 'eat', here, 3).map((place) => place.name)).toEqual(['Lieu 1', 'Lieu 2']);
+  });
+
   it('va plus loin tant qu’il manque des tables ou une famille de commerces', () => {
     const tile = readSiteTile({ eat: [row(1, 'restaurant', 43.78)], daily: [row(2, 'bakery', 43.78)] })!;
-    expect(siteEnough('eat', sitePlaces([tile], 'eat', here, 3))).toBe(false);
-    expect(siteEnough('daily', sitePlaces([tile], 'daily', here, 3))).toBe(false);
+    expect(siteEnough('eat', sitePlaces([tile], 'eat', here, 3), here, 3)).toBe(false);
+    expect(siteEnough('daily', sitePlaces([tile], 'daily', here, 3), here, 3)).toBe(false);
+    // Quarante cuisines rares au loin ne valent pas quarante tables à côté.
+    const far = readSiteTile({ eat: Array.from({ length: 60 }, (_, at) => [...row(at, 'restaurant', 43.82), 'ABCDEFGHIJ'[at % 10]!]) })!;
+    expect(siteEnough('eat', sitePlaces([far], 'eat', here, 3), here, 3)).toBe(false);
   });
 
   it('le monde entier : partout couvert, en cases de quatre degrés, des deux côtés de la ligne de date', () => {

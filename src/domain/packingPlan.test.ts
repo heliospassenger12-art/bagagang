@@ -7,7 +7,6 @@ import {
   packingContext,
   quantityFor,
   sanitizePackingContext,
-  seasonOfMonth,
   type PackingContext,
 } from './packingPlan';
 
@@ -21,15 +20,12 @@ function ctx(partial: Partial<PackingContext>): PackingContext {
 }
 
 describe('valise sur mesure', () => {
-  it('saisons par mois (hémisphère nord)', () => {
-    expect([1, 3, 6, 9, 12].map(seasonOfMonth)).toEqual(['winter', 'spring', 'summer', 'autumn', 'winter']);
-  });
-
   it('contexte : nuits, jours, saisons couvertes, pays chaud toute l’année', () => {
     const july = packingContext({ startDate: '2027-07-10', endDate: '2027-07-14' })!;
     expect([july.nights, july.days, july.seasons]).toEqual([4, 5, ['summer']]);
     expect(packingContext({ startDate: '2027-02-25', endDate: '2027-03-04' })!.seasons).toEqual(['winter', 'spring']);
-    expect(packingContext({ startDate: '2027-01-10', endDate: '2027-01-20', countryCode: 'TH' })!.seasons).toEqual(['summer']);
+    expect(packingContext({ startDate: '2026-12-20', endDate: '2027-04-10' })!.seasons).toEqual(['winter', 'spring']);
+    expect(packingContext({ startDate: '2027-01-10', endDate: '2027-01-20', countries: ['TH'] })!.seasons).toEqual(['hot']);
     expect(packingContext({ startDate: 'n’importe', endDate: '2027-01-20' })).toBeNull();
   });
 
@@ -63,9 +59,10 @@ describe('valise sur mesure', () => {
     expect(has(weekend, 'Lessive de voyage')).toBe(false);
   });
 
-  it('ajoute la saison sans doublon', () => {
+  it('ajoute la saison sans doublon ; le chaud prend la place du léger', () => {
     const winter = adaptPackingItems(city.items, ctx({ seasons: ['winter'] }));
-    for (const label of ['Manteau chaud', 'Bonnet', 'Gants', 'Écharpe ou tour de cou']) expect(has(winter, label)).toBe(true);
+    for (const label of ['Manteau chaud', 'Pull chaud', 'Bonnet, gants et écharpe', 'Chaussures chaudes pour la pluie ou la neige']) expect(has(winter, label)).toBe(true);
+    for (const label of ['Veste ou imperméable', 'Pull ou gilet', 'Chaussures de marche confortables']) expect(has(winter, label)).toBe(false);
     // Plage en été : la crème solaire et les lunettes y sont déjà.
     const summer = adaptPackingItems(beach.items, ctx({ seasons: ['summer'] }));
     expect(summer.filter((item) => /crème solaire/i.test(item.label))).toHaveLength(1);
@@ -80,9 +77,9 @@ describe('valise sur mesure', () => {
   it('ajoute ce que demandent les activités', () => {
     const items = adaptPackingItems(city.items, ctx({ activities: ['nature', 'water', 'nightlife', 'boatTrip'] }));
     expect(has(items, 'Petit sac à dos pour la journée')).toBe(false); // « Sac à dos ou sac bandoulière » suffit
-    expect(has(items, 'Maillots de bain')).toBe(true);
+    expect(items.filter((item) => /maillot/i.test(item.label))).toHaveLength(1); // l'été l'a déjà mis
     expect(has(items, 'Chaussures d’eau')).toBe(true);
-    expect(has(items, 'Tenue pour sortir le soir')).toBe(false); // « Tenue pour le restaurant » y est
+    expect(has(items, 'Tenue pour sortir le soir')).toBe(true);
     expect(has(items, 'Contre le mal de mer (demander conseil au pharmacien)')).toBe(true);
     const labels = items.map((item) => item.label);
     expect(new Set(labels).size).toBe(labels.length);
@@ -91,7 +88,7 @@ describe('valise sur mesure', () => {
   it('sans contexte, le modèle reste tel quel ; un contexte reçu est borné', () => {
     expect(adaptPackingItems(beach.items, null).map((item) => item.label)).toEqual(beach.items.map((item) => item.label));
     const safe = sanitizePackingContext({ days: 999, nights: 999, people: 1, seasons: ['winter', 'x' as never], activities: ['ski', 'y' as never] })!;
-    expect(safe).toEqual({ nights: 60, days: 61, people: 1, seasons: ['winter'], activities: ['ski'] });
+    expect(safe).toEqual({ nights: 60, days: 61, people: 1, seasons: ['winter'], activities: ['ski'], needless: [] });
     expect(sanitizePackingContext(null)).toBeNull();
   });
 
@@ -113,7 +110,7 @@ describe('valise sur mesure', () => {
     const context = packingContext({
       startDate: '2027-07-08',
       endDate: '2027-07-14',
-      countryCode: 'HR',
+      countries: ['HR'],
       tripType: 'city',
       people: 12,
       themes: ['history'],
@@ -143,6 +140,61 @@ describe('road trip', () => {
   });
 });
 
+describe('une liste courte et juste', () => {
+  const january = { startDate: '2027-01-15', endDate: '2027-01-19', tripType: 'city', countries: ['FR'], latitudes: [45.9] } as const;
+  const labels = (input: Parameters<typeof packingContext>[0], key = 'packing-city') => adaptTemplateItems(getTemplate(key)!, packingContext(input)).map((item) => item.label);
+
+  it('Annecy en janvier, en voiture, chez la tante : moins de trente choses, rien d’un autre voyage', () => {
+    const list = labels({ ...january, themes: ['nature', 'snow', 'monuments', 'beaches'], noTicket: true, noBooking: true });
+    expect(list.length).toBeLessThan(30);
+    expect(list.join(' | ')).not.toMatch(/moustique|Adaptateur|européenne|Billets \(|Réservation|solaire$|Tongs|Maillot|épaules|Lunettes de soleil/);
+    expect(list).toEqual(expect.arrayContaining(['Manteau chaud', 'Masque de ski', 'Pantalon de ski ou imperméable']));
+    // En train et en location : le billet et la réservation reviennent.
+    expect(labels(january)).toEqual(expect.arrayContaining(['Billets (avion, train)', 'Réservation de l’hébergement']));
+    expect(labels(january).length).toBeLessThanOrEqual(25);
+  });
+
+  it('Londres : adaptateur et carte européenne ; Lisbonne : notre prise y entre', () => {
+    expect(labels({ ...january, countries: ['GB'], latitudes: [51.5] })).toEqual(expect.arrayContaining(['Adaptateur de prise', 'Carte européenne d’assurance maladie']));
+    const lisbon = labels({ ...january, countries: ['PT'], latitudes: [38.7] });
+    expect(lisbon).toContain('Carte européenne d’assurance maladie');
+    expect(lisbon).not.toContain('Adaptateur de prise');
+  });
+
+  it('pays inconnu : on ne retire rien', () => {
+    expect(labels({ startDate: '2027-01-15', endDate: '2027-01-19' })).toEqual(expect.arrayContaining(['Adaptateur de prise', 'Carte européenne d’assurance maladie']));
+  });
+
+  it('un goût hors saison ne compte pas, une étape du programme si', () => {
+    const theme = packingContext({ ...january, themes: ['beaches', 'water'] })!;
+    expect(theme.activities).toEqual([]);
+    expect(packingContext({ ...january, events: [{ type: 'activity', title: 'Baptême de plongée' }] })!.activities).toEqual(['water']);
+    expect(packingContext({ startDate: '2027-07-10', endDate: '2027-07-14', themes: ['beaches', 'snow'] })!.activities).toEqual(['beach']);
+  });
+
+  it('préparatifs en France, en voiture, chez des proches : rien sur les papiers, la banque ou le vol', () => {
+    const list = labels({ ...january, noTicket: true, noBooking: true }, 'todo-preparation');
+    expect(list).toEqual(['Télécharger les cartes hors ligne', 'Faire garder les animaux et arroser les plantes', 'Partager l’itinéraire avec un proche']);
+    expect(labels({ ...january, noTicket: true }, 'todo-preparation')).toContain('Télécharger billets et réservations dans l’app');
+  });
+
+  it('à la journée : ni pyjama, ni trousse de toilette, ni hébergement', () => {
+    const list = labels({ ...january, endDate: january.startDate }).join(' | ');
+    expect(list).not.toMatch(/Pyjama|Brosse|hébergement/);
+    expect(list).toContain('Billets (avion, train)');
+  });
+
+  it('road trip : les papiers de la voiture, sans les confondre avec la carte d’assurance maladie', () => {
+    const list = labels({ startDate: '2027-07-10', endDate: '2027-07-19', countries: ['PT'], latitudes: [38.7, 37.1], roadTrip: true });
+    expect(list).toEqual(expect.arrayContaining(['Papiers du véhicule et assurance', 'Carte européenne d’assurance maladie', 'Maillot de bain', 'Crème solaire']));
+    expect(list.filter((label) => /gourde/i.test(label))).toHaveLength(1);
+  });
+
+  it('le contexte envoyé garde seulement des besoins connus', () => {
+    expect(sanitizePackingContext(ctx({ needless: ['adapter', 'x' as never] }))!.needless).toEqual(['adapter']);
+  });
+});
+
 const COMPANION_KEYS = ['baby', 'child', 'teen', 'dog', 'cat', 'rabbit', 'rodent', 'bird', 'pet'].map((one) => `packing-${one}`);
 
 describe('valises des enfants et des animaux', () => {
@@ -168,7 +220,7 @@ describe('valises des enfants et des animaux', () => {
     for (const key of COMPANION_KEYS) {
       const template = getTemplate(key)!;
       expect(template.items.length).toBeGreaterThanOrEqual(8);
-      expect(template.items.length).toBeLessThanOrEqual(14);
+      expect(template.items.length).toBeLessThanOrEqual(15);
       for (const item of template.items) expect(CATEGORY_ORDER).toContain(item.category);
       expect(new Set(template.items.map((item) => item.label)).size).toBe(template.items.length);
     }
@@ -184,11 +236,13 @@ describe('valises des enfants et des animaux', () => {
     }
   });
 
-  it('suivent la durée, sans les ajouts d’adulte (saison, sorties, grands groupes)', () => {
+  it('suivent la durée et la saison, sans les ajouts d’adulte (sorties, grands groupes)', () => {
     const template = getTemplate('packing-baby')!;
     const context = packingContext({ startDate: '2027-01-10', endDate: '2027-01-13', themes: ['nightlife', 'snow', 'thrills'], people: 9 })!;
     const items = adaptTemplateItems(template, context);
-    expect(items.map((item) => item.label)).toEqual(template.items.map((item) => item.label));
+    expect(items.map((item) => item.label)).toEqual([...template.items.map((item) => item.label), 'Combinaison chaude, bonnet et moufles']);
+    const july = adaptTemplateItems(getTemplate('packing-child')!, packingContext({ startDate: '2027-07-10', endDate: '2027-07-13' }), 2);
+    expect(july.at(-1)).toMatchObject({ label: 'Casquette, maillot de bain et crème solaire', quantity: 2 });
     // 4 jours : 4 bodys, pas 8.
     expect(items.find((item) => item.label === 'Bodys et pyjamas')?.quantity).toBe(4);
     expect(activitiesUsedBy(template, context)).toEqual([]);

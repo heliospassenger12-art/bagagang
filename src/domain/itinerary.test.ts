@@ -3,6 +3,7 @@ import {
   appleMapsDirectionsUrl,
   appleMapsPlaceUrl,
   appleMapsRouteUrl,
+  appleMapsSearchUrl,
   buildItinerary,
   defaultDaySelection,
   endPointOf,
@@ -13,6 +14,7 @@ import {
   googleMapsDirectionsUrl,
   googleMapsPlaceUrl,
   googleMapsRouteUrl,
+  googleMapsSearchUrl,
   haversineMeters,
   isPlaced,
   isTransport,
@@ -710,6 +712,13 @@ describe('liens « Y aller »', () => {
     );
     expect(appleMapsPlaceUrl(COLISEE)).toBe('https://maps.apple.com/?ll=41.8902,12.4922&q=41.8902%2C12.4922');
     expect(googleMapsPlaceUrl(COLISEE)).toBe('https://www.google.com/maps/search/?api=1&query=41.8902,12.4922');
+  });
+
+  it('cherche des mots dans une VILLE, sans aucune coordonnée, et sans répéter son nom', () => {
+    expect(appleMapsSearchUrl(' médecin ', 'Annecy')).toBe('https://maps.apple.com/?q=m%C3%A9decin%20Annecy');
+    expect(googleMapsSearchUrl('restaurant  végan', 'Lyon')).toBe('https://www.google.com/maps/search/?api=1&query=restaurant%20v%C3%A9gan%20Lyon');
+    expect(googleMapsSearchUrl('hôpital annecy', 'Annecy')).toBe('https://www.google.com/maps/search/?api=1&query=h%C3%B4pital%20annecy');
+    expect(appleMapsSearchUrl('médecin & co', '')).toBe('https://maps.apple.com/?q=m%C3%A9decin%20%26%20co');
   });
 
   it('les liens fabriqués sont relus par parseCoordinates', () => {

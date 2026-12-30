@@ -16,6 +16,7 @@
 import { Linking, Platform } from 'react-native';
 
 import { db } from '@/data/db';
+import type { EmergencyNumber } from '@/domain/arrival';
 import {
   canSeePhone,
   faceTimeAudioUrl,
@@ -29,6 +30,7 @@ import type { ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
 import { sounds } from './sounds';
+import { dialFromSite } from './webApp';
 
 export type CallMethod = 'facetime-video' | 'facetime-audio' | 'phone' | 'whatsapp' | 'sms';
 
@@ -105,9 +107,14 @@ export async function openWhatsAppChat(phone: string): Promise<CallResult> {
   return open(whatsAppUrl(phone));
 }
 
-/** Appelle le 112, numéro d'urgence européen (l'écran ne le propose que là où il répond : `has112`). */
-export async function callEmergency112(): Promise<CallResult> {
-  return open('tel:112');
+/**
+ * Un numéro d'urgence (l'écran ne propose que ceux du pays : `emergencyNumbers`) ; le 114 s'écrit par SMS. Seuls appels qui partent
+ * aussi du site : sur un téléphone, le navigateur sait les composer.
+ */
+export async function callEmergency(number: EmergencyNumber): Promise<CallResult> {
+  const link = number === '114' ? ('sms:114' as const) : (`tel:${number}` as const);
+  if (Platform.OS === 'web') return dialFromSite(link) ? 'opened' : 'unavailable';
+  return open(link);
 }
 
 /** Ouvre un nouveau message (SMS ou iMessage) pour ce numéro. */

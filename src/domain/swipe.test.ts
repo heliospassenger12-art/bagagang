@@ -89,7 +89,11 @@ describe('« Ça vous tente ? » : mes thèmes, autour du logement', () => {
     expect(ids(swipePool([...all, theatre], { themes: [], kinds: ['theatre'], profiles: [], center: from }))).toEqual(['essai-theatre']);
   });
 
-  it('« Voir aussi les autres idées » : tous les thèmes, même plus loin', () => {
+  it('compléter le paquet avec tous les thèmes reste dans les 15 km annoncés', () => {
+    expect(ids(swipePool(all, { themes: [], profiles, center: { point: home, kind: 'lodging' } })).sort()).toEqual(['essai-centre', 'essai-maison', 'essai-musee']);
+  });
+
+  it('« Voir aussi plus loin » : tous les thèmes, même plus loin', () => {
     const pool = swipePool(all, { themes: ['food'] as never, profiles, center: { point: home, kind: 'lodging' }, wide: true });
     expect(ids(pool).sort()).toEqual(['essai-centre', 'essai-loin', 'essai-maison', 'essai-musee']);
   });

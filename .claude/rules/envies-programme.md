@@ -90,8 +90,12 @@ paths:
 
 - Valise sur mesure (`src/domain/packingPlan.ts`, `usePackingContext`, `createChecklist({ packing })`) : le modèle
   du type de voyage est proposé d'abord ; ses quantités suivent le nombre de jours (`per`/`max` des modèles, lessive au-delà
-  d'une semaine), puis on ajoute saison (mois des dates ; pays chauds toute l'année) et activités (goûts de la personne
+  d'une semaine), puis on ajoute saison et activités (goûts de la personne
   et étapes du planning qu'elle voit ET où elle va : rando, bivouac, concerts/festivals, visites…), sans doublon.
+  COURTE (30/12 : 47 lignes pour Annecy en janvier, dont un anti-moustiques) : une ligne qui ne sert pas là-bas est retirée (`when` dans les modèles,
+  `needlessFor` de `packingNeeds.ts`, vu de France : adaptateur, carte de santé, billets, crème solaire…), la saison REMPLACE une ligne au lieu d'en ajouter
+  (`instead` : « Pull » → « Pull chaud »), et un goût hors saison ne compte pas (plage en hiver), une étape du programme si. Saison d'après le mois ET la
+  latitude. Dans le doute, la ligne reste. Une ligne de plus dans un modèle = dire quand elle ne sert pas.
   Type « Rando » (`trek`) = randonnée + bivouac. « Matériel commun » (`audience: 'group'`, `perPeople`) : quantités
   selon le nombre de participants (tentes, réchauds…). To-do « Préparatifs » : démarches des activités et, dès
   8 personnes, celles d'un grand groupe. Les raisons sont affichées avant de créer la liste.

@@ -131,6 +131,15 @@ export function has112(country: string | null | undefined): boolean {
   return EMERGENCY_112.has((country ?? '').toUpperCase());
 }
 
+/** 112 : toutes les urgences ; en France : 15 Samu, 17 police, 18 pompiers, et 114 par SMS pour qui ne peut pas parler ou entendre. */
+export type EmergencyNumber = '112' | '15' | '17' | '18' | '114';
+
+/** Numéros d'urgence à montrer dans ce pays (France : service-public.gouv.fr et masecurite.interieur.gouv.fr, lus le 30/12/2026). */
+export function emergencyNumbers(country: string | null | undefined): readonly EmergencyNumber[] {
+  if ((country ?? '').toUpperCase() === 'FR') return ['112', '15', '17', '18', '114'];
+  return has112(country) ? ['112'] : [];
+}
+
 // ---------------------------------------------------------------------------
 // Logement à rejoindre
 // ---------------------------------------------------------------------------

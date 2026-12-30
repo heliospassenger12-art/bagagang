@@ -1,6 +1,8 @@
 /** Libellés, icônes et adresses de « Découvrir » (le domaine reste sans texte d'interface). */
 import { catalogPlace } from '@/data/catalog';
-import type { PlaceKind, Place, PriceLevel } from '@/domain/places';
+import type { Cuisine, Diet } from '@/domain/foodTags';
+import { formatDistance } from '@/domain/itinerary';
+import { isEatingPlace, normalizeSearch, type Place, type PlaceKind, type PriceLevel, type RankedPlace } from '@/domain/places';
 import type { ShelfKey } from '@/domain/shelves';
 import type { EventTaste } from '@/domain/themeGroups';
 import type { ID, InterestTheme } from '@/domain/types';
@@ -182,13 +184,52 @@ export function priceA11y(price: PriceLevel | null): string {
   return t(`discover.price.a11y${price}` as TKey);
 }
 
-/** 45 → « 45 min », 90 → « 1 h 30 », 120 → « 2 h ». */
+/** 45 → « 45 min », 90 → « 1 h 30 », 120 → « 2 h » : d'un seul tenant, jamais « 1 » en bout de ligne. */
 export function durationLabel(minutes: number | null): string {
   if (minutes === null || minutes <= 0) return '';
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
-  if (hours === 0) return `${rest} min`;
-  return rest === 0 ? `${hours} h` : `${hours} h ${String(rest).padStart(2, '0')}`;
+  if (hours === 0) return `${rest}\u00a0min`;
+  return rest === 0 ? `${hours}\u00a0h` : `${hours}\u00a0h\u00a0${String(rest).padStart(2, '0')}`;
+}
+
+/** D'où part la distance écrite sous un lieu ; absent : le point dit en tête de l'écran. */
+export type AwayFrom = 'center' | 'me' | 'lodging';
+/** En dessous, des mètres ne disent plus rien (« 0 m »). */
+export const CLOSE_BY_M = 100;
+
+/** « 300 m du centre », « tout près » : on sait d'où, et ce n'est pas un temps de marche. */
+export function awayLabel(meters: number, from?: AwayFrom): string {
+  if (meters < CLOSE_BY_M) return t(from === 'center' ? 'discover.away.atCenter' : 'discover.away.close');
+  const distance = formatDistance(meters);
+  return from ? t(`discover.away.${from}`, { distance }) : distance;
+}
+
+/** Ce que le genre du lieu dit déjà : « Pizzeria · Pizza » n'apprend rien. */
+const SAID_BY_KIND: Partial<Record<PlaceKind, readonly Cuisine[]>> = { pizzeria: ['pizza'], gelateria: ['iceCream'], streetFood: ['sandwich'] };
+
+/** « Français, fondue ou fromage » : la cuisine qu'OpenStreetMap écrit ; vide s'il n'en écrit pas. */
+export function cuisineNames(cuisines: readonly Cuisine[], most: number): string {
+  const names = cuisines.slice(0, most).map((one) => t(`discover.cuisines.${one}`));
+  return names.map((name, index) => (index === 0 ? name : name.charAt(0).toLowerCase() + name.slice(1))).join(', ');
+}
+
+export const dietLabel = (diet: Diet): string => t(`discover.diets.names.${diet}`);
+
+/** Sous le nom d'un lieu : son genre, son enseigne, où il est, sa cuisine ou le temps qu'on y passe, son prix. */
+export function placeLine({ place, distanceMeters }: Pick<RankedPlace, 'place' | 'distanceMeters'>, from?: AwayFrom): string[] {
+  // Enseigne (« Basic-Fit ») : seulement si le nom ne la dit pas déjà.
+  const brand = place.brand && !normalizeSearch(place.name).includes(normalizeSearch(place.brand)) ? place.brand : null;
+  // Le temps d'un achat (« 10 min » à la boulangerie) ne sert à personne.
+  const staying = isEatingPlace(place) || (place.durationMin ?? 0) < 20 ? '' : durationLabel(place.durationMin);
+  return [
+    kindLabel(place.kind, place.topKind, place.name),
+    brand,
+    distanceMeters !== null ? awayLabel(distanceMeters, from) : null,
+    cuisineNames((place.cuisines ?? []).filter((one) => !SAID_BY_KIND[place.kind]?.includes(one)), 2),
+    staying ? t('discover.place.staying', { duration: staying }) : null,
+    place.price !== null ? priceLabel(place.price) : null,
+  ].filter((part): part is string => !!part);
 }
 
 /** « Léa », « Léa et Malik », « Léa, Malik et Chloé ». */

@@ -1,17 +1,16 @@
 /**
  * Valise sur mesure : à partir du modèle du type de voyage, adapte la liste à la DURÉE
- * (quantités de vêtements selon le nombre de jours), à la SAISON (mois du voyage, pays chauds
- * toute l'année) et aux ACTIVITÉS de la personne (ses goûts du voyage et les étapes du planning
- * où elle va). Logique PURE, testée dans packingPlan.test.ts.
+ * (quantités de vêtements selon le nombre de jours), à la SAISON (mois et latitude), à ce que le voyage
+ * ne demande pas (`packingNeeds.ts` : ni adaptateur en France, ni billets en voiture) et aux ACTIVITÉS de la
+ * personne (ses goûts du voyage et les étapes du planning où elle va). Logique PURE, testée dans packingPlan.test.ts.
  *
- * Rien n'est inventé sur la destination : la saison vient seulement des dates (et d'une courte
- * liste de pays où il fait chaud toute l'année). Tout reste modifiable une fois la liste créée.
+ * Une liste COURTE : la saison remplace une ligne du modèle (le pull devient un pull chaud) plutôt que d'en ajouter
+ * une presque pareille. Tout reste modifiable une fois la liste créée.
  */
-import type { ChecklistTemplate, TemplateItem } from './checklistTemplates';
+import type { ChecklistTemplate, TemplateCompanion, TemplateItem } from './checklistTemplates';
 import { diffDays, isValidISODate } from './dates';
+import { climateOf, needlessFor, PACKING_NEEDS, SEASONS, type PackingNeed, type Season } from './packingNeeds';
 import type { ChecklistCategory, InterestTheme, ISODate, PlanEventType, TripType } from './types';
-
-export type Season = 'winter' | 'spring' | 'summer' | 'autumn';
 
 export type PackingActivity =
   | 'nature'
@@ -55,24 +54,18 @@ export interface PackingContext {
   /** Saisons couvertes par le voyage (une, parfois deux), dans l'ordre. */
   seasons: Season[];
   activities: PackingActivity[];
+  /** Ce que ce voyage ne demande pas : les lignes qui n'ont que ça pour raison disparaissent. */
+  needless?: PackingNeed[];
 }
 
 /** Au-delà, les quantités ne bougent plus (lessive) : évite une valise absurde. */
 const MAX_DAYS = 60;
 
-/** Pays où il fait chaud toute l'année (parmi les destinations connues de l'app). */
-const WARM_ALL_YEAR = new Set(['TH', 'AE']);
-
-/** Saison d'un mois (1 à 12), hémisphère nord : toutes les destinations connues y sont. */
-export function seasonOfMonth(month: number): Season {
-  if (month === 12 || month <= 2) return 'winter';
-  if (month <= 5) return 'spring';
-  if (month <= 8) return 'summer';
-  return 'autumn';
-}
-
-function monthOf(date: ISODate): number {
-  return Number(date.slice(5, 7));
+/** Les mois du voyage (1 à 12), chacun une fois. */
+function monthsBetween(start: ISODate, end: ISODate): number[] {
+  const at = (date: ISODate) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1;
+  const count = Math.min(12, Math.max(0, at(end) - at(start)) + 1);
+  return Array.from({ length: count }, (_, index) => ((at(start) + index) % 12) + 1);
 }
 
 /** Les goûts qui changent quelque chose dans la valise. */
@@ -136,14 +129,17 @@ export function activitiesOfEvent(event: PackingEvent): PackingActivity[] {
 }
 
 /**
- * Contexte de la valise. `countryCode` : pays de la destination si l'app la reconnaît.
+ * Contexte de la valise. `countries`, `latitudes` : les étapes que l'app reconnaît.
  * `themes` : goûts de la personne pour ce voyage. `events` : étapes du planning où elle VA.
  * Sans dates valides, renvoie `null` (on garde alors le modèle tel quel).
  */
 export function packingContext(input: {
   startDate: ISODate;
   endDate: ISODate;
-  countryCode?: string | null;
+  countries?: readonly string[];
+  latitudes?: readonly number[];
+  noTicket?: boolean;
+  noBooking?: boolean;
   tripType?: TripType | null;
   people?: number;
   themes?: readonly InterestTheme[];
@@ -155,14 +151,15 @@ export function packingContext(input: {
   if (!isValidISODate(startDate) || !isValidISODate(endDate)) return null;
   const nights = Math.max(0, Math.min(MAX_DAYS, diffDays(startDate, endDate)));
   const days = nights + 1;
-  const seasons: Season[] =
-    input.countryCode && WARM_ALL_YEAR.has(input.countryCode)
-      ? ['summer']
-      : [...new Set([seasonOfMonth(monthOf(startDate)), seasonOfMonth(monthOf(endDate))])];
+  const { noTicket, noBooking } = input;
+  const needs = { countries: input.countries ?? [], latitudes: input.latitudes ?? [], months: monthsBetween(startDate, endDate), nights, noTicket, noBooking };
+  const climate = climateOf(needs);
   const found = new Set<PackingActivity>(input.tripType === 'trek' ? ['nature', 'camping'] : []);
+  // Un goût hors saison ne remplit pas la valise (la plage en janvier) ; ce qui est au programme, si.
+  const inSeason: Partial<Record<PackingActivity, boolean>> = { beach: climate.sun, water: climate.sun, ski: climate.snow };
   for (const theme of input.themes ?? []) {
     const activity = THEME_ACTIVITY[theme];
-    if (activity) found.add(activity);
+    if (activity && inSeason[activity] !== false) found.add(activity);
   }
   for (const event of input.events ?? []) for (const activity of activitiesOfEvent(event)) found.add(activity);
   if (input.roadTrip) found.add('roadTrip');
@@ -170,8 +167,9 @@ export function packingContext(input: {
     days,
     nights,
     people: clampPeople(input.people),
-    seasons,
+    seasons: climate.seasons,
     activities: PACKING_ACTIVITIES.filter((activity) => found.has(activity)),
+    needless: needlessFor(needs),
   };
 }
 
@@ -185,13 +183,13 @@ function clampPeople(people: number | undefined): number {
 export function sanitizePackingContext(context: PackingContext | null | undefined): PackingContext | null {
   if (!context) return null;
   const nights = Number.isFinite(context.nights) ? Math.max(0, Math.min(MAX_DAYS, Math.floor(context.nights))) : 0;
-  const allSeasons: Season[] = ['winter', 'spring', 'summer', 'autumn'];
   return {
     nights,
     days: nights + 1,
     people: clampPeople(context.people),
-    seasons: allSeasons.filter((season) => context.seasons?.includes(season)),
+    seasons: SEASONS.filter((season) => context.seasons?.includes(season)),
     activities: PACKING_ACTIVITIES.filter((activity) => context.activities?.includes(activity)),
+    needless: PACKING_NEEDS.filter((need) => context.needless?.includes(need)),
   };
 }
 
@@ -200,11 +198,16 @@ interface Extra {
   label: string;
   category: ChecklistCategory;
   match?: string[];
+  /** Prend la place des lignes qui contiennent un de ces mots, au lieu de s'ajouter. */
+  instead?: string[];
   /** Une pour `perPeople` personnes (matériel commun). */
   perPeople?: number;
+  when?: readonly PackingNeed[];
 }
 
 const x = (category: ChecklistCategory, label: string, ...match: string[]): Extra => ({ label, category, match });
+const only = (need: PackingNeed, extra: Extra): Extra => ({ ...extra, when: [need] });
+const instead = (extra: Extra, ...words: string[]): Extra => ({ ...extra, instead: words });
 /** Matériel commun : une pièce pour `perPeople` personnes. */
 const shared = (category: ChecklistCategory, label: string, perPeople: number, ...match: string[]): Extra => ({
   label,
@@ -213,40 +216,48 @@ const shared = (category: ChecklistCategory, label: string, perPeople: number, .
   perPeople,
 });
 
+const SUMMER_EXTRAS: Extra[] = [
+  x('toiletries', 'Crème solaire', 'creme solaire'),
+  x('clothes', 'Chapeau ou casquette', 'chapeau', 'casquette'),
+  x('clothes', 'Maillot de bain', 'maillot'),
+  x('gear', 'Lunettes de soleil', 'lunettes de soleil'),
+  x('gear', 'Gourde', 'gourde'),
+];
+
 const SEASON_EXTRAS: Record<Season, Extra[]> = {
   winter: [
-    x('clothes', 'Manteau chaud', 'manteau', 'veste de ski', 'doudoune'),
-    x('clothes', 'Pull chaud', 'pull chaud', 'polaire'),
-    x('clothes', 'Bonnet'),
-    x('clothes', 'Gants', 'gants'),
-    x('clothes', 'Écharpe ou tour de cou', 'echarpe', 'tour de cou'),
-    x('clothes', 'Chaussures chaudes et imperméables', 'chaussures chaudes', 'apres ski'),
-    x('toiletries', 'Baume à lèvres', 'levres'),
-    x('toiletries', 'Crème hydratante', 'creme hydratante'),
+    instead(x('clothes', 'Pull chaud', 'pull chaud', 'pulls chauds', 'polaire'), 'pull ou', 'pull leger'),
+    instead(x('clothes', 'Manteau chaud', 'manteau', 'veste de ski', 'doudoune'), 'veste'),
+    instead(x('clothes', 'Chaussures chaudes pour la pluie ou la neige', 'chaussures chaudes', 'chaussures de randonnee', 'chaussures de pont'), 'chaussures de marche', 'chaussures confortables'),
+    x('clothes', 'Bonnet, gants et écharpe', 'bonnet'),
+    x('toiletries', 'Baume à lèvres et crème pour les mains', 'levres'),
   ],
   spring: [
     x('clothes', 'Imperméable ou coupe-vent', 'impermeable', 'coupe vent'),
     x('clothes', 'Pull ou gilet', 'pull', 'gilet', 'polaire'),
     x('gear', 'Parapluie pliant', 'parapluie'),
   ],
-  summer: [
-    x('toiletries', 'Crème solaire', 'creme solaire'),
-    x('clothes', 'Chapeau ou casquette', 'chapeau', 'casquette'),
-    x('gear', 'Lunettes de soleil', 'lunettes de soleil'),
-    x('gear', 'Gourde', 'gourde'),
-  ],
+  summer: SUMMER_EXTRAS,
   autumn: [
     x('clothes', 'Imperméable ou coupe-vent', 'impermeable', 'coupe vent'),
     x('clothes', 'Pull chaud', 'pull', 'polaire'),
     x('gear', 'Parapluie pliant', 'parapluie'),
   ],
+  hot: [...SUMMER_EXTRAS, x('health', 'Anti-moustiques', 'moustique')],
+};
+
+/** Valise d'un enfant : une ligne pour le froid ou la chaleur. */
+const COMPANION_SEASONS: Partial<Record<TemplateCompanion, { cold: string; warm: string }>> = {
+  baby: { cold: 'Combinaison chaude, bonnet et moufles', warm: 'Chapeau et tenues légères qui couvrent' },
+  child: { cold: 'Manteau chaud, bonnet et gants', warm: 'Casquette, maillot de bain et crème solaire' },
+  teen: { cold: 'Manteau chaud, bonnet et gants', warm: 'Casquette, maillot de bain et crème solaire' },
 };
 
 const ACTIVITY_EXTRAS: Record<PackingActivity, Extra[]> = {
   nature: [
-    x('clothes', 'Chaussures de marche', 'chaussures de marche', 'chaussures de rando'),
+    x('clothes', 'Chaussures de marche', 'chaussures de marche', 'chaussures de rando', 'chaussures chaudes'),
     x('gear', 'Petit sac à dos pour la journée', 'sac a dos'),
-    x('health', 'Anti-moustiques', 'moustique'),
+    only('mosquitoes', x('health', 'Anti-moustiques', 'moustique')),
     x('gear', 'Gourde', 'gourde'),
   ],
   camping: [
@@ -264,8 +275,9 @@ const ACTIVITY_EXTRAS: Record<PackingActivity, Extra[]> = {
     x('gear', 'Sac banane ou petit sac', 'banane'),
   ],
   culture: [
-    x('clothes', 'Chaussures confortables', 'chaussures confortables', 'chaussures de marche'),
-    x('clothes', 'Tenue couvrant épaules et genoux (lieux religieux)', 'epaules'),
+    x('clothes', 'Chaussures confortables', 'chaussures'),
+    // L'hiver, on est déjà couvert.
+    only('sun', x('clothes', 'Tenue couvrant épaules et genoux (lieux religieux)', 'epaules')),
     x('documents', 'Billets de visite réservés', 'billets de musees', 'visite'),
   ],
   beach: [
@@ -281,8 +293,8 @@ const ACTIVITY_EXTRAS: Record<PackingActivity, Extra[]> = {
     x('gear', 'Pochette étanche pour le téléphone', 'etanche'),
   ],
   ski: [
-    x('clothes', 'Gants ou moufles', 'gants'),
-    x('clothes', 'Bonnet'),
+    x('clothes', 'Bonnet, gants et écharpe', 'bonnet'),
+    x('clothes', 'Pantalon de ski ou imperméable', 'pantalon de ski'),
     x('gear', 'Masque de ski', 'masque de ski'),
     x('toiletries', 'Crème solaire montagne', 'creme solaire'),
   ],
@@ -310,10 +322,10 @@ const ACTIVITY_EXTRAS: Record<PackingActivity, Extra[]> = {
   boatTrip: [x('health', 'Contre le mal de mer (demander conseil au pharmacien)', 'mal de mer')],
   roadTrip: [
     x('documents', 'Permis de conduire', 'permis'),
-    x('documents', 'Papiers du véhicule et assurance', 'papiers du vehicule', 'carte grise', 'assurance'),
+    x('documents', 'Papiers du véhicule et assurance', 'papiers du vehicule', 'carte grise'),
     x('electronics', 'Chargeur pour la voiture', 'chargeur voiture', 'allume cigare'),
     x('electronics', 'Support de téléphone pour la voiture', 'support de telephone'),
-    x('misc', 'Gourde et en-cas pour la route', 'en cas'),
+    x('misc', 'En-cas pour la route', 'en cas'),
   ],
 };
 
@@ -377,10 +389,11 @@ export function quantityFor(item: TemplateItem, days: number, people = 1): numbe
 
 /**
  * Lignes d'un modèle adaptées au voyage :
+ * - ce que le voyage ne demande pas s'en va (`needless`) ;
  * - valise perso : quantités selon la durée, puis saison et activités ;
  * - « Matériel commun » (`audience: 'group'`) : quantités selon le nombre de personnes et matériel des activités ;
  * - to-do « Préparatifs » : démarches des activités et des grands groupes.
- * - valise d'un compagnon : la durée, puis `count` (2 bébés = deux fois plus de bodys, mais un seul carnet) ;
+ * - valise d'un compagnon : la durée, la saison, puis `count` (2 bébés = deux fois plus de bodys, mais un seul carnet) ;
  * Jamais de doublon : une ligne déjà présente (mêmes mots) n'est pas ajoutée.
  */
 export function adaptTemplateItems(
@@ -390,19 +403,27 @@ export function adaptTemplateItems(
 ): TemplateItem[] {
   const times = (item: TemplateItem) => (item.each && Number.isFinite(count) ? Math.max(1, Math.floor(count)) : 1);
   if (!context) return template.items.map((item) => ({ ...item, quantity: Math.min(99, (item.quantity ?? 1) * times(item)) }));
-  const adapted: TemplateItem[] = template.items.map((item) => ({
+  const useful = ({ when }: Pick<TemplateItem, 'when'>) => !when || when.some((need) => !context.needless?.includes(need));
+  const adapted: TemplateItem[] = template.items.filter(useful).map((item) => ({
     label: item.label,
     category: item.category,
     quantity: Math.min(99, quantityFor(item, context.days, context.people) * times(item)),
   }));
-  // Valise d'un bébé, d'un enfant, d'un chien ou d'un chat : la durée seulement (ni tenue de soirée, ni matériel d'adulte).
-  if (template.companion) return adapted;
-  const present = adapted.map((item) => normalize(item.label));
+  // Valise d'un bébé, d'un enfant, d'un chien ou d'un chat : la durée et la saison (ni tenue de soirée, ni matériel d'adulte).
+  if (template.companion) {
+    const dress = COMPANION_SEASONS[template.companion];
+    const add = (label: string) => adapted.push({ label, category: 'clothes', quantity: times({ label, category: 'clothes', each: true }) });
+    if (dress && context.seasons.includes('winter')) add(dress.cold);
+    if (dress && context.seasons.some((season) => season === 'summer' || season === 'hot')) add(dress.warm);
+    return adapted;
+  }
+  const includesOne = (label: string, words: readonly string[]) => words.some((word) => normalize(label).includes(normalize(word)));
   const add = (extra: Extra) => {
-    const words = (extra.match?.length ? extra.match : [extra.label]).map(normalize);
-    if (present.some((label) => words.some((word) => label.includes(word)))) return;
-    adapted.push({ label: extra.label, category: extra.category, quantity: quantityFor(extra, context.days, context.people) });
-    present.push(normalize(extra.label));
+    if (!useful(extra) || adapted.some(({ label }) => includesOne(label, extra.match?.length ? extra.match : [extra.label]))) return;
+    const line = { label: extra.label, category: extra.category, quantity: quantityFor(extra, context.days, context.people) };
+    const at = extra.instead ? adapted.findIndex(({ label }) => includesOne(label, extra.instead!)) : -1;
+    if (at >= 0) adapted[at] = line;
+    else adapted.push(line);
   };
   if (template.kind === 'todo') {
     if (template.key !== 'todo-preparation') return adapted;

@@ -86,6 +86,7 @@ export const checklists = {
       spring: 'printemps',
       summer: 'été',
       autumn: 'automne',
+      hot: 'chaud toute l’année',
     },
     activities: {
       nature: 'randonnée',

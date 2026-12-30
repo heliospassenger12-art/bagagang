@@ -28,6 +28,7 @@ import {
   catalogBlocks,
   catalogKey,
   catalogTasks,
+  datedWhenRead,
   EMPTY_CATALOG,
   findCatalogPlace,
   JOB_MODE,
@@ -269,10 +270,9 @@ export async function downloadTripCatalog(targets: readonly CatalogTarget[], opt
       useCatalogRun.setState({ status: 'running' });
       // Ce qui MANQUE vient du fichier préparé s'il existe ; une mise à jour demande à OpenStreetMap, sauf les stades : le fichier du
       // site en connaît plus (Wikidata).
-      const venues = task.job === 'sport';
-      const ready = task.refresh && !venues ? null : await fromSite(task);
+      const ready = task.refresh && !task.reread && task.job !== 'sport' ? null : await fromSite(task);
       if (ready) {
-        save(task, ready.places, false, keysOf(current.targets), venues ? new Date(now()).toISOString() : ready.at);
+        save(task, ready.places, false, keysOf(current.targets), datedWhenRead(task.job) ? new Date(now()).toISOString() : ready.at);
         continue;
       }
       if (asked) await sleep(pauseMs);

@@ -33,7 +33,7 @@ export { genericTransportCity };
 export function stopTransportCity(name: string, place: string): TransportCity {
   const network = cityTransitFor(name);
   const same = !network || isThatNetwork(network.city, place);
-  return genericTransportCity(name, same ? CITY_TRANSIT : []);
+  return genericTransportCity(name, same ? CITY_TRANSIT : [], knownDestination(place)?.country === 'FR');
 }
 
 function isThatNetwork(city: string, place: string): boolean {

@@ -28,7 +28,8 @@ paths:
   l'INVITATION vient à la fin, quand tout est réglé (« Inviter le gang », `hasGuestsToInvite`), ou par le « + » de la couverture. Valises : tout coché. Billets : un billet de
   TRANSPORT, un trajet avec sa référence, ou « On se débrouille » (`setPrepByCar`, sur le
   téléphone) : plus aucun bouton « Ajouter un billet », et `OwnWayPicker` demande le moyen (facultatif, `ownWay.ts`) puis ouvre une dépense
-  commune déjà nommée (péages, essence…), montant à écrire. Logement : TOUTES
+  commune déjà nommée (péages, essence…), montant à écrire. Billets et Logement encore vides : une ligne discrète, à côté de « Pas besoin », mène à des
+  sites où chercher (`SearchSites`). Logement : TOUTES
   les nuits du voyage ont un toit (`src/domain/stayNights.ts` ; un trajet de nuit compte, une adresse n'est pas exigée ; document
   illisible = les dates du voyage, `asStay`), sinon le fil dit combien de nuits manquent et dès quel jour (essai du 30/12 : 3 nuits sur 9 cochaient l'étape) ; puis on enchaîne sur les ENVIES. Envies : une envie à moi
   (thèmes seuls = commencée). Programme : une chose prévue hors transport et logement. Ajouter une étape = donner son critère.

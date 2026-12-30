@@ -50,6 +50,12 @@ describe('apps officielles des réseaux', () => {
     expect(options.some((option) => option.name === 'Uber')).toBe(true);
   });
 
+  it('en France, les trains sont ceux de la SNCF ; ailleurs, une recherche', () => {
+    const trains = (inFrance: boolean) => genericTransportCity('Annecy', [], inFrance).options.find((option) => option.kind === 'train');
+    expect(trains(true)).toMatchObject({ url: 'https://www.sncf-connect.com/', name: expect.stringContaining('SNCF') });
+    expect(trains(false)?.url).toContain('https://www.google.com/search');
+  });
+
   it('une ville sans réseau connu garde la recherche neutre', () => {
     const city = genericTransportCity('Ville imaginaire');
     const transit = city.options.find((option) => option.id.endsWith('-transit'));

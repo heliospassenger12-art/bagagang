@@ -4,27 +4,35 @@ import { StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { PLACE_PARTNERSHIPS } from '@/data/partners';
-import { todayISO } from '@/domain/dates';
+import { todayISO, tripStatus } from '@/domain/dates';
 import { isExploreKey, kindsIn, type ExploreKey } from '@/domain/families';
+import { servesAll } from '@/domain/foodTags';
 import { featuredPartnerPlace } from '@/domain/partners';
-import { balancedPicks, brandsOf, DEFAULT_RADIUS_KM, hasBrand, type Place, type RankedPlace } from '@/domain/places';
+import { balancedPicks, brandsOf, hasBrand, type Place, type RankedPlace } from '@/domain/places';
 import { PartnerMention } from '@/features/partners';
 import { CatalogStatus } from '@/features/stay/CatalogStatus';
+import { closedLabel } from '@/features/stay/stayDisplay';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { Badge, Button, Chip, EmptyState, IconButton, Screen, ScreenHeader, Text, useTheme } from '@/ui';
 import { familyColors } from '@/ui/familyColors';
 
 import { ChipScroller } from './ChipScroller';
-import { kindLabel, placePath } from './discoverDisplay';
+import { DietSheet } from './DietSheet';
+import { dietLabel, kindLabel, placePath } from './discoverDisplay';
+import { starsLegend } from './EscaleStars';
 import { EventsList } from './EventsList';
 import { familyLabel } from './explore';
 import { FiltersSheet } from './FiltersSheet';
+import { MapSearchButton } from './MapSearchButton';
 import { OsmCard } from './OsmCard';
+import { useDiets } from './phoneMemory';
 import { PicturePage } from './PicturePage';
 import { PlaceCard } from './PlaceCard';
 import { SkiResortCard } from './SkiResortCard';
+import { useSlotTarget } from './slotTarget';
 import { SlotTargetBanner } from './SlotTargetBanner';
+import { useAroundMe } from './useAroundMe';
 import { useExplorer } from './useExplorer';
 
 const PAGE = 15;
@@ -41,7 +49,7 @@ export function FamilyScreen() {
 }
 
 function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family: ExploreKey; startAround?: string }) {
-  const { tripId, me, usersById } = ctx;
+  const { tripId, trip, me, usersById } = ctx;
   const { spacing } = useTheme();
   const [around, setAround] = useState(startAround);
   const [allPrices, setAllPrices] = useState(false);
@@ -49,29 +57,46 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
   const [kind, setKind] = useState<string | null>(null);
   const [limit, setLimit] = useState(PAGE);
   const [filters, setFilters] = useState(false);
-  const explorer = useExplorer(ctx, { around, allPrices });
-  const { anchor, anchors, reachKm, placesOf, peopleWithThemes, stayCatalog, candidates, noDog } = explorer;
-  const { resort, stay, radiusKm, placeName, at, profiles } = explorer.data;
+  const [radius, setRadius] = useState<number | null>(null);
+  const [dieting, setDieting] = useState(false);
+  const explorer = useExplorer(ctx, { around, allPrices, radius });
+  const { anchor, anchors, from, reachKm, usualKm, searchKm, placesOf, peopleWithThemes, stayCatalog, candidates, noDog } = explorer;
+  const { resort, stay, placeName, at, profiles } = explorer.data;
+  const nearMe = anchor?.key === 'me';
+  const position = useAroundMe(me.id);
+  const diets = useDiets(me.id);
+  const wanted = family === 'eat' ? diets : [];
+  // Le jour à remplir, sinon aujourd'hui pendant le voyage : c'est pour ce jour-là qu'on lit « Fermé le lundi ».
+  const target = useSlotTarget(tripId, me.id);
+  const today = todayISO(new Date(), trip.timezone);
+  const day = target?.day ?? (tripStatus(trip, today) === 'ongoing' ? today : null);
 
   const all = placesOf(family);
   const brands = brandsOf(all.map((entry) => entry.place));
   const activeBrand = brand && brands.some((item) => item.brand === brand) ? brand : null;
   const kinds = kindsIn(all, labelOf);
   const activeKind = kind && kinds.some((item) => item.label === kind) ? kind : null;
-  const list = all.filter(({ place }) => (!activeKind || labelOf(place) === activeKind) && (!activeBrand || hasBrand(place, activeBrand)));
+  const list = all.filter(({ place }) => (!activeKind || labelOf(place) === activeKind) && (!activeBrand || hasBrand(place, activeBrand)) && servesAll(place, wanted));
   // Les goûts du gang : d'abord un peu pour chacun, sans que personne soit oublié.
   const picks = family === 'gang' && !activeKind ? balancedPicks(list, profiles, 4) : [];
   // Encart « Partenaire » : au plus un lieu, pris PARMI ceux de la liste (son ordre ne change pas).
   const featured = featuredPartnerPlace(list, PLACE_PARTNERSHIPS, todayISO(), peopleWithThemes > 0);
 
   const open = (placeId: string) => router.push(placePath(tripId, placeId, anchor?.key));
-  const activeFilters = [anchor?.key !== anchors[0]?.key, radiusKm !== DEFAULT_RADIUS_KM, activeBrand !== null, allPrices].filter(Boolean).length;
-  const aroundPlace = family === 'all' && anchor && anchor.key !== 'city';
-  const title = aroundPlace ? t('discover.explore.nearby') : familyLabel(family);
-  const subtitle = aroundPlace ? anchor.label : placeName || undefined;
+  const activeFilters = [anchor?.key !== anchors.find((item) => item.key !== 'me')?.key, reachKm !== usualKm, activeBrand !== null, allPrices].filter(Boolean).length;
+  const title = family === 'all' && anchor && anchor.key !== 'city' ? t('discover.explore.nearby') : familyLabel(family);
+  // D'où partent les distances, et jusqu'où l'on regarde : la même chose que dans les filtres.
+  const subtitle = !anchor
+    ? placeName || undefined
+    : nearMe
+      ? t('discover.screen.withinMe', { km: reachKm })
+      : from === 'center'
+        ? t('discover.screen.withinCity', { place: placeName, km: reachKm })
+        : t('discover.screen.within', { place: anchor.label, km: reachKm });
+  const legend = starsLegend(list.slice(0, limit).map((entry) => entry.place));
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const card = (entry: RankedPlace, eyebrow?: string, testID?: string) => (
-    <PlaceCard key={testID ?? entry.place.id} ranked={entry} usersById={usersById} meId={me.id} peopleWithThemes={peopleWithThemes} eyebrow={eyebrow} onPress={() => open(entry.place.id)} testID={testID ?? `discover-place-${entry.place.id}`} />
+    <PlaceCard key={testID ?? entry.place.id} ranked={entry} usersById={usersById} meId={me.id} peopleWithThemes={peopleWithThemes} eyebrow={eyebrow} from={from} closed={closedLabel(entry.place, day)} onPress={() => open(entry.place.id)} testID={testID ?? `discover-place-${entry.place.id}`} />
   );
 
   const places = (
@@ -82,9 +107,27 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
           {t(family === 'pet' && noDog ? 'discover.screen.withoutDogHint' : HINTS[family])}
         </Text>
       ) : null}
-      {kinds.length > 0 ? (
+      {nearMe ? (
+        <View style={[styles.row, { gap: spacing.sm }]} testID="family-near-me">
+          <Text variant="footnote" tone={position.trouble ? 'danger' : 'secondary'} style={styles.flex}>
+            {position.trouble ?? t('discover.screen.nearestFirst')}
+          </Text>
+          <Button title={t('discover.screen.whereNow')} icon="locate-outline" variant="ghost" size="sm" loading={position.busy} onPress={() => void position.locate()} testID="family-locate" />
+        </View>
+      ) : null}
+      {kinds.length > 0 || (family === 'eat' && all.length > 0) ? (
         <ChipScroller accessibilityLabel={t('discover.explore.kinds')} testID="family-kinds">
           <Chip label={t('discover.families.any')} selected={!activeKind} onPress={() => setKind(null)} testID="family-kind-any" />
+          {family === 'eat' ? (
+            <Chip
+              label={wanted.length > 0 ? wanted.map(dietLabel).join(', ') : t('discover.diets.chip')}
+              icon="leaf-outline"
+              selected={wanted.length > 0}
+              onPress={() => setDieting(true)}
+              accessibilityLabel={[t('discover.diets.title'), ...wanted.map(dietLabel)].join(' ')}
+              testID="family-diets"
+            />
+          ) : null}
           {kinds.map(({ label }, index) => (
             <Chip
               key={label}
@@ -98,6 +141,11 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
             />
           ))}
         </ChipScroller>
+      ) : null}
+      {wanted.length > 0 && list.length > 0 ? (
+        <Text variant="footnote" tone="secondary" testID="family-diets-note">
+          {t('discover.diets.note')}
+        </Text>
       ) : null}
       {picks.length > 0 ? (
         <View style={{ gap: spacing.sm }} testID="discover-balanced">
@@ -113,7 +161,23 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
           {card(featured.ranked, t('partners.mention.featured'), 'discover-featured-place')}
         </View>
       ) : null}
-      {list.length === 0 ? (
+      {list.length === 0 && wanted.length > 0 && all.length > 0 ? (
+        <View style={{ gap: spacing.md, alignItems: 'center', paddingVertical: spacing.lg }} testID="family-diets-none">
+          <Text tone="secondary" align="center">
+            {t('discover.diets.none')}
+          </Text>
+          <MapSearchButton words={t('discover.diets.mapWords', { diets: wanted.map(dietLabel).join(' ').toLowerCase() })} city={placeName} testID="family-diets-map" />
+        </View>
+      ) : list.length === 0 && nearMe && candidates.length > 0 ? (
+        <EmptyState
+          icon="locate-outline"
+          title={t('discover.screen.empty')}
+          message={t('discover.screen.nothingNearMe', { place: placeName })}
+          actionLabel={anchors.some((item) => item.key === 'city') ? t('discover.screen.backToCity', { place: placeName }) : undefined}
+          onAction={() => setAround('city')}
+          testID="family-near-me-none"
+        />
+      ) : list.length === 0 ? (
         <EmptyState
           icon="search-outline"
           title={candidates.length === 0 ? t('discover.screen.noCityTitle') : t('discover.screen.empty')}
@@ -125,10 +189,13 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
       )}
       {list.length > limit ? <Button title={tn('discover.screen.moreCount', list.length - limit)} variant="ghost" icon="chevron-down" onPress={() => setLimit(limit + PAGE)} testID="discover-more" /> : null}
       <CatalogStatus stay={stayCatalog} when="pending" compact />
-      {anchor ? <OsmCard center={anchor} radiusKm={radiusKm} snow={resort !== null || ctx.trip.type === 'ski' || family === 'snow'} /> : null}
-      <Text variant="caption" tone="tertiary" align="center">
-        {t('discover.stars.explain')}
-      </Text>
+      {/* Jamais autour de moi : la recherche enverrait ma position à OpenStreetMap. */}
+      {anchor && !nearMe ? <OsmCard center={anchor} radiusKm={searchKm} snow={resort !== null || ctx.trip.type === 'ski' || family === 'snow'} /> : null}
+      {legend ? (
+        <Text variant="caption" tone="tertiary" align="center">
+          {legend}
+        </Text>
+      ) : null}
       <Button title={t('partners.rules.link')} variant="ghost" icon="information-circle-outline" onPress={() => router.push('/suggestions')} testID="discover-rules" />
     </>
   );
@@ -170,9 +237,14 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
       <FiltersSheet
         visible={filters}
         onClose={() => setFilters(false)}
+        userId={me.id}
         explorer={explorer}
         onAround={(key) => {
           setAround(key);
+          setLimit(PAGE);
+        }}
+        onRadius={(km) => {
+          setRadius(km);
           setLimit(PAGE);
         }}
         brands={brands}
@@ -181,8 +253,13 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
         allPrices={allPrices}
         onAllPrices={setAllPrices}
       />
+      {family === 'eat' ? <DietSheet visible={dieting} onClose={() => setDieting(false)} userId={me.id} places={all.map((entry) => entry.place)} /> : null}
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({ count: { position: 'absolute', top: -4, right: -4 } });
+const styles = StyleSheet.create({
+  count: { position: 'absolute', top: -4, right: -4 },
+  flex: { flex: 1 },
+  row: { flexDirection: 'row', alignItems: 'center' },
+});

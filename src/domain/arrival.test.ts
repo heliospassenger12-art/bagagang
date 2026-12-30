@@ -4,6 +4,7 @@ import { ARRIVAL_PHRASES } from '@/data/phrases';
 import {
   arrivalAirportOf,
   arrivalPointOf,
+  emergencyNumbers,
   has112,
   lastAirportInText,
   lodgingAfter,
@@ -63,6 +64,11 @@ describe('arrivée', () => {
     expect(has112('ch')).toBe(true);
     expect(has112('US')).toBe(false);
     expect(has112(undefined)).toBe(false);
+    // Les numéros nationaux : seulement ceux de la France, les seuls vérifiés.
+    expect(emergencyNumbers('fr')).toEqual(['112', '15', '17', '18', '114']);
+    expect(emergencyNumbers('CH')).toEqual(['112']);
+    expect(emergencyNumbers('US')).toEqual([]);
+    expect(emergencyNumbers(null)).toEqual([]);
   });
 
   it('logement à rejoindre : celui de la nuit d’arrivée, sinon le prochain ; jamais sans point', () => {

@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
@@ -48,9 +49,11 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
   const origin = focus?.spot?.exact ?? null;
   // Vétérinaires et animaleries : seulement pour qui a dit voyager avec un animal.
   const withPet = hasPet(useCompanions(ctx.tripId, ctx.me.id));
+  // `?first=pharmacy` (« Je suis arrivé ») : ce qu'on cherche vient en tête.
+  const { first } = useLocalSearchParams<{ first?: string }>();
   const groups = useMemo(
-    () => dailyGroupsFor(withPet).map((group) => ({ group, items: dailyPlaces(daily, group, origin) })),
-    [daily, origin, withPet],
+    () => [...dailyGroupsFor(withPet)].sort((a, b) => Number(b === first) - Number(a === first)).map((group) => ({ group, items: dailyPlaces(daily, group, origin) })),
+    [daily, origin, withPet, first],
   );
   const lodging = !!focus?.spot?.lodging;
   const city = focus?.name ?? '';

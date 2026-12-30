@@ -5,11 +5,11 @@ import { Animated, Image, PanResponder, StyleSheet, useWindowDimensions, View } 
 import { useSession } from '@/data/session';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { photoCredit } from '@/domain/placePhotos';
-import { formatDistance, type GeoPoint } from '@/domain/itinerary';
+import type { GeoPoint } from '@/domain/itinerary';
 import { POLAR_IDEAS, polarCard, polarKeyOf, polarKeysFor } from '@/domain/polarIdeas';
 import { scorePlace, type RankedPlace } from '@/domain/places';
 import { tripDurationDays } from '@/domain/dates';
-import { SWIPE_DECK_SIZE, mustQuota, mustsLeft, swipeCenter, fullSwipeDeck, swipeKey, swipePool, themesWithoutIdeas, type SwipeAction } from '@/domain/swipe';
+import { SWIPE_DECK_SIZE, SWIPE_RADIUS_KM, mustQuota, mustsLeft, swipeCenter, fullSwipeDeck, swipeKey, swipePool, themesWithoutIdeas, type SwipeAction } from '@/domain/swipe';
 import { eventPlaceKinds, featuredThemes, FEW_IDEAS, fittingEvents, fittingThemes, isWildStyle, tripStyle } from '@/domain/themeGroups';
 import { ideaKey } from '@/domain/wishes';
 import { excursionsPath } from '@/features/planning/excursionDisplay';
@@ -23,7 +23,7 @@ import { knownPlacePhoto, loadPlacePhoto } from '@/services/placePhotos';
 import { Button, Card, EmptyState, Icon, PressableScale, RemoteImage, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 import { brand } from '@/ui/brand';
 
-import { durationLabel, joinNames, kindLabel, placePath, priceLabel, programPath, themeLabel, themesPath } from './discoverDisplay';
+import { joinNames, placeLine, placePath, programPath, themeLabel, themesPath } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { EventTastesCard } from './EventTastesCard';
 import { kindDrawing } from './kindArt';
@@ -92,6 +92,8 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   /** Les lieux où tirer les cartes : ceux de mes thèmes, ou tous. */
   const poolOf = (all: boolean) =>
     swipePool(candidates, { themes, kinds, profiles: data.profiles, center, wide: all, reachKm: data.reachKm });
+  /** Toutes les idées, mais jamais au-delà des 15 km annoncés : plus loin, c'est la personne qui le demande. */
+  const poolAround = () => swipePool(candidates, { themes: [], profiles: data.profiles, center, reachKm: data.reachKm });
   // Grand Nord : ce qu'on vient y faire (traîneau, rennes, aurores…) passe en premier, si ça va avec les thèmes.
   const themeKey = themes.join();
   const polar = useMemo(
@@ -108,7 +110,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
       const first = polar
         .filter((card) => !noted.has(ideaKey(card.name)) && !(skipped ?? []).includes(card.id))
         .map((place): RankedPlace => ({ place, distanceMeters: null, ...scorePlace(place, data.profiles, null) }));
-      const others = full && !wide ? [swipePool(candidates, { themes: [], profiles: data.profiles, center, reachKm: data.reachKm }), poolOf(true)] : [];
+      const others = full && !wide ? [poolAround()] : [];
       return [...first, ...fullSwipeDeck(datesOnly && !wide ? [] : poolOf(wide), others, {
         wishedIds: [...(data.myRow?.wishes ?? []), ...(data.myRow?.maybes ?? [])].map((wish) => wish.placeId),
         skippedIds: skipped ?? [],
@@ -265,7 +267,9 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
     // Aucun lieu connu pour ces thèmes ici : on le dit (ce n'est pas « déjà tout vu »).
     const known = datesOnly ? 0 : poolOf(false).length + polar.length;
     const seenIds = new Set([...(data.myRow?.wishes ?? []), ...(data.myRow?.maybes ?? [])].map((wish) => wish.placeId).concat(skipped ?? []));
-    const left = datesOnly && !wide ? 0 : poolOf(wide || full).filter(({ place }) => !seenIds.has(place.id) && (place.source === 'catalog' || !(wide || full) || knownPlacePhoto(place) !== null)).length;
+    const unseen = (pool: readonly RankedPlace[]) => pool.filter(({ place }) => !seenIds.has(place.id) && (place.source === 'catalog' || !(wide || full) || knownPlacePhoto(place) !== null)).length;
+    const left = datesOnly && !wide ? 0 : unseen(full && !wide ? poolAround() : poolOf(wide));
+    const farther = full && !wide && !nothing && unseen(poolOf(true)) > left;
     const missing = wide || datesOnly || nothing ? [] : themesWithoutIdeas([...polar.map((place) => ({ place }) as RankedPlace), ...poolOf(false)], mine);
     const noMatch = more && deck.length === 0 && known === 0;
     // Bivouac, petit village… : on le dit, et on propose la suite utile.
@@ -320,7 +324,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
             </Text>
           )}
           {deck.length > 0 && left > 0 ? <Button title={t('discover.swipe.again')} icon="albums-outline" variant="accent" onPress={again} testID="swipe-again" /> : null}
-          {more ? <Button title={t('discover.swipe.wider')} variant={noMatch && !few ? 'accent' : 'tonal'} icon="albums-outline" onPress={widen} testID="swipe-wider" /> : null}
+          {more || farther ? <Button title={t(farther ? 'discover.swipe.farther' : 'discover.swipe.wider')} variant={noMatch && !few ? 'accent' : 'tonal'} icon="albums-outline" onPress={widen} testID="swipe-wider" /> : null}
           {nothing ? null : <Button title={t('discover.swipe.changeThemes')} icon="options-outline" variant="tonal" onPress={() => router.replace(themesPath(tripId))} testID="swipe-themes" />}
           {nothing || noMatch ? null : <Button title={t('discover.swipe.seeWishes')} icon="heart-outline" onPress={() => router.replace(`/trip/${tripId}/wishes?show=mine`)} testID="swipe-see-wishes" />}
           {history.length > 0 ? (
@@ -336,11 +340,13 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
 
   // --- Carte en cours ------------------------------------------------------------------------
   const { place, likedBy, wishedBy, mustBy, distanceMeters } = current;
-  const distance = center?.kind === 'lodging' && distanceMeters !== null ? t('discover.swipe.distance', { distance: formatDistance(distanceMeters) }) : null;
+  // La distance se lit depuis le logement ; depuis le centre, seulement au-delà des 15 km annoncés.
+  const fromHome = center?.kind === 'lodging';
+  const far = distanceMeters !== null && distanceMeters > SWIPE_RADIUS_KM * 1000;
   const idea = polarKeyOf(place.id) !== null;
-  const facts = [idea ? t('discover.polar.label') : kindLabel(place.kind, place.topKind, place.name), distance, durationLabel(place.durationMin) || null, place.price !== null ? priceLabel(place.price) : null].filter(
-    (part): part is string => !!part,
-  );
+  const facts = idea
+    ? [t('discover.polar.label')]
+    : placeLine({ place, distanceMeters: fromHome || wide || far ? distanceMeters : null }, fromHome ? 'lodging' : data.city || data.centerKnown ? 'center' : undefined);
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const peopleWithThemes = data.profiles.filter((profile) => profile.themes.length > 0).length;
   const reason =
@@ -456,7 +462,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
           <Text variant="title" numberOfLines={2} style={{ color: colors.onMedia }}>
             {place.name}
           </Text>
-          <Text variant="subhead" numberOfLines={1} style={{ color: colors.onMedia }}>
+          <Text variant="subhead" numberOfLines={2} style={{ color: colors.onMedia }}>
             {facts.join(' · ')}
           </Text>
           <View style={[styles.row, styles.between, { marginTop: spacing.xs }]}>

@@ -8,6 +8,7 @@ import { useSession } from '@/data/session';
 import { skiResortFor } from '@/data/ski';
 import { stopTransportCity, TRANSPORT_CITIES } from '@/data/transport';
 import { todayISO, tripStatus } from '@/domain/dates';
+import { inSnowMonths } from '@/domain/families';
 import type { GeoPoint } from '@/domain/itinerary';
 import { canView } from '@/domain/permissions';
 import { tripTransportCities, wantsTransportIdeas } from '@/domain/transport';
@@ -96,7 +97,8 @@ export function useStayCatalog(ctx: TripContext, options: { auto?: boolean } = {
       if (center === null && names.length === 1) center = lodgingCenter(visible);
       if (center === null || center === 'searching') return { name, center, target: null, spot: null };
       const spot = dailySpotFor(center, visible);
-      const snow = trip.type === 'ski' || skiResortFor(name) !== null;
+      // L'hiver aussi : à Annecy en janvier, on cherche une piste de luge ou des raquettes.
+      const snow = trip.type === 'ski' || skiResortFor(name) !== null || inSnowMonths(trip.startDate);
       return { name, center, spot, target: { center: catalogPoint(center), daily: spot.search, snow } };
     });
   }, [names, points, events, me.id, trip]);

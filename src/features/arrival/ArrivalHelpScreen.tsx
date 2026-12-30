@@ -3,14 +3,11 @@ import { useMemo, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { AIRPORT_INFO } from '@/data/airportInfo';
-import { AIRPORTS } from '@/data/airports';
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { ARRIVAL_PHRASES, type Phrase } from '@/data/phrases';
 import {
-  arrivalAirportOf,
   arrivalTimeOf,
-  has112,
   lodgingAfter,
   offersArrivalHelp,
   PHRASE_LANGUAGES,
@@ -27,17 +24,19 @@ import { AirportInfoCard } from '@/features/airport/AirportInfoCard';
 import { TripUnavailable } from '@/features/trip';
 import { transportPath } from '@/features/transport';
 import { t } from '@/i18n';
-import { callEmergency112 } from '@/services/calls';
 import { haptics } from '@/services/haptics';
 import { openMapLink } from '@/services/places';
+import { useTripCountries } from '@/services/tripCountries';
 import { Button, Card, CategoryTile, CategoryTiles, Divider, Icon, InfoButton, ListRow, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
+import { arrivalPlaceOf } from './arrivalPlace';
 import { BigTextSheet } from './BigTextSheet';
+import { EmergencyCard } from './EmergencyCard';
 
 /** Google Traduction, du texte détecté vers le français (l'app s'ouvre si elle est installée). */
 const TRANSLATE_URL = 'https://translate.google.com/?sl=auto&tl=fr&op=translate';
 
-/** « Je suis arrivé » → « Aide-moi » : aller au logement, se déplacer, traduire, phrases utiles, urgences. */
+/** « Je suis arrivé » → « Aide-moi » : urgences, aller au logement, se déplacer, traduire, phrases utiles. */
 export default function ArrivalHelpScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable />;
@@ -73,9 +72,11 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
   const { tripId } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
-  const airport = event.type === 'flight' ? arrivalAirportOf(event, AIRPORTS) : null;
-  const country = airport?.country ?? null;
-  const localLanguage = phraseLanguageFor(country);
+  const arrival = arrivalPlaceOf(event, ctx.trip, useTripCountries(ctx.trip.destination));
+  const { airport } = arrival;
+  const localLanguage = phraseLanguageFor(arrival.country);
+  // En France, rien à traduire.
+  const abroad = arrival.country !== 'FR';
   const [language, setLanguage] = useState<PhraseLanguage>(localLanguage);
   const [allLanguages, setAllLanguages] = useState(false);
   // Peu de choix à l'écran : la langue d'ici et l'anglais ; les autres derrière « Autres langues ».
@@ -103,12 +104,9 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
   const showDriver = () => {
     if (!lodging) return;
     const address = lodging.location.trim() || lodging.title;
-    setBig({ text: address, detail: addressPhrase?.translations[language] });
+    setBig({ text: address, detail: abroad ? addressPhrase?.translations[language] : undefined });
   };
   const showPhrase = (phrase: Phrase) => setBig({ text: phrase.translations[language], detail: phrase.fr });
-  const call112 = async () => {
-    if ((await callEmergency112()) === 'unavailable') toast.show(t('arrival.emergencyFailed'), { tone: 'danger' });
-  };
 
   return (
     <Screen
@@ -120,6 +118,9 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
         <Text variant="subhead" tone="secondary" testID="arrival-place">
           {place ? t('arrival.arrivedAt', { place }) : t('arrival.arrivedAtUnknown')}
         </Text>
+
+        {/* --- Urgences et santé, avant tout le reste ----------------------- */}
+        <EmergencyCard ctx={ctx} place={arrival} />
 
         {/* --- Mon logement --------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>
@@ -179,89 +180,75 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
         </Card>
 
         {/* --- Traduire --------------------------------------------------- */}
-        <View style={{ gap: spacing.sm }}>
-          <View style={styles.titleRow}>
-            <Text variant="title2" accessibilityRole="header">
-              {t('arrival.translate')}
-            </Text>
-            <InfoButton
-              title={t('arrival.translateInfo')}
-              lines={[t('arrival.translateInfo1'), t('arrival.translateInfo2'), t('arrival.translateInfo3')]}
-              testID="arrival-translate-info"
-            />
-          </View>
-          <Button
-            title={t('arrival.translateCamera')}
-            icon="camera-outline"
-            variant="secondary"
-            onPress={() => void openLink(TRANSLATE_URL)}
-            fullWidth
-            testID="arrival-translate"
-          />
-        </View>
-
-        {/* --- Phrases utiles (sans réseau) --------------------------------- */}
-        <View style={{ gap: spacing.sm }}>
-          <Text variant="title2" accessibilityRole="header">
-            {t('arrival.phrases')}
-          </Text>
-          <CategoryTiles
-            options={languageChoices.map((item) => ({ value: item, label: t(`arrival.languages.${item}`), testID: `arrival-language-${item}` }))}
-            value={language}
-            onChange={setLanguage}
-            accessibilityLabel={t('arrival.languagesLabel')}
-            trailing={
-              allLanguages ? null : (
-                <CategoryTile
-                  label={t('arrival.moreLanguages')}
-                  icon="language-outline"
-                  onPress={() => setAllLanguages(true)}
-                  accessibilityLabel={t('arrival.moreLanguagesA11y')}
-                  testID="arrival-language-more"
-                />
-              )
-            }
-            testID="arrival-languages"
-          />
-          <Text variant="footnote" tone="secondary">
-            {t('arrival.phrasesHint')}
-          </Text>
-          <Card padding="sm" testID="arrival-phrases">
-            {ARRIVAL_PHRASES.map((phrase, index) => (
-              <View key={phrase.id}>
-                {index > 0 ? <Divider /> : null}
-                <ListRow
-                  title={phrase.translations[language]}
-                  subtitle={phrase.fr}
-                  onPress={() => showPhrase(phrase)}
-                  accessibilityLabel={t('arrival.phraseA11y', {
-                    fr: phrase.fr,
-                    language: t(`arrival.languages.${language}`),
-                    text: phrase.translations[language],
-                  })}
-                  testID={`arrival-phrase-${phrase.id}`}
+        {abroad ? (
+          <>
+            <View style={{ gap: spacing.sm }}>
+              <View style={styles.titleRow}>
+                <Text variant="title2" accessibilityRole="header">
+                  {t('arrival.translate')}
+                </Text>
+                <InfoButton
+                  title={t('arrival.translateInfo')}
+                  lines={[t('arrival.translateInfo1'), t('arrival.translateInfo2'), t('arrival.translateInfo3')]}
+                  testID="arrival-translate-info"
                 />
               </View>
-            ))}
-          </Card>
-        </View>
-
-        {/* --- Urgences (112 seulement là où il répond) --------------------- */}
-        {has112(country) ? (
-          <View style={{ gap: spacing.sm }}>
-            <Text variant="title2" accessibilityRole="header">
-              {t('arrival.emergency')}
-            </Text>
-            <Card padding="sm">
-              <ListRow
-                title={t('arrival.emergency112')}
-                subtitle={t('arrival.emergency112Hint')}
-                left={<Icon name="call-outline" size={22} tone="danger" />}
-                onPress={() => void call112()}
-                testID="arrival-112"
+              <Button
+                title={t('arrival.translateCamera')}
+                icon="camera-outline"
+                variant="secondary"
+                onPress={() => void openLink(TRANSLATE_URL)}
+                fullWidth
+                testID="arrival-translate"
               />
-            </Card>
-          </View>
+            </View>
+
+            {/* --- Phrases utiles (sans réseau) --------------------------------- */}
+            <View style={{ gap: spacing.sm }}>
+              <Text variant="title2" accessibilityRole="header">
+                {t('arrival.phrases')}
+              </Text>
+              <CategoryTiles
+                options={languageChoices.map((item) => ({ value: item, label: t(`arrival.languages.${item}`), testID: `arrival-language-${item}` }))}
+                value={language}
+                onChange={setLanguage}
+                accessibilityLabel={t('arrival.languagesLabel')}
+                trailing={
+                  allLanguages ? null : (
+                    <CategoryTile
+                      label={t('arrival.moreLanguages')}
+                      icon="language-outline"
+                      onPress={() => setAllLanguages(true)}
+                      accessibilityLabel={t('arrival.moreLanguagesA11y')}
+                      testID="arrival-language-more"
+                    />
+                  )
+                }
+                testID="arrival-languages"
+              />
+              <Text variant="footnote" tone="secondary">
+                {t('arrival.phrasesHint')}
+              </Text>
+              <Card padding="sm" testID="arrival-phrases">
+                {ARRIVAL_PHRASES.map((phrase, index) => (
+                  <View key={phrase.id}>
+                    {index > 0 ? <Divider /> : null}
+                    <ListRow
+                      title={phrase.translations[language]}
+                      subtitle={phrase.fr}
+                      onPress={() => showPhrase(phrase)}
+                      accessibilityLabel={t('arrival.phraseA11y', {
+                        fr: phrase.fr,
+                        language: t(`arrival.languages.${language}`),
+                        text: phrase.translations[language],
+                      })}
+                      testID={`arrival-phrase-${phrase.id}`}
+                    />
+                  </View>
+                ))}
+              </Card>
+            </View>
+          </>
         ) : null}
       </View>
 

@@ -4,7 +4,8 @@ import { FlatList, StyleSheet, useWindowDimensions, View, type NativeScrollEvent
 
 import type { TripContext } from '@/data/hooks';
 import { cardInView } from '@/domain/cardInView';
-import { searchRanked, type FamilyKey } from '@/domain/families';
+import type { FamilyKey } from '@/domain/families';
+import type { SearchAnswer } from '@/domain/explorerSearch';
 import type { EarthPadding, EarthPin } from '@/earth/protocol';
 import { EarthMap } from '@/features/earth/EarthMap';
 import type { EarthMapHandle } from '@/features/earth/earthMapTypes';
@@ -17,12 +18,14 @@ import { elevation, globeColors, Text, useSafeInsets, useTheme } from '@/ui';
 
 import { placePath } from './discoverDisplay';
 import { DiscoverSchema } from './DiscoverSchema';
-import { FAMILY_LOOKS, searchWords } from './explore';
+import { FAMILY_LOOKS } from './explore';
 import { FamilyPills } from './FamilyPills';
+import { MapSearchButton } from './MapSearchButton';
 import { PlacePoster } from './PlacePoster';
 import { PlaceSearchField } from './PlaceSearchField';
 import { RoundIcon, WishesHeart } from './RoundIcon';
 import type { Explorer } from './useExplorer';
+import { searchLine } from './usePlaceSearch';
 
 const CARD = { width: 236, height: 142 } as const;
 const GAP = 12;
@@ -34,6 +37,8 @@ export interface ExplorerMapProps {
   ctx: TripContext;
   explorer: Explorer;
   query: string;
+  /** Ce que la recherche a trouvé ; `null` : rien n'est cherché. */
+  answer: SearchAnswer | null;
   onQuery: (text: string) => void;
   onTiles: () => void;
 }
@@ -49,11 +54,11 @@ function opened(list: Explorer['ranked']) {
 }
 
 /** Explorer sur la carte : la ville en 3D, une famille à la fois, et ses lieux à faire défiler en bas. */
-export function ExplorerMap({ ctx, explorer, query, onQuery, onTiles }: ExplorerMapProps) {
+export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: ExplorerMapProps) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
   const insets = useSafeInsets();
-  const { anchor, families, ranked, placesOf, reachKm, wishCount } = explorer;
+  const { anchor, data, families, from, noDog, ranked, placesOf, reachKm, wishCount } = explorer;
   const map = useRef<EarthMapHandle>(null);
   const strip = useRef<ComponentRef<typeof FlatList<Explorer['ranked'][number]>>>(null);
   const [family, setFamily] = useState<FamilyKey | null>(null);
@@ -65,14 +70,17 @@ export function ExplorerMap({ ctx, explorer, query, onQuery, onTiles }: Explorer
   useEffect(() => () => clearTimeout(settle.current ?? undefined), []);
   const [topHeight, setTopHeight] = useState(insets.top + 116);
   const [flat, setFlat] = useState(false);
-  const searching = query.trim().length > 1;
+  const searching = answer !== null;
+  // Rien d'exact : « Dans le même esprit », et on le dit.
+  const alike = answer !== null && answer.found.length === 0 && answer.near.length > 0;
+  const line = alike ? t('discover.search.near') : answer && answer.found.length > 0 ? searchLine(answer, noDog) : null;
   const current = family && families.includes(family) ? family : (families[0] ?? null);
   // Une nouvelle liste recadre la carte : elle ne change que si l'on change de famille ou de mots.
   const { shown, near } = useMemo(
-    () => opened((searching ? searchRanked(ranked, query, searchWords) : current ? placesOf(current) : []).slice(0, MOST)),
+    () => opened((answer ? (answer.found.length > 0 ? answer.found : answer.near) : current ? placesOf(current) : []).slice(0, MOST)),
     // `placesOf` ne dépend que de `ranked`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [searching, query, current, ranked],
+    [answer, current, ranked],
   );
   // Toujours un lieu mis en avant : le même corail sur sa carte et sur son épingle.
   const selectedId = shown.some((entry) => entry.place.id === chosenId) ? chosenId : (shown[0]?.place.id ?? null);
@@ -176,6 +184,13 @@ export function ExplorerMap({ ctx, explorer, query, onQuery, onTiles }: Explorer
         </View>
       )}
       <View style={[styles.floating, styles.wide, { bottom: spacing.md }]} pointerEvents="box-none">
+        {line && shown.length > 0 ? (
+          <View style={[elevation(theme, 'sm'), styles.line, { marginHorizontal: spacing.lg, marginBottom: spacing.xs, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.lg, backgroundColor: colors.surface }]} testID="explore-map-line">
+            <Text variant="caption" weight="medium" tone="secondary" numberOfLines={3}>
+              {line}
+            </Text>
+          </View>
+        ) : null}
         {shown.length > 0 ? (
           <FlatList
             ref={strip}
@@ -186,7 +201,7 @@ export function ExplorerMap({ ctx, explorer, query, onQuery, onTiles }: Explorer
             getItemLayout={(_data, index) => ({ length: STEP, offset: spacing.lg + index * STEP, index })}
             renderItem={({ item }) => (
               <View style={{ marginRight: GAP }}>
-                <PlacePoster entry={item} width={CARD.width} height={CARD.height} selected={item.place.id === selectedId} onPress={() => open(item.place.id)} testID={`map-place-${item.place.id}`} />
+                <PlacePoster entry={item} width={CARD.width} height={CARD.height} selected={item.place.id === selectedId} from={from} onPress={() => open(item.place.id)} testID={`map-place-${item.place.id}`} />
               </View>
             )}
             initialNumToRender={3}
@@ -206,8 +221,13 @@ export function ExplorerMap({ ctx, explorer, query, onQuery, onTiles }: Explorer
         ) : (
           <View style={[elevation(theme, 'md'), { marginHorizontal: spacing.lg, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: colors.surface }]} testID="explore-map-empty">
             <Text variant="callout" align="center">
-              {t(searching ? 'discover.explore.nothing' : 'discover.screen.empty')}
+              {t(answer?.outside ? 'discover.search.outside' : searching ? 'discover.explore.nothing' : 'discover.screen.empty')}
             </Text>
+            {searching ? (
+              <View style={{ marginTop: spacing.md }}>
+                <MapSearchButton words={query.trim()} city={data.placeName ?? ''} testID="explore-map-outside" />
+              </View>
+            ) : null}
           </View>
         )}
       </View>
@@ -231,4 +251,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   floating: { position: 'absolute' },
   wide: { left: 0, right: 0 },
+  line: { alignSelf: 'center' },
 });

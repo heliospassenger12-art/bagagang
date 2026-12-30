@@ -3,7 +3,7 @@
  * L'ordre des lieux dans une famille est celui de `rankPlaces` ; aucun partenaire n'y passe devant.
  */
 import { isCompanionFilter, type CompanionFilter } from './companions';
-import { normalizeSearch, SNOW_KINDS, type Place, type PlaceKind, type RankedPlace } from './places';
+import { SNOW_KINDS, type Place, type PlaceKind, type RankedPlace } from './places';
 import { fitsShelf, type ShelfKey } from './shelves';
 import type { TripStyle } from './themeGroups';
 
@@ -61,11 +61,13 @@ const FIRST: Readonly<Partial<Record<TripStyle, FamilyKey>>> = { beach: 'nature'
 /** La neige dans ce voyage : ce qu'on vient y faire, une idée parmi d'autres, ou rien. */
 export type Snowy = 'first' | 'some' | 'none';
 
+/** De décembre à avril : la neige peut faire partie du voyage. */
+export const inSnowMonths = (startDate: string): boolean => [12, 1, 2, 3, 4].includes(Number(startDate.slice(5, 7)));
+
 /** Ski ou station : devant. Ailleurs : de décembre à avril, là où il y a des pistes et des traîneaux (pas pour une seule patinoire). */
 export function snowyFor(style: TripStyle, resort: boolean, startDate: string, ranked: readonly RankedPlace[]): Snowy {
   if (style === 'ski' || resort) return 'first';
-  const winter = [12, 1, 2, 3, 4].includes(Number(startDate.slice(5, 7)));
-  return winter && ranked.filter(({ place }) => SNOW_KINDS.includes(place.kind) && place.kind !== 'iceRink').length >= 5 ? 'some' : 'none';
+  return inSnowMonths(startDate) && ranked.filter(({ place }) => SNOW_KINDS.includes(place.kind) && place.kind !== 'iceRink').length >= 5 ? 'some' : 'none';
 }
 
 /** Les familles qui ont vraiment des lieux ici, la plus utile à ce voyage devant. */
@@ -81,17 +83,4 @@ export function kindsIn(ranked: readonly RankedPlace[], labelOf: (place: Place) 
   for (const { place } of ranked) counts.set(labelOf(place), (counts.get(labelOf(place)) ?? 0) + 1);
   const list = [...counts].map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count).slice(0, most);
   return list.length > 1 ? list : [];
-}
-
-/** « Un lieu, une idée… » : tous les mots tapés, dans le nom, le genre ou la famille ; un nom qui commence ainsi passe devant. */
-export function searchRanked(ranked: readonly RankedPlace[], text: string, wordsOf: (place: Place) => string): RankedPlace[] {
-  const query = normalizeSearch(text);
-  const words = query.split(' ').filter(Boolean);
-  if (words.length === 0) return [];
-  const found = ranked.flatMap((entry) => {
-    const name = normalizeSearch(entry.place.name);
-    const all = ` ${name} ${normalizeSearch(entry.place.brand ?? '')} ${normalizeSearch(wordsOf(entry.place))}`;
-    return words.every((word) => all.includes(` ${word}`)) ? [{ entry, rank: name.startsWith(query) ? 0 : words.every((word) => ` ${name}`.includes(` ${word}`)) ? 1 : 2 }] : [];
-  });
-  return found.sort((a, b) => a.rank - b.rank).map(({ entry }) => entry);
 }

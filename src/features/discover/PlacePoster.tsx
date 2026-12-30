@@ -2,18 +2,17 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 
-import { formatDistance } from '@/domain/itinerary';
 import { thumbUrl } from '@/domain/placePhotos';
 import type { RankedPlace } from '@/domain/places';
 import { t } from '@/i18n';
 import { elevation, Icon, PressableScale, RemoteImage, Text, useTheme } from '@/ui';
 
-import { KIND_ICONS, kindLabel } from './discoverDisplay';
+import { awayLabel, KIND_ICONS, kindLabel, type AwayFrom } from './discoverDisplay';
 import { kindDrawing } from './kindArt';
 import { usePlacePhoto } from './usePlacePhoto';
 
 /** Une carte d'un lieu, l'image partout et le nom dessus (photo créditée sur la fiche, sinon le dessin de son genre). */
-export function PlacePoster({ entry, width, height, selected, onPress, testID }: { entry: RankedPlace; width: number; height: number; selected: boolean; onPress: () => void; testID: string }) {
+export function PlacePoster({ entry, width, height, selected, from, onPress, testID }: { entry: RankedPlace; width: number; height: number; selected: boolean; from?: AwayFrom; onPress: () => void; testID: string }) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
   const { place, distanceMeters } = entry;
@@ -21,7 +20,7 @@ export function PlacePoster({ entry, width, height, selected, onPress, testID }:
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const shown = photo && failedUrl !== photo.url ? photo : null;
   const drawing = shown ? null : kindDrawing(place);
-  const facts = [kindLabel(place.kind, place.topKind, place.name), distanceMeters !== null ? formatDistance(distanceMeters) : null].filter(Boolean).join(' · ');
+  const facts = [kindLabel(place.kind, place.topKind, place.name), distanceMeters !== null ? awayLabel(distanceMeters, from) : null].filter(Boolean).join(' · ');
   return (
     <PressableScale
       onPress={onPress}

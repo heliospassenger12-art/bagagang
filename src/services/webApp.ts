@@ -17,13 +17,25 @@ export function isInstalledSite(): boolean {
 
 export type InstallGuide = 'iphone' | 'android';
 
-/** Quel mode d'emploi montrer ; `null` si c'est déjà fait, sur un ordinateur ou dans l'app. */
-export function installGuide(): InstallGuide | null {
-  if (!onSite() || isInstalledSite()) return null;
+/** Le téléphone où le site est ouvert ; `null` sur un ordinateur ou dans l'app. */
+function phone(): InstallGuide | null {
+  if (!onSite()) return null;
   const agent = navigator.userAgent ?? '';
   // Un iPad se présente comme un Mac, mais un Mac n'a pas d'écran tactile.
   if (/iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) return 'iphone';
   return /Android/.test(agent) ? 'android' : null;
+}
+
+/** Quel mode d'emploi montrer ; `null` si c'est déjà fait, sur un ordinateur ou dans l'app. */
+export function installGuide(): InstallGuide | null {
+  return isInstalledSite() ? null : phone();
+}
+
+/** Safari et Chrome savent composer un numéro ou ouvrir un message sur un téléphone ; faux ailleurs. */
+export function dialFromSite(link: `tel:${string}` | `sms:${string}`): boolean {
+  if (!phone()) return false;
+  window.location.href = link;
+  return true;
 }
 
 /**

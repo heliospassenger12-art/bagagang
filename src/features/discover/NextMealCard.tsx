@@ -20,6 +20,7 @@ import { haptics } from '@/services/haptics';
 import { Card, Divider, Icon, Text, useTheme, useToast } from '@/ui';
 
 import { placePath } from './discoverDisplay';
+import { starsLegend } from './EscaleStars';
 import { MealRow } from './MealRow';
 import { useTripBudget } from './useTripBudget';
 
@@ -62,6 +63,7 @@ export function NextMealCard({ ctx, event }: NextMealCardProps) {
   ).list.slice(0, 3);
 
   if (meals.length === 0) return null;
+  const legend = starsLegend(meals.map((meal) => meal.place));
 
   const add = async (index: number) => {
     const { place } = meals[index];
@@ -107,9 +109,11 @@ export function NextMealCard({ ctx, event }: NextMealCardProps) {
           </View>
         ))}
       </Card>
-      <Text variant="caption" tone="tertiary">
-        {t('discover.stars.explain')}
-      </Text>
+      {legend ? (
+        <Text variant="caption" tone="tertiary">
+          {legend}
+        </Text>
+      ) : null}
     </View>
   );
 }

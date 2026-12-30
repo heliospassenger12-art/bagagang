@@ -1,11 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 
-import { formatDistance } from '@/domain/itinerary';
 import type { RankedPlace } from '@/domain/places';
 import { t } from '@/i18n';
 import { Button, Icon, PressableScale, Text, useTheme } from '@/ui';
 
-import { kindLabel, priceLabel } from './discoverDisplay';
+import { placeLine } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { PlaceThumb } from './PlaceThumb';
 
@@ -21,15 +20,11 @@ export interface MealRowProps {
   testID?: string;
 }
 
-/** Une adresse proposée pour manger : type, distance à pied, note Escale, ajout en un toucher. */
+/** Une adresse proposée pour manger : type, cuisine, distance à pied, coup de cœur, ajout en un toucher. */
 export function MealRow({ ranked, onOpen, actionLabel, actionA11y, onAction, done = false, testID }: MealRowProps) {
   const { spacing } = useTheme();
-  const { place, distanceMeters } = ranked;
-  const facts = [
-    kindLabel(place.kind, place.topKind, place.name),
-    distanceMeters !== null ? t('discover.meal.walk', { distance: formatDistance(distanceMeters) }) : null,
-    place.price !== null ? priceLabel(place.price) : null,
-  ].filter((part): part is string => !!part);
+  const { place } = ranked;
+  const facts = placeLine(ranked);
 
   return (
     <View style={[styles.row, { gap: spacing.md, paddingVertical: spacing.sm }]} testID={testID}>

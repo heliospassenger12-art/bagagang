@@ -1,10 +1,9 @@
 import { router, useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { searchRanked } from '@/domain/families';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
 import { CatalogStatus } from '@/features/stay/CatalogStatus';
 import { TripUnavailable } from '@/features/trip';
@@ -14,17 +13,16 @@ import { brand } from '@/ui/brand';
 
 import { placePath, swipePath } from './discoverDisplay';
 import { ExplorerMap } from './ExplorerMap';
-import { familyPath, searchWords } from './explore';
+import { familyPath } from './explore';
 import { FamilyTile } from './FamilyTile';
 import { FarParksSheet } from './FarParksSheet';
 import { OsmCard } from './OsmCard';
-import { PlaceCard } from './PlaceCard';
 import { PlaceSearchField } from './PlaceSearchField';
 import { RoundIcon, WishesHeart } from './RoundIcon';
+import { SearchResults } from './SearchResults';
 import { SlotTargetBanner } from './SlotTargetBanner';
 import { useExplorer } from './useExplorer';
-
-const MOST_FOUND = 30;
+import { usePlaceSearch } from './usePlaceSearch';
 
 /**
  * Onglet « Explorer » : une question, « Envie de quoi à Annecy ? », et de grandes images à toucher. « Surprends-moi ! » donne les idées
@@ -38,11 +36,11 @@ export function DiscoverScreen() {
 }
 
 function DiscoverContent({ ctx }: { ctx: TripContext }) {
-  const { tripId, me, usersById, trip } = ctx;
+  const { tripId, me, trip } = ctx;
   const theme = useTheme();
   const { radius, spacing } = theme;
   const explorer = useExplorer(ctx);
-  const { anchor, ranked, tiles, stayCatalog, farParks, wishCount, peopleWithThemes, data } = explorer;
+  const { anchor, ranked, tiles, stayCatalog, farParks, wishCount, data } = explorer;
   const [onMap, setOnMap] = useState(false);
   const [query, setQuery] = useState('');
   const [parks, setParks] = useState(false);
@@ -50,30 +48,18 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const focused = useIsFocused();
   const mapShown = onMap && anchor !== null;
   useBarColor(focused && !mapShown ? brand.colors.lagon : null);
-  const searching = query.trim().length > 1;
-  const found = useMemo(() => (searching ? searchRanked(ranked, query, searchWords).slice(0, MOST_FOUND) : []), [searching, ranked, query]);
+  const answer = usePlaceSearch(explorer, query);
 
   const open = (placeId: string) => router.push(placePath(tripId, placeId));
   const leaveMap = () => {
     setOnMap(false);
     setQuery('');
   };
-  if (onMap && anchor) return <ExplorerMap ctx={ctx} explorer={explorer} query={query} onQuery={setQuery} onTiles={leaveMap} />;
+  if (onMap && anchor) return <ExplorerMap ctx={ctx} explorer={explorer} query={query} answer={answer} onQuery={setQuery} onTiles={leaveMap} />;
 
   const { at } = data;
   const title = at && at.length <= 24 ? t('discover.explore.question', { at }) : t('discover.explore.questionHere');
   const eventCount = data.city ? data.seasonal.during.length : 0;
-
-  const results =
-    found.length === 0 ? (
-      <Text tone="secondary" align="center" style={{ paddingVertical: spacing.xl }} testID="explore-nothing">
-        {t('discover.explore.nothing')}
-      </Text>
-    ) : (
-      found.map((entry) => (
-        <PlaceCard key={entry.place.id} ranked={entry} usersById={usersById} meId={me.id} peopleWithThemes={peopleWithThemes} compact onPress={() => open(entry.place.id)} testID={`discover-place-${entry.place.id}`} />
-      ))
-    );
 
   const surprise = (
       <PressableScale
@@ -140,12 +126,12 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
           <WishesHeart tripId={tripId} count={wishCount} />
         </View>
         <PlaceSearchField value={query} onChange={setQuery} />
-        {searching ? null : surprise}
+        {answer ? null : surprise}
       </View>
       <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.xl }}>
         <StopSwitcher trip={trip} />
         <SlotTargetBanner tripId={tripId} userId={me.id} />
-        {searching ? results : home}
+        {answer ? <SearchResults ctx={ctx} explorer={explorer} query={query} answer={answer} /> : home}
       </View>
       <FarParksSheet visible={parks} onClose={() => setParks(false)} items={farParks} onOpen={open} />
     </Screen>

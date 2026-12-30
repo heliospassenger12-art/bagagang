@@ -3,6 +3,7 @@
  * une fois la liste créée, l'utilisateur ajoute, retire et renomme librement.
  */
 import type { Kid, Pet } from './companions';
+import type { PackingNeed } from './packingNeeds';
 import type { ChecklistCategory, ChecklistKind, TripType } from './types';
 
 export interface TemplateItem {
@@ -20,6 +21,8 @@ export interface TemplateItem {
   each?: true;
   /** Matériel commun : une pièce pour `perPeople` personnes du voyage. */
   perPeople?: number;
+  /** Ligne gardée si le voyage demande AU MOINS une de ces choses (`packingNeeds.ts`) ; dans le doute, elle reste. */
+  when?: readonly PackingNeed[];
 }
 
 /** `pet` : « Animal » coché dans une ancienne version, sans dire lequel (voir `CompanionCounts.unknownPet`). */
@@ -45,6 +48,9 @@ export interface ChecklistTemplate {
 /** Marque des lignes « une par compagnon ». */
 const each = (items: TemplateItem[]): TemplateItem[] => items.map((item) => ({ ...item, each: true }));
 
+/** Marque des lignes qui dépendent du voyage. */
+const when = (needs: PackingNeed | PackingNeed[], items: TemplateItem[]): TemplateItem[] => items.map((item) => ({ ...item, when: [needs].flat() }));
+
 /** Ordre d'affichage des catégories dans une liste. */
 export const CATEGORY_ORDER: ChecklistCategory[] = [
   'documents',
@@ -68,31 +74,24 @@ function of(category: ChecklistCategory, labels: Entry[]): TemplateItem[] {
   });
 }
 
-const DOCUMENTS = of('documents', [
-  'Carte d’identité ou passeport',
-  'Billets (avion, train)',
-  'Réservation de l’hébergement',
-  'Carte bancaire',
-  'Carte européenne d’assurance maladie',
-  'Un peu d’espèces',
-]);
+// Listes courtes (retour des testeurs, 30/12 : « j'attendais une vingtaine de lignes ») : ce qui se prend ensemble tient sur une ligne.
+const DOCUMENTS = [
+  ...of('documents', ['Carte d’identité ou passeport']),
+  ...when('tickets', of('documents', ['Billets (avion, train)'])),
+  ...when('booking', of('documents', ['Réservation de l’hébergement'])),
+  ...of('documents', ['Carte bancaire et un peu d’espèces']),
+  ...when('healthCard', of('documents', ['Carte européenne d’assurance maladie'])),
+];
 
-const TOILETRIES = of('toiletries', [
-  'Brosse à dents et dentifrice',
-  'Déodorant',
-  'Shampoing et gel douche',
-  'Brosse ou peigne',
-  'Rasoir',
-]);
+const TOILETRIES = when('night', of('toiletries', ['Brosse à dents et dentifrice', 'Shampoing, gel douche et déodorant', 'Brosse ou peigne, rasoir']));
 
-const ELECTRONICS = of('electronics', [
-  'Téléphone',
-  'Chargeur de téléphone',
-  'Batterie externe',
-  'Écouteurs',
-]);
+const PYJAMAS = when('night', of('clothes', ['Pyjama']));
 
-const HEALTH = of('health', ['Médicaments personnels', 'Pansements', 'Antidouleur']);
+const ELECTRONICS = [...of('electronics', ['Téléphone et chargeur', 'Batterie externe', 'Écouteurs']), ...when('adapter', of('electronics', ['Adaptateur de prise']))];
+
+const HEALTH = of('health', ['Médicaments personnels', 'Pansements et antidouleur']);
+
+const SUNNY_GEAR = when('sun', of('gear', ['Gourde', 'Lunettes de soleil']));
 
 export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
   {
@@ -118,7 +117,7 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
       ...TOILETRIES,
       ...of('toiletries', ['Crème solaire', 'Après-soleil', 'Baume à lèvres']),
       ...HEALTH,
-      ...of('health', ['Anti-moustiques']),
+      ...when('mosquitoes', of('health', ['Anti-moustiques'])),
       ...ELECTRONICS,
       ...of('gear', [
         'Lunettes de soleil',
@@ -213,13 +212,9 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
     title: 'Sac rando-bivouac',
     description: 'Marcher plusieurs jours et dormir dehors, léger.',
     items: [
-      ...of('documents', [
-        'Carte d’identité',
-        'Carte bancaire',
-        'Un peu d’espèces',
-        'Carte européenne d’assurance maladie',
-        'Carte papier ou carte hors ligne téléchargée',
-      ]),
+      ...of('documents', ['Carte d’identité', 'Carte bancaire et un peu d’espèces']),
+      ...when('healthCard', of('documents', ['Carte européenne d’assurance maladie'])),
+      ...of('documents', ['Carte papier ou carte hors ligne téléchargée']),
       ...of('clothes', [
         ['T-shirts respirants', 2, 2, 3],
         'Pantalon de randonnée',
@@ -276,30 +271,21 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
     description: 'Léger et pratique pour marcher toute la journée.',
     items: [
       ...DOCUMENTS,
-      ...of('documents', ['Billets de musées ou de visites réservés']),
       ...of('clothes', [
         ['T-shirts ou hauts', 4, 1, 7],
         ['Pantalons ou jupes', 2, 3, 3],
-        'Tenue pour le restaurant',
         ['Sous-vêtements', 5, 1, 8],
         ['Chaussettes', 5, 1, 8],
+        'Pull ou gilet',
         'Veste ou imperméable',
         'Chaussures de marche confortables',
-        'Pull ou gilet',
-        'Pyjama',
       ]),
+      ...PYJAMAS,
       ...TOILETRIES,
       ...HEALTH,
-      ...of('health', ['Pansements anti-ampoules']),
       ...ELECTRONICS,
-      ...of('electronics', ['Adaptateur de prise']),
-      ...of('gear', [
-        'Sac à dos ou sac bandoulière',
-        'Parapluie pliant',
-        'Gourde',
-        'Lunettes de soleil',
-        'Guide ou plan hors ligne',
-      ]),
+      ...of('gear', ['Sac à dos ou sac bandoulière', 'Parapluie pliant']),
+      ...SUNNY_GEAR,
     ],
   },
   {
@@ -309,20 +295,21 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
     title: 'Sac week-end',
     description: 'L’essentiel pour deux ou trois jours.',
     items: [
-      ...of('documents', ['Carte d’identité', 'Billets (train, avion)', 'Carte bancaire', 'Réservation de l’hébergement']),
+      ...DOCUMENTS,
       ...of('clothes', [
         ['T-shirts ou hauts', 2, 1, 7],
         'Pantalon',
         ['Sous-vêtements', 3, 1, 8],
         ['Chaussettes', 3, 1, 8],
         'Pull ou veste',
-        'Pyjama',
         'Chaussures confortables',
       ]),
+      ...PYJAMAS,
       ...TOILETRIES,
       ...of('health', ['Médicaments personnels']),
-      ...of('electronics', ['Téléphone', 'Chargeur de téléphone', 'Écouteurs']),
-      ...of('gear', ['Gourde', 'Lunettes de soleil', 'Livre ou liseuse']),
+      ...of('electronics', ['Téléphone et chargeur', 'Écouteurs']),
+      ...when('adapter', of('electronics', ['Adaptateur de prise'])),
+      ...SUNNY_GEAR,
     ],
   },
   {
@@ -339,13 +326,14 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
         ['Sous-vêtements', 5, 1, 8],
         ['Chaussettes', 5, 1, 8],
         'Veste',
-        'Pyjama',
         'Chaussures confortables',
       ]),
+      ...PYJAMAS,
       ...TOILETRIES,
       ...HEALTH,
       ...ELECTRONICS,
-      ...of('gear', ['Gourde', 'Lunettes de soleil', 'Sac à dos']),
+      ...of('gear', ['Sac à dos']),
+      ...SUNNY_GEAR,
     ],
   },
   // Enfants et animaux : listes de bon sens, sans marque ni conseil médical. Papiers : rien n'est affirmé
@@ -362,6 +350,7 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
       ...each(of('clothes', [['Bodys et pyjamas', 8, 1, 10], ['Tenues de rechange', 6, 1, 8], 'Gigoteuse ou turbulette'])),
       ...each(of('toiletries', [['Paquets de couches', 2, 5, 4]])),
       ...of('toiletries', ['Lingettes ou coton', 'Matelas à langer de voyage']),
+      ...of('health', ['Thermomètre et médicaments habituels']),
       ...each(of('gear', ['Poussette ou porte-bébé', 'Lit de voyage (si le logement n’en prête pas)', 'Siège auto (si trajets en voiture)'])),
       ...each(of('misc', ['Doudou et tétine'])),
       ...of('misc', ['Biberons, lait ou repas habituels', 'Quelques jouets']),
@@ -379,6 +368,7 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
       ...each(of('clothes', [['T-shirts', 6, 1, 8], ['Sous-vêtements et chaussettes', 7, 1, 10], ['Pantalons ou shorts', 3, 3, 4], 'Pyjama', 'Pull ou gilet'])),
       ...each(of('toiletries', ['Brosse à dents'])),
       ...of('toiletries', ['Dentifrice']),
+      ...of('health', ['Thermomètre et médicaments habituels']),
       ...each(of('gear', ['Siège auto ou rehausseur (si trajets en voiture)', 'Gourde'])),
       ...each(of('misc', ['Doudou'])),
       ...of('misc', ['Livres, jeux et crayons pour le trajet', 'Encas']),
@@ -413,6 +403,7 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
         'Accord du logement pour le chien',
         'Coordonnées du vétérinaire',
       ]),
+      ...when('tickets', of('documents', ['Son billet, sa muselière ou son sac de transport (à voir avec le transporteur)'])),
       ...of('health', ['Traitements habituels, s’il y en a']),
       ...each(of('gear', ['Laisse', 'Collier ou harnais', 'Médaille avec votre numéro', 'Gamelle', 'Panier ou couverture'])),
       ...of('misc', ['Croquettes ou pâtée pour le séjour', 'Sacs à déjections', 'Serviette pour les pattes']),
@@ -538,23 +529,21 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
     tripType: null,
     title: 'Préparatifs avant le départ',
     description: 'À faire dans les semaines qui précèdent.',
-    items: of('tasks', [
-      'Vérifier la validité du passeport ou de la carte d’identité',
-      'Vérifier si un visa ou une autorisation est nécessaire',
-      'Réserver les transports',
-      'Réserver l’hébergement',
-      'Souscrire ou vérifier l’assurance voyage',
-      'Demander la carte européenne d’assurance maladie',
-      'Prévenir la banque du voyage à l’étranger',
-      'Vérifier le forfait téléphonique à l’étranger',
-      'Réserver le trajet vers l’aéroport ou la gare',
-      'Télécharger les cartes hors ligne',
-      'Télécharger billets et réservations dans l’app',
-      'Faire garder les animaux et arroser les plantes',
-      'Faire l’enregistrement en ligne',
-      'Préparer une copie des papiers importants',
-      'Partager l’itinéraire avec un proche',
-    ]),
+    items: [
+      ...when('abroad', of('tasks', ['Vérifier la validité du passeport ou de la carte d’identité', 'Vérifier si un visa ou une autorisation est nécessaire'])),
+      ...when('tickets', of('tasks', ['Réserver les transports'])),
+      ...when('booking', of('tasks', ['Réserver l’hébergement'])),
+      ...when('abroad', of('tasks', ['Souscrire ou vérifier l’assurance voyage'])),
+      ...when('healthCard', of('tasks', ['Demander la carte européenne d’assurance maladie'])),
+      ...when('abroad', of('tasks', ['Prévenir la banque du voyage à l’étranger', 'Vérifier le forfait téléphonique à l’étranger'])),
+      ...when('tickets', of('tasks', ['Réserver le trajet vers l’aéroport ou la gare'])),
+      ...of('tasks', ['Télécharger les cartes hors ligne']),
+      ...when(['tickets', 'booking'], of('tasks', ['Télécharger billets et réservations dans l’app'])),
+      ...of('tasks', ['Faire garder les animaux et arroser les plantes']),
+      ...when('tickets', of('tasks', ['Faire l’enregistrement en ligne'])),
+      ...when('abroad', of('tasks', ['Préparer une copie des papiers importants'])),
+      ...of('tasks', ['Partager l’itinéraire avec un proche']),
+    ],
   },
   {
     key: 'todo-departure',

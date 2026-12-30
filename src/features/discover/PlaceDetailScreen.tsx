@@ -42,6 +42,10 @@ import {
 
 import { AddToProgramSheet } from './AddToProgramSheet';
 import {
+  awayLabel,
+  CLOSE_BY_M,
+  cuisineNames,
+  dietLabel,
   durationLabel,
   findPlace,
   joinNames,
@@ -52,9 +56,10 @@ import {
   THEME_ICONS,
   themeLabel,
 } from './discoverDisplay';
-import { EscaleStars } from './EscaleStars';
+import { EscaleStars, fameOf } from './EscaleStars';
 import { familyPath } from './explore';
 import { MealRow } from './MealRow';
+import { useMyPosition } from './phoneMemory';
 import { PlaceMap } from './PlaceMap';
 import { PlacePhotoHeader } from './PlacePhotoHeader';
 import { clearSlotTarget, slotTargetLabel, useSlotTarget } from './slotTarget';
@@ -121,8 +126,19 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
   // Distance depuis le point « Autour de… » choisi sur l'écran précédent.
   const fromPlace = from && from !== place.id ? findPlace(from) : undefined;
   const fromStep = from?.startsWith('event:') ? data.steps.find((step) => `event:${step.event.id}` === from) : undefined;
-  const fromPoint = fromPlace ?? fromStep?.point ?? (from === 'city' ? data.center : null);
-  const fromLabel = fromPlace?.name ?? fromStep?.event.title ?? (data.city || data.centerKnown ? data.placeName : '');
+  const myPosition = useMyPosition(me.id);
+  const fromPoint = fromPlace ?? fromStep?.point ?? (from === 'city' ? data.center : from === 'me' ? myPosition : null);
+  const fromLabel = fromPlace?.name ?? fromStep?.event.title;
+  const away = fromPoint ? haversineMeters(fromPoint, place) : null;
+  // Une étape ou un lieu : « 300 m de « Musée » » ; sinon le centre de la ville, ou moi.
+  const distance =
+    away === null
+      ? null
+      : fromLabel
+        ? away < CLOSE_BY_M
+          ? t('discover.place.distanceClose', { from: fromLabel })
+          : t('discover.place.distanceValue', { distance: formatDistance(away), from: fromLabel })
+        : awayLabel(away, from === 'me' ? 'me' : data.city || data.centerKnown ? 'center' : undefined);
 
   const meals = useMemo(
     () => mealSuggestions(place, ALL_CATALOG_PLACES.filter((item) => item.id !== place.id), data.profiles, 'lunch'),
@@ -173,6 +189,9 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
     // Stade ou salle : les sports et la capacité qu'OpenStreetMap écrit (rien d'ajouté).
     sportsLabel(place) ? { icon: 'trophy-outline' as const, label: t('discover.place.sports'), value: sportsLabel(place) ?? '' } : null,
     capacityLabel(place) ? { icon: 'people-outline' as const, label: t('discover.place.capacity'), value: capacityLabel(place) ?? '' } : null,
+    // Cuisine et régimes : seulement ce qu'OpenStreetMap écrit.
+    place.cuisines?.length ? { icon: 'restaurant-outline' as const, label: t('discover.diets.cuisine'), value: cuisineNames(place.cuisines, 4) } : null,
+    place.diets?.length ? { icon: 'leaf-outline' as const, label: t('discover.diets.fact'), value: `${place.diets.map(dietLabel).join(', ')}. ${t('discover.diets.note')}` } : null,
     place.durationMin ? { icon: 'hourglass-outline' as const, label: t('discover.place.duration'), value: durationLabel(place.durationMin) } : null,
     place.hours ? { icon: 'time-outline' as const, label: t('discover.place.hours'), value: hoursLabel(place) ?? place.hours } : null,
     place.price !== null
@@ -181,14 +200,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
     place.address ? { icon: 'location-outline' as const, label: t('discover.place.address'), value: place.address } : null,
     // Téléphone : seulement celui qu'OpenStreetMap écrit.
     place.phone ? { icon: 'call-outline' as const, label: t('discover.place.phone'), value: place.phone } : null,
-    fromPoint
-      ? {
-          icon: 'walk-outline' as const,
-          label: t('discover.place.distanceFrom'),
-          // Sans nom de départ connu, la distance seule.
-          value: fromLabel ? t('discover.place.distanceValue', { distance: formatDistance(haversineMeters(fromPoint, place)), from: fromLabel }) : formatDistance(haversineMeters(fromPoint, place)),
-        }
-      : null,
+    distance ? { icon: 'navigate-outline' as const, label: t('discover.place.distanceFrom'), value: distance } : null,
   ].filter((row): row is { icon: 'time-outline'; label: string; value: string } => row !== null);
 
   return (
@@ -245,7 +257,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
             : place.id.startsWith('wikidata:')
               ? t('discover.stars.explainVenue')
               : place.wikidata
-              ? `${place.wikipedia ? `${t('discover.place.wikipediaText', { title: place.wikipedia })} ` : ''}${t('discover.stars.explainFame')}`
+              ? `${place.wikipedia ? `${t('discover.place.wikipediaText', { title: place.wikipedia })} ` : ''}${fameOf(place) ? t('discover.fame.explain') : ''}`
               : `${t('discover.place.indicative')} ${t('discover.stars.explain')}`}
         </Text>
 

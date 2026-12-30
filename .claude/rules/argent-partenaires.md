@@ -14,6 +14,7 @@ paths:
   - "src/services/expenses.ts"
   - "src/services/booking.ts"
   - "src/data/partners/**"
+  - "src/data/searchSites.ts"
   - "docs/legal/**"
 ---
 
@@ -26,6 +27,9 @@ paths:
   au groupe. Toute rémunération est signalée JUSTE À CÔTÉ par `PartnerMention` ; la page `/suggestions` explique le
   classement (art. L111-7 du Code de la consommation). Aucune donnée personnelle dans un lien de réservation. Listes
   livrées VIDES : n'y ajouter un partenaire qu'à la demande du propriétaire, contrat signé. Voir `docs/legal/`.
+- « Chercher un billet », « Chercher un logement » (30/12, `src/data/searchSites.ts`, `SearchSites`, étapes du fil encore vides) : la page d'accueil de sites connus,
+  par genre puis par ordre alphabétique, selon le pays (pas de train pour New York). Rien du voyage dans l'adresse (ni ville, ni dates, ni nom), aucun prix
+  recopié. C'est la seule aide à la réservation : BagaGang range, il ne vend pas.
 - Remboursements PayPal / Wero (`src/domain/payments.ts`, `src/services/payments.ts`, `src/features/payments/`) :
   BagaGang ne touche JAMAIS à l'argent et n'appelle aucune API de paiement (ni compte, ni clé). L'app ouvre un lien
   PayPal.Me avec le montant (`paypal.me/<identifiant>/12.50EUR`, rien sur le payeur dans le lien) ou donne le numéro et le

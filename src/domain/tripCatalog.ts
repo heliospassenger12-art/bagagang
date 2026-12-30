@@ -8,6 +8,7 @@
  * Certaines parties élargissent leur cercle tant qu'elles n'ont pas trouvé assez : OpenStreetMap ne
  * sait pas trier par distance, c'est la seule façon d'avoir d'abord le plus proche.
  */
+import { decodeFood, encodeFood } from './foodTags';
 import { haversineMeters, isValidLatitude, isValidLongitude, type GeoPoint } from './itinerary';
 import {
   CATALOG_FILTERS,
@@ -249,7 +250,7 @@ const ID_PREFIXES: readonly (readonly [short: string, long: string])[] = [
 
 /**
  * Un lieu d'OpenStreetMap en une ligne courte (des milliers tiennent sur le téléphone) :
- * identifiant, nom, genre, latitude, longitude, goûts, horaires, adresse, enseigne, fiche Wikidata,
+ * identifiant, nom, genre, latitude, longitude, goûts (minuscules) puis cuisines et régimes (`foodTags.ts`), horaires, adresse, enseigne, fiche Wikidata,
  * photo Commons, téléphone, site, sports, places, faits (« c » table à langer ; chiens : « y » acceptés,
  * « n » interdits, « l » en laisse). Les champs vides de la fin sont omis.
  */
@@ -263,7 +264,7 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
     place.kind,
     Number(place.latitude.toFixed(5)),
     Number(place.longitude.toFixed(5)),
-    place.themes.map((theme) => THEME_CODES[theme] ?? '').join(''),
+    `${place.themes.map((theme) => THEME_CODES[theme] ?? '').join('')}${encodeFood(place)}`,
     place.hours,
     place.address,
     place.brand ?? '',
@@ -279,8 +280,13 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
   return row;
 }
 
-/** Les stades de Wikidata sont arrivés ce jour-là : une liste gardée avant est relue. */
-const VENUES_SINCE = Date.parse('2026-12-28T19:00:00Z');
+/**
+ * Les fichiers du site ont gagné quelque chose ce jour-là : une liste gardée avant est RELUE sur le site (sans rien demander à
+ * OpenStreetMap). Stades de Wikidata ; cuisine et régimes des restos.
+ */
+const SITE_SINCE: Readonly<Partial<Record<CatalogJob, number>>> = { sport: Date.parse('2026-12-28T19:00:00Z'), eat: Date.parse('2026-12-30T21:00:00Z') };
+/** Partie datée du jour où on l'a lue, et non du jour du relevé : sans cela, elle serait relue à chaque ouverture. */
+export const datedWhenRead = (job: CatalogJob): boolean => SITE_SINCE[job] !== undefined;
 
 const text = (value: unknown, max: number): string => (typeof value === 'string' ? value.slice(0, max) : '');
 
@@ -295,7 +301,8 @@ export function decodeCatalogPlace(row: unknown): Place | null {
   const id = prefix ? `${prefix[1]}${rawId.slice(prefix[0].length)}` : rawId;
   const fromWikidata = id.startsWith('wikidata:');
   if (!id.startsWith('osm:') && !fromWikidata) return null;
-  const themes = [...text(row[5], 30)].map((code) => THEME_OF_CODE.get(code)).filter((theme): theme is InterestTheme => !!theme);
+  const codes = text(row[5], 30);
+  const themes = [...codes].map((code) => THEME_OF_CODE.get(code)).filter((theme): theme is InterestTheme => !!theme);
   const phone = text(row[11], 30);
   const website = safeWebsite(row[12]);
   const sports = normalizeSports(text(row[13], 200).split(';'));
@@ -328,6 +335,7 @@ export function decodeCatalogPlace(row: unknown): Place | null {
     commonsFile: text(row[10], 200) || null,
     ...(facts.includes('c') ? { changingTable: true } : {}),
     ...(dogs ? { dogs } : {}),
+    ...decodeFood(codes),
   };
 }
 
@@ -396,6 +404,8 @@ export interface CatalogTask {
   snow: boolean;
   /** `true` : on a déjà une version (ancienne) ; un échec ne manque à personne. */
   refresh: boolean;
+  /** La version gardée n'est pas vieille, il lui MANQUE quelque chose que le site a maintenant : on la relit là. */
+  reread: boolean;
 }
 
 /**
@@ -406,12 +416,12 @@ export function catalogTasks(state: CatalogState, targets: readonly CatalogTarge
   const missing: CatalogTask[] = [];
   const stale: CatalogTask[] = [];
   const seen = new Set<string>();
-  const push = (task: Omit<CatalogTask, 'refresh'>, entry: { at: string; partial?: boolean } | undefined, outdated: boolean) => {
+  const push = (task: Omit<CatalogTask, 'refresh' | 'reread'>, entry: { at: string; partial?: boolean } | undefined, outdated: boolean) => {
     const id = `${task.job}|${task.key}`;
     if (seen.has(id)) return;
     seen.add(id);
-    if (!entry) missing.push({ ...task, refresh: false });
-    else if (force || outdated || !isFresh(entry, now)) stale.push({ ...task, refresh: true });
+    if (!entry) missing.push({ ...task, refresh: false, reread: false });
+    else if (force || outdated || !isFresh(entry, now)) stale.push({ ...task, refresh: true, reread: outdated && !force });
   };
   for (const target of targets) {
     const key = catalogKey(target.center);
@@ -419,12 +429,12 @@ export function catalogTasks(state: CatalogState, targets: readonly CatalogTarge
     for (const job of CATALOG_PARTS) {
       const entry = area?.parts[job];
       // Les loisirs demandés sans la neige ne suffisent plus si le voyage est devenu un séjour au ski.
-      push({ job, key, point: target.center, snow: target.snow }, entry, (job === 'fun' && target.snow && !entry?.snow) || (job === 'sport' && !!entry && Date.parse(entry.at) < VENUES_SINCE));
+      push({ job, key, point: target.center, snow: target.snow }, entry, (job === 'fun' && target.snow && !entry?.snow) || (!!entry && Date.parse(entry.at) < (SITE_SINCE[job] ?? 0)));
     }
   }
   for (const target of targets) {
     const key = catalogKey(target.daily);
-    push({ job: 'daily', key, point: target.daily, snow: false }, state.daily[key], !state.daily[key]?.pets);
+    push({ job: 'daily', key, point: target.daily, snow: false }, state.daily[key], !!state.daily[key] && !state.daily[key].pets);
   }
   return [...missing, ...stale];
 }

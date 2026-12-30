@@ -218,7 +218,7 @@ export const offline = {
       'Trouver un lieu par son nom. Sans réseau, utilisez « Ma position actuelle » ou saisissez ses coordonnées : le fond de carte peut manquer pour viser un lieu.',
     mapApps: 'Ouvrir un trajet dans Plans ou Google Maps',
     mapAppsHint:
-      '« Y aller » et « Ouvrir la journée » calculent le trajet en ligne, sauf si la carte de la région est téléchargée dans ces apps.',
+      '« Y aller », « Ouvrir la journée » et les recherches sur une carte se font en ligne, sauf si la région est téléchargée dans ces apps.',
     postcard: 'Envoi d’une carte postale par message',
     postcardHint: 'La carte se crée et s’enregistre sans réseau ; seul l’envoi attend la connexion.',
     bookPrint: 'Faire imprimer le livre du voyage',

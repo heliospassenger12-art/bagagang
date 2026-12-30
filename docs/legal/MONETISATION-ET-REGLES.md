@@ -17,6 +17,8 @@
 - Ce qui est déjà prêt dans l'app :
   - bouton « Billets et réservation » / « Réserver une table » sur la fiche des lieux (recherche neutre
     tant qu'aucun partenaire n'est signé, avec la phrase « BagaGang ne touche rien sur ce lien ») ;
+  - « Chercher un billet » et « Chercher un logement » (étapes du voyage) : des sites connus, rangés par genre puis par ordre
+    alphabétique, sans suivi ni ville ni dates dans le lien ;
   - mention « Partenaire » automatique à côté de tout lien rémunéré et de tout lieu mis en avant ;
   - page « Suggestions et partenaires » (depuis Découvrir, chaque mention « Partenaire » et les Réglages) ;
   - liste des partenaires dans `src/data/partners/index.ts`, **livrée vide** ; des tests empêchent qu'un

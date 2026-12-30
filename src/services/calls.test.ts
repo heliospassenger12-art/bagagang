@@ -10,6 +10,7 @@ import { makeTrip } from '@/domain/testing';
 import type { ID, User } from '@/domain/types';
 
 import {
+  callEmergency,
   callTraveler,
   isFaceTimeAvailable,
   offeredCallMethods,
@@ -19,11 +20,11 @@ import {
   startFaceTimeAudio,
   startFaceTimeVideo,
   startPhoneCall,
-  callEmergency112,
   visiblePhoneOf,
 } from './calls';
 import { ServiceError } from './errors';
 import { setUserPhone } from './users';
+import { dialFromSite } from './webApp';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -31,6 +32,9 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 );
 jest.mock('./files', () => ({ deleteAllFiles: jest.fn(async () => undefined) }));
 jest.mock('./notifications', () => ({ cancelAllReminders: jest.fn(async () => undefined) }));
+jest.mock('./webApp', () => ({ dialFromSite: jest.fn() }));
+
+const dial = jest.mocked(dialFromSite);
 
 const PHONE = '+33612345678';
 const originalOS = Platform.OS;
@@ -182,9 +186,21 @@ describe('ouverture des apps d’appel', () => {
     expect(canOpenURL).not.toHaveBeenCalled();
   });
 
-  it('« Je suis arrivé » : le 112 s’appelle tel quel (sans indicatif)', async () => {
-    await expect(callEmergency112()).resolves.toBe('opened');
-    expect(openURL).toHaveBeenCalledWith('tel:112');
+  it('« Je suis arrivé » : les urgences s’appellent telles quelles (sans indicatif), le 114 s’écrit', async () => {
+    await expect(callEmergency('112')).resolves.toBe('opened');
+    expect(openURL).toHaveBeenLastCalledWith('tel:112');
+    await callEmergency('114');
+    expect(openURL).toHaveBeenLastCalledWith('sms:114');
+  });
+
+  it('sur le site : une urgence se compose depuis un téléphone, pas depuis un ordinateur', async () => {
+    setPlatform('web');
+    dial.mockReturnValueOnce(true);
+    await expect(callEmergency('15')).resolves.toBe('opened');
+    expect(dial).toHaveBeenLastCalledWith('tel:15');
+    dial.mockReturnValueOnce(false);
+    await expect(callEmergency('112')).resolves.toBe('unavailable');
+    expect(openURL).not.toHaveBeenCalled();
   });
 
   it('répond « indisponible » si le téléphone refuse le lien, sans lever d’erreur', async () => {

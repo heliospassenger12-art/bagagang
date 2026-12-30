@@ -10,8 +10,26 @@ export const partners = {
     failed: 'Impossible d’ouvrir le lien. Vérifiez la connexion.',
     a11y: '{action} : {name}',
   },
+  /** Ce qu'on n'a pas encore réservé : des sites connus, ouverts dans le navigateur. */
+  search: {
+    tickets: 'Chercher un billet',
+    lodging: 'Chercher un logement',
+    hint: 'Réservez sur leur site, puis revenez ranger la réservation ici.',
+    order: 'Rangés par genre, puis par ordre alphabétique. Rien de votre voyage ne leur est envoyé.',
+    free: 'Aucun ne paie BagaGang.',
+    what: {
+      train: 'Trains',
+      plane: 'Avions',
+      bus: 'Cars',
+      boat: 'Ferries',
+      hotel: 'Hôtels et locations',
+      rental: 'Locations',
+      cottage: 'Gîtes et chambres d’hôtes',
+      hostel: 'Auberges de jeunesse',
+    },
+  },
   network: {
-    title: 'Réserver un billet ou une table',
+    title: 'Réserver un billet, une table, un logement',
     hint: 'Le site de réservation ou la recherche web s’ouvre en ligne. Le reste du voyage reste consultable.',
   },
   mention: {
@@ -31,10 +49,10 @@ export const partners = {
       'BagaGang est gratuit. Voici, en toute transparence, comment les lieux vous sont proposés et comment l’app pourra gagner de l’argent sans vous faire payer.',
     rankingTitle: 'Le classement',
     ranking:
-      'Les lieux sont classés selon quatre critères, toujours les mêmes : les goûts PARTAGÉS du groupe (la plus grande part), le coup de cœur de la rédaction (1 à 5 étoiles), la distance par rapport au point choisi, et les envies déjà notées par le groupe. Seuls les lieux dans le rayon choisi sont proposés. Si un budget est réglé, les lieux plus chers que ce budget sont mis de côté (« Tout voir » les remontre) : c’est le même repère pour tous les lieux.',
+      'Les lieux sont classés selon quatre critères, toujours les mêmes : les goûts PARTAGÉS du groupe (la plus grande part), le coup de cœur de la rédaction (1 à 5 étoiles) ou la renommée du lieu, la distance par rapport au point choisi, et les envies déjà notées par le groupe. Seuls les lieux dans le rayon choisi sont proposés. Si un budget est réglé, les lieux plus chers que ce budget sont mis de côté (« Tout voir » les remontre) : c’est le même repère pour tous les lieux.',
     starsTitle: 'Les étoiles',
     stars:
-      'Les étoiles sont un choix de la rédaction BagaGang, pas des avis de clients. Un lieu ne peut pas les acheter. Les lieux trouvés sur OpenStreetMap n’ont pas d’étoiles.',
+      'Les étoiles sont un choix de la rédaction BagaGang, pas des avis de clients. Un lieu ne peut pas les acheter. Les lieux trouvés sur OpenStreetMap n’ont pas d’étoiles. « Très connu » et « Connu » disent seulement que beaucoup de langues en parlent sur Wikipédia.',
     paidTitle: 'Ce qui ne s’achète pas',
     paid:
       'Aucun lieu ni aucune entreprise ne peut payer pour être mieux classé dans les suggestions, ni pour obtenir des étoiles.',
@@ -56,7 +74,7 @@ export const partners = {
     photographers: 'Photographes partenaires :',
     photographerA11y: 'Ouvrir la page de {name}',
     currentTitle: 'Aujourd’hui',
-    currentNone: 'Aucun lieu ni site partenaire pour le moment : tous les liens « Réserver » sont des recherches neutres.',
+    currentNone: 'Aucun lieu ni site partenaire pour le moment : les liens « Réserver » sont des recherches neutres, et les sites où chercher un billet ou un logement sont rangés par ordre alphabétique.',
     currentSome: 'Partenaires actuels : {names}.',
     privacyTitle: 'Vos données',
     privacy:

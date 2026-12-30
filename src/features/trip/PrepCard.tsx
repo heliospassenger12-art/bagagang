@@ -9,6 +9,7 @@ import { countdownLabel } from '@/domain/dates';
 import { PREP_STEPS, prepMoment, type PrepMoment, type PrepStep } from '@/domain/prepThread';
 import { routeLabel } from '@/domain/roadTrip';
 import { swipePath } from '@/features/discover/discoverDisplay';
+import { SearchSites } from '@/features/partners';
 import { planEventPath } from '@/features/planning/planDisplay';
 import { t } from '@/i18n';
 import { useParty } from '@/services/companions';
@@ -157,15 +158,18 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
                 {selected === 'tickets' ? (
                   <Button title={t('trip.prep.byCar.action')} variant="tonal" fullWidth onPress={sayByCar} style={{ marginTop: spacing.sm }} testID="prep-by-car" />
                 ) : null}
-                <Button
-                  title={t('trip.prep.skip')}
-                  variant="ghost"
-                  size="sm"
-                  onPress={() => skip(selected, true)}
-                  accessibilityLabel={t('trip.prep.skipA11y', { step: stepName(selected) })}
-                  style={styles.skip}
-                  testID="prep-skip"
-                />
+                <View style={[styles.links, { columnGap: spacing.sm }]}>
+                  {/* Rien de réservé encore : où chercher, sur la même ligne que « Pas besoin ». */}
+                  {state === 'todo' && (selected === 'tickets' || selected === 'lodging') ? <SearchSites step={selected} destination={trip.destination} /> : null}
+                  <Button
+                    title={t('trip.prep.skip')}
+                    variant="ghost"
+                    size="sm"
+                    onPress={() => skip(selected, true)}
+                    accessibilityLabel={t('trip.prep.skipA11y', { step: stepName(selected) })}
+                    testID="prep-skip"
+                  />
+                </View>
               </View>
             ) : state === 'skipped' ? (
               <Button title={t('trip.prep.resume')} variant="tonal" fullWidth onPress={() => skip(selected, false)} testID="prep-resume" />
@@ -216,4 +220,5 @@ const styles = StyleSheet.create({
   ready: { alignItems: 'center' },
   centered: { textAlign: 'center' },
   skip: { alignSelf: 'center', marginTop: 6, marginBottom: -6 },
+  links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 6, marginBottom: -6 },
 });

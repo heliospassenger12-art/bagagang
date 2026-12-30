@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { formatDistance } from '@/domain/itinerary';
-import { normalizeSearch, type RankedPlace } from '@/domain/places';
+import type { RankedPlace } from '@/domain/places';
 import type { ID, User } from '@/domain/types';
 import { t } from '@/i18n';
 import { AvatarStack, Card, Icon, RemoteImage, Text, useTheme } from '@/ui';
 
-import { durationLabel, joinNames, kindLabel, priceLabel, themeLabel } from './discoverDisplay';
+import { joinNames, placeLine, themeLabel, type AwayFrom } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { PlaceThumb } from './PlaceThumb';
 import { usePlacePhoto } from './usePlacePhoto';
@@ -22,32 +21,28 @@ export interface PlaceCardProps {
   eyebrow?: string;
   /** Carte serrée (sous la carte de la ville) : petite vignette au lieu de la grande photo. */
   compact?: boolean;
+  /** D'où partent les distances. */
+  from?: AwayFrom;
+  /** « Fermé le lundi » (`closedLabel`), pour le jour dont on parle. */
+  closed?: string | null;
   onPress: () => void;
   testID?: string;
 }
 
 /**
- * Carte d'un lieu suggéré : type, nom, distance, durée, prix, note Escale, qui ça peut plaire.
+ * Carte d'un lieu suggéré : type, nom, distance, cuisine ou temps sur place, prix, coup de cœur ou renommée, qui ça peut plaire.
  * Avec une photo (Wikimedia Commons, crédit sur la fiche du lieu), elle s'affiche EN GRAND en tête
  * de carte : c'est elle qui donne envie. Sans photo, ou en version `compact`, une petite vignette.
  */
-export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, compact = false, onPress, testID }: PlaceCardProps) {
+export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, compact = false, from, closed, onPress, testID }: PlaceCardProps) {
   const { colors, spacing, radius } = useTheme();
   const photo = usePlacePhoto(ranked.place);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const bigPhoto = !compact && photo !== null && failedUrl !== photo.url ? photo : null;
-  const { place, distanceMeters, likedBy, wishedBy, mustBy, matchedThemes } = ranked;
+  const { place, likedBy, wishedBy, mustBy, matchedThemes } = ranked;
   const name = (id: ID) => (id === meId ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const likers = likedBy.map((id) => usersById[id]).filter((user): user is User => !!user);
-  // Enseigne (« Basic-Fit ») : seulement si le nom ne la dit pas déjà.
-  const brand = place.brand && !normalizeSearch(place.name).includes(normalizeSearch(place.brand)) ? place.brand : null;
-  const facts = [
-    kindLabel(place.kind, place.topKind, place.name),
-    brand,
-    distanceMeters !== null ? formatDistance(distanceMeters) : null,
-    durationLabel(place.durationMin) || null,
-    place.price !== null ? priceLabel(place.price) : null,
-  ].filter((part): part is string => !!part);
+  const facts = placeLine(ranked, from);
 
   const reason =
     mustBy.length > 0
@@ -65,7 +60,7 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
         : null;
 
   return (
-    <Card onPress={onPress} accessibilityLabel={`${place.name}. ${facts.join(', ')}. ${reason ?? ''}`} testID={testID}>
+    <Card onPress={onPress} accessibilityLabel={[place.name, facts.join(', '), closed, reason].filter(Boolean).join('. ')} testID={testID}>
       {bigPhoto ? (
         <View style={[styles.photo, { borderRadius: radius.md, backgroundColor: colors.surfaceAlt, marginBottom: spacing.md }]} testID="place-card-photo">
           <RemoteImage
@@ -99,9 +94,14 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
           <Text variant="headline" numberOfLines={2}>
             {place.name}
           </Text>
-          <Text variant="footnote" tone="secondary" numberOfLines={1}>
+          <Text variant="footnote" tone="secondary" numberOfLines={2}>
             {facts.join(' · ')}
           </Text>
+          {closed ? (
+            <Text variant="footnote" weight="semibold" tone="danger" testID="place-card-closed">
+              {closed}
+            </Text>
+          ) : null}
           <View style={[styles.row, { gap: spacing.sm, marginTop: 2 }]}>
             <EscaleStars place={place} />
             {matchedThemes.length > 0 ? (

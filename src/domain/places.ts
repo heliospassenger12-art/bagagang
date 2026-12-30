@@ -12,6 +12,7 @@
  * goûts du groupe (`rankPlaces`), équilibrer les envies de chacun (`balancedPicks`), proposer où manger
  * après une activité (`mealSuggestions`) et lire une réponse d'OpenStreetMap (`placesFromOverpass`).
  */
+import { foodOf, type Cuisine, type Diet } from './foodTags';
 import type { OddKind, TopKind } from './tops';
 import { commonsFileOf, wikidataIdOf } from './placePhotos';
 import { addDays, utcToZonedParts, zonedWallTimeToUtc } from './dates';
@@ -145,6 +146,9 @@ export interface Place extends GeoPoint {
   changingTable?: boolean;
   /** Chiens, d'après l'étiquette `dog` d'OpenStreetMap (acceptés, interdits, en laisse). Absent : on ne sait pas. */
   dogs?: DogRule;
+  /** Resto, café, bar : cuisines et régimes écrits dans OpenStreetMap (`foodTags.ts`). Absent : on ne sait pas. */
+  cuisines?: Cuisine[];
+  diets?: Diet[];
 }
 
 /** Ce qu'OpenStreetMap écrit sur les chiens (`dog=yes|no|leashed`). Rien d'autre n'en est déduit. */
@@ -1251,6 +1255,7 @@ export function placesFromOverpass(json: unknown, mode: OsmMode = 'places'): Pla
       // Faits écrits sur la carte, rien de plus : absent = on ne sait pas.
       ...(tags.changing_table === 'yes' ? { changingTable: true } : {}),
       ...(dogs ? { dogs } : {}),
+      ...(EATING_KINDS.includes(kind.kind) ? foodOf(tags) : {}),
     });
   }
   return places;

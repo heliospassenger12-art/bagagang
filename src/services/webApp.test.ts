@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 
-import { installGuide, isInstalledSite } from './webApp';
+import { dialFromSite, installGuide, isInstalledSite } from './webApp';
 
 function browser(userAgent: string, more: { standalone?: boolean; maxTouchPoints?: number; matches?: boolean } = {}) {
   const g = globalThis as Record<string, unknown>;
@@ -29,6 +29,17 @@ describe('site installé sur l’écran d’accueil', () => {
     expect(installGuide()).toBe('android');
     browser(MAC);
     expect(installGuide()).toBeNull();
+  });
+
+  it('compose un numéro d’urgence sur un téléphone, même installé, pas sur un ordinateur', () => {
+    const site = (agent: string, more?: Parameters<typeof browser>[1]) => {
+      browser(agent, more);
+      const location = { href: 'https://site.test/' };
+      Object.assign(window, { location });
+      return { dialled: dialFromSite('tel:112'), href: location.href };
+    };
+    expect(site(IPHONE, { standalone: true })).toEqual({ dialled: true, href: 'tel:112' });
+    expect(site(MAC)).toEqual({ dialled: false, href: 'https://site.test/' });
   });
 
   it('ne propose plus rien une fois installé, ni dans l’app', () => {

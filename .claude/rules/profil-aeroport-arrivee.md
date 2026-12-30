@@ -16,6 +16,7 @@ paths:
   - "src/services/airportAccess.ts"
   - "src/data/airport*"
   - "src/data/phrases.ts"
+  - "src/services/tripCountries.ts"
   - "docs/aeroports/**"
 ---
 
@@ -61,7 +62,10 @@ paths:
   vol, train ou bateau) : « On se débrouille » range la carte (rien n'est enregistré), « Aide-moi » ouvre l'aide :
   itinéraire vers le logement (logement PLACÉ et visible, `lodgingAfter`), « Montrer au chauffeur », options de
   « Comment se déplacer ici ? » (`?arrival=`), Google Traduction, phrases utiles EMBARQUÉES (marchent sans réseau,
-  langue du pays d'arrivée), et le 112 seulement là où il répond (`has112`). Aucun numéro ni lien inventé.
+  langue du pays d'arrivée). TOUT EN HAUT (30/12, `EmergencyCard`) : les numéros d'urgence du pays d'arrivée (`emergencyNumbers` : 112, 15, 17, 18 et 114 en
+  France, le 112 là où il répond, `has112`, sinon rien), puis « Médecin », « Pharmacie », « Hôpital » cherchés dans Plans ou Google Maps avec le nom de la
+  VILLE reconnue (`arrivalPlaceOf`, jamais l'adresse écrite) : nos catalogues n'ont ni médecin ni hôpital. Lieu inconnu : seulement le 112, et si tous les pays
+  du voyage l'ont. Sur le site, un téléphone compose le numéro aussi (`callEmergency`). Aucun numéro ni lien inventé.
 
 - **Pastille rouge de l'avatar** (`useProfileAlerts`, `AlertDot`) : code de secours à noter, ou e-mail à ajouter une fois un
   premier voyage créé. Jamais pour le téléphone (facultatif). Pas de rappel du code sur l'accueil (demande du 25/12).

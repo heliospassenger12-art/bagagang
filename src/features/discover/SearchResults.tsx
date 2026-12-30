@@ -1,0 +1,102 @@
+import { router } from 'expo-router';
+import { View } from 'react-native';
+
+import type { TripContext } from '@/data/hooks';
+import { has112 } from '@/domain/arrival';
+import { normalizeSearch, type RankedPlace } from '@/domain/places';
+import type { SearchAnswer } from '@/domain/explorerSearch';
+import { t } from '@/i18n';
+import { callEmergency } from '@/services/calls';
+import { useTripCountries } from '@/services/tripCountries';
+import { Card, Icon, ListRow, Text, useTheme, useToast } from '@/ui';
+
+import { placePath } from './discoverDisplay';
+import { familyPath } from './explore';
+import { MapSearchButton } from './MapSearchButton';
+import { PlaceCard } from './PlaceCard';
+import type { Explorer } from './useExplorer';
+import { searchLine } from './usePlaceSearch';
+
+const MOST_FOUND = 30;
+const MOST_NEAR = 8;
+
+/**
+ * Ce que la recherche d'Explorer a trouvé : une phrase au plus, les lieux, puis « Dans le même esprit » quand il y en a peu. Ce que
+ * BagaGang n'a pas (un médecin) se cherche dans l'appli de cartes, avec ces mots et le nom de la ville.
+ */
+export function SearchResults({ ctx, explorer, query, answer }: { ctx: TripContext; explorer: Explorer; query: string; answer: SearchAnswer }) {
+  const { tripId, trip, me, usersById } = ctx;
+  const { spacing } = useTheme();
+  const toast = useToast();
+  const countries = useTripCountries(trip.destination);
+  const { data, from, noDog, peopleWithThemes, tiles } = explorer;
+  const { found, near, outside } = answer;
+  const words = query.trim();
+  const city = data.placeName ?? '';
+  const line = searchLine(answer, noDog);
+  const dated = answer.dated && tiles.includes('events');
+  // Un rendez-vous que l'app connaît et qui porte ces mots (« Marché de Noël de Strasbourg »).
+  const typed = normalizeSearch(words).split(' ').filter((word) => word.length > 2);
+  const meetings = [...data.seasonal.during, ...data.seasonal.later].map(({ event }) => event.name).filter((name) => typed.some((word) => normalizeSearch(name).includes(word)));
+  const nothing = found.length + near.length === 0;
+  const call = async () => {
+    if ((await callEmergency('112')) === 'unavailable') toast.show(t('arrival.emergencyFailed', { number: '112' }), { tone: 'danger' });
+  };
+  const card = (entry: RankedPlace) => (
+    <PlaceCard
+      key={entry.place.id}
+      ranked={entry}
+      usersById={usersById}
+      meId={me.id}
+      peopleWithThemes={peopleWithThemes}
+      compact
+      from={from}
+      onPress={() => router.push(placePath(tripId, entry.place.id, 'city'))}
+      testID={`discover-place-${entry.place.id}`}
+    />
+  );
+
+  return (
+    <>
+      {answer.emergency && countries.length > 0 && countries.every(has112) ? (
+        <Card padding="none">
+          <ListRow title={t('discover.search.emergency')} left={<Icon name="call-outline" tone="danger" />} onPress={() => void call()} testID="search-112" />
+        </Card>
+      ) : null}
+      {dated ? (
+        <Card padding="none">
+          <ListRow
+            title={data.at ? t('discover.explore.eventsAt', { at: data.at }) : t('discover.families.events')}
+            subtitle={meetings.slice(0, 2).join(' · ') || undefined}
+            left={<Icon name="musical-notes" tone="warning" />}
+            onPress={() => router.push(familyPath(tripId, 'events'))}
+            chevron
+            testID="search-events"
+          />
+        </Card>
+      ) : null}
+      {outside || (nothing && !dated) ? (
+        <View style={{ gap: spacing.md, alignItems: 'center', paddingVertical: spacing.lg }} testID="explore-nothing">
+          <Text tone="secondary" align="center">
+            {t(outside ? 'discover.search.outside' : answer.note === 'diet' ? 'discover.diets.none' : 'discover.explore.nothing')}
+          </Text>
+          <MapSearchButton words={words} city={city} testID="search-on-map" />
+        </View>
+      ) : null}
+      {line && !nothing ? (
+        <Text variant="footnote" tone="secondary" testID="search-line">
+          {line}
+        </Text>
+      ) : null}
+      {found.slice(0, MOST_FOUND).map(card)}
+      {near.length > 0 ? (
+        <View style={{ gap: spacing.md, paddingTop: found.length > 0 ? spacing.md : 0 }} testID="search-near">
+          <Text variant="title2" accessibilityRole="header">
+            {t('discover.search.near')}
+          </Text>
+          {near.slice(0, MOST_NEAR).map(card)}
+        </View>
+      ) : null}
+    </>
+  );
+}

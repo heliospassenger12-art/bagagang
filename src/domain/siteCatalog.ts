@@ -121,32 +121,44 @@ function ruleFor(job: CatalogJob, place: Place): Rule {
   }
 }
 
+/** Par régime et par cuisine, ce qu'on garde EN PLUS des tables les plus proches : la fondue ou le végan est souvent un peu plus loin. */
+const PER_DIET = 40;
+const PER_CUISINE = 10;
+const RARE_KM = 15;
+/** Les autres raisons de garder un resto : tant qu'une seule a de la place, il reste. */
+const alsoFor = (job: CatalogJob, place: Place): (readonly [family: string, most: number])[] =>
+  job === 'eat' ? [...(place.diets ?? []).map((diet) => [diet, PER_DIET] as const), ...(place.cuisines ?? []).map((cuisine) => [cuisine, PER_CUISINE] as const)] : [];
+
 /** Restos et commerces : tout près d'abord, plus loin seulement s'il en manque. Le reste se lit en une fois. */
 export const siteRounds = (job: CatalogJob): readonly number[] => (layerOf(job) === 'table' ? [3, 8, 15] : [30]);
 const TABLES_ENOUGH = 40;
-export function siteEnough(job: CatalogJob, places: readonly Place[]): boolean {
-  return job === 'daily' ? lackingDailyGroups(places).length === 0 : places.length >= TABLES_ENOUGH;
+/** Assez de tables À MOINS de `km` (les cuisines rares gardées plus loin ne comptent pas), ou de commerces de chaque sorte. */
+export function siteEnough(job: CatalogJob, places: readonly Place[], point: GeoPoint, km: number): boolean {
+  return job === 'daily' ? lackingDailyGroups(places).length === 0 : places.filter((place) => haversineMeters(point, place) <= km * 1000).length >= TABLES_ENOUGH;
 }
 
 /** Ce que ces cases ont pour cette demande, du plus proche au plus loin. `snow` : avec les loueurs et les écoles de ski. */
 export function sitePlaces(tiles: readonly SiteTile[], job: CatalogJob, point: GeoPoint, km: number, snow = false): Place[] {
-  const near: { place: Place; meters: number; rule: Rule }[] = [];
+  const near: { place: Place; meters: number; rule: Rule; inside: boolean }[] = [];
   const ids = new Set<string>();
   for (const place of tiles.flatMap((tile) => tile[job] ?? [])) {
     if (ids.has(place.id) || (!snow && place.kind !== 'iceRink' && SNOW_KINDS.includes(place.kind))) continue;
     ids.add(place.id);
     const rule = ruleFor(job, place);
     const meters = haversineMeters(point, place);
-    if (meters <= Math.min(km, rule[1]) * 1000) near.push({ place, meters, rule });
+    const inside = meters <= Math.min(km, rule[1]) * 1000;
+    // Déjà dans les cases lues : une cuisine ou un régime rare compte même au-delà du cercle des tables.
+    if (inside || (meters <= RARE_KM * 1000 && alsoFor(job, place).length > 0)) near.push({ place, meters, rule, inside });
   }
   const kept = new Map<string, number>();
   return near
     // Un grand stade passe avant les petits terrains du quartier : à Paris, il y en a bien plus que la limite.
     .sort((a, b) => (job === 'sport' ? (b.place.capacity ?? 0) - (a.place.capacity ?? 0) : 0) || a.meters - b.meters)
-    .filter(({ rule: [family, , most] }) => {
-      const count = (kept.get(family) ?? 0) + 1;
-      kept.set(family, count);
-      return count <= most;
+    .filter(({ place, rule: [family, , most], inside }) => {
+      const wanted = [...(inside ? [[family, most] as const] : []), ...alsoFor(job, place)];
+      const keep = wanted.some(([key, room]) => (kept.get(key) ?? 0) < room);
+      if (keep) for (const [key] of wanted) kept.set(key, (kept.get(key) ?? 0) + 1);
+      return keep;
     })
     .map(({ place }) => place);
 }

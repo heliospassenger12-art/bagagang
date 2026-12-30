@@ -6,18 +6,22 @@ import { Icon, Text, useTheme } from '@/ui';
 
 export interface EscaleStarsProps {
   place: Pick<Place, 'escaleStars' | 'source' | 'wikidata'>;
-  /** Affiche aussi le libellé « Coup de cœur Escale ». */
+  /** Affiche aussi le libellé « Coup de cœur BagaGang ». */
   long?: boolean;
   /** Posé sur une photo : la couleur des textes sur photo, lisible dans les deux thèmes. */
   onMedia?: boolean;
 }
 
+/** Renommée relevée sur Wikidata : deux mots, JAMAIS des étoiles (tout le monde les lit « bien noté ») ; peu connu : rien. */
+export const fameOf = ({ wikidata, escaleStars }: EscaleStarsProps['place']): 'very' | 'known' | null =>
+  !wikidata || !escaleStars || escaleStars < 3 ? null : escaleStars > 3 ? 'very' : 'known';
+
 /**
- * Note « Coup de cœur Escale » (1 à 5 étoiles, sélection de la rédaction). Un lieu d'OpenStreetMap
- * n'a pas de note : on l'écrit clairement plutôt que d'afficher des étoiles vides.
+ * Ce qu'on peut dire d'un lieu : « Coup de cœur BagaGang » (1 à 5 étoiles, sélection de la rédaction), ou « Très connu » (renommée). Un lieu
+ * d'OpenStreetMap n'a pas de note : on l'écrit clairement plutôt que d'afficher des étoiles vides.
  */
 export function EscaleStars({ place, long = false, onMedia = false }: EscaleStarsProps) {
-  const { colors, spacing } = useTheme();
+  const { colors, radius, spacing } = useTheme();
   if (!place.escaleStars) {
     return (
       <Text variant="caption" tone="tertiary" style={onMedia ? { color: colors.onMedia } : undefined} testID="place-no-rating">
@@ -25,13 +29,19 @@ export function EscaleStars({ place, long = false, onMedia = false }: EscaleStar
       </Text>
     );
   }
+  if (place.wikidata) {
+    const fame = fameOf(place);
+    return fame ? (
+      <View style={[styles.pill, { backgroundColor: onMedia ? colors.inverseSurface : colors.surfaceAlt, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]} testID={`place-fame-${fame}`}>
+        <Text variant="caption" weight="semibold" tone="secondary" style={onMedia ? { color: colors.onInverseSurface } : undefined} numberOfLines={1}>
+          {t(`discover.fame.${fame}`)}
+        </Text>
+      </View>
+    ) : null;
+  }
   const count = place.escaleStars;
   return (
-    <View
-      style={[styles.row, { gap: spacing.xs }]}
-      accessible
-      accessibilityRole="text"
-      accessibilityLabel={t(place.wikidata ? 'discover.stars.fameA11y' : 'discover.stars.a11y', { count })}>
+    <View style={[styles.row, { gap: spacing.xs }]} accessible accessibilityRole="text" accessibilityLabel={t('discover.stars.a11y', { count })}>
       <View style={styles.row}>
         {[1, 2, 3, 4, 5].map((index) => (
           <Icon key={index} name={index <= count ? 'star' : 'star-outline'} size={13} tone="warning" color={onMedia ? colors.onMedia : undefined} />
@@ -39,13 +49,23 @@ export function EscaleStars({ place, long = false, onMedia = false }: EscaleStar
       </View>
       {long ? (
         <Text variant="caption" tone="secondary" weight="medium">
-          {t(place.wikidata ? 'discover.stars.fame' : 'discover.stars.label')}
+          {t('discover.stars.label')}
         </Text>
       ) : null}
     </View>
   );
 }
 
+/** Ce que veulent dire les mots et les étoiles de cette liste ; `null` si elle n'en montre pas. */
+export function starsLegend(places: readonly EscaleStarsProps['place'][]): string | null {
+  const lines = [
+    places.some((place) => place.escaleStars && !place.wikidata) ? t('discover.stars.explain') : null,
+    places.some((place) => fameOf(place) !== null) ? t('discover.fame.explain') : null,
+  ].filter(Boolean);
+  return lines.length > 0 ? lines.join(' ') : null;
+}
+
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
+  pill: { alignSelf: 'flex-start', paddingVertical: 1 },
 });

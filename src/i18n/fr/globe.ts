@@ -54,5 +54,4 @@ export const globe = {
   like: 'Ça me tente',
   liked: 'Dans mes idées',
   close: 'Fermer la fiche',
-  famous: 'Lieu célèbre',
 } as const;

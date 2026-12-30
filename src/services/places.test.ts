@@ -14,6 +14,7 @@ import {
   openAppSettings,
   openMapLink,
   reverseGeocode,
+  searchOnMap,
 } from './places';
 
 jest.mock('expo-location', () => ({
@@ -312,6 +313,14 @@ describe('ouverture de Plans / Google Maps', () => {
     await expect(openMapLink('javascript:alert(1)')).resolves.toBe(false);
     await expect(openMapLink('comgooglemaps://?q=41,12')).resolves.toBe(false);
     expect(openURL).not.toHaveBeenCalled();
+  });
+
+  it('cherche ce que BagaGang n’a pas : seuls les mots et le nom de la ville partent', async () => {
+    await expect(searchOnMap('médecin', 'Annecy')).resolves.toBe(true);
+    expect(openURL).toHaveBeenLastCalledWith('https://maps.apple.com/?q=m%C3%A9decin%20Annecy');
+    setPlatform('web');
+    await searchOnMap('médecin', 'Annecy');
+    expect(openURL).toHaveBeenLastCalledWith('https://www.google.com/maps/search/?api=1&query=m%C3%A9decin%20Annecy');
   });
 
   it('ouvre les réglages du téléphone, sauf dans un navigateur', async () => {

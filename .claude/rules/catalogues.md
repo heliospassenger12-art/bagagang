@@ -86,8 +86,8 @@ paths:
   par pays, et pour la France les 200 plus grandes et 52 villes de vacances : `docs/villes/france.json`) ; « Illustration », jamais une photo. Couverture d'un voyage : `TripCoverImage` (l'image de l'app dessous, donc jamais de trou sans réseau).
 
 - **Destinations générées** (`docs/destinations/`, `src/data/catalog/generated.ts` GÉNÉRÉ par `gen.py`, liste dans
-  `top100.json`, lots de 10) : lieux connus lus sur Wikidata et Wikipédia. Étoiles = notoriété (nombre de langues de
-  Wikipédia), libellé « Lieu célèbre » ; texte = début de l'article Wikipédia fr, crédité sur la fiche (CC BY-SA 4.0) ;
+  `top100.json`, lots de 10) : lieux connus lus sur Wikidata et Wikipédia. `escaleStars` = notoriété (nombre de langues de
+  Wikipédia), montrée « Très connu » / « Connu », jamais en étoiles ; texte = début de l'article Wikipédia fr, crédité sur la fiche (CC BY-SA 4.0) ;
   photo = fichier Commons de la fiche Wikidata, lue en ligne avec son crédit. JAMAIS de prix, d'horaires, d'adresse
   ni de durée pour ces lieux (les sources ne les donnent pas) ; pas de restaurants. Les lieux écrits à la main passent
   d'abord, sans doublon. Un faux lieu se retire dans `REJECTED_NAMES` de `gen.py`, jamais dans le fichier généré.
@@ -136,6 +136,8 @@ paths:
   `table/` (restos, commerces). GÉNÉRÉ par `node scripts/stay/france.mjs`, contrôlé par `verifier.mjs france`. Après le fichier de la destination,
   l'app lit ces cases (`src/domain/siteCatalog.ts` : jusqu'où aller et combien garder, `src/services/siteCatalog.ts`) ; une case manque = rien,
   jamais une moitié. « Que faire à… » (`/ideas/city`) s'en sert aussi (`siteAround`). Changer une étiquette dans `places.ts` = refaire le relevé.
+  Cuisine et régimes (30/12, `foodTags.ts` : des signes dans la colonne des goûts, après eux) : ajoutés aux restos déjà rangés de `france/` et `stay/` par
+  `node scripts/stay/regimes.mjs`. `public/monde/` ne les a PAS encore : ils viendront à la prochaine lecture de la planète (+1 Mo environ).
 - **Le reste du monde d'avance** (28/12) : `public/monde/`, même format, cases de 4 degrés ; lu dès que le point est hors de France. Tiré du fichier
   officiel de la planète OpenStreetMap (`docs/villes/monde/`), GÉNÉRÉ par `node scripts/stay/monde.mjs`, contrôlé par `verifier.mjs monde`. Dans un
   quartier très dense, on garde les lieux les mieux décrits (`DENSE`) ; loin de toute ville, seuls ceux qui ont une fiche Wikidata. `public/` doit

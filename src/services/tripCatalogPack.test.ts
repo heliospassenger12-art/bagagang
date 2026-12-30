@@ -74,3 +74,18 @@ it('une commune sans fichier à elle : les cases de la France, sans OpenStreetMa
   expect(catalogProgress(state(), [target])).toEqual({ total: 7, done: 7 });
   expect(state().areas['43.770,2.150'].parts.fun?.rows).toHaveLength(1);
 });
+
+it('des restos gardés avant l’arrivée des cuisines et des régimes : relus sur le site, sans OpenStreetMap, une seule fois', async () => {
+  answer(FILE);
+  await run();
+  // Comme sur un téléphone d'avant : les restos ont la date du relevé.
+  const area = state().areas['45.899,6.129'];
+  useTripCatalogStore.setState({ catalog: { ...state(), areas: { '45.899,6.129': { ...area, parts: { ...area.parts, eat: { ...area.parts.eat!, at: '2026-12-28T08:00:00.000Z' } } } } } });
+  answer({ ...FILE, parts: { ...FILE.parts, eat: [['n9', 'Essai', 'restaurant', 45.9, 6.13, 'fY+']] } });
+  await run();
+  expect(osm).not.toHaveBeenCalled();
+  expect(state().areas['45.899,6.129'].parts.eat).toMatchObject({ at: '2027-01-05T10:00:00.000Z', rows: [['n9', 'Essai', 'restaurant', 45.9, 6.13, 'fY+']] });
+  const before = read.mock.calls.length;
+  await run();
+  expect(read).toHaveBeenCalledTimes(before);
+});

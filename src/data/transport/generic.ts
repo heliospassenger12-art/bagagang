@@ -61,8 +61,8 @@ function networkOptions(key: string, network: CityTransitNetwork, index: number)
   return options;
 }
 
-/** Options valables (presque) partout, pour la ville `name` saisie dans la destination. */
-export function genericTransportCity(name: string, transitList: readonly CityTransit[] = CITY_TRANSIT): TransportCity {
+/** Options valables (presque) partout, pour la ville `name` saisie dans la destination. `inFrance` : ses trains sont ceux de la SNCF. */
+export function genericTransportCity(name: string, transitList: readonly CityTransit[] = CITY_TRANSIT, inFrance = false): TransportCity {
   const key = `generic-${normalizeTransportText(name).replace(/ /g, '-') || 'ville'}`;
   const opt = optionFactory(key);
   const shared = sharedOptions(key);
@@ -124,11 +124,17 @@ export function genericTransportCity(name: string, transitList: readonly CityTra
         pros: ['Sans agence'],
         url: webSearchUrl(`autopartage voiture ${name}`),
       }),
-      opt('trains', 'train', 'Trains régionaux et grandes lignes', {
-        summary: `Pour une excursion autour de ${name} : trouvez la compagnie ferroviaire du pays.`,
-        pros: ['Centre à centre'],
-        url: webSearchUrl(`train depuis ${name} horaires billets`),
-      }),
+      inFrance
+        ? opt('trains', 'train', 'Trains SNCF (TGV, Intercités, TER)', {
+            summary: 'Pour venir ou pour une excursion : horaires et billets sur SNCF Connect.',
+            pros: ['Centre à centre'],
+            url: 'https://www.sncf-connect.com/',
+          })
+        : opt('trains', 'train', 'Trains régionaux et grandes lignes', {
+            summary: `Pour une excursion autour de ${name} : trouvez la compagnie ferroviaire du pays.`,
+            pros: ['Centre à centre'],
+            url: webSearchUrl(`train depuis ${name} horaires billets`),
+          }),
       shared.blablacar(),
       shared.flixbus(),
     ],

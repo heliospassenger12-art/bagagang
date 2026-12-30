@@ -1,8 +1,8 @@
-import { monthName } from '@/domain/dates';
-import { readableOsmHours, type HoursWords } from '@/domain/osmHours';
+import { formatDayLong, monthName } from '@/domain/dates';
+import { closedOn, readableOsmHours, type HoursWords } from '@/domain/osmHours';
 import type { Place } from '@/domain/places';
 import type { SpectatorSport } from '@/domain/sports';
-import type { ID } from '@/domain/types';
+import type { ID, ISODate } from '@/domain/types';
 import { kindLabel } from '@/features/discover/discoverDisplay';
 import { stayMonthLabel } from '@/features/discover/seasonalDisplay';
 import { t, tn, type TKey } from '@/i18n';
@@ -47,6 +47,11 @@ function hoursWords(): HoursWords {
 export function hoursLabel(place: Pick<Place, 'id' | 'hours'>): string | null {
   if (!place.hours) return null;
   return place.id.startsWith('osm:') ? readableOsmHours(place.hours, hoursWords()) : place.hours;
+}
+
+/** « Fermé le lundi » : seulement quand ses horaires d'OpenStreetMap le disent sans ambiguïté ; sinon `null`. */
+export function closedLabel(place: Pick<Place, 'id' | 'hours'>, day: ISODate | null): string | null {
+  return day && place.id.startsWith('osm:') && closedOn(place.hours, day) ? t('discover.place.closedOn', { day: formatDayLong(day).split(' ')[0] ?? '' }) : null;
 }
 
 /** Nom à afficher : celui du lieu, sinon son genre (« Boulangerie ») quand OpenStreetMap ne le nomme pas. */

@@ -748,6 +748,23 @@ export function googleMapsPlaceUrl(point: GeoPoint): string {
   return `https://www.google.com/maps/search/?api=1&query=${urlPoint(point)}`;
 }
 
+/** Des mots à chercher dans une VILLE, jamais autour d'un point personnel ; son nom n'est pas répété s'il est déjà tapé. */
+function searchIn(words: string, city: string): string {
+  const what = words.trim().replace(/\s+/g, ' ');
+  const where = city.trim();
+  return encodeURIComponent(where && !what.toLowerCase().includes(where.toLowerCase()) ? `${what} ${where}` : what);
+}
+
+/** Plans d'Apple : « médecin Annecy ». */
+export function appleMapsSearchUrl(words: string, city: string): string {
+  return `https://maps.apple.com/?q=${searchIn(words, city)}`;
+}
+
+/** Google Maps : « médecin Annecy ». */
+export function googleMapsSearchUrl(words: string, city: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${searchIn(words, city)}`;
+}
+
 /** Google Maps accepte un départ, une arrivée et 9 étapes intermédiaires dans un lien. */
 export const MAX_ROUTE_POINTS = 11;
 

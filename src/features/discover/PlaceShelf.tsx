@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { FlatList, Image, StyleSheet, View } from 'react-native';
 
-import { formatDistance } from '@/domain/itinerary';
 import { thumbUrl } from '@/domain/placePhotos';
 import type { Place, RankedPlace } from '@/domain/places';
 import { t } from '@/i18n';
 import { Icon, PressableScale, RemoteImage, Text, elevation, useTheme } from '@/ui';
 
-import { KIND_ICONS, kindLabel } from './discoverDisplay';
+import { awayLabel, KIND_ICONS, kindLabel } from './discoverDisplay';
 import { kindDrawing } from './kindArt';
 import { usePlacePhoto } from './usePlacePhoto';
 
@@ -69,7 +68,7 @@ function ShelfCard({ entry, onPress, testID }: { entry: RankedPlace; onPress: ()
   const { colors, radius, spacing } = theme;
   const { place, distanceMeters } = entry;
   const kind = kindLabel(place.kind, place.topKind, place.name);
-  const facts = [kind, distanceMeters !== null ? formatDistance(distanceMeters) : null].filter(Boolean).join(' · ');
+  const facts = [kind, distanceMeters !== null ? awayLabel(distanceMeters, 'center') : null].filter(Boolean).join(' · ');
   return (
     <PressableScale
       onPress={onPress}

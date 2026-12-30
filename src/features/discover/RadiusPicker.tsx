@@ -1,25 +1,22 @@
 import { RADIUS_CHOICES_KM } from '@/domain/places';
 import { t } from '@/i18n';
-import { SegmentedControl, type SegmentedOption } from '@/ui';
+import { SegmentedControl } from '@/ui';
 
 export interface RadiusPickerProps {
   value: number;
   onChange: (km: number) => void;
+  /** Rayons proposés, du plus petit au plus grand ; par défaut 1, 3, 5 ou 10 km. */
+  choices?: readonly number[];
   testID?: string;
 }
 
-const OPTIONS: SegmentedOption<string>[] = RADIUS_CHOICES_KM.map((km) => ({
-  value: String(km),
-  label: t('discover.screen.radiusValue', { km }),
-}));
-
-/** Choix du rayon : 1, 3, 5 ou 10 km. */
-export function RadiusPicker({ value, onChange, testID }: RadiusPickerProps) {
+/** Choix du rayon. */
+export function RadiusPicker({ value, onChange, choices = RADIUS_CHOICES_KM, testID }: RadiusPickerProps) {
   // Un rayon hors liste (ancienne valeur) s'affiche sur le choix le plus proche.
-  const closest = RADIUS_CHOICES_KM.reduce((best, km) => (Math.abs(km - value) < Math.abs(best - value) ? km : best));
+  const closest = choices.reduce((best, km) => (Math.abs(km - value) < Math.abs(best - value) ? km : best));
   return (
     <SegmentedControl
-      options={OPTIONS}
+      options={choices.map((km) => ({ value: String(km), label: t('discover.screen.radiusValue', { km }) }))}
       value={String(closest)}
       onChange={(next) => onChange(Number(next))}
       accessibilityLabel={t('discover.screen.radius')}

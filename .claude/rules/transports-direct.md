@@ -22,7 +22,8 @@ paths:
 - **« Sur place »** (`DailyScreen`, `/trip/<id>/discover/daily`) : supermarchés et épiceries, boulangeries, pharmacies
   dans un rayon de 15 km (`DAILY_RADIUS_KM`, cercles de 2, 5 puis 15 km tant qu'une famille a moins de trois
   adresses), du plus proche au plus loin, depuis le logement placé sinon le centre (c'est écrit). Horaires
-  d'OpenStreetMap traduits mot pour mot (`src/domain/osmHours.ts`), téléphone et site seulement s'ils y sont
+  d'OpenStreetMap traduits mot pour mot (`src/domain/osmHours.ts` ; une seule interprétation permise, les jours ENTIERS de fermeture d'une écriture toute simple,
+  `closedWeekdays` : au moindre doute, rien), téléphone et site seulement s'ils y sont
   écrits. « Pharmacie de garde » = recherche web neutre (l'app ne connaît pas les gardes). Ce n'est PAS une
   notification : une alerte à l'approche demanderait la position en arrière-plan (hors Expo Go).
 

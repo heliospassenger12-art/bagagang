@@ -136,7 +136,8 @@ l'iPhone).
   environ, et les jours du trajet) et, pour une voiture ou un car en France, la route à l'**IGN** (les deux villes,
   arrondies à 1 km environ). Quand vous écrivez une ville que l'app ne connaît pas, le mot tapé est envoyé à
   Open-Meteo. Ces services voient l'adresse IP de l'appareil ; jamais qui voyage, ni avec qui.
-- **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire.
+- **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire, ou quand vous cherchez sur la carte ce que BagaGang n'a pas (un
+  médecin, un distributeur…). Partent alors vos mots et le nom de la ville, jamais votre position ni votre logement.
 - **Anthropic (Claude)**, l'IA de « Affiner avec l'IA » : seulement si vous touchez ce bouton. Partent le nom de la
   destination, le mois du voyage et le titre des envies, jamais votre nom, votre numéro ou votre position. Les
   serveurs d'Anthropic peuvent se trouver hors de l'Union européenne (États-Unis) ; ce transfert est encadré par les
@@ -148,7 +149,8 @@ l'iPhone).
   propre politique de confidentialité.
 - **Open-Meteo** (météo) : quand vous ouvrez « Organiser ». Seuls le point de la destination (arrondi), son nom et les dates du voyage sont envoyés, jamais votre nom ni votre position.
 - **Liens « Réserver » et sites de transport** : ils ne s'ouvrent que si vous les touchez. Le lien ne contient que
-  le nom du lieu et la ville, jamais votre nom, votre numéro ou votre position. Sur un lien marqué « Partenaire »,
+  le nom du lieu et la ville, jamais votre nom, votre numéro ou votre position. « Chercher un billet » et « Chercher un logement »
+  ouvrent la page d'accueil du site choisi, sans rien de votre voyage. Sur un lien marqué « Partenaire »,
   le site de réservation sait que vous venez de BagaGang (pour verser une commission) ; ce que vous faites sur son
   site relève de sa propre politique de confidentialité.
 - **L'imprimeur de votre livre**, si vous en choisissez un : BagaGang fabrique le fichier sur votre appareil et ne l'envoie à personne.
@@ -172,4 +174,4 @@ partagé restent pour les autres participants (leurs comptes en dépendent), sou
 Accès, rectification, effacement, portabilité, opposition : écrivez à contact@bagagang.com. Réponse sous un
 mois. Vous pouvez aussi saisir la CNIL (cnil.fr).
 
-Dernière mise à jour : 29 décembre 2026
+Dernière mise à jour : 30 décembre 2026

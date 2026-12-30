@@ -30,7 +30,7 @@ function part(job, point) {
   let places = [];
   for (const km of app.siteRounds(job)) {
     places = app.sitePlaces(app.siteTiles(index, app.layerOf(job), point, km).map((name) => tile(app.layerOf(job), name)), job, point, km);
-    if (app.siteEnough(job, places)) break;
+    if (app.siteEnough(job, places, point, km)) break;
   }
   return places;
 }

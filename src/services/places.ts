@@ -14,7 +14,7 @@
 import * as Location from 'expo-location';
 import { Linking, Platform } from 'react-native';
 
-import { toGeoPoint, type GeoPoint } from '@/domain/itinerary';
+import { appleMapsSearchUrl, googleMapsSearchUrl, toGeoPoint, type GeoPoint } from '@/domain/itinerary';
 
 /**
  * Faux dans un navigateur : pas de recherche d'adresse (aucun service n'est choisi, voir CLAUDE.md). Les
@@ -254,6 +254,11 @@ export async function openMapLink(url: string | null | undefined): Promise<boole
   } catch {
     return false;
   }
+}
+
+/** Cherche ce que BagaGang n'a pas (« médecin ») dans l'appli de cartes : seuls ces mots et le nom de la VILLE partent. */
+export function searchOnMap(words: string, city: string): Promise<boolean> {
+  return openMapLink(Platform.OS === 'ios' ? appleMapsSearchUrl(words, city) : googleMapsSearchUrl(words, city));
 }
 
 /** Ouvre les Réglages du téléphone à la page de l'app (pour rétablir l'autorisation de position). */

@@ -5,6 +5,8 @@ paths:
   - "src/domain/families.ts"
   - "src/domain/swipe.ts"
   - "src/domain/places.ts"
+  - "src/domain/explorerSearch.ts"
+  - "src/domain/foodTags.ts"
   - "src/domain/theme*.ts"
   - "src/domain/companions.ts"
   - "src/domain/seasonalEvents.ts"
@@ -30,6 +32,21 @@ paths:
   allume l'épingle et y amène la ville, toucher l'épingle amène sa carte) et le CŒUR (`/wishes`, avec l'accord du gang). `useExplorer` donne les lieux aux trois.
   « Se détendre » : salles de sport et bibliothèques en dernier (`LAST`, `placesInFamily`), sauf pour qui les aime.
   Tout nouveau genre de lieu doit avoir sa famille (test). « Sur place » est dans le menu du voyage, les transports aussi.
+
+- **Trouver ce qu'on cherche** (30/12, essai à plusieurs) :
+  - La recherche comprend les mots des gens (`src/domain/explorerSearch.ts`, synonymes écrits à la main : « fondue », « luge », « quand il pleut », « avec les
+    enfants »). Elle ne dit que ce que la donnée écrit : une phrase au plus dit d'où vient la réponse (`note`), un mot laissé de côté se dit (`ignored`), les
+    presque-réponses sont à part (« Dans le même esprit »), et ce que BagaGang n'a pas (médecin, hôtel, distributeur : `outside`) se cherche dans Plans ou Google
+    Maps avec ces mots et le nom de la ville (`searchOnMap`). Un nouveau genre de lieu y reçoit ses mots.
+  - Cuisine et régimes (`src/domain/foodTags.ts`) : seulement `cuisine` et `diet:*` d'OpenStreetMap, « à vérifier sur place ». « Régime » (`DietSheet`) est dans « Bien
+    manger » ; le choix reste EN MÉMOIRE (`phoneMemory.ts`) : il peut parler de santé ou de religion, donc ni enregistré, ni montré au gang.
+  - « Ma position » (`useAroundMe`, premier choix de « Autour de » après la ville) : demandée au toucher seulement, en mémoire, jamais envoyée ; aucune recherche
+    OpenStreetMap autour d'elle.
+  - Tenir ce qu'on annonce : le rayon choisi trie vraiment (`useExplorer`) et ne vaut que pour l'écran ; « Ça vous tente ? » reste à 15 km, le reste derrière « Voir
+    aussi plus loin ». Une distance dit d'où elle part (`awayLabel` : « 300 m du centre », « tout près »), une durée se lit « 30 min sur place ».
+  - La renommée est une pastille « Très connu » / « Connu » (`fameOf`), JAMAIS des étoiles : on les lisait « bien noté ». Les étoiles sont celles de la rédaction.
+    « Incontournable » est pris (l'envie forte d'une personne).
+  - « Fermé le lundi » (`closedOn`, `osmHours.ts`) : seulement quand les horaires d'OpenStreetMap le disent sans aucun doute ; jamais « ouvert ».
 
 - **« Que faire à Annecy ? »** (28/12, `WhatToDo`) : juste sous la couverture du voyage, avant « Préparer le voyage », des raccourcis vers les
   familles d'Explorer qui ont vraiment des lieux ici (`familyPath`, mêmes noms et icônes). Les activités doivent se voir SANS descendre ni chercher.

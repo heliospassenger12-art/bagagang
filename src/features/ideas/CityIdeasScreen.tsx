@@ -11,11 +11,10 @@ import { SIGHT_KM, sightsNear, tilesAround } from '@/domain/sights';
 import { regionBeside } from '@/domain/towns';
 import { isCompanionOnly } from '@/domain/companions';
 import { PlaceShelf } from '@/features/discover/PlaceShelf';
-import { KIND_ICONS, shelfLabel } from '@/features/discover/discoverDisplay';
+import { awayLabel, KIND_ICONS, shelfLabel } from '@/features/discover/discoverDisplay';
 import { kindDrawing } from '@/features/discover/kindArt';
 import { withStayPlaces } from '@/features/discover/useShelves';
 import { usePlacePhoto } from '@/features/discover/usePlacePhoto';
-import { formatDistance } from '@/domain/itinerary';
 import { thumbUrl } from '@/domain/placePhotos';
 import { t } from '@/i18n';
 import { knownPlacePhoto } from '@/services/placePhotos';
@@ -157,7 +156,7 @@ function PlaceRow({ entry: { place, distanceMeters }, onPress }: { entry: Ranked
   return (
     <PhotoRow
       title={place.name}
-      subtitle={[placeKind(place), distanceMeters === null ? null : formatDistance(distanceMeters)].filter(Boolean).join(' · ')}
+      subtitle={[placeKind(place), distanceMeters === null ? null : awayLabel(distanceMeters, 'center')].filter(Boolean).join(' · ')}
       note={place.odd || undefined}
       source={photo ? { uri: thumbUrl(photo, 250) } : (drawing?.mini ?? null)}
       drawn={!!drawing}

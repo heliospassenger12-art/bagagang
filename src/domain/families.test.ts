@@ -1,4 +1,4 @@
-import { familiesOf, inFamily, FAMILIES, isExploreKey, kindsIn, placesInFamily, searchRanked, snowyFor } from './families';
+import { familiesOf, inFamily, FAMILIES, isExploreKey, kindsIn, placesInFamily, snowyFor } from './families';
 import { isCompanionOnly } from './companions';
 import { DAILY_KINDS, rankPlaces, type Place, type PlaceKind } from './places';
 
@@ -35,15 +35,6 @@ describe('familles d’Explorer', () => {
     expect(snowyFor('city', false, '2026-12-30', ranked([place('Patinoire', 'iceRink')]))).toBe('none');
     expect(snowyFor('city', true, '2027-07-14', [])).toBe('first');
     expect(snowyFor('ski', false, '2027-02-01', [])).toBe('first');
-  });
-
-  it('cherche dans le nom et le genre, sans accent, le début du nom devant', () => {
-    const list = ranked([place('Café du Château', 'cafe'), place('Château d’Annecy', 'monument'), place('Palais de l’Isle', 'monument')]);
-    const words = (one: Place) => (one.kind === 'monument' ? 'Monument' : 'Café');
-    expect(searchRanked(list, 'chateau', words).map((entry) => entry.place.name)).toEqual(['Château d’Annecy', 'Café du Château']);
-    expect(searchRanked(list, 'monument', words)).toHaveLength(2);
-    expect(searchRanked(list, 'atea', words)).toEqual([]);
-    expect(searchRanked(list, '  ', words)).toEqual([]);
   });
 
   it('trie une famille par genre, seulement s’il y en a plusieurs', () => {

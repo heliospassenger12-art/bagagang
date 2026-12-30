@@ -87,7 +87,7 @@ export async function sitePart(job: CatalogJob, point: GeoPoint, snow = false): 
     const read = await Promise.all(siteTiles(index, layerOf(job), point, km).map((name) => tile(region, layerOf(job), name)));
     if (read.some((one) => one === null)) return null;
     places = sitePlaces(read as SiteTile[], job, point, km, snow);
-    if (siteEnough(job, places)) break;
+    if (siteEnough(job, places, point, km)) break;
   }
   return { places, at: index.at };
 }
