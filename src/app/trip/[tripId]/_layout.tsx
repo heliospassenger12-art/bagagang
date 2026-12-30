@@ -2,20 +2,14 @@ import { Stack } from 'expo-router/stack';
 
 import { TripIdProvider, useTripContext } from '@/data/hooks';
 import { parseISODate } from '@/domain/dates';
+import { TripTowns } from '@/features/roadtrip';
 import { PrepReturnFab } from '@/features/trip';
-import { useTripTowns } from '@/services/towns';
 import { useDateScope, useTheme } from '@/ui';
 
 /** Les calendriers de ce voyage repartent de la dernière date choisie, sinon de son premier jour. */
 function TripDateScope() {
   const ctx = useTripContext();
   useDateScope(ctx?.tripId ?? null, ctx ? parseISODate(ctx.trip.startDate) : null);
-  return null;
-}
-
-/** Les villes du voyage se lisent dès qu'il s'ouvre : leur point et leur pays servent partout. */
-function TripTowns() {
-  useTripTowns(useTripContext()?.trip.destination ?? '');
   return null;
 }
 
