@@ -62,6 +62,54 @@ export function splitByAmounts(
   return { shares, differenceMinor: amountMinor - sum };
 }
 
+/** Une case du partage « en montants » : `null` = rien de saisi (0 est une vraie réponse). */
+export interface AmountEntry {
+  userId: ID;
+  amountMinor: number | null;
+}
+
+export interface CompletedAmounts {
+  /** Montant de chacun, cases calculées comprises ; une case encore vide vaut 0. */
+  amounts: Record<ID, number>;
+  /** Personnes dont le montant vient du calcul, pas de la saisie. */
+  filledIds: ID[];
+  /** Ce qu'il reste à répartir (positif) ou ce qui dépasse (négatif). */
+  remainingMinor: number;
+}
+
+/**
+ * Partage « en montants » : la DERNIÈRE case vide reçoit toute seule ce qui reste, personne n'a de
+ * soustraction à faire. Avec `spread`, toutes les cases vides se partagent le reste à parts égales.
+ * Des montants qui dépassent déjà le total ne sont jamais compensés : l'écart est rendu tel quel.
+ */
+export function completeAmounts(
+  amountMinor: number,
+  entries: readonly AmountEntry[],
+  spread = false,
+): CompletedAmounts {
+  const amounts: Record<ID, number> = {};
+  entries.forEach((entry) => {
+    amounts[entry.userId] = entry.amountMinor ?? 0;
+  });
+  const remainingMinor = amountMinor - entries.reduce((sum, entry) => sum + (entry.amountMinor ?? 0), 0);
+  const empty = entries.filter((entry) => entry.amountMinor === null).map((entry) => entry.userId);
+  if (amountMinor <= 0 || remainingMinor < 0 || empty.length === 0 || (empty.length > 1 && !spread)) {
+    return { amounts, filledIds: [], remainingMinor };
+  }
+  splitEqually(remainingMinor, empty).forEach((share) => {
+    amounts[share.userId] = share.amountMinor;
+  });
+  return { amounts, filledIds: empty, remainingMinor: 0 };
+}
+
+/** Plus aucune case vide : ce qui reste s'ajoute à parts égales aux montants (la bouteille partagée). */
+export function addRemainder(amountMinor: number, amounts: Readonly<Record<ID, number>>): Record<ID, number> {
+  const ids = Object.keys(amounts);
+  const rest = amountMinor - ids.reduce((sum, id) => sum + amounts[id], 0);
+  if (rest <= 0) return { ...amounts };
+  return Object.fromEntries(splitEqually(rest, ids).map((share) => [share.userId, amounts[share.userId] + share.amountMinor]));
+}
+
 export type SplitError = 'no-participants' | 'invalid-amount' | 'sum-mismatch' | 'invalid-weights';
 
 export interface SplitInput {

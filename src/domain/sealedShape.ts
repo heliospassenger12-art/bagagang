@@ -103,6 +103,29 @@ const SHAPES: Record<string, Record<string, Check>> = {
   },
 };
 
+/**
+ * Champs que la base ne connaît pas : ils ne voyagent QUE dans le contenu chiffré, sans aucun changement de
+ * la base. Jamais obligatoires : absents ou faux, ils sont laissés de côté et la ligne reste bonne (une app
+ * plus ancienne ne les écrit pas, et les ignore à la lecture). Jamais dans `NEUTRAL_VALUES` : ils partiraient
+ * comme des colonnes, que la base refuserait. Un voyage en ligne en clair s'en passe (`withoutSealedOnly`).
+ */
+const SEALED_ONLY: Record<string, Record<string, Check>> = {
+  // `guests` : prénoms des amis sans l'app que la dépense cite ; `edited_*` : qui l'a modifiée, et quand.
+  expenses: {
+    guests: (value) =>
+      list(200)(value) &&
+      (value as unknown[]).every((one) => object(one) && filled((one as Row).id) && filled((one as Row).name) && short(60)((one as Row).name)),
+    edited_by: filled,
+    edited_at: moment,
+  },
+};
+
+/** La même ligne, sans les champs que la base ne connaît pas (voyage envoyé en clair). */
+export function withoutSealedOnly(table: string, row: Row): Row {
+  const only = SEALED_ONLY[table];
+  return only ? Object.fromEntries(Object.entries(row).filter(([column]) => !Object.hasOwn(only, column))) : row;
+}
+
 /** Vérifications qui portent sur plusieurs colonnes à la fois. */
 const WHOLE_ROW: Record<string, (row: Row) => boolean> = {
   trips: (row) => (row.end_date as string) >= (row.start_date as string),
@@ -138,6 +161,9 @@ export function checkedSecret(table: string, secret: Row, neutral: Row): Row | n
     const value = Object.hasOwn(secret, column) ? secret[column] : neutral[column];
     if (!check(value)) return null;
     out[column] = value;
+  }
+  for (const [column, check] of Object.entries(SEALED_ONLY[table] ?? {})) {
+    if (Object.hasOwn(secret, column) && check(secret[column])) out[column] = secret[column];
   }
   return !WHOLE_ROW[table] || WHOLE_ROW[table](out) ? out : null;
 }

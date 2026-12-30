@@ -4,6 +4,7 @@
  */
 import { db } from '@/data/db';
 import { session } from '@/data/session';
+import { syncState } from '@/data/syncState';
 import { computeBalances, simplifyDebts } from '@/domain/balances';
 import { splitEqually } from '@/domain/splits';
 import { makeTrip } from '@/domain/testing';
@@ -51,6 +52,7 @@ beforeEach(() => {
   chat.setChatTransport(null);
   db.reset();
   session.reset();
+  syncState.reset();
   session.set({ deviceUserId: 'me', currentUserId: 'me', onboardingDone: true, simulateReplies: false });
   db.insert('users', user('me', false));
   db.insert('users', user('lea', true));
@@ -247,6 +249,106 @@ describe('dépenses', () => {
     await expectError(expenses.recordSettlement(TRIP, { from: 'lea', to: 'intrus', amountMinor: 100 }, 'me'), 'invalid');
     const [settlement] = db.list('expenses', (expense) => expense.kind === 'settlement');
     await expectError(expenses.updateExpense(settlement.id, dinner, 'me'), 'invalid');
+  });
+
+  it('remboursement partiel : ce qui reste dû est recalculé', async () => {
+    await expenses.createExpense(TRIP, dinner, 'me');
+    await expenses.recordSettlement(TRIP, { from: 'lea', to: 'me', amountMinor: 1000 }, 'lea');
+    const balances = () => computeBalances(db.list('expenses'), ['me', 'lea', 'malik'], 'EUR');
+    expect(balances()).toEqual({ me: 5000, lea: -2000, malik: -3000 });
+    await expenses.recordSettlement(TRIP, { from: 'lea', to: 'me', amountMinor: 2000 }, 'me');
+    expect(balances().lea).toBe(0);
+  });
+
+  it('une modification dit par qui et quand ; enregistrer sans rien changer ne dit rien', async () => {
+    const expense = await expenses.createExpense(TRIP, dinner, 'me');
+    expect(expense).not.toHaveProperty('editedBy');
+    const same = await expenses.updateExpense(expense.id, dinner, 'lea');
+    expect(same).toEqual(expense);
+
+    const before = Date.now();
+    const changed = await expenses.updateExpense(expense.id, { ...dinner, title: 'Pizzeria' }, 'lea');
+    expect(changed).toMatchObject({ title: 'Pizzeria', ownerId: 'me', editedBy: 'lea' });
+    expect(Date.parse(changed.editedAt ?? '')).toBeGreaterThanOrEqual(before);
+  });
+
+  it('partager une dépense perso n’est pas une modification : les autres la découvrent', async () => {
+    const mine = await expenses.createExpense(TRIP, { ...dinner, isPrivate: true }, 'me');
+    expect(await expenses.updateExpense(mine.id, dinner, 'me')).not.toHaveProperty('editedBy');
+  });
+});
+
+describe('dépenses avec un ami sans l’app', () => {
+  const paulId = async () => (await trips.setPlannedGuests(TRIP, ['Paul', 'Nina'], 'me')).plannedGuests?.[0]?.id as ID;
+  const members = ['me', 'lea', 'malik'];
+  const withPaul = (paul: ID, paidBy: ID) => ({
+    title: 'Dîner',
+    amountMinor: 8000,
+    currency: 'EUR',
+    paidBy,
+    splitMode: 'equal' as const,
+    shares: splitEqually(8000, [...members, paul]),
+    category: 'food' as const,
+    date: '2027-05-12',
+  });
+
+  it('il peut avoir payé et avoir une part ; son prénom est gardé avec la dépense', async () => {
+    const paul = await paulId();
+    const expense = await expenses.createExpense(TRIP, withPaul(paul, paul), 'lea');
+    expect(expense).toMatchObject({ paidBy: paul, ownerId: 'lea', guests: [{ id: paul, name: 'Paul' }] });
+    expect(computeBalances(db.list('expenses'), members, 'EUR')).toEqual({ me: -2000, lea: -2000, malik: -2000, [paul]: 6000 });
+    // Une dépense sans lui n'écrit rien de plus.
+    const plain = await expenses.createExpense(TRIP, { ...withPaul(paul, 'me'), shares: splitEqually(8000, members) }, 'me');
+    expect(plain).not.toHaveProperty('guests');
+  });
+
+  it('on peut noter qu’il a remboursé, ou qu’on l’a remboursé', async () => {
+    const paul = await paulId();
+    await expenses.createExpense(TRIP, withPaul(paul, 'me'), 'me');
+    const settlement = await expenses.recordSettlement(TRIP, { from: paul, to: 'me', amountMinor: 500 }, 'me');
+    expect(settlement).toMatchObject({ kind: 'settlement', paidBy: paul, ownerId: 'me', guests: [{ id: paul, name: 'Paul' }] });
+  });
+
+  it('une personne inconnue du voyage est toujours refusée', async () => {
+    const paul = await paulId();
+    await expectError(expenses.createExpense(TRIP, withPaul(paul, 'intrus'), 'me'), 'invalid');
+    await expectError(expenses.createExpense(TRIP, withPaul('inconnu', 'me'), 'me'), 'invalid');
+  });
+
+  it('voyage en ligne en clair : la base le refuserait, l’app ne l’accepte donc pas', async () => {
+    const paul = await paulId();
+    syncState.set({ onlineTripIds: [TRIP] });
+    expect(expenses.canCountGuests(TRIP)).toBe(false);
+    await expectError(expenses.createExpense(TRIP, withPaul(paul, 'me'), 'me'), 'invalid');
+    syncState.set({ sealedTripIds: [TRIP] });
+    expect(expenses.canCountGuests(TRIP)).toBe(true);
+    await expect(expenses.createExpense(TRIP, withPaul(paul, 'me'), 'me')).resolves.toMatchObject({ paidBy: 'me' });
+  });
+
+  it('cité dans les comptes, il ne quitte pas la liste des personnes prévues', async () => {
+    const paul = await paulId();
+    await expenses.createExpense(TRIP, withPaul(paul, 'me'), 'me');
+    await expectError(trips.setPlannedGuests(TRIP, ['Nina'], 'me'), 'invalid');
+    expect((await trips.setPlannedGuests(TRIP, ['Paul'], 'me')).plannedGuests).toEqual([{ id: paul, name: 'Paul' }]);
+  });
+
+  it('il a rejoint le voyage : ce qu’il a payé, ses parts et ses remboursements passent à son compte', async () => {
+    const paul = await paulId();
+    await expenses.createExpense(TRIP, withPaul(paul, paul), 'me');
+    await expenses.recordSettlement(TRIP, { from: 'lea', to: paul, amountMinor: 700 }, 'lea');
+    await expenses.createExpense(TRIP, { ...withPaul(paul, 'me'), title: 'Perso', isPrivate: true }, 'me');
+    const before = computeBalances(db.list('expenses'), members, 'EUR');
+    await expectError(Promise.resolve().then(() => expenses.giveGuestExpenses(TRIP, paul, 'intrus', 'me')), 'invalid');
+
+    db.update('trips', TRIP, { memberIds: [...members, 'intrus'] });
+    expect(expenses.giveGuestExpenses(TRIP, paul, 'intrus', 'me')).toBe(2);
+    const after = computeBalances(db.list('expenses'), [...members, 'intrus'], 'EUR');
+    expect(after).toEqual({ me: before.me, lea: before.lea, malik: before.malik, intrus: before[paul] });
+    // Sa place parmi les personnes prévues est rendue, et rien n'est marqué « modifié ».
+    expect(db.get('trips', TRIP)?.plannedGuests?.map((guest) => guest.name)).toEqual(['Nina']);
+    expect(db.list('expenses').every((row) => row.editedBy === undefined)).toBe(true);
+    // Le refaire ne change plus rien.
+    expect(expenses.giveGuestExpenses(TRIP, paul, 'intrus', 'me')).toBe(0);
   });
 });
 

@@ -149,7 +149,7 @@ const FILE_COLUMNS: Record<string, Record<string, boolean>> = {
 /** Champs libres (JSON) de chaque table et la remise en forme de chacun. */
 const JSON_COLUMNS: Record<string, Record<string, (value: unknown) => unknown>> = {
   trips: { plannedGuests: safeGuests },
-  expenses: { shares: safeShares },
+  expenses: { shares: safeShares, guests: safeGuests },
   messages: { reactions: safeReactions, attachment: safeAttachment, readBy: strings },
   planEvents: { reminders: safeReminders },
   tickets: { barcode: safeBarcode },

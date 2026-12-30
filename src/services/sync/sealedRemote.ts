@@ -26,6 +26,7 @@ import {
   withoutPrivateColumns,
   type RandomBytes,
 } from '@/domain/sealing';
+import { withoutSealedOnly } from '@/domain/sealedShape';
 import type { RemoteRow } from '@/domain/sync';
 import type { ID } from '@/domain/types';
 
@@ -175,7 +176,7 @@ export function sealedRemote(base: Remote, vault: Vault): Remote {
 
   function sealForTrip(table: string, row: RemoteRow): RemoteRow {
     const key = keyToSend(scopeOf(table, row));
-    if (!key) return row;
+    if (!key) return withoutSealedOnly(table, row);
     try {
       return sealRow(table, row, key, vault.random);
     } catch (error) {

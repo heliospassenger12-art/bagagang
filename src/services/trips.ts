@@ -203,12 +203,15 @@ export async function createTrip(input: TripInput, createdBy: ID): Promise<Trip>
 /**
  * « Personnes prévues » : prénoms de ceux qui viendront sans être encore dans l'app. Seul le créateur
  * du voyage les donne (`forbidden` sinon, comme sur le serveur). Les noms déjà là gardent leur place.
+ * Quelqu'un que les comptes citent ne se retire pas (`invalid`), comme un participant.
  */
 export async function setPlannedGuests(tripId: ID, names: readonly string[], actorId: ID): Promise<Trip> {
   const trip = db.get('trips', tripId);
   if (!trip) throw new ServiceError('not-found', `trips/${tripId}`);
   if (trip.createdBy !== actorId) throw new ServiceError('forbidden', 'only the trip creator sets planned guests');
-  const plannedGuests = normalizePlannedGuests(names, plannedGuestsOf(trip), newId);
+  const previous = plannedGuestsOf(trip);
+  const plannedGuests = normalizePlannedGuests(names, previous, newId);
+  requireRemovable(tripId, previous.map((guest) => guest.id).filter((id) => !plannedGuests.some((guest) => guest.id === id)));
   const updated = db.update('trips', tripId, { plannedGuests });
   if (!updated) throw new ServiceError('not-found', `trips/${tripId}`);
   return updated;

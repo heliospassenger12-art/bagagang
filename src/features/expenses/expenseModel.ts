@@ -4,8 +4,9 @@
  * Tout l'argent reste en entiers (centimes) : on ne fait que lire la saisie
  * avec `parseAmountInput` et déléguer les calculs à `src/domain`.
  */
+import { guessExpenseCategory } from '@/domain/expenseCategory';
 import { convertMinor, defaultRate, getCurrency, parseAmountInput } from '@/domain/money';
-import { buildShares, type SplitError } from '@/domain/splits';
+import { addRemainder, buildShares, completeAmounts, type AmountEntry, type SplitError } from '@/domain/splits';
 import type {
   CurrencyCode,
   Expense,
@@ -40,7 +41,8 @@ export interface ExpenseDraft {
   rateText: string;
   paidBy: ID;
   date: ISODate;
-  category: ExpenseCategory;
+  /** Catégorie choisie ; `null` : rien de choisi, elle est devinée d'après le titre. */
+  category: ExpenseCategory | null;
   isPrivate: boolean;
   splitMode: SplitMode;
   /** Participants cochés dans la répartition. */
@@ -49,6 +51,8 @@ export interface ExpenseDraft {
   weights: Record<ID, number>;
   /** Mode « Montants » : texte saisi par participant. */
   amountTexts: Record<ID, string>;
+  /** Mode « Montants » : les cases vides se partagent ce qui reste, à parts égales. */
+  spreadRest?: boolean;
   note: string;
 }
 
@@ -93,7 +97,7 @@ export function newDraft(params: {
     rateText: '1',
     paidBy: params.meId,
     date: params.today,
-    category: params.category ?? 'food',
+    category: params.category ?? null,
     isPrivate: !!params.isPrivate,
     splitMode: 'equal',
     included: [...params.memberIds],
@@ -144,6 +148,32 @@ export function currencyPatch(currency: CurrencyCode, baseCurrency: CurrencyCode
   return { currency, rateText: rateToInput(defaultRate(currency, baseCurrency)) };
 }
 
+/** Mode « Montants » : ce que chacun a saisi (`null` = case vide), et les saisies illisibles. */
+function amountEntries(draft: ExpenseDraft, participantIds: readonly ID[]): { entries: AmountEntry[]; invalidIds: ID[] } {
+  const invalidIds: ID[] = [];
+  const entries = participantIds.map((userId) => {
+    const text = draft.amountTexts[userId] ?? '';
+    const amountMinor = text.trim() === '' ? null : parseAmountInput(text, draft.currency);
+    if (amountMinor === null && text.trim() !== '') invalidIds.push(userId);
+    return { userId, amountMinor };
+  });
+  return { entries, invalidIds };
+}
+
+/**
+ * « Répartir le reste également » : entre les cases vides s'il y en a, sinon le reste s'ajoute à chacun
+ * (la bouteille commune, une fois les plats notés).
+ */
+export function spreadRemainder(draft: ExpenseDraft, memberIds: readonly ID[]): Partial<ExpenseDraft> {
+  const participantIds = memberIds.filter((id) => draft.included.includes(id));
+  const { entries } = amountEntries(draft, participantIds);
+  if (entries.some((entry) => entry.amountMinor === null)) return { spreadRest: true };
+  const typed = Object.fromEntries(entries.map((entry) => [entry.userId, entry.amountMinor ?? 0]));
+  const amounts = addRemainder(parseAmountInput(draft.amountText, draft.currency) ?? 0, typed);
+  const texts = Object.fromEntries(participantIds.map((id) => [id, minorToInput(amounts[id], draft.currency)]));
+  return { amountTexts: { ...draft.amountTexts, ...texts } };
+}
+
 export type DraftSplitError = SplitError | 'invalid-member-amount';
 
 /** Résultat de la validation en direct du brouillon. */
@@ -162,11 +192,15 @@ export interface DraftEvaluation {
   participantIds: ID[];
   /** Part calculée de chacun (vide tant que la répartition est impossible). */
   shareByUser: Record<ID, number>;
+  /** Mode « Montants » : ceux dont la case, laissée vide, a reçu ce qui restait (voir `shareByUser`). */
+  filledIds: ID[];
   splitError: DraftSplitError | null;
   /** Mode « Montants » : reste à répartir (négatif = trop réparti). `null` si incalculable. */
   remainingMinor: number | null;
   /** Mode « Montants » : participants dont la saisie est illisible. */
   invalidAmountIds: ID[];
+  /** Catégorie choisie, sinon devinée d'après le titre ; `null` : rien ne la dit (elle sera « Autre »). */
+  category: ExpenseCategory | null;
   /** Données prêtes pour le service, ou `null` s'il reste une erreur. */
   input: ExpenseInput | null;
 }
@@ -190,19 +224,18 @@ export function evaluateDraft(
   let shares: ExpenseShare[] = [];
   let splitError: DraftSplitError | null = null;
   let remainingMinor: number | null = null;
-  const invalidAmountIds: ID[] = [];
+  let filledIds: ID[] = [];
+  let invalidAmountIds: ID[] = [];
 
   if (!draft.isPrivate) {
     participantIds = memberIds.filter((id) => draft.included.includes(id));
-    const amounts: Record<ID, number> = {};
+    let amounts: Record<ID, number> = {};
     if (draft.splitMode === 'amounts') {
-      for (const id of participantIds) {
-        const text = draft.amountTexts[id] ?? '';
-        if (text.trim() === '') continue; // champ vide = 0
-        const value = parseAmountInput(text, draft.currency);
-        if (value === null) invalidAmountIds.push(id);
-        else amounts[id] = value;
-      }
+      const typed = amountEntries(draft, participantIds);
+      const completed = completeAmounts(amountMinor ?? 0, typed.entries, draft.spreadRest);
+      invalidAmountIds = typed.invalidIds;
+      // Une saisie illisible ou un total manquant : rien n'est calculé à partir de là.
+      if (invalidAmountIds.length === 0) ({ amounts, filledIds } = completed);
     }
     if (participantIds.length === 0) {
       splitError = 'no-participants';
@@ -231,6 +264,7 @@ export function evaluateDraft(
     shareByUser[share.userId] = share.amountMinor;
   });
 
+  const category = draft.category ?? guessExpenseCategory(draft.title);
   const valid = !titleMissing && amountMinor !== null && rate !== null && (draft.isPrivate || splitError === null);
   const input: ExpenseInput | null =
     valid && amountMinor !== null && rate !== null
@@ -242,7 +276,7 @@ export function evaluateDraft(
           paidBy: draft.paidBy,
           splitMode: draft.isPrivate ? 'equal' : draft.splitMode,
           shares,
-          category: draft.category,
+          category: category ?? 'other',
           date: draft.date,
           note: draft.note.trim(),
           isPrivate: draft.isPrivate,
@@ -258,9 +292,11 @@ export function evaluateDraft(
     baseMinor,
     participantIds,
     shareByUser,
+    filledIds,
     splitError,
     remainingMinor,
     invalidAmountIds,
+    category,
     input,
   };
 }

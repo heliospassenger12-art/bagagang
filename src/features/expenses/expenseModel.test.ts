@@ -13,6 +13,7 @@ import {
   parseRateInput,
   rateToInput,
   settlementReceiver,
+  spreadRemainder,
   type ExpenseDraft,
 } from './expenseModel';
 
@@ -102,16 +103,39 @@ describe('evaluateDraft', () => {
     expect(nobody.input).toBeNull();
   });
 
-  it('mode Montants : affiche le reste à répartir et bloque tant qu’il n’est pas nul', () => {
-    const partial = evaluateDraft(
-      draft({ splitMode: 'amounts', amountTexts: { a: '12', b: '15' } }),
-      'EUR',
-      MEMBERS,
-    );
-    expect(partial.splitError).toBe('sum-mismatch');
-    expect(partial.remainingMinor).toBe(300);
-    expect(partial.input).toBeNull();
+  it('mode Montants : la dernière case vide reçoit le reste toute seule', () => {
+    const result = evaluateDraft(draft({ splitMode: 'amounts', amountTexts: { a: '12', b: '15' } }), 'EUR', MEMBERS);
+    expect(result.filledIds).toEqual(['c']);
+    expect(result.shareByUser).toEqual({ a: 1200, b: 1500, c: 300 });
+    expect(result.remainingMinor).toBe(0);
+    expect(result.input?.shares.map((share) => share.amountMinor)).toEqual([1200, 1500, 300]);
 
+    const alone = evaluateDraft(draft({ splitMode: 'amounts', included: ['a'] }), 'EUR', MEMBERS);
+    expect(alone.input?.shares).toEqual([{ userId: 'a', amountMinor: 3000, weight: 1 }]);
+  });
+
+  it('mode Montants : plusieurs cases vides, le reste est annoncé et un bouton le partage', () => {
+    const waiting = draft({ splitMode: 'amounts', amountTexts: { a: '12' } });
+    const before = evaluateDraft(waiting, 'EUR', MEMBERS);
+    expect(before.splitError).toBe('sum-mismatch');
+    expect(before.remainingMinor).toBe(1800);
+    expect(before.input).toBeNull();
+
+    const spread = { ...waiting, ...spreadRemainder(waiting, MEMBERS) };
+    expect(evaluateDraft(spread, 'EUR', MEMBERS).shareByUser).toEqual({ a: 1200, b: 900, c: 900 });
+    // Un montant corrigé ensuite : les cases calculées suivent.
+    const edited = evaluateDraft({ ...spread, amountTexts: { a: '20' } }, 'EUR', MEMBERS);
+    expect(edited.shareByUser).toEqual({ a: 2000, b: 500, c: 500 });
+  });
+
+  it('mode Montants : tout est saisi, le bouton ajoute le reste à chacun', () => {
+    const plates = draft({ splitMode: 'amounts', amountTexts: { a: '5', b: '7', c: '9' } });
+    const shared = { ...plates, ...spreadRemainder(plates, MEMBERS) };
+    expect(shared.amountTexts).toEqual({ a: '8,00', b: '10,00', c: '12,00' });
+    expect(evaluateDraft(shared, 'EUR', MEMBERS).remainingMinor).toBe(0);
+  });
+
+  it('mode Montants : bloque tant que le compte n’y est pas', () => {
     const over = evaluateDraft(draft({ splitMode: 'amounts', amountTexts: { a: '20', b: '15' } }), 'EUR', MEMBERS);
     expect(over.remainingMinor).toBe(-500);
 
@@ -149,6 +173,18 @@ describe('evaluateDraft', () => {
     expect(badRate.rate).toBeNull();
     expect(badRate.baseMinor).toBeNull();
     expect(badRate.input).toBeNull();
+  });
+
+  it('catégorie : rien de choisi d’avance, devinée d’après le titre, le choix passe avant', () => {
+    expect(newDraft({ baseCurrency: 'EUR', memberIds: MEMBERS, meId: 'a', today: '2026-12-13' }).category).toBeNull();
+    const taxi = evaluateDraft(draft({ title: 'Taxi du port' }), 'EUR', MEMBERS);
+    expect(taxi.category).toBe('transport');
+    expect(taxi.input?.category).toBe('transport');
+    expect(evaluateDraft(draft({ title: 'Taxi du port', category: 'activities' }), 'EUR', MEMBERS).input?.category).toBe('activities');
+    // Rien ne la dit : elle n'empêche pas d'enregistrer, et l'écran n'invente pas « Restaurants ».
+    const unknown = evaluateDraft(draft({ title: 'Truc de Karim' }), 'EUR', MEMBERS);
+    expect(unknown.category).toBeNull();
+    expect(unknown.input?.category).toBe('other');
   });
 
   it('dépense perso : pas de répartition à valider', () => {

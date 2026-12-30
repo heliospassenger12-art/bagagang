@@ -207,6 +207,39 @@ describe('invitation', () => {
     expect(db.list('messages')[0]?.text).toBe('Rendez-vous 8 h');
   });
 
+  it('« C’est moi » : les dépenses notées au nom de l’ami sans l’app lui reviennent, même arrivées en retard', async () => {
+    const link = await aliceShares();
+    const cited = { paidBy: 'g1', shares: [{ userId: ALICE, amountMinor: 2000, weight: 1 }, { userId: 'g1', amountMinor: 1000, weight: 1 }] };
+    db.update('expenses', DINNER, { ...cited, guests: [{ id: 'g1', name: 'Théo' }], editedBy: ALICE, editedAt: '2027-05-12T10:00:00.000Z' });
+    await settle();
+    expect(syncState.get()).toMatchObject({ outbox: [], rejectedCount: 0 });
+    // Le serveur ne voit ni qui a payé, ni les parts, ni qui a modifié.
+    expect(server.tables.expenses.get(DINNER)).toMatchObject({ paid_by: ALICE, amount_minor: 1, shares: [{ userId: ALICE, amountMinor: 1, weight: 1 }] });
+    expect(server.tables.expenses.get(DINNER)).not.toHaveProperty('edited_by');
+    const alice = snapshot();
+
+    await newPhone(BRUNO, 'Bruno');
+    await joinTripWithCode(link, BRUNO, 'g1');
+    await settle();
+    expect(db.get('expenses', DINNER)).toMatchObject({ paidBy: BRUNO, guests: [], editedBy: ALICE });
+    expect(db.get('expenses', DINNER)?.shares.map((share) => share.userId)).toEqual([ALICE, BRUNO]);
+    const bruno = snapshot();
+
+    // Alice, sans réseau, notait encore une dépense au nom de Théo.
+    await use(alice);
+    db.update('expenses', TAXI, { ...cited, paidBy: ALICE, guests: [{ id: 'g1', name: 'Théo' }] });
+    await settle();
+    expect(db.get('expenses', DINNER)).toMatchObject({ paidBy: BRUNO, ownerId: ALICE });
+    const later = snapshot();
+    await use(bruno);
+    await settle();
+    expect(db.get('expenses', TAXI)?.shares.map((share) => share.userId)).toEqual([ALICE, BRUNO]);
+    await settle();
+    await use(later);
+    await settle();
+    expect(db.get('expenses', TAXI)?.shares.map((share) => share.userId)).toEqual([ALICE, BRUNO]);
+  });
+
   it('un lien annulé ne marche plus, même avec la clé ; le suivant marche', async () => {
     const link = await aliceShares();
     await cancelInvite(TRIP, ALICE);

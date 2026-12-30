@@ -1,6 +1,6 @@
 /**
  * Statistiques des dépenses pour les graphiques de l'onglet « Dépenses » :
- * - « Moi » : ma situation (payé, part, solde) et mes comptes avec chacun ;
+ * - « Moi » : ma situation (payé, part, remboursements, solde) et les virements conseillés ;
  * - « Chacun » : ce que chaque participant a payé, sa part, son solde ;
  * - « Voyage » : coût total, par personne, par jour, par catégorie.
  *
@@ -9,7 +9,7 @@
  * dans un chiffre vu par le groupe. Les dépenses perso n'apparaissent que dans
  * `myCost`, pour leur seul propriétaire.
  */
-import { computeBalances, expenseToBase, simplifyDebts, type Transfer } from './balances';
+import { computeBalances, expenseToBase, mineFirst, simplifyDebts, type Transfer } from './balances';
 import { addDays, diffDays, tripDurationDays } from './dates';
 import type { CurrencyCode, Expense, ExpenseCategory, ID, ISODate } from './types';
 
@@ -27,6 +27,11 @@ export function divideMinor(totalMinor: number, by: number): number {
 // « Moi »
 // ---------------------------------------------------------------------------
 
+/**
+ * Une seule vérité à l'écran : le solde, et les virements conseillés qui le règlent. Les comptes deux à
+ * deux (« Camille me doit 5 €, je dois 8 € à Thomas ») donneraient d'autres montants que « Qui rembourse
+ * qui ? » : ils ne sont plus calculés.
+ */
 export interface MyPosition {
   /** Ce que j'ai avancé pour le groupe (dépenses communes, hors remboursements). */
   paidMinor: number;
@@ -38,20 +43,11 @@ export interface MyPosition {
   settlementsReceivedMinor: number;
   /** Solde : positif = on me doit, négatif = je dois. */
   netMinor: number;
-  /**
-   * Mes comptes avec chaque autre participant, d'après les seules dépenses où
-   * nous sommes tous deux concernés. Positif = il ou elle me doit.
-   * La somme vaut toujours `netMinor`.
-   */
-  withEach: { userId: ID; netMinor: number }[];
-  /** Virements conseillés (les moins nombreux possible) qui me concernent. */
+  /** Virements conseillés (les moins nombreux possible) qui me concernent, ceux que JE dois d'abord. */
   transfers: Transfer[];
 }
 
-/**
- * Ma situation dans les comptes communs. `memberIds` donne l'ordre d'affichage ;
- * une personne partie du voyage avec un compte non réglé est ajoutée à la fin.
- */
+/** Ma situation dans les comptes communs. */
 export function myPosition(
   expenses: readonly Expense[],
   meId: ID,
@@ -63,10 +59,6 @@ export function myPosition(
   let shareMinor = 0;
   let settlementsPaidMinor = 0;
   let settlementsReceivedMinor = 0;
-  const pair: Record<ID, number> = {};
-  const add = (id: ID, amount: number) => {
-    pair[id] = (pair[id] ?? 0) + amount;
-  };
 
   for (const expense of group) {
     const { totalBaseMinor, sharesBase } = expenseToBase(expense, baseCurrency);
@@ -78,33 +70,18 @@ export function myPosition(
       if (expense.paidBy === meId) paidMinor += totalBaseMinor;
       shareMinor += myShare;
     }
-    // Comptes deux à deux : celui qui paie avance la part de chacun.
-    if (expense.paidBy === meId) {
-      sharesBase.forEach((s) => {
-        if (s.userId !== meId) add(s.userId, s.amountMinor);
-      });
-    } else if (myShare > 0) {
-      add(expense.paidBy, -myShare);
-    }
   }
 
-  const netMinor = computeBalances(group, memberIds, baseCurrency)[meId] ?? 0;
-  const others = memberIds.filter((id) => id !== meId);
-  const extra = Object.keys(pair)
-    .filter((id) => id !== meId && !others.includes(id) && pair[id] !== 0)
-    .sort();
-  const withEach = [...others, ...extra].map((userId) => ({ userId, netMinor: pair[userId] ?? 0 }));
-
+  const balances = computeBalances(group, memberIds, baseCurrency);
   let transfers: Transfer[] = [];
   try {
-    transfers = simplifyDebts(computeBalances(group, memberIds, baseCurrency)).filter(
-      (transfer) => transfer.from === meId || transfer.to === meId,
-    );
+    transfers = mineFirst(simplifyDebts(balances), meId).filter((transfer) => transfer.from === meId || transfer.to === meId);
   } catch {
     transfers = []; // données incohérentes : on n'invente aucun virement
   }
 
-  return { paidMinor, shareMinor, settlementsPaidMinor, settlementsReceivedMinor, netMinor, withEach, transfers };
+  const netMinor = balances[meId] ?? 0;
+  return { paidMinor, shareMinor, settlementsPaidMinor, settlementsReceivedMinor, netMinor, transfers };
 }
 
 /**
@@ -142,7 +119,11 @@ export interface MemberStats {
   paidMinor: number;
   /** Sa part des dépenses communes. */
   shareMinor: number;
-  /** Solde (remboursements compris) : positif = on lui doit. */
+  /** Remboursements déjà faits : sans eux, « payé − part » ne tombe pas sur le solde affiché. */
+  settlementsPaidMinor: number;
+  /** Remboursements déjà reçus. */
+  settlementsReceivedMinor: number;
+  /** Solde : payé − part + remboursé − reçu. Positif = on lui doit. */
   netMinor: number;
   /** Nombre de dépenses communes qu'il ou elle a payées. */
   paidCount: number;
@@ -158,14 +139,28 @@ export function memberStats(
   const balances = computeBalances(group, memberIds, baseCurrency);
   const stats: Record<ID, MemberStats> = {};
   const ensure = (userId: ID): MemberStats => {
-    stats[userId] ??= { userId, paidMinor: 0, shareMinor: 0, netMinor: 0, paidCount: 0 };
+    stats[userId] ??= {
+      userId,
+      paidMinor: 0,
+      shareMinor: 0,
+      settlementsPaidMinor: 0,
+      settlementsReceivedMinor: 0,
+      netMinor: 0,
+      paidCount: 0,
+    };
     return stats[userId];
   };
   memberIds.forEach(ensure);
   for (const expense of group) {
-    if (expense.kind !== 'expense') continue;
     const { totalBaseMinor, sharesBase } = expenseToBase(expense, baseCurrency);
     const payer = ensure(expense.paidBy);
+    if (expense.kind === 'settlement') {
+      payer.settlementsPaidMinor += totalBaseMinor;
+      sharesBase.forEach((s) => {
+        ensure(s.userId).settlementsReceivedMinor += s.amountMinor;
+      });
+      continue;
+    }
     payer.paidMinor += totalBaseMinor;
     payer.paidCount += 1;
     sharesBase.forEach((s) => {
@@ -177,7 +172,10 @@ export function memberStats(
   });
   const extra = Object.keys(stats)
     .filter((id) => !memberIds.includes(id))
-    .filter((id) => stats[id].netMinor !== 0 || stats[id].paidMinor !== 0 || stats[id].shareMinor !== 0)
+    .filter((id) => {
+      const row = stats[id];
+      return row.netMinor !== 0 || row.paidMinor !== 0 || row.shareMinor !== 0 || row.settlementsPaidMinor !== 0;
+    })
     .sort();
   return [...memberIds, ...extra].map((id) => stats[id]);
 }
@@ -220,7 +218,7 @@ export interface TripCost {
   /** Total des dépenses communes (hors remboursements). */
   totalMinor: number;
   expenseCount: number;
-  /** Coût moyen par participant. */
+  /** Coût moyen par personne : les participants, et qui d'autre a une part (ami sans l'app, participant parti). */
   perPersonMinor: number;
   /** Coût moyen par jour de voyage. */
   perDayMinor: number;
@@ -260,10 +258,14 @@ export function tripCost(
   let totalMinor = 0;
   const categories = new Map<ExpenseCategory, number>();
   const days = new Map<ISODate, number>();
+  const people = new Set<ID>(trip.memberIds);
   let biggest: TripCost['biggest'] = null;
   for (const expense of items) {
     const { totalBaseMinor } = expenseToBase(expense, baseCurrency);
     totalMinor += totalBaseMinor;
+    expense.shares.forEach((share) => {
+      if (share.amountMinor > 0) people.add(share.userId);
+    });
     categories.set(expense.category, (categories.get(expense.category) ?? 0) + totalBaseMinor);
     days.set(expense.date, (days.get(expense.date) ?? 0) + totalBaseMinor);
     if (
@@ -299,7 +301,7 @@ export function tripCost(
   return {
     totalMinor,
     expenseCount: items.length,
-    perPersonMinor: divideMinor(totalMinor, trip.memberIds.length),
+    perPersonMinor: divideMinor(totalMinor, people.size),
     perDayMinor: tripDays > 0 ? divideMinor(totalMinor, tripDays) : 0,
     tripDays,
     byCategory,

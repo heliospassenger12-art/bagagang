@@ -37,13 +37,13 @@ describe('myPosition', () => {
     expect(position.netMinor).toBe(3000);
   });
 
-  it('donne mes comptes avec chacun, dont la somme vaut mon solde', () => {
-    const position = myPosition(expenses, 'me', MEMBERS, 'EUR');
-    expect(position.withEach).toEqual([
-      { userId: 'lea', netMinor: 1000 }, // Léa me doit 3000, je lui dois 2000
-      { userId: 'malik', netMinor: 2000 }, // Malik me devait 3000, il a rendu 1000
-    ]);
-    expect(position.withEach.reduce((sum, row) => sum + row.netMinor, 0)).toBe(position.netMinor);
+  it('quitte veut dire quitte : aucun compte à deux ne vient contredire un solde nul', () => {
+    // Léa me doit 10 €, je dois 10 € à Malik : le virement conseillé est entre Léa et Malik.
+    const round = [makeExpense('me', 1000, { lea: 1000 }), makeExpense('malik', 1000, { me: 1000 })];
+    const position = myPosition(round, 'me', MEMBERS, 'EUR');
+    expect(position.netMinor).toBe(0);
+    expect(position.transfers).toEqual([]);
+    expect(position).not.toHaveProperty('withEach');
   });
 
   it('ne garde que les virements conseillés qui me concernent', () => {
@@ -67,13 +67,12 @@ describe('myPosition', () => {
     const position = myPosition([usd], 'me', MEMBERS, 'EUR');
     expect(position.paidMinor).toBe(9000);
     expect(position.shareMinor).toBe(4500);
-    expect(position.withEach[0]).toEqual({ userId: 'lea', netMinor: 4500 });
+    expect(position.transfers).toEqual([{ from: 'lea', to: 'me', amountMinor: 4500 }]);
   });
 
-  it('ajoute à la fin une personne partie avec un compte non réglé', () => {
+  it('demande aussi leur dû à une personne partie et à un ami sans l’app', () => {
     const gone = makeExpense('me', 2000, { me: 1000, ghost: 1000 });
-    const position = myPosition([gone], 'me', MEMBERS, 'EUR');
-    expect(position.withEach.map((row) => row.userId)).toEqual(['lea', 'malik', 'ghost']);
+    expect(myPosition([gone], 'me', MEMBERS, 'EUR').transfers).toEqual([{ from: 'ghost', to: 'me', amountMinor: 1000 }]);
   });
 });
 
@@ -90,7 +89,7 @@ describe('myCost', () => {
 });
 
 describe('memberStats', () => {
-  it('donne payé, part, solde et nombre de dépenses de chacun', () => {
+  it('donne payé, part, remboursements, solde et nombre de dépenses de chacun', () => {
     const stats = memberStats(
       [
         makeExpense('me', 9000, { me: 3000, lea: 3000, malik: 3000 }),
@@ -102,11 +101,25 @@ describe('memberStats', () => {
       'EUR',
     );
     expect(stats).toEqual([
-      { userId: 'me', paidMinor: 9000, shareMinor: 5000, netMinor: 3000, paidCount: 1 },
-      { userId: 'lea', paidMinor: 6000, shareMinor: 5000, netMinor: 1000, paidCount: 1 },
-      { userId: 'malik', paidMinor: 0, shareMinor: 5000, netMinor: -4000, paidCount: 0 },
+      { userId: 'me', paidMinor: 9000, shareMinor: 5000, settlementsPaidMinor: 0, settlementsReceivedMinor: 1000, netMinor: 3000, paidCount: 1 },
+      { userId: 'lea', paidMinor: 6000, shareMinor: 5000, settlementsPaidMinor: 0, settlementsReceivedMinor: 0, netMinor: 1000, paidCount: 1 },
+      { userId: 'malik', paidMinor: 0, shareMinor: 5000, settlementsPaidMinor: 1000, settlementsReceivedMinor: 0, netMinor: -4000, paidCount: 0 },
     ]);
     expect(stats.reduce((sum, row) => sum + row.netMinor, 0)).toBe(0);
+    // Le calcul affiché tombe toujours sur le solde affiché.
+    stats.forEach((row) => {
+      expect(row.paidMinor - row.shareMinor + row.settlementsPaidMinor - row.settlementsReceivedMinor).toBe(row.netMinor);
+    });
+  });
+
+  it('ajoute à la fin un ami sans l’app cité par une dépense, même quitte', () => {
+    const stats = memberStats(
+      [makeExpense('me', 2000, { me: 1000, 'guest-paul': 1000 }), settlement('guest-paul', 'me', 1000)],
+      MEMBERS,
+      'EUR',
+    );
+    expect(stats.map((row) => row.userId)).toEqual([...MEMBERS, 'guest-paul']);
+    expect(stats[3]).toMatchObject({ shareMinor: 1000, settlementsPaidMinor: 1000, netMinor: 0 });
   });
 });
 
@@ -121,6 +134,11 @@ describe('personExpenses', () => {
 });
 
 describe('tripCost', () => {
+  it('« par personne » compte aussi un ami sans l’app qui a une part', () => {
+    const shared = makeExpense('me', 8000, { me: 2000, lea: 2000, malik: 2000, 'guest-paul': 2000 });
+    expect(tripCost([shared], TRIP, 'EUR').perPersonMinor).toBe(2000);
+  });
+
   it('récapitule le coût total, par personne, par jour et par catégorie', () => {
     const cost = tripCost(
       [

@@ -1,4 +1,12 @@
-import { buildShares, splitByAmounts, splitByWeights, splitEqually, validateExpenseShares } from './splits';
+import {
+  addRemainder,
+  buildShares,
+  completeAmounts,
+  splitByAmounts,
+  splitByWeights,
+  splitEqually,
+  validateExpenseShares,
+} from './splits';
 
 const sum = (shares: { amountMinor: number }[]) => shares.reduce((total, share) => total + share.amountMinor, 0);
 
@@ -90,6 +98,64 @@ describe('splitByAmounts', () => {
     expect(exact.differenceMinor).toBe(0);
     expect(splitByAmounts(1000, [{ userId: 'a', amountMinor: 700 }]).differenceMinor).toBe(300);
     expect(splitByAmounts(1000, [{ userId: 'a', amountMinor: 1200 }]).differenceMinor).toBe(-200);
+  });
+});
+
+describe('completeAmounts', () => {
+  const entries = (a: number | null, b: number | null, c: number | null) => [
+    { userId: 'a', amountMinor: a },
+    { userId: 'b', amountMinor: b },
+    { userId: 'c', amountMinor: c },
+  ];
+
+  it('la dernière case vide reçoit ce qui reste', () => {
+    expect(completeAmounts(5200, entries(1200, 1500, null))).toEqual({
+      amounts: { a: 1200, b: 1500, c: 2500 },
+      filledIds: ['c'],
+      remainingMinor: 0,
+    });
+    // Seul concerné : il prend tout, sans rien saisir.
+    expect(completeAmounts(1925, [{ userId: 'a', amountMinor: null }]).amounts).toEqual({ a: 1925 });
+    // Tout est déjà réparti : la dernière personne ne paie rien.
+    expect(completeAmounts(2700, entries(1200, 1500, null))).toMatchObject({ amounts: { c: 0 }, remainingMinor: 0 });
+  });
+
+  it('plusieurs cases vides : le reste est annoncé, puis partagé seulement si on le demande', () => {
+    expect(completeAmounts(5200, entries(1200, null, null))).toEqual({
+      amounts: { a: 1200, b: 0, c: 0 },
+      filledIds: [],
+      remainingMinor: 4000,
+    });
+    expect(completeAmounts(5201, entries(1200, null, null), true)).toEqual({
+      amounts: { a: 1200, b: 2001, c: 2000 },
+      filledIds: ['b', 'c'],
+      remainingMinor: 0,
+    });
+  });
+
+  it('un zéro saisi n’est pas une case vide', () => {
+    expect(completeAmounts(3000, entries(0, 1000, null)).amounts).toEqual({ a: 0, b: 1000, c: 2000 });
+  });
+
+  it('ne compense jamais des montants qui dépassent le total, et ne calcule rien sans total', () => {
+    expect(completeAmounts(3000, entries(2000, 1500, null))).toEqual({
+      amounts: { a: 2000, b: 1500, c: 0 },
+      filledIds: [],
+      remainingMinor: -500,
+    });
+    expect(completeAmounts(0, entries(null, null, null), true).filledIds).toEqual([]);
+  });
+});
+
+describe('addRemainder', () => {
+  it('ajoute ce qui reste à parts égales, au centime près', () => {
+    // 40 € de plats notés sur 61 € : la bouteille de 21 € est partagée à trois.
+    expect(addRemainder(6100, { a: 1000, b: 1200, c: 1800 })).toEqual({ a: 1700, b: 1900, c: 2500 });
+    expect(addRemainder(100, { a: 0, b: 0, c: 0 })).toEqual({ a: 34, b: 33, c: 33 });
+  });
+
+  it('ne retire rien à personne quand c’est trop', () => {
+    expect(addRemainder(1000, { a: 700, b: 700 })).toEqual({ a: 700, b: 700 });
   });
 });
 

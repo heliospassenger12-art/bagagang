@@ -180,6 +180,12 @@ export function simplifyDebts(balances: Record<ID, number>): Transfer[] {
   );
 }
 
+/** Virements à l'écran : ce que je dois, puis ce qu'on me doit, puis ceux des autres (l'ordre reçu est gardé). */
+export function mineFirst(transfers: readonly Transfer[], meId: ID): Transfer[] {
+  const rank = (transfer: Transfer) => (transfer.from === meId ? 0 : transfer.to === meId ? 1 : 2);
+  return [...transfers].sort((a, b) => rank(a) - rank(b));
+}
+
 export interface UserSummary {
   /** Ce qu'il a avancé pour le groupe. */
   paidMinor: number;

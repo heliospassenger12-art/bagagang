@@ -2,6 +2,7 @@ import {
   buildSettlement,
   computeBalances,
   expenseToBase,
+  mineFirst,
   personalBudget,
   simplifyDebts,
   summarize,
@@ -247,6 +248,26 @@ describe('simplifyDebts', () => {
     const transfers = simplifyDebts(balances);
     expect(transfers.length).toBeLessThanOrEqual(23);
     expect(Object.values(applyTransfers(balances, transfers)).every((value) => value === 0)).toBe(true);
+  });
+});
+
+describe('mineFirst', () => {
+  it('ce que je dois, puis ce qu’on me doit, puis les virements des autres', () => {
+    const transfers: Transfer[] = [
+      { from: 'thomas', to: 'camille', amountMinor: 5000 },
+      { from: 'ines', to: 'karim', amountMinor: 4000 },
+      { from: 'ines', to: 'camille', amountMinor: 3000 },
+      { from: 'karim', to: 'camille', amountMinor: 1453 },
+      { from: 'karim', to: 'thomas', amountMinor: 200 },
+    ];
+    expect(mineFirst(transfers, 'karim').map((one) => `${one.from}>${one.to}`)).toEqual([
+      'karim>camille',
+      'karim>thomas',
+      'ines>karim',
+      'thomas>camille',
+      'ines>camille',
+    ]);
+    expect(transfers[0].from).toBe('thomas'); // la liste reçue n'est pas modifiée
   });
 });
 

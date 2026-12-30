@@ -17,6 +17,7 @@ import { canPushRow, inviteAppLink, parseInviteCode, parseInviteLink, TRIP_TABLE
 import type { ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
+import { takeMyGuestPlaces } from './expenses';
 import { syncRemindersForCurrentUser } from './reminderSync';
 import { currentRemote, fetchTripFully, noteChange, removeTripLocally, resealTrip, syncNow } from './sync/engine';
 import { capturedInviteKey, forgetCapturedKey } from './sync/inviteKey';
@@ -206,7 +207,8 @@ export async function previewInvite(input: string, actorId: ID): Promise<InviteP
 
 /**
  * Rejoint le voyage d'un code et le télécharge. `guestId` : « C'est moi » parmi les personnes prévues
- * (sa place disparaît ; on garde son propre prénom ou surnom). Renvoie l'identifiant du voyage.
+ * (sa place disparaît ; on garde son propre prénom ou surnom, et les dépenses notées à ce nom deviennent les
+ * siennes). Renvoie l'identifiant du voyage.
  */
 export async function joinTripWithCode(input: string, actorId: ID, guestId?: string | null): Promise<ID> {
   const { me, remote } = requireAccount(actorId);
@@ -222,6 +224,10 @@ export async function joinTripWithCode(input: string, actorId: ID, guestId?: str
     if (key && !(await replaceTripKey(remote, tripId, me, key, wasMember))) throw new ServiceError('needs-link', 'trip key');
     if (!key) noteClearTrip(tripId);
     if (!(await fetchTripFully(remote, tripId, me))) throw new ServiceError('not-found', 'trip');
+    if (guestId) {
+      syncState.set({ guestPlaces: { ...syncState.get().guestPlaces, [tripId]: guestId } });
+      takeMyGuestPlaces(me);
+    }
     forgetCapturedKey();
     // Ses participants lisent mes coordonnées comme avant : elles avaient pu être retirées de ma fiche.
     if (!key && syncState.get().sealing) noteChange({ table: 'users', id: me, op: 'upsert' });

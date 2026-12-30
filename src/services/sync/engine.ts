@@ -54,6 +54,7 @@ import {
 } from '@/domain/sync';
 import type { ID, Montage, TableName, Tables, Trip, User, UserProfile } from '@/domain/types';
 import { isUnnamed } from '@/domain/users';
+import { takeMyGuestPlaces } from '@/services/expenses';
 import { deleteFile } from '@/services/files';
 
 import { supabaseClient } from './client';
@@ -498,9 +499,11 @@ export function removeTripLocally(tripId: ID): void {
 
 /** Personnes citées par une ligne reçue (pour afficher leur prénom). */
 function authorsOf(raw: RemoteRow): ID[] {
+  // Un ami sans l'app qui a payé n'a pas de fiche : la demander apprendrait seulement au serveur qu'il a payé.
+  const guests = Array.isArray(raw.guests) ? raw.guests.map((guest: { id?: unknown } | null) => guest?.id) : [];
   return ['paid_by', 'owner_id', 'sender_id', 'added_by', 'created_by']
     .map((column) => raw[column])
-    .filter((value): value is ID => typeof value === 'string');
+    .filter((value): value is ID => typeof value === 'string' && !guests.includes(value));
 }
 
 /** Récupère les fiches des personnes que l'on ne connaît pas encore. */
@@ -856,6 +859,7 @@ async function pull(remote: Remote, me: ID): Promise<void> {
 
   for (const tripId of newTrips) await fetchTripFully(remote, tripId, me);
   for (const tripId of touchedTrips) if (!newTrips.has(tripId)) await refreshMembers(remote, tripId, me);
+  takeMyGuestPlaces(me);
 
   if (!syncState.get().pulledOnce) {
     syncState.set({ pulledOnce: true });

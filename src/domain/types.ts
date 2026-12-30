@@ -236,6 +236,15 @@ export interface Expense extends BaseEntity, Shareable {
   category: ExpenseCategory;
   date: ISODate;
   note: string;
+  /**
+   * Amis sans l'app cités par la dépense (`paidBy` ou `shares`, voir `domain/expensePeople.ts`) : leur prénom
+   * reste lisible s'ils quittent la liste des personnes prévues. Absent : aucun.
+   * Ce champ et les deux suivants ne voyagent que sous scellé (`SEALED_ONLY`) : la base ne les connaît pas.
+   */
+  guests?: PlannedGuest[];
+  /** Dernière personne qui a modifié la dépense commune, et quand. Absents : jamais modifiée. */
+  editedBy?: ID;
+  editedAt?: ISODateTime;
 }
 
 // ---------------------------------------------------------------------------

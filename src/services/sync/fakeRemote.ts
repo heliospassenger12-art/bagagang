@@ -337,6 +337,9 @@ export function createFakeServer(): FakeServer {
     if (row.sealed !== undefined && !server.sealing) throw new RemoteFailure('column "sealed" does not exist', 'PGRST204', 400);
     // La vraie table n'a pas cette colonne : l'avatar ne voyage que dans la carte chiffrée.
     if (table === 'users' && 'avatar' in row) throw new RemoteFailure('column "avatar" does not exist', 'PGRST204', 400);
+    // Pareil pour la trace d'une dépense et ses amis sans l'app : ils ne voyagent que sous scellé.
+    const unknown = table === 'expenses' ? ['guests', 'edited_by', 'edited_at'].find((column) => column in row) : undefined;
+    if (unknown) throw new RemoteFailure(`column "${unknown}" does not exist`, 'PGRST204', 400);
     if (!server.sealing || table === 'users' || table === 'profiles') return;
     const refuse = (reason: string) => new RemoteFailure(reason, '42501', 403);
     // Une écriture qui n'apporte pas de nouveau contenu scellé garde l'ancien : elle ne peut toucher qu'aux accès.

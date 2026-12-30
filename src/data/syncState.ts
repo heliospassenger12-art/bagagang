@@ -59,6 +59,8 @@ export interface SyncState {
   keyWaitsFor: Record<ID, ID[]>;
   /** Personnes qui viennent de rejoindre un de mes voyages, à montrer jusqu'à ce qu'on ait dit « Vu ». */
   arrivals: { tripId: ID; userId: ID }[];
+  /** « C'est moi » : la place de personne prévue que j'ai prise dans chaque voyage (ses dépenses me reviennent). */
+  guestPlaces: Record<ID, ID>;
   /** Appareils déjà vus connectés à mon compte (`null` : première lecture pas encore faite). */
   knownDeviceIds: string[] | null;
   /** Appareils connectés depuis, à montrer. */
@@ -157,6 +159,7 @@ const initialState: SyncState = {
   rereadTripIds: [],
   keyWaitsFor: {},
   arrivals: [],
+  guestPlaces: {},
   knownDeviceIds: null,
   newDevices: [],
   positionShares: {},
@@ -222,6 +225,8 @@ export const syncState = {
       delete sentCards[tripId];
       const positionShares = { ...state.positionShares };
       delete positionShares[tripId];
+      const guestPlaces = { ...state.guestPlaces };
+      delete guestPlaces[tripId];
       return {
         onlineTripIds: state.onlineTripIds.filter((id) => id !== tripId),
         lockedTripIds: state.lockedTripIds.filter((id) => id !== tripId),
@@ -233,6 +238,7 @@ export const syncState = {
         knownMembers,
         sentCards,
         positionShares,
+        guestPlaces,
       };
     });
   },
@@ -254,6 +260,7 @@ export const NO_KEYS = {
   rereadTripIds: [],
   keyWaitsFor: {},
   arrivals: [],
+  guestPlaces: {},
   knownDeviceIds: null,
   newDevices: [],
   positionShares: {},
