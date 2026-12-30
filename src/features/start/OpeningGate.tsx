@@ -8,7 +8,7 @@ import { endOpening, isOpening } from './opening';
 
 /**
  * À l'ouverture seulement (demande du propriétaire, 28/12) : dès un voyage en cours ou à venir, « Mes futurs voyages »
- * (l'accueil) ; sans voyage, ou s'ils sont tous terminés, le carrousel, sur « Mon voyage de A à Z », sauf si l'accueil a une chose urgente à montrer (code attendu, alerte).
+ * (l'accueil) ; sans voyage, ou s'ils sont tous terminés, le carrousel (sa pochette de devant : `startWays`), sauf si l'accueil a une chose urgente à montrer (code attendu, alerte).
  */
 export function OpeningGate({ screen, children }: { screen: 'home' | 'start'; children: ReactNode }) {
   const urgent = useUrgentNews();

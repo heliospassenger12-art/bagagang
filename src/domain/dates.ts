@@ -250,15 +250,19 @@ export const ONE_WAY_LAST_DAY = 30;
 
 export type TripStatus = 'upcoming' | 'ongoing' | 'past';
 
-/** Où en est le voyage : à venir, en cours (premier et dernier jour compris) ou terminé. */
-export function tripStatus(
-  trip: { startDate: ISODate; endDate: ISODate; oneWay?: boolean },
-  today: ISODate = todayISO(),
-): TripStatus {
+type TripDays = { startDate: ISODate; endDate: ISODate; oneWay?: boolean };
+
+/** Dernier jour où le voyage est en cours ; dès le lendemain, il est rangé avec les anciens. */
+export function lastTripDay(trip: TripDays): ISODate {
+  if (trip.oneWay) return addDays(trip.startDate, ONE_WAY_LAST_DAY);
   // Si la fin est avant le début (saisie incohérente), le voyage dure au moins son premier jour.
-  const end = trip.oneWay ? addDays(trip.startDate, ONE_WAY_LAST_DAY) : trip.endDate < trip.startDate ? trip.startDate : trip.endDate;
+  return trip.endDate < trip.startDate ? trip.startDate : trip.endDate;
+}
+
+/** Où en est le voyage : à venir, en cours (premier et dernier jour compris) ou terminé. */
+export function tripStatus(trip: TripDays, today: ISODate = todayISO()): TripStatus {
   if (today < trip.startDate) return 'upcoming';
-  if (today > end) return 'past';
+  if (today > lastTripDay(trip)) return 'past';
   return 'ongoing';
 }
 

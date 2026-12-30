@@ -1,33 +1,29 @@
 import { router, useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
-import { useRows } from '@/data/db';
-import { useCurrentUser } from '@/data/hooks';
-import { tripStatus } from '@/domain/dates';
+import { useMyTrips } from '@/features/home/useMyTrips';
 
 import { StartChoice } from './StartChoice';
-import { START_PATHS, START_WAYS, TRAVEL_WAYS } from './startPaths';
+import { START_PATHS, startWays } from './startPaths';
 
 /**
  * Le carrousel de la première ouverture, retrouvé quand on veut (demande du propriétaire, 27/12) : chevron en haut de
  * l'accueil, et « retour » depuis l'écran ouvert par une pochette. Toujours quatre pochettes ; pendant un voyage, les
- * siens passent devant.
+ * siens passent devant ; au retour, les anciens.
  */
 export function StartScreen() {
-  const me = useCurrentUser();
   const focused = useIsFocused();
-  const myId = me?.id ?? null;
-  const trips = useRows('trips', (trip) => !!myId && trip.memberIds.includes(myId), [myId]);
-  const hasTrips = trips.length > 0;
-  const travelling = trips.some((trip) => tripStatus(trip) === 'ongoing');
+  const mine = useMyTrips();
+  const hasTrips = !mine.empty;
+  const ways = startWays(mine);
   const goHome = () => router.dismissTo('/');
   return (
     <>
       {focused ? <StatusBar style="light" /> : null}
       <StartChoice
         // Un manège par ordre : les pochettes ne changent pas de place en tournant.
-        key={travelling ? 'travel' : 'all'}
-        ways={travelling ? TRAVEL_WAYS : START_WAYS}
+        key={ways[0]}
+        ways={ways}
         onChoose={(way) => (way === 'future' ? goHome() : router.push(START_PATHS[way]))}
         onTutorial={hasTrips ? undefined : () => router.push('/tutorial')}
         onLater={hasTrips ? undefined : goHome}
