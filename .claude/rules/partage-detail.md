@@ -38,7 +38,7 @@ paths:
 - Retirer quelqu'un du voyage : le créateur seul (on peut toujours partir soi-même) ; `requireRemovalRight` dans
   `src/services/trips.ts`, règle `trip_members_delete` en SQL.
 - Comptes : la devise d'un voyage ne change plus dès qu'une dépense existe, et un participant cité dans une dépense
-  COMMUNE ne peut pas être retiré (`tripHasExpenses`, `membersWithExpenses` dans `src/services/trips.ts`). Une dépense
+  COMMUNE ne peut pas être retiré, une personne prévue non plus (`tripHasExpenses`, `membersWithExpenses` dans `src/services/trips.ts`). Une dépense
   perso (privée) ne bloque personne et ne doit jamais se deviner depuis un écran d'un autre participant.
 - Participant retiré du voyage : ses éléments partagés passent à quelqu'un qui les voyait déjà (créateur du voyage de
   préférence), ses éléments privés restent à lui (`tidySharesAfterRemoval`). Exception : ses cartes postales, montages

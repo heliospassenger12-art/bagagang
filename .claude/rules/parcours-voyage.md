@@ -67,7 +67,7 @@ paths:
 
 - **Supprimer un voyage** : le bouton est en bas de « Modifier le voyage » (créateur seulement), plus sur la page du voyage. `TripForm` accepte une prop `bottom` pour ça.
 
-- **« Quoi de neuf »** (`NewsCard`, `src/domain/news.ts`) : en haut de la page du voyage, ce que les AUTRES ont ajouté depuis ma dernière lecture (envies, programme, dépenses, photos, billets), 3 lignes au plus, seulement ce que j'ai le droit de voir. « Vu » enregistre la date sur le téléphone (`newsSeenByKey`, jamais synchronisé). Ce n'est pas une notification push. Le total est aussi écrit sur la carte du voyage à l'accueil (« 3 nouveautés », `useTripNews`).
+- **« Quoi de neuf »** (`NewsCard`, `src/domain/news.ts`) : en haut de la page du voyage, ce que les AUTRES ont ajouté depuis ma dernière lecture (envies, programme, dépenses, photos, billets), 3 lignes au plus, seulement ce que j'ai le droit de voir. Une dépense MODIFIÉE par quelqu'un d'autre a sa ligne (`editedExpenseNews`), sauf si je la découvre en même temps. « Vu » enregistre la date sur le téléphone (`newsSeenByKey`, jamais synchronisé). Ce n'est pas une notification push. Le total est aussi écrit sur la carte du voyage à l'accueil (« 3 nouveautés », `useTripNews`).
 
 - **« Résumé du voyage »** (`src/features/recap/`, `src/domain/recap.ts`, `/trip/<id>/recap`, entrée dans Souvenirs et sur
   la page d'un voyage terminé) : UNE image 4:5 à partager. Seulement des NOMBRES (jours, voyageurs, étapes, souvenirs)
@@ -94,7 +94,8 @@ paths:
 - Personnes prévues (`Trip.plannedGuests`, `src/domain/plannedGuests.ts`, `setPlannedGuests`, `PlannedGuestsCard`,
   écran Inviter et « Modifier le voyage ») : prénoms ou surnoms donnés par le CRÉATEUR seul (`forbidden` sinon ; en base,
   déclencheur `trip_planned_guests_by_creator` qui garde l'ancienne liste). En rejoignant, on peut dire « C'est moi »
-  (`join_trip(code, guest_id)`) : le nom sort de la liste, chacun garde le prénom de SON compte. Nombre de personnes du
+  (`join_trip(code, guest_id)`) : le nom sort de la liste, chacun garde le prénom de SON compte et retrouve ses dépenses
+  (une personne prévue peut payer et partager : fiche `argent-partenaires.md`). Nombre de personnes du
   voyage = `useParty` / `partyOf` : le plus grand des participants + personnes prévues (`tripHeadcount`) et de ce qui est
   dit dans « Qui vient ? », jamais la somme (personne compté deux fois) ; valise et budget du groupe (sans les bébés).
   Budget estimé du voyage (`teamEstimate`, `TeamEstimateCard`, Dépenses › « Voyage » et « Mes goûts ») : budgets

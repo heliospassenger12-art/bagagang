@@ -43,6 +43,8 @@ participants ont la clé. L'hébergeur (Supabase) et la titulaire du projet ne v
 6. **Le trousseau** (toutes mes clés) est en ligne, chiffré par le code de secours (`keyrings`).
 7. **À la réception**, le contenu ouvert est encore vérifié (`sealedShape.ts`) : la base ne peut plus
    refuser une dépense aux parts fausses, c'est donc le téléphone qui le fait.
+   Quelques champs n'existent QUE là (`SEALED_ONLY`) : qui a modifié une dépense et quand, et le prénom d'un ami sans
+   l'app qui l'a payée ou partagée. Le serveur n'en sait rien.
 8. **Signaler un message** : le texte part avec le signalement, sans la clé du voyage.
 
 ## Quand quelqu'un part : une nouvelle clé
@@ -68,6 +70,7 @@ ouvertures n'est pas signalé (mais son départ change la clé).
 - « Affiner avec l'IA » et les événements locaux envoient, quand on les demande, la ville, le mois et les
   titres d'envies à notre serveur : ce sont les seules données d'un voyage chiffré qui sortent en clair.
 - Le propriétaire d'une dépense ou d'un billet (qui peut le modifier) reste géré par la base.
+- « Modifiée par Léa » est écrit par l'app de Léa : une information entre amis, pas une preuve.
 - Ancien voyage en clair : ses participants lisent mes coordonnées en clair, comme avant.
 - Une personne partie garde ce qu'elle a déjà vu. La suite est fermée avec une nouvelle clé (voir plus bas).
 - Les éléments privés utilisent la clé du voyage : un participant ne les reçoit pas, mais un serveur
