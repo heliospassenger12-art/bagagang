@@ -35,6 +35,8 @@ const ToastContext = createContext<ToastApi>(NOOP_API);
 
 const VISIBLE_MS = 2800;
 const HIDE_MS = 180;
+/** Hauteur de la barre d'un écran (`ScreenHeader`) : le bandeau se pose dessous, jamais sur la flèche « Retour ». */
+const HEADER = 48;
 
 export interface ToastProviderProps {
   children: ReactNode;
@@ -105,7 +107,7 @@ export function ToastProvider({ children }: ToastProviderProps) {
     <ToastContext.Provider value={api}>
       {children}
       {toast ? (
-        <View style={[styles.layer, { top: insets.top + spacing.sm, paddingHorizontal: spacing.lg }]}>
+        <View style={[styles.layer, { top: insets.top + HEADER + spacing.sm, paddingHorizontal: spacing.lg }]}>
           <Animated.View style={[styles.wrapper, bannerStyle]}>
             <Pressable
               key={toast.id}

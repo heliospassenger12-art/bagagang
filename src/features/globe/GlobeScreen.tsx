@@ -16,7 +16,7 @@ import { useGlobeRadar } from '@/features/radar/useGlobeRadar';
 import { formatCount, t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { setInspirationLiked } from '@/services/inspiration';
-import { CategoryTiles, elevation, IconButton, InfoButton, useSafeInsets, useTheme, useToast, type CategoryTileOption, type IconName } from '@/ui';
+import { CategoryTiles, elevation, IconButton, InfoButton, useBackCloses, useSafeInsets, useTheme, useToast, type CategoryTileOption, type IconName } from '@/ui';
 
 import { GlobeCard } from './GlobeCard';
 import { familyCounts, farMarkers, FILTER_ICONS, FILTER_TONES, GLOBE_FILTERS, isFamilyFilter, nearMarkers, type GlobeFilter, type GlobeMarker } from './globeData';
@@ -223,6 +223,8 @@ export function GlobeScreen() {
       testID: 'globe-photo',
     },
   ];
+  // À bord : le retour du téléphone fait descendre, il ne quitte pas le globe.
+  useBackCloses(!!aboard, flight.leave);
   const goBack = () => (aboard ? flight.leave() : router.canGoBack() ? router.back() : router.replace('/'));
 
   return (

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BackHandler, FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { canManage, canManageMedia, GROUP, type ShareSettings } from '@/domain/permissions';
@@ -27,6 +27,7 @@ import {
   ScreenHeader,
   StickerTop,
   Text,
+  useBackCloses,
   useTheme,
   useToast,
   VisibilityPicker,
@@ -90,15 +91,8 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
     setSelectedIds([]);
   }, []);
 
-  // Android : le bouton retour du téléphone quitte d'abord le mode sélection, au lieu de fermer l'album.
-  useEffect(() => {
-    if (!selecting) return undefined;
-    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      exitSelection();
-      return true;
-    });
-    return () => subscription.remove();
-  }, [selecting, exitSelection]);
+  // Le retour du téléphone quitte d'abord la sélection, au lieu de fermer l'album.
+  useBackCloses(selecting, exitSelection);
 
   // --- Feuilles et états d'attente -----------------------------------------
   const [addOpen, setAddOpen] = useState(false);

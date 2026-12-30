@@ -149,6 +149,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Changement d'identité (connexion à un compte) : tout état d'écran lié à une personne (brouillon de message, case de consentement
   cochée, sélection) doit être remis à zéro — donner `key={me.id}` au composant qui le porte.
 - `useTripContext()` renvoie `null` si l'identité affichée ne participe pas au voyage : l'écran affiche alors un état vide.
+- **Gestes du téléphone** (essai du 30/12) : une fenêtre, un mode plein écran ou une feuille ouverts PAR-DESSUS l'écran se ferment avec le geste
+  « retour » (`useBackCloses`, `@/ui` ; `Sheet` l'a déjà), sans quitter la page. Un formulaire demande avant de jeter ce qui est écrit
+  (`useUnsavedGuard`, `features/common`). Liste qui défile avec un champ : `KEYBOARD_DISMISS`, jamais `keyboardDismissMode` (sur le site, il
+  referme le clavier dès qu'il s'ouvre). « Enregistrer » qui ne peut pas enregistrer DIT ce qui manque.
 - Identifiant du voyage : toujours `useTripIdParam()` / `useTripContext()` (`src/data/hooks.ts`), jamais
   `useLocalSearchParams().tripId` directement. Un onglet ouvert depuis la barre d'onglets ne reçoit PAS les paramètres
   de l'adresse ; c'est `TripIdProvider`, posé dans les mises en page `src/app/trip/[tripId]/`, qui le lui transmet.

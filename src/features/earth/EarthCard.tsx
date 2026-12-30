@@ -4,7 +4,7 @@ import { Dimensions, Modal, StyleSheet, View } from 'react-native';
 
 import type { EarthCamera, EarthPadding } from '@/earth/protocol';
 import { t } from '@/i18n';
-import { useSafeInsets, useTheme } from '@/ui';
+import { useBackCloses, useSafeInsets, useTheme } from '@/ui';
 import { earthColors } from '@/ui/earthColors';
 
 import { EarthMap } from './EarthMap';
@@ -118,6 +118,7 @@ export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function Ear
     setSpot(moved ? (inner.current?.camera() ?? null) : null);
     setWide(large);
   };
+  useBackCloses(wide && focused, () => resize(false));
 
   const showsCard = !!card && !failed && (wide || cardWhen === 'always');
   const bottom = showsCard ? cardHeight + spacing.sm : 0;

@@ -6,6 +6,7 @@ import type { TripContext } from '@/data/hooks';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { Album, CoverKey } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { CoverPicker } from '@/features/trip/CoverPicker';
 import { t } from '@/i18n';
 import { createAlbum, setAlbumShare, updateAlbum } from '@/services/albums';
@@ -51,7 +52,7 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
     album ? { visibility: album.visibility, sharedWith: album.sharedWith } : PRIVATE,
   );
   const [shareOpen, setShareOpen] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const { saving, setSaving } = useUnsavedGuard([name, description, coverKey, share]);
 
   const submit = async () => {
     if (saving) return;

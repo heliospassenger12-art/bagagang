@@ -27,6 +27,13 @@ export const common = {
     copyFailed: 'Copie impossible ici',
     stay: 'Rester ici quand même',
   },
+  /** Formulaire quitté avant d'enregistrer. */
+  unsaved: {
+    title: 'Quitter sans enregistrer ?',
+    message: 'Ce que vous venez d’écrire sera perdu.',
+    leave: 'Quitter',
+    stay: 'Rester',
+  },
   ok: 'OK',
   cancel: 'Annuler',
   save: 'Enregistrer',

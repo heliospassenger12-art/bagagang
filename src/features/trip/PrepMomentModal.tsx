@@ -6,7 +6,7 @@ import type { PrepCounts, PrepMoment, PrepProgress, PrepStep } from '@/domain/pr
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { sounds } from '@/services/sounds';
-import { brand, BrandTitle, Button, motion, PressableScale, Text, useSafeInsets, useTheme } from '@/ui';
+import { brand, BrandTitle, Button, motion, PressableScale, Text, useBackCloses, useSafeInsets, useTheme } from '@/ui';
 
 import { PrepSuitcase, STICKER_LANDS_AT } from './PrepSuitcase';
 import { PrepThread } from './PrepThread';
@@ -31,6 +31,7 @@ export interface PrepMomentModalProps {
  */
 export function PrepMomentModal(props: PrepMomentModalProps) {
   const reduced = useReducedMotion();
+  useBackCloses(props.visible, props.onClose);
   return (
     <Modal visible={props.visible} animationType={reduced ? 'none' : 'fade'} statusBarTranslucent navigationBarTranslucent onRequestClose={props.onClose}>
       {props.visible ? <MomentContent {...props} /> : <View style={styles.root} />}

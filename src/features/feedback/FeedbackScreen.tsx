@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { errorMessage } from '@/features/common/errorMessage';
+import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { t } from '@/i18n';
 import { FEEDBACK_MAX_LENGTH, isFeedbackAvailable, sendFeedback, type FeedbackMood } from '@/services/feedback';
 import { haptics } from '@/services/haptics';
@@ -21,7 +22,7 @@ export function FeedbackScreen() {
   const [mood, setMood] = useState<FeedbackMood | null>(null);
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | undefined>();
-  const [busy, setBusy] = useState(false);
+  const { saving: busy, setSaving: setBusy } = useUnsavedGuard([message]);
   // Sujet facultatif passé par l'écran d'origine (ex. « Aéroport CDG, infos du 15 décembre ») : joint au message.
   const params = useLocalSearchParams<{ about?: string }>();
   const about = typeof params.about === 'string' ? params.about.trim().slice(0, 80) : '';

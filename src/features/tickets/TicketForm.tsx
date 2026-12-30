@@ -10,6 +10,7 @@ import { isExcursion } from '@/domain/excursion';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ISODateTime, PlanEvent, Ticket, TicketType, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { goBackOr, planEventPath, planningPath, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
 import { ShareCard } from '@/features/planning/ShareCard';
 import { TimeZoneField } from '@/features/planning/TimeZoneField';
@@ -112,7 +113,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
   const [notes, setNotes] = useState(ticket?.notes ?? '');
   const [share, setShare] = useState<ShareSettings>(PRIVATE);
   const [addToPlanning, setAddToPlanning] = useState(true);
-  const [saving, setSaving] = useState(false);
+  const { saving, setSaving, askFirst } = useUnsavedGuard([title, day, time, location, reference, seat, passengerName, notes]);
   // Une excursion garde son rendez-vous même si son billet perd sa date.
   const linkedEvent = useRow('planEvents', ticket?.planEventId);
   const keepsEvent = !!linkedEvent && isExcursion(linkedEvent);
@@ -235,7 +236,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={editing ? t('tickets.form.editTitle') : t(scope === 'program' ? 'tickets.form.createProgramTitle' : 'tickets.form.createTitle')} back={leave} />}
+      header={<ScreenHeader title={editing ? t('tickets.form.editTitle') : t(scope === 'program' ? 'tickets.form.createProgramTitle' : 'tickets.form.createTitle')} back={() => void askFirst(leave)} />}
       footer={
         <Button
           title={editing ? t('tickets.form.save') : t('tickets.form.create')}

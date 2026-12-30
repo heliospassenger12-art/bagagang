@@ -19,6 +19,7 @@ import { defaultReminders } from '@/domain/reminders';
 import { attendanceOf, type Attendance } from '@/domain/subgroups';
 import type { ISODate, PlanEvent, PlanEventType, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { GpsPointSection } from '@/features/itinerary/GpsPointSection';
 import { itineraryPath } from '@/features/itinerary/itineraryPaths';
 import type { PointSource } from '@/features/itinerary/PointChooser';
@@ -147,7 +148,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
     if (attendanceTouched) return;
     setAttendance(next.visibility === 'group' ? { mode: 'all' } : { mode: 'people', userIds: [me.id] });
   };
-  const [saving, setSaving] = useState(false);
+  const { saving, setSaving, askFirst } = useUnsavedGuard([type, title, start, end, startTz, endTz, location, endLocation, reference, notes, startPoint, endPoint, attendance, share]);
   // « Excursion » a son propre formulaire (rendez-vous, retour, à emporter).
   const [excursion, setExcursion] = useState(false);
 
@@ -361,7 +362,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
                 ? t('itinerary.add.formTitle')
                 : t('planning.form.createTitle')
           }
-          back={leave}
+          back={() => void askFirst(leave)}
         />
       }
       footer={

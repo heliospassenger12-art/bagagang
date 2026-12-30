@@ -172,7 +172,8 @@ export class EarthView {
     this.holes = new HoleMender(map);
     map.setPadding(options.padding, OWN);
     map.setVerticalFieldOfView(fovFor(start.zoom, start.pitch), OWN);
-    if (options.gestures !== 'shared') this.root.classList.add('bge-live');
+    // Une carte figée laisse défiler la page sous le doigt.
+    if (options.interactive && options.gestures !== 'shared') this.root.classList.add('bge-live');
     this.city = new CityLayer({
       startWorker: () => new Worker(workers?.city ?? assetUrl(assets, 'city-worker.js', version)),
       streets: () => (map.getSource('streets') as unknown as { tiles?: string[] } | undefined)?.tiles?.[0] ?? null,

@@ -1,10 +1,10 @@
 import { useIsFocused } from 'expo-router';
-import { useEffect, type ReactNode } from 'react';
-import { BackHandler, Platform, StyleSheet, View } from 'react-native';
+import type { ReactNode } from 'react';
+import { Platform, StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import { t } from '@/i18n';
-import { Icon, KineticTitle, PlaneTrail, PressableScale, Screen, Text, useBarColor, useSafeInsets, useTheme } from '@/ui';
+import { Icon, KEYBOARD_DISMISS, KineticTitle, PlaneTrail, PressableScale, Screen, Text, useBackCloses, useBarColor, useSafeInsets, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
 
 /** « Où et quand ? », « Qui vient ? », « Quel budget ? ». */
@@ -32,15 +32,8 @@ export function StepScreen({ step, title, caption, onBack, closing = false, onSk
   const { spacing } = useTheme();
   const insets = useSafeInsets();
   useBarColor(useIsFocused() ? brand.colors.lagon : null);
-  // Bouton retour d'Android : la question d'avant, pas la sortie.
-  useEffect(() => {
-    if (Platform.OS !== 'android') return;
-    const listener = BackHandler.addEventListener('hardwareBackPress', () => {
-      onBack();
-      return true;
-    });
-    return () => listener.remove();
-  }, [onBack]);
+  // Retour du téléphone : la question d'avant, pas la sortie. À la première question, la croix et le retour quittent.
+  useBackCloses(!closing || Platform.OS === 'android', onBack);
 
   return (
     <Screen padded={false} edges={['bottom']} footer={footer} testID={testID}>
@@ -48,7 +41,7 @@ export function StepScreen({ step, title, caption, onBack, closing = false, onSk
       <KeyboardAwareScrollView
         bottomOffset={spacing.xl}
         keyboardShouldPersistTaps="handled"
-        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+        keyboardDismissMode={KEYBOARD_DISMISS}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: spacing.xxl }}>
         <View style={[styles.hero, { paddingTop: insets.top + spacing.sm, paddingHorizontal: spacing.xl, paddingBottom: spacing.xl }]}>

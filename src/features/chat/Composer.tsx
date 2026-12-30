@@ -182,8 +182,8 @@ const styles = StyleSheet.create({
   // Colonnes des boutons : 44 pt, alignées sur la dernière ligne du champ.
   side: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   field: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'flex-end', borderWidth: hairline, minHeight: 44 },
-  // outlineWidth 0 : retire le cadre bleu que le navigateur ajoute au champ actif (il a déjà sa bordure).
-  input: { flex: 1, minWidth: 0, paddingTop: FIELD_PADDING, paddingBottom: FIELD_PADDING, paddingHorizontal: 0, outlineWidth: 0 },
+  // Largeur 0 + style « solid » : retire le cadre que le navigateur ajoute au champ actif (il a déjà sa bordure).
+  input: { flex: 1, minWidth: 0, paddingTop: FIELD_PADDING, paddingBottom: FIELD_PADDING, paddingHorizontal: 0, outlineWidth: 0, outlineStyle: 'solid' },
   mic: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   send: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
 });

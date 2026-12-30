@@ -286,6 +286,7 @@ export const trip = {
     title: 'Vos dates',
     toPick: 'À choisir',
     noReturn: 'Sans date de retour',
+    past: 'Ce jour de départ est déjà passé.',
     pickMonth: '{month}, changer de mois',
     previous: 'Mois précédent',
     next: 'Mois suivant',

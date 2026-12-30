@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import type { TripContext } from '@/data/hooks';
@@ -18,6 +18,7 @@ import {
   Card,
   Chip,
   DateField,
+  KEYBOARD_DISMISS,
   MoreOptions,
   Screen,
   ScreenHeader,
@@ -242,7 +243,7 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
         bottomOffset={spacing.xl}
         keyboardShouldPersistTaps="handled"
         // Faire défiler le formulaire range le clavier (le pavé numérique de l'iPhone n'a pas de touche « OK »).
-        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+        keyboardDismissMode={KEYBOARD_DISMISS}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.lg }}>
         {/* Privé ou partagé : toujours visible en haut, et mis à jour dès qu'on touche l'interrupteur. */}

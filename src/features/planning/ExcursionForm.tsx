@@ -21,6 +21,7 @@ import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import { attendanceOf, sameTimeAs, type Attendance } from '@/domain/subgroups';
 import type { PlanEvent, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { GpsPointSection } from '@/features/itinerary/GpsPointSection';
 import { itineraryPath } from '@/features/itinerary/itineraryPaths';
 import type { PointSource } from '@/features/itinerary/PointChooser';
@@ -131,7 +132,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
   const [optionsOpen, setOptionsOpen] = useState(
     () => !!preset?.point || !!(stored && (stored.provider || stored.startTime || stored.bring.length || stored.notes)) || !!event?.reference || lastDay !== null,
   );
-  const [saving, setSaving] = useState(false);
+  const { saving, setSaving, askFirst } = useUnsavedGuard([kind, title, day, meetTime, place, backTime, lastDay, provider, departure, bring, reference, notes, point, attendance, share]);
 
   /** Retour : le jour du rendez-vous (ou le dernier jour choisi), le lendemain si l'heure tombe avant. */
   const end = useMemo(() => {
@@ -230,7 +231,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={t(editing ? 'planning.excursion.form.editTitle' : 'planning.excursion.form.createTitle')} back={leave} />}
+      header={<ScreenHeader title={t(editing ? 'planning.excursion.form.editTitle' : 'planning.excursion.form.createTitle')} back={() => void askFirst(leave)} />}
       footer={
         <Button
           title={t(editing ? 'planning.form.save' : 'planning.excursion.form.create')}

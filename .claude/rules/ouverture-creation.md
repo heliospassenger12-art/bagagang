@@ -51,7 +51,7 @@ paths:
   par écran (`StepScreen` : bandeau Lagon, trois traits, un seul bouton, « Passer » si utile) : 1 « Où et quand ? »
   (`NewTripForm` : destination et dates, RIEN d'autre ; le nom est celui de la destination et se change dans « Modifier le
   voyage », seul usage de `TripForm` ; dates : UN calendrier pour les deux, `TripDatesCard` +
-  `TripDatesSheet`, règles dans `dateRange.ts`, aussi dans « Modifier le voyage » : il reste ouvert entre le départ et le
+  `TripDatesSheet`, règles dans `dateRange.ts`, aussi dans « Modifier le voyage » (changer le départ garde le retour déjà choisi s'il vient encore après ; un jour passé est grisé et une ligne le dit, sans l'interdire) : il reste ouvert entre le départ et le
   retour, qui est au plus tôt le lendemain ; le DÉPART SEUL suffit, « Sans date de retour » : c'est un ALLER SIMPLE, `Trip.oneWay`, `src/domain/oneWay.ts` ; ne jamais inventer ni
   réclamer un retour, ne jamais montrer `endDate` ni une durée dans ce cas : `formatTripDates` partout ; `endDate` n'est alors que la fin de la période à
   organiser ; en ligne `end_date` = `OPEN_END`, sans nouvelle colonne ; rangé avec les anciens voyages 30 jours après le départ) ; le voyage est CRÉÉ ici, puis `/trip/<id>/start?step=who|budget|where` (`TripStartScreen`) :

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Platform, View } from 'react-native';
+import { View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import { buildCaption, buildHashtags, getSocialFormat, MAX_CAROUSEL, type SocialFormatId } from '@/domain/social';
@@ -8,7 +8,7 @@ import { CurrentUserChip } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { copyCaption, isInstagramStoriesDirectShareAvailable } from '@/services/share';
-import { Button, Card, Divider, Screen, ScreenHeader, SectionHeader, Text, useTheme, useToast } from '@/ui';
+import { Button, Card, Divider, KEYBOARD_DISMISS, Screen, ScreenHeader, SectionHeader, Text, useTheme, useToast } from '@/ui';
 
 import { CaptionEditor } from './CaptionEditor';
 import { CAPTION_MAX_LENGTH, toggleCaptionTag } from './captionTags';
@@ -130,9 +130,7 @@ export function ShareComposer({ trip, me, usersById, selection, sources, onRemov
       <KeyboardAwareScrollView
         bottomOffset={spacing.xl}
         keyboardShouldPersistTaps="handled"
-        // Faire glisser l'écran range le clavier. Pas dans un navigateur : le moindre défilement
-        // automatique y ferait perdre le curseur.
-        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : Platform.OS === 'android' ? 'on-drag' : 'none'}
+        keyboardDismissMode={KEYBOARD_DISMISS}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: spacing.xxl }}>
         <View style={{ paddingHorizontal: spacing.lg, gap: spacing.md }}>

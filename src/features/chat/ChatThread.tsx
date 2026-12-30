@@ -1,6 +1,6 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { FlatList, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 
 import { useRows } from '@/data/db';
@@ -28,6 +28,7 @@ import {
   ActionSheet,
   confirm,
   Icon,
+  KEYBOARD_DISMISS,
   Screen,
   ScreenHeader,
   Text,
@@ -426,7 +427,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
             style={styles.flex}
             contentContainerStyle={{ paddingVertical: spacing.sm }}
             keyboardShouldPersistTaps="handled"
-            keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+            keyboardDismissMode={KEYBOARD_DISMISS}
             showsVerticalScrollIndicator={false}
             initialNumToRender={20}
             windowSize={11}

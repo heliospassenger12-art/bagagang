@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Platform, StyleSheet, View, type ListRenderItem } from 'react-native';
+import { FlatList, StyleSheet, View, type ListRenderItem } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { useRows } from '@/data/db';
@@ -35,6 +35,7 @@ import {
   EmptyState,
   Icon,
   IconButton,
+  KEYBOARD_DISMISS,
   ProgressBar,
   Screen,
   ScreenHeader,
@@ -478,7 +479,7 @@ export function ChecklistDetailContent({ ctx, list, frozenItems, onFreeze, onBac
           listRef.current?.scrollToOffset({ offset: info.averageItemLength * info.index, animated: true })
         }
         keyboardShouldPersistTaps="handled"
-        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+        keyboardDismissMode={KEYBOARD_DISMISS}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xl }}
       />

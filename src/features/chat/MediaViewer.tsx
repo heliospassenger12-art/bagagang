@@ -5,7 +5,7 @@ import { deviceTimeZone, formatTime } from '@/domain/dates';
 import type { ChatMessage } from '@/domain/types';
 import { t } from '@/i18n';
 import { useLocalFileUri } from '@/features/common/useLocalFileUri';
-import { darkColors, IconButton, Text, useSafeInsets, useTheme } from '@/ui';
+import { darkColors, IconButton, Text, useBackCloses, useSafeInsets, useTheme } from '@/ui';
 
 import { VideoPane } from './VideoPane';
 
@@ -28,6 +28,7 @@ export function MediaViewer({ message, senderName, mine, onClose }: MediaViewerP
   const { spacing } = useTheme();
   const insets = useSafeInsets();
   const uri = useLocalFileUri(message?.mediaFile);
+  useBackCloses(!!message, onClose);
   const isVideo = message?.kind === 'video';
   const caption = message ? message.text.trim() : '';
 

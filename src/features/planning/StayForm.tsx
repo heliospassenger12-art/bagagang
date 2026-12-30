@@ -6,6 +6,7 @@ import type { TripContext } from '@/data/hooks';
 import { addDays, parseISODate, pickerDateToUtc, toISODate, utcToPickerDate } from '@/domain/dates';
 import { isRoadTrip } from '@/domain/roadTrip';
 import { errorMessage } from '@/features/common/errorMessage';
+import { leaveUnsaved, useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { ImportBookingSheet, saveImport, useNextPrepStep, usePrepReturn } from '@/features/trip';
 import { t } from '@/i18n';
 import { placeImportedEvent } from '@/services/bookingImport';
@@ -74,7 +75,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   const [importKey, setImportKey] = useState(0);
   const [manual, setManual] = useState(false);
   const [error, setError] = useState<string | undefined>(undefined);
-  const [saving, setSaving] = useState(false);
+  const { saving, setSaving } = useUnsavedGuard([other, address]);
 
   const leave = () => goBackOr(`/trip/${tripId}`);
   // Venu du fil « Préparer le voyage » : une fois enregistré, on enchaîne sur l'étape suivante.
@@ -268,6 +269,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
             .then(({ failed }) => {
               toast.show(t(failed ? 'trip.import.failed' : 'trip.import.added'), { tone: failed ? 'danger' : 'success' });
               const housed = pending.items.some((item) => item.booking.kind === 'lodging');
+              leaveUnsaved();
               (fromThread && housed && !failed ? goNext : leave)();
             })
             .catch((failure: unknown) => toast.show(errorMessage(failure), { tone: 'danger' }));

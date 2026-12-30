@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { BackHandler, Platform, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Platform, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import { useTable } from '@/data/db';
 import { session, useSession } from '@/data/session';
@@ -11,7 +11,7 @@ import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { leaveTrip } from '@/services/onlineTrips';
 import { deleteTrip } from '@/services/trips';
-import { Button, roundColor, Screen, useTheme, useToast, type ScreenProps } from '@/ui';
+import { Button, roundColor, Screen, useBackCloses, useTheme, useToast, type ScreenProps } from '@/ui';
 import { useSafeInsets } from '@/ui/useSafeInsets';
 
 import type { useMyTrips } from './useMyTrips';
@@ -47,14 +47,7 @@ export function TripsBoard({ when, mine, top, bottom, header, edges, testID }: T
   const [wantsEdit, setEditing] = useState(false);
   const editing = wantsEdit && list.length > 0;
   useFocusEffect(useCallback(() => () => setEditing(false), []));
-  useEffect(() => {
-    if (!editing || Platform.OS === 'web') return undefined;
-    const listener = BackHandler.addEventListener('hardwareBackPress', () => {
-      setEditing(false);
-      return true;
-    });
-    return () => listener.remove();
-  }, [editing]);
+  useBackCloses(editing, () => setEditing(false));
 
   const scroll = useRef<ScrollViewInstance>(null);
   const frame = useRef({ y: 0, height: 0, content: 0 });

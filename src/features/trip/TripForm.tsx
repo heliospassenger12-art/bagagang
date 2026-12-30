@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import { ALL_COUNTRIES } from '@/data/destinations';
@@ -8,6 +8,7 @@ import { destinationDefaults } from '@/domain/destinations';
 import { CURRENCY_CODES, getCurrency } from '@/domain/money';
 import { isRoadTrip } from '@/domain/roadTrip';
 import type { CoverKey, ID, ISODate, TripType, User } from '@/domain/types';
+import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { t } from '@/i18n';
 import { MobilityField } from '@/features/transport';
 import { haptics } from '@/services/haptics';
@@ -15,6 +16,7 @@ import {
   Button,
   Chip,
   COVER_BY_TRIP_TYPE,
+  KEYBOARD_DISMISS,
   MoreOptions,
   Screen,
   Text,
@@ -101,7 +103,7 @@ export function TripForm({
 
   const [values, setValues] = useState<TripFormValues>(initialValues);
   const [errors, setErrors] = useState<TripFormErrors>({});
-  const [submitting, setSubmitting] = useState(false);
+  const { saving: submitting, setSaving: setSubmitting } = useUnsavedGuard([values]);
   // Road trip : plusieurs étapes, écrites dans la destination (« Lisbonne → Porto »).
   const [road, setRoad] = useState(() => isRoadTrip(initialValues.destination));
   // Tant que l'utilisateur n'a pas choisi lui-même une illustration, elle suit le type de voyage.
@@ -238,7 +240,7 @@ export function TripForm({
         bottomOffset={spacing.xl}
         keyboardShouldPersistTaps="handled"
         // Faire défiler le formulaire range le clavier (le pavé numérique de l'iPhone n'a pas de touche « OK »).
-        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+        keyboardDismissMode={KEYBOARD_DISMISS}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.lg }}>
         {nameField}

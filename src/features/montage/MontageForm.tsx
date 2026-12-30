@@ -21,6 +21,7 @@ import {
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ID, MediaItem, Montage, MontageFormat, User } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { Notice } from '@/features/share/Notice';
 import { t, tn } from '@/i18n';
@@ -92,7 +93,7 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
   // Empreinte de l'accord coché : si les médias concernés changent, la case se décoche toute seule.
   const [consentFor, setConsentFor] = useState<string | null>(null);
   const [consentError, setConsentError] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const { saving, setSaving } = useUnsavedGuard([title, format, intro, mediaIds]);
 
   // Un média supprimé ou devenu invisible pendant la saisie sort tout seul de la liste.
   const items = useMemo(

@@ -5,6 +5,7 @@ import { useRows, useTable } from '@/data/db';
 import { useTripContext } from '@/data/hooks';
 import { useIsTripOnline } from '@/data/syncState';
 import { errorMessage } from '@/features/common/errorMessage';
+import { leaveUnsaved } from '@/features/common/useUnsavedGuard';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { leaveTrip } from '@/services/onlineTrips';
@@ -85,6 +86,7 @@ export function EditTripScreen() {
     if (!confirmed) return;
     try {
       // On quitte d'abord les écrans du voyage : ils ne doivent pas afficher « voyage introuvable ».
+      leaveUnsaved();
       router.dismissTo('/');
       await deleteTrip(trip.id, me.id);
       haptics.success();
@@ -100,6 +102,7 @@ export function EditTripScreen() {
     setLeaving(true);
     try {
       await leaveTrip(trip.id, me.id);
+      leaveUnsaved();
       router.dismissTo('/');
       haptics.success();
       toast.show(t('trip.overview.left'), { tone: 'success' });

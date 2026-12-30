@@ -26,6 +26,19 @@ describe('dates du voyage en deux touchers', () => {
     expect(closeRange(dropEnd(openRange('2027-05-03', '2027-05-07', 'end')), '2027-05-07')).toEqual({ start: '2027-05-03', end: null });
   });
 
+  it('changer le départ garde le retour déjà choisi, sauf s’il tombe avant', () => {
+    const opened = openRange('2027-05-03', '2027-05-07', 'start');
+    const moved = pickDay(opened, '2027-05-05');
+    expect(moved).toEqual({ draft: { start: '2027-05-05', end: '2027-05-07', picking: 'end', touched: true }, done: false });
+    expect(closeRange(moved.draft)).toEqual({ start: '2027-05-05', end: '2027-05-07' });
+    // Le retour reste modifiable au toucher suivant.
+    expect(pickDay(moved.draft, '2027-05-09').draft.end).toBe('2027-05-09');
+    expect(pickDay(opened, '2027-05-07').draft.end).toBeNull();
+    expect(pickDay(opened, '2027-05-20').draft).toMatchObject({ start: '2027-05-20', end: null, picking: 'end' });
+    // Un jour d'avant touché du côté « Retour » : c'est le départ qui change, pas le retour qui s'efface.
+    expect(pickDay(openRange('2027-05-03', '2027-05-07', 'end'), '2027-05-01').draft).toMatchObject({ start: '2027-05-01', end: '2027-05-07' });
+  });
+
   it('corriger : « Retour » garde le départ ; ouvrir et fermer ne change rien', () => {
     const opened = openRange('2027-05-03', '2027-05-07', 'end');
     expect(closeRange(opened, '2027-05-07')).toBeNull();

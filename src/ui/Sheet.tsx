@@ -20,6 +20,8 @@ import { motion } from './motion';
 import { Text } from './Text';
 import { hairline } from './theme';
 import { useTheme } from './ThemeProvider';
+import { useBackCloses } from './useBackCloses';
+import { useFreshTouch } from './useFreshTouch';
 import { useSafeInsets } from './useSafeInsets';
 
 export interface SheetProps {
@@ -76,6 +78,8 @@ export function Sheet({
   // `mounted` reste vrai un court instant après `visible = false`, le temps de l'animation de sortie.
   const [mounted, setMounted] = useState(visible);
   if (visible && !mounted) setMounted(true);
+  useBackCloses(visible, onClose);
+  useFreshTouch(visible);
   const progress = useSharedValue(0);
   const panelHeight = useSharedValue(windowHeight);
 

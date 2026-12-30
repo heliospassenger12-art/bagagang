@@ -33,8 +33,9 @@ const MARK = 72;
 type Handle = 'low' | 'high';
 
 /**
- * Curseur à deux poignées (fourchette). On glisse le doigt n'importe où sur la barre : la poignée la
- * plus proche suit. Chaque poignée est réglable à VoiceOver (balayer vers le haut / le bas).
+ * Curseur à deux poignées (fourchette). On glisse le doigt n'importe où sur la barre : la poignée la plus proche avance
+ * d'autant. Poser le doigt, ou faire défiler la page en passant dessus, ne change rien. Chaque poignée est réglable à
+ * VoiceOver (balayer vers le haut / le bas).
  */
 export function RangeSlider({
   steps,
@@ -49,7 +50,8 @@ export function RangeSlider({
 }: RangeSliderProps) {
   const { colors } = useTheme();
   const [width, setWidth] = useState(0);
-  const active = useRef<Handle>('high');
+  /** La poignée tenue et son cran au moment où le doigt se pose ; `null` : les deux se touchent, le sens décidera. */
+  const held = useRef<{ handle: Handle | null; from: number }>({ handle: 'high', from: 0 });
   // Valeurs à jour pour les gestes (le PanResponder est créé une seule fois).
   const latest = useRef({ low, high, steps, width, onChange });
   useLayoutEffect(() => {
@@ -64,7 +66,7 @@ export function RangeSlider({
   };
   const moveTo = (step: number) => {
     const { low: l, high: h, onChange: change } = latest.current;
-    const next = active.current === 'low' ? { low: Math.min(step, h), high: h } : { low: l, high: Math.max(step, l) };
+    const next = held.current.handle === 'low' ? { low: Math.min(step, h), high: h } : { low: l, high: Math.max(step, l) };
     if (next.low !== l || next.high !== h) {
       haptics.selection();
       change(next.low, next.high);
@@ -73,18 +75,20 @@ export function RangeSlider({
   const pan = usePanGesture({
     disableReanimated: true,
     // Glisser à l'horizontale règle le curseur ; un geste vertical laisse défiler la page.
-    activeOffsetX: [-4, 4],
-    failOffsetY: [-12, 12],
+    activeOffsetX: [-8, 8],
+    failOffsetY: [-10, 10],
     onBegin: (event) => {
       const step = stepAt(event.x);
       const { low: l, high: h } = latest.current;
-      // Poignée la plus proche ; si elles se touchent, on part du côté où le doigt se trouve.
-      if (step === l && step === h) active.current = step === 0 ? 'high' : 'low';
-      else if (Math.abs(step - l) !== Math.abs(step - h)) active.current = Math.abs(step - l) < Math.abs(step - h) ? 'low' : 'high';
-      else active.current = step < l ? 'low' : 'high';
-      moveTo(step);
+      const handle = l === h ? null : Math.abs(step - l) < Math.abs(step - h) ? 'low' : 'high';
+      held.current = { handle, from: handle === 'low' ? l : h };
     },
-    onUpdate: (event) => moveTo(stepAt(event.x)),
+    onUpdate: (event) => {
+      const { steps: count, width: w } = latest.current;
+      const moved = Math.round((event.translationX / Math.max(1, w - THUMB)) * count);
+      if (moved !== 0) held.current.handle ??= moved < 0 ? 'low' : 'high';
+      if (held.current.handle) moveTo(Math.min(count, Math.max(0, held.current.from + moved)));
+    },
   });
 
   const usable = Math.max(0, width - THUMB);

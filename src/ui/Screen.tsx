@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import type { Edge } from 'react-native-safe-area-context';
 
+import { KEYBOARD_DISMISS } from './keyboard';
 import { hairline } from './theme';
 import { useTheme } from './ThemeProvider';
 import { useSafeInsets } from './useSafeInsets';
@@ -87,7 +88,7 @@ export function Screen({
       style={styles.flex}
       contentContainerStyle={[styles.scrollContent, contentPadding, contentContainerStyle]}
       keyboardShouldPersistTaps="handled"
-      keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+      keyboardDismissMode={KEYBOARD_DISMISS}
       showsVerticalScrollIndicator={false}>
       {children}
     </ScrollView>

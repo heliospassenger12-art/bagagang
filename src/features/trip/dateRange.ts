@@ -1,6 +1,7 @@
 /**
  * Dates du voyage en DEUX touchers sur le même calendrier : le départ, puis le retour (au moins un jour plus tard),
- * ou en UN seul : sans retour, c'est un aller simple. L'app n'invente jamais un retour (demande du propriétaire, 27/12).
+ * ou en UN seul : sans retour, c'est un aller simple. L'app n'invente jamais un retour (demande du propriétaire, 27/12) et
+ * n'efface jamais celui qui est déjà choisi, tant qu'il reste après le départ.
  * Logique pure, testée dans dateRange.test.ts ; l'écran est `TripDatesSheet`, le même sur iPhone et sur le site.
  */
 import { addDays } from '@/domain/dates';
@@ -31,8 +32,9 @@ export function pickDay(draft: RangeDraft, day: ISODate): { draft: RangeDraft; d
     // Le jour du départ n'est pas un retour : rien ne change, le retour reste à choisir.
     if (day === draft.start) return { draft, done: false };
   }
-  // Premier toucher, ou jour AVANT le départ : c'est le nouveau départ.
-  return { draft: { start: day, end: null, picking: 'end', touched: true }, done: false };
+  // Premier toucher, ou jour AVANT le départ : c'est le nouveau départ. Le retour déjà choisi reste s'il tient encore.
+  const end = draft.end && draft.end > day ? draft.end : null;
+  return { draft: { start: day, end, picking: 'end', touched: true }, done: false };
 }
 
 /** Le retour est retiré : aller simple. */

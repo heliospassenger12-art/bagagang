@@ -42,6 +42,12 @@ export function TripDatesSheet({ visible, draft, onDay, onSide, onNoReturn, onDo
           ))}
         </View>
         <Calendar draft={draft} onDay={onDay} />
+        {/* Un voyage déjà commencé, ou à ranger après coup, est permis : on prévient seulement. */}
+        {draft.touched && draft.start && draft.start < todayISO() ? (
+          <Text variant="footnote" tone="secondary" align="center" accessibilityLiveRegion="polite" testID="trip-dates-past">
+            {t('trip.dates.past')}
+          </Text>
+        ) : null}
         {draft.end ? <Button title={t('trip.dates.noReturn')} variant="ghost" onPress={onNoReturn} fullWidth testID="trip-dates-no-return" /> : null}
       </View>
     </Sheet>
@@ -152,7 +158,7 @@ function Calendar({ draft, onDay }: { draft: RangeDraft; onDay: (day: ISODate) =
                         align="center"
                         weight={edge ? 'bold' : undefined}
                         maxFontSizeMultiplier={1.3}
-                        style={{ color: edge ? colors.onPrimary : colors.text }}>
+                        style={{ color: edge ? colors.onPrimary : day < today ? colors.textTertiary : colors.text }}>
                         {String(Number(day.slice(8)))}
                       </Text>
                     </View>
