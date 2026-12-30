@@ -34,6 +34,10 @@ describe('cadrages des cartes de l’app', () => {
     // On cherche autre chose, ou l'écran ne dit pas ce qu'il montre : la carte y va.
     expect(holdFrame(held, more, 'Paris, plages', true).frame).toBe(more);
     expect(holdFrame({ ...held, about: undefined }, more, undefined, true).frame).toBe(more);
+    // Autre sujet, même cadrage : la carte ne bouge pas, et on retient le nouveau sujet.
+    const same = holdFrame(held, first, 'Paris, plages', true);
+    expect(same).toEqual({ frame: first, asked: first, about: 'Paris, plages' });
+    expect(holdFrame(same, more, 'Paris, plages', true).frame).toBe(first);
   });
 
   it('sait si un point se cache sous le bouton en haut à droite', () => {

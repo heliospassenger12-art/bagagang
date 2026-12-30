@@ -7,11 +7,13 @@ import { cardInView } from '@/domain/cardInView';
 import type { FamilyKey } from '@/domain/families';
 import type { SearchAnswer } from '@/domain/explorerSearch';
 import type { EarthPadding, EarthPin } from '@/earth/protocol';
+import { useSteady } from '@/features/common/useSteady';
 import { EarthMap } from '@/features/earth/EarthMap';
 import type { EarthMapHandle } from '@/features/earth/earthMapTypes';
 import { frameOfPoints } from '@/features/earth/frames';
 import { MapBoundary } from '@/features/earth/MapBoundary';
 import { MapButtons } from '@/features/earth/MapButtons';
+import { useHeldFrame } from '@/features/earth/useHeldFrame';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { elevation, globeColors, Text, useSafeInsets, useTheme } from '@/ui';
@@ -75,12 +77,14 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
   const alike = answer !== null && answer.found.length === 0 && answer.near.length > 0;
   const line = alike ? t('discover.search.near') : answer && answer.found.length > 0 ? searchLine(answer, noDog) : null;
   const current = family && families.includes(family) ? family : (families[0] ?? null);
-  // Une nouvelle liste recadre la carte : elle ne change que si l'on change de famille ou de mots.
-  const { shown, near } = useMemo(
-    () => opened((answer ? (answer.found.length > 0 ? answer.found : answer.near) : current ? placesOf(current) : []).slice(0, MOST)),
-    // `placesOf` ne dépend que de `ranked`.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [answer, current, ranked],
+  // Relue par la synchro avec les mêmes lieux, c'est la même liste : ni la bande ni la carte ne bougent.
+  const { shown, near } = useSteady(
+    useMemo(
+      () => opened((answer ? (answer.found.length > 0 ? answer.found : answer.near) : current ? placesOf(current) : []).slice(0, MOST)),
+      // `placesOf` ne dépend que de `ranked`.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [answer, current, ranked],
+    ),
   );
   // Toujours un lieu mis en avant : le même corail sur sa carte et sur son épingle.
   const selectedId = shown.some((entry) => entry.place.id === chosenId) ? chosenId : (shown[0]?.place.id ?? null);
@@ -100,7 +104,12 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
     ],
     [anchor, shown, selectedId, colors.accent, colors.primary, current, searching],
   );
-  const frame = useMemo(() => (anchor ? frameOfPoints([anchor, ...near.map((entry) => entry.place)], { maxZoom: 15.4 }) : undefined), [anchor, near]);
+  // Une autre famille ou d'autres mots recadrent la carte. Le reste (un ami ajoute une envie, le catalogue arrive) ne la reprend
+  // pas à qui l'a déjà bougée ou fait défiler les lieux.
+  const { frame, latest, setMoved } = useHeldFrame(
+    useMemo(() => (anchor ? frameOfPoints([anchor, ...near.map((entry) => entry.place)], { maxZoom: 15.4 }) : undefined), [anchor, near]),
+    `${anchor?.key}/${searching ? query.trim() : current}`,
+  );
   // La carte s'ouvre sur ce cadre-là, puis elle vole vers les suivants.
   const [opening] = useState(frame);
   const [initial] = useState(() => ({ lon: anchor?.longitude ?? 0, lat: anchor?.latitude ?? 0, zoom: 13 }));
@@ -121,11 +130,13 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
     once(500, () => (gliding.current = false));
     strip.current?.scrollToOffset({ offset: Math.max(0, spacing.lg + index * STEP - (screenWidth - CARD.width) / 2), animated });
   };
-  // Autre liste (famille, recherche, lieux qui arrivent) : la bande suit le lieu mis en avant.
+  // Autre liste (famille, recherche, lieux qui arrivent) : la bande suit le lieu mis en avant. Les mêmes lieux dans le même
+  // ordre : elle ne bouge pas sous le doigt.
+  const order = shown.map((entry) => entry.place.id).join();
   useEffect(() => {
     glideTo(Math.max(0, shown.findIndex((entry) => entry.place.id === selectedId)), false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shown]);
+  }, [order]);
   if (!anchor) return null;
 
   /** La carte de lieu sous les yeux allume son épingle ; quand le doigt s'arrête, la ville glisse jusqu'à elle. */
@@ -134,6 +145,7 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
     const place = shown[cardInView(contentOffset.x, layoutMeasurement.width, contentSize.width, { first: spacing.lg, width: CARD.width, gap: GAP, count: shown.length })]?.place;
     if (!place) return;
     if (place.id !== selectedId) setSelectedId(place.id);
+    setMoved(true);
     once(260, () => {
       const camera = map.current?.camera();
       if (camera) map.current?.fly({ ...camera, lon: place.longitude, lat: place.latitude }, { ms: 500 });
@@ -150,9 +162,14 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
     if (id === 'center') return;
     haptics.selection();
     setSelectedId(id);
+    setMoved(true);
     if (index >= 0) glideTo(index, true);
   };
   const open = (id: string) => router.push(placePath(ctx.tripId, id, anchor.key));
+  const recenter = () => {
+    setMoved(false);
+    if (latest) map.current?.fit(latest, 800);
+  };
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background }]} testID="explore-map-screen">
@@ -167,6 +184,7 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
             selectedId={selectedId}
             clusterRadius={34}
             onPin={pick}
+            onCamera={(_camera, { byUser }) => byUser && setMoved(true)}
             onFallback={setFlat}
             fallback={null}
             style={styles.fill}
@@ -180,7 +198,7 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
         </View>
       ) : (
         <View style={[styles.floating, { right: spacing.md, top: topHeight + spacing.xs }]} pointerEvents="box-none">
-          <MapButtons buttons={[{ icon: 'scan-outline', label: t('discover.explore.recenter'), onPress: () => frame && map.current?.fit(frame, 800), testID: 'explore-map-recenter' }]} />
+          <MapButtons buttons={[{ icon: 'scan-outline', label: t('discover.explore.recenter'), onPress: recenter, testID: 'explore-map-recenter' }]} />
         </View>
       )}
       <View style={[styles.floating, styles.wide, { bottom: spacing.md }]} pointerEvents="box-none">

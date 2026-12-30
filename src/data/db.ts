@@ -14,6 +14,7 @@ import { useMemo } from 'react';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { sameContent } from '@/domain/sameContent';
 import type { BaseEntity, ID, ISODateTime, TableName, Tables } from '@/domain/types';
 
 import { debouncedStorage } from './storage';
@@ -173,6 +174,9 @@ export const db = {
    * `serverWins` : la version lue sur le serveur fait foi, même si l'heure du téléphone la dit plus ancienne
    * (un téléphone à l'heure fausse ne doit pas ignorer les corrections des autres). Le moteur ne l'utilise que
    * quand aucun changement local n'attend d'être envoyé.
+   *
+   * Une ligne qui n'apporte rien de nouveau n'est pas réécrite : le moteur relit la dernière minute à chaque passage, et une
+   * copie neuve de la même ligne redessinerait les écrans toutes les trente secondes (livre à refaire, carte qui se recadre).
    */
   applyRemote<K extends TableName>(change: Omit<Change<K>, 'origin'>, options: { serverWins?: boolean } = {}): void {
     if (change.op === 'delete') {
@@ -182,6 +186,7 @@ export const db = {
       const current = db.get(change.table, change.id) as BaseEntity | undefined;
       // « Le dernier qui écrit gagne » : on ignore une version plus ancienne que la nôtre.
       if (!options.serverWins && current && current.updatedAt > (change.row as BaseEntity).updatedAt) return;
+      if (current && sameContent(current, change.row)) return;
       writeRow(change.table, change.row);
     }
     emit({ ...change, origin: 'remote' } as Change);

@@ -6,12 +6,13 @@ import { onWebFilesReady, webFilesVersion } from '@/services/webFiles';
 
 /**
  * Redessine le composant quand un fichier arrive : reçu d'un autre participant (téléphone) ou lu dans la
- * base du navigateur (site). À poser dans tout composant qui appelle `uriFor` pour afficher.
+ * base du navigateur (site). À poser dans tout composant qui appelle `uriFor` pour afficher. Rend un compteur, qui change à
+ * chaque arrivée.
  */
-export function useFilesArrival(): void {
-  useSyncState((state) => state.filesVersion);
+export function useFilesArrival(): number {
+  const received = useSyncState((state) => state.filesVersion);
   // Un compteur relu à l'abonnement : au démarrage, un fichier peut être prêt AVANT que l'écran n'écoute.
-  useSyncExternalStore(onWebFilesReady, webFilesVersion, webFilesVersion);
+  return received + useSyncExternalStore(onWebFilesReady, webFilesVersion, webFilesVersion);
 }
 
 /**

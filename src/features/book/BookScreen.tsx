@@ -81,6 +81,9 @@ function BookContent({ ctx }: { ctx: TripContext }) {
   const pageWidth = Math.min(Math.round(width * 0.74), 340);
   const step = pageWidth + spacing.md;
   const cover = tripCover(trip) as number;
+  // Pas de livre à montrer : ce qui manque, précisément.
+  const picks = choices.some(({ album, preselected }) => isPicked(album.id, preselected));
+  const why = !ready ? 'book.loading' : !picks ? 'book.nothingPicked' : selection.photos.length === 0 ? 'book.onlyOthers' : 'book.notHere';
   const book = useBookFile({ pages, photos: uris, cover, tripName: trip.name, title: t('book.title'), printer: false });
   const { progress } = book;
 
@@ -168,8 +171,8 @@ function BookContent({ ctx }: { ctx: TripContext }) {
         ) : (
           <View style={[styles.waiting, { height: (pageWidth * BOOK_PAGE.height) / BOOK_PAGE.width, gap: spacing.md }]}>
             {ready ? null : <ActivityIndicator color={memoryColors.all.fill} />}
-            <Text tone="secondary" align="center">
-              {t(ready ? 'book.nothingPicked' : 'book.loading')}
+            <Text tone="secondary" align="center" style={{ paddingHorizontal: spacing.xl }} testID="book-why">
+              {t(why)}
             </Text>
           </View>
         )}

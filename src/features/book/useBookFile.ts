@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { sameContent } from '@/domain/sameContent';
 import { bookFileName, type BookPage } from '@/domain/tripBook';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
@@ -18,13 +19,16 @@ export interface BookFile {
   share: () => Promise<void>;
 }
 
-/** Un PDF du livre : le fabriquer, le partager, l'oublier dès qu'il ne correspond plus aux pages. */
+/**
+ * Un PDF du livre : le fabriquer, le partager, l'oublier dès qu'il ne correspond plus aux pages. Les pages se comparent par
+ * leur CONTENU : une relecture du voyage en refait une copie neuve sans que rien n'ait changé.
+ */
 export function useBookFile(job: Omit<TripBookJob, 'pages'> & { pages: readonly BookPage[] }): BookFile {
-  const { pages, title, tripName } = job;
+  const { pages, cover, title, tripName } = job;
   const toast = useToast();
   const [progress, setProgress] = useState<BookFile['progress']>(null);
-  const [made, setMade] = useState<{ uri: string; pages: readonly BookPage[] } | null>(null);
-  const uri = made && made.pages === pages ? made.uri : null;
+  const [made, setMade] = useState<{ uri: string; pages: readonly BookPage[]; cover: number } | null>(null);
+  const uri = useMemo(() => (made && made.cover === cover && sameContent(made.pages, pages) ? made.uri : null), [made, cover, pages]);
   useEffect(() => (made ? () => dropTripBook(made.uri) : undefined), [made]);
   const alive = useRef(true);
   useEffect(() => {
@@ -50,7 +54,7 @@ export function useBookFile(job: Omit<TripBookJob, 'pages'> & { pages: readonly 
       return;
     }
     haptics.success();
-    setMade({ uri: file, pages });
+    setMade({ uri: file, pages, cover });
   };
 
   const share = async () => {

@@ -191,6 +191,7 @@ function noteArrivals(tripId: ID, memberIds: ID[]): void {
 
 function setKnownMembers(tripId: ID, memberIds: ID[]): void {
   noteArrivals(tripId, memberIds);
+  if (syncState.get().knownMembers[tripId]?.join() === memberIds.join()) return;
   syncState.set({ knownMembers: { ...syncState.get().knownMembers, [tripId]: memberIds } });
 }
 

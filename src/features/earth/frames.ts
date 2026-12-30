@@ -50,7 +50,8 @@ export interface HeldFrame {
  * qu'avant) alors que la personne avait déjà mené la carte ailleurs (`moved`) : on la lui laisse.
  */
 export function holdFrame(held: HeldFrame, asked: EarthFrame | undefined, about: string | undefined, moved: boolean): HeldFrame {
-  if (held.asked === asked) return held;
+  // Le même cadrage : la carte ne bouge pas, même si elle montre maintenant autre chose.
+  if (held.asked === asked) return held.about === about ? held : { ...held, about };
   return { frame: moved && about !== undefined && about === held.about ? held.frame : asked, asked, about };
 }
 

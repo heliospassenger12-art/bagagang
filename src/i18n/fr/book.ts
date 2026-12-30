@@ -36,6 +36,9 @@ export const book = {
   emptyMessage: 'Ajoutez des photos à un album : le livre se remplira tout seul, jour par jour.',
   emptyAction: 'Ouvrir les albums',
   nothingPicked: 'Cochez au moins un album.',
+  /** Un album est coché, mais toutes ses photos sont à d'autres : l'interrupteur est plus bas. */
+  onlyOthers: 'Ces photos ne sont pas de vous. Ajoutez-les plus bas, avec l’accord de leur auteur.',
+  notHere: 'Les photos choisies ne sont pas sur cet appareil.',
   create: 'Créer le livre',
   creating: 'Page {done} sur {total}…',
   share: 'Partager ou enregistrer',

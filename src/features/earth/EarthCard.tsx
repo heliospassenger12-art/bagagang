@@ -9,9 +9,10 @@ import { earthColors } from '@/ui/earthColors';
 
 import { EarthMap } from './EarthMap';
 import type { EarthMapHandle, EarthMapProps } from './earthMapTypes';
-import { cornerTaken, EUROPE, holdFrame } from './frames';
+import { cornerTaken, EUROPE } from './frames';
 import { MapBoundary } from './MapBoundary';
 import { MapButtons, type MapButton } from './MapButtons';
+import { useHeldFrame } from './useHeldFrame';
 
 /** Le temps que la carte en grand se referme (un téléphone n'ouvre pas une feuille pendant ce temps). */
 const CLOSING_MS = 420;
@@ -63,15 +64,7 @@ export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function Ear
   const [cardHeight, setCardHeight] = useState(0);
   /** L'endroit où la personne a mené la carte : gardé en passant du petit au grand. */
   const [spot, setSpot] = useState<EarthCamera | null>(null);
-  /** Vrai si la carte n'est plus sur le dernier cadrage demandé. */
-  const [moved, setMoved] = useState(false);
-  const [held, setHeld] = useState({ frame: asked, asked, about });
-  const next = holdFrame(held, asked, about, moved);
-  if (next !== held) {
-    setHeld(next);
-    if (next.frame !== held.frame) setMoved(false);
-  }
-  const { frame } = next;
+  const { frame, moved, setMoved } = useHeldFrame(asked, about);
   const holder = useRef<ComponentRef<typeof View>>(null);
   const [near, setNear] = useState(!lazy);
   useEffect(() => {
@@ -104,7 +97,7 @@ export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function Ear
       },
       camera: () => inner.current?.camera() ?? null,
     }),
-    [],
+    [setMoved],
   );
 
   const framed = useRef(frame);

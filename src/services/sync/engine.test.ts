@@ -610,6 +610,38 @@ describe('deux téléphones', () => {
     expect(server.phoneFiles[ALICE].has('media/bruno.jpg')).toBe(true);
   });
 
+  it('une synchro sans nouveauté ne réécrit aucune ligne ; une vraie nouveauté, seulement la sienne', async () => {
+    const [ALBUM, OTHER, EVENT] = ['66666666-0000-4000-8000-0000000000b1', '66666666-0000-4000-8000-0000000000b2', '44444444-0000-4000-8000-0000000000b1'];
+    await aliceSharesTrip();
+    db.insert('albums', makeAlbum({ id: ALBUM, tripId: TRIP, ownerId: ALICE, visibility: 'group' }));
+    db.insert('albums', makeAlbum({ id: OTHER, tripId: TRIP, ownerId: ALICE, visibility: 'group', name: 'Soirée' }));
+    db.insert('planEvents', makeEvent({ id: EVENT, tripId: TRIP, ownerId: ALICE, visibility: 'group' }));
+    // Le serveur date lui-même chaque écriture : la première relecture rapporte cette date.
+    await settle();
+    await settle();
+    const kept = db.tableNames().map((name) => [name, useDbStore.getState()[name]] as const);
+    // Chaque passage relit la dernière minute : tout ce qui précède revient, à l'identique.
+    await settle();
+    await settle();
+    kept.forEach(([name, table]) => expect(useDbStore.getState()[name]).toBe(table));
+
+    // Les champs dans un autre ordre, un champ vide en moins : toujours la même ligne.
+    const online = server.tables.albums.get(ALBUM)!;
+    const { cover_media_id: cover, ...rest } = Object.fromEntries(Object.entries(online).reverse());
+    expect(cover).toBeNull();
+    server.tables.albums.set(ALBUM, rest);
+    await settle();
+    kept.forEach(([name, table]) => expect(useDbStore.getState()[name]).toBe(table));
+
+    // Une vraie nouveauté passe, et ne touche pas la voisine.
+    const [album, other] = [db.get('albums', ALBUM), db.get('albums', OTHER)];
+    server.tables.albums.set(ALBUM, { ...online, updated_at: '2030-06-01T00:00:00.000Z', synced_at: '2030-06-01T00:00:00.000Z' });
+    await settle();
+    expect(db.get('albums', ALBUM)).not.toBe(album);
+    expect(db.get('albums', ALBUM)?.updatedAt).toBe('2030-06-01T00:00:00.000Z');
+    expect(db.get('albums', OTHER)).toBe(other);
+  });
+
   it('Alice renomme le voyage sans réseau pendant que Bruno le rejoint : Bruno reste dedans', async () => {
     await aliceSharesTrip();
     const code = await createInvite(TRIP, ALICE);
