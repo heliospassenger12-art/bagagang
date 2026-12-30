@@ -139,6 +139,24 @@ export interface TripSea {
   status: WeatherStatus;
 }
 
+/** Des jours passés au même endroit (`point` : `null` s'il est introuvable). */
+export interface DaysAt {
+  point: GeoPoint | null;
+  days: readonly ISODate[];
+}
+
+/** La météo (ou la mer) de chaque jour, là où l'on est ce jour-là : un endroit introuvable ou sans réseau laisse seulement SES jours sans météo. */
+export async function readAlong<D extends { day: ISODate }>(
+  read: (point: GeoPoint, days: readonly ISODate[], timezone: TimeZone, today: ISODate) => Promise<{ days: D[]; status: WeatherStatus }>,
+  places: readonly DaysAt[],
+  timezone: TimeZone,
+  today: ISODate,
+): Promise<{ days: D[]; status: WeatherStatus }> {
+  const parts = await Promise.all(places.map(({ point, days }) => (point ? read(point, days, timezone, today) : { days: [], status: 'unavailable' as const })));
+  const days = parts.flatMap((part) => part.days).sort((a, b) => a.day.localeCompare(b.day));
+  return { days, status: parts.every(({ status }) => status === 'ok') ? 'ok' : days.length > 0 ? 'offline' : 'unavailable' };
+}
+
 function seaUrlOf(request: WeatherRequest, point: GeoPoint, timezone: TimeZone): string {
   const params = [
     `latitude=${roundCoordinate(point.latitude)}`,

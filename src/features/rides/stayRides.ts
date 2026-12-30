@@ -1,9 +1,11 @@
 /** Ce que la proposition de séjour et le programme savent des endroits : où l'on dort chaque jour, et les trajets d'un endroit au suivant. */
 import { zonedDayOf } from '@/domain/dates';
+import { TRAVEL_DAY_MINUTES, type SlotDay } from '@/domain/freeSlot';
 import { endPointOf, haversineMeters, startPointOf, type GeoPoint } from '@/domain/itinerary';
 import type { DraftDay, DraftSlot } from '@/domain/programDraft';
 import type { RidePoint } from '@/domain/rides';
 import { datedStops, parseRoute, stopOnDay } from '@/domain/roadTrip';
+import { daysNear } from '@/domain/stayDays';
 import type { ISODate, PlanEvent, Trip } from '@/domain/types';
 import type { RideAnswer } from '@/services/rides';
 
@@ -13,6 +15,8 @@ import type { RidePlace, RideStep } from './RideLine';
 const MAX_KM = 60;
 /** Plus près, c'est au même endroit. */
 const MIN_M = 60;
+/** Autour d'une étape où l'on ne fait que passer. */
+const PASSING_M = 40_000;
 
 /** Le logement où l'on se réveille ce jour-là, s'il est placé sur la carte. */
 function lodgingOn(events: readonly PlanEvent[], day: ISODate, tz: string, waking: boolean): GeoPoint | null {
@@ -29,10 +33,23 @@ export function stayBases(days: readonly ISODate[], trip: Pick<Trip, 'destinatio
   const stops = datedStops(parseRoute(trip.destination), trip.startDate);
   return Object.fromEntries(
     days.map((day) => {
-      const stop = stops.length > 0 ? stopOnDay(stops, day) : null;
+      const stop = stops.length > 0 ? stopOnDay(stops, day, days[days.length - 1]) : null;
       return [day, lodgingOn(events, day, trip.timezone, false) ?? (stops.length > 0 ? stop && pointOf(stop.name) : center)];
     }),
   );
+}
+
+/** Les jours où l'on est près d'un lieu : celui où l'on traverse sa ville sans y dormir, sinon ceux où l'on dort au plus près. */
+export function daysNearPlace(point: GeoPoint, days: readonly ISODate[], trip: Pick<Trip, 'destination' | 'startDate' | 'timezone'>, events: readonly PlanEvent[], pointOf: (name: string) => GeoPoint | null): SlotDay[] {
+  const byDay = stayBases(days, trip, events, null, pointOf);
+  const bases = days.map((day) => byDay[day] ?? null);
+  const nearest = Math.min(PASSING_M, ...bases.map((base) => (base ? haversineMeters(base, point) : Infinity)));
+  const passing = datedStops(parseRoute(trip.destination), trip.startDate).find(({ name, nights, arrival }) => {
+    const place = nights === 0 && arrival !== null && days.includes(arrival) ? pointOf(name) : null;
+    return place !== null && haversineMeters(place, point) < nearest;
+  });
+  if (passing?.arrival) return [{ day: passing.arrival }];
+  return daysNear(bases, point).map(({ day, arriving }) => ({ day: days[day] as ISODate, ...(arriving ? { from: TRAVEL_DAY_MINUTES } : null) }));
 }
 
 /** Où l'on arrive et d'où l'on repart, pour ce qui est déjà au programme (hors logement). */

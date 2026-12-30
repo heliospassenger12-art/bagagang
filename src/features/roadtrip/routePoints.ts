@@ -43,11 +43,16 @@ export function knownStopPoint(name: string): GeoPoint | null {
 /** L'app sait déjà de quel endroit il s'agit. Sinon ce n'est qu'une ville citée dans un texte : nos villes ont peut-être la bonne. */
 const isSure = (name: string): boolean => knownDestination(name) !== null || ideaPoint(name) !== undefined;
 
+/** Le point d'un endroit : connu de l'app, sinon dans nos villes (rien ne part), sinon par son nom (Open-Meteo, comme la météo). */
+export async function findStopPoint(name: string): Promise<GeoPoint | null> {
+  const known = isSure(name) ? knownStopPoint(name) : null;
+  return known ?? (await findTown(name))?.point ?? knownStopPoint(name) ?? findPlace(name);
+}
+
 export type StopPoint = GeoPoint | null | 'searching';
 
 /**
- * Le point de chaque étape : tout de suite pour un lieu connu, sinon dans nos villes, sinon par son nom (Open-Meteo,
- * comme la météo : seul le nom part). `null` : introuvable ou pas de réseau.
+ * Le point de chaque étape : tout de suite pour un lieu connu, sinon dès qu'il est trouvé. `null` : introuvable ou pas de réseau.
  */
 export function useRoutePoints(names: readonly string[]): StopPoint[] {
   const key = names.join('\n');
@@ -58,13 +63,10 @@ export function useRoutePoints(names: readonly string[]): StopPoint[] {
   useEffect(() => {
     let alive = true;
     for (const name of key === '' ? [] : key.split('\n')) {
-      if (isSure(name)) continue;
-      // Nos villes d'abord (rien ne part) ; Open-Meteo seulement pour un nom que nous n'avons pas.
-      void findTown(name)
-        .then((town) => town?.point ?? knownStopPoint(name) ?? findPlace(name))
-        .then((point) => {
-          if (alive) setFound((current) => (name in current ? current : { ...current, [name]: point }));
-        });
+      if (isSure(name) && knownStopPoint(name)) continue;
+      void findStopPoint(name).then((point) => {
+        if (alive) setFound((current) => (name in current ? current : { ...current, [name]: point }));
+      });
     }
     return () => {
       alive = false;

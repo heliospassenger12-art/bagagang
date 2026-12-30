@@ -311,6 +311,6 @@ describe('cases vides de la proposition de séjour', () => {
   });
 
   it('début d’un moment : 9 h 30, 14 h, 21 h', () => {
-    expect([momentStartMinutes('morning'), momentStartMinutes('afternoon'), momentStartMinutes('evening')]).toEqual([570, 840, 1260]);
+    expect((['morning', 'lunch', 'afternoon', 'dinner', 'evening'] as const).map(momentStartMinutes)).toEqual([570, 750, 840, 1170, 1260]);
   });
 });

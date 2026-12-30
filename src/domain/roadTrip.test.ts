@@ -2,6 +2,7 @@ import { findDestination, type Destination } from './destinations';
 import {
   cleanStopName,
   datedStops,
+  daysByStop,
   focusStopName,
   stayAt,
   formatRoute,
@@ -138,6 +139,28 @@ describe('dates et nuits', () => {
     expect(stopOnDay(dated, '2027-07-16')).toBeNull();
   });
 
+  it('nuits pas décidées : le jour où l’on arrive, et la dernière étape jusqu’à la fin du voyage', () => {
+    const last = datedStops(parseRoute(ROUTE), '2027-07-10');
+    const on = (day: string) => stopOnDay(last, day, '2027-07-20')?.name ?? null;
+    expect([on('2027-07-14'), on('2027-07-15'), on('2027-07-20'), on('2027-07-21')]).toEqual(['Porto', 'Braga', 'Braga', null]);
+    const middle = datedStops(parseRoute('Lisbonne (2 nuits) → Porto → Braga'), '2027-07-10');
+    expect(stopOnDay(middle, '2027-07-12', '2027-07-20')?.name).toBe('Porto');
+    expect(stopOnDay(middle, '2027-07-13', '2027-07-20')).toBeNull();
+    expect(focusStopName(ROUTE, '2027-07-10', '2027-07-18', null, '2027-07-20')).toBe('Braga');
+    expect(focusStopName(ROUTE, '2027-07-10', '2027-08-18', null, '2027-07-20')).toBe('Lisbonne');
+  });
+
+  it('range les jours par ville', () => {
+    const trip = { destination: 'Lisbonne (1 nuit) → Porto (1 nuit) → Lisbonne', startDate: '2027-07-10', endDate: '2027-07-13' };
+    const days = ['2027-07-10', '2027-07-11', '2027-07-12', '2027-07-13'];
+    expect(daysByStop(trip, days, 'Lisbonne')).toEqual([
+      { name: 'Lisbonne', days: ['2027-07-10', '2027-07-12', '2027-07-13'] },
+      { name: 'Porto', days: ['2027-07-11'] },
+    ]);
+    expect(daysByStop({ ...trip, destination: 'Rome' }, days, 'Rome')).toEqual([{ name: 'Rome', days }]);
+    expect(daysByStop({ ...trip, destination: 'Rome → Naples' }, days, 'Rome')).toEqual([{ name: 'Rome', days }]);
+  });
+
   it('choisit la ville du moment', () => {
     expect(focusStopName(ROUTE, '2027-07-10', '2027-06-01')).toBe('Lisbonne');
     expect(focusStopName(ROUTE, '2027-07-10', '2027-07-13')).toBe('Porto');
@@ -166,6 +189,7 @@ describe('distances et formulaire', () => {
     // ROUTE : Lisbonne (2 nuits) puis Porto… à partir du 10 juillet.
     expect(stayAt(ROUTE, '2027-07-10', '2027-07-20', 'Lisbonne')).toEqual({ start: '2027-07-10', end: '2027-07-12' });
     expect(stayAt('Rome', '2027-07-10', '2027-07-20', 'Rome')).toEqual({ start: '2027-07-10', end: '2027-07-20' });
+    expect(stayAt(ROUTE, '2027-07-10', '2027-07-20', 'Braga')).toEqual({ start: '2027-07-15', end: '2027-07-20' });
     expect(stayAt(ROUTE, '2027-07-10', '2027-07-20', 'Ville absente')).toEqual({ start: '2027-07-10', end: '2027-07-20' });
     // Une étape qui déborde du voyage s'arrête au dernier jour ; sans dates lisibles, rien.
     expect(stayAt('A (5 nuits) → B', '2027-07-10', '2027-07-12', 'A')).toEqual({ start: '2027-07-10', end: '2027-07-12' });

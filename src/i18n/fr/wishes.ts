@@ -82,7 +82,7 @@ export const wishes = {
     freeHint: 'Rien de prévu. Touchez pour choisir une idée.',
     freeA11y: '{title}, {time}. Choisir une idée',
     choose: 'Choisir',
-    forSlot: { morning: 'Pour {day} matin', afternoon: 'Pour {day} après-midi', evening: 'Pour {day} soir' },
+    forSlot: { morning: 'Pour {day} matin', afternoon: 'Pour {day} après-midi', evening: 'Pour {day} soir', lunch: 'Pour le déjeuner de {day}', dinner: 'Pour le dîner de {day}' },
     forSlotClear: 'Ne plus remplir cette case',
     planned: 'Au programme',
     plannedA11y: '{time} : {title}, déjà au programme',

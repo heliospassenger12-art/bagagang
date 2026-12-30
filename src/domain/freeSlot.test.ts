@@ -1,4 +1,4 @@
-import { firstFreeSlot } from './freeSlot';
+import { firstFreeSlot, TRAVEL_DAY_MINUTES } from './freeSlot';
 import { slotInstant } from './places';
 import type { PlanEvent } from './types';
 
@@ -46,6 +46,16 @@ describe('créneau proposé par défaut', () => {
   it('le vol retour ne repousse pas le début du séjour', () => {
     const back = ev('retour', 'flight', at('2027-01-11', 9), at('2027-01-11', 11));
     expect(firstFreeSlot({ trip, events: [back] })).toEqual({ day: '2027-01-08', minutes: 9 * 60 });
+  });
+
+  it('road trip : seulement les jours où l’on est sur place, l’après-midi du jour où l’on arrive', () => {
+    const days = [{ day: '2027-01-10', from: TRAVEL_DAY_MINUTES }, { day: '2027-01-11' }];
+    expect(firstFreeSlot({ trip, events: [], days })).toEqual({ day: '2027-01-10', minutes: 14 * 60 });
+    const evening = ev('visite', 'activity', at('2027-01-10', 13), at('2027-01-10', 21, 30));
+    expect(firstFreeSlot({ trip, events: [evening], days })).toEqual({ day: '2027-01-11', minutes: 9 * 60 });
+    // Un jour demandé reste le jour demandé ; sans jour connu, tous se valent.
+    expect(firstFreeSlot({ trip, events: [], days, day: '2027-01-09' })).toEqual({ day: '2027-01-09', minutes: 9 * 60 });
+    expect(firstFreeSlot({ trip, events: [], days: [] })).toEqual({ day: '2027-01-08', minutes: 9 * 60 });
   });
 
   it('voyage sans jour : rien', () => {

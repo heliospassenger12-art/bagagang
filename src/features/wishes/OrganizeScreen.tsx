@@ -6,9 +6,9 @@ import { useRows } from '@/data/db';
 import { useSyncState } from '@/data/syncState';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { session, useSession } from '@/data/session';
+import { useTownBook } from '@/data/townBook';
 import { applyHints, type WishHint } from '@/domain/aiHints';
 import { formatDayLong, formatDayShort, formatMonthYear, formatTime, todayISO } from '@/domain/dates';
-import type { GeoPoint } from '@/domain/itinerary';
 import { matchingWish, toFixedEvent, type LocalEvent } from '@/domain/localEvents';
 import { profilesForViewer } from '@/domain/interests';
 import { canView, GROUP, PRIVATE } from '@/domain/permissions';
@@ -22,9 +22,12 @@ import {
   type DraftWish,
   type FixedEvent,
   type FreeMoment,
+  type MealKind,
   type PlannedItem,
+  type SlotTarget,
 } from '@/domain/programDraft';
-import { seaLevelOf, wantsSea, type DaySea } from '@/domain/sea';
+import { shortPlaceName } from '@/domain/placeNames';
+import { seaLevelOf, type DaySea } from '@/domain/sea';
 import type { DayWeather, WeatherKind } from '@/domain/weather';
 import { errorMessage } from '@/features/common/errorMessage';
 import { discoverPath, findPlace as findKnownPlace, themesPath } from '@/features/discover/discoverDisplay';
@@ -41,7 +44,6 @@ import { orientation } from '@/services/orientation';
 import { eventsSearchUrl, findLocalEvents, LocalEventsError, openEventLink } from '@/services/localEvents';
 import { isBackendConfigured } from '@/services/sync/client';
 import { addDraftToPlanning, type DraftPlanItem } from '@/services/program';
-import { findPlace, tripSea, tripWeather, type TripWeather } from '@/services/weather';
 import {
   Badge,
   Button,
@@ -66,6 +68,8 @@ import {
 import { WIDE_HOUR } from '@/features/common/AgendaBoard';
 import { AGENDA_GUTTER, DayAgenda, type AgendaBlock } from '@/features/common/DayAgenda';
 import { LocalEventsSection } from './LocalEventsSection';
+import { useDayWeather } from './useDayWeather';
+import { datedStops, parseRoute, stopOnDay } from '@/domain/roadTrip';
 import { knownStopPoint } from '@/features/roadtrip/routePoints';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 import { dayLegs, legPoints, plannedPoints, RideLine, rideText, stayBases, useRideSheet, withAnswer } from '@/features/rides';
@@ -165,9 +169,14 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   // Revenu sur la proposition : la case qu'on voulait remplir n'est plus en attente.
   useEffect(() => clearSlotTarget(), []);
 
+  const book = useTownBook((state) => state.byName);
   const today = todayISO(new Date(), trip.timezone);
   const days = useMemo(() => draftDays(trip.startDate, trip.endDate, today), [trip.startDate, trip.endDate, today]);
-  const daysKey = days.join(',');
+  /** Road trip : la ville où l'on est ce jour-là, quand on la connaît. */
+  const stopOf = useMemo(() => {
+    const stops = datedStops(parseRoute(trip.destination), trip.startDate);
+    return (day: string) => stopOnDay(stops, day, trip.endDate)?.name ?? null;
+  }, [trip.destination, trip.startDate, trip.endDate]);
 
   const baseWishes = useMemo(() => {
     const byId = new Map(places.map((place) => [place.id, place]));
@@ -212,34 +221,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     }
   };
 
-  // Météo : centre de la ville du catalogue ou des étapes placées, sinon la destination cherchée par son nom.
-  const [weather, setWeather] = useState<TripWeather | null>(null);
-  const [point, setPoint] = useState<GeoPoint | null>(null);
-  // La mer (eau, vagues) : seulement pour un voyage « Plage » ou « Bateau ».
-  const [seaDays, setSeaDays] = useState<Map<string, DaySea>>(new Map());
-  const withSea = wantsSea(trip.type);
-  const centerKey = center ? `${center.latitude},${center.longitude}` : '';
-  useEffect(() => {
-    let alive = true;
-    if (days.length === 0) return;
-    void (async () => {
-      const found: GeoPoint | null = center ?? (await findPlace(focus));
-      if (alive) setPoint(found);
-      const result: TripWeather = found
-        ? await tripWeather(found, days, trip.timezone, today)
-        : { days: [], status: 'unavailable' };
-      if (alive) setWeather(result);
-      if (found && withSea) {
-        const sea = await tripSea(found, days, trip.timezone, today);
-        if (alive) setSeaDays(new Map(sea.days.map((item) => [item.day, item])));
-      }
-    })();
-    return () => {
-      alive = false;
-    };
-    // `days` et `center` sont suivis par leurs clés (mêmes valeurs = pas de nouvel appel).
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [daysKey, centerKey, focus, trip.timezone, today, withSea]);
+  const { weather, seaDays, point } = useDayWeather(trip, days, focus, center, today);
 
   // Événements locaux (concerts, spectacles…) : mêmes conditions que l'IA (src/services/localEvents.ts).
   const [localEvents, setLocalEvents] = useState<LocalEvent[] | null>(null);
@@ -265,7 +247,9 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const findEvents = async () => {
     setEventsBusy(true);
     try {
-      const found = await findLocalEvents(tripId, point, days, me.id);
+      // Road trip : ceux de l'étape regardée, les jours où l'on y est.
+      const there = days.filter((day) => stopOf(day) === focus);
+      const found = await findLocalEvents(tripId, point, there.length > 0 ? there : days, me.id);
       setLocalEvents(found);
     } catch (error) {
       const message = error instanceof LocalEventsError ? t(`wishes.events.problem.${error.problem}`) : errorMessage(error);
@@ -295,7 +279,9 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
             plannedPoints: plannedPoints(events),
           })
         : null,
-    [weather, days, trip, events, wishes, fixed, center],
+    // `book` : le point d'une étape arrive avec sa ville.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [weather, days, trip, events, wishes, fixed, center, book],
   );
 
   // Créneaux déplacés à la main sur l'agenda (appui long puis glisser) : jour et heures choisis, par identité d'origine.
@@ -359,9 +345,9 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const narrowSources = checkedSlots.some((slot) => slot.kind !== 'event' && !!slot.wish && !groupWishKeys.has(slot.wish.key));
   const forGroup = forGroupChoice ?? !narrowSources;
 
-  // Case vide touchée : Explorer s'ouvre en sachant pour quel moment, avec le partage de la proposition.
-  const chooseFor = (day: string, free: FreeMoment) => {
-    setSlotTarget({ tripId, userId: me.id, day, moment: free.moment, visibility: forGroup ? 'group' : 'private' });
+  // Case vide ou repas à choisir : Explorer s'ouvre en sachant pour quel moment et dans quelle ville, avec le partage de la proposition.
+  const chooseFor = (day: string, moment: SlotTarget['moment']) => {
+    setSlotTarget({ tripId, userId: me.id, day, moment, visibility: forGroup ? 'group' : 'private', stop: stopOf(day) });
     router.dismissTo(discoverPath(tripId));
   };
 
@@ -460,7 +446,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
 
   const listDay = (day: DraftDay) => (
     <View key={day.day} style={{ gap: spacing.sm }} testID={`organize-day-${day.day}`}>
-      <DayHeading day={day} sea={seaDays.get(day.day)} />
+      <DayHeading day={day} place={stopOf(day.day)} sea={seaDays.get(day.day)} />
       <Card padding="none">
         {dayRows(day).map((row, index) => {
           const ride = rideTo(day.day, row);
@@ -468,7 +454,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
           <View key={rowKeyOf(row)}>
             {ride ? <RideLine step={ride} onPress={() => rideSheet.open(ride)} /> : index > 0 ? <Divider inset={spacing.lg} /> : null}
             {row.free ? (
-              <FreeRow day={day.day} free={row.free} timezone={trip.timezone} onChoose={() => chooseFor(day.day, row.free)} />
+              <FreeRow day={day.day} free={row.free} timezone={trip.timezone} onChoose={() => chooseFor(day.day, row.free.moment)} />
             ) : row.planned ? (
               <PlannedRow item={row.planned} title={titleById.get(row.planned.id) ?? ''} time={plannedTime(row.planned)} />
             ) : (
@@ -479,7 +465,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                 timezone={trip.timezone}
                 checked={isChecked(row.slot)}
                 onToggle={(next) => toggle(row.slot, next)}
-                onFindFood={() => router.dismissTo(discoverPath(tripId))}
+                onFindFood={(meal) => chooseFor(day.day, meal)}
                 onOpenEvent={(url) => void openLink(url)}
               />
             )}
@@ -510,7 +496,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
           tone: 'neutral',
           empty: true,
           action: t('wishes.organizeScreen.choose'),
-          onPress: () => chooseFor(day.day, row.free),
+          onPress: () => chooseFor(day.day, row.free.moment),
           accessibilityLabel: t('wishes.organizeScreen.freeA11y', { title, time }),
           testID: `organize-free-${day.day}-${row.free.moment}`,
         };
@@ -594,7 +580,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
           slot.kind === 'event'
             ? { label: t('wishes.events.open'), accessibilityLabel: t('wishes.events.openA11y', { title }), onPress: () => void openLink(slot.event.url), testID: `organize-slot-open-${slot.event.key}` }
             : slot.kind === 'meal' && !slot.wish
-              ? { label: t('wishes.organizeScreen.findPlace'), onPress: () => router.dismissTo(discoverPath(tripId)), testID: `organize-food-${slot.day}-${slot.meal}` }
+              ? { label: t('wishes.organizeScreen.findPlace'), onPress: () => chooseFor(day.day, slot.meal), testID: `organize-food-${slot.day}-${slot.meal}` }
               : rideExtra,
       };
     });
@@ -640,7 +626,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
           ))}
         </ScrollView>
       ) : null}
-      <DayHeading day={shownDay} sea={seaDays.get(shownDay.day)} />
+      <DayHeading day={shownDay} place={stopOf(shownDay.day)} sea={seaDays.get(shownDay.day)} />
       <Text variant="footnote" tone="secondary">
         {t('wishes.organizeScreen.agendaHint')}
         {days.length > 1 ? ` ${t('wishes.organizeScreen.turnHint')}` : ''}
@@ -801,12 +787,13 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
 }
 
 /** Titre d'une journée, avec sa météo (et la mer) : le même en agenda et en liste. */
-function DayHeading({ day, sea }: { day: DraftDay; sea?: DaySea }) {
+/** « jeudi 20 mai · Sagres » : la ville du jour, pour un road trip. */
+function DayHeading({ day, place, sea }: { day: DraftDay; place: string | null; sea?: DaySea }) {
   return (
     <>
       <View style={[styles.row, styles.between]}>
         <Text variant="headline" accessibilityRole="header" style={styles.flex}>
-          {formatDayLong(day.day)}
+          {place ? `${formatDayLong(day.day)} · ${shortPlaceName(place)}` : formatDayLong(day.day)}
         </Text>
         {day.weather ? <WeatherPill weather={day.weather} /> : null}
       </View>
@@ -878,7 +865,7 @@ function SlotRow({
   timezone: string;
   checked: boolean;
   onToggle: (next: boolean) => void;
-  onFindFood: () => void;
+  onFindFood: (meal: MealKind) => void;
   onOpenEvent: (url: string) => void;
   /** Texte « Restaurant à choisir ensemble », avec le niveau de prix du budget s'il y en a un. */
   mealNote: string;
@@ -929,7 +916,7 @@ function SlotRow({
         />
       ) : null}
       {toChoose ? (
-        <Button title={t('wishes.organizeScreen.findPlace')} variant="ghost" size="sm" onPress={onFindFood} testID={`organize-food-${slot.day}-${slot.meal}`} />
+        <Button title={t('wishes.organizeScreen.findPlace')} variant="ghost" size="sm" onPress={() => onFindFood(slot.meal)} testID={`organize-food-${slot.day}-${slot.meal}`} />
       ) : null}
     </View>
   );

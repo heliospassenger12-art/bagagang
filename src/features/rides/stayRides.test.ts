@@ -1,7 +1,7 @@
 import { makeEvent } from '@/domain/testing';
 import type { DraftDay, DraftSlot } from '@/domain/programDraft';
 
-import { dayLegs, stayBases } from './stayRides';
+import { dayLegs, daysNearPlace, stayBases } from './stayRides';
 
 const TZ = 'Europe/Paris';
 const at = (hour: string, day = '2027-01-24') => `${day}T${hour}:00.000Z`;
@@ -39,4 +39,36 @@ it('les journées partent du logement, sinon du centre ; en road trip, de l’é
   expect(bases['2027-01-27']).toEqual(center);
   const road = stayBases(['2027-01-23', '2027-01-25'], { ...trip, destination: 'Lyon (2 nuits) → Annecy (2 nuits)' }, [], center, (name) => (name === 'Lyon' ? { latitude: 45.76, longitude: 4.83 } : center));
   expect(road).toEqual({ '2027-01-23': { latitude: 45.76, longitude: 4.83 }, '2027-01-25': center });
+});
+
+describe('les jours où l’on est près d’un lieu', () => {
+  const POINTS: Record<string, { latitude: number; longitude: number }> = {
+    Lisbonne: { latitude: 38.72, longitude: -9.14 },
+    Évora: { latitude: 38.57, longitude: -7.91 },
+    Sagres: { latitude: 37.01, longitude: -8.94 },
+  };
+  const pointOf = (name: string) => POINTS[name] ?? null;
+  const days = ['2027-05-14', '2027-05-15', '2027-05-16', '2027-05-17', '2027-05-18', '2027-05-19'];
+  const near = (destination: string, place: string) =>
+    daysNearPlace(POINTS[place], days, { destination, startDate: '2027-05-14', timezone: 'Europe/Lisbon' }, [], pointOf);
+
+  it('road trip : ceux de sa ville, l’après-midi quand on arrive', () => {
+    const route = 'Lisbonne (3 nuits) → Évora (2 nuits) → Sagres';
+    expect(near(route, 'Lisbonne')).toEqual([{ day: '2027-05-14' }, { day: '2027-05-15' }, { day: '2027-05-16' }]);
+    expect(near(route, 'Évora')).toEqual([{ day: '2027-05-17', from: 14 * 60 }, { day: '2027-05-18' }]);
+    expect(near(route, 'Sagres')).toEqual([{ day: '2027-05-19', from: 14 * 60 }]);
+  });
+
+  it('une ville où l’on ne fait que passer : le jour où l’on y passe', () => {
+    expect(near('Lisbonne (3 nuits) → Évora (0 nuit) → Sagres (2 nuits)', 'Évora')).toEqual([{ day: '2027-05-17' }]);
+  });
+
+  it('nuits pas décidées : à partir du jour où l’on arrive', () => {
+    expect(near('Lisbonne (3 nuits) → Évora → Sagres', 'Évora')).toEqual([{ day: '2027-05-17', from: 14 * 60 }, { day: '2027-05-18' }, { day: '2027-05-19' }]);
+  });
+
+  it('rien de décidé, ou voyage simple : tous les jours se valent', () => {
+    expect(near('Lisbonne → Évora → Sagres', 'Évora')).toHaveLength(days.length);
+    expect(near('Lisbonne', 'Évora')).toHaveLength(days.length);
+  });
 });

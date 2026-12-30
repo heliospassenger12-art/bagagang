@@ -2,12 +2,11 @@ import { router } from 'expo-router';
 import { useMemo, useRef } from 'react';
 import { Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { catalogCityFor } from '@/data/catalog';
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { session } from '@/data/session';
 import { formatDateRange, formatDayShort, todayISO } from '@/domain/dates';
 import { cameraToFit, type GlobeCamera } from '@/domain/globe';
 import { appleMapsRouteUrl, formatDistance, googleMapsRouteUrl, type GeoPoint } from '@/domain/itinerary';
+import { shortPlaceName } from '@/domain/placeNames';
 import { datedStops, parseRoute, routeLabel, routeLegs, routeTotal, stopOnDay, type DatedStop } from '@/domain/roadTrip';
 import type { EarthLine, EarthPin } from '@/earth/protocol';
 import { EarthCard } from '@/features/earth/EarthCard';
@@ -23,6 +22,7 @@ import { openMapLink } from '@/services/places';
 import { Button, Chip, globeColors, Icon, InfoButton, PressableScale, Screen, ScreenHeader, Text, useTheme } from '@/ui';
 
 import { placedPoints, useRoutePoints } from './routePoints';
+import { pickStop } from './useFocusDestination';
 import { usePickedStop } from './usePickedStop';
 
 const EUROPE: GlobeCamera = { lon: 12, lat: 46, zoom: 2.2 };
@@ -64,7 +64,7 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
 
   const stops = useMemo(() => parseRoute(trip.destination), [trip.destination]);
   const dated = useMemo(() => datedStops(stops, trip.startDate), [stops, trip.startDate]);
-  const here = useMemo(() => stopOnDay(dated, todayISO(new Date(), trip.timezone))?.index ?? null, [dated, trip.timezone]);
+  const here = useMemo(() => stopOnDay(dated, todayISO(new Date(), trip.timezone), trip.endDate)?.index ?? null, [dated, trip.timezone, trip.endDate]);
   const found = useRoutePoints(useMemo(() => stops.map((stop) => stop.name), [stops]));
   const points = useMemo(() => placedPoints(found), [found]);
   const legs = useMemo(() => routeLegs(points), [points]);
@@ -82,7 +82,7 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
             lat: point.latitude,
             weight: 100 - index,
             kind: 'stop' as const,
-            label: stop.name,
+            label: shortPlaceName(stop.name),
             icon: 'flag' as const,
             color: 'city' as const,
             count: index + 1,
@@ -140,7 +140,7 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
     }
     if (!point) return;
     if (drawn.current) drawn.current.flyTo({ lon: point.longitude, lat: point.latitude, zoom: 14 }, 700);
-    else map.current?.fly({ lon: point.longitude, lat: point.latitude, zoom: 14.7, pitch: 58 }, { voyage: true, name: stops[index].name });
+    else map.current?.fly({ lon: point.longitude, lat: point.latitude, zoom: 14.7, pitch: 58 }, { voyage: true, name: shortPlaceName(stops[index].name) });
   };
 
   const allPlaced = points.length >= 2 && points.every((point) => point !== null);
@@ -187,7 +187,7 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
           onPin={(id) => showStop(Number(id.slice(5)))}
           card={
             selected === null ? null : (
-              <MapCallout left={<StopNumber n={selected + 1} />} title={dated[selected].name} subtitle={whenOf(dated[selected])} onClose={() => showStop(selected)} testID="route-map-stop" />
+              <MapCallout left={<StopNumber n={selected + 1} />} title={shortPlaceName(dated[selected].name)} subtitle={whenOf(dated[selected])} onClose={() => showStop(selected)} testID="route-map-stop" />
             )
           }
           cardWhen="wide"
@@ -219,14 +219,14 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
         {dated.map((stop, index) => {
           const state = found[index];
           const leg = legs[index];
-          const city = catalogCityFor(stop.name);
+          const name = shortPlaceName(stop.name);
           return (
             <View key={`${index}-${stop.name}`}>
               <PressableScale
                 onPress={() => showStop(index)}
                 haptic="selection"
                 accessibilityRole="button"
-                accessibilityLabel={t('roadtrip.stop', { n: index + 1 }) + ` : ${stop.name}`}
+                accessibilityLabel={t('roadtrip.stop', { n: index + 1 }) + ` : ${name}`}
                 style={[
                   styles.stop,
                   {
@@ -241,7 +241,7 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
                 <StopNumber n={index + 1} />
                 <View style={[styles.flex, { gap: 2 }]}>
                   <Text variant="headline" numberOfLines={1}>
-                    {stop.name}
+                    {name}
                   </Text>
                   <Text variant="footnote" tone="secondary">
                     {whenOf(stop)}
@@ -264,15 +264,15 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
                     </View>
                   ) : null}
                 </View>
-                {city ? (
+                {state && state !== 'searching' ? (
                   <Chip
                     label={t('roadtrip.activities')}
                     icon="sparkles"
                     onPress={() => {
-                      session.setRouteStop(tripId, stop.name);
+                      pickStop(tripId, stop.name);
                       router.dismissTo(`/trip/${tripId}/discover`);
                     }}
-                    accessibilityLabel={t('roadtrip.activitiesA11y', { name: stop.name })}
+                    accessibilityLabel={t('roadtrip.activitiesA11y', { name })}
                     testID={`route-activities-${index}`}
                   />
                 ) : null}

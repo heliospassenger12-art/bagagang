@@ -1,4 +1,4 @@
-import { clearWeatherCache, findPlace, tripSea, tripWeather, type WeatherFetcher } from './weather';
+import { clearWeatherCache, findPlace, readAlong, tripSea, tripWeather, type WeatherFetcher } from './weather';
 
 const ROME = { latitude: 41.89193, longitude: 12.51133 };
 
@@ -54,6 +54,21 @@ describe('météo du voyage', () => {
     await tripWeather(ROME, ['2026-12-18'], 'Europe/Rome', '2026-12-16', { fetcher, now: 0 });
     await tripWeather(ROME, ['2026-12-18'], 'Europe/Rome', '2026-12-16', { fetcher, now: 3_600_000 });
     expect(calls).toHaveLength(1);
+  });
+
+  it('road trip : chaque jour là où l’on est ; une étape introuvable ne laisse que ses jours sans météo', async () => {
+    const LISBON = { latitude: 38.72, longitude: -9.14 };
+    const asked: unknown[] = [];
+    const read = async (point: { latitude: number; longitude: number }, days: readonly string[]) => {
+      asked.push([point.latitude, ...days]);
+      return { days: days.map((day) => ({ day })), status: 'ok' as const };
+    };
+    const places = [{ point: LISBON, days: ['2027-05-14', '2027-05-16'] }, { point: ROME, days: ['2027-05-15'] }];
+    expect(await readAlong(read, places, 'Europe/Rome', '2027-05-01')).toEqual({ days: [{ day: '2027-05-14' }, { day: '2027-05-15' }, { day: '2027-05-16' }], status: 'ok' });
+    expect(asked).toEqual([[38.72, '2027-05-14', '2027-05-16'], [41.89193, '2027-05-15']]);
+    const lost = [{ point: LISBON, days: ['2027-05-14'] }, { point: null, days: ['2027-05-15'] }];
+    expect(await readAlong(read, lost, 'Europe/Rome', '2027-05-01')).toEqual({ days: [{ day: '2027-05-14' }], status: 'offline' });
+    expect((await readAlong(read, lost.slice(1), 'Europe/Rome', '2027-05-01')).status).toBe('unavailable');
   });
 
   it('trouve une ville par son nom (premier résultat), null sinon ou sans réseau', async () => {

@@ -150,15 +150,15 @@ export interface FreeMoment {
   endsAt: string;
 }
 
-/** Un moment précis d'un jour : la case vide que la personne a touchée pour la remplir. */
+/** Un moment précis d'un jour : la case vide (ou le repas à choisir) que la personne a touchée pour la remplir. */
 export interface SlotTarget {
   day: ISODate;
-  moment: WishMoment;
+  moment: WishMoment | MealKind;
 }
 
-/** Début d'un moment de la journée (minutes depuis minuit) : 9 h 30, 14 h, 21 h. */
-export function momentStartMinutes(moment: WishMoment): number {
-  return WINDOWS[moment].start;
+/** Début d'un moment de la journée (minutes depuis minuit) : 9 h 30, 14 h, 21 h ; 12 h 30 et 19 h 30 pour les repas. */
+export function momentStartMinutes(moment: SlotTarget['moment']): number {
+  return { ...WINDOWS, ...MEALS }[moment].start;
 }
 
 /** Un événement DÉJÀ au programme ce jour-là (l'écran retrouve son titre par `id`). */

@@ -59,6 +59,11 @@ export function outOfReach(bases: readonly (GeoPoint | null)[], day: number, poi
   return far > 40_000 && bases.some((other) => other !== null && haversineMeters(other, point) < far - 30_000);
 }
 
+/** Les jours où l'on est assez près d'un lieu pour y aller. `arriving` : ce matin-là, on est encore dans une autre ville. */
+export function daysNear(bases: readonly (GeoPoint | null)[], point: GeoPoint): { day: number; arriving: boolean }[] {
+  return bases.flatMap((_, day) => (outOfReach(bases, day, point) ? [] : [{ day, arriving: day > 0 && outOfReach(bases, day - 1, point) }]));
+}
+
 /** Pose les visites d'une journée dans cet ordre ; `null` si elles n'y tiennent pas. */
 function schedule<T extends StayItem>(day: StayDay, order: readonly T[]): PlacedItem<T>[] | null {
   const out: PlacedItem<T>[] = [];

@@ -16,6 +16,8 @@ export interface PendingSlot extends SlotTarget {
   userId: ID;
   /** Partage choisi dans la proposition (« Pour tout le groupe » ou non). */
   visibility: Extract<Visibility, 'private' | 'group'>;
+  /** Road trip : la ville où l'on est ce jour-là. Explorer la montre tant que la case attend, sans changer l'étape choisie à la main. */
+  stop: string | null;
 }
 
 let pending: PendingSlot | null = null;
@@ -43,8 +45,15 @@ export function clearSlotTarget(): void {
   emit();
 }
 
+/** Road trip : une autre étape touchée pendant que la case attend. C'est là que la personne veut chercher. */
+export function moveSlotTarget(tripId: ID, stop: string): void {
+  if (pending?.tripId !== tripId) return;
+  pending = { ...pending, stop };
+  emit();
+}
+
 /** La case en attente pour CE voyage et CETTE personne, sinon `null`. */
-export function useSlotTarget(tripId: ID, userId: ID): PendingSlot | null {
+export function useSlotTarget(tripId: ID, userId: ID | null): PendingSlot | null {
   const current = useSyncExternalStore(subscribe, () => pending, () => pending);
   return current && current.tripId === tripId && current.userId === userId ? current : null;
 }

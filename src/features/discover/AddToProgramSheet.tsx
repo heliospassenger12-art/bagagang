@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
+import { useTownBook } from '@/data/townBook';
 import { formatDayShort } from '@/domain/dates';
 import { firstFreeSlot } from '@/domain/freeSlot';
 import { PRIVATE, GROUP } from '@/domain/permissions';
@@ -18,6 +19,8 @@ import {
 import type { ISODateTime, PlanEvent, Visibility } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { useMyProgram } from '@/features/planning/useMyProgram';
+import { daysNearPlace } from '@/features/rides';
+import { knownStopPoint } from '@/features/roadtrip/routePoints';
 import { t } from '@/i18n';
 import { addPlaceToProgram } from '@/services/discover';
 import { haptics } from '@/services/haptics';
@@ -54,15 +57,24 @@ const SHARE_OPTIONS: SegmentedOption<Visibility>[] = [
 export function AddToProgramSheet({ visible, onClose, ctx, place, suggestedStart, initialVisibility, note, onAdded, onClosed }: AddToProgramSheetProps) {
   const { spacing } = useTheme();
   const { trip, me, tripId } = ctx;
-  const days = tripDayList(trip.startDate, trip.endDate);
+  const days = useMemo(() => tripDayList(trip.startDate, trip.endDate), [trip.startDate, trip.endDate]);
   const myProgram = useMyProgram(ctx);
+  const book = useTownBook((state) => state.byName);
   const [duration, setDuration] = useState(closestDuration(place.durationMin));
-  // Heure proposée, sinon le premier créneau libre de mon programme (jamais pendant le vol d'arrivée).
-  const [initial] = useState(() =>
-    suggestedStart ? slotOf(suggestedStart, trip.timezone) : firstFreeSlot({ trip, events: myProgram, durationMin: duration }),
+  // Heure proposée, sinon le premier créneau libre de mon programme : jamais pendant le vol d'arrivée, et en road trip un jour où l'on est dans
+  // cette ville. Suivi tant que la personne n'a rien choisi : la ville d'une étape peut arriver juste après l'ouverture (`book`).
+  const proposed = useMemo(
+    () =>
+      suggestedStart
+        ? slotOf(suggestedStart, trip.timezone)
+        : firstFreeSlot({ trip, events: myProgram, days: daysNearPlace(place, days, trip, myProgram, knownStopPoint), durationMin: closestDuration(place.durationMin) }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [suggestedStart, trip, myProgram, days, place, book],
   );
-  const [day, setDay] = useState(initial && days.includes(initial.day) ? initial.day : (days[0] ?? ''));
-  const [minutes, setMinutes] = useState(initial?.minutes ?? 10 * 60);
+  const [pickedDay, setDay] = useState<string | null>(null);
+  const [pickedMinutes, setMinutes] = useState<number | null>(null);
+  const day = pickedDay ?? (proposed && days.includes(proposed.day) ? proposed.day : (days[0] ?? ''));
+  const minutes = pickedMinutes ?? proposed?.minutes ?? 10 * 60;
   const [visibility, setVisibility] = useState<Visibility>(initialVisibility ?? 'private');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -70,6 +82,9 @@ export function AddToProgramSheet({ visible, onClose, ctx, place, suggestedStart
 
   const submit = async () => {
     if (!day || busy) return;
+    // Ce qui est écrit sur le bouton ne bouge plus.
+    setDay(day);
+    setMinutes(minutes);
     setBusy(true);
     setError(null);
     try {

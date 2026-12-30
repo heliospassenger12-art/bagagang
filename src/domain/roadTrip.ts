@@ -155,31 +155,49 @@ export function nightsBalance(stops: readonly RouteStop[], startDate: ISODate | 
   return { total, planned, left: total - planned, undecided: stops.filter((stop) => stop.nights === null).length };
 }
 
-/** L'étape où l'on dort ce jour-là (le dernier jour du voyage compte pour la dernière étape datée). */
-export function stopOnDay(stops: readonly DatedStop[], day: ISODate): DatedStop | null {
+/**
+ * L'étape où l'on dort ce jour-là (le dernier jour du voyage compte pour la dernière étape datée). Nuits pas encore décidées : on y est le
+ * jour où l'on arrive ; la suite n'est connue que pour la dernière étape, jusqu'à la fin du voyage (`endDate`).
+ */
+export function stopOnDay(stops: readonly DatedStop[], day: ISODate, endDate: ISODate | null = null): DatedStop | null {
   let lastDated: DatedStop | null = null;
   for (const stop of stops) {
-    if (stop.arrival === null || stop.departure === null) break;
+    if (stop.arrival === null) break;
+    if (stop.departure === null) {
+      const until = stop.index === stops.length - 1 ? (endDate ?? stop.arrival) : stop.arrival;
+      return day >= stop.arrival && day <= until ? stop : null;
+    }
     if (day >= stop.arrival && day < stop.departure) return stop;
     lastDated = stop;
   }
   return lastDated && lastDated.departure === day ? lastDated : null;
 }
 
+/** Les jours rangés par ville : l'étape où l'on est ce jour-là, sinon `elsewhere` (voyage simple, nuits pas encore décidées). */
+export function daysByStop(trip: { destination: string; startDate: ISODate | null; endDate: ISODate | null }, days: readonly ISODate[], elsewhere: string): { name: string; days: ISODate[] }[] {
+  const stops = datedStops(parseRoute(trip.destination), trip.startDate);
+  const byName = new Map<string, ISODate[]>();
+  for (const day of days) {
+    const name = stopOnDay(stops, day, trip.endDate)?.name ?? elsewhere;
+    byName.set(name, [...(byName.get(name) ?? []), day]);
+  }
+  return [...byName].map(([name, own]) => ({ name, days: own }));
+}
+
 /**
  * La ville à utiliser quand il en faut UNE (activités, transports, météo) : l'étape choisie à la main si elle
  * existe toujours, sinon celle du jour, sinon la première. Une destination simple revient telle quelle.
  */
-export function focusStopName(destination: string, startDate: ISODate | null, today: ISODate, chosen?: string | null): string {
+export function focusStopName(destination: string, startDate: ISODate | null, today: ISODate, chosen?: string | null, endDate: ISODate | null = null): string {
   const stops = parseRoute(destination);
   if (stops.length === 0) return mainDestination(destination);
   if (chosen && stops.some((stop) => stop.name === chosen)) return chosen;
-  return stopOnDay(datedStops(stops, startDate), today)?.name ?? (stops[0] as RouteStop).name;
+  return stopOnDay(datedStops(stops, startDate), today, endDate)?.name ?? (stops[0] as RouteStop).name;
 }
 
 /**
- * Les jours passés dans une ville : ceux de l'étape quand le road trip les donne (arrivée → départ),
- * sinon tout le voyage. `null` sans dates de voyage lisibles.
+ * Les jours passés dans une ville : ceux de l'étape quand le road trip les donne (arrivée → départ, ou fin du voyage si les nuits ne sont pas
+ * décidées), sinon tout le voyage. `null` sans dates de voyage lisibles.
  */
 export function stayAt(
   destination: string,
@@ -189,8 +207,8 @@ export function stayAt(
 ): { start: ISODate; end: ISODate } | null {
   if (!startDate || !endDate || !isValidISODate(startDate) || !isValidISODate(endDate) || endDate < startDate) return null;
   const stop = datedStops(parseRoute(destination), startDate).find((item) => item.name === stopName);
-  if (stop?.arrival && stop.departure && stop.arrival <= endDate) {
-    return { start: stop.arrival, end: stop.departure > endDate ? endDate : stop.departure };
+  if (stop?.arrival && stop.arrival <= endDate) {
+    return { start: stop.arrival, end: stop.departure === null || stop.departure > endDate ? endDate : stop.departure };
   }
   return { start: startDate, end: endDate };
 }

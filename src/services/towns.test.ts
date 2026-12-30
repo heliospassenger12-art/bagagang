@@ -2,8 +2,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { knownDestination } from '@/data/destinations';
-import { knownStopPoint } from '@/features/roadtrip/routePoints';
+import { firstFreeSlot } from '@/domain/freeSlot';
 import { haversineMeters } from '@/domain/itinerary';
+import { tripDayList } from '@/domain/places';
+import { stopNames } from '@/domain/roadTrip';
+import { daysNearPlace } from '@/features/rides/stayRides';
+import { knownStopPoint } from '@/features/roadtrip/routePoints';
 
 import { clearTowns, findTown, settledDestination, townText } from './towns';
 
@@ -41,6 +45,27 @@ describe('les villes d’un voyage', () => {
     await findTown('Porto-Vecchio');
     expect(knownDestination('Porto-Vecchio')?.country).toBe('FR');
     expect(km('Porto-Vecchio', 'Porto')).toBeGreaterThan(1000);
+  });
+});
+
+describe('road trip : le programme connaît la ville du jour', () => {
+  it('un lieu d’Évora est proposé quand on est à Évora, un lieu de Sagres quand on y est', async () => {
+    const trip = {
+      destination: 'Lisbonne (3 nuits) → Evora (2 nuits) → Sagres (Faro) (2 nuits) → Lagos, Portugal (1 nuit) → Faro',
+      startDate: '2027-05-14',
+      endDate: '2027-05-24',
+      timezone: 'Europe/Lisbon',
+    };
+    await Promise.all(stopNames(trip.destination).map(findTown));
+    const days = tripDayList(trip.startDate, trip.endDate);
+    const slotAt = (name: string) => {
+      const point = knownStopPoint(name);
+      return point && firstFreeSlot({ trip, events: [], days: daysNearPlace(point, days, trip, [], knownStopPoint) });
+    };
+    expect(slotAt('Lisbonne')).toEqual({ day: '2027-05-14', minutes: 9 * 60 });
+    expect(slotAt('Evora')).toEqual({ day: '2027-05-17', minutes: 14 * 60 });
+    expect(slotAt('Sagres (Faro)')).toEqual({ day: '2027-05-19', minutes: 14 * 60 });
+    expect(slotAt('Faro')).toEqual({ day: '2027-05-22', minutes: 14 * 60 });
   });
 });
 
