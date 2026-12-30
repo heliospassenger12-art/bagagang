@@ -47,7 +47,9 @@ export interface DestinationFieldProps {
 const SHOWN = 6;
 const PLACES_SHOWN = 4;
 function suggest(text: string, recognized: Destination | null, towns: readonly Destination[]): Destination[] {
-  const known = searchDestinations(text, PLACES, SHOWN, countryHint);
+  const typed = normalizeDestination(text);
+  // Une ville écrite en entier n'est pas une faute de frappe : « Lagos » ne propose pas le Laos.
+  const known = searchDestinations(text, PLACES, SHOWN, countryHint).filter((one) => !recognized || !isTown(recognized) || normalizeDestination(one.name).startsWith(typed));
   // Écrit en entier : il ne reste que les endroits du même nom (« Saint-Denis »).
   const resorts = recognized ? [] : searchSkiResorts(text, skiResorts(), 2).map(skiResortAsDestination);
   const names = new Set([...known, ...resorts].map((one) => normalizeDestination(one.name)));
