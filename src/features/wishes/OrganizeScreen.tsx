@@ -27,6 +27,7 @@ import {
   type SlotTarget,
 } from '@/domain/programDraft';
 import { shortPlaceName } from '@/domain/placeNames';
+import { datedStops, parseRoute, stopOnDay } from '@/domain/roadTrip';
 import { seaLevelOf, type DaySea } from '@/domain/sea';
 import type { DayWeather, WeatherKind } from '@/domain/weather';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -69,7 +70,6 @@ import { WIDE_HOUR } from '@/features/common/AgendaBoard';
 import { AGENDA_GUTTER, DayAgenda, type AgendaBlock } from '@/features/common/DayAgenda';
 import { LocalEventsSection } from './LocalEventsSection';
 import { useDayWeather } from './useDayWeather';
-import { datedStops, parseRoute, stopOnDay } from '@/domain/roadTrip';
 import { knownStopPoint } from '@/features/roadtrip/routePoints';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 import { dayLegs, legPoints, plannedPoints, RideLine, rideText, stayBases, useRideSheet, withAnswer } from '@/features/rides';

@@ -71,7 +71,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   const [end, setEnd] = useState<Date | null>(() => {
     if (!gap) return start ? morningAfter(start) : null;
     // Jusqu'à la prochaine nuit réservée ; en road trip, tant qu'on reste dans cette ville (une nuit si on ne le sait pas).
-    const leaves = road ? (stopOnDay(datedStops(parseRoute(trip.destination), trip.startDate), gap.from)?.departure ?? addDays(gap.from, 1)) : gap.to;
+    const leaves = road ? (stopOnDay(datedStops(parseRoute(trip.destination), trip.startDate), gap.from, trip.endDate)?.departure ?? addDays(gap.from, 1)) : gap.to;
     return dayAt(leaves < gap.to ? leaves : gap.to, 11);
   });
   const [importOpen, setImportOpen] = useState(false);

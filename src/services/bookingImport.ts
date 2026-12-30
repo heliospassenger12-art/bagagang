@@ -4,7 +4,7 @@
  * soi-même : la personne le partagera au groupe quand elle voudra. Rien n'est envoyé hors du téléphone.
  */
 import { db } from '@/data/db';
-import { DESTINATION_COUNTRIES, DESTINATIONS } from '@/data/destinations';
+import { BOOKING_PLACES, DESTINATION_COUNTRIES } from '@/data/destinations';
 import { bookingInstants, isJourneyKind, stationCity, ticketTypeOfBooking, type BookingKind, type BookingOuting } from '@/domain/bookingImport';
 import type { BookingLeg } from '@/domain/bookingLegs';
 import { addDays, zonedDayOf } from '@/domain/dates';
@@ -93,7 +93,7 @@ function categoryOf(kind: BookingKind): ExpenseCategory {
  * cela, un vol Paris → Lisbonne partirait à l'heure de Lisbonne, et son rappel sonnerait une heure trop tard.
  */
 function zoneOfPlace(place: string | undefined, fallback: TimeZone): TimeZone {
-  const city = place ? stationCity(place, DESTINATIONS) : null;
+  const city = place ? stationCity(place, BOOKING_PLACES) : null;
   return (city && destinationDefaults(city, DESTINATION_COUNTRIES).timezone) ?? fallback;
 }
 
