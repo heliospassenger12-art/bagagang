@@ -17,6 +17,7 @@ function newsHref(kind: NewsKind, tripId: string): string {
     case 'event':
       return `/trip/${tripId}/planning`;
     case 'expense':
+    case 'edit':
       return `/trip/${tripId}/expenses`;
     case 'photo':
       return `/trip/${tripId}/albums`;

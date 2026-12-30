@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { Transfer } from '@/domain/balances';
 import { formatMoney } from '@/domain/money';
-import { pasteAmount, paypalMeUrl, weroAvailable } from '@/domain/payments';
+import { pasteAmount, readRepaidAmount, weroAvailable } from '@/domain/payments';
 import { formatPhone } from '@/domain/phone';
 import type { CurrencyCode, ID, User } from '@/domain/types';
 import { useVisiblePhone } from '@/features/calls';
@@ -15,6 +15,7 @@ import { openPaypalPayment } from '@/services/payments';
 import { Avatar, Button, Card, Divider, Icon, IconButton, InfoButton, Sheet, Text, useTheme, useToast } from '@/ui';
 
 import { PaypalForm } from './PaypalForm';
+import { RepaidAmountField } from './RepaidAmountField';
 import { useVisiblePaypalMe } from './useVisiblePaypalMe';
 
 export interface PaySheetProps {
@@ -27,14 +28,15 @@ export interface PaySheetProps {
   me: User;
   /** Celle ou celui qui reçoit. */
   recipient: User;
-  /** « C'est payé » : enregistre le remboursement (l'écran s'en charge). */
-  onPaid: () => void;
+  /** « C'est payé » : enregistre le remboursement de ce montant (l'écran s'en charge). */
+  onPaid: (amountMinor: number) => void;
   paying?: boolean;
 }
 
 /**
- * Feuille « Rembourser Léa » : PayPal (lien avec le montant déjà rempli) ou Wero (numéro et montant à
- * copier), puis « C'est payé ». BagaGang n'encaisse rien : le payeur confirme dans PayPal ou sa banque.
+ * Feuille « Rembourser Léa » : le montant (tout ce qui est dû, ou une partie), PayPal (lien avec le montant
+ * déjà rempli) ou Wero (numéro et montant à copier), puis « C'est payé ». BagaGang n'encaisse rien : le payeur
+ * confirme dans PayPal ou sa banque.
  */
 export function PaySheet({ visible, onClose, tripId, currency, transfer, me, recipient, onPaid, paying }: PaySheetProps) {
   const { spacing } = useTheme();
@@ -44,14 +46,16 @@ export function PaySheet({ visible, onClose, tripId, currency, transfer, me, rec
   const [adding, setAdding] = useState(false);
   const [note, setNote] = useState<string | null>(null);
 
-  const amount = formatMoney(transfer.amountMinor, currency);
+  const [amountText, setAmountText] = useState(() => pasteAmount(transfer.amountMinor, currency));
+  const { amountMinor } = readRepaidAmount(amountText, transfer.amountMinor, currency);
+  const amount = formatMoney(amountMinor ?? 0, currency);
   const name = recipient.name;
-  const paypalUrl = handle ? paypalMeUrl(handle, transfer.amountMinor, currency) : null;
   const euro = weroAvailable(currency);
 
   const payPaypal = async () => {
+    if (amountMinor === null) return;
     try {
-      const result = await openPaypalPayment(tripId, transfer, me.id);
+      const result = await openPaypalPayment(tripId, { ...transfer, amountMinor }, me.id);
       if (result === 'opened') haptics.selection();
       else toast.show(t('payments.paypalFailed'), { tone: 'danger' });
     } catch (error) {
@@ -76,7 +80,10 @@ export function PaySheet({ visible, onClose, tripId, currency, transfer, me, rec
         <Button
           title={t('payments.done')}
           icon="checkmark-circle"
-          onPress={onPaid}
+          onPress={() => {
+            if (amountMinor !== null) onPaid(amountMinor);
+          }}
+          disabled={amountMinor === null}
           loading={paying}
           fullWidth
           accessibilityLabel={t('payments.doneA11y')}
@@ -86,11 +93,17 @@ export function PaySheet({ visible, onClose, tripId, currency, transfer, me, rec
       testID="pay-sheet">
       <View style={{ gap: spacing.lg, paddingBottom: spacing.md }}>
         {/* --- Qui et combien ------------------------------------------------- */}
-        <View style={[styles.row, { gap: spacing.md }]}>
+        <View style={[styles.top, { gap: spacing.md }]}>
           <Avatar name={name} color={recipient.color} avatar={recipient.avatar} size={44} />
-          <Text variant="title" style={styles.flex} testID="pay-amount">
-            {amount}
-          </Text>
+          <View style={styles.flex}>
+            <RepaidAmountField
+              value={amountText}
+              onChangeText={setAmountText}
+              dueMinor={transfer.amountMinor}
+              currency={currency}
+              testID="pay-amount"
+            />
+          </View>
           <InfoButton
             title={t('payments.infoTitle')}
             lines={[t('payments.info1'), t('payments.info2'), t('payments.info3')]}
@@ -100,11 +113,12 @@ export function PaySheet({ visible, onClose, tripId, currency, transfer, me, rec
 
         {/* --- PayPal ---------------------------------------------------------- */}
         <Card padding="md" elevated={false} testID="pay-paypal">
-          {paypalUrl ? (
+          {handle ? (
             <Button
               title={t('payments.paypal')}
               icon="logo-paypal"
               onPress={() => void payPaypal()}
+              disabled={amountMinor === null}
               fullWidth
               accessibilityLabel={t('payments.paypalA11y', { amount, name })}
               testID="pay-paypal-open"
@@ -154,12 +168,10 @@ export function PaySheet({ visible, onClose, tripId, currency, transfer, me, rec
               <Divider />
               {[
                 { key: 'phone', value: formatPhone(phone), copyValue: phone, label: t('payments.copyPhone') },
-                {
-                  key: 'amount',
-                  value: amount,
-                  copyValue: pasteAmount(transfer.amountMinor, currency),
-                  label: t('payments.copyAmount', { amount }),
-                },
+                // Montant illisible : rien à copier tant qu'il n'est pas corrigé.
+                ...(amountMinor === null
+                  ? []
+                  : [{ key: 'amount', value: amount, copyValue: pasteAmount(amountMinor, currency), label: t('payments.copyAmount', { amount }) }]),
               ].map((line) => (
                 <View key={line.key} style={[styles.row, { gap: spacing.sm }]}>
                   <Text variant="headline" selectable style={styles.flex} testID={`pay-wero-${line.key}-value`}>
@@ -195,5 +207,6 @@ export function PaySheet({ visible, onClose, tripId, currency, transfer, me, rec
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
+  top: { flexDirection: 'row', alignItems: 'flex-start' },
   flex: { flex: 1 },
 });

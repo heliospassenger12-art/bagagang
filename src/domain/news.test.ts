@@ -1,4 +1,4 @@
-import { newsSince, tripNews, type NewsEntry } from './news';
+import { editedExpenseNews, newsSince, tripNews, type NewsEntry } from './news';
 
 const e = (kind: NewsEntry['kind'], authorId: string, at: string, title?: string): NewsEntry => ({ kind, authorId, at, title });
 
@@ -36,6 +36,20 @@ describe('tripNews', () => {
     expect(lines).toHaveLength(3);
     expect(total).toBe(6);
     expect(lines[0].authorId).toBe('g');
+  });
+
+  it('dépense modifiée par quelqu’un d’autre : on le dit, sauf si on la découvre en même temps', () => {
+    const old = '2026-06-01T10:00:00.000Z';
+    const fresh = '2026-06-11T10:00:00.000Z';
+    const edited = (ownerId: string, createdAt: string, editedBy?: string, editedAt = '2026-06-12T10:00:00.000Z') =>
+      editedBy ? { ownerId, createdAt, title: 'Dîner', editedBy, editedAt } : { ownerId, createdAt, title: 'Dîner' };
+    const news = (...rows: ReturnType<typeof edited>[]) => tripNews(editedExpenseNews(rows, { me: 'moi', since }), { me: 'moi', since }).lines;
+    const line = { kind: 'edit', authorId: 'lea', count: 1, title: 'Dîner', lastAt: '2026-06-12T10:00:00.000Z' };
+    // La mienne, même ajoutée depuis ma dernière visite, et une ancienne de Malik.
+    expect(news(edited('moi', fresh, 'lea'))).toEqual([line]);
+    expect(news(edited('malik', old, 'lea'))).toEqual([line]);
+    // Jamais modifiée, modifiée par moi, avant ma dernière visite, ou découverte en même temps.
+    expect(news(edited('moi', old), edited('moi', old, 'moi'), edited('moi', old, 'lea', since), edited('malik', fresh, 'lea'))).toEqual([]);
   });
 
   it('première visite : remonte à 7 jours', () => {

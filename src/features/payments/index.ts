@@ -5,4 +5,5 @@
  */
 export { MyPaypalRow, type MyPaypalRowProps } from './MyPaypalRow';
 export { PaySheet, type PaySheetProps } from './PaySheet';
+export { RepaidAmountField, type RepaidAmountFieldProps } from './RepaidAmountField';
 export { useVisiblePaypalMe } from './useVisiblePaypalMe';

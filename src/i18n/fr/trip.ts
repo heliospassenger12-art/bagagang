@@ -282,7 +282,8 @@ export const trip = {
     hint: 'Pas encore dans l’app ? Ajoutez leur prénom ou surnom.',
     readOnly: 'Prévues par l’organisateur, pas encore dans l’app.',
     info:
-      'Elles comptent dans le nombre de personnes du voyage : budget estimé du groupe et matériel commun. En rejoignant avec le lien, chacun dit « C’est moi » et garde le nom qu’il veut. Seul l’organisateur change cette liste.',
+      'Elles comptent dans le nombre de personnes du voyage : budget estimé du groupe et matériel commun. Elles peuvent aussi payer et partager les dépenses. En rejoignant avec le lien, chacun dit « C’est moi », garde le nom qu’il veut et retrouve ses comptes. Seul l’organisateur change cette liste.',
+    inExpenses: 'Cette personne figure dans les dépenses : elle reste dans la liste.',
     addLabel: 'Prénom ou surnom',
     placeholder: 'Ex. Léa, Malik, Zoé',
     add: 'Ajouter',
@@ -486,6 +487,7 @@ export const trip = {
     wish: { one: '{name} a ajouté une envie', other: '{name} a ajouté {count} envies' },
     event: { one: '{name} a ajouté au programme', other: '{name} a ajouté {count} étapes au programme' },
     expense: { one: '{name} a noté une dépense', other: '{name} a noté {count} dépenses' },
+    edit: { one: '{name} a modifié une dépense', other: '{name} a modifié {count} dépenses' },
     photo: { one: '{name} a ajouté une photo', other: '{name} a ajouté {count} photos' },
     ticket: { one: '{name} a ajouté un billet', other: '{name} a ajouté {count} billets' },
   },

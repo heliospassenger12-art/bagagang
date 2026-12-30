@@ -376,6 +376,15 @@ describe('buildTripBookletHtml', () => {
     expect(text).toContain('Total 120,00 €');
   });
 
+  it('écrit le prénom d’un ami sans l’app qui a payé', () => {
+    const rows = sampleRows();
+    const guests = [{ id: 'g1', name: 'Paul <b>' }];
+    const taxi = { ...makeExpense('g1', 2000, { me: 1000, g1: 1000 }, { id: 'exp-taxi', tripId: TRIP, title: 'Taxi', date: '2027-05-14' }), guests };
+    const text = textOf(buildTripBookletHtml(input({ rows: { ...rows, expenses: [...rows.expenses, taxi] } })));
+    expect(text).toContain('Taxi Paul &lt;b&gt; 20,00 €');
+    expect(text).not.toContain('Ancien participant');
+  });
+
   it('écrit les contacts des voyageurs qui ont un numéro, et seulement eux', () => {
     const text = textOf(buildTripBookletHtml(input()));
     expect(text).toContain('Contacts');

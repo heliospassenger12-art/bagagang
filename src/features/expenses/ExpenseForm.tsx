@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
-import type { TripContext } from '@/data/hooks';
 import { formatRelativeDay, parseISODate, toISODate, todayISO } from '@/domain/dates';
 import { CURRENCY_CODES, formatMoney, getCurrency } from '@/domain/money';
 import type { Expense, ExpenseCategory, ISODate } from '@/domain/types';
@@ -11,7 +10,7 @@ import { shareItemToChat } from '@/features/common/shareToChat';
 import { OptionSheet } from '@/features/trip/OptionSheet';
 import { PickerField } from '@/features/trip/PickerField';
 import { t, tn } from '@/i18n';
-import { createExpense, deleteExpense, updateExpense } from '@/services/expenses';
+import { createExpense, updateExpense } from '@/services/expenses';
 import { haptics } from '@/services/haptics';
 import {
   Button,
@@ -26,12 +25,11 @@ import {
   Text,
   TextField,
   VisibilityBadge,
-  confirm,
   useTheme,
   useToast,
 } from '@/ui';
 
-import { CATEGORY_ICONS, leaveToExpenses, nameOf, nameOrMe } from './expenseDisplay';
+import { CATEGORY_ICONS, editedLabel, leaveToExpenses, nameOf, nameOrMe } from './expenseDisplay';
 import {
   EXPENSE_CATEGORIES,
   currencyPatch,
@@ -42,10 +40,12 @@ import {
   type ExpenseDraft,
 } from './expenseModel';
 import { MemberChip } from './MemberChip';
+import { removeExpense } from './removeExpense';
 import { SplitEditor } from './SplitEditor';
+import { peopleOf, type ExpenseContext } from './useExpenseContext';
 
 export interface ExpenseFormProps {
-  ctx: TripContext;
+  ctx: ExpenseContext;
   /** Dépense à modifier ; absente pour une nouvelle dépense. */
   expense?: Expense;
   /** Nouvelle dépense ouverte depuis « Mon budget » : démarre en dépense perso. */
@@ -58,18 +58,21 @@ export interface ExpenseFormProps {
 
 /** Formulaire d'une dépense, utilisé pour l'ajout comme pour la modification. */
 export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCategory, initial }: ExpenseFormProps) {
-  const { tripId, trip, me, members, usersById } = ctx;
+  const { tripId, trip, me, usersById } = ctx;
+  // Qui peut payer et partager : les participants et les amis sans l'app.
+  const people = useMemo(() => peopleOf(ctx, expense), [ctx, expense]);
+  const peopleIds = useMemo(() => people.map((person) => person.id), [people]);
   const theme = useTheme();
   const { colors, spacing, radius } = theme;
   const toast = useToast();
 
   const [draft, setDraft] = useState<ExpenseDraft>(() =>
     expense
-      ? draftFromExpense(expense, trip.baseCurrency, trip.memberIds)
+      ? draftFromExpense(expense, trip.baseCurrency, peopleIds)
       : {
           ...newDraft({
             baseCurrency: trip.baseCurrency,
-            memberIds: trip.memberIds,
+            memberIds: peopleIds,
             meId: me.id,
             today: todayISO(),
             isPrivate: initialPrivate,
@@ -87,15 +90,15 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
   const [optionsOpen, setOptionsOpen] = useState(
     () =>
       !!expense &&
-      (draft.note.trim() !== '' || draft.splitMode !== 'equal' || draft.included.length !== trip.memberIds.length),
+      (draft.note.trim() !== '' || draft.splitMode !== 'equal' || !trip.memberIds.every((id) => draft.included.includes(id))),
   );
 
   const patch = (changes: Partial<ExpenseDraft>) => setDraft((current) => ({ ...current, ...changes }));
 
   // Tout est recalculé à chaque frappe : parts, reste à répartir, conversion, erreurs.
   const evaluation = useMemo(
-    () => evaluateDraft(draft, trip.baseCurrency, trip.memberIds),
-    [draft, trip.baseCurrency, trip.memberIds],
+    () => evaluateDraft(draft, trip.baseCurrency, peopleIds),
+    [draft, trip.baseCurrency, peopleIds],
   );
 
   const currencyOptions = useMemo(
@@ -115,6 +118,7 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
   // Passer de commune à perso change qui voit la dépense : réservé à la personne qui l'a créée.
   const canChangePrivacy = !expense || expense.ownerId === me.id;
   const ownerName = expense ? nameOf(usersById, expense.ownerId) : me.name;
+  const edited = expense ? editedLabel(expense, usersById, me.id) : null;
 
   const amountError =
     evaluation.amountError === 'invalid'
@@ -160,15 +164,8 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
 
   const remove = async () => {
     if (!expense) return;
-    const accepted = await confirm({
-      title: t('expenses.form.deleteTitle'),
-      message: t(expense.visibility === 'group' ? 'expenses.form.deleteMessage' : 'expenses.form.deleteMessagePrivate'),
-      confirmLabel: t('common.delete'),
-      destructive: true,
-    });
-    if (!accepted) return;
     try {
-      await deleteExpense(expense.id, me.id);
+      if (!(await removeExpense(expense, ctx))) return;
       haptics.success();
       toast.show(t('expenses.form.deleted'));
       leave();
@@ -207,10 +204,11 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
 
   const optionsSummary = [
     formatRelativeDay(draft.date, todayISO()),
-    t(`expenses.categories.${draft.category}`),
+    evaluation.category ? t(`expenses.categories.${evaluation.category}`) : null,
     draft.isPrivate
       ? null
-      : draft.splitMode === 'equal' && draft.included.length === trip.memberIds.length
+      : // Un ami sans l'app compte par défaut : on écrit alors le nombre plutôt que « Entre tous ».
+        draft.splitMode === 'equal' && draft.included.length === people.length && people.length === trip.memberIds.length
         ? t('expenses.form.splitAll')
         : tn('expenses.form.splitSome', evaluation.participantIds.length),
   ]
@@ -255,11 +253,19 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
             testID="expense-visibility"
           />
           {expense ? (
-            <Text variant="footnote" tone="secondary" numberOfLines={1} style={styles.flex} testID="expense-owner">
-              {expense.ownerId === me.id
-                ? t('expenses.form.createdByYou')
-                : t('expenses.form.createdBy', { name: ownerName })}
-            </Text>
+            <View style={styles.flex}>
+              <Text variant="footnote" tone="secondary" numberOfLines={1} testID="expense-owner">
+                {expense.ownerId === me.id
+                  ? t('expenses.form.createdByYou')
+                  : t('expenses.form.createdBy', { name: ownerName })}
+              </Text>
+              {/* Tout le monde peut corriger une dépense commune : on voit qui l'a fait. */}
+              {edited ? (
+                <Text variant="footnote" tone="secondary" testID="expense-edited">
+                  {edited}
+                </Text>
+              ) : null}
+            </View>
           ) : null}
         </View>
 
@@ -348,14 +354,14 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
           <View style={{ gap: spacing.xs + 2 }}>
             {label(t('expenses.form.paidBy'))}
             <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
-              {members.map((member) => (
+              {people.map((person) => (
                 <MemberChip
-                  key={member.id}
-                  user={member}
-                  label={nameOrMe(usersById, member.id, me.id)}
-                  selected={draft.paidBy === member.id}
-                  onPress={() => patch({ paidBy: member.id })}
-                  testID={`expense-payer-${member.name}`}
+                  key={person.id}
+                  user={person}
+                  label={nameOrMe(usersById, person.id, me.id)}
+                  selected={draft.paidBy === person.id}
+                  onPress={() => patch({ paidBy: person.id })}
+                  testID={`expense-payer-${person.name}`}
                 />
               ))}
             </View>
@@ -378,7 +384,7 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
                   key={category}
                   label={t(`expenses.categories.${category}`)}
                   icon={CATEGORY_ICONS[category]}
-                  selected={draft.category === category}
+                  selected={evaluation.category === category}
                   onPress={() => patch({ category })}
                   testID={`expense-category-${category}`}
                 />
@@ -390,7 +396,7 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
             <SplitEditor
               draft={draft}
               evaluation={evaluation}
-              members={members}
+              people={people}
               usersById={usersById}
               meId={me.id}
               onChange={patch}

@@ -9,7 +9,7 @@
  * Logique PURE : aucun import React ou Expo.
  */
 
-import { getCurrency } from './money';
+import { getCurrency, parseAmountInput } from './money';
 import type { CurrencyCode } from './types';
 
 /** Identifiant PayPal.Me : lettres, chiffres, point, tiret, souligné (30 au plus). */
@@ -52,6 +52,20 @@ export function plainAmount(amountMinor: number, currency: CurrencyCode): string
 /** Montant à coller dans une appli bancaire française : « 12,50 ». */
 export function pasteAmount(amountMinor: number, currency: CurrencyCode): string {
   return plainAmount(amountMinor, currency).replace('.', ',');
+}
+
+/** Un remboursement tel qu'il est saisi : tout ce qui est dû, une partie, ou un peu plus (compte rond). */
+export interface RepaidAmount {
+  /** Montant lu, sinon `null`. */
+  amountMinor: number | null;
+  /** Ce qui reste dû ensuite ; négatif : de trop. */
+  restMinor: number;
+}
+
+export function readRepaidAmount(text: string, dueMinor: number, currency: CurrencyCode): RepaidAmount {
+  const parsed = parseAmountInput(text, currency);
+  const amountMinor = parsed !== null && parsed > 0 ? parsed : null;
+  return { amountMinor, restMinor: dueMinor - (amountMinor ?? 0) };
 }
 
 /**

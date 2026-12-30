@@ -3,32 +3,40 @@ import { StyleSheet, View } from 'react-native';
 
 import type { MemberStats } from '@/domain/expenseStats';
 import { formatMoney } from '@/domain/money';
-import type { CurrencyCode, Expense, ID, User } from '@/domain/types';
+import type { CurrencyCode, Expense, ID } from '@/domain/types';
+import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { Avatar, Card, Icon, SectionHeader, Text, tonePalette, useTheme } from '@/ui';
+import { giveGuestExpenses } from '@/services/expenses';
+import { haptics } from '@/services/haptics';
+import { ActionSheet, Avatar, Card, Icon, SectionHeader, Text, confirm, tonePalette, useTheme, useToast } from '@/ui';
 
 import { nameOf } from '../expenseDisplay';
 import { balanceKind } from '../expenseModel';
+import type { ExpenseContext } from '../useExpenseContext';
 import { AnimatedBar } from './AnimatedBar';
 import { ChartLegend } from './ChartLegend';
 import { PersonExpensesSheet } from './PersonExpensesSheet';
 
 export interface EveryoneTabProps {
+  ctx: ExpenseContext;
   stats: MemberStats[];
   /** Dépenses COMMUNES seulement : c'est tout ce que la feuille d'une personne peut montrer. */
   groupExpenses: readonly Expense[];
-  usersById: Record<ID, User>;
-  meId: ID;
   currency: CurrencyCode;
   onOpenExpense: (expense: Expense) => void;
 }
 
-/** Onglet « Chacun » : ce que chaque participant a payé, sa part et son solde. */
-export function EveryoneTab({ stats, groupExpenses, usersById, meId, currency, onOpenExpense }: EveryoneTabProps) {
+/** Onglet « Chacun » : ce que chaque personne a payé, sa part, ses remboursements et son solde. */
+export function EveryoneTab({ ctx, stats, groupExpenses, currency, onOpenExpense }: EveryoneTabProps) {
+  const { tripId, me, members, usersById, guestIds } = ctx;
+  const meId = me.id;
   const theme = useTheme();
+  const toast = useToast();
   const { colors, spacing, radius } = theme;
   const [openId, setOpenId] = useState<ID | null>(null);
   const [lastId, setLastId] = useState<ID | null>(null);
+  // Un ami sans l'app qui a rejoint le voyage : on choisit qui il est parmi les participants.
+  const [joining, setJoining] = useState(false);
   const money = (minor: number) => formatMoney(minor, currency);
   const max = stats.reduce((highest, row) => Math.max(highest, row.paidMinor, row.shareMinor), 0);
   const displayName = (id: ID) =>
@@ -50,6 +58,36 @@ export function EveryoneTab({ stats, groupExpenses, usersById, meId, currency, o
     setOpenId(id);
   };
 
+  const giveTo = async (guestId: ID, memberId: ID) => {
+    const names = { name: nameOf(usersById, guestId), member: nameOf(usersById, memberId) };
+    const accepted = await confirm({
+      title: t('expenses.everyone.joinedConfirm', names),
+      message: t('expenses.everyone.joinedMessage', names),
+      confirmLabel: t('expenses.everyone.joinedLabel'),
+    });
+    if (!accepted) return;
+    try {
+      giveGuestExpenses(tripId, guestId, memberId, meId);
+      haptics.success();
+      toast.show(t('expenses.everyone.joinedDone', names), { tone: 'success' });
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    }
+  };
+
+  /** Remboursements déjà faits : sans eux, « payé − part » ne tombe pas sur le solde. */
+  const settled = (row: MemberStats): string =>
+    [
+      row.settlementsPaidMinor > 0 ? t('expenses.everyone.repaid', { amount: money(row.settlementsPaidMinor) }) : null,
+      row.settlementsReceivedMinor > 0 ? t('expenses.everyone.received', { amount: money(row.settlementsReceivedMinor) }) : null,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+
+  const lastStats = stats.find((row) => row.userId === lastId);
+  const paidAndShare = (row: MemberStats) =>
+    t('expenses.everyone.sheetSummary', { paid: money(row.paidMinor), share: money(row.shareMinor) });
+
   return (
     <View style={{ gap: spacing.md }} testID="expenses-everyone">
       <SectionHeader title={t('expenses.everyone.title')} style={{ marginTop: 0, marginBottom: 0 }} />
@@ -68,6 +106,7 @@ export function EveryoneTab({ stats, groupExpenses, usersById, meId, currency, o
         const kind = balanceKind(row.netMinor);
         const palette = tonePalette(theme, kind === 'owed' ? 'success' : kind === 'owes' ? 'accent' : 'neutral');
         const amount = money(Math.abs(row.netMinor));
+        const repaid = settled(row);
         const balance =
           kind === 'owed'
             ? t('expenses.everyone.owed', { amount })
@@ -95,7 +134,7 @@ export function EveryoneTab({ stats, groupExpenses, usersById, meId, currency, o
               name,
               paid: money(row.paidMinor),
               share: money(row.shareMinor),
-              balance,
+              balance: repaid ? `${repaid}. ${balance}` : balance,
             })}
             style={{ gap: spacing.md }}
             testID={`everyone-${nameOf(usersById, row.userId)}`}>
@@ -105,6 +144,11 @@ export function EveryoneTab({ stats, groupExpenses, usersById, meId, currency, o
                 <Text variant="headline" numberOfLines={1}>
                   {name}
                 </Text>
+                {guestIds.has(row.userId) ? (
+                  <Text variant="caption" tone="secondary">
+                    {t('expenses.everyone.noApp')}
+                  </Text>
+                ) : null}
                 <View style={[styles.pill, { backgroundColor: palette.soft, borderRadius: radius.pill }]}>
                   <Text variant="footnote" weight="semibold" style={{ color: palette.fg }} numberOfLines={1}>
                     {balance}
@@ -117,6 +161,11 @@ export function EveryoneTab({ stats, groupExpenses, usersById, meId, currency, o
               {bar(t('expenses.everyone.legendPaid'), row.paidMinor, colors.primary, index * 70)}
               {bar(t('expenses.everyone.legendShare'), row.shareMinor, colors.textTertiary, index * 70 + 60)}
             </View>
+            {repaid ? (
+              <Text variant="footnote" tone="secondary" testID={`everyone-${nameOf(usersById, row.userId)}-repaid`}>
+                {repaid}
+              </Text>
+            ) : null}
           </Card>
         );
       })}
@@ -125,10 +174,25 @@ export function EveryoneTab({ stats, groupExpenses, usersById, meId, currency, o
         onClose={() => setOpenId(null)}
         userId={lastId}
         title={lastId ? t('expenses.everyone.sheetTitle', { name: displayName(lastId) }) : ''}
-        stats={stats.find((row) => row.userId === lastId) ?? null}
+        summary={lastStats ? [paidAndShare(lastStats), settled(lastStats)].filter(Boolean).join('\n') : ''}
         groupExpenses={groupExpenses}
         currency={currency}
         onOpenExpense={onOpenExpense}
+        guestName={lastId && guestIds.has(lastId) ? nameOf(usersById, lastId) : null}
+        onJoined={() => setJoining(true)}
+      />
+      <ActionSheet
+        visible={joining}
+        onClose={() => setJoining(false)}
+        title={lastId ? t('expenses.everyone.joinedTitle', { name: nameOf(usersById, lastId) }) : ''}
+        actions={members.map((member) => ({
+          key: member.id,
+          label: displayName(member.id),
+          icon: 'person-outline' as const,
+          onPress: () => {
+            if (lastId) void giveTo(lastId, member.id);
+          },
+        }))}
       />
     </View>
   );

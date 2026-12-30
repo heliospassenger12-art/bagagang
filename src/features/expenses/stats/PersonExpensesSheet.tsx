@@ -1,11 +1,11 @@
 import { useMemo, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { personExpenses, type MemberStats } from '@/domain/expenseStats';
+import { personExpenses } from '@/domain/expenseStats';
 import { formatMoney } from '@/domain/money';
 import type { CurrencyCode, Expense, ID } from '@/domain/types';
 import { t } from '@/i18n';
-import { Divider, Icon, PressableScale, Sheet, Text, tonePalette, useTheme } from '@/ui';
+import { Button, Divider, Icon, PressableScale, Sheet, Text, tonePalette, useTheme } from '@/ui';
 
 import { CATEGORY_ICONS, dayLabel } from '../expenseDisplay';
 
@@ -14,12 +14,17 @@ export interface PersonExpensesSheetProps {
   onClose: () => void;
   userId: ID | null;
   title: string;
-  stats: MemberStats | null;
+  /** Ce que la personne a payé, sa part, et ses remboursements. */
+  summary: string;
   /** Dépenses COMMUNES uniquement : une dépense perso n'est jamais listée ici. */
   groupExpenses: readonly Expense[];
   currency: CurrencyCode;
-  /** Appelé une fois la feuille fermée (iOS refuse d'ouvrir un écran pendant la fermeture). */
+  /** Appelé une fois la feuille fermée. */
   onOpenExpense: (expense: Expense) => void;
+  /** Prénom, si c'est un ami sans l'app : on peut dire qu'il a rejoint le voyage. */
+  guestName: string | null;
+  /** Appelé une fois la feuille fermée. */
+  onJoined: () => void;
 }
 
 /** Feuille « Dépenses de Léa » : ce qu'elle a payé et sa part, dépense par dépense. */
@@ -28,14 +33,21 @@ export function PersonExpensesSheet({
   onClose,
   userId,
   title,
-  stats,
+  summary,
   groupExpenses,
   currency,
   onOpenExpense,
+  guestName,
+  onJoined,
 }: PersonExpensesSheetProps) {
   const theme = useTheme();
   const { spacing } = theme;
-  const pending = useRef<Expense | null>(null);
+  // Ce qui s'ouvre ensuite, une fois la feuille fermée (iOS refuse d'ouvrir quoi que ce soit pendant la fermeture).
+  const pending = useRef<(() => void) | null>(null);
+  const closeThen = (next: () => void) => {
+    pending.current = next;
+    onClose();
+  };
   const lines = useMemo(
     () => (userId ? personExpenses(groupExpenses, userId, currency) : []),
     [groupExpenses, userId, currency],
@@ -50,14 +62,26 @@ export function PersonExpensesSheet({
       title={title}
       scroll
       onClosed={() => {
-        const expense = pending.current;
+        const next = pending.current;
         pending.current = null;
-        if (expense) onOpenExpense(expense);
+        next?.();
       }}
+      footer={
+        guestName ? (
+          <Button
+            title={t('expenses.everyone.joined', { name: guestName })}
+            icon="person-add-outline"
+            variant="tonal"
+            onPress={() => closeThen(onJoined)}
+            fullWidth
+            testID="person-joined"
+          />
+        ) : undefined
+      }
       testID="person-expenses-sheet">
-      {stats ? (
+      {summary ? (
         <Text variant="subhead" tone="secondary" style={{ marginBottom: spacing.md }} testID="person-expenses-summary">
-          {t('expenses.everyone.sheetSummary', { paid: money(stats.paidMinor), share: money(stats.shareMinor) })}
+          {summary}
         </Text>
       ) : null}
       {lines.length === 0 ? (
@@ -76,10 +100,7 @@ export function PersonExpensesSheet({
             <View key={line.expense.id}>
               {index > 0 ? <Divider /> : null}
               <PressableScale
-                onPress={() => {
-                  pending.current = line.expense;
-                  onClose();
-                }}
+                onPress={() => closeThen(() => onOpenExpense(line.expense))}
                 accessibilityRole="button"
                 accessibilityLabel={t('expenses.everyone.lineA11y', {
                   title: line.expense.title,

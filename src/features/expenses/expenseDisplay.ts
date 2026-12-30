@@ -5,7 +5,7 @@
 import { router } from 'expo-router';
 
 import { displayName } from '@/data/hooks';
-import { formatRelativeDay } from '@/domain/dates';
+import { deviceTimeZone, formatRelativeDay, formatTime, zonedDayOf } from '@/domain/dates';
 import type { Expense, ExpenseCategory, ID, ISODate, User } from '@/domain/types';
 import { t } from '@/i18n';
 import type { IconName } from '@/ui';
@@ -46,6 +46,18 @@ export function paidByLabel(expense: Expense, usersById: Record<ID, User>, meId:
   return expense.paidBy === meId
     ? t('expenses.row.paidByYou')
     : t('expenses.row.paidBy', { name: nameOf(usersById, expense.paidBy) });
+}
+
+/** « Modifiée par Léa, hier à 18:05 », ou `null` si personne n'y a touché depuis son ajout. */
+export function editedLabel(expense: Expense, usersById: Record<ID, User>, meId: ID): string | null {
+  const { editedBy, editedAt } = expense;
+  if (!editedBy || !editedAt) return null;
+  const zone = deviceTimeZone();
+  const day = formatRelativeDay(zonedDayOf(editedAt, zone));
+  const when = { day: day.charAt(0).toLowerCase() + day.slice(1), time: formatTime(editedAt, zone) };
+  return editedBy === meId
+    ? t('expenses.form.editedByYou', when)
+    : t('expenses.form.editedBy', { name: nameOf(usersById, editedBy), ...when });
 }
 
 /** « Malik a remboursé Léa », accordé quand l'identité affichée est concernée. */

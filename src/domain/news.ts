@@ -3,9 +3,9 @@
  * On regroupe par personne et par type (« Léa a ajouté 2 envies ») pour rester court.
  * L'appelant ne passe que des éléments que la personne a le droit de voir.
  */
-import type { ID, ISODateTime } from './types';
+import type { Expense, ID, ISODateTime } from './types';
 
-export type NewsKind = 'wish' | 'event' | 'expense' | 'photo' | 'ticket';
+export type NewsKind = 'wish' | 'event' | 'expense' | 'edit' | 'photo' | 'ticket';
 
 /** Un ajout dans le voyage. */
 export interface NewsEntry {
@@ -35,6 +35,22 @@ export const NEWS_FIRST_WINDOW_DAYS = 7;
 export function newsSince(seenAt: ISODateTime | undefined, now: Date): ISODateTime {
   if (seenAt) return seenAt;
   return new Date(now.getTime() - NEWS_FIRST_WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();
+}
+
+/**
+ * Dépenses communes MODIFIÉES : chacun peut corriger celle d'un autre, tout le monde le sait. Rien pour une
+ * dépense que je découvre en même temps : la ligne qui dit qu'elle a été ajoutée suffit.
+ */
+export function editedExpenseNews(
+  expenses: readonly Pick<Expense, 'ownerId' | 'createdAt' | 'title' | 'editedBy' | 'editedAt'>[],
+  options: { me: ID; since: ISODateTime },
+): NewsEntry[] {
+  const sinceMs = Date.parse(options.since);
+  return expenses.flatMap(({ ownerId, createdAt, title, editedBy, editedAt }) => {
+    if (!editedBy || !editedAt) return [];
+    const discovered = ownerId !== options.me && Date.parse(createdAt) > sinceMs;
+    return discovered ? [] : [{ kind: 'edit' as const, authorId: editedBy, at: editedAt, title }];
+  });
 }
 
 export function tripNews(

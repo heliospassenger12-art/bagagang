@@ -46,7 +46,7 @@ export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from '.
 export { RoundIcon } from './RoundIcon';
 export { GlassButton, type GlassButtonProps } from './GlassButton';
 export { IconButton, type IconButtonProps, type IconButtonSize } from './IconButton';
-export { Fab, FAB_CLEARANCE, type FabProps } from './Fab';
+export { Fab, FAB_CLEARANCE, useFabAside, type FabProps } from './Fab';
 
 // Saisie et choix
 export { TextField, type TextFieldProps, type TextFieldRef } from './TextField';

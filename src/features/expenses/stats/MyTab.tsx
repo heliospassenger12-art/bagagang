@@ -4,14 +4,11 @@ import type { MyPosition } from '@/domain/expenseStats';
 import { formatMoney } from '@/domain/money';
 import type { CurrencyCode, ID, User } from '@/domain/types';
 import { t } from '@/i18n';
-import { Avatar, Button, Card, CountUp, Icon, MoreOptions, Text, tonePalette, useTheme, type IconName, type Tone } from '@/ui';
+import { Avatar, Button, Card, CountUp, Divider, Icon, MoreOptions, Text, tonePalette, useTheme, type IconName, type Tone } from '@/ui';
 
 import { nameOf } from '../expenseDisplay';
 import { balanceKind } from '../expenseModel';
 import { AnimatedBar } from './AnimatedBar';
-import { balanceColor } from './chartColors';
-import { ChartLegend } from './ChartLegend';
-import { DivergingBarRow } from './DivergingBarRow';
 import { StatTile } from './StatTile';
 
 export interface MyTabProps {
@@ -29,7 +26,10 @@ const HERO: Record<'owed' | 'owes' | 'even', { tone: Tone; icon: IconName }> = {
   even: { tone: 'neutral', icon: 'checkmark-circle' },
 };
 
-/** Onglet « Moi » : mon solde et les virements à faire en une carte, trois chiffres, puis le calcul détaillé rangé dessous. */
+/**
+ * Onglet « Moi » : mon solde et les virements à faire en une carte, trois chiffres, puis le calcul détaillé rangé dessous.
+ * Une seule vérité : le solde et les virements conseillés. Jamais de comptes deux à deux, qui diraient autre chose.
+ */
 export function MyTab({ position, cost, usersById, meId, currency, onSettle }: MyTabProps) {
   const theme = useTheme();
   const { colors, spacing, radius } = theme;
@@ -44,21 +44,16 @@ export function MyTab({ position, cost, usersById, meId, currency, onSettle }: M
         ? t('expenses.summary.owes', { amount })
         : t('expenses.summary.even');
   const hint = kind === 'owed' ? t('expenses.me.owedHint') : kind === 'owes' ? t('expenses.me.owesHint') : t('expenses.me.evenHint');
-  const hasSettlements = position.settlementsPaidMinor > 0 || position.settlementsReceivedMinor > 0;
+  const heroTitle = kind === 'owed' ? t('expenses.me.heroOwed') : kind === 'owes' ? t('expenses.me.heroOwes') : t('expenses.me.settledTitle');
 
-  const rows = position.withEach.map((row) => {
-    const name = nameOf(usersById, row.userId);
-    const value = money(Math.abs(row.netMinor));
-    const label =
-      row.netMinor > 0
-        ? t('expenses.me.rowOwed', { name, amount: value })
-        : row.netMinor < 0
-          ? t('expenses.me.rowOwes', { name, amount: value })
-          : t('expenses.me.rowEven', { name });
-    return { ...row, name, label };
-  });
-  const maxMinor = rows.reduce((max, row) => Math.max(max, Math.abs(row.netMinor)), 0);
-  const chartSummary = t('expenses.me.chartA11y', { details: rows.map((row) => row.label).join(', ') });
+  // Payé − part + remboursé − reçu = solde : un remboursement déjà fait est écrit, le total tombe juste.
+  const calc = [
+    { key: 'paid', label: t('expenses.me.paid'), minor: position.paidMinor, always: true },
+    { key: 'share', label: t('expenses.me.share'), minor: -position.shareMinor, always: true },
+    { key: 'repaid', label: t('expenses.me.calcRepaid'), minor: position.settlementsPaidMinor, always: false },
+    { key: 'received', label: t('expenses.me.calcReceived'), minor: -position.settlementsReceivedMinor, always: false },
+  ];
+  const hasCalc = calc.some((line) => line.minor !== 0);
 
   const costTotal = Math.max(1, cost.totalMinor);
   const costLine = (color: string, label: string, value: string, testID: string) => (
@@ -80,7 +75,7 @@ export function MyTab({ position, cost, usersById, meId, currency, onSettle }: M
         <View accessible accessibilityLabel={`${phrase}. ${hint}`} style={[styles.row, { gap: spacing.md }]}>
           <View style={[styles.flex, { gap: 2 }]}>
             <Text variant="callout" weight="semibold" testID="expenses-my-balance">
-              {kind === 'owed' ? t('expenses.me.heroOwed') : kind === 'owes' ? t('expenses.me.heroOwes') : t('expenses.me.settledTitle')}
+              {heroTitle}
             </Text>
             <Text variant="largeTitle" style={{ color: kind === 'even' ? colors.text : palette.fg }} numberOfLines={1} adjustsFontSizeToFit testID="me-net">
               <CountUp value={Math.abs(position.netMinor)}>{(shown) => money(shown)}</CountUp>
@@ -139,38 +134,33 @@ export function MyTab({ position, cost, usersById, meId, currency, onSettle }: M
       {/* Le calcul en détail, rangé : la carte du haut suffit presque toujours. */}
       <MoreOptions title={t('expenses.me.detailTitle')} icon="stats-chart-outline" testID="me-detail">
         <View style={{ gap: spacing.xl }}>
-          {rows.length > 0 ? (
-            <Card style={{ gap: spacing.lg }} testID="me-with-each">
-              <Text variant="headline">{t('expenses.me.withEachTitle')}</Text>
-              <View accessible accessibilityLabel={chartSummary} style={{ gap: spacing.lg }}>
-                {rows.map((row, index) => (
-                  <DivergingBarRow
-                    key={row.userId}
-                    user={usersById[row.userId]}
-                    name={row.name}
-                    netMinor={row.netMinor}
-                    maxMinor={maxMinor}
-                    currency={currency}
-                    accessibilityLabel={row.label}
-                    delay={index * 70}
-                    testID={`me-with-${row.name}`}
-                  />
+          {hasCalc ? (
+            <Card style={{ gap: spacing.md }} testID="me-calc">
+              <Text variant="headline">{t('expenses.me.calcTitle')}</Text>
+              {calc
+                .filter((line) => line.always || line.minor !== 0)
+                .map((line) => (
+                  <View key={line.key} accessible style={[styles.row, { gap: spacing.sm }]} testID={`me-calc-${line.key}`}>
+                    <Text variant="subhead" tone="secondary" style={styles.flex}>
+                      {line.label}
+                    </Text>
+                    <Text variant="subhead" weight="semibold">
+                      {formatMoney(line.minor, currency, { signed: true })}
+                    </Text>
+                  </View>
                 ))}
+              <Divider />
+              <View accessible style={[styles.row, { gap: spacing.sm }]} testID="me-calc-net">
+                <Text variant="headline" style={styles.flex}>
+                  {heroTitle}
+                </Text>
+                <Text variant="headline" style={{ color: kind === 'even' ? colors.text : palette.fg }}>
+                  {amount}
+                </Text>
               </View>
-              <View style={styles.legendRow}>
-                <ChartLegend
-                  items={[
-                    { label: t('expenses.me.legendOwes'), color: balanceColor(theme, -1) },
-                    { label: t('expenses.me.legendOwed'), color: balanceColor(theme, 1) },
-                  ]}
-                />
-              </View>
-              {hasSettlements ? (
+              {position.transfers.length > 0 ? (
                 <Text variant="footnote" tone="secondary">
-                  {`${t('expenses.me.settlements')} : ${t('expenses.me.settlementsValue', {
-                    paid: money(position.settlementsPaidMinor),
-                    received: money(position.settlementsReceivedMinor),
-                  })}`}
+                  {t('expenses.me.calcHint')}
                 </Text>
               ) : null}
             </Card>
@@ -223,7 +213,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   hero: { overflow: 'hidden' },
   heroIcon: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
-  legendRow: { flexDirection: 'row', justifyContent: 'center' },
   stack: { flexDirection: 'row', overflow: 'hidden', height: 14 },
   dot: { width: 10, height: 10, borderRadius: 3 },
 });

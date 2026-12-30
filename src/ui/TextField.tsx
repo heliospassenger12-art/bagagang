@@ -47,6 +47,7 @@ export function TextField({
   onFocus,
   onBlur,
   accessibilityLabel,
+  placeholderTextColor,
   ...rest
 }: TextFieldProps) {
   const theme = useTheme();
@@ -93,7 +94,7 @@ export function TextField({
           onFocus={handleFocus}
           onBlur={handleBlur}
           accessibilityLabel={accessibilityLabel ?? label}
-          placeholderTextColor={colors.textTertiary}
+          placeholderTextColor={placeholderTextColor ?? colors.textTertiary}
           selectionColor={colors.primary}
           textAlignVertical={multiline ? 'top' : 'center'}
           style={[

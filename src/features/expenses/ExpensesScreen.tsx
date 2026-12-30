@@ -2,13 +2,12 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
-import { useTripContext, type TripContext } from '@/data/hooks';
 import { memberStats, myCost, myPosition, tripCost } from '@/domain/expenseStats';
 import type { Expense, ExpenseCategory, ISODate } from '@/domain/types';
 import { TeamEstimateCard } from '@/features/discover/TeamEstimateCard';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { Fab, FAB_CLEARANCE, Screen, ScreenHeader, SectionHeader, SubTabs, Text, useTheme } from '@/ui';
+import { Fab, FAB_CLEARANCE, Screen, ScreenHeader, SectionHeader, SubTabs, Text, useFabAside, useTheme } from '@/ui';
 
 import { dayLabel } from './expenseDisplay';
 import { ExpenseRow } from './ExpenseRow';
@@ -17,6 +16,7 @@ import { groupExpensesByDay } from './expenseModel';
 import { EveryoneTab } from './stats/EveryoneTab';
 import { MyTab } from './stats/MyTab';
 import { TripTab } from './stats/TripTab';
+import { useExpenseContext, type ExpenseContext } from './useExpenseContext';
 import { useTripExpenses } from './useTripExpenses';
 
 type Tab = 'me' | 'everyone' | 'trip';
@@ -29,23 +29,24 @@ type Row =
 
 /**
  * Onglet « Dépenses », en trois vues :
- * - « Moi » : mon solde et avec qui le régler, puis toutes les dépenses que je vois (les miennes, perso, avec un cadenas) ;
+ * - « Moi » : mon solde et à qui le régler, puis toutes les dépenses que je vois (les miennes, perso, avec un cadenas) ;
  * - « Chacun » : ce que chaque participant a payé et sa part ;
  * - « Voyage » : le coût du voyage (catégories, jours, plus grosse dépense) et la liste des dépenses communes.
  * Seules les dépenses COMMUNES entrent dans un chiffre vu par les autres.
  */
 export default function ExpensesScreen() {
-  const ctx = useTripContext();
+  const ctx = useExpenseContext();
   if (!ctx) return <TripUnavailable edges={['top']} />;
   // Changer d'identité remet l'écran à zéro (feuille ouverte, onglet choisi).
   return <ExpensesContent key={ctx.me.id} ctx={ctx} />;
 }
 
-function ExpensesContent({ ctx }: { ctx: TripContext }) {
+function ExpensesContent({ ctx }: { ctx: ExpenseContext }) {
   const { tripId, trip, me, usersById } = ctx;
   const { spacing } = useTheme();
   const [tab, setTab] = useState<Tab>('me');
   const { visible, group } = useTripExpenses(ctx);
+  const fab = useFabAside();
   const currency = trip.baseCurrency;
 
   const position = useMemo(() => myPosition(group, me.id, trip.memberIds, currency), [group, me.id, trip.memberIds, currency]);
@@ -91,7 +92,10 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
           { value: 'trip', label: t('expenses.tabs.trip'), icon: 'pie-chart-outline', tone: 'warning' },
         ]}
         value={tab}
-        onChange={setTab}
+        onChange={(next) => {
+          setTab(next);
+          fab.show();
+        }}
         accessibilityLabel={t('expenses.tabs.label')}
         testID="expenses-tabs"
       />
@@ -108,10 +112,9 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
         />
       ) : tab === 'everyone' ? (
         <EveryoneTab
+          ctx={ctx}
           stats={stats}
           groupExpenses={group}
-          usersById={usersById}
-          meId={me.id}
           currency={currency}
           onOpenExpense={openExpense}
         />
@@ -134,6 +137,7 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
           label={t('expenses.addShort')}
           accessibilityLabel={t('expenses.add')}
           onPress={() => addExpense()}
+          aside={fab.aside}
           safeArea={false}
           testID="expenses-add"
         />
@@ -144,6 +148,8 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
         keyExtractor={(row) => row.key}
         ListHeaderComponent={header}
         showsVerticalScrollIndicator={false}
+        onScroll={fab.onScroll}
+        scrollEventThrottle={32}
         // Marge du bas : la dernière ligne ne doit pas rester cachée sous le bouton « Ajouter ».
         contentContainerStyle={[styles.content, { paddingHorizontal: spacing.lg, paddingTop: spacing.xs, paddingBottom: FAB_CLEARANCE }]}
         renderItem={({ item }) => {

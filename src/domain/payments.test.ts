@@ -1,4 +1,4 @@
-import { checkPaypalMe, isStoredPaypalMe, pasteAmount, paypalMeUrl, plainAmount, weroAvailable } from './payments';
+import { checkPaypalMe, isStoredPaypalMe, pasteAmount, paypalMeUrl, plainAmount, readRepaidAmount, weroAvailable } from './payments';
 
 describe('checkPaypalMe', () => {
   it.each([
@@ -53,6 +53,21 @@ describe('paypalMeUrl', () => {
     expect(paypalMeUrl('camille', 0, 'EUR')).toBeNull();
     expect(paypalMeUrl('camille', -100, 'EUR')).toBeNull();
     expect(paypalMeUrl('camille', 12.5, 'EUR')).toBeNull();
+  });
+});
+
+describe('readRepaidAmount', () => {
+  it('tout, une partie ou un peu plus : dit ce qui reste dû', () => {
+    expect(readRepaidAmount('24,13', 2413, 'EUR')).toEqual({ amountMinor: 2413, restMinor: 0 });
+    expect(readRepaidAmount('10', 2413, 'EUR')).toEqual({ amountMinor: 1000, restMinor: 1413 });
+    expect(readRepaidAmount('25', 2413, 'EUR')).toEqual({ amountMinor: 2500, restMinor: -87 });
+    expect(readRepaidAmount('1500', 2000, 'JPY')).toEqual({ amountMinor: 1500, restMinor: 500 });
+  });
+
+  it('case vide, zéro ou illisible : rien à enregistrer, tout reste dû', () => {
+    ['', '0', '0,00', 'dix', '-5', '1,234'].forEach((text) =>
+      expect(readRepaidAmount(text, 2413, 'EUR')).toEqual({ amountMinor: null, restMinor: 2413 }),
+    );
   });
 });
 

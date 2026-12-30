@@ -6,6 +6,7 @@ import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import {
   Avatar,
+  Button,
   Card,
   Divider,
   Icon,
@@ -20,13 +21,14 @@ import {
 } from '@/ui';
 
 import { nameOrMe } from './expenseDisplay';
-import { MAX_WEIGHT, type DraftEvaluation, type ExpenseDraft } from './expenseModel';
+import { MAX_WEIGHT, minorToInput, spreadRemainder, type DraftEvaluation, type ExpenseDraft } from './expenseModel';
 
 export interface SplitEditorProps {
   draft: ExpenseDraft;
   /** Résultat de `evaluateDraft` : parts calculées, reste à répartir, erreurs. */
   evaluation: DraftEvaluation;
-  members: User[];
+  /** Participants, et amis sans l'app. */
+  people: User[];
   usersById: Record<ID, User>;
   /** Identité affichée. */
   meId: ID;
@@ -43,9 +45,10 @@ interface Summary {
 
 /**
  * Répartition d'une dépense commune : qui est concerné (case à cocher) et
- * comment on partage (égal, par parts, ou montants saisis à la main).
+ * comment on partage (égal, par parts, ou montants saisis à la main : la dernière
+ * case se remplit toute seule avec ce qui reste).
  */
-export function SplitEditor({ draft, evaluation, members, usersById, meId, onChange, showErrors }: SplitEditorProps) {
+export function SplitEditor({ draft, evaluation, people, usersById, meId, onChange, showErrors }: SplitEditorProps) {
   const { colors, spacing } = useTheme();
   const currency = getCurrency(draft.currency);
   const mode = draft.splitMode;
@@ -59,6 +62,11 @@ export function SplitEditor({ draft, evaluation, members, usersById, meId, onCha
   const setWeight = (id: ID, weight: number) => {
     haptics.selection();
     onChange({ weights: { ...draft.weights, [id]: Math.min(MAX_WEIGHT, Math.max(1, weight)) } });
+  };
+
+  const spread = () => {
+    haptics.selection();
+    onChange(spreadRemainder(draft, people.map((person) => person.id)));
   };
 
   // Phrase sous la liste : ce qui manque pour pouvoir enregistrer, ou la confirmation que tout est réparti.
@@ -107,12 +115,14 @@ export function SplitEditor({ draft, evaluation, members, usersById, meId, onCha
         testID="split-mode"
       />
       <Card padding="none" elevated={false} style={styles.clip} testID="split-members">
-        {members.map((member, index) => {
+        {people.map((member, index) => {
           const included = draft.included.includes(member.id);
           const name = nameOrMe(usersById, member.id, meId);
           const share = evaluation.shareByUser[member.id];
           const shareText = share !== undefined ? formatMoney(share, draft.currency) : '—';
           const weight = draft.weights[member.id] ?? 1;
+          // Case laissée vide : ce qui reste s'y écrit tout seul, et suit les autres montants.
+          const filled = evaluation.filledIds.includes(member.id) && share !== undefined;
           return (
             <View key={member.id}>
               {index > 0 ? <Divider inset={spacing.md} /> : null}
@@ -186,7 +196,8 @@ export function SplitEditor({ draft, evaluation, members, usersById, meId, onCha
                   <TextField
                     value={draft.amountTexts[member.id] ?? ''}
                     onChangeText={(text) => onChange({ amountTexts: { ...draft.amountTexts, [member.id]: text } })}
-                    placeholder={t('expenses.form.amountPlaceholder')}
+                    placeholder={filled ? minorToInput(share, draft.currency) : t('expenses.form.amountPlaceholder')}
+                    placeholderTextColor={filled ? colors.text : undefined}
                     keyboardType="decimal-pad"
                     inputMode="decimal"
                     accessibilityLabel={t('expenses.split.memberAmount', { name })}
@@ -207,6 +218,9 @@ export function SplitEditor({ draft, evaluation, members, usersById, meId, onCha
             {summary.text}
           </Text>
         </View>
+      ) : null}
+      {mode === 'amounts' && (evaluation.remainingMinor ?? 0) > 0 ? (
+        <Button title={t('expenses.split.spread')} variant="tonal" size="sm" onPress={spread} testID="split-spread" />
       ) : null}
     </View>
   );

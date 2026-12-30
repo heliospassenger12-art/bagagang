@@ -9,8 +9,6 @@ export interface AnimatedBarProps {
   fraction: number;
   color: string;
   height?: number;
-  /** Côté d'où la barre pousse (`right` = elle part de la droite vers la gauche). */
-  from?: 'left' | 'right';
   /** Petit décalage pour une apparition en cascade (ms). */
   delay?: number;
 }
@@ -18,7 +16,7 @@ export interface AnimatedBarProps {
 const GROW_MS = 520;
 
 /** Barre horizontale qui pousse à l'apparition (pas d'animation si « Réduire les animations » est activé). */
-export function AnimatedBar({ fraction, color, height = 10, from = 'left', delay = 0 }: AnimatedBarProps) {
+export function AnimatedBar({ fraction, color, height = 10, delay = 0 }: AnimatedBarProps) {
   const reduced = useReducedMotion();
   const target = Number.isFinite(fraction) ? Math.min(1, Math.max(0, fraction)) : 0;
   const progress = useSharedValue(reduced ? target : 0);
@@ -32,7 +30,7 @@ export function AnimatedBar({ fraction, color, height = 10, from = 'left', delay
   const fillStyle = useAnimatedStyle(() => ({ width: `${progress.get() * 100}%` }));
 
   return (
-    <View style={[styles.track, { height, justifyContent: from === 'right' ? 'flex-end' : 'flex-start' }]}>
+    <View style={[styles.track, { height }]}>
       {target > 0 ? (
         <Animated.View style={[{ height, borderRadius: Math.min(4, height / 2), backgroundColor: color }, fillStyle]} />
       ) : null}

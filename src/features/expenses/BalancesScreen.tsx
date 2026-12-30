@@ -1,14 +1,13 @@
 import { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
-import { useTripContext, type TripContext } from '@/data/hooks';
-import { computeBalances, simplifyDebts, type Transfer } from '@/domain/balances';
+import { computeBalances, mineFirst, simplifyDebts, type Transfer } from '@/domain/balances';
 import { formatMoney } from '@/domain/money';
 import type { Expense } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
-import { deleteExpense, recordSettlement } from '@/services/expenses';
+import { recordSettlement } from '@/services/expenses';
 import { haptics } from '@/services/haptics';
 import {
   Card,
@@ -20,7 +19,6 @@ import {
   ScreenHeader,
   SectionHeader,
   Text,
-  confirm,
   tonePalette,
   useTheme,
   useToast,
@@ -29,18 +27,23 @@ import {
 import { BalanceRow } from './BalanceRow';
 import { dayLabel, leaveToExpenses, nameOf, SETTLEMENT_ICON, settlementLabel } from './expenseDisplay';
 import { balanceBarPercent, groupExpensesByDay } from './expenseModel';
+import { removeExpense } from './removeExpense';
+import { SettleSheet } from './SettleSheet';
 import { TransferCard } from './TransferCard';
 import { PaySheet } from '@/features/payments';
+import { useExpenseContext, type ExpenseContext } from './useExpenseContext';
 import { useTripExpenses } from './useTripExpenses';
 
-/** « Équilibrer les comptes » : soldes de chacun, virements conseillés, remboursements déjà faits. */
+const keyOf = (transfer: Transfer) => `${transfer.from}>${transfer.to}`;
+
+/** « Équilibrer les comptes » : soldes de chacun, virements conseillés (les miens d'abord), remboursements déjà faits. */
 export default function BalancesScreen() {
-  const ctx = useTripContext();
+  const ctx = useExpenseContext();
   if (!ctx) return <TripUnavailable />;
   return <BalancesContent ctx={ctx} />;
 }
 
-function BalancesContent({ ctx }: { ctx: TripContext }) {
+function BalancesContent({ ctx }: { ctx: ExpenseContext }) {
   const { tripId, trip, me, usersById } = ctx;
   const theme = useTheme();
   const { spacing } = theme;
@@ -48,23 +51,28 @@ function BalancesContent({ ctx }: { ctx: TripContext }) {
   const { group } = useTripExpenses(ctx);
   // Virement en cours d'enregistrement (évite un double toucher).
   const [busyKey, setBusyKey] = useState<string | null>(null);
-  // Remboursement ouvert dans la feuille PayPal / Wero (seulement ceux que JE dois).
+  // Remboursement ouvert dans une feuille : PayPal / Wero pour ceux que JE dois, sinon « C'est remboursé ? ».
   // La feuille garde le dernier remboursement pendant qu'elle se referme (animation).
-  const [paying, setPaying] = useState<Transfer | null>(null);
-  const [payOpen, setPayOpen] = useState(false);
+  const [current, setCurrent] = useState<Transfer | null>(null);
+  const [openSheet, setOpenSheet] = useState(false);
+  const open = (transfer: Transfer) => {
+    setCurrent(transfer);
+    setOpenSheet(true);
+  };
 
   const balances = useMemo(
     () => computeBalances(group, trip.memberIds, trip.baseCurrency),
     [group, trip.memberIds, trip.baseCurrency],
   );
-  // Le plus petit nombre de virements qui remet tout le monde à zéro.
+  // Le plus petit nombre de virements qui remet tout le monde à zéro : les miens d'abord, ceux des autres ensuite.
   const transfers = useMemo<Transfer[]>(() => {
     try {
-      return simplifyDebts(balances);
+      return mineFirst(simplifyDebts(balances), me.id);
     } catch {
       return []; // soldes incohérents : on n'invente pas de virement
     }
-  }, [balances]);
+  }, [balances, me.id]);
+  const mineCount = transfers.filter((transfer) => transfer.from === me.id || transfer.to === me.id).length;
   const settlements = useMemo(
     () => groupExpensesByDay(group.filter((expense) => expense.kind === 'settlement')).flatMap((day) => day.items),
     [group],
@@ -82,14 +90,13 @@ function BalancesContent({ ctx }: { ctx: TripContext }) {
 
   const leave = () => leaveToExpenses(tripId);
 
-  // « C'est payé » dans la feuille : le geste est explicite, pas de seconde confirmation.
-  const recordPaid = async (transfer: Transfer) => {
-    const key = `${transfer.from}>${transfer.to}`;
-    setBusyKey(key);
+  // Le bouton de la feuille est explicite : pas de seconde confirmation. Le montant peut être partiel.
+  const record = async (transfer: Transfer) => {
+    setBusyKey(keyOf(transfer));
     try {
       await recordSettlement(tripId, transfer, me.id);
       haptics.success();
-      setPayOpen(false);
+      setOpenSheet(false);
       toast.show(t('expenses.balances.recorded'), { tone: 'success' });
     } catch (error) {
       haptics.error();
@@ -99,41 +106,12 @@ function BalancesContent({ ctx }: { ctx: TripContext }) {
     }
   };
 
-  const markPaid = async (transfer: Transfer, key: string) => {
-    const accepted = await confirm({
-      title: t('expenses.balances.confirmTitle'),
-      message: t('expenses.balances.confirmMessage', {
-        from: nameOf(usersById, transfer.from),
-        to: nameOf(usersById, transfer.to),
-        amount: formatMoney(transfer.amountMinor, trip.baseCurrency),
-      }),
-      confirmLabel: t('expenses.balances.confirmLabel'),
-    });
-    if (!accepted) return;
-    setBusyKey(key);
-    try {
-      await recordSettlement(tripId, transfer, me.id);
-      haptics.success();
-      toast.show(t('expenses.balances.recorded'), { tone: 'success' });
-    } catch (error) {
-      haptics.error();
-      toast.show(errorMessage(error), { tone: 'danger' });
-    } finally {
-      setBusyKey(null);
-    }
-  };
+  // Rembourser avec PayPal ou Wero : seulement ce que JE dois, à quelqu'un qui a l'app.
+  const canPay = (transfer: Transfer) => transfer.from === me.id && trip.memberIds.includes(transfer.to) && !!usersById[transfer.to];
 
   const removeSettlement = async (settlement: Expense) => {
-    const accepted = await confirm({
-      title: t('expenses.settlement.deleteTitle'),
-      message: t('expenses.settlement.deleteMessage'),
-      confirmLabel: t('common.delete'),
-      destructive: true,
-    });
-    if (!accepted) return;
     try {
-      await deleteExpense(settlement.id, me.id);
-      toast.show(t('expenses.settlement.deleted'));
+      if (await removeExpense(settlement, ctx)) toast.show(t('expenses.settlement.deleted'));
     } catch (error) {
       toast.show(errorMessage(error, { 'not-found': t('expenses.errors.notFound') }), { tone: 'danger' });
     }
@@ -176,28 +154,24 @@ function BalancesContent({ ctx }: { ctx: TripContext }) {
           <Text variant="subhead" tone="secondary" testID="transfers-hint">
             {tn('expenses.balances.transfersHint', transfers.length)}
           </Text>
-          {transfers.map((transfer, index) => {
-            const key = `${transfer.from}>${transfer.to}`;
-            return (
+          {transfers.map((transfer, index) => (
+            <View key={keyOf(transfer)} style={{ gap: spacing.md }}>
+              {mineCount > 0 && index === mineCount ? (
+                <Text variant="subhead" weight="semibold" tone="secondary" accessibilityRole="header" testID="transfers-others">
+                  {t('expenses.balances.othersTitle')}
+                </Text>
+              ) : null}
               <TransferCard
-                key={key}
                 transfer={transfer}
                 usersById={usersById}
                 currency={trip.baseCurrency}
-                onMarkPaid={() => void markPaid(transfer, key)}
-                onPay={
-                  transfer.from === me.id
-                    ? () => {
-                        setPaying(transfer);
-                        setPayOpen(true);
-                      }
-                    : undefined
-                }
-                loading={busyKey === key}
+                onMarkPaid={() => open(transfer)}
+                onPay={canPay(transfer) ? () => open(transfer) : undefined}
+                loading={busyKey === keyOf(transfer)}
                 testID={`transfer-${index}`}
               />
-            );
-          })}
+            </View>
+          ))}
         </View>
       )}
 
@@ -230,7 +204,7 @@ function BalancesContent({ ctx }: { ctx: TripContext }) {
                   <Icon name={SETTLEMENT_ICON} size={18} color={successPalette.fg} />
                 </View>
                 <View style={styles.texts}>
-                  <Text variant="callout" numberOfLines={2}>
+                  <Text variant="callout" numberOfLines={4}>
                     {label}
                   </Text>
                   <Text variant="footnote" tone="secondary">
@@ -252,19 +226,30 @@ function BalancesContent({ ctx }: { ctx: TripContext }) {
           );
         }}
       />
-      {paying && usersById[paying.to] ? (
+      {/* `key` : une feuille repart de zéro (montant compris) pour chaque remboursement et chaque identité. */}
+      {current && canPay(current) ? (
         <PaySheet
-          // `key` : la feuille repart de zéro pour chaque personne à rembourser et à chaque changement d'identité.
-          key={`${me.id}-${paying.to}`}
-          visible={payOpen}
-          onClose={() => setPayOpen(false)}
+          key={`${me.id}-${keyOf(current)}-${current.amountMinor}`}
+          visible={openSheet}
+          onClose={() => setOpenSheet(false)}
           tripId={tripId}
           currency={trip.baseCurrency}
-          transfer={paying}
+          transfer={current}
           me={me}
-          recipient={usersById[paying.to]}
-          onPaid={() => void recordPaid(paying)}
-          paying={busyKey === `${paying.from}>${paying.to}`}
+          recipient={usersById[current.to]}
+          onPaid={(amountMinor) => void record({ ...current, amountMinor })}
+          paying={busyKey === keyOf(current)}
+        />
+      ) : current ? (
+        <SettleSheet
+          key={`${me.id}-${keyOf(current)}-${current.amountMinor}`}
+          visible={openSheet}
+          onClose={() => setOpenSheet(false)}
+          transfer={current}
+          usersById={usersById}
+          currency={trip.baseCurrency}
+          onSave={(amountMinor) => void record({ ...current, amountMinor })}
+          saving={busyKey === keyOf(current)}
         />
       ) : null}
     </Screen>

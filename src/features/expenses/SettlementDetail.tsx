@@ -5,7 +5,6 @@ import { formatMoney } from '@/domain/money';
 import type { Expense } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { deleteExpense } from '@/services/expenses';
 import { haptics } from '@/services/haptics';
 import {
   Avatar,
@@ -16,13 +15,13 @@ import {
   ScreenHeader,
   Text,
   VisibilityBadge,
-  confirm,
   useTheme,
   useToast,
 } from '@/ui';
 
 import { dayLabel, leaveToExpenses, nameOf, settlementLabel } from './expenseDisplay';
 import { settlementReceiver } from './expenseModel';
+import { removeExpense } from './removeExpense';
 
 export interface SettlementDetailProps {
   ctx: TripContext;
@@ -39,15 +38,8 @@ export function SettlementDetail({ ctx, settlement }: SettlementDetailProps) {
   const leave = () => leaveToExpenses(tripId);
 
   const remove = async () => {
-    const accepted = await confirm({
-      title: t('expenses.settlement.deleteTitle'),
-      message: t('expenses.settlement.deleteMessage'),
-      confirmLabel: t('common.delete'),
-      destructive: true,
-    });
-    if (!accepted) return;
     try {
-      await deleteExpense(settlement.id, me.id);
+      if (!(await removeExpense(settlement, ctx))) return;
       haptics.success();
       toast.show(t('expenses.settlement.deleted'));
       leave();

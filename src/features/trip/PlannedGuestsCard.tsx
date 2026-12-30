@@ -32,7 +32,7 @@ export function PlannedGuestsCard({ ctx }: { ctx: TripContext }) {
       await setPlannedGuests(tripId, names, me.id);
       haptics.selection();
     } catch (error) {
-      toast.show(errorMessage(error), { tone: 'danger' });
+      toast.show(errorMessage(error, { invalid: t('trip.planned.inExpenses') }), { tone: 'danger' });
     } finally {
       setBusy(false);
     }

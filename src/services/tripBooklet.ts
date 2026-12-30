@@ -33,6 +33,7 @@ import {
   zonedDayOf,
 } from '@/domain/dates';
 import { atMidnight, endTimeKnown, startTimeKnown } from '@/domain/eventTime';
+import { accountGuests } from '@/domain/expensePeople';
 import { formatTripDates } from '@/domain/oneWay';
 import { buildItinerary, formatCoordinates, isTransport, type ItineraryDay, type ItineraryStep } from '@/domain/itinerary';
 import { formatMoney } from '@/domain/money';
@@ -452,7 +453,9 @@ function signedClass(minor: number): string {
 function accountsHtml(data: VisibleTripData, input: BookletInput): string {
   const { labels, trip, members, viewerId } = input;
   const l = labels.accounts;
-  const names = new Map(members.map((member) => [member.id, member.name]));
+  // Un ami sans l'app peut avoir payé et avoir une part : son prénom aussi est écrit.
+  const guests = accountGuests(trip, data.expenses, []).known;
+  const names = new Map([...guests, ...members].map((person) => [person.id, person.name]));
   const nameOf = (id: ID) => names.get(id) ?? l.unknownUser;
   const byDate = (a: Expense, b: Expense) => a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt);
   const base = trip.baseCurrency;

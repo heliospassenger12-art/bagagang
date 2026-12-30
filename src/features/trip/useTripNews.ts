@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { useRows } from '@/data/db';
 import { useSession } from '@/data/session';
-import { newsSince, tripNews, type NewsEntry, type NewsLine } from '@/domain/news';
+import { editedExpenseNews, newsSince, tripNews, type NewsEntry, type NewsLine } from '@/domain/news';
 import { canView, canViewMedia } from '@/domain/permissions';
 import type { ID, Trip } from '@/domain/types';
 
@@ -17,7 +17,8 @@ export function useTripNews(trip: Trip, meId: ID): { lines: NewsLine[]; total: n
   const media = useRows('media', (row) => row.tripId === trip.id, [trip.id]);
 
   return useMemo(() => {
-    const entries: NewsEntry[] = [];
+    const since = newsSince(seenAt, new Date());
+    const entries: NewsEntry[] = editedExpenseNews(expenses.filter((expense) => canView(expense, meId, trip)), { me: meId, since });
     for (const row of interests) {
       if (!canView(row, meId, trip)) continue;
       for (const wish of row.wishes) entries.push({ kind: 'wish', authorId: row.ownerId, at: wish.addedAt, title: wish.name });
@@ -37,6 +38,6 @@ export function useTripNews(trip: Trip, meId: ID): { lines: NewsLine[]; total: n
       if (canViewMedia(item, albumsById.get(item.albumId), meId, trip)) entries.push({ kind: 'photo', authorId: item.authorId, at: item.createdAt });
     }
     // Quelqu'un qui n'est plus du voyage n'a plus de nouvelles à donner.
-    return tripNews(entries.filter((entry) => trip.memberIds.includes(entry.authorId)), { me: meId, since: newsSince(seenAt, new Date()) });
+    return tripNews(entries.filter((entry) => trip.memberIds.includes(entry.authorId)), { me: meId, since });
   }, [interests, events, expenses, tickets, albums, media, meId, trip, seenAt]);
 }

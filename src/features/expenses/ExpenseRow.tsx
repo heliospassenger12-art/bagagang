@@ -64,7 +64,8 @@ export function ExpenseRow({ expense, baseCurrency, usersById, meId, onPress }: 
           <CategoryBubble category={expense.category} />
         )}
         <View style={styles.texts}>
-          <Text variant={isSettlement ? 'callout' : 'headline'} numberOfLines={2}>
+          {/* Un remboursement nomme deux personnes : un prénom long ne doit pas cacher la seconde. */}
+          <Text variant={isSettlement ? 'callout' : 'headline'} numberOfLines={isSettlement ? 4 : 2}>
             {title}
           </Text>
           <View style={[styles.detail, { gap: spacing.xs + 2 }]}>
