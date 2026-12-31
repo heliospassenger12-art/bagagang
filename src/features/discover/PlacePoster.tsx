@@ -50,7 +50,7 @@ export function PlacePoster({ entry, width, height, selected = false, from, onPr
           <Text variant="headline" numberOfLines={2} maxFontSizeMultiplier={1.2} style={{ color: colors.onMedia }}>
             {place.name}
           </Text>
-          <Text variant="footnote" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color: colors.onMedia }}>
+          <Text variant="footnote" numberOfLines={2} maxFontSizeMultiplier={1.2} style={{ color: colors.onMedia }}>
             {facts}
           </Text>
         </View>

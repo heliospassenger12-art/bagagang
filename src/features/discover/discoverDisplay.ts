@@ -7,7 +7,7 @@ import type { ShelfKey } from '@/domain/shelves';
 import type { EventTaste } from '@/domain/themeGroups';
 import type { ID, InterestTheme } from '@/domain/types';
 import type { OddKind, TopKind } from '@/domain/tops';
-import { worshipKindOf } from '@/domain/worship';
+import { sacredKindOf, worshipKindOf } from '@/domain/worship';
 import { t, type TKey } from '@/i18n';
 import { findAroundPlace } from '@/services/aroundPlaces';
 import { findSight } from '@/services/sights';
@@ -167,7 +167,11 @@ function worshipLabel(name: string): string | null {
 
 /** Genre d'un lieu ; `topKind` (destination hors catalogue) est plus précis : « Cascade », pas « Point de vue ». */
 export function kindLabel(kind: PlaceKind, topKind?: TopKind | OddKind, name = ''): string {
-  if (topKind) return t(`discover.topKinds.${topKind}` as TKey);
+  if (topKind) {
+    const said = topKind === 'sacred' ? sacredKindOf(name) : null;
+    if (said) return said === 'church' ? t('discover.kinds.church') : t(`discover.worship.${said}` as TKey);
+    return t(`discover.topKinds.${topKind}` as TKey);
+  }
   return (kind === 'church' ? worshipLabel(name) : null) ?? t(`discover.kinds.${kind}` as TKey);
 }
 
