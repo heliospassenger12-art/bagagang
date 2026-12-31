@@ -1,45 +1,30 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useState, type ReactNode } from 'react';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { addDays, parseISODate, pickerDateToUtc, toISODate } from '@/domain/dates';
 import { datedStops, isRoadTrip, parseRoute, stopOnDay } from '@/domain/roadTrip';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
+import { canSaveStay, findSavedStay, STAY_KINDS, type SavedStay, type StayKind, type StayWho } from '@/domain/savedStays';
 import { firstGap, nightsLeft } from '@/domain/stayNights';
 import { errorMessage } from '@/features/common/errorMessage';
 import { SaveFor, useTogether } from '@/features/common/SaveFor';
 import { leaveUnsaved, useUnsavedGuard } from '@/features/common/useUnsavedGuard';
-import { ImportBookingSheet, saveImport, useNextPrepStep, usePrepReturn } from '@/features/trip';
+import { SearchSites } from '@/features/partners';
+import { ImportBookingSheet, ImportCall, saveImport, useNextPrepStep, usePrepReturn } from '@/features/trip';
 import { t } from '@/i18n';
 import { placeImportedEvent } from '@/services/bookingImport';
 import { haptics } from '@/services/haptics';
 import { createPlanEvent } from '@/services/planning';
-import { ActionSheet, Button, DateField, Icon, Screen, ScreenHeader, SelectRow, Text, TextField, useTheme, useToast, type IconName } from '@/ui';
+import { removeStay, saveStay, useSavedStays } from '@/services/savedStays';
+import { Card, confirm, DateField, Divider, Icon, memoryColors, Screen, StickerTop, SwitchRow, Text, TextField, useTheme, useToast, type IconName } from '@/ui';
+import { brand } from '@/ui/brand';
 
 import { useMyProgram } from './useMyProgram';
 import { morningAfter } from './PlanEventForm';
 import { goBackOr, planEventPath } from './planDisplay';
-
-/** À qui est le logement : rien à réserver (chez soi, chez des proches) ou une location. */
-type StayWho = 'own' | 'rental';
-
-/** Sortes de logement du menu, par cas. Rien n'est enregistré à part : la sorte donne le TITRE de l'étape. */
-const KINDS = {
-  own: ['home', 'camper', 'tent', 'boat', 'other'],
-  rental: ['flat', 'hotel', 'campsite', 'camper', 'other'],
-} as const;
-type StayKind = (typeof KINDS)[StayWho][number];
-const KIND_ICONS: Record<StayKind, IconName> = {
-  home: 'home-outline',
-  flat: 'key-outline',
-  hotel: 'bed-outline',
-  campsite: 'bonfire-outline',
-  camper: 'car-outline',
-  tent: 'bonfire-outline',
-  boat: 'boat-outline',
-  other: 'ellipsis-horizontal',
-};
+import { SavedStays, StayKindTiles, StayWhoTiles } from './StayTiles';
 
 /** Heure du lieu, un jour donné. */
 function dayAt(day: string | null | undefined, hour: number): Date | null {
@@ -51,21 +36,27 @@ function dayAt(day: string | null | undefined, hour: number): Date | null {
 }
 
 /**
- * « Où dormez-vous ? » : chez soi ou des proches (on donne l'adresse) ou une location (on importe la réservation :
- * capture, PDF, mail). Dans un voyage à UN endroit, le logement dure tout le séjour : aucune date n'est demandée. Un
- * road trip, ou des nuits déjà réservées ailleurs : on dit quand on y est, à partir de la première nuit sans toit.
- * À plusieurs, on enregistre « Juste moi » ou « Tout le gang ». Pas de point à placer ici : sur le téléphone, l'adresse est
- * cherchée ensuite, sans faire attendre.
+ * « Où dormez-vous ? » : chez soi ou des proches, ou une location. En haut, « Déjà réservé ? Importer » (capture, PDF, mail) ; sinon la
+ * sorte et l'adresse. Une location pas encore trouvée : « Chercher une location ». Dans un voyage à UN endroit, le logement dure tout le
+ * séjour : aucune date n'est demandée. Un road trip, ou des nuits déjà réservées ailleurs : on dit quand on y est, à partir de la première
+ * nuit sans toit. On y retourne souvent : « Enregistrer ce logement » le garde sur l'appareil, et un toucher le remet dans un autre voyage.
+ * À plusieurs, on ajoute « Juste moi » ou « Tout le gang ». Pas de point à placer ici : sur le téléphone, l'adresse est cherchée ensuite,
+ * sans faire attendre.
  */
 export function StayForm({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me } = ctx;
-  const { colors, spacing, radius } = useTheme();
+  const { spacing } = useTheme();
+  const { width, fontScale } = useWindowDimensions();
   const toast = useToast();
   const road = isRoadTrip(trip.destination);
   const [who, setWho] = useState<StayWho>('own');
   const [kind, setKind] = useState<StayKind>('home');
-  const [menu, setMenu] = useState(false);
-  const [other, setOther] = useState('');
+  // « Lequel ? » (autre), ou le nom sous lequel on le garde (« Chez mamie ») : il devient le titre de l'étape.
+  const [name, setName] = useState('');
+  const [keep, setKeep] = useState(false);
+  // Rempli par un logement gardé qui a un nom : on le montre.
+  const [named, setNamed] = useState(false);
+  const saved = useSavedStays(me.id);
   const [address, setAddress] = useState('');
   const program = useMyProgram(ctx);
   const together = useTogether(trip, me.id);
@@ -80,9 +71,8 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   });
   const [importOpen, setImportOpen] = useState(false);
   const [importKey, setImportKey] = useState(0);
-  const [manual, setManual] = useState(false);
   const [error, setError] = useState<string | undefined>(undefined);
-  const { saving, setSaving } = useUnsavedGuard([other, address]);
+  const { saving, setSaving } = useUnsavedGuard([name, address]);
 
   const leave = () => goBackOr(`/trip/${tripId}`);
   // Venu du fil « Préparer le voyage » : une fois enregistré, on enchaîne sur l'étape suivante.
@@ -91,14 +81,38 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   const fromThread = usePrepReturn()?.step === 'lodging' || thread === '1';
   const nights = dated && start ? { start: toISODate(start), end: end && end > start ? toISODate(end) : addDays(toISODate(start), 1) } : { start: trip.startDate, end: trip.oneWay ? trip.startDate : trip.endDate };
   const goNext = useNextPrepStep(ctx, 'lodging');
+  const known = findSavedStay(saved, { who, kind, name, address });
+  // Le nom compte avant l'adresse (« refuge »), ou se donne en gardant le logement.
+  const nameFirst = kind === 'other' || named;
+  const chooseKind = (next: StayKind) => {
+    setKind(next);
+    setError(undefined);
+    // « Refuge » n'est pas le nom d'une tente.
+    if (kind === 'other' && next !== 'other' && !keep) setName('');
+  };
   const chooseWho = (next: StayWho) => {
-    haptics.selection();
+    if (next === who) return;
     setWho(next);
-    setKind(KINDS[next][0]);
+    setKind(STAY_KINDS[next][0]);
+    setNamed(false);
+    if (!keep) setName('');
     setError(undefined);
   };
-  const title = kind === 'other' ? other.trim() : who === 'own' && kind === 'home' ? t('stay.where.titleOwn') : t(`stay.where.kinds.${kind}`);
-  const askAddress = who === 'own' || manual;
+  const pick = (stay: SavedStay) => {
+    setWho(stay.who);
+    setKind(stay.kind);
+    setName(stay.name);
+    setNamed(stay.name !== '');
+    setAddress(stay.address);
+    setKeep(false);
+    setError(undefined);
+  };
+  const forget = async (stay: SavedStay) => {
+    const label = stay.name || t(`stay.where.kinds.${stay.kind}`);
+    if (!(await confirm({ title: t('stay.where.forgetTitle', { name: label }), message: t('stay.where.forgetMessage'), confirmLabel: t('stay.where.forget'), destructive: true }))) return;
+    await removeStay(me.id, stay.id, me.id).catch((failure: unknown) => toast.show(errorMessage(failure), { tone: 'danger' }));
+  };
+  const title = name.trim() || (kind === 'other' ? '' : who === 'own' && kind === 'home' ? t('stay.where.titleOwn') : t(`stay.where.kinds.${kind}`));
   // Le « check-in » ne vaut que pour une location : ailleurs, les jours suffisent.
   const dateMode = who === 'own' ? 'date' : 'datetime';
 
@@ -106,6 +120,11 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
     if (saving) return;
     if (!title) {
       setError(t('stay.where.otherMissing'));
+      return;
+    }
+    const keeping = keep && !known;
+    if (keeping && !canSaveStay({ name, address })) {
+      setError(t('stay.where.keepMissing'));
       return;
     }
     // Chez soi ou chez des proches, on n'a demandé que les jours : les heures sont celles de l'app, jamais montrées.
@@ -134,8 +153,9 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
         },
         me.id,
       );
+      const kept = keeping && (await saveStay(me.id, { who, kind, name, address }, me.id).then(() => true, () => false));
       haptics.success();
-      toast.show(t('stay.where.saved'), { tone: 'success' });
+      toast.show(t(kept ? 'stay.where.addedKept' : 'stay.where.added'), { tone: 'success' });
       // Sur le téléphone, l'adresse est cherchée pour proposer les commerces autour (rien ne change si elle est introuvable).
       void placeImportedEvent(created.id, address, me.id);
       // Depuis le fil : l'étape est finie, on passe à la suivante (les envies). Sinon chez soi : rien à relire, on revient
@@ -149,125 +169,106 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
     }
   };
 
+  // « dormez-vous » d'un seul tenant, quand la place à côté du chalet le permet.
+  const heading = width >= 375 && fontScale <= 1 ? t('stay.home.title').replace(' ', '\n') : t('stay.home.title');
+  const nameField = (
+    <TextField
+      label={t(kind === 'other' ? 'stay.where.otherLabel' : 'stay.where.nameLabel')}
+      placeholder={t(kind === 'other' ? 'stay.where.otherPlaceholder' : 'stay.where.namePlaceholder')}
+      value={name}
+      onChangeText={(text) => {
+        setName(text);
+        setError(undefined);
+      }}
+      maxLength={80}
+      testID="stay-name"
+    />
+  );
+
   return (
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={t('stay.home.title')} back={leave} />}
+      padded={false}
+      edges={['bottom']}
       footer={
-        askAddress ? (
-          <SaveFor title={t('stay.where.save')} ask={together} onSave={(share) => void submit(share)} loading={saving} testID="stay-submit" />
-        ) : (
-          <Button
-            title={t('stay.where.import')}
-            icon="document-attach-outline"
-            onPress={() => {
-              setImportKey((count) => count + 1);
-              setImportOpen(true);
-            }}
-            fullWidth
-            size="lg"
-            testID="stay-import"
-          />
-        )
+        <View style={{ gap: spacing.sm }}>
+          {error ? (
+            <Text variant="subhead" weight="semibold" tone="danger" align="center" accessibilityRole="alert" testID="stay-error">
+              {error}
+            </Text>
+          ) : null}
+          <SaveFor title={t('stay.where.add')} ask={together} onSave={(share) => void submit(share)} loading={saving} testID="stay-submit" />
+        </View>
       }
       testID="stay-screen">
-      <View style={{ gap: spacing.xl, paddingTop: spacing.sm }}>
-        <View style={{ gap: spacing.sm }} accessibilityRole="radiogroup">
-          <SelectRow
-            title={t('stay.where.own')}
-            left={<Icon name="home-outline" size={22} color={colors.textSecondary} />}
-            selected={who === 'own'}
-            onPress={() => chooseWho('own')}
-            testID="stay-who-own"
-          />
-          <SelectRow
-            title={t('stay.where.rental')}
-            left={<Icon name="key-outline" size={22} color={colors.textSecondary} />}
-            selected={who === 'rental'}
-            onPress={() => chooseWho('rental')}
-            testID="stay-who-rental"
-          />
+      <StickerTop title={heading} colors={memoryColors.memories} sticker="chalet" back={leave}>
+        <ImportCall
+          label={t('trip.import.open')}
+          onPress={() => {
+            setImportKey((count) => count + 1);
+            setImportOpen(true);
+          }}
+        />
+      </StickerTop>
+      <View style={{ gap: spacing.lg, paddingTop: spacing.lg }}>
+        {saved.length > 0 ? <SavedStays stays={saved} chosenId={known?.id} onPick={pick} onForget={(stay) => void forget(stay)} /> : null}
+
+        <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg }}>
+          <StayWhoTiles value={who} onChange={chooseWho} />
+          {who === 'rental' ? <SearchSites step="lodging" destination={trip.destination} rental /> : null}
         </View>
 
-        <View style={{ gap: spacing.sm }}>
-          <Text variant="subhead" weight="medium" tone="secondary">
-            {t('stay.where.kindLabel')}
-          </Text>
-          <Pressable
-            onPress={() => setMenu(true)}
-            accessibilityRole="button"
-            accessibilityLabel={t('stay.where.kindA11y', { kind: t(`stay.where.kinds.${kind}`) })}
-            style={[styles.select, { borderColor: colors.border, backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.md, gap: spacing.md }]}
-            testID="stay-kind">
-            <Icon name={KIND_ICONS[kind]} size={20} color={colors.textSecondary} />
-            <Text variant="body" style={styles.grow}>
-              {t(`stay.where.kinds.${kind}`)}
-            </Text>
-            <Icon name="chevron-down" size={18} color={colors.textSecondary} />
-          </Pressable>
-          {kind === 'other' ? (
-            <TextField
-              label={t('stay.where.otherLabel')}
-              placeholder={t('stay.where.otherPlaceholder')}
-              value={other}
-              onChangeText={(text) => {
-                setOther(text);
-                setError(undefined);
-              }}
-              maxLength={80}
-              testID="stay-other"
-            />
+        <StayKindTiles key={who} kinds={STAY_KINDS[who]} value={kind} onChange={chooseKind} />
+
+        <View style={{ gap: spacing.lg, paddingHorizontal: spacing.lg }}>
+          {dated ? (
+            <Card padding="none">
+              <Day icon="log-in" color={brand.colors.lagon} label={t('stay.where.arrival')}>
+                <DateField mode={dateMode} short bare value={start} onChange={(date) => { setStart(date); if (!end || end.getTime() <= date.getTime()) setEnd(morningAfter(date)); setError(undefined); }} testID="stay-start" />
+              </Day>
+              <Divider />
+              <Day icon="log-out" color={brand.colors.corail} label={t('stay.where.departure')}>
+                <DateField mode={dateMode} short bare value={end} openAt={start ? morningAfter(start) : null} onChange={(date) => { setEnd(date); setError(undefined); }} testID="stay-end" />
+              </Day>
+            </Card>
           ) : null}
-        </View>
 
-        {dated ? (
-          <View style={{ gap: spacing.md }}>
-            <DateField label={t('stay.where.arrival')} mode={dateMode} short value={start} onChange={(date) => { setStart(date); if (!end || end.getTime() <= date.getTime()) setEnd(morningAfter(date)); setError(undefined); }} testID="stay-start" />
-            <DateField label={t('stay.where.departure')} mode={dateMode} short value={end} openAt={start ? morningAfter(start) : null} onChange={(date) => { setEnd(date); setError(undefined); }} testID="stay-end" />
-          </View>
-        ) : null}
-
-        {askAddress ? (
+          {nameFirst ? nameField : null}
           <TextField
             label={t('stay.where.addressLabel')}
             placeholder={t('stay.where.addressPlaceholder')}
             helper={t('stay.where.addressHelper')}
+            left={<Icon name="location" size={20} color={brand.colors.corail} />}
             value={address}
-            onChangeText={setAddress}
+            onChangeText={(text) => {
+              setAddress(text);
+              setError(undefined);
+            }}
             maxLength={120}
             testID="stay-address"
           />
-        ) : (
-          <View style={{ gap: spacing.sm }}>
-            <Text variant="footnote" tone="secondary">
-              {t('stay.where.importHint')}
-            </Text>
-            <Button title={t('stay.where.noDocument')} variant="ghost" size="sm" onPress={() => setManual(true)} style={styles.start} testID="stay-manual" />
-          </View>
-        )}
 
-        {error ? (
-          <Text variant="footnote" tone="danger" accessibilityRole="alert">
-            {error}
-          </Text>
-        ) : null}
+          {known ? null : (
+            <Card padding="none">
+              <SwitchRow
+                label={t('stay.where.keep')}
+                description={t('stay.where.keepHint')}
+                icon="bookmark"
+                value={keep}
+                onValueChange={(next) => {
+                  setKeep(next);
+                  setError(undefined);
+                  if (!next && kind !== 'other' && !named) setName('');
+                }}
+                testID="stay-keep"
+              />
+              {keep && !nameFirst ? <View style={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }}>{nameField}</View> : null}
+            </Card>
+          )}
+        </View>
       </View>
 
-      <ActionSheet
-        visible={menu}
-        onClose={() => setMenu(false)}
-        title={t('stay.where.kindLabel')}
-        actions={KINDS[who].map((option) => ({
-          key: option,
-          label: t(`stay.where.kinds.${option}`),
-          icon: KIND_ICONS[option],
-          onPress: () => {
-            setKind(option);
-            setError(undefined);
-          },
-        }))}
-      />
       <ImportBookingSheet
         key={`stay-import-${importKey}`}
         visible={importOpen}
@@ -292,8 +293,26 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   );
 }
 
+/** « Arrivée » ou « Départ » : une ligne de la carte des dates. */
+function Day({ icon, color, label, children }: { icon: IconName; color: string; label: string; children: ReactNode }) {
+  const { spacing } = useTheme();
+  return (
+    <View style={[styles.day, { gap: spacing.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm }]}>
+      <View style={[styles.bubble, { backgroundColor: color }]}>
+        <Icon name={icon} size={20} color={brand.packs.gloss} />
+      </View>
+      <View style={styles.grow}>
+        <Text variant="footnote" weight="medium" tone="secondary">
+          {label}
+        </Text>
+        {children}
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  select: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, minHeight: 48 },
+  day: { flexDirection: 'row', alignItems: 'center' },
+  bubble: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   grow: { flex: 1 },
-  start: { alignSelf: 'flex-start' },
 });

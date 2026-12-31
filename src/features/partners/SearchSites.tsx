@@ -7,7 +7,7 @@ import { transportLink, type BookingLink } from '@/domain/partners';
 import { t } from '@/i18n';
 import { openBookingLink } from '@/services/booking';
 import { useTripCountries } from '@/services/tripCountries';
-import { Button, Card, Divider, Icon, ListRow, Sheet, Text, useTheme, useToast, type IconName } from '@/ui';
+import { Button, Card, Divider, Icon, ListRow, Sheet, stayColors, StickerTile, StickerTiles, Text, useTheme, useToast, type IconName } from '@/ui';
 
 import { PartnerMention } from './PartnerMention';
 
@@ -22,16 +22,30 @@ const ICONS: Readonly<Record<SearchWhat, IconName>> = {
   hostel: 'people-outline',
 };
 
+interface SearchSitesProps {
+  step: SearchStep;
+  destination: string;
+  /** « Où dormez-vous ? », côté « Location » : une grande tuile de couleur, « Chercher une location ». */
+  rental?: boolean;
+}
+
 /**
  * « Chercher un billet », « Chercher un logement » : une ligne discrète, puis des sites connus ouverts dans le navigateur. Rien du voyage
  * n'y part (ni ville, ni dates, ni nom) : on réserve chez eux, puis on revient ranger ici.
  */
-export function SearchSites({ step, destination }: { step: SearchStep; destination: string }) {
+export function SearchSites({ step, destination, rental = false }: SearchSitesProps) {
   const [open, setOpen] = useState(false);
+  const title = t(`partners.search.${rental ? 'rental' : step}`);
   return (
     <>
-      <Button title={t(`partners.search.${step}`)} icon="search-outline" variant="ghost" size="sm" onPress={() => setOpen(true)} testID={`search-${step}`} />
-      <Sheet visible={open} onClose={() => setOpen(false)} title={t(`partners.search.${step}`)} scroll testID="search-sites">
+      {rental ? (
+        <StickerTiles>
+          <StickerTile label={title} hint={t('partners.search.rentalHint')} colors={stayColors.search} sticker="parasol" wide onPress={() => setOpen(true)} testID="search-rental" />
+        </StickerTiles>
+      ) : (
+        <Button title={title} icon="search-outline" variant="ghost" size="sm" onPress={() => setOpen(true)} testID={`search-${step}`} />
+      )}
+      <Sheet visible={open} onClose={() => setOpen(false)} title={title} scroll testID="search-sites">
         <SiteList step={step} destination={destination} />
       </Sheet>
     </>

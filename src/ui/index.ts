@@ -9,7 +9,7 @@ export { AlertDot } from './AlertDot';
 export * from './theme';
 export * from './tones';
 export * from './tileColors';
-export { homeColors, memoryColors, roundColor } from './familyColors';
+export { homeColors, memoryColors, roundColor, stayColors } from './familyColors';
 export * from './globeColors';
 export { motion } from './motion';
 export { AppThemeProvider, navigationTheme, useTheme, type AppThemeProviderProps } from './ThemeProvider';

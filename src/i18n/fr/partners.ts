@@ -14,6 +14,8 @@ export const partners = {
   search: {
     tickets: 'Chercher un billet',
     lodging: 'Chercher un logement',
+    rental: 'Chercher une location',
+    rentalHint: 'Pas encore réservé ?',
     hint: 'Réservez sur leur site, puis revenez ranger la réservation ici.',
     order: 'Rangés par genre, puis par ordre alphabétique. Rien de votre voyage ne leur est envoyé.',
     free: 'Aucun ne paie BagaGang.',
