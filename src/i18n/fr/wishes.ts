@@ -14,6 +14,7 @@ export const wishes = {
   },
   nothingNew: 'Déjà dans la liste',
   tooMany: '40 envies au plus',
+  tooManyPlaces: '30 lieux au plus',
   listTitle: 'Le groupe',
   mineTitle: 'Mes envies',
   mineEmpty: 'Vous n’avez pas encore d’envie.',

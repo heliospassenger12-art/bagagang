@@ -80,6 +80,19 @@ describe('goûts et envies', () => {
     expect(interestsOf(rows(), TRIP, 'lea')).toMatchObject({ wishes: [], maybes: [{ kind: 'monument' }] });
   });
 
+  it('« Moi aussi » sur le lieu d’un autre : copié dans MA liste, la sienne ne bouge pas', async () => {
+    const lea = await discover.addWish(TRIP, COLISEE, 'lea', { must: true });
+    await discover.setInterestsShare(lea.id, { visibility: 'group', sharedWith: [] }, 'lea');
+    const before = interestsOf(rows(), TRIP, 'lea');
+    const { wish } = groupAgreement(rows(), db.get('trips', TRIP)!, 'me').wishes[0];
+    await discover.addWish(TRIP, { ...wish, id: wish.placeId }, 'me');
+    expect(interestsOf(rows(), TRIP, 'lea')).toEqual(before);
+    const mine = interestsOf(rows(), TRIP, 'me')!;
+    expect(mine).toMatchObject({ visibility: 'private', wishes: [{ placeId: 'rome-colosseum', name: 'Colisée', kind: 'monument' }] });
+    // Son « incontournable » reste le sien.
+    expect(mine.wishes[0]).not.toHaveProperty('must');
+  });
+
   it('incontournable : un par jour de voyage, pas plus ; change de niveau sans doublon', async () => {
     const trip = db.get('trips', TRIP)!;
     db.update('trips', TRIP, { endDate: trip.startDate }); // voyage d'un jour : un seul incontournable

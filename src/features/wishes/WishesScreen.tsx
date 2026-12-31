@@ -4,14 +4,14 @@ import { StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { GROUP } from '@/domain/permissions';
-import type { ID, WishIdea } from '@/domain/types';
+import type { ID, WishIdea, WishPlace } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { GroupSummaryCard } from '@/features/discover/GroupSummaryCard';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { joinNames, swipePath, themesPath } from '@/features/discover/discoverDisplay';
-import { addIdeas, joinIdea, removeIdea, removeMaybe, removeWish, setIdeaOutdoor, setMyInterestsShare, setWishMust } from '@/services/discover';
+import { addIdeas, addWish, joinIdea, removeIdea, removeMaybe, removeWish, setIdeaOutdoor, setMyInterestsShare, setWishMust } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { ServiceError } from '@/services/errors';
 import {
@@ -42,6 +42,8 @@ interface Row {
   /** Envie d'un autre, à reprendre avec « Moi aussi ». */
   other: WishIdea | null;
   isPlace: boolean;
+  /** Lieu voulu par quelqu'un, à reprendre avec « Moi aussi ». */
+  place?: WishPlace;
   /** Lieu de MES envies (même privées) : je peux le retirer. */
   myPlaceId?: string;
   /** Personnes pour qui c'est un incontournable (moi compris). */
@@ -115,7 +117,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
     }
     for (const vote of agreement.wishes) {
       const key = `place:${vote.wish.placeId}`;
-      byKey.set(key, { key, title: vote.wish.name, userIds: [...vote.userIds], mine: null, other: null, isPlace: true, mustIds: [...vote.mustIds], maybeIds: [...vote.maybeIds], shared: true });
+      byKey.set(key, { key, title: vote.wish.name, userIds: [...vote.userIds], mine: null, other: null, isPlace: true, place: vote.wish, mustIds: [...vote.mustIds], maybeIds: [...vote.maybeIds], shared: true });
     }
     // Mes lieux (« J'aime » de « Ça vous tente ? », cœur d'une fiche), même privés.
     for (const wish of myPlaces) {
@@ -172,7 +174,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
       await action();
     } catch (error) {
       const tooMany = error instanceof ServiceError && error.code === 'invalid' && error.message.includes('too many');
-      toast.show(tooMany ? t('wishes.tooMany') : errorMessage(error), { tone: 'danger' });
+      toast.show(tooMany ? t(error.message.includes('wishes') ? 'wishes.tooManyPlaces' : 'wishes.tooMany') : errorMessage(error), { tone: 'danger' });
     }
   };
 
@@ -379,25 +381,25 @@ function RowActions({
       />
     );
   }
-  if (row.other) {
-    const idea = row.other;
-    return (
-      <Chip
-        label={t('wishes.meToo')}
-        icon="add"
-        onPress={() =>
-          void run(async () => {
-            await joinIdea(tripId, { title: idea.title, outdoor: idea.outdoor }, me);
-            haptics.success();
-            toast.show(t('wishes.meTooDone'), { tone: 'success' });
-          })
-        }
-        accessibilityLabel={t('wishes.meTooA11y', { title: idea.title })}
-        testID={`wish-metoo-${idea.key}`}
-      />
-    );
-  }
-  return null;
+  const { other: idea, place } = row;
+  // Une envie ou un lieu d'un autre : copié dans MA liste, jamais écrit dans la sienne.
+  const join = idea ? () => joinIdea(tripId, { title: idea.title, outdoor: idea.outdoor }, me) : place ? () => addWish(tripId, { ...place, id: place.placeId }, me) : null;
+  if (!join) return null;
+  return (
+    <Chip
+      label={t('wishes.meToo')}
+      icon="add"
+      onPress={() =>
+        void run(async () => {
+          await join();
+          haptics.success();
+          toast.show(t('wishes.meTooDone'), { tone: 'success' });
+        })
+      }
+      accessibilityLabel={t('wishes.meTooA11y', { title: row.title })}
+      testID={`wish-metoo-${idea ? idea.key : row.key}`}
+    />
+  );
 }
 
 const styles = StyleSheet.create({
