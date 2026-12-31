@@ -2,7 +2,7 @@ import { randomBytes } from 'crypto';
 
 import { base64ToBytes } from './bytes';
 import { openCard, openCardSteps, pickCard, roomInCard, sealCard } from './sealing';
-import { MAX_MARKS, openMarks, sealMarks, stepKeys } from './stepMarks';
+import { carried, MAX_MARKS, openMarks, sealMarks, stepKeys } from './stepMarks';
 import type { StepMark } from './stepVoices';
 
 const random = (count: number) => new Uint8Array(randomBytes(count));
@@ -67,6 +67,9 @@ it('abîmé, ou une heure impossible : laissé de côté', () => {
   expect(openMarks(cut.toString('base64'), keys, BRUNO, ids)?.size).toBe(0);
   const far: StepMark = { eventId: step(1), voice: { ...yes.voice, move: { ...move.voice.move!, startsAt: '9999-01-01T00:00:00.000Z' } } };
   expect(openMarks(sealMarks([far], keys, BRUNO, random, 5000), keys, BRUNO, ids)?.get(step(1))).toEqual(yes.voice);
+  // On le sait avant d'écrire : ce qui ne se relira pas n'est pas tenu pour dit.
+  expect(carried(far.voice)).toEqual(yes.voice);
+  for (const mark of all) expect(carried(mark.voice)).toEqual(mark.voice);
 });
 
 it('dans la carte : une ancienne version lit le reste, et la base accepte toujours la taille', () => {

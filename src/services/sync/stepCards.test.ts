@@ -360,6 +360,41 @@ it('ancienne version : une carte sans ces marques ne fait rien oublier, et la mi
   expect(goers()).toEqual([ALICE, CHLOE]);
 });
 
+it('une heure qu’une carte ne sait pas dire, ou datée de 2099 : rien ne repart sans fin, et personne n’est bloqué', async () => {
+  const phones = await three();
+  const OLD = 'e5000000-0000-4000-8000-000000000005';
+  /** Combien de fois ma carte repart, sans que je ne fasse rien. */
+  const writes = async (passes: number) => {
+    const real = server.as(BRUNO);
+    let count = 0;
+    setRemoteForTests({ ...real, saveCard: async (...args: Parameters<typeof real.saveCard>) => ((count += 1), real.saveCard(...args)) });
+    for (let pass = 0; pass < passes; pass += 1) await syncNow();
+    await settleForTests();
+    return count;
+  };
+  // Alice a noté un souvenir de 1999. Chloé fabrique une heure pour le dîner, datée du dernier instant permis.
+  await on(phones.alice, async () => {
+    db.insert('planEvents', step(OLD, 'Souvenir', { visibility: 'group', startsAt: '1999-06-12T20:00:00.000Z', endsAt: null }));
+  });
+  await on(phones.chloe, async () => {
+    const event = shown()!;
+    db.putAside('planEvents', { ...event, voices: { [CHLOE]: { move: { startsAt: at(3), base: event.startsAt, from: event.startsAt, at: '2099-12-31T23:59:59.999Z' } } } });
+  });
+  await on(phones.bruno, async () => {
+    expect(shown()).toMatchObject({ startsAt: at(20) });
+    await movePlanEvent(OLD, at(18), BRUNO);
+    await movePlanEvent(DINNER, at(21), BRUNO);
+    expect(await writes(6)).toBeLessThanOrEqual(2);
+    expect(await writes(6)).toBe(0);
+  });
+  await on(phones.alice, async () => {
+    expect(shown()).toMatchObject({ startsAt: at(21), movedBy: BRUNO });
+  });
+  await on(phones.chloe, async () => {
+    expect(shown()).toMatchObject({ startsAt: at(21) });
+  });
+});
+
 it('l’auteur a une ancienne version, qui ne date pas ses changements : son heure compte dès qu’il en choisit une autre', async () => {
   const phones = await three();
   const bruno = await on(phones.bruno, () => movePlanEvent(DINNER, at(21), BRUNO));

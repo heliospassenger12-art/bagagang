@@ -8,6 +8,7 @@
  * - Le dernier changement d'heure gagne, qu'il vienne de l'auteur ou d'un autre. Le téléphone de l'auteur le reprend
  *   ensuite dans l'étape elle-même : une ancienne version de l'app le voit, et il survit au départ de la personne.
  * - Rien d'une étape privée, d'une étape qu'on ne voit pas, ni de quelqu'un qui a quitté le voyage.
+ * - Rien qui soit daté d'après-demain : une montre mal réglée, ou une date fabriquée pour gagner toujours (`believable`).
  *
  * Fichier PUR (aucun import React ni Expo).
  */
@@ -47,15 +48,27 @@ export function answerOf(event: Pick<PlanEvent, 'visibility' | 'voices'>, userId
   return event.visibility === 'private' ? null : (event.voices?.[userId]?.answer?.going ?? null);
 }
 
-/** Ce changement compte encore : fait après le dernier de l'auteur (qu'une ancienne version ne date pas : son horaire est alors celui d'avant). */
-function stillCounts(move: StepMove, own: StepTimes): boolean {
-  return own.movedAt ? move.at > own.movedAt : Date.parse(move.base) === Date.parse(own.startsAt);
+const DAY_MS = 24 * 60 * 60_000;
+/** Une montre avance de quelques heures, pas de plus d'un jour. */
+const likely = (at: ISODateTime, now: Date) => Date.parse(at) <= now.getTime() + DAY_MS;
+
+/** Ce que l'on croit de ce que quelqu'un dit : pas ce qui est daté de l'an 2099, que plus personne ne pourrait changer. */
+export function believable({ answer, move }: StepVoice, now: Date): StepVoice {
+  return { ...(answer && likely(answer.at, now) ? { answer } : null), ...(move && likely(move.at, now) ? { move } : null) };
 }
 
-function winningMove(event: PlanEvent, own: StepTimes, voices: Voices, trip: Members): { by: ID; move: StepMove } | null {
+/**
+ * Ce changement compte encore : fait après le dernier de l'auteur. Une ancienne version de l'app ne date pas les siens, et sa montre peut
+ * être fausse : son horaire est alors celui d'avant.
+ */
+function stillCounts(move: StepMove, own: StepTimes, now: Date): boolean {
+  return own.movedAt && likely(own.movedAt, now) ? move.at > own.movedAt : Date.parse(move.base) === Date.parse(own.startsAt);
+}
+
+function winningMove(event: PlanEvent, own: StepTimes, voices: Voices, trip: Members, now: Date): { by: ID; move: StepMove } | null {
   let best: { by: ID; move: StepMove } | null = null;
   for (const [by, { move }] of Object.entries(voices)) {
-    if (!move || !stillCounts(move, own) || !canReschedule(event, by, trip)) continue;
+    if (!move || !stillCounts(move, own, now) || !canReschedule(event, by, trip)) continue;
     if (!best || move.at > best.move.at || (move.at === best.move.at && by > best.by)) best = { by, move };
   }
   return best;
@@ -77,12 +90,12 @@ export function movedTo(event: PlanEvent, startsAt: ISODateTime): Pick<StepTimes
 }
 
 /** L'étape à montrer : celle de l'auteur, avec ce que chacun en dit. */
-export function withVoices(event: PlanEvent, voices: Voices | undefined, trip: Members): PlanEvent {
+export function withVoices(event: PlanEvent, voices: Voices | undefined, trip: Members, now: Date): PlanEvent {
   const own = authoredTimes(event);
   const { authored: _authored, voices: _voices, ...row } = event;
   const known = voices && Object.keys(voices).length > 0 ? voices : null;
   const mine: PlanEvent = { ...row, ...own, ...(known ? { voices: known } : null) };
-  const winner = known && winningMove(mine, own, known, trip);
+  const winner = known && winningMove(mine, own, known, trip, now);
   if (!winner) return mine;
   const { by, move } = winner;
   return { ...mine, ...movedTo(mine, move.startsAt), movedBy: by, movedAt: move.at, movedFrom: move.from, authored: own };
@@ -91,19 +104,20 @@ export function withVoices(event: PlanEvent, voices: Voices | undefined, trip: M
 const later = <T extends { at: ISODateTime }>(a: T | undefined, b: T | undefined): T | undefined => (!a || (b && b.at > a.at) ? b : a);
 
 /** Deux versions de ce que les gens ont dit : pour chacun, le plus récent. Rien ne s'efface : une vieille carte ne ramène pas en arrière. */
-export function mergeVoices(a: Voices | undefined, b: Voices | undefined): Voices {
-  const out: Voices = { ...a };
-  for (const [id, voice] of Object.entries(b ?? {})) {
+export function mergeVoices(a: Voices | undefined, b: Voices | undefined, now: Date): Voices {
+  const out: Voices = {};
+  for (const [id, said] of [a, b].flatMap((voices) => Object.entries(voices ?? {}))) {
+    const voice = believable(said, now);
     const answer = later(out[id]?.answer, voice.answer);
     const move = later(out[id]?.move, voice.move);
-    out[id] = { ...(answer ? { answer } : null), ...(move ? { move } : null) };
+    if (answer || move) out[id] = { ...(answer ? { answer } : null), ...(move ? { move } : null) };
   }
   return out;
 }
 
 /** Maintenant, mais toujours APRÈS ce que l'on a sous les yeux : une montre en retard ne fait pas perdre un changement. */
 function stamp(now: Date, ...seen: (ISODateTime | null | undefined)[]): ISODateTime {
-  const latest = Math.max(now.getTime(), ...seen.map((at) => (at ? Date.parse(at) + 1 : 0)));
+  const latest = Math.max(now.getTime(), ...seen.map((at) => (at && likely(at, now) ? Date.parse(at) + 1 : 0)));
   return new Date(latest).toISOString();
 }
 
@@ -162,12 +176,12 @@ export interface StepMark {
  * repris. Les étapes à venir d'abord, la plus proche en tête ; puis les passées, de la plus récente à la plus ancienne.
  */
 export function marksOf(events: readonly PlanEvent[], meId: ID, trip: Members, now: Date): StepMark[] {
-  const today = now.getTime() - 24 * 60 * 60_000;
+  const today = now.getTime() - DAY_MS;
   return events
     .filter((event) => canAnswer(event, meId, trip))
     .map((event) => {
-      const { answer, move } = event.voices?.[meId] ?? {};
-      const counts = !!move && event.ownerId !== meId && stillCounts(move, authoredTimes(event));
+      const { answer, move } = believable(event.voices?.[meId] ?? {}, now);
+      const counts = !!move && event.ownerId !== meId && stillCounts(move, authoredTimes(event), now);
       return { eventId: event.id, start: Date.parse(event.startsAt), voice: { ...(answer ? { answer } : null), ...(counts ? { move } : null) } };
     })
     .filter(({ voice }) => voice.answer || voice.move)

@@ -94,6 +94,12 @@ function readVoice(bytes: Uint8Array): StepVoice {
   };
 }
 
+/**
+ * Ce qu'une carte rend vraiment de ce qu'on y écrit : une heure hors des bornes ne se relit pas. Tenir pour dit ce qui ne l'est pas ferait
+ * repartir la même carte sans fin.
+ */
+export const carried = (voice: StepVoice): StepVoice => readVoice(writeVoice(voice));
+
 /** Combien de marques tiennent dans un texte de `room` signes. */
 function capacity(room: number): number {
   const bytes = Math.floor(room / 4) * 3 - NONCE_BYTES;

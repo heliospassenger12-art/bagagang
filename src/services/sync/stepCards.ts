@@ -6,7 +6,7 @@
 import { db } from '@/data/db';
 import { syncState } from '@/data/syncState';
 import { openCardSteps, roomInCard } from '@/domain/sealing';
-import { MAX_MARKS, openMarks, sealMarks, stepKeys, type StepKeys } from '@/domain/stepMarks';
+import { carried, MAX_MARKS, openMarks, sealMarks, stepKeys, type StepKeys } from '@/domain/stepMarks';
 import { markPrints, marksOf, mergeVoices, withVoices } from '@/domain/stepVoices';
 import type { RemoteRow } from '@/domain/sync';
 import type { ID, PlanEvent, StepVoice } from '@/domain/types';
@@ -19,7 +19,11 @@ const sharedSteps = (tripId: ID) => db.list('planEvents', (event) => event.tripI
 
 function myMarks(tripId: ID, me: ID) {
   const trip = db.get('trips', tripId);
-  return trip ? marksOf(sharedSteps(tripId), me, trip, new Date()).slice(0, MAX_MARKS) : [];
+  if (!trip) return [];
+  return marksOf(sharedSteps(tripId), me, trip, new Date())
+    .map(({ eventId, voice }) => ({ eventId, voice: carried(voice) }))
+    .filter(({ voice }) => voice.answer || voice.move)
+    .slice(0, MAX_MARKS);
 }
 
 function setSaid(tripId: ID, prints: string[]): void {
@@ -55,7 +59,8 @@ function dated(next: PlanEvent, before: PlanEvent | undefined): PlanEvent {
 function hear(event: PlanEvent, voices: Record<ID, StepVoice> | undefined): boolean {
   const trip = db.get('trips', event.tripId);
   if (!trip) return false;
-  const next = withVoices(event, mergeVoices(event.voices, voices), trip);
+  const now = new Date();
+  const next = withVoices(event, mergeVoices(event.voices, voices, now), trip, now);
   const print = (row: PlanEvent) => JSON.stringify([row.startsAt, row.endsAt, row.movedBy ?? null, row.movedAt ?? null, row.voices ?? {}, row.authored ?? null]);
   if (print(next) === print(event)) return false;
   db.applyRemote({ table: 'planEvents', op: 'upsert', id: event.id, row: dated(next, event), at: event.updatedAt }, { serverWins: true });
@@ -66,7 +71,7 @@ function hear(event: PlanEvent, voices: Record<ID, StepVoice> | undefined): bool
 export function keepVoices(event: PlanEvent): PlanEvent {
   const trip = db.get('trips', event.tripId);
   const before = db.get('planEvents', event.id);
-  return trip ? dated(withVoices(event, before?.voices, trip), before) : event;
+  return trip ? dated(withVoices(event, before?.voices, trip, new Date()), before) : event;
 }
 
 /**

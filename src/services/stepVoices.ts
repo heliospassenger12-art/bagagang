@@ -32,7 +32,8 @@ export async function answerPlanEvent(eventId: ID, going: boolean, actorId: ID):
   const trip = requireTripMember(event.tripId, actorId);
   if (!canAnswer(event, actorId, trip)) throw new ServiceError('forbidden', 'answer');
   if (!carriesVoices(trip.id)) throw new ServiceError('invalid', 'clear trip');
-  return write(withVoices(event, withAnswer(event, actorId, going, new Date()), trip));
+  const now = new Date();
+  return write(withVoices(event, withAnswer(event, actorId, going, now), trip, now));
 }
 
 /** Un autre jour ou une autre heure, la durée ne change pas : l'auteur, ou toute personne du gang qui voit l'étape. */
@@ -45,7 +46,8 @@ export async function movePlanEvent(eventId: ID, startsAt: ISODateTime, actorId:
   if (event.ownerId === actorId) return updatePlanEvent(eventId, movedTo(event, start), actorId);
   if (!carriesVoices(trip.id)) throw new ServiceError('invalid', 'clear trip');
   if (Date.parse(start) === Date.parse(event.startsAt)) return event;
-  return write(withVoices(event, withMove(event, actorId, start, new Date()), trip));
+  const now = new Date();
+  return write(withVoices(event, withMove(event, actorId, start, now), trip, now));
 }
 
 /**

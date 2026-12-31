@@ -2,6 +2,7 @@ import { attendeesOf, isAttending, matchingSubgroup } from './subgroups';
 import {
   answerOf,
   authoredTimes,
+  believable,
   canAnswer,
   canReschedule,
   lastMove,
@@ -21,6 +22,8 @@ import type { ID, PlanEvent, Subgroup, Trip } from './types';
 const trip = makeTrip({ memberIds: ['lea', 'bruno', 'chloe', 'david'], createdBy: 'lea' });
 const at = (day: number, hour: number, minute = 0) => new Date(Date.UTC(2027, 4, day, hour, minute)).toISOString();
 const clock = (day: number, hour: number, minute = 0) => new Date(at(day, hour, minute));
+/** Le lendemain de tout ce qui se dit ici. */
+const LATER = clock(11, 12);
 
 /** Le dîner de Léa, samedi 15 mai à 20 h, montré au gang. */
 const dinner = (overrides: Partial<PlanEvent> = {}): PlanEvent =>
@@ -29,8 +32,8 @@ const dinner = (overrides: Partial<PlanEvent> = {}): PlanEvent =>
     startsAt: at(15, 20), endsAt: at(15, 22), endTimezone: 'UTC', createdAt: at(1, 9), ...overrides,
   });
 
-const said = (event: PlanEvent, who: ID, going: boolean, now = clock(10, 9), group: Trip = trip) => withVoices(event, withAnswer(event, who, going, now), group);
-const moved = (event: PlanEvent, who: ID, startsAt: string, now = clock(10, 9), group: Trip = trip) => withVoices(event, withMove(event, who, startsAt, now), group);
+const said = (event: PlanEvent, who: ID, going: boolean, now = clock(10, 9), group: Trip = trip) => withVoices(event, withAnswer(event, who, going, now), group, now);
+const moved = (event: PlanEvent, who: ID, startsAt: string, now = clock(10, 9), group: Trip = trip) => withVoices(event, withMove(event, who, startsAt, now), group, now);
 
 describe('« J’y vais », « Je n’y vais pas »', () => {
   it('chacun répond pour soi : sa réponse passe avant la liste de l’auteur', () => {
@@ -114,25 +117,25 @@ describe('l’heure montrée', () => {
   it('deux changements croisés : le dernier gagne, le même sur tous les téléphones', () => {
     const bruno = moved(dinner(), 'bruno', at(15, 21), clock(10, 9));
     const chloe = moved(dinner(), 'chloe', at(15, 19), clock(10, 9, 5));
-    const onLea = withVoices(dinner(), mergeVoices(bruno.voices, chloe.voices), trip);
-    const onDavid = withVoices(dinner(), mergeVoices(chloe.voices, bruno.voices), trip);
+    const onLea = withVoices(dinner(), mergeVoices(bruno.voices, chloe.voices, LATER), trip, LATER);
+    const onDavid = withVoices(dinner(), mergeVoices(chloe.voices, bruno.voices, LATER), trip, LATER);
     expect(onLea).toMatchObject({ startsAt: at(15, 19), movedBy: 'chloe' });
     expect(onDavid).toEqual(onLea);
     // À la même seconde : toujours la même personne.
     const tie = moved(dinner(), 'chloe', at(15, 18), clock(10, 9));
-    expect(withVoices(dinner(), mergeVoices(tie.voices, bruno.voices), trip).movedBy).toBe('chloe');
-    expect(withVoices(dinner(), mergeVoices(bruno.voices, tie.voices), trip).movedBy).toBe('chloe');
+    expect(withVoices(dinner(), mergeVoices(tie.voices, bruno.voices, LATER), trip, LATER).movedBy).toBe('chloe');
+    expect(withVoices(dinner(), mergeVoices(bruno.voices, tie.voices, LATER), trip, LATER).movedBy).toBe('chloe');
   });
 
   it('l’auteur change l’heure ensuite : la sienne compte, même faite avec une ancienne version de l’app', () => {
     const { voices } = moved(dinner(), 'bruno', at(15, 21));
     const dated = dinner({ startsAt: at(16, 20), endsAt: at(16, 22), movedBy: 'lea', movedAt: at(10, 12), movedFrom: at(15, 20) });
-    expect(withVoices(dated, voices, trip)).toMatchObject({ startsAt: at(16, 20), movedBy: 'lea' });
+    expect(withVoices(dated, voices, trip, LATER)).toMatchObject({ startsAt: at(16, 20), movedBy: 'lea' });
     // L'ancienne version ne date pas son changement : son horaire n'est plus celui que Bruno avait décalé.
     const undated = dinner({ startsAt: at(16, 20), endsAt: at(16, 22) });
-    expect(withVoices(undated, voices, trip)).toMatchObject({ startsAt: at(16, 20) });
+    expect(withVoices(undated, voices, trip, LATER)).toMatchObject({ startsAt: at(16, 20) });
     // Elle n'a changé que le titre : le changement de Bruno reste.
-    expect(withVoices(dinner({ title: 'Dîner au port' }), voices, trip)).toMatchObject({ title: 'Dîner au port', startsAt: at(15, 21) });
+    expect(withVoices(dinner({ title: 'Dîner au port' }), voices, trip, LATER)).toMatchObject({ title: 'Dîner au port', startsAt: at(15, 21) });
   });
 
   it('un changement par-dessus celui d’un autre compte aussi, même si l’auteur n’a rien repris', () => {
@@ -140,21 +143,37 @@ describe('l’heure montrée', () => {
     const second = moved(first, 'chloe', at(15, 19), clock(10, 11));
     expect(second).toMatchObject({ startsAt: at(15, 19), movedBy: 'chloe', movedFrom: at(15, 21) });
     // Un téléphone qui n'a encore que l'étape de l'auteur et la carte de Chloé montre la même heure.
-    expect(withVoices(dinner(), { chloe: second.voices!.chloe }, trip).startsAt).toBe(at(15, 19));
+    expect(withVoices(dinner(), { chloe: second.voices!.chloe }, trip, LATER).startsAt).toBe(at(15, 19));
   });
 
   it('une montre en retard ne fait pas perdre le changement', () => {
     const first = moved(dinner(), 'bruno', at(15, 21), clock(10, 9));
-    const late = moved(first, 'chloe', at(15, 19), clock(8, 9));
+    const late = moved(first, 'chloe', at(15, 19), clock(10, 6));
     expect(late).toMatchObject({ startsAt: at(15, 19), movedBy: 'chloe' });
     expect(late.movedAt! > first.movedAt!).toBe(true);
   });
 
+  it('daté de l’an 2099 (montre fausse, ou carte fabriquée) : ne compte pas, et n’empêche personne de décaler l’étape', () => {
+    const far = '2099-12-31T23:59:59.999Z';
+    const forged = { chloe: { move: { startsAt: at(15, 3), base: at(15, 20), from: at(15, 20), at: far }, answer: { going: true, at: far } } };
+    expect(believable(forged.chloe, LATER)).toEqual({});
+    expect(mergeVoices(forged, forged, LATER)).toEqual({});
+    // Déjà rangé ici par une montre fausse : le prochain changement a la bonne date, et gagne.
+    const stuck = { ...dinner(), voices: forged };
+    const freed = moved(stuck, 'bruno', at(15, 21), LATER);
+    expect(freed.voices!.bruno.move!.at).toBe(at(11, 12));
+    expect(withVoices(dinner(), mergeVoices(stuck.voices, freed.voices, LATER), trip, LATER)).toMatchObject({ startsAt: at(15, 21), movedBy: 'bruno' });
+    expect(withAnswer(stuck, 'chloe', false, LATER).chloe.answer).toEqual({ going: false, at: at(11, 12) });
+    // La montre de l'auteur aussi : son horaire reste celui que l'on décale.
+    const byLea = dinner({ movedBy: 'lea', movedAt: far, movedFrom: at(15, 18) });
+    expect(moved(byLea, 'bruno', at(15, 21), LATER)).toMatchObject({ startsAt: at(15, 21), movedBy: 'bruno', movedAt: at(11, 12) });
+  });
+
   it('parti du voyage, étape redevenue privée, ou qu’on ne voit plus : le changement ne compte plus', () => {
     const { voices } = moved(dinner(), 'bruno', at(15, 21));
-    expect(withVoices(dinner(), voices, { memberIds: ['lea', 'chloe'] }).startsAt).toBe(at(15, 20));
-    expect(withVoices(dinner({ visibility: 'private' }), voices, trip).startsAt).toBe(at(15, 20));
-    expect(withVoices(dinner({ visibility: 'custom', sharedWith: ['chloe'] }), voices, trip).startsAt).toBe(at(15, 20));
+    expect(withVoices(dinner(), voices, { memberIds: ['lea', 'chloe'] }, LATER).startsAt).toBe(at(15, 20));
+    expect(withVoices(dinner({ visibility: 'private' }), voices, trip, LATER).startsAt).toBe(at(15, 20));
+    expect(withVoices(dinner({ visibility: 'custom', sharedWith: ['chloe'] }), voices, trip, LATER).startsAt).toBe(at(15, 20));
   });
 
   it('se corriger ne fait qu’un changement ; revenir à l’heure d’avant n’en annonce aucun', () => {
@@ -193,10 +212,10 @@ describe('ce qu’on en retient', () => {
   it('pour chacun, le plus récent ; une vieille carte ne ramène pas en arrière', () => {
     const old = said(dinner(), 'bruno', true, clock(10, 9)).voices!;
     const recent = said(dinner(), 'bruno', false, clock(10, 10)).voices!;
-    expect(mergeVoices(recent, old).bruno.answer?.going).toBe(false);
-    expect(mergeVoices(old, recent).bruno.answer?.going).toBe(false);
-    expect(mergeVoices(recent, undefined)).toEqual(recent);
-    const both = mergeVoices(old, moved(dinner(), 'bruno', at(15, 21)).voices);
+    expect(mergeVoices(recent, old, LATER).bruno.answer?.going).toBe(false);
+    expect(mergeVoices(old, recent, LATER).bruno.answer?.going).toBe(false);
+    expect(mergeVoices(recent, undefined, LATER)).toEqual(recent);
+    const both = mergeVoices(old, moved(dinner(), 'bruno', at(15, 21)).voices, LATER);
     expect(both.bruno).toMatchObject({ answer: { going: true }, move: { startsAt: at(15, 21) } });
   });
 
