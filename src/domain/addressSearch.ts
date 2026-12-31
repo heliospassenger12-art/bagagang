@@ -52,6 +52,20 @@ const INSIDE: readonly RegExp[] = [
   /\S+@\S+|\bhttps?:\S+/gi,
 ];
 
+/** Le texte coupé aux virgules, sans ce qui ne sert qu'une fois devant l'immeuble. */
+const usefulParts = (text: string): string[] =>
+  text
+    .slice(0, MOST_TEXT)
+    .split(/[,;\n\r\t]+|\s[-–—·|]\s/)
+    .map((part) => INSIDE.reduce((kept, pattern) => kept.replace(pattern, ' '), part).replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+
+/** L'adresse à donner à l'appli de cartes ou à un chauffeur, dans tous les pays : telle qu'écrite, mais ni le code de la porte, ni l'étage, ni « chez Malik ». */
+export const mapAddress = (text: string): string =>
+  usefulParts(text)
+    .filter((part) => !/^chez\b/i.test(part) && /[\p{L}\d]/u.test(part))
+    .join(', ');
+
 const words = (text: string): string[] =>
   normalizeDestination(text)
     .split(/[^a-z0-9]+/)
@@ -77,11 +91,7 @@ export function namesTown(text: string, town: string): boolean {
  * `town` : la ville du voyage ce jour-là, pour la reconnaître quand elle est écrite seule entre deux virgules.
  */
 export function askedAddress(text: string, town: string | null = null): AddressQuestion | null {
-  const parts = text
-    .slice(0, MOST_TEXT)
-    .split(/[,;\n\r\t]+|\s[-–—·|]\s/)
-    .map((part) => INSIDE.reduce((kept, pattern) => kept.replace(pattern, ' '), part).replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
+  const parts = usefulParts(text);
   const said = parts.map(normalizeDestination);
   const street = said.findIndex((part) => STREET.test(part));
   const index = street >= 0 ? 'address' : 'poi';

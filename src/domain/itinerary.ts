@@ -724,17 +724,20 @@ function urlPoint(point: GeoPoint): string {
   return `${roundCoordinate(point.latitude)},${roundCoordinate(point.longitude)}`;
 }
 
+/** Où aller : un point, ou une adresse écrite, que l'appli de cartes cherche elle-même. */
+const urlPlace = (to: GeoPoint | string): string => (typeof to === 'string' ? encodeURIComponent(to.trim().replace(/\s+/g, ' ')) : urlPoint(to));
+
 /** Lettres attendues par Plans d'Apple : w = à pied, d = en voiture, r = transports. */
 const APPLE_FLAGS: Record<TravelMode, string> = { walking: 'w', driving: 'd', transit: 'r' };
 
-/** Plans d'Apple : itinéraire depuis la position actuelle jusqu'au point. */
-export function appleMapsDirectionsUrl(destination: GeoPoint, mode: TravelMode): string {
-  return `https://maps.apple.com/?daddr=${urlPoint(destination)}&dirflg=${APPLE_FLAGS[mode]}`;
+/** Plans d'Apple : itinéraire depuis la position actuelle jusqu'au point ou à l'adresse. */
+export function appleMapsDirectionsUrl(destination: GeoPoint | string, mode: TravelMode): string {
+  return `https://maps.apple.com/?daddr=${urlPlace(destination)}&dirflg=${APPLE_FLAGS[mode]}`;
 }
 
-/** Google Maps : itinéraire depuis la position actuelle jusqu'au point. */
-export function googleMapsDirectionsUrl(destination: GeoPoint, mode: TravelMode): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${urlPoint(destination)}&travelmode=${mode}`;
+/** Google Maps : itinéraire depuis la position actuelle jusqu'au point ou à l'adresse. */
+export function googleMapsDirectionsUrl(destination: GeoPoint | string, mode: TravelMode): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${urlPlace(destination)}&travelmode=${mode}`;
 }
 
 /** Plans d'Apple : simple repère sur la carte, avec un nom. */

@@ -5,8 +5,10 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { ARRIVAL_PHRASES, type Phrase } from '@/data/phrases';
+import { mapAddress } from '@/domain/addressSearch';
 import {
   arrivalTimeOf,
+  canReachLodging,
   lodgingAfter,
   offersArrivalHelp,
   PHRASE_LANGUAGES,
@@ -14,8 +16,9 @@ import {
   type PhraseLanguage,
 } from '@/domain/arrival';
 import { hasAccessInfo } from '@/domain/airportInfo';
-import { appleMapsDirectionsUrl, googleMapsDirectionsUrl, type GeoPoint, type TravelMode } from '@/domain/itinerary';
-import { canView } from '@/domain/permissions';
+import { zonedDayOf } from '@/domain/dates';
+import { appleMapsDirectionsUrl, googleMapsDirectionsUrl, toGeoPoint, type TravelMode } from '@/domain/itinerary';
+import { canManage, canView } from '@/domain/permissions';
 import type { PlanEvent } from '@/domain/types';
 import { ItemUnavailable } from '@/features/planning/ItemUnavailable';
 import { goBackOr, planEventPath, planningPath } from '@/features/planning/planDisplay';
@@ -69,7 +72,7 @@ function ArrivalHelp({ ctx }: { ctx: TripContext }) {
 type BigText = { text: string; detail?: string } | null;
 
 function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: PlanEvent; visible: PlanEvent[] }) {
-  const { tripId } = ctx;
+  const { tripId, me } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
   const arrival = arrivalPlaceOf(event, ctx.trip, useTripCountries(ctx.trip.destination));
@@ -84,11 +87,15 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
   const languages = [localLanguage, ...PHRASE_LANGUAGES.filter((item) => item !== localLanguage)];
   const languageChoices = allLanguages ? languages : languages.filter((item) => item === localLanguage || item === 'en' || item === language);
   const [big, setBig] = useState<BigText>(null);
-  const lodging = lodgingAfter(visible, arrivalTimeOf(event));
-  const lodgingPoint: GeoPoint | null =
-    lodging && typeof lodging.latitude === 'number' && typeof lodging.longitude === 'number'
-      ? { latitude: lodging.latitude, longitude: lodging.longitude }
-      : null;
+  const arrivedAt = arrivalTimeOf(event);
+  const lodging = lodgingAfter(visible.filter(canReachLodging), arrivedAt);
+  // Le mien est noté, mais sans adresse : c'est là qu'elle s'ajoute, pas dans un second logement.
+  const bare = lodging ? null : lodgingAfter(visible.filter((row) => canManage(row, me.id)), arrivedAt);
+  // Son point, sinon l'adresse telle qu'elle est écrite : l'appli de cartes la cherche.
+  const address = lodging ? mapAddress(lodging.location) : '';
+  const lodgingPlace = lodging && (toGeoPoint(lodging.latitude, lodging.longitude) ?? address);
+  // Le trajet du retour : on rentre chez soi, il n'y a pas de logement à ajouter.
+  const goingHome = !ctx.trip.oneWay && zonedDayOf(arrivedAt, event.endTimezone ?? event.startTimezone) >= ctx.trip.endDate;
   const place = airport?.name ?? (event.endLocation || '');
   const official = useAirportInfo(airport?.code);
 
@@ -97,14 +104,14 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
     else toast.show(t('arrival.linkFailed'), { tone: 'danger' });
   };
   const directions = (mode: TravelMode) => {
-    if (!lodgingPoint) return;
-    void openLink(Platform.OS === 'ios' ? appleMapsDirectionsUrl(lodgingPoint, mode) : googleMapsDirectionsUrl(lodgingPoint, mode));
+    if (!lodgingPlace) return;
+    void openLink(Platform.OS === 'ios' ? appleMapsDirectionsUrl(lodgingPlace, mode) : googleMapsDirectionsUrl(lodgingPlace, mode));
   };
   const addressPhrase = ARRIVAL_PHRASES.find((phrase) => phrase.id === 'address');
   const showDriver = () => {
     if (!lodging) return;
-    const address = lodging.location.trim() || lodging.title;
-    setBig({ text: address, detail: abroad ? addressPhrase?.translations[language] : undefined });
+    // Ni le code de la porte ni l'étage : c'est écrit en grand, dans la rue.
+    setBig({ text: address || lodging.title, detail: abroad ? addressPhrase?.translations[language] : undefined });
   };
   const showPhrase = (phrase: Phrase) => setBig({ text: phrase.translations[language], detail: phrase.fr });
 
@@ -123,21 +130,22 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
         <EmergencyCard ctx={ctx} place={arrival} />
 
         {/* --- Mon logement --------------------------------------------- */}
-        <View style={{ gap: spacing.sm }}>
-          <Text variant="title2" accessibilityRole="header">
-            {t('arrival.lodging')}
-          </Text>
-          {lodging && lodgingPoint ? (
-            <Card padding="md" testID="arrival-lodging">
-              <View style={{ gap: spacing.md }}>
-                <View style={styles.row}>
-                  <Icon name="bed-outline" size={22} tone="primary" />
-                  <View style={{ flexShrink: 1 }}>
-                    <Text variant="headline">{lodging.title}</Text>
-                    {lodging.location ? (
-                      <Text variant="footnote" tone="secondary">
-                        {lodging.location}
-                      </Text>
+        {lodging || !goingHome ? (
+          <View style={{ gap: spacing.sm }}>
+            <Text variant="title2" accessibilityRole="header">
+              {t('arrival.lodging')}
+            </Text>
+            {lodging ? (
+              <Card padding="md" testID="arrival-lodging">
+                <View style={{ gap: spacing.md }}>
+                  <View style={styles.row}>
+                    <Icon name="bed-outline" size={22} tone="primary" />
+                    <View style={{ flexShrink: 1 }}>
+                      <Text variant="headline">{lodging.title}</Text>
+                      {lodging.location ? (
+                        <Text variant="footnote" tone="secondary">
+                          {lodging.location}
+                        </Text>
                     ) : null}
                   </View>
                 </View>
@@ -158,11 +166,17 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
               </View>
             </Card>
           ) : (
-            <Text variant="footnote" tone="secondary" testID="arrival-no-lodging">
-              {t('arrival.lodgingNone')}
-            </Text>
+            <Button
+              title={t('arrival.lodgingAdd')}
+              icon="bed-outline"
+              variant="secondary"
+              onPress={() => router.push(bare ? planEventPath(tripId, bare.id) : `/trip/${tripId}/planning/new?stay=1`)}
+              fullWidth
+              testID="arrival-no-lodging"
+            />
           )}
         </View>
+        ) : null}
 
         {/* --- Ce que dit le site officiel de l'aéroport d'arrivée ------------ */}
         {official && hasAccessInfo(official) ? <AirportInfoCard info={official} direction="from" testID="arrival-official" /> : null}

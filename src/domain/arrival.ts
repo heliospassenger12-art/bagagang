@@ -2,6 +2,7 @@
  * « Je suis arrivé » : où l'on arrive (aéroport, pays), quelle langue parler, quel logement rejoindre,
  * et si le 112 (urgences) marche là-bas. Logique pure, sans React.
  */
+import { mapAddress } from './addressSearch';
 import { airportCodeMatches, airportNear, foldedForAliases, type Airport } from './airportAccess';
 import type { GeoPoint } from './itinerary';
 import type { ISODateTime, PlanEvent, PlanEventType } from './types';
@@ -146,24 +147,26 @@ export function emergencyNumbers(country: string | null | undefined): readonly E
 
 type LodgingEvent = Pick<PlanEvent, 'id' | 'type' | 'title' | 'location' | 'startsAt' | 'endsAt' | 'latitude' | 'longitude'>;
 
-/**
- * Logement à rejoindre en arrivant : parmi les logements PLACÉS sur la carte, celui où l'on dort au
- * moment de l'arrivée, sinon le prochain à commencer. `events` : seulement ceux que l'on voit.
- */
+/** On sait y aller : le logement est placé sur la carte, ou son adresse est écrite (elle suffit à l'appli de cartes). */
+export function canReachLodging(event: LodgingEvent): boolean {
+  return event.type === 'lodging' && ((typeof event.latitude === 'number' && typeof event.longitude === 'number') || mapAddress(event.location) !== '');
+}
+
+/** Logement à rejoindre en arrivant : celui où l'on dort au moment de l'arrivée, sinon le prochain à commencer. `events` : seulement ceux que l'on voit. */
 export function lodgingAfter<T extends LodgingEvent>(events: readonly T[], arrivalAt: ISODateTime): T | null {
   const arrival = Date.parse(arrivalAt);
-  const placed = events
-    .filter((event) => event.type === 'lodging' && typeof event.latitude === 'number' && typeof event.longitude === 'number')
+  const stays = events
+    .filter((event) => event.type === 'lodging')
     .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   // Arrivée le jour J : un logement qui commence le même jour (avant ou après l'atterrissage) compte.
   const sameDayMs = 24 * 60 * 60 * 1000;
   return (
-    placed.find((event) => {
+    stays.find((event) => {
       const start = Date.parse(event.startsAt);
       const end = Date.parse(event.endsAt ?? event.startsAt);
       return start - sameDayMs <= arrival && arrival <= Math.max(end, start + sameDayMs);
     }) ??
-    placed.find((event) => Date.parse(event.startsAt) >= arrival) ??
+    stays.find((event) => Date.parse(event.startsAt) >= arrival) ??
     null
   );
 }

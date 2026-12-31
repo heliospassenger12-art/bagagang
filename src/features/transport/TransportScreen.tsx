@@ -186,7 +186,7 @@ export default function TransportScreen() {
   // Juste au-dessus des solutions qu'elle concerne : sous la carte de la ville, qui, elle, connaît ses lignes.
   const generic = city.generic ? (
     <Text variant="callout" tone="secondary">
-      {t('transport.genericNote', { city: city.name })}
+      {t('transport.genericNote')}
     </Text>
   ) : null;
 

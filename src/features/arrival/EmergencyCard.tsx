@@ -79,7 +79,7 @@ function NumberTile({ number, alone, onPress }: { number: EmergencyNumber; alone
       haptic="medium"
       accessibilityRole="button"
       accessibilityLabel={t(number === '114' ? 'arrival.numbers.textA11y' : 'arrival.numbers.callA11y', { number, who })}
-      style={[styles.tile, { borderRadius: theme.radius.md, backgroundColor: main ? palette.solid : palette.soft }]}
+      style={[styles.tile, main && styles.main, { borderRadius: theme.radius.md, backgroundColor: main ? palette.solid : palette.soft }]}
       testID={`arrival-${number}`}>
       <Text variant="title2" style={{ color }}>
         {number}
@@ -95,4 +95,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap' },
   grow: { flexGrow: 1 },
   tile: { flexGrow: 1, flexBasis: 50, minHeight: 60, alignItems: 'center', justifyContent: 'center', paddingVertical: 6 },
+  // Le 112 sur toute la largeur : le premier que l'on cherche, et les mots des autres ont leur place.
+  main: { flexBasis: '100%' },
 });

@@ -3,7 +3,7 @@
  * des horaires avec fuseau, découpage « à venir / passés », rappels en cours
  * de saisie). Aucune dépendance à React : tout est testé dans planModel.test.ts.
  */
-import { formatDateTime, formatDayShort, formatTime, formatTzOffset, groupByDay, timeZoneLabel, zonedDayOf } from '@/domain/dates';
+import { formatDateTime, formatDayShort, formatTime, formatTzOffset, groupByDay, timeZoneLabel, tzOffsetMinutes, zonedDayOf } from '@/domain/dates';
 import { atMidnight, endTimeKnown, eventDay, eventEnd, startTimeKnown, type EventSpan } from '@/domain/eventTime';
 import { slotInstant } from '@/domain/places';
 import { formatOffset } from '@/domain/reminders';
@@ -38,11 +38,11 @@ export function zoneFullLabel(iso: ISODateTime, tz: TimeZone): string {
 }
 
 /**
- * Complément « · Rome (UTC+1) » ajouté à une heure quand le fuseau du lieu
- * n'est pas celui du téléphone. Vide sinon : inutile de préciser l'évidence.
+ * Complément « · Lisbonne (UTC+0) » ajouté à une heure quand il n'est pas la même heure là-bas que sur le téléphone.
+ * Vide sinon : inutile de préciser l'évidence (Rome vit à l'heure de Paris).
  */
 export function zoneSuffix(iso: ISODateTime, tz: TimeZone, deviceTz: TimeZone): string {
-  if (tz === deviceTz) return '';
+  if (tz === deviceTz || tzOffsetMinutes(iso, tz) === tzOffsetMinutes(iso, deviceTz)) return '';
   return ` · ${zoneCity(tz)} (${formatTzOffset(iso, tz)})`;
 }
 

@@ -4,6 +4,7 @@ import { ARRIVAL_PHRASES } from '@/data/phrases';
 import {
   arrivalAirportOf,
   arrivalPointOf,
+  canReachLodging,
   emergencyNumbers,
   has112,
   lastAirportInText,
@@ -71,14 +72,20 @@ describe('arrivée', () => {
     expect(emergencyNumbers(null)).toEqual([]);
   });
 
-  it('logement à rejoindre : celui de la nuit d’arrivée, sinon le prochain ; jamais sans point', () => {
+  it('logement à rejoindre : celui de la nuit d’arrivée, sinon le prochain', () => {
     const hotel = makeEvent({ id: 'h1', type: 'lodging', startsAt: '2027-05-01T14:00:00.000Z', endsAt: '2027-05-03T10:00:00.000Z', latitude: 41.9, longitude: 12.5 });
     const later = makeEvent({ id: 'h2', type: 'lodging', startsAt: '2027-05-03T14:00:00.000Z', endsAt: null, latitude: 43.7, longitude: 11.2 });
-    const noPoint = makeEvent({ id: 'h0', type: 'lodging', startsAt: '2027-05-01T12:00:00.000Z', endsAt: null });
-    const events = [later, noPoint, hotel];
+    const events = [later, makeEvent({ id: 'visite', type: 'activity', startsAt: '2027-05-01T12:00:00.000Z', endsAt: null }), hotel];
     expect(lodgingAfter(events, '2027-05-01T11:00:00.000Z')?.id).toBe('h1');
     expect(lodgingAfter(events, '2027-05-02T20:00:00.000Z')?.id).toBe('h1');
     expect(lodgingAfter(events, '2027-05-03T12:00:00.000Z')?.id).toBe('h2');
     expect(lodgingAfter(events, '2027-06-01T12:00:00.000Z')).toBeNull();
+    // On sait y aller avec son point, ou avec son adresse écrite.
+    expect(canReachLodging(hotel)).toBe(true);
+    const bare = makeEvent({ id: 'h0', type: 'lodging', location: '' });
+    expect(canReachLodging(bare)).toBe(false);
+    expect(canReachLodging({ ...bare, location: 'Chez Malik' })).toBe(false);
+    expect(canReachLodging({ ...bare, location: '12 rue des Lilas, Strasbourg' })).toBe(true);
+    expect(canReachLodging({ ...bare, type: 'activity', location: '12 rue des Lilas, Strasbourg' })).toBe(false);
   });
 });

@@ -19,6 +19,7 @@ import {
 
 const PARIS = 'Europe/Paris';
 const ROME = 'Europe/Rome';
+const LISBON = 'Europe/Lisbon';
 const NEW_YORK = 'America/New_York';
 
 function event(patch: Partial<PlanEvent>): PlanEvent {
@@ -54,7 +55,13 @@ describe('horaires avec fuseau', () => {
 
   it('précise le lieu et le décalage quand le fuseau diffère', () => {
     expect(timeWithZone('2027-07-01T06:30:00.000Z', PARIS, NEW_YORK)).toBe('08:30 · Paris (UTC+2)');
-    expect(dateTimeWithZone('2027-01-08T14:00:00.000Z', ROME, PARIS)).toBe('ven. 8 janv. · 15:00 · Rome (UTC+1)');
+    expect(dateTimeWithZone('2027-01-08T14:00:00.000Z', LISBON, PARIS)).toBe('ven. 8 janv. · 14:00 · Lisbonne (UTC+0)');
+  });
+
+  it('n’ajoute rien quand il est la même heure là-bas', () => {
+    expect(dateTimeWithZone('2027-01-08T14:00:00.000Z', ROME, PARIS)).toBe('ven. 8 janv. · 15:00');
+    expect(zoneSuffix('2027-01-08T14:00:00.000Z', 'Africa/Algiers', PARIS)).toBe('');
+    expect(zoneSuffix('2027-07-08T14:00:00.000Z', 'Africa/Algiers', PARIS)).not.toBe('');
   });
 
   it('affiche début et fin à l’heure de chaque lieu', () => {
@@ -64,7 +71,7 @@ describe('horaires avec fuseau', () => {
       endsAt: '2027-01-08T08:15:00.000Z',
       endTimezone: ROME,
     });
-    expect(eventTimeRange(flight, PARIS)).toBe('07:10 → 09:15 · Rome (UTC+1)');
+    expect(eventTimeRange(flight, PARIS)).toBe('07:10 → 09:15');
     expect(eventTimeRange(flight, NEW_YORK)).toBe('07:10 · Paris (UTC+1) → 09:15 · Rome (UTC+1)');
   });
 
@@ -76,7 +83,8 @@ describe('horaires avec fuseau', () => {
       endTimezone: ROME,
     });
     expect(eventTimeRange(lodging, ROME)).toBe('15:00 → dim. 10 janv. · 11:00');
-    expect(eventTimeRange(lodging, PARIS)).toBe('15:00 → dim. 10 janv. · 11:00 · Rome (UTC+1)');
+    expect(eventTimeRange(lodging, PARIS)).toBe('15:00 → dim. 10 janv. · 11:00');
+    expect(eventTimeRange(lodging, LISBON)).toBe('15:00 → dim. 10 janv. · 11:00 · Rome (UTC+1)');
     expect(eventTimeRange(event({}), PARIS)).toBe('09:30');
   });
 

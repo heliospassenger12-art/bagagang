@@ -10,7 +10,7 @@ export const arrival = {
   arrivedAt: 'Arrivée : {place}',
   arrivedAtUnknown: 'Arrivée',
   lodging: 'Mon logement',
-  lodgingNone: 'Pas de logement placé sur la carte. Ajoutez-le au programme (type Logement) pour avoir l’itinéraire.',
+  lodgingAdd: 'Ajouter son adresse',
   byTransit: 'En transports',
   byCar: 'En voiture / taxi',
   byWalk: 'À pied',

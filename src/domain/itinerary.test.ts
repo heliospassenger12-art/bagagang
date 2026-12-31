@@ -696,6 +696,7 @@ describe('liens « Y aller »', () => {
     expect(appleMapsDirectionsUrl(COLISEE, 'walking')).toBe('https://maps.apple.com/?daddr=41.8902,12.4922&dirflg=w');
     expect(appleMapsDirectionsUrl(COLISEE, 'driving')).toBe('https://maps.apple.com/?daddr=41.8902,12.4922&dirflg=d');
     expect(appleMapsDirectionsUrl(COLISEE, 'transit')).toBe('https://maps.apple.com/?daddr=41.8902,12.4922&dirflg=r');
+    expect(appleMapsDirectionsUrl(' 12 rue de l’Été,  Lyon & co ', 'walking')).toBe('https://maps.apple.com/?daddr=12%20rue%20de%20l%E2%80%99%C3%89t%C3%A9%2C%20Lyon%20%26%20co&dirflg=w');
   });
 
   it('Google Maps : à pied, en voiture, en transports', () => {

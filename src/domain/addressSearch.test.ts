@@ -1,4 +1,4 @@
-import { askedAddress, bestAddress, knowsAddressesOf, namesTown } from './addressSearch';
+import { askedAddress, bestAddress, knowsAddressesOf, mapAddress, namesTown } from './addressSearch';
 
 /** Une réponse du service, réduite à ce que l'app en lit (relevée le 31/12/2026). */
 const street = (name: string, postcode: string, city: string, number = '', type = number ? 'housenumber' : 'street') => ({
@@ -116,6 +116,14 @@ describe('ce que l’on croit de sa réponse', () => {
     const far = { geometry: { coordinates: [4.8, 945.7] }, properties: { _type: 'address', type: 'street', label: 'Rue X 69001 Lyon', street: 'Rue X', city: 'Lyon' } };
     expect(bestAddress(answer(far), 'rue X, Lyon')).toBeNull();
   });
+});
+
+it('l’adresse pour l’appli de cartes : dans tous les pays, sans le code de la porte', () => {
+  expect(mapAddress('12 rue des Lilas, 3e étage, code 4512B, 67000 Strasbourg')).toBe('12 rue des Lilas, 67000 Strasbourg');
+  expect(mapAddress('Via Garibaldi 7, 00153 Roma')).toBe('Via Garibaldi 7, 00153 Roma');
+  expect(mapAddress('Chez Malik, Rua Augusta 24, Lisboa, tél. 06 12 34 56 78')).toBe('Rua Augusta 24, Lisboa');
+  expect(mapAddress('chez Léa')).toBe('');
+  expect(mapAddress(' - ')).toBe('');
 });
 
 it('reconnaît la ville écrite dans l’adresse', () => {
