@@ -6,7 +6,7 @@ import { useCurrentUser, useTripIdParam } from '@/data/hooks';
 import { RecoverySheet } from '@/features/account/RecoverySheet';
 import { useProfileAlerts } from '@/features/account/useProfileAlerts';
 import { t } from '@/i18n';
-import { AlertDot, Avatar, Icon, IconButton, OnBand, PressableScale, Sheet, useTheme } from '@/ui';
+import { AlertDot, Avatar, IconButton, OnBand, PressableScale, Sheet, useTheme } from '@/ui';
 
 import { AccountMenu } from './AccountMenu';
 
@@ -15,19 +15,17 @@ export interface CurrentUserChipProps {
   size?: number;
   /** Cercle autour de l'avatar, pour le détacher d'un fond coloré (accueil). */
   ringColor?: string;
-  /** Cache le globe (raccourci vers la Terre en 3D). */
-  hideNearby?: boolean;
   /** Posé sur une photo : le globe est blanc sur un rond sombre, comme les boutons voisins. */
   onPhoto?: boolean;
   testID?: string;
 }
 
 /**
- * Avatar de l'identité affichée, à droite d'un `ScreenHeader` : le toucher ouvre
+ * Le globe, puis l'avatar de l'identité affichée, à droite d'un `ScreenHeader` : le toucher ouvre
  * « Mon compte » (infos, code de secours, goûts, papiers, réglages).
  * Une pastille rouge signale un code de secours à noter ou un e-mail à ajouter.
  */
-export function CurrentUserChip({ size = 36, ringColor: ring, hideNearby = false, onPhoto = false, testID = 'current-user-chip' }: CurrentUserChipProps) {
+export function CurrentUserChip({ size = 36, ringColor: ring, onPhoto = false, testID = 'current-user-chip' }: CurrentUserChipProps) {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [recoveryOpen, setRecoveryOpen] = useState(false);
@@ -45,28 +43,17 @@ export function CurrentUserChip({ size = 36, ringColor: ring, hideNearby = false
   if (!current) return null;
 
   return (
-    <View style={[styles.row, onPhoto || onBand ? { gap: theme.spacing.xs } : null]}>
-      {/* Dans un voyage : le globe ouvre la Terre en 3D (« Où partir ? »). */}
-      {tripId && !hideNearby && (onPhoto || onBand) ? (
-        <IconButton
-          icon="earth"
-          onPress={() => router.push('/globe')}
-          accessibilityLabel={t('trip.nearby.open')}
-          tone={onBand ? 'primary' : 'inverse'}
-          filled={!onBand}
-          testID="nearby-globe"
-        />
-      ) : tripId && !hideNearby ? (
-        <PressableScale
-          onPress={() => router.push('/globe')}
-          haptic="light"
-          accessibilityRole="button"
-          accessibilityLabel={t('trip.nearby.open')}
-          testID="nearby-globe"
-          style={styles.button}>
-          <Icon name="earth" size={26} color={ringColor ?? colors.primary} />
-        </PressableScale>
-      ) : null}
+    <View style={[styles.row, { gap: theme.spacing.xs }]}>
+      {/* Partout où l'on voit son avatar : le globe ouvre directement la Terre en 3D (demande du propriétaire, 31/12). */}
+      <IconButton
+        icon="earth"
+        onPress={() => router.push('/globe')}
+        haptic="light"
+        accessibilityLabel={t('trip.nearby.open')}
+        tone={onPhoto && !onBand ? 'inverse' : 'primary'}
+        filled={!onBand}
+        testID="nearby-globe"
+      />
       <PressableScale
         onPress={() => setOpen(true)}
         haptic="light"

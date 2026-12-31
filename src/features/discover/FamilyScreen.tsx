@@ -16,22 +16,24 @@ import { CatalogStatus } from '@/features/stay/CatalogStatus';
 import { closedLabel } from '@/features/stay/stayDisplay';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
-import { Badge, Button, Chip, EmptyState, IconButton, Screen, ScreenHeader, Text, useTheme } from '@/ui';
+import { knownPlacePhoto } from '@/services/placePhotos';
+import { Badge, Button, EmptyState, IconButton, Screen, ScreenHeader, Text, useTheme } from '@/ui';
 import { familyColors } from '@/ui/familyColors';
 import type { PictureStickerId } from '@/domain/postcardPictures';
 
 import { ChipScroller } from './ChipScroller';
 import { DietSheet } from './DietSheet';
-import { dietLabel, kindLabel, placePath, reachLabel } from './discoverDisplay';
+import { dietLabel, kindLabel, placeIcon, placePath, reachLabel } from './discoverDisplay';
 import { starsLegend } from './EscaleStars';
 import { EventsList } from './EventsList';
 import { familyLabel } from './explore';
 import { FiltersSheet } from './FiltersSheet';
+import { KindPill } from './KindPill';
 import { MapSearchButton } from './MapSearchButton';
 import { OsmCard } from './OsmCard';
 import { useDiets } from './phoneMemory';
 import { PicturePage } from './PicturePage';
-import { PlaceCard } from './PlaceCard';
+import { PlaceTiles, type PlaceTileItem } from './PlaceTiles';
 import { SkiResortCard } from './SkiResortCard';
 import { useSlotTarget } from './slotTarget';
 import { SlotTargetBanner } from './SlotTargetBanner';
@@ -98,11 +100,18 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
   const title = family === 'all' && anchor && anchor.key !== 'city' ? t('discover.explore.nearby') : familyLabel(family);
   // D'où partent les distances, et jusqu'où l'on regarde : la même chose que dans les filtres.
   const subtitle = reachLabel({ anchor, from, placeName, wide, reachKm, usualKm });
+  const iconOf = (label: string) => placeIcon(all.find((entry) => labelOf(entry.place) === label)!.place);
   const legend = starsLegend(list.slice(0, limit).map((entry) => entry.place));
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
-  const card = (entry: RankedPlace, eyebrow?: string, testID?: string) => (
-    <PlaceCard key={testID ?? entry.place.id} ranked={entry} usersById={usersById} meId={me.id} gangSize={gangSize} eyebrow={eyebrow} from={from} closed={closedLabel(entry.place, day)} access={needsAccess} onPress={() => open(entry.place.id)} testID={testID ?? `discover-place-${entry.place.id}`} />
-  );
+  const colors = familyColors[family];
+  // La première tuile n'a pas la couleur du haut de page.
+  const start = family === 'all' || family === 'relax' ? 1 : 0;
+  const tile = (entry: RankedPlace, eyebrow?: string, testID = `discover-place-${entry.place.id}`): PlaceTileItem => ({
+    key: testID, ranked: entry, usersById, meId: me.id, gangSize, eyebrow, from, closed: closedLabel(entry.place, day), access: needsAccess, onPress: () => open(entry.place.id), testID,
+  });
+  const page = list.slice(0, limit);
+  // En grand : le premier, s'il a une vraie photo.
+  const hero = !!page[0] && !!knownPlacePhoto(page[0].place);
 
   const places = (
     <>
@@ -122,9 +131,10 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
       ) : null}
       {kinds.length > 0 || (family === 'eat' && all.length > 0) ? (
         <ChipScroller accessibilityLabel={t('discover.explore.kinds')} testID="family-kinds">
-          <Chip label={t('discover.families.any')} selected={!activeKind} onPress={() => setKind(null)} testID="family-kind-any" />
+          <KindPill label={t('discover.families.any')} icon="apps" colors={colors} selected={!activeKind} onPress={() => setKind(null)} testID="family-kind-any" />
           {family === 'eat' ? (
-            <Chip
+            <KindPill
+              colors={colors}
               label={wanted.length > 0 ? wanted.map(dietLabel).join(', ') : t('discover.diets.chip')}
               icon="leaf-outline"
               selected={wanted.length > 0}
@@ -134,9 +144,11 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
             />
           ) : null}
           {kinds.map(({ label }, index) => (
-            <Chip
+            <KindPill
               key={label}
               label={label}
+              icon={iconOf(label)}
+              colors={colors}
               selected={activeKind === label}
               onPress={() => {
                 setKind(label === activeKind ? null : label);
@@ -157,13 +169,13 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
           <Text variant="title2" accessibilityRole="header">
             {t('discover.screen.balancedTitle')}
           </Text>
-          {picks.map((pick) => card(pick.ranked, t('discover.screen.balancedFor', { name: nameOf(pick.userId) }), `pick-${pick.ranked.place.id}`))}
+          <PlaceTiles start={start} items={picks.map((pick) => tile(pick.ranked, t('discover.screen.balancedFor', { name: nameOf(pick.userId) }), `pick-${pick.ranked.place.id}`))} />
         </View>
       ) : null}
       {featured ? (
         <View style={{ gap: spacing.sm }} testID="discover-featured">
           <PartnerMention kind="featured" name={featured.partnership.partnerName} />
-          {card(featured.ranked, t('partners.mention.featured'), 'discover-featured-place')}
+          <PlaceTiles items={[tile(featured.ranked, t('partners.mention.featured'), 'discover-featured-place')]} />
         </View>
       ) : null}
       {list.length === 0 && wanted.length > 0 && all.length > 0 ? (
@@ -190,7 +202,7 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
           testID="discover-empty"
         />
       ) : (
-        list.slice(0, limit).map((entry) => card(entry))
+        <PlaceTiles hero={hero} start={start} items={page.map((entry) => tile(entry))} />
       )}
       {list.length > limit ? <Button title={tn('discover.screen.moreCount', list.length - limit)} variant="ghost" icon="chevron-down" onPress={() => setLimit(limit + PAGE)} testID="discover-more" /> : null}
       {resort && anchor?.key === 'city' && list.length <= limit && reachKm < FARTHER_KM ? (
@@ -230,7 +242,7 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
       scroll
       header={
         <ScreenHeader
-          colors={familyColors[family]}
+          colors={colors}
           sticker={STICKERS[family]}
           title={title}
           subtitle={subtitle}

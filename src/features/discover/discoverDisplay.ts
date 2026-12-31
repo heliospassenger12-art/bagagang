@@ -275,18 +275,21 @@ export function cuisineNames(cuisines: readonly Cuisine[], most: number): string
 
 export const dietLabel = (diet: Diet): string => t(`discover.diets.names.${diet}`);
 
-/** Sous le nom d'un lieu : son genre, son enseigne, où il est, sa cuisine ou le temps qu'on y passe, son prix. */
-export function placeLine(entry: Pick<RankedPlace, 'place' | 'distanceMeters'>, from?: AwayFrom): string[] {
+/** Sous le nom d'un lieu : son genre, son enseigne, où il est, sa cuisine ou le temps qu'on y passe, son prix.
+ * `brief` (petite tuile) : pas de durée, et la cuisine à la place du mot « Restaurant ». */
+export function placeLine(entry: Pick<RankedPlace, 'place' | 'distanceMeters'>, from?: AwayFrom, { brief = false }: { brief?: boolean } = {}): string[] {
   const { place } = entry;
   // Enseigne (« Basic-Fit ») : seulement si le nom ne la dit pas déjà.
   const brand = place.brand && !normalizeSearch(place.name).includes(normalizeSearch(place.brand)) ? place.brand : null;
   // Le temps d'un achat (« 10 min » à la boulangerie) ne sert à personne.
-  const staying = isEatingPlace(place) || (place.durationMin ?? 0) < 20 ? '' : durationLabel(place.durationMin);
+  const staying = brief || isEatingPlace(place) || (place.durationMin ?? 0) < 20 ? '' : durationLabel(place.durationMin);
+  const food = place.label ? t(`discover.labelsShort.${place.label}`) : cuisineNames((place.cuisines ?? []).filter((one) => !SAID_BY_KIND[place.kind]?.includes(one)), 2);
+  const foodFirst = brief && place.kind === 'restaurant' && !!food;
   return [
-    kindLabel(place.kind, place.topKind, place.name),
+    foodFirst ? food : kindLabel(place.kind, place.topKind, place.name),
     brand,
     awayOf(entry, from),
-    place.label ? t(`discover.labelsShort.${place.label}`) : cuisineNames((place.cuisines ?? []).filter((one) => !SAID_BY_KIND[place.kind]?.includes(one)), 2),
+    foodFirst ? null : food,
     staying ? t('discover.place.staying', { duration: staying }) : null,
     place.price !== null ? priceLabel(place.price) : null,
   ].filter((part): part is string => !!part);

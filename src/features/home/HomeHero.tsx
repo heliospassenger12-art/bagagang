@@ -3,7 +3,7 @@ import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { User } from '@/domain/types';
 import { CurrentUserChip } from '@/features/trip/CurrentUserChip';
 import { t } from '@/i18n';
-import { BrandTitle, Icon, KineticTitle, PressableScale, Rays, Text, useSafeInsets, useTheme, Wordmark } from '@/ui';
+import { BrandTitle, Icon, KineticTitle, OnBand, PressableScale, Rays, Text, useSafeInsets, useTheme, Wordmark } from '@/ui';
 import { brand } from '@/ui/brand';
 
 import { HomeFlight } from './HomeFlight';
@@ -63,7 +63,9 @@ export function HomeHero({ name, gang, compact = false, onNewTrip, onBack }: Hom
           </PressableScale>
           <Wordmark size={27} onDark />
         </View>
-        <CurrentUserChip ringColor={brand.colors.sable} />
+        <OnBand.Provider value>
+          <CurrentUserChip ringColor={brand.colors.sable} />
+        </OnBand.Provider>
       </View>
       <View style={{ marginVertical: gap, gap: 2 }}>
         <Text variant="headline" numberOfLines={1} style={{ color: brand.colors.sable, maxWidth: width - spacing.xl - room.width * 0.82 }}>

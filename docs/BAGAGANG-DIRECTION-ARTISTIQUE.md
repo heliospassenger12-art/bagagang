@@ -152,6 +152,7 @@ Toutes les pages ont été photographiées puis reprises avec les mêmes pièces
 | `IconTile` | Icône pleine sur un carré arrondi de couleur franche ; la couleur vient de l'icône (`iconColors`), la même partout |
 | `ChoiceTiles` | Choisir une sorte (événement, voyage, dépense, billet) : grosses touches, celle choisie se remplit |
 | `FramedTile` | Une image encadrée d'une couleur, son nom dessous : cartes postales, « Les tops » |
+| `PlaceTiles`, `PlaceTile`, `KindPill` (Explorer) | Les lieux d'une page d'Explorer en `FramedTile` ; les genres en pastilles à icône de couleur |
 | `SurpriseTile` | « Surprends-moi », la grande bande violette au-dessus des tuiles |
 | `EmptyState` | Page vide : un autocollant, un titre rond, un seul bouton au milieu |
 

@@ -62,7 +62,8 @@ paths:
 - « Mon compte » : toucher son avatar en haut à droite (`CurrentUserChip` → `AccountMenu`, `src/features/trip/`) ouvre
   tout ce qu'on a donné à l'app : « Mon profil » (`/profile`), « Mes goûts » (ceux du voyage affiché, sinon `/tastes`,
   goûts de la fiche), « Mes papiers » (`/papers`, `PapersScreen` ; sans pays, les autorisations déjà rangées s'affichent
-  aussi), Réglages. Le menu ne lit que les données de l'identité affichée.
+  aussi), Réglages. Le menu ne lit que les données de l'identité affichée. Le GLOBE est toujours juste à côté de l'avatar (demande du 31/12, « accessible en tout
+  temps à côté du profil ») : il ouvre directement la Terre en 3D ; ne pas le cacher selon la page.
 
 - **« À ne pas manquer »** (`MustSeeStrip`, page du voyage, avant et pendant le séjour) : 5 lieux en grandes photos à
   faire défiler, les mieux classés pour le groupe parmi ceux qui ont une photo (même classement qu'Activités). Placé juste après « Quoi de neuf », avant le menu.

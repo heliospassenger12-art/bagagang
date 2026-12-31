@@ -13,7 +13,7 @@ import { Card, Icon, ListRow, Text, useTheme, useToast } from '@/ui';
 import { placePath } from './discoverDisplay';
 import { familyPath } from './explore';
 import { MapSearchButton } from './MapSearchButton';
-import { PlaceCard } from './PlaceCard';
+import { PlaceTiles, type PlaceTileItem } from './PlaceTiles';
 import type { Explorer } from './useExplorer';
 import { searchLine } from './usePlaceSearch';
 
@@ -42,20 +42,17 @@ export function SearchResults({ ctx, explorer, query, answer }: { ctx: TripConte
   const call = async () => {
     if ((await callEmergency('112')) === 'unavailable') toast.show(t('arrival.emergencyFailed', { number: '112' }), { tone: 'danger' });
   };
-  const card = (entry: RankedPlace) => (
-    <PlaceCard
-      key={entry.place.id}
-      ranked={entry}
-      usersById={usersById}
-      meId={me.id}
-      gangSize={gangSize}
-      compact
-      access={needsAccess}
-      from={from}
-      onPress={() => router.push(placePath(tripId, entry.place.id, 'city'))}
-      testID={`discover-place-${entry.place.id}`}
-    />
-  );
+  const tile = (entry: RankedPlace): PlaceTileItem => ({
+    key: entry.place.id,
+    ranked: entry,
+    usersById,
+    meId: me.id,
+    gangSize,
+    access: needsAccess,
+    from,
+    onPress: () => router.push(placePath(tripId, entry.place.id, 'city')),
+    testID: `discover-place-${entry.place.id}`,
+  });
 
   return (
     <>
@@ -89,13 +86,13 @@ export function SearchResults({ ctx, explorer, query, answer }: { ctx: TripConte
           {line}
         </Text>
       ) : null}
-      {found.slice(0, MOST_FOUND).map(card)}
+      <PlaceTiles items={found.slice(0, MOST_FOUND).map(tile)} />
       {near.length > 0 ? (
         <View style={{ gap: spacing.md, paddingTop: found.length > 0 ? spacing.md : 0 }} testID="search-near">
           <Text variant="title2" accessibilityRole="header">
             {t('discover.search.near')}
           </Text>
-          {near.slice(0, MOST_NEAR).map(card)}
+          <PlaceTiles items={near.slice(0, MOST_NEAR).map(tile)} />
         </View>
       ) : null}
     </>

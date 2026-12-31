@@ -32,7 +32,7 @@ import {
 
 import { discoverPath, interestsPath, placePath, THEME_ICONS, themeLabel } from './discoverDisplay';
 import { GroupBudgetCard } from './GroupBudgetCard';
-import { PlaceCard } from './PlaceCard';
+import { PlaceTiles } from './PlaceTiles';
 import { useDiscoverData } from './useDiscoverData';
 
 /**
@@ -158,18 +158,18 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
             <Text variant="footnote" tone="secondary">
               {t('discover.group.balancedHint')}
             </Text>
-            {picks.map((pick) => (
-              <PlaceCard
-                key={pick.ranked.place.id}
-                ranked={pick.ranked}
-                usersById={usersById}
-                meId={me.id}
-                gangSize={gangSize}
-                eyebrow={t('discover.screen.balancedFor', { name: nameOf(pick.userId) })}
-                access={needsAccess}
-                onPress={() => router.push(placePath(tripId, pick.ranked.place.id))}
-              />
-            ))}
+            <PlaceTiles
+              items={picks.map((pick) => ({
+                key: pick.ranked.place.id,
+                ranked: pick.ranked,
+                usersById,
+                meId: me.id,
+                gangSize,
+                eyebrow: t('discover.screen.balancedFor', { name: nameOf(pick.userId) }),
+                access: needsAccess,
+                onPress: () => router.push(placePath(tripId, pick.ranked.place.id)),
+              }))}
+            />
           </View>
         ) : null}
 

@@ -40,7 +40,7 @@ paths:
   repli `DiscoverSchema`), road trip (`RouteScreen`, repli `GlobeView`). Numéros regroupés : « 2–5 », jamais un total qui
   ressemblerait à une étape (`groupText`). Essais : pas de WebGL dans Jest ; parcours Playwright avec le vrai site exporté.
 
-- **« Le globe »** (`src/features/globe/`, `src/domain/globe.ts`, `/globe`, entrée sur l'accueil) : ouvre DIRECTEMENT la Terre en 3D, plein
+- **« Le globe »** (`src/features/globe/`, `src/domain/globe.ts`, `/globe`, entrées : l'accueil et, partout, à côté de l'avatar, `CurrentUserChip`) : ouvre DIRECTEMENT la Terre en 3D, plein
   écran (`GlobeEarth`) ; repli : l'ancien globe dessiné (`GlobeView`, SVG). « On va où ? » (`GlobeSearch`) cherche d'abord dans l'app, puis le monde entier
   (`services/worldPlaces.ts`, Open-Meteo : seul le mot tapé part) ; le vol monte, traverse les nuages et pose le nom en lettres géantes.
   Villes et idées de loin, lieux par famille de près (`FAMILY_OF_KIND`, `GLOBE_FILTERS`). Dire que les hauteurs sont mesurées en France, estimées

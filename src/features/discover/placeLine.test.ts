@@ -111,3 +111,10 @@ describe('ce qui fait proposer un lieu', () => {
     expect(why({ wishedBy: ['moi'] })).toBe('Votre envie');
   });
 });
+
+it('sur une petite tuile : la cuisine à la place du mot « Restaurant », et pas de durée', () => {
+  const brief = (extra: Partial<Place>) => placeLine({ place: place(extra), distanceMeters: 560 }, 'center', { brief: true }).map(plain);
+  expect(brief({ kind: 'restaurant', cuisines: ['italian'] })).toEqual([expect.stringMatching(/itali/i), '560 m du centre']);
+  expect(brief({ kind: 'restaurant' })).toEqual([expect.stringMatching(/restaurant/i), '560 m du centre']);
+  expect(brief({ kind: 'museum', durationMin: 120 })).toHaveLength(2);
+});

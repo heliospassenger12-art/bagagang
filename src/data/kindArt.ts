@@ -28,6 +28,13 @@ export const KIND_ART: Readonly<Partial<Record<string, readonly KindDrawing[]>>>
     { full: require('@/assets/images/activites/restaurant.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/restaurant-mini.webp') as ImageSourcePropType },
     { full: require('@/assets/images/activites/restaurant-2.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/restaurant-2-mini.webp') as ImageSourcePropType },
     { full: require('@/assets/images/activites/restaurant-3.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/restaurant-3-mini.webp') as ImageSourcePropType },
+    { full: require('@/assets/images/activites/restaurant-4.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/restaurant-4-mini.webp') as ImageSourcePropType },
+    { full: require('@/assets/images/activites/restaurant-5.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/restaurant-5-mini.webp') as ImageSourcePropType },
+    { full: require('@/assets/images/activites/restaurant-6.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/restaurant-6-mini.webp') as ImageSourcePropType },
+    { full: require('@/assets/images/activites/restaurant-7.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/restaurant-7-mini.webp') as ImageSourcePropType },
+    { full: require('@/assets/images/activites/restaurant-8.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/restaurant-8-mini.webp') as ImageSourcePropType },
+    { full: require('@/assets/images/activites/restaurant-9.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/restaurant-9-mini.webp') as ImageSourcePropType },
+    { full: require('@/assets/images/activites/restaurant-10.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/restaurant-10-mini.webp') as ImageSourcePropType },
   ],
   monument: [
     { full: require('@/assets/images/activites/monument.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/monument-mini.webp') as ImageSourcePropType },
@@ -119,6 +126,8 @@ export const KIND_ART: Readonly<Partial<Record<string, readonly KindDrawing[]>>>
   spa: [
     { full: require('@/assets/images/activites/spa.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/spa-mini.webp') as ImageSourcePropType },
     { full: require('@/assets/images/activites/spa-2.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/spa-2-mini.webp') as ImageSourcePropType },
+    { full: require('@/assets/images/activites/spa-3.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/spa-3-mini.webp') as ImageSourcePropType },
+    { full: require('@/assets/images/activites/spa-4.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/spa-4-mini.webp') as ImageSourcePropType },
   ],
   themedShop: [
     { full: require('@/assets/images/activites/themedShop.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/themedShop-mini.webp') as ImageSourcePropType },
