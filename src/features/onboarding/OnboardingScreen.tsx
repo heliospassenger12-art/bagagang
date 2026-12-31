@@ -6,6 +6,7 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { useSession } from '@/data/session';
 import { useSyncState } from '@/data/syncState';
+import { inviteDetails } from '@/domain/inviteCard';
 import { knownCurrency } from '@/domain/profile';
 import { errorMessage } from '@/features/common/errorMessage';
 import { useResumeTrips } from '@/features/home/useResumeTrips';
@@ -33,7 +34,10 @@ export function OnboardingScreen() {
   const insets = useSafeInsets();
   const toast = useToast();
   const onboardingDone = useSession((state) => state.onboardingDone);
-  const invited = useSyncState((state) => state.pendingInviteCode !== null);
+  const inviteCode = useSyncState((state) => state.pendingInviteCode);
+  const invited = inviteCode !== null;
+  // Ce qu'annonce le lien d'un ami : qui invite et quel voyage, dès le premier écran.
+  const card = useSyncState((state) => state.pendingInviteCard);
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [choosing, setChoosing] = useState(false);
@@ -59,8 +63,8 @@ export function OnboardingScreen() {
   // Accueil déjà fait (utilisateur existant, adresse rouverte) : on n'y repasse pas. Arrivé par un lien
   // d'invitation : pas de choix à faire, le voyage de l'ami s'ouvre. Voyages repris de Safari : les autres reviennent avec le compte.
   useEffect(() => {
-    if (onboardingDone && !busy && !resume.busy && !choosing) leave(...(toAccount ? (['/account'] as const) : invited ? (['/join'] as const) : []));
-  }, [onboardingDone, busy, resume.busy, choosing, invited, toAccount]);
+    if (onboardingDone && !busy && !resume.busy && !choosing) leave(...(toAccount ? ['/account' as const] : inviteCode ? [{ pathname: '/join' as const, params: { code: inviteCode } }] : []));
+  }, [onboardingDone, busy, resume.busy, choosing, inviteCode, toAccount]);
 
   /** `member` : la personne a déjà un compte (nouveau téléphone, retour après déconnexion), on va droit à la connexion. */
   const submit = async (given: string | null, member = false) => {
@@ -139,9 +143,16 @@ export function OnboardingScreen() {
         <Animated.View
           entering={FadeInDown.duration(420)}
           style={[styles.panel, { padding: spacing.xl, paddingBottom: Math.max(insets.bottom, spacing.xl), gap: spacing.lg }]}>
-          <KineticTitle key={String(waiting)} size={28} color={brand.colors.sable} align="center" delay={260}>
-            {t(waiting ? 'onboarding.waiting' : 'onboarding.title')}
-          </KineticTitle>
+          <View style={{ gap: spacing.xs }}>
+            <KineticTitle key={String(waiting)} size={28} color={brand.colors.sable} align="center" delay={260}>
+              {waiting ? t('onboarding.waiting') : card?.from ? t('onboarding.invitedBy', { name: card.from }) : t('onboarding.title')}
+            </KineticTitle>
+            {card && !waiting ? (
+              <Text weight="semibold" style={styles.invited} testID="onboarding-invited">
+                {[card.trip, inviteDetails(card)].join(' · ')}
+              </Text>
+            ) : null}
+          </View>
           {waiting ? (
             <View style={{ gap: spacing.xs }}>
               {resumeButton}
@@ -210,4 +221,5 @@ const styles = StyleSheet.create({
   image: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   panel: { backgroundColor: brand.colors.lagon, borderTopLeftRadius: 36, borderTopRightRadius: 36 },
   link: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  invited: { color: brand.colors.sable, textAlign: 'center' },
 });

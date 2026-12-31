@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { countdownLabel, tripStatus } from '@/domain/dates';
 import { formatTripDates } from '@/domain/oneWay';
-import { routeLabel } from '@/domain/roadTrip';
+import { placeBeside, routeLabel } from '@/domain/roadTrip';
 import type { Trip, User } from '@/domain/types';
 import { TripCoverImage } from '@/features/trip/TripCoverImage';
 import { t, tn } from '@/i18n';
@@ -39,8 +39,7 @@ export function TripCard({ trip, colors: band, members, onPress, accessibilityAc
   const countdown = countdownLabel(trip);
   const place = routeLabel(trip.destination);
   // Les dates d'abord : s'il faut couper, c'est la destination. « Week-end à Rome » la dit déjà : pas deux fois.
-  const city = place.split(',')[0] ?? '';
-  const details = [dates, city && !trip.name.includes(city) ? place : null].filter(Boolean).join(' · ');
+  const details = [dates, placeBeside(trip.name, trip.destination)].filter(Boolean).join(' · ');
 
   return (
     <PressableScale

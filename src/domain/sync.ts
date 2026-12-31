@@ -449,7 +449,16 @@ export function parseInviteLink(input: string): { code: string; key: string | nu
   return { code, key: /[#?&]k=([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/.exec(input)?.[1] ?? null };
 }
 
+/**
+ * La fin d'un lien d'invitation : l'annonce du voyage (`inviteCard.ts`), puis sa clé. La clé en dernier : son dernier caractère est toujours une
+ * lettre ou un chiffre, qu'aucune messagerie ne laisse tomber.
+ */
+export function inviteTail(key: string | null | undefined, card: string | null | undefined): string {
+  return [card && `i=${card}`, key && `k=${key}`].filter(Boolean).join('&');
+}
+
 /** Lien d'invitation qui ouvre l'app (schéma `bagagang`). */
-export function inviteAppLink(code: string, key?: string | null): string {
-  return `bagagang://rejoindre/${code}${key ? `?k=${key}` : ''}`;
+export function inviteAppLink(code: string, key?: string | null, card?: string | null): string {
+  const tail = inviteTail(key, card);
+  return `bagagang://rejoindre/${code}${tail ? `?${tail}` : ''}`;
 }

@@ -5,16 +5,19 @@
  */
 import { Platform } from 'react-native';
 
+import { readInviteCard, type InviteCard } from '@/domain/inviteCard';
 import { parseInviteLink } from '@/domain/sync';
 
-export type InviteLinkParts = { code: string; key: string | null };
+/** `card` : qui invite et pour quel voyage, écrit à côté de la clé. */
+export type InviteLinkParts = { code: string; key: string | null; card: InviteCard | null };
 
 function captureAtLoad(): InviteLinkParts | null {
   if (Platform.OS !== 'web' || typeof window === 'undefined' || !window.location?.hash) return null;
-  const found = parseInviteLink(window.location.pathname + window.location.hash);
+  const link = window.location.pathname + window.location.hash;
+  const found = parseInviteLink(link);
   if (!found?.key) return null;
   window.history?.replaceState?.(window.history.state, '', window.location.pathname + window.location.search);
-  return found;
+  return { ...found, card: readInviteCard(link) };
 }
 
 let captured: InviteLinkParts | null = captureAtLoad();
@@ -22,6 +25,11 @@ let captured: InviteLinkParts | null = captureAtLoad();
 /** Clé du lien ouvert, pour CE code. */
 export function capturedInviteKey(code: string): string | null {
   return captured?.code === code ? captured.key : null;
+}
+
+/** Ce qu'annonçait le lien ouvert, pour CE code. */
+export function capturedInviteCard(code: string): InviteCard | null {
+  return captured?.code === code ? captured.card : null;
 }
 
 /** Oublie la clé (voyage rejoint). */

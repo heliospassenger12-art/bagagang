@@ -98,7 +98,7 @@ export function EditTripScreen() {
 
   // Voyage rejoint : on ne le supprime pas, on le quitte.
   const leave = async () => {
-    if (leaving || !(await confirmTripLeave(trip))) return;
+    if (leaving || !(await confirmTripLeave(trip, me.id))) return;
     setLeaving(true);
     try {
       await leaveTrip(trip.id, me.id);

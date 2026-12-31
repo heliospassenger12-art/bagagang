@@ -105,4 +105,5 @@ paths:
 
 - **Quitter un voyage** (`leaveTrip`, `onlineTrips.ts`) : voyage rejoint et en ligne seulement ; « − » de l'accueil ou bas de
   « Modifier le voyage ». Refusé si l'on est cité dans une dépense du groupe ; sans réseau, rien ne change. Le créateur supprime.
+  La question compte ce qui sera PERDU (`tripLeaveMessage` : éléments privés, photos et vidéos jamais parties de l'appareil) et conseille de l'enregistrer.
   « Modifier le voyage » : « Inviter le gang » (`onInvite`) ; ajouter un voyageur simulé seulement s'il y en a déjà un (voyage d'exemple).

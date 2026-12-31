@@ -32,7 +32,8 @@ participants ont la clé. L'hébergeur (Supabase) et la titulaire du projet ne v
 
 1. **Une clé par voyage** (256 bits), tirée au hasard sur le téléphone qui met le voyage en ligne.
 2. **Le lien d'invitation** la transporte après le `#` : un navigateur n'envoie jamais cette partie au
-   serveur. L'app l'efface aussitôt de la barre d'adresse (`inviteKey.ts`).
+   serveur. L'app l'efface aussitôt de la barre d'adresse (`inviteKey.ts`). À côté d'elle, une annonce en clair (qui invite, quel
+   voyage, quand : `inviteCard.ts`) : elle suit le même chemin, et n'est qu'un texte affiché, jamais une preuve.
 3. **Chaque ligne** est chiffrée (XChaCha20-Poly1305, colonne `sealed`, texte `bg2:…`) et liée à sa table,
    à son identifiant et à son voyage : le serveur ne peut ni la modifier, ni l'échanger avec une autre.
    L'auteur d'un message, la devise et les fichiers restent lisibles par la base, mais une copie scellée

@@ -17,6 +17,7 @@ export function LoginCodeRow() {
 }
 
 function Waiting({ pending }: { pending: { email: string; at: string } }) {
+  const invite = useSyncState((state) => state.pendingInviteCode);
   const [left] = useState(() => loginCodeTimeLeft(pending, Date.now()));
   const [over, setOver] = useState(left === 0);
   useEffect(() => {
@@ -31,7 +32,8 @@ function Waiting({ pending }: { pending: { email: string; at: string } }) {
         title={t('account.codeWaiting')}
         subtitle={t('account.codeWaitingHint')}
         left={<Icon name="mail-unread-outline" tone="primary" />}
-        onPress={() => router.push('/account')}
+        // Invité par un ami : la page qui dit qui invite demande le code, elle aussi.
+        onPress={() => router.push(invite ? { pathname: '/join', params: { code: invite } } : '/account')}
         chevron
         testID="open-login-code"
       />

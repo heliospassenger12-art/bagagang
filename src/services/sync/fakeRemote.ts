@@ -302,6 +302,8 @@ export function createFakeServer(): FakeServer {
   function inviteMiss(me: string): void {
     server.inviteMisses[me] = (server.inviteMisses[me] ?? 0) + 1;
   }
+  /** Sept jours, comme la vraie base ; hier si le test l'a déclaré trop vieux. */
+  const inviteUntil = (invite: { expired?: boolean }) => new Date(Date.now() + (invite.expired ? -1 : 7) * 86_400_000).toISOString();
   const validInvite = (code: string) => server.invites.find((item) => item.code === code && !item.expired);
   let inviteSeed = 0;
 
@@ -535,8 +537,10 @@ export function createFakeServer(): FakeServer {
           (one) => one.user_id !== me || (tripId !== null && one.trip_id !== tripId) || (viewers !== null && !viewers.includes(one.viewer_id)),
         );
       },
-      async inviteExpiry() {
-        return null;
+      async inviteExpiry(code) {
+        guard();
+        const invite = server.invites.find((item) => item.code === code && isMember(item.trip_id, me));
+        return invite ? inviteUntil(invite) : null;
       },
       async saveCard(tripId, userId, sealed) {
         guard();
@@ -558,7 +562,7 @@ export function createFakeServer(): FakeServer {
         if (name === 'trip_invites') {
           return server.invites
             .filter((invite) => isMember(invite.trip_id, me) && values.includes(String(invite[column as 'trip_id'])))
-            .map((invite) => ({ ...invite }) as RemoteRow);
+            .map(({ expired, ...invite }) => ({ ...invite, expires_at: inviteUntil({ expired }) }));
         }
         return [...tableOf(name).values()].filter(
           (row) => canSee(name, row, me) && values.includes(String(row[column])),

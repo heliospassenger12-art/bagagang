@@ -143,7 +143,9 @@ export function useBackgroundTasks(): void {
   useEffect(() => {
     if (!hydrated || !deviceUserId) return;
     void completeLinkSignIn(confirmUnexpectedLink).then((result) => {
-      if (result === 'linked') router.push('/account');
+      // Un ami attend : on va droit à son voyage.
+      const { pendingInviteCode: code } = syncState.get();
+      if (result === 'linked') router.push(code ? { pathname: '/join', params: { code } } : '/account');
       else if (result !== 'none' && result !== 'waiting') router.push({ pathname: '/account', params: { link: result } });
     });
   }, [hydrated, deviceUserId]);

@@ -49,6 +49,14 @@ it('code demandé : la ligne ramène au code, puis disparaît quand il ne marche
   expect(rows()).toHaveLength(0);
 });
 
+it('invité par un ami : la ligne ramène à son invitation', async () => {
+  askedMinutesAgo(2);
+  syncState.set({ pendingInviteCode: 'ABCD2345' });
+  await show();
+  (rows()[0]!.props as { onPress: () => void }).onPress();
+  expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/join', params: { code: 'ABCD2345' } });
+});
+
 it('code trop vieux, ou déjà connecté : rien', async () => {
   askedMinutesAgo(11);
   await show();

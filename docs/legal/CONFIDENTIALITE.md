@@ -26,7 +26,9 @@ Restent lisibles par le serveur, car il en a besoin pour fonctionner : votre pr�
 e-mail du compte, qui participe à quel voyage et qui a le droit de voir quoi, les réactions et les « lu », les heures
 d'envoi, la devise et le type de déplacement du voyage, la taille des fichiers.
 
-- **Le lien d'invitation contient la clé** : envoyez-le seulement à ceux qui partent. Il dure 7 jours et s'annule.
+- **Le lien d'invitation contient la clé**, votre prénom, le nom du voyage, son lieu et ses dates (pour que vos amis sachent
+  qui les invite) : envoyez-le seulement à ceux qui partent. Notre serveur ne reçoit pas cette partie du lien. Il dure 7 jours
+  et s'annule.
 - **Le code de secours** rouvre vos voyages sur un nouveau téléphone. Nous ne le connaissons pas et ne pouvons pas le
   retrouver.
 - Quand quelqu'un quitte un voyage, il n'y a plus accès. La clé change ensuite, à la prochaine ouverture de BagaGang

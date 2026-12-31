@@ -1,12 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
+import { useSyncState } from '@/data/syncState';
 import { deviceTimeZone, formatDayLong, zonedDayOf } from '@/domain/dates';
 import { formatInviteCode } from '@/domain/sync';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { cancelInvite, copyInviteCode, createInvite, inviteExpiry, inviteLink, inviteNeedsLink, shareInviteMessage } from '@/services/onlineTrips';
+import { cancelInvite, copyInviteCode, createInvite, inviteLink, inviteNeedsLink, refreshInvite, shareInviteMessage } from '@/services/onlineTrips';
 import { Button, Card, confirm, Icon, Text, useTheme, useToast } from '@/ui';
 
 import { useNameGate } from './useNameGate';
@@ -16,7 +17,8 @@ export interface InvitePanelProps {
 }
 
 /**
- * Le code et le lien d'invitation d'un voyage : « Créer le lien », puis « Partager » ou « Copier ».
+ * Le code et le lien d'invitation d'un voyage : « Créer le lien », puis « Partager » ou « Copier ». Le lien en cours est retrouvé à chaque
+ * ouverture (`syncState.invites`, relu sur le serveur) ; annulé ou trop vieux, c'est à la personne d'en créer un autre.
  * Utilisé par l'écran « Inviter ».
  * Suppose un compte connecté au nom de `ctx.me` et un voyage sans voyageur simulé.
  */
@@ -24,17 +26,20 @@ export function InvitePanel({ ctx }: InvitePanelProps) {
   const { trip, me, tripId } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
-  const [code, setCode] = useState<string | null>(null);
-  const [until, setUntil] = useState<string | null>(null);
+  const kept = useSyncState((state) => (state.strandedTripIds.includes(tripId) ? undefined : state.invites[tripId]));
+  const [openedAt] = useState(() => Date.now());
+  const { code = null, until = null } = kept && !(kept.until && Date.parse(kept.until) <= openedAt) ? kept : {};
   const [busy, setBusy] = useState(false);
   const { withName, sheet } = useNameGate(me);
+  useEffect(() => {
+    void refreshInvite(tripId);
+  }, [tripId]);
+
   const make = async () => {
     if (busy) return;
     setBusy(true);
     try {
-      const made = await createInvite(tripId, me.id);
-      setUntil(await inviteExpiry(made));
-      setCode(made);
+      await createInvite(tripId, me.id);
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     } finally {
@@ -71,7 +76,6 @@ export function InvitePanel({ ctx }: InvitePanelProps) {
     setBusy(true);
     try {
       await cancelInvite(tripId, me.id);
-      setCode(null);
       toast.show(t('account.invite.cancelled'), { tone: 'success' });
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });

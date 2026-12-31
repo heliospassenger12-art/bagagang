@@ -1,6 +1,8 @@
 /** Textes de la première ouverture : le prénom, les trois façons de commencer, le tutoriel. */
 export const onboarding = {
   title: 'Comment\nvous appelez-vous ?',
+  /** Arrivé par le lien d'un ami : qui invite, avant toute question. */
+  invitedBy: '{name}\nvous invite !',
   imageLabel: 'Des amis préparent un voyage ensemble',
   namePlaceholder: 'Votre prénom',
   submit: 'Continuer',

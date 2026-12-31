@@ -1,4 +1,4 @@
-// Lien d'invitation « …/rejoindre/CODE » : garde le code et, pour un voyage chiffré, la clé (accueil et
+// Lien d'invitation « …/rejoindre/CODE » : garde le code, l'annonce du voyage et, s'il est chiffré, sa clé (accueil et
 // connexion peuvent passer avant), puis ouvre « Rejoindre un voyage ».
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
@@ -6,8 +6,12 @@ import { useEffect } from 'react';
 import { rememberInvite } from '@/features/account/rememberInvite';
 
 export default function InviteLink() {
-  const { code, k } = useLocalSearchParams<{ code?: string; k?: string }>();
-  const input = typeof code === 'string' ? `rejoindre/${code}${typeof k === 'string' ? `?k=${k}` : ''}` : '';
-  useEffect(() => rememberInvite(input), [input]);
+  const { code, k, i } = useLocalSearchParams<{ code?: string; k?: string; i?: string }>();
+  // Sur le site, clé et annonce sont après le « # » : elles ont été lues au chargement (`inviteKey.ts`).
+  const tail = [typeof i === 'string' && `i=${i}`, typeof k === 'string' && `k=${k}`].filter(Boolean).join('&');
+  const input = typeof code === 'string' ? `rejoindre/${code}${tail ? `?${tail}` : ''}` : '';
+  useEffect(() => {
+    rememberInvite(input);
+  }, [input]);
   return <Redirect href={{ pathname: '/join', params: { code: typeof code === 'string' ? code : '' } }} />;
 }

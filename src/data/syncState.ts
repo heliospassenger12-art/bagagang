@@ -9,6 +9,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { AccountDevice } from '@/domain/devices';
+import type { InviteCard } from '@/domain/inviteCard';
 import type { OldKey } from '@/domain/keyBoxes';
 import type { OutboxEntry } from '@/domain/sync';
 import type { ID, ISODateTime } from '@/domain/types';
@@ -45,6 +46,10 @@ export interface SyncState {
   pendingInviteCode: string | null;
   /** Clé reçue avec ce code (fin du lien d'invitation, `#k=…`) : elle ouvre le voyage chiffré. */
   pendingInviteKey: string | null;
+  /** Ce que ce lien annonçait (qui invite, quel voyage) : montré avant la connexion, jamais cru sur parole. */
+  pendingInviteCard: InviteCard | null;
+  /** Lien d'invitation en cours de mes voyages : on le retrouve en revenant sur « Inviter ». */
+  invites: Record<ID, TripInvite>;
   /** La base sait garder des voyages chiffrés (vu au moins une fois) : on ne met plus rien de neuf en clair. */
   sealing: boolean;
   /** Clé de chaque voyage chiffré. Un voyage présent ici n'est JAMAIS relu ni envoyé en clair. */
@@ -125,6 +130,12 @@ export interface SyncState {
   rejectedCount: number;
 }
 
+/** Le lien d'invitation d'un voyage : son code, et jusqu'à quand il marche (`null` : on ne le sait pas). */
+export interface TripInvite {
+  code: string;
+  until: ISODateTime | null;
+}
+
 /** Un avis de testeur, anonyme (`src/services/feedback.ts`). */
 export interface FeedbackDraft {
   id: ID;
@@ -156,6 +167,8 @@ const initialState: SyncState = {
   pendingLogin: null,
   pendingInviteCode: null,
   pendingInviteKey: null,
+  pendingInviteCard: null,
+  invites: {},
   sealing: false,
   tripKeys: {},
   tripEpochs: {},
@@ -235,6 +248,8 @@ export const syncState = {
       delete positionShares[tripId];
       const guestPlaces = { ...state.guestPlaces };
       delete guestPlaces[tripId];
+      const invites = { ...state.invites };
+      delete invites[tripId];
       return {
         onlineTripIds: state.onlineTripIds.filter((id) => id !== tripId),
         lockedTripIds: state.lockedTripIds.filter((id) => id !== tripId),
@@ -248,6 +263,7 @@ export const syncState = {
         saidSteps,
         positionShares,
         guestPlaces,
+        invites,
       };
     });
   },
@@ -270,6 +286,7 @@ export const NO_KEYS = {
   keyWaitsFor: {},
   arrivals: [],
   guestPlaces: {},
+  invites: {},
   knownDeviceIds: null,
   newDevices: [],
   positionShares: {},

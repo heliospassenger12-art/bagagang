@@ -69,7 +69,7 @@ export function TripsBoard({ when, mine, top, bottom, header, edges, testID }: T
     if (!myId) return;
     // Mon voyage : je le supprime. Celui d'un autre : je le quitte.
     const mine = trip.createdBy === myId;
-    if (!(await (mine ? confirmTripDelete(trip, myId) : confirmTripLeave(trip)))) return;
+    if (!(await (mine ? confirmTripDelete(trip, myId) : confirmTripLeave(trip, myId)))) return;
     try {
       await (mine ? deleteTrip(trip.id, myId) : leaveTrip(trip.id, myId));
       haptics.success();

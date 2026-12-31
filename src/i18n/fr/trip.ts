@@ -115,6 +115,13 @@ export const trip = {
     leaveConfirmTitle: 'Quitter « {name} » ?',
     leaveConfirmMessage:
       'Êtes-vous sûr ? Vous ne verrez plus ce voyage. Ce que vous avez partagé reste au groupe. Pour revenir, il faudra une nouvelle invitation.',
+    /** Mes éléments privés, et mes photos ou vidéos restées sur cet appareil : « 3 photos et 1 billet ». */
+    leaveConfirmLost: 'Vous perdrez ce qui n’est que chez vous : {items}.',
+    leaveConfirmPhotos: { one: '{count} photo', other: '{count} photos' },
+    leaveConfirmVideos: { one: '{count} vidéo', other: '{count} vidéos' },
+    leaveConfirmTickets: { one: '{count} billet', other: '{count} billets' },
+    leaveConfirmLists: { one: '{count} liste', other: '{count} listes' },
+    leaveConfirmSave: 'Enregistrez d’abord dans Photos ce que vous voulez garder.',
     leaveConfirm: 'Quitter',
     leaveExpenses: 'Vous êtes dans une dépense du groupe. Retirez-vous d’abord des dépenses, ou demandez au groupe de le faire.',
     left: 'Vous avez quitté le voyage',

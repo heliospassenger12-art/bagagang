@@ -6,6 +6,7 @@ import { t } from '@/i18n';
 import { confirm } from '@/ui';
 
 import { tripDeleteMessage } from './tripDeleteMessage';
+import { tripLeaveMessage } from './tripLeaveMessage';
 
 /** « Supprimer ce voyage ? Êtes-vous sûr ? » : la même question depuis l'accueil et « Modifier le voyage ». */
 export function confirmTripDelete(trip: Trip, meId: ID): Promise<boolean> {
@@ -22,10 +23,19 @@ export function confirmTripDelete(trip: Trip, meId: ID): Promise<boolean> {
 }
 
 /** « Quitter ce voyage ? » : pour un voyage rejoint, depuis l'accueil et « Modifier le voyage ». */
-export function confirmTripLeave(trip: Trip): Promise<boolean> {
+export function confirmTripLeave(trip: Trip, meId: ID): Promise<boolean> {
+  const inTrip = (row: { tripId: ID }) => row.tripId === trip.id;
   return confirm({
     title: t('trip.overview.leaveConfirmTitle', { name: trip.name }),
-    message: t('trip.overview.leaveConfirmMessage'),
+    message: tripLeaveMessage(trip, meId, {
+      albums: db.list('albums', inTrip),
+      media: db.list('media', inTrip),
+      postcards: db.list('postcards', inTrip),
+      montages: db.list('montages', inTrip),
+      tickets: db.list('tickets', inTrip),
+      checklists: db.list('checklists', inTrip),
+      uploaded: syncState.get().uploadedFiles,
+    }),
     confirmLabel: t('trip.overview.leaveConfirm'),
     destructive: true,
   });

@@ -6,14 +6,16 @@ import { db, useDbStore, type TableState } from '@/data/db';
 import { session, type SessionState } from '@/data/session';
 import { syncState, type SyncState } from '@/data/syncState';
 import { PLAIN_LOOK, writeAvatar } from '@/domain/avatar/options';
+import { readInviteCard, writeInviteCard } from '@/domain/inviteCard';
 import { keyFromText, openCard, openKeyring, sealContext, sealJson } from '@/domain/sealing';
 import { fromRemoteRow, type RemoteRow } from '@/domain/sync';
 import { makeExpense, makeMessage, makeTrip } from '@/domain/testing';
 import type { ID, User, UserProfile } from '@/domain/types';
+import { UNNAMED } from '@/domain/users';
 import { linkAccount } from '@/services/account';
 import type { ServiceErrorCode } from '@/services/errors';
 import { reportMessage, setReportSenderForTests } from '@/services/moderation';
-import { cancelInvite, createInvite, inviteLink, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
+import { cancelInvite, createInvite, inviteLink, joinTripWithCode, previewInvite, refreshInvite, shareTripOnline } from '@/services/onlineTrips';
 import { enterRecoveryCode, newCode } from '@/services/recovery';
 
 import { setRemoteForTests, settleForTests, stopSync, syncNow } from './engine';
@@ -254,6 +256,53 @@ describe('invitation', () => {
     await use(bruno);
     await joinTripWithCode(fresh, BRUNO);
     expect(server.members).toHaveLength(2);
+  });
+
+  it('le lien dit qui invite et quel voyage, avant toute connexion ; le serveur n’en sait rien', async () => {
+    const link = await aliceShares();
+    expect(readInviteCard(link)).toMatchObject({ from: 'Alice', trip: 'Lisbonne', place: 'Portugal' });
+    // Sans prénom choisi, on n'annonce pas « Moi vous invite ».
+    db.update('users', ALICE, { name: UNNAMED });
+    expect(readInviteCard(inviteLink('ABCD2345', TRIP))).toMatchObject({ from: '', trip: 'Lisbonne' });
+    // Une annonce trafiquée ne change rien au voyage que l'on rejoint.
+    await newPhone(BRUNO, 'Bruno');
+    const evil = link.replace(/i=[^&]+/, `i=${writeInviteCard('Une star', { ...makeTrip(), name: 'Gagnez un voyage' })}`);
+    expect(await previewInvite(evil, BRUNO)).toMatchObject({ name: 'Lisbonne' });
+  });
+
+  it('le lien se retrouve en revenant, même créé par quelqu’un d’autre ; annulé ou trop vieux, il s’oublie', async () => {
+    const link = await aliceShares();
+    const code = server.invites[0].code;
+    const kept = () => syncState.get().invites[TRIP];
+    expect(kept()).toEqual({ code, until: expect.any(String) });
+
+    // Un autre téléphone (ici celui de Bruno, qui a rejoint) ne connaît que ce que dit le serveur.
+    const alice = snapshot();
+    await newPhone(BRUNO, 'Bruno');
+    await joinTripWithCode(link, BRUNO);
+    await settle();
+    expect(kept()).toBeUndefined();
+    await refreshInvite(TRIP);
+    expect(kept()?.code).toBe(code);
+
+    // Sans réseau, le lien connu reste ; trop vieux ou annulé ailleurs, il s'oublie, et rien n'est refait.
+    server.offline = true;
+    await refreshInvite(TRIP);
+    expect(kept()?.code).toBe(code);
+    server.offline = false;
+    server.invites[0].expired = true;
+    await refreshInvite(TRIP);
+    expect(kept()).toBeUndefined();
+    expect(server.invites).toHaveLength(1);
+
+    await use(alice);
+    server.invites[0].expired = false;
+    await refreshInvite(TRIP);
+    expect(kept()?.code).toBe(code);
+    await cancelInvite(TRIP, ALICE);
+    expect(kept()).toBeUndefined();
+    await refreshInvite(TRIP);
+    expect(kept()).toBeUndefined();
   });
 
   it('refuse une mauvaise clé, et un lien à clé vers un voyage en clair', async () => {

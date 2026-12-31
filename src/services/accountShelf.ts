@@ -125,6 +125,7 @@ export function mergeShelf(shelf: Shelf, visitor: Shelf, userId: ID): Shelf {
       pendingLogin: now.pendingLogin,
       pendingInviteCode: now.pendingInviteCode,
       pendingInviteKey: now.pendingInviteKey,
+      pendingInviteCard: now.pendingInviteCard,
       // `?? []` : copie rangée par une version plus ancienne.
       pendingFeedback: [...(shelf.sync.pendingFeedback ?? []), ...now.pendingFeedback],
       pendingReports: [...(shelf.sync.pendingReports ?? []), ...now.pendingReports],

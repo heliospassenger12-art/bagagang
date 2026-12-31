@@ -1,12 +1,23 @@
 import { syncState } from '@/data/syncState';
+import { readInviteCard } from '@/domain/inviteCard';
 import { parseInviteLink } from '@/domain/sync';
-import { capturedInviteKey } from '@/services/sync/inviteKey';
+import { capturedInviteCard, capturedInviteKey } from '@/services/sync/inviteKey';
 
-/** Garde le code et la clé d'un lien d'invitation, le temps de l'accueil et de la connexion. */
-export function rememberInvite(link: string): void {
+/** Garde le code, la clé et l'annonce d'un lien d'invitation, le temps de l'accueil et de la connexion. `false` : ce n'est pas un lien. */
+export function rememberInvite(link: string): boolean {
   const found = parseInviteLink(link);
-  if (!found) return;
+  if (!found) return false;
   const state = syncState.get();
-  const known = state.pendingInviteCode === found.code ? state.pendingInviteKey : null;
-  syncState.set({ pendingInviteCode: found.code, pendingInviteKey: found.key ?? capturedInviteKey(found.code) ?? known });
+  const known = state.pendingInviteCode === found.code ? state : null;
+  syncState.set({
+    pendingInviteCode: found.code,
+    pendingInviteKey: found.key ?? capturedInviteKey(found.code) ?? known?.pendingInviteKey ?? null,
+    pendingInviteCard: readInviteCard(link) ?? capturedInviteCard(found.code) ?? known?.pendingInviteCard ?? null,
+  });
+  return true;
+}
+
+/** Voyage rejoint, ou lien écarté : plus rien n'attend. */
+export function forgetInvite(): void {
+  syncState.set({ pendingInviteCode: null, pendingInviteKey: null, pendingInviteCard: null });
 }

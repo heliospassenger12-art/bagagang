@@ -84,6 +84,13 @@ export function routeLabel(destination: string): string {
   return stops.length > 0 ? stops.map((stop) => shortPlaceName(stop.name)).join(` ${ROUTE_ARROW} `) : destination;
 }
 
+/** La destination à écrire À CÔTÉ du nom du voyage ; `''` si le nom la dit déjà (« Week-end à Rome ») : jamais deux fois. */
+export function placeBeside(name: string, destination: string): string {
+  const place = routeLabel(destination).trim();
+  const city = place.split(',')[0] ?? '';
+  return city && !name.includes(city) ? place : '';
+}
+
 /**
  * La même chose dans une petite place (cachet, timbre, titre) : toutes les étapes si elles tiennent, sinon la première et la dernière, sinon
  * la première. Jamais un nom coupé au milieu ; un nom seul plus long que la place s'arrête à un mot (« Saint-Rémy »).

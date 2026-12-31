@@ -69,7 +69,15 @@ paths:
   Base déjà installée : `supabase/mise-a-jour-2026-12-20.sql` (appliqué en ligne).
 - **Invitations** : codes faits par le SERVEUR (`create_invite`, 30 jours, 7 après la mise à jour du 26/12, 10 essais ratés par heure → `too-many`),
   lus par `invite_preview` / `join_trip` ; retirer quelqu'un annule les codes. L'app n'insère jamais de participant
-  ni d'invitation elle-même. « Annuler le lien » (`cancelInvite`) efface les codes du voyage.
+  ni d'invitation elle-même. « Annuler le lien » (`cancelInvite`) efface les codes du voyage. Le lien en cours se RETROUVE à chaque ouverture
+  d'« Inviter » (`syncState.invites`, relu par `refreshInvite`, même créé par un ami) ; annulé ou trop vieux, jamais refait tout seul.
+- **Qui invite, avant toute connexion** (essai du 30/12) : le lien d'un voyage chiffré porte aussi une ANNONCE (`…/rejoindre/CODE#i=…&k=…`,
+  `src/domain/inviteCard.ts` : prénom de qui invite, nom, lieu, dates), à côté de la clé et toujours AVANT elle : comme elle, jamais envoyée au
+  serveur, effacée de l'adresse. N'importe qui peut fabriquer un lien : l'annonce est du texte court et nettoyé, jamais une preuve ; le vrai voyage
+  la remplace dès la connexion. L'ordre de « Rejoindre » (`JoinTripScreen`) : qui m'invite et où, mon e-mail (`SignIn`, sur la même page), « C'est
+  vous ? » (mon prénom déjà choisi s'il est dans la liste, sinon RIEN de coché), et c'est fait.
+- **« Vous connaissez cette personne ? »** (`ArrivalsCard`) : « Oui » / « Non ». « Non » : qui a créé le voyage la retire ici même
+  (`removeMember`) ; les autres lisent à qui le dire.
 - **Fichiers en ligne** : chemin `^(media|thumbnails|tickets|chat|postcards|montages)/nom` seulement
   (`isSharedFilePath`, `src/domain/remoteShape.ts`) ; seul l'auteur d'une ligne dépose ses fichiers
   (`FILE_AUTHOR_FIELD`) ; une ligne ne peut citer que le fichier déposé par son auteur (`protect_file_citation`) ;

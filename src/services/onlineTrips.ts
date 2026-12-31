@@ -11,10 +11,13 @@ import * as Clipboard from 'expo-clipboard';
 import { Share } from 'react-native';
 
 import { db } from '@/data/db';
-import { syncState } from '@/data/syncState';
+import { session } from '@/data/session';
+import { syncState, type TripInvite } from '@/data/syncState';
+import { writeInviteCard } from '@/domain/inviteCard';
 import { keyFromText, openRow } from '@/domain/sealing';
-import { canPushRow, inviteAppLink, parseInviteCode, parseInviteLink, TRIP_TABLES } from '@/domain/sync';
+import { canPushRow, inviteAppLink, inviteTail, parseInviteCode, parseInviteLink, TRIP_TABLES } from '@/domain/sync';
 import type { ID } from '@/domain/types';
+import { isUnnamed } from '@/domain/users';
 
 import { ServiceError } from './errors';
 import { takeMyGuestPlaces } from './expenses';
@@ -117,9 +120,36 @@ export async function createInvite(tripId: ID, actorId: ID): Promise<string> {
     }
   }
   try {
-    return await remote.createInvite(tripId);
+    const code = await remote.createInvite(tripId);
+    keepInvite(tripId, { code, until: await remote.inviteExpiry(code).catch(() => null) });
+    return code;
   } catch (error) {
     throw fromRemote(error);
+  }
+}
+
+/** Le lien en cours d'un voyage, gardé ici : on le retrouve en revenant sur l'écran (il se perdait en le quittant). */
+function keepInvite(tripId: ID, invite: TripInvite | null): void {
+  const { [tripId]: _, ...others } = syncState.get().invites;
+  syncState.set({ invites: invite ? { ...others, [tripId]: invite } : others });
+}
+
+/**
+ * Relit le lien en cours : créé ici, sur mon autre téléphone ou par un ami, c'est le même pour tout le voyage. Annulé ou trop vieux, il
+ * est oublié, et JAMAIS refait tout seul. Sans réseau : on garde celui qu'on connaissait.
+ */
+export async function refreshInvite(tripId: ID): Promise<void> {
+  const remote = currentRemote();
+  if (!remote || !syncState.isTripOnline(tripId)) return;
+  try {
+    const now = Date.now();
+    const alive = (await remote.selectWhere('trip_invites', 'trip_id', [tripId]))
+      .flatMap((row) => (typeof row.code === 'string' && typeof row.expires_at === 'string' ? [{ code: row.code, until: row.expires_at }] : []))
+      .filter((invite) => Date.parse(invite.until) > now)
+      .sort((a, b) => Date.parse(b.until) - Date.parse(a.until));
+    keepInvite(tripId, alive[0] ?? null);
+  } catch {
+    // Pas de réseau : rien ne change.
   }
 }
 
@@ -132,6 +162,7 @@ export async function cancelInvite(tripId: ID, actorId: ID): Promise<void> {
   } catch (error) {
     throw fromRemote(error);
   }
+  keepInvite(tripId, null);
 }
 
 /**
@@ -140,9 +171,15 @@ export async function cancelInvite(tripId: ID, actorId: ID): Promise<void> {
  */
 export function inviteLink(code: string, tripId: ID): string {
   const web = process.env.EXPO_PUBLIC_WEB_URL?.trim().replace(/\/+$/, '');
-  // Voyage chiffré : sa clé est à la fin du lien, là où les navigateurs ne l'envoient à personne.
+  // Voyage chiffré : sa clé est à la fin du lien, là où les navigateurs ne l'envoient à personne. À côté d'elle, qui invite et pour quel
+  // voyage : la personne le lit avant de donner son e-mail. Un voyage en clair n'a pas de clé : son lien reste court, sans annonce.
   const key = syncState.get().tripKeys[tripId] ?? null;
-  return web && /^https:\/\//.test(web) ? `${web}/rejoindre/${code}${key ? `#k=${key}` : ''}` : inviteAppLink(code, key);
+  const trip = key ? db.get('trips', tripId) : undefined;
+  const me = db.get('users', session.get().currentUserId ?? '');
+  const card = trip ? writeInviteCard(isUnnamed(me) ? '' : (me?.name ?? ''), trip) : null;
+  if (!web || !/^https:\/\//.test(web)) return inviteAppLink(code, key, card);
+  const tail = inviteTail(key, card);
+  return `${web}/rejoindre/${code}${tail ? `#${tail}` : ''}`;
 }
 
 /** Vrai si le code seul ne suffit pas pour ce voyage : il faut envoyer le lien entier. */
@@ -159,11 +196,6 @@ function keyFor(input: string, code: string): string | null {
 /** « Oui, je connais cette personne » : la carte d'arrivée disparaît sur ce téléphone. */
 export function acknowledgeArrival(tripId: ID, userId: ID): void {
   syncState.set({ arrivals: syncState.get().arrivals.filter((one) => one.tripId !== tripId || one.userId !== userId) });
-}
-
-/** Jusqu'à quand le lien marche, ou `null` si on ne le sait pas. */
-export async function inviteExpiry(code: string): Promise<string | null> {
-  return (await currentRemote()?.inviteExpiry(code).catch(() => null)) ?? null;
 }
 
 /**
