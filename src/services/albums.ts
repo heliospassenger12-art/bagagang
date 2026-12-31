@@ -18,6 +18,7 @@ import {
   PRIVATE,
   audienceOf,
   canManageMedia,
+  canMoveMedia,
   canViewMedia,
   normalizeShare,
   type ShareSettings,
@@ -205,7 +206,7 @@ export async function moveMedia(mediaIds: readonly ID[], targetAlbumId: ID, acto
   const sources = mediaIds.map((id) => {
     const media = requireRow('media', id);
     if (media.tripId !== target.tripId) throw new ServiceError('invalid', 'another trip');
-    if (media.authorId !== actorId) throw new ServiceError('needs-author', 'only the author moves a media');
+    if (!canMoveMedia(media, actorId)) throw new ServiceError('needs-author', 'only the author moves a media');
     return media;
   });
   return sources.map((media) => {

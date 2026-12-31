@@ -8,6 +8,8 @@ export interface SelectionBarProps {
   count: number;
   /** Faux si aucun des médias choisis ne peut être supprimé par l'identité affichée. */
   canDelete: boolean;
+  /** Faux dès qu'un des médias choisis est d'un autre : lui seul peut le déplacer, l'action n'est pas proposée. */
+  canMove: boolean;
   /** Enregistrement dans Photos en cours. */
   saving: boolean;
   onShare: () => void;
@@ -31,7 +33,7 @@ interface BarAction {
 }
 
 /** Barre d'actions du bas, affichée pendant la sélection de plusieurs médias. */
-export function SelectionBar({ count, canDelete, saving, onShare, onMontage, onMove, onCopy, onSave, onDelete }: SelectionBarProps) {
+export function SelectionBar({ count, canDelete, canMove, saving, onShare, onMontage, onMove, onCopy, onSave, onDelete }: SelectionBarProps) {
   const { colors } = useTheme();
   const none = count === 0;
 
@@ -44,7 +46,7 @@ export function SelectionBar({ count, canDelete, saving, onShare, onMontage, onM
       a11y: t('albums.selection.montageA11y'),
       onPress: onMontage,
     },
-    { key: 'move', icon: 'arrow-redo-outline', label: t('albums.selection.move'), onPress: onMove },
+    ...(canMove ? [{ key: 'move', icon: 'arrow-redo-outline', label: t('albums.selection.move'), onPress: onMove } as const] : []),
     { key: 'copy', icon: 'copy-outline', label: t('albums.selection.copy'), onPress: onCopy },
     {
       key: 'save',

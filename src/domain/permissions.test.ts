@@ -6,6 +6,7 @@ import {
   canContribute,
   canManage,
   canManageMedia,
+  canMoveMedia,
   canView,
   canViewMedia,
   isShared,
@@ -129,6 +130,12 @@ describe('médias', () => {
     expect(canManageMedia(media, sharedAlbumOfLea, 'lea')).toBe(true);
     expect(canManageMedia(media, sharedAlbumOfLea, 'malik')).toBe(false);
     expect(canManageMedia(media, null, 'me')).toBe(false);
+  });
+
+  it('seule la personne qui a pris une photo la déplace, pas la propriétaire de l’album', () => {
+    const media = { albumId: 'a-shared', authorId: 'me' };
+    expect(canMoveMedia(media, 'me')).toBe(true);
+    expect(canMoveMedia(media, 'lea')).toBe(false);
   });
 
   describe('diffusion vers les réseaux sociaux', () => {

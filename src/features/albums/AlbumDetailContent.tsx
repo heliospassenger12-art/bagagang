@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
-import { canManage, canManageMedia, GROUP, type ShareSettings } from '@/domain/permissions';
+import { canManage, canManageMedia, canMoveMedia, GROUP, type ShareSettings } from '@/domain/permissions';
 import type { Album, ID, MediaItem } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
@@ -87,6 +87,9 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
   // On ne garde que ce qui est encore affiché (un média a pu être supprimé ou filtré entre-temps).
   const selected = useMemo(() => media.filter((item) => selectedIds.includes(item.id)), [media, selectedIds]);
   const canDeleteSelection = selected.some((item) => canManageMedia(item, album, me.id));
+  // Rien de coché : « Déplacer » reste à sa place s'il y a au moins une photo à moi.
+  const canMoveSelection =
+    selected.length > 0 ? selected.every((item) => canMoveMedia(item, me.id)) : media.some((item) => canMoveMedia(item, me.id));
 
   const exitSelection = useCallback(() => {
     setSelecting(false);
@@ -465,6 +468,7 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
           <SelectionBar
             count={selected.length}
             canDelete={canDeleteSelection}
+            canMove={canMoveSelection}
             saving={savingSelection}
             onShare={shareSelection}
             onMontage={montageFromSelection}

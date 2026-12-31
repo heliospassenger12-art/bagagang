@@ -108,7 +108,12 @@ export function canViewMedia(
   return canView(album, userId, trip);
 }
 
-/** L'auteur d'un média ou le propriétaire de l'album peut le retirer / le déplacer. */
+/** Déplacer une photo change qui la voit : seule la personne qui l'a prise le fait. */
+export function canMoveMedia(media: Pick<MediaItem, 'authorId'>, userId: ID): boolean {
+  return media.authorId === userId;
+}
+
+/** L'auteur d'un média ou le propriétaire de l'album peut le retirer. */
 export function canManageMedia(
   media: Pick<MediaItem, 'authorId' | 'albumId'>,
   album: Album | null | undefined,

@@ -16,7 +16,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { canBroadcastMedia, canManage, canManageMedia, canView } from '@/domain/permissions';
+import { canBroadcastMedia, canManage, canManageMedia, canMoveMedia, canView } from '@/domain/permissions';
 import type { ID, MediaItem } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { newPostcardPath } from '@/features/postcards/postcardContext';
@@ -249,12 +249,16 @@ function ViewerContent({ ctx, mediaId, sort, favoritesOnly }: ViewerContentProps
           },
         ] satisfies ActionSheetAction[])
       : []),
-    {
-      key: 'move',
-      label: t('albums.viewer.move'),
-      icon: 'arrow-redo-outline',
-      onPress: () => setTransfer({ open: true, mode: 'move' }),
-    },
+    ...(canMoveMedia(current, me.id)
+      ? ([
+          {
+            key: 'move',
+            label: t('albums.viewer.move'),
+            icon: 'arrow-redo-outline',
+            onPress: () => setTransfer({ open: true, mode: 'move' }),
+          },
+        ] satisfies ActionSheetAction[])
+      : []),
     {
       key: 'copy',
       label: t('albums.viewer.copy'),
