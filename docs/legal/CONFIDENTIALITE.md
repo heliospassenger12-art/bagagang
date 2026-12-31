@@ -89,7 +89,7 @@ l'iPhone).
 - **Villes et lieux connus** : quand vous écrivez une destination, l'app cherche dans ses propres listes, posées sur notre site : seules les deux
   premières lettres du nom, puis la zone de la ville (un carré d'environ 100 km), servent à choisir le fichier. « Je cherche des idées » lit de la même façon la page du pays ou du continent choisi. Villes : INSEE et Etalab (Licence
   Ouverte 2.0) GeoNames (CC BY 4.0), Wikidata et OpenStreetMap (ODbL) ; lieux : Wikidata.
-- **Wikimedia Commons et Wikidata** (photos des lieux) : le téléphone télécharge la photo d'un lieu affiché. Pour un lieu trouvé dans OpenStreetMap, seul l'identifiant public du lieu (« Q12345 ») est envoyé. Rien sur vous, sauf l'adresse IP que tout téléchargement révèle.
+- **Wikimedia Commons et Wikidata** (photos des lieux) : le téléphone télécharge la photo d'un lieu affiché. Pour un lieu trouvé dans OpenStreetMap, seul l'identifiant public du lieu (« Q12345 ») est envoyé. Rien sur vous, sauf l'adresse IP que tout téléchargement révèle. Sur le site, hors de Safari (qui les refuse), votre navigateur peut garder un cookie de Wikimedia ; BagaGang ne le lit pas.
 - **Cartes en 3D** (le globe, le programme, les activités…) : votre appareil télécharge les morceaux de carte de la
   zone affichée, jamais plus précis qu'environ 800 m de côté, auprès d'**OpenFreeMap** (rues et immeubles
   d'OpenStreetMap), de l'**IGN** (en France) et de **Mapterhorn** (relief). Ces services voient votre adresse IP et la
