@@ -6,6 +6,7 @@
 import { db } from '@/data/db';
 import { session } from '@/data/session';
 import { catalogPlace } from '@/data/catalog';
+import { syncState } from '@/data/syncState';
 import { groupBudget } from '@/domain/budget';
 import { groupAgreement, interestsOf } from '@/domain/interests';
 import { profileOf } from '@/domain/profile';
@@ -211,6 +212,34 @@ describe('budget du séjour', () => {
     await discover.setMyInterestsShare(TRIP, GANG, 'lea');
     expect(interestsOf(rows(), TRIP, 'lea')!.budget).toBeNull();
     expect(kept('lea')).toEqual(lea);
+  });
+
+  it('montré par une ancienne version, sans l’avoir choisi : il redevient privé ; un budget montré par choix le reste', async () => {
+    const old = async (tripId: ID, id: ID) => {
+      await discover.setMyInterestsShare(tripId, GANG, id);
+      db.update('tripInterests', interestsOf(rows(), tripId, id)!.id, { budget: lea });
+    };
+    db.insert('trips', makeTrip({ id: 'trip-2', memberIds: ['me', 'lea'] }));
+    await old(TRIP, 'me');
+    await old(TRIP, 'lea');
+    await discover.setMyBudget('trip-2', lea, 'me');
+    await discover.setMyInterestsShare('trip-2', GANG, 'me');
+    await discover.shareMyBudget('trip-2', true, 'me');
+
+    // Trousseau fermé : ma fiche n'est pas lisible ici, on ne touche à rien.
+    syncState.set({ keyringLocked: true });
+    discover.takeBackOldBudgets();
+    expect(seen()).toEqual(['me', 'lea']);
+    syncState.set({ keyringLocked: false });
+    discover.takeBackOldBudgets();
+    // Le mien seulement : celui de Léa, c'est son téléphone qui s'en charge.
+    expect(seen()).toEqual(['lea']);
+    expect(kept('me')).toEqual(lea);
+    expect(interestsOf(rows(), 'trip-2', 'me')!.budget).toEqual(lea);
+    // « Montrer au gang » ensuite : cela reste, aux ouvertures suivantes aussi.
+    await discover.shareMyBudget(TRIP, true, 'me');
+    discover.takeBackOldBudgets();
+    expect(seen()).toEqual(['me', 'lea']);
   });
 
   it('voyage quitté ou supprimé : son budget s’oublie, celui des autres voyages reste', async () => {

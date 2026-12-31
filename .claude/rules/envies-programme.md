@@ -107,7 +107,8 @@ paths:
   (`UserProfile.tripBudgets`, champ SCELLÉ seulement, `keepTripBudget`) ; partager goûts ou envies ne le montre JAMAIS. Le montrer est un geste à part :
   « Montrer au gang » dans `BudgetEditor`, « Montrer le mien » dans `GroupBudgetCard` (`shareMyBudget`), qui en pose une COPIE dans `TripInterests.budget`
   et seulement si les envies sont partagées ; repasser ses envies en privé la retire. Toujours lire le sien par `myBudgetOf`, et ce que voit le gang
-  par `budgetShared` : `row.budget` seul ne dit rien (une ligne privée d'avant le 31/12 peut encore le porter).
+  par `budgetShared` : `row.budget` seul ne dit rien (une ligne privée d'avant le 31/12 peut encore le porter). Budget montré par une ancienne version,
+  sans l'avoir choisi : repris une fois la synchro passée (`takeBackOldBudgets`), reconnu à ce qu'il manque dans la fiche.
 - Budget du séjour (`src/domain/budget.ts`, `setMyBudget`, `src/features/discover/BudgetEditor.tsx`) :
   min et max PAR PERSONNE pour tout le séjour sur place, en devise du voyage, réglés par un curseur à deux poignées
   (`RangeSlider` de `@/ui`, crans de `budgetScale` dans la devise du voyage : de 10 en 10 € jusqu'à 1 000 €, de 50 en 50

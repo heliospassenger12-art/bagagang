@@ -11,6 +11,7 @@
 import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
+import { syncState } from '@/data/syncState';
 import { budgetShared, isEmptyBudget, myBudgetOf, normalizeBudget } from '@/domain/budget';
 import { interestsOf, normalizeThemes } from '@/domain/interests';
 import { profileOf, profileThemes } from '@/domain/profile';
@@ -96,6 +97,20 @@ export async function shareMyBudget(tripId: ID, shown: boolean, actorId: ID): Pr
   const mine = myBudgetOf(row, profileOf(db.list('profiles'), actorId), tripId);
   if (!row || row.visibility === 'private' || !mine) throw new ServiceError('invalid', 'no budget to show');
   save(row, { budget: mine });
+}
+
+/**
+ * Avant le 31/12, partager ses envies montrait aussi son budget, sans le dire. Ces budgets-là retournent dans la fiche privée ; « Montrer au
+ * gang » reste possible. On les reconnaît sans se tromper : un budget montré par CHOIX est toujours aussi dans la fiche. À appeler une fois
+ * la synchro passée ; si le trousseau est fermé, ma fiche n'est pas lisible ici, et l'on ne sait rien.
+ */
+export function takeBackOldBudgets(): void {
+  const me = session.get().currentUserId;
+  if (!me || syncState.get().keyringLocked) return;
+  const kept = profileOf(db.list('profiles'), me)?.tripBudgets ?? {};
+  for (const row of db.list('tripInterests', (one) => one.ownerId === me && budgetShared(one) && !Object.hasOwn(kept, one.tripId))) {
+    save(row, withoutBudget(row));
+  }
 }
 
 /** Ajoute ou retire un thème. */

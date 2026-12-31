@@ -25,6 +25,7 @@ import { syncState, useSyncStore } from '@/data/syncState';
 import { t } from '@/i18n';
 import { checkAccountSession, completeLinkSignIn } from '@/services/account';
 import { cancelSimulatedReplies, flushPendingMessages } from '@/services/chat';
+import { takeBackOldBudgets } from '@/services/discover';
 import { flushFeedback } from '@/services/feedback';
 import { syncJourneysForCurrentUser } from '@/services/journeys';
 import { flushReports } from '@/services/moderation';
@@ -75,18 +76,23 @@ export function useBackgroundTasks(): void {
     if (hydrated) void sealStoredPapers().catch(() => 0);
   }, [hydrated]);
 
-  // Réservations d'avant, sans lien avec leur document : une fois par ouverture. Avec un compte, après la première synchro
-  // seulement : un téléphone resté longtemps fermé n'écrit pas par-dessus ce qui a changé sur un autre.
+  // Réservations d'avant, sans lien avec leur document, et budgets d'avant, montrés sans que ce soit choisi : une fois par
+  // ouverture. Avec un compte, après la première synchro seulement : un téléphone resté longtemps fermé n'écrit pas par-dessus
+  // ce qui a changé sur un autre.
   useEffect(() => {
     if (!hydrated) return undefined;
-    if (!syncState.get().accountUserId) {
+    const tidy = () => {
       relinkMyTickets();
+      takeBackOldBudgets();
+    };
+    if (!syncState.get().accountUserId) {
+      tidy();
       return undefined;
     }
     const stop = useSyncStore.subscribe((state, before) => {
       if (state.lastSyncAt === before.lastSyncAt) return;
       stop();
-      relinkMyTickets();
+      tidy();
     });
     return stop;
   }, [hydrated, currentUserId]);
