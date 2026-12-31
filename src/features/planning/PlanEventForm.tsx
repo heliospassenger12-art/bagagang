@@ -40,7 +40,7 @@ import { DayTimeField } from './DayTimeField';
 import { ExcursionForm } from './ExcursionForm';
 import { defaultStart } from './planDefaults';
 import { capitalize, goBackOr, PLAN_TYPE_ICONS, planEventPath, planningPath, planTypeLabel } from './planDisplay';
-import { isTransport, PLAN_TYPES, sortReminders, type ReminderDraft } from './planModel';
+import { isTransport, NEW_STEP_TYPE, PLAN_TYPES, sortReminders, type ReminderDraft } from './planModel';
 import { RemindersEditor } from './RemindersEditor';
 import { SameTimeLine } from './SameTimeLine';
 import { useSubgroups } from './subgroupDisplay';
@@ -100,7 +100,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   const editing = !!event;
   const fromItinerary = origin === 'itinerary' && !editing;
   const phoneTz = useMemo(() => deviceTimeZone(), []);
-  const initialType: PlanEventType = event?.type ?? preset?.type ?? 'flight';
+  const initialType: PlanEventType = event?.type ?? preset?.type ?? NEW_STEP_TYPE;
 
   const [opened] = useState(event);
   const [type, setType] = useState<PlanEventType>(initialType);
@@ -446,7 +446,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
 
         <TextField
           label={t('planning.form.titleLabel')}
-          placeholder={t('planning.form.titlePlaceholder')}
+          placeholder={t(`planning.form.titlePlaceholder.${transport ? 'ride' : stay ? 'stay' : 'visit'}`)}
           value={title}
           onChangeText={(text) => {
             setTitle(text);

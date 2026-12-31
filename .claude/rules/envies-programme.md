@@ -58,6 +58,8 @@ paths:
   `useMyTime` (étapes, billets, « Mon trajet »). Deux choses à la même heure : une ligne le dit (`SameTimeLine`), sans empêcher. Dans la proposition, le
   premier jour commence à l'arrivée du dernier du gang (`gangLegs.ts`, seulement ce qu'il partage) ; une heure ou une fin inconnue ne s'invente pas.
   L'heure de là-bas (« Lisbonne (UTC+0) », `zoneSuffix`) s'écrit seulement quand elle diffère de celle du téléphone.
+- **Le « + » du Programme propose « Activité »** (31/12, `NEW_STEP_TYPE`), jamais « Vol » : un restaurant ajouté sans regarder devenait un avion, avec le
+  trajet vers l'aéroport, et comptait comme l'arrivée (les heures proposées ensuite sautaient au lendemain). Trajets et nuits : « Billets », « Logement ».
 - **Journées par quartier** (28/12, demande de la personne) : `draftProgram` place d'abord les envies les plus demandées, puis `arrangeStay`
   (`src/domain/stayDays.ts`) déplace et échange les visites tant que le séjour y gagne : trajet de la journée du logement au logement (sinon
   centre de l'étape, `stayBases`), météo, journées trop pleines, deux visites du même genre, heure d'un café, d'un glacier, d'un marché.

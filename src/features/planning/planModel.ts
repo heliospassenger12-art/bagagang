@@ -11,17 +11,14 @@ import { parallelBlocks } from '@/domain/subgroups';
 import type { ISODate, ISODateTime, PlanEvent, PlanEventType, TimeZone } from '@/domain/types';
 import { t } from '@/i18n';
 
-/** Ordre des types dans le formulaire. */
-export const PLAN_TYPES: readonly PlanEventType[] = [
-  'flight',
-  'train',
-  'bus',
-  'car',
-  'boat',
-  'lodging',
-  'activity',
-  'other',
-];
+/**
+ * Ce qu'on ajoute d'abord à la main : une sortie, un repas, un rendez-vous. Trajets et nuits arrivent par « Billets » et « Logement ».
+ * Avec « Vol » coché d'avance, un restaurant ajouté sans regarder devenait un avion, avec le trajet vers l'aéroport et ses rappels.
+ */
+export const NEW_STEP_TYPE: PlanEventType = 'activity';
+
+/** Ordre des types dans le formulaire : le type proposé d'abord. */
+export const PLAN_TYPES: readonly PlanEventType[] = [NEW_STEP_TYPE, 'flight', 'train', 'bus', 'car', 'boat', 'lodging', 'other'];
 
 /** Types qui ont un lieu de départ ET un lieu d'arrivée (la règle vit dans le domaine, l'itinéraire s'en sert aussi). */
 export { isTransport } from '@/domain/itinerary';

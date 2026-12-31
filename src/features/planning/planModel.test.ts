@@ -8,6 +8,8 @@ import {
   formerTime,
   isTransport,
   moveLine,
+  NEW_STEP_TYPE,
+  PLAN_TYPES,
   reminderLine,
   removeReminder,
   routeLabel,
@@ -107,6 +109,14 @@ describe('horaires avec fuseau', () => {
     expect(eventTimeRange(flat, PARIS, '2027-01-09')).toBe('Jusqu’au lun. 11 janv. · 11:00');
     expect(eventTimeRange(flat, PARIS, '2027-01-11')).toBe('Jusqu’à 11:00');
     expect(eventTimeRange({ ...flat, endsAt: '2027-01-10T23:00:00.000Z' }, PARIS, '2027-01-11')).toBe('Dernier jour');
+  });
+});
+
+describe('nouvelle étape', () => {
+  it('propose une activité, jamais un trajet que personne n’a choisi', () => {
+    expect(PLAN_TYPES[0]).toBe(NEW_STEP_TYPE);
+    expect(isTransport(NEW_STEP_TYPE)).toBe(false);
+    expect(new Set(PLAN_TYPES).size).toBe(8);
   });
 });
 

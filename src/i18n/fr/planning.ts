@@ -167,7 +167,7 @@ export const planning = {
     editTitle: 'Modifier l’événement',
     typeLabel: 'Type d’événement',
     titleLabel: 'Titre',
-    titlePlaceholder: 'Ex. Train Paris → Lyon',
+    titlePlaceholder: { visit: 'Ex. Dîner au bord du lac', ride: 'Ex. Train Paris → Lyon', stay: 'Ex. Appartement du centre' },
     titleRequired: 'Donnez un titre à l’événement.',
     startLabel: 'Début (date et heure)',
     startRequired: 'Choisissez la date et l’heure de début.',
