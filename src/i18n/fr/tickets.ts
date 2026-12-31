@@ -65,7 +65,7 @@ export const tickets = {
     privacy: 'Le fichier reste sur ce téléphone. Le billet est privé tant que vous ne le partagez pas.',
     analysing: 'Lecture du billet…',
     cameraDenied:
-      'L’appareil photo est refusé pour cette app. Pour l’autoriser : Réglages de l’iPhone → BagaGang (ou Expo Go) → Appareil photo.',
+      'L’appareil photo est refusé pour cette app. Pour l’autoriser : Réglages de l’iPhone → BagaGang → Appareil photo.',
     cameraUnavailable: 'L’appareil photo n’est disponible que sur téléphone.',
     unsupported: 'Ce fichier n’est ni un PDF, ni une image, ni une carte .pkpass.',
     importFailed: 'Le fichier n’a pas pu être copié dans l’app.',

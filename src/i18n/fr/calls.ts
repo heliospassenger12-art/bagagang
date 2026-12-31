@@ -5,7 +5,7 @@ export const calls = {
   sheetTitle: 'Appeler {name}',
   open: 'Appeler {name}',
   openNoNumber: 'Ajouter le numéro de {name}',
-  simulatedNote: 'Voyageur simulé : son numéro est celui que vous notez ici, comme dans un carnet d’adresses.',
+  simulatedNote: 'Personnage de l’exemple : son numéro est celui que vous notez ici, comme dans un carnet d’adresses.',
   quick: {
     voice: 'Vocal',
     video: 'Vidéo',

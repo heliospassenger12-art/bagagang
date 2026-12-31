@@ -159,7 +159,7 @@ export const planning = {
     enabled: 'Rappels activés',
     deniedTitle: 'Rappels désactivés',
     deniedMessage:
-      'Les notifications sont refusées pour cette app. Pour les activer : Réglages de l’iPhone → Notifications → BagaGang (ou Expo Go) → Autoriser les notifications.',
+      'Les notifications sont refusées pour cette app. Pour les activer : Réglages de l’iPhone → Notifications → BagaGang → Autoriser les notifications.',
     stillDenied: 'Notifications refusées : activez-les dans les Réglages de l’iPhone.',
   },
   form: {

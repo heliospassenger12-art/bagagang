@@ -168,7 +168,7 @@ export const montage = {
     shareUnavailable: 'Le partage n’est pas disponible sur cet appareil.',
     saved: 'Vidéo enregistrée dans Photos',
     saveDenied:
-      'L’accès à Photos est refusé. Pour l’autoriser : Réglages de l’iPhone → BagaGang (ou Expo Go) → Photos.',
+      'L’accès à Photos est refusé. Pour l’autoriser : Réglages de l’iPhone → BagaGang → Photos.',
     saveFailed: 'La vidéo n’a pas pu être enregistrée dans Photos.',
     consentTitle: 'Vidéo {de}{name}',
     consentMessage: 'Ce montage n’est pas le vôtre. Demandez l’accord de son auteur avant de le sortir de l’app.',
@@ -211,7 +211,7 @@ export const montage = {
           'L’album n’a pas pu être créé (accès aux photos limité ou refusé par le téléphone) : {count} médias ont été enregistrés dans Photos, vous les trouverez dans « Récents ».',
       },
       denied:
-        'L’accès à Photos est refusé : rien n’a été envoyé. Pour l’autoriser : Réglages de l’iPhone → BagaGang (ou Expo Go) → Photos → Accès complet.',
+        'L’accès à Photos est refusé : rien n’a été envoyé. Pour l’autoriser : Réglages de l’iPhone → BagaGang → Photos → Accès complet.',
       unavailable: 'L’envoi vers Photos se fait sur le téléphone : il n’existe pas dans un navigateur.',
       unavailableDevice: 'La photothèque n’est pas accessible sur cet appareil.',
       empty: 'Aucun média disponible à envoyer : choisissez d’abord des photos ou des vidéos.',
