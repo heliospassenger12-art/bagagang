@@ -6,6 +6,7 @@ export const ideas = {
   launch: 'Décollage !',
   again: 'Relancer',
   go: 'On y va !',
+  drawn: 'Illustration',
   more: 'En savoir plus',
   landedA11y: 'Atterrissage : {name}, {land}',
   reach: 'Jusqu’où vole l’avion',

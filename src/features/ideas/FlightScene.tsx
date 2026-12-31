@@ -298,7 +298,13 @@ function LandingCard({ surprise, width, still, onPress }: { surprise: Surprise; 
         testID="ideas-landing">
         <View style={[styles.cardIn, { backgroundColor: look.deep }]}>
           <View style={styles.photo}>
-            <Icon name="airplane" size={54} color={look.pop} />
+            {/* En attendant la photo, ou sans réseau : le dessin de ce monde, annoncé comme tel. */}
+            <Image source={look.poster} resizeMode="cover" fadeDuration={0} style={styles.fill} accessible={false} />
+            <View style={styles.drawn}>
+              <Text variant="caption" weight="bold" style={{ color: brand.colors.nuit }}>
+                {t('ideas.drawn')}
+              </Text>
+            </View>
             <RemoteImage source={{ uri: thumbUrl(surprise.photo, 500) }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors accessible={false} />
           </View>
           <View style={styles.texts}>
@@ -352,7 +358,8 @@ const styles = StyleSheet.create({
   tilt: { flex: 1, transform: [{ rotate: '-2deg' }] },
   card: { flex: 1, padding: 7, borderRadius: 28, backgroundColor: brand.colors.sable, boxShadow: `0px 12px 26px ${brand.colors.nuit}55` },
   cardIn: { flex: 1, borderRadius: 22, overflow: 'hidden' },
-  photo: { flex: 1, minHeight: 90, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  photo: { flex: 1, minHeight: 90, overflow: 'hidden' },
+  drawn: { position: 'absolute', left: 10, top: 10, paddingHorizontal: 9, paddingVertical: 3, borderRadius: 11, backgroundColor: `${brand.colors.sable}E6` },
   texts: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 10, gap: 1 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   credit: { opacity: 0.72, marginTop: 3 },
