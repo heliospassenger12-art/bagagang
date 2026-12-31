@@ -86,19 +86,19 @@ export function PlaceTile({ ranked, colors: frame, usersById, meId, gangSize, ey
       }
       testID={testID}>
       <View style={[styles.picture, { borderRadius: radius.lg }]} testID={shown ? 'place-tile-photo' : drawing ? 'place-tile-drawing' : 'place-tile-icon'}>
-        {/* Dessous pendant que la photo arrive : jamais un rectangle vide. */}
-        {drawing ? null : (
-          <>
-            <View style={styles.rays} pointerEvents="none">
-              <Rays size={320} color={frame.ink} strength={0.35} />
-            </View>
-            <Icon name={solid(placeIcon(place))} size={big ? 84 : 56} color={frame.ink} />
-          </>
-        )}
+        {/* Dessous pendant que l'image arrive : jamais un rectangle vide. */}
+        <View style={styles.rays} pointerEvents="none">
+          <Rays size={320} color={frame.ink} strength={0.35} />
+        </View>
+        <Icon name={solid(placeIcon(place))} size={big ? 84 : 56} color={frame.ink} />
         {shown ? (
           <RemoteImage source={{ uri: big ? shown.url : thumbUrl(shown, 500) }} style={styles.photo} resizeMode="cover" onError={() => setFailedUrl(shown.url)} accessibilityIgnoresInvertColors />
         ) : drawing ? (
-          <Image source={drawing.full} style={styles.drawing} resizeMode="cover" accessibilityIgnoresInvertColors />
+          <>
+            {/* La vignette (10 Ko) d'abord, le grand dessin (10 fois plus lourd) par-dessus dès qu'il est là. */}
+            <Image source={drawing.mini} style={styles.drawing} resizeMode="cover" accessibilityIgnoresInvertColors />
+            <Image source={drawing.full} style={styles.drawing} resizeMode="cover" accessibilityIgnoresInvertColors />
+          </>
         ) : null}
         {illustration ? (
           <View style={[pill, styles.top]} testID="place-tile-illustration">

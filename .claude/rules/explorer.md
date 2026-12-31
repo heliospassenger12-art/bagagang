@@ -36,7 +36,7 @@ paths:
   Les pages de famille (31/12, « refais la DA de ce menu ») : de grandes images encadrées d'une couleur franche, le premier lieu en grand s'il a sa photo, puis deux par ligne
   (`PlaceTiles` / `PlaceTile`, aussi pour la recherche et les goûts du gang) ; genres en grosses pastilles à icône de couleur (`KindPill`). JAMAIS revenir aux cartes blanches en liste.
   Une petite tuile dit le genre (ou la cuisine), la distance et le prix ; la durée et le reste sont sur la fiche. Sans photo : le dessin du genre (« Illustration »), sinon son icône
-  sur des rayons, visible aussi pendant que la photo arrive. Le crédit de la photo est sur la fiche du lieu.
+  sur des rayons, visibles aussi pendant que l'image arrive. Le crédit de la photo est sur la fiche du lieu.
   « Se détendre » : salles de sport et bibliothèques en dernier (`LAST`, `placesInFamily`), sauf pour qui les aime.
   De novembre à mars (`isColdThere`), ce qui se fait dans l'eau dehors et dans les arbres passe derrière. Une AMAP n'est jamais proposée.
   Tout nouveau genre de lieu doit avoir sa famille (test). « Sur place » est dans le menu du voyage, les transports aussi.
