@@ -47,7 +47,7 @@ const safari = (): LuggageTables => ({
 });
 const settings = {
   deviceUserId: ME, themePreference: 'dark', sounds: false, vibrations: true, discoverRadiusKm: 10, appLock: true, webLock: { salt: 's', print: 'p' },
-  papersByUser: { [ME]: [{ id: 'passeport' }] }, blockedByUser: { [ME]: [LEA] },
+  papersByUser: { [ME]: [{ id: 'passeport' }] }, staysByUser: { [ME]: [{ id: 'mamie', address: 'rue des Lilas' }] }, blockedByUser: { [ME]: [LEA] },
   tripOrder: [ONLINE, ROME], pinnedTripIds: [ROME], hideDoneByChecklist: { [LIST]: true }, dismissedStepsByTrip: { [ROME]: ['invite'], [ONLINE]: ['x'] },
   prepByKey: { [`${ROME}:${ME}`]: { skipped: ['tickets'], celebrated: [], readySeen: false }, [`${ROME}:${LEA}`]: { skipped: [], celebrated: [], readySeen: false } },
   inspirationLikedByUser: { [ME]: ['rome'] },
@@ -67,7 +67,7 @@ describe('faire la valise', () => {
     expect(rows.messages.map((message) => message.text)).toEqual(['On part !']);
     expect(rows.tickets[0]).toMatchObject({ file: null, fileKind: null, barcode: { value: 'ABC' } });
     const written = JSON.stringify(pack());
-    for (const secret of ['webLock', 'appLock', 'papersByUser', 'passeport', 'blockedByUser', 'billet.pdf', 'chat/photo', ONLINE]) expect(written).not.toContain(secret);
+    for (const secret of ['webLock', 'appLock', 'papersByUser', 'passeport', 'staysByUser', 'Lilas', 'blockedByUser', 'billet.pdf', 'chat/photo', ONLINE]) expect(written).not.toContain(secret);
   });
 
   it('les réglages d’un autre, ou d’un voyage qui reste, ne partent pas', () => {

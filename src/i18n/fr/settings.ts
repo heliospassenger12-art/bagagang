@@ -35,7 +35,7 @@ export const settings = {
     webForgotHint: 'Effacez BagaGang ici, puis reconnectez-vous. Vos voyages en ligne reviennent avec votre code de secours. Les autres sont perdus.',
     webErase: 'Effacer BagaGang ici',
     webEraseTitle: 'Tout effacer ici ?',
-    webEraseMessage: 'Les voyages jamais mis en ligne et « Mes papiers » seront perdus.',
+    webEraseMessage: 'Les voyages jamais mis en ligne, « Mes papiers » et « Mes logements » seront perdus.',
   },
   feel: {
     section: 'Sons et vibrations',

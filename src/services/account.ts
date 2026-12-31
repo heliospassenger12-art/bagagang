@@ -220,7 +220,8 @@ export async function linkAccount(userId: ID, email: string): Promise<void> {
     // Tout est revenu.
   } else if (deviceUserId !== userId) {
     db.replaceAll(replaceIdEverywhere(pickTables(), deviceUserId, userId));
-    session.set({ deviceUserId: userId, currentUserId: userId });
+    // Ce qui est rangé à son nom sur l'appareil (« Mes papiers », logements gardés, goûts, le fil) suit la personne.
+    session.set({ ...replaceIdEverywhere(session.get(), deviceUserId, userId), deviceUserId: userId, currentUserId: userId });
   } else {
     session.set({ currentUserId: userId });
   }

@@ -35,7 +35,7 @@ export const home = {
     /** En tête du texte copié, pour qui le collerait ailleurs. */
     note: 'Mes voyages BagaGang (illisibles sans leur code). À reprendre dans l’appli, avec « Reprendre mes voyages ».',
     title: 'Ce qui ne suit pas',
-    stays: 'Restent dans Safari : les photos, les films, les cartes postales, les fichiers des billets et « Mes papiers ».',
+    stays: 'Restent dans Safari : les photos, les films, les cartes postales, les fichiers des billets, « Mes papiers » et « Mes logements ».',
     shared: 'Les voyages partagés en ligne reviennent d’eux-mêmes quand vous vous connectez avec la même adresse.',
     sealed: 'Ce qui est copié est illisible sans son code, et ne passe pas par Internet.',
     after: 'Ensuite, ouvrez toujours BagaGang par son icône : ce que vous changez dans Safari n’y arrive plus.',

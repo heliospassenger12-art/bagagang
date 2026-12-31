@@ -141,6 +141,10 @@ paths:
   Affichage : `useFilesArrival` dans tout composant qui appelle `uriFor` ; action : `await localUri(...)`. « Réinitialiser »
   vide tout. Safari peut effacer un site non visité pendant 7 jours, sauf s'il est posé sur l'écran d'accueil ; à dire, avec
   le changement d'adresse (rien ne suit vers `bagagang.com`).
+- **« Mes logements »** (31 décembre 2026) : `session.staysByUser`, écrit par `services/savedStays.ts` (chacun les siens). Une adresse où l'on dort est
+  sensible : sur l'appareil seulement, chiffrée avec la session, jamais synchronisée ni emportée par la valise, cachée à la déconnexion
+  (`accountShelf`, qui réunit ensuite ceux du visiteur) et effacée par la réinitialisation. Au premier `linkAccount`, tout ce que la session range
+  au nom de la personne prend l'identifiant du compte (`replaceIdEverywhere`) : avant, « Mes papiers », les goûts et le fil restaient à l'ancien.
 - **La valise, de Safari à l'icône** (30 décembre 2026) : `domain/luggage.ts` (pur) et `services/luggage.ts`. Les voyages passent par le presse-papiers du téléphone,
   chiffrés (XChaCha20) avec un code de 8 caractères tiré à chaque fois et étiré par PBKDF2 (2 000 000 de tours : ne pas baisser). N'y vont JAMAIS : la session
   du compte, les clés des voyages, « Mes papiers », le code d'ouverture, un fichier. Le code de secours y est, chiffré avec le reste ; à l'arrivée il va dans
