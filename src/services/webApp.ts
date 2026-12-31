@@ -50,6 +50,23 @@ export function dialFromSite(link: `tel:${string}` | `sms:${string}`): boolean {
   return true;
 }
 
+const LUGGAGE_COOKIE = 'bagagang-valise';
+
+/**
+ * iPhone : en posant l'icône, le système y recopie une fois les cookies du site, et rien d'autre. Celui-ci porte seulement le code de la
+ * valise (`services/luggage.ts`), inutile sans le texte copié. Il vit un jour ; `null` l'efface, dès que les voyages sont repris.
+ */
+export function leaveForIcon(code: string | null): void {
+  if (!onSite()) return;
+  const path = new URL(publicSite() ?? window.location.origin).pathname;
+  document.cookie = `${LUGGAGE_COOKIE}=${code ?? ''}; Max-Age=${code ? 86_400 : 0}; Path=${path}; Secure; SameSite=Strict`;
+}
+
+/** Le code laissé par Safari, vu de l'icône. */
+export function leftForIcon(): string | null {
+  return (onSite() && new RegExp(`(?:^|; )${LUGGAGE_COOKIE}=([A-Z0-9]{8})(?:;|$)`).exec(document.cookie)?.[1]) || null;
+}
+
 /**
  * L'adresse par laquelle on est entré, lue tout de suite : l'app en change dès son premier écran. Celle d'une invitation
  * contient la clé du voyage : jamais affichée ni notée ailleurs qu'ici.
