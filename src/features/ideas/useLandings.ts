@@ -57,15 +57,18 @@ function surprisesOf(ideas: readonly Idea[]): Surprise[] {
   });
 }
 
-/** Tout ce que l'avion peut trouver ; tant que la page du monde n'est pas arrivée, il vole au-dessus de l'Europe. */
+/**
+ * Tout ce que l'avion peut trouver. L'Europe : les destinations choisies une à une, avec leur phrase (un lieu « connu » peut être un
+ * col d'autoroute). La France et le monde : les lieux les plus connus. Page du monde pas arrivée : il vole au-dessus de l'Europe.
+ */
 export function useLandings(reach: Reach): readonly Surprise[] {
-  const zone = useZoneIdeas(reach === 'EU' ? 'EU' : null).data;
+  const world = useZoneIdeas(null).data;
   const france = useCountryIdeas('FR').data;
   return useMemo(() => {
-    const page = reach === 'FR' ? france : zone;
+    if (reach === 'EU') return CHOSEN;
+    const page = reach === 'FR' ? france : world;
     const found = page ? surprisesOf([...page.sights, ...page.odd]) : [];
-    if (reach === 'EU') return [...CHOSEN, ...found];
     if (reach === 'FR') return [...CHOSEN.filter(({ country }) => country === 'FR'), ...found];
     return found.length > 0 ? found : CHOSEN;
-  }, [reach, zone, france]);
+  }, [reach, world, france]);
 }
