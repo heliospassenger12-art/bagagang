@@ -17,17 +17,19 @@ export function SeasonalEventsBlock({
   cityName,
   tripId,
   meId,
+  onWished,
 }: {
   mode: 'during' | 'later';
   items: readonly StayEvent[];
   cityName: string;
   tripId: ID;
   meId: ID;
+  onWished: () => void;
 }) {
   const { spacing } = useTheme();
   if (items.length === 0) return null;
   const cards = items.map((item) => (
-    <SeasonalEventCard key={item.event.id} item={item} cityName={cityName} tripId={tripId} meId={meId} during={mode === 'during'} />
+    <SeasonalEventCard key={item.event.id} item={item} cityName={cityName} tripId={tripId} meId={meId} during={mode === 'during'} onWished={onWished} />
   ));
   if (mode === 'later') {
     return (

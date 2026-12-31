@@ -1,4 +1,4 @@
-import { groupAgreement, normalizeThemes, profilesForViewer } from './interests';
+import { groupAgreement, normalizeThemes, profilesForViewer, wishCountOf } from './interests';
 import { makeTrip } from './testing';
 import type { ID, InterestTheme, TripInterests, Visibility } from './types';
 
@@ -51,6 +51,18 @@ describe('profilesForViewer', () => {
   });
 });
 
+it('le cœur compte ce que montre la liste : lieux, idées écrites et « pourquoi pas »', () => {
+  const idea = { key: 'kayak', title: 'Kayak', outdoor: true, addedAt: AT };
+  expect(wishCountOf(undefined)).toBe(0);
+  expect(wishCountOf(row('me', [], 'private', { wishes: [colisee], ideas: [idea], maybes: [{ ...colisee, placeId: 'rome-pantheon' }] }))).toBe(3);
+});
+
+it('ce que j’ai refusé ne se pose que sur MON profil, jamais sur celui des autres', () => {
+  const rows = [row('me', ['art'], 'private'), row('lea', ['art'])];
+  expect(profilesForViewer(rows, trip, 'me', ['rome-colosseum']).map((profile) => profile.passed)).toEqual([['rome-colosseum'], undefined]);
+  expect(profilesForViewer(rows, trip, 'me').every((profile) => profile.passed === undefined)).toBe(true);
+});
+
 describe('groupAgreement', () => {
 
   it('les envies écrites comptent par clé : même envie écrite deux fois = deux voix ; une ligne privée ne compte pas', () => {
@@ -89,5 +101,12 @@ describe('groupAgreement', () => {
 
   it('pas de thème « commun » avec un seul contributeur', () => {
     expect(groupAgreement([row('lea', ['art'])], trip, 'me').commonThemes).toEqual([]);
+  });
+
+  it('dit combien de personnes ont donné des thèmes : à 2 sur 4, ce n’est pas « tout le monde »', () => {
+    const agreement = groupAgreement([row('me', ['art', 'monuments']), row('lea', ['art']), row('malik', [], 'group', { wishes: [colisee] }), row('chloe', ['art'], 'private')], trip, 'me');
+    expect(agreement.commonThemes).toEqual(['art']);
+    expect(agreement.contributors).toEqual(['me', 'lea', 'malik']);
+    expect(agreement.tasters).toBe(2);
   });
 });

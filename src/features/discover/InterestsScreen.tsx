@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { GROUP, PRIVATE } from '@/domain/permissions';
 import { searchPlaces } from '@/domain/places';
 import { eventPlaceKinds, FEW_IDEAS, featuredThemes, fittingEvents, fittingThemes, isWildStyle, tripStyle, trustsNearby, type Nearby } from '@/domain/themeGroups';
 import { swipeCenter, swipePool } from '@/domain/swipe';
@@ -13,7 +12,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { useNearby } from '@/features/stay/useNearby';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
-import { addWish, removeWish, setMyInterestsShare, toggleMyTheme } from '@/services/discover';
+import { addWish, removeWish, toggleMyTheme } from '@/services/discover';
 import { toggleEventTaste, useEventTastes } from '@/services/eventTastes';
 import { haptics } from '@/services/haptics';
 import {
@@ -43,6 +42,7 @@ import { ThemePicker } from './ThemePicker';
 import { TripStyleTitle } from './TripStyleTitle';
 import { useDiscoverData } from './useDiscoverData';
 import { useSwipeCandidates } from './useSwipeCandidates';
+import { useWishShare } from './useWishShare';
 
 /**
  * « Mes goûts » : thèmes aimés, lieux incontournables, et qui les voit (privé par défaut).
@@ -112,14 +112,8 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
     void run(() => toggleMyTheme(tripId, theme, me.id));
   };
 
-  const share = (group: boolean) =>
-    run(async () => {
-      await setMyInterestsShare(tripId, group ? GROUP : PRIVATE, me.id);
-      haptics.light();
-      toast.show(group ? t('discover.interests.sharedToast') : t('discover.interests.privateToast'), {
-        icon: group ? 'people' : 'lock-closed',
-      });
-    });
+  // Le choix est écrit sur cette page : un ajout ne le redemande pas.
+  const { share } = useWishShare(ctx);
 
   const finish = async (group: boolean | null) => {
     if (group !== null) await share(group);
@@ -223,7 +217,7 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
           ) : null}
         </View>
 
-        {/* --- Budget (même partage que les goûts) --------------------------------------- */}
+        {/* --- Budget (privé ; se montre à part, jamais avec les goûts) ----------------------- */}
         {toIdeas ? null : (
           <>
             <BudgetEditor ctx={ctx} />

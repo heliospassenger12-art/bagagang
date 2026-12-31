@@ -110,6 +110,13 @@ const SHAPES: Record<string, Record<string, Check>> = {
  * comme des colonnes, que la base refuserait. Un voyage en ligne en clair s'en passe (`withoutSealedOnly`).
  */
 const SEALED_ONLY: Record<string, Record<string, Check>> = {
+  // Mes budgets par voyage, privés (`UserProfile.tripBudgets`) : la fiche est scellée avec MA clé, personne d'autre ne la lit.
+  profiles: {
+    trip_budgets: (value) =>
+      object(value) &&
+      Object.keys(value as Row).length <= 200 &&
+      Object.values(value as Row).every((one) => object(one) && size((one as Row).minMinor) && size((one as Row).maxMinor)),
+  },
   // `guests` : prénoms des amis sans l'app que la dépense cite ; `edited_*` : qui l'a modifiée, et quand.
   expenses: {
     guests: (value) =>

@@ -15,6 +15,7 @@ import { PictureTile } from './PictureTile';
 import { LIVE_SEARCHES, liveSearchQuery, stayMonthLabel, type LiveSearch } from './seasonalDisplay';
 import { SeasonalEventsBlock } from './SeasonalEventsBlock';
 import type { Explorer } from './useExplorer';
+import { useWishShare } from './useWishShare';
 
 const ART: Record<LiveSearch, string> = { concerts: 'concert', matches: 'stadium', popup: 'popupShop', races: 'cityRun' };
 
@@ -26,6 +27,7 @@ export function EventsList({ ctx, explorer }: { ctx: TripContext; explorer: Expl
   const { tripId, me } = ctx;
   const { city, seasonal, stay, placeName } = explorer.data;
   const toast = useToast();
+  const keep = useWishShare(ctx);
   const when = stay ? stayMonthLabel(stay.start) : '';
   // Les matchs ont leur écran ; les autres demandent un lieu et des dates à chercher.
   const searchable = stay !== null && !!placeName;
@@ -39,7 +41,7 @@ export function EventsList({ ctx, explorer }: { ctx: TripContext; explorer: Expl
 
   return (
     <>
-      {city ? <SeasonalEventsBlock mode="during" items={seasonal.during} cityName={city.name} tripId={tripId} meId={me.id} /> : null}
+      {city ? <SeasonalEventsBlock mode="during" items={seasonal.during} cityName={city.name} tripId={tripId} meId={me.id} onWished={keep.wished} /> : null}
       <PictureGrid testID="discover-live">
         {kinds.map((kind) => {
           const what = t(`discover.seasonal.live.${kind}`);
@@ -63,7 +65,8 @@ export function EventsList({ ctx, explorer }: { ctx: TripContext; explorer: Expl
           {t('discover.seasonal.live.hint')}
         </Text>
       ) : null}
-      {city ? <SeasonalEventsBlock mode="later" items={seasonal.later} cityName={city.name} tripId={tripId} meId={me.id} /> : null}
+      {city ? <SeasonalEventsBlock mode="later" items={seasonal.later} cityName={city.name} tripId={tripId} meId={me.id} onWished={keep.wished} /> : null}
+      {keep.sheet}
     </>
   );
 }

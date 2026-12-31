@@ -139,6 +139,16 @@ describe('score et classement', () => {
     expect(ranked.matchedThemes).toEqual(expect.arrayContaining(['monuments', 'history']));
   });
 
+  it('un lieu que j’ai refusé n’est plus dans mes goûts, sauf s’il est dans mes envies ; les goûts des autres comptent toujours', () => {
+    const pantheon = rome.find((place) => place.id === 'rome-pantheon')!;
+    const refused = { ...camille, passed: ['rome-pantheon'] };
+    expect(scorePlace(pantheon, [refused], 500)).toMatchObject({ likedBy: [], matchedThemes: [] });
+    expect(scorePlace(pantheon, [refused], 500).score).toBeLessThan(scorePlace(pantheon, [camille], 500).score);
+    expect(scorePlace(pantheon, [refused, { ...camille, userId: 'pierre' }], 500).likedBy).toEqual(['pierre']);
+    const wish = { placeId: 'rome-pantheon', name: 'Panthéon', latitude: 41.9, longitude: 12.48, addedAt: '2027-05-01T10:00:00.000Z' };
+    expect(scorePlace(pantheon, [{ ...refused, wishes: [wish] }], 500).wishedBy).toEqual(['camille']);
+  });
+
   it('filtre par rayon autour du Colisée (3 km) et par thème', () => {
     const ranked = rankPlaces(rome, { profiles: [camille], anchor: COLISEE, radiusKm: 3, themes: ['museums'] });
     expect(ranked.length).toBeGreaterThan(3);

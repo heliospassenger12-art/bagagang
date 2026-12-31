@@ -5,7 +5,9 @@ paths:
   - "src/features/program/**"
   - "src/features/checklists/**"
   - "src/features/common/*genda*"
-  - "src/features/discover/Budget*"
+  - "src/features/discover/*udget*"
+  - "src/features/discover/useWishShare*"
+  - "src/services/tripBudgets.ts"
   - "src/domain/wishes.ts"
   - "src/domain/interests.ts"
   - "src/domain/programDraft.ts"
@@ -70,6 +72,13 @@ paths:
   `node scripts/stay/trajets.mjs` ; ailleurs, une demande à OpenStreetMap (lieux arrondis à 100 m, logement à 1 km, rien si
   `catalogAutoOff`). Lignes non lues : on ne dit pas qu'il n'y en a pas, on montre la marche et on renvoie à Plans.
 
+- **Qui voit mes envies** (essai du 30/12 : on aimait 8 lieux sans savoir si les autres les voyaient) : à plusieurs, le PREMIER cœur d'un voyage pose
+  « Juste moi / Tout le gang », une seule fois (`useWishShare`, `session.dismissStep(tripId, 'wishes-for')`) ; ensuite chaque ajout dit qui le voit. Dans
+  « Ça vous tente ? », la feuille seulement, rien d'écrit sur la page. Tout partage de goûts passe par ce hook : son message dit que le budget reste privé.
+- **Dans vos goûts** : la raison d'un lieu vient de `reasonOf` (`discoverDisplay.ts`), partout la même : « Dans les goûts de Camille et vous » (des
+  thèmes, pas un avis sur le lieu), « de tout le gang » seulement si tout le gang y est (`useGangSize`, personnes attendues comprises). Un lieu refusé
+  dans « Ça vous tente ? » n'est plus dans MES goûts (`InterestProfile.passed`, lu de `session`, jamais envoyé). « Ça plaît à tout le monde » de même :
+  sinon « En commun, pour l'instant » et le nombre de personnes (`GroupAgreement.tasters`). Le cœur compte ce que montre la liste (`wishCountOf`).
 - Centres d'intérêt (`TripInterests`) : privés par défaut ; seuls les goûts PARTAGÉS comptent dans l'accord du groupe.
   Synchronisés (`tripInterests`, chacun n'écrit que SA ligne). Envies en vrac (`ideas`, `src/domain/wishes.ts`, écran
   `src/features/wishes/`) : même partage que les goûts ; « Moi aussi » COPIE l'envie, ou le lieu voulu par un autre (31/12), dans sa propre ligne (jamais
@@ -93,13 +102,17 @@ paths:
   `max(2, 60/jours)` événements par jour ; domaines officiels exacts seulement (pas de sosie).
   Limite `use_events_credit` : 30 recherches/personne/jour. Sans compte : recherche web neutre (ville + mois).
   Les fonctions serveur (Deno) sont hors de `tsconfig.json` et du lint.
-- Budget du séjour (`TripInterests.budget`, `src/domain/budget.ts`, `setMyBudget`, `src/features/discover/BudgetEditor.tsx`) :
+- **Mon budget est à moi** (essai du 30/12 : partager ses envies montrait son budget sans le dire). Il vit dans la fiche privée
+  (`UserProfile.tripBudgets`, champ SCELLÉ seulement, `keepTripBudget`) ; partager goûts ou envies ne le montre JAMAIS. Le montrer est un geste à part :
+  « Montrer au gang » dans `BudgetEditor`, « Montrer le mien » dans `GroupBudgetCard` (`shareMyBudget`), qui en pose une COPIE dans `TripInterests.budget`
+  et seulement si les envies sont partagées ; repasser ses envies en privé la retire. Toujours lire le sien par `myBudgetOf`, et ce que voit le gang
+  par `budgetShared` : `row.budget` seul ne dit rien (une ligne privée d'avant le 31/12 peut encore le porter).
+- Budget du séjour (`src/domain/budget.ts`, `setMyBudget`, `src/features/discover/BudgetEditor.tsx`) :
   min et max PAR PERSONNE pour tout le séjour sur place, en devise du voyage, réglés par un curseur à deux poignées
   (`RangeSlider` de `@/ui`, crans de `budgetScale` dans la devise du voyage : de 10 en 10 € jusqu'à 1 000 €, de 50 en 50
   jusqu'à 5 000 €, de 100 en 100 jusqu'à 30 000 €, puis « sans limite » ; cran 0 = pas de minimum). Le curseur montre
-  TOUTE l'échelle d'un coup, avec ses repères (une testeuse croyait qu'il s'arrêtait à 1 000 €). Sans budget enregistré, rien n'est fixé avant d'y toucher ; même partage que les goûts (privé par
-  défaut, seuls les budgets PARTAGÉS comptent pour le groupe : fourchette commune = plus haut des minimums, plus bas des
-  maximums ; enveloppe = sommes). Il écarte des Activités et de « Où manger ensuite ? » les lieux plus chers que le
+  TOUTE l'échelle d'un coup, avec ses repères (une testeuse croyait qu'il s'arrêtait à 1 000 €). Sans budget enregistré, rien n'est fixé avant d'y toucher ; seuls les
+  budgets MONTRÉS comptent pour le groupe (fourchette commune = plus haut des minimums, plus bas des maximums ; enveloppe = sommes). Il écarte des Activités et de « Où manger ensuite ? » les lieux plus chers que le
   niveau visé (« Tout voir » les remontre ; même règle pour tous les lieux, partenaires compris) et donne le niveau
   des repas dans « Organiser ». Logement : simple repère « ≈ X la nuit » (l'app ne liste pas de logements). Événements
   non filtrés (Ticketmaster ne donne pas de prix). Tous les repères sont des estimations BagaGang marquées « ≈ ».

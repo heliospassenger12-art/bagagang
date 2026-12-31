@@ -4,7 +4,7 @@ import { createRoot, type Root } from 'test-renderer';
 
 import { SaveFor, type SaveForProps } from './SaveFor';
 
-jest.mock('@/services/companions', () => ({ useParty: () => ({ adults: 1 }) }));
+jest.mock('@/services/companions', () => ({ useGangSize: () => 1 }));
 jest.mock('@/ui', () => {
   const { createElement: h } = jest.requireActual('react');
   const { Text, View } = jest.requireActual('react-native');

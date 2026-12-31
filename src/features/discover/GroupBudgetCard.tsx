@@ -2,15 +2,28 @@ import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { formatMoney } from '@/domain/money';
+import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { Card, Icon, InfoButton, Text, useTheme } from '@/ui';
+import { shareMyBudget } from '@/services/discover';
+import { haptics } from '@/services/haptics';
+import { Button, Card, Icon, InfoButton, Text, useTheme, useToast } from '@/ui';
 
 import { useTripBudget } from './useTripBudget';
 
-/** « Budget du groupe » : fourchette commune par personne et enveloppe totale (budgets PARTAGÉS seulement). */
+/** « Budget du groupe » : fourchette commune par personne et enveloppe totale (budgets MONTRÉS seulement ; « Montrer le mien » d'un toucher). */
 export function GroupBudgetCard({ ctx }: { ctx: TripContext }) {
   const { spacing } = useTheme();
-  const { group, currency } = useTripBudget(ctx);
+  const toast = useToast();
+  const { mine, shown, canShow, group, currency } = useTripBudget(ctx);
+  const showMine = async () => {
+    try {
+      await shareMyBudget(ctx.tripId, true, ctx.me.id);
+      haptics.light();
+      toast.show(t('budget.shown'), { icon: 'people' });
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    }
+  };
   const money = (minor: number) => formatMoney(minor, currency, { compact: true });
   const { commonMinMinor: min, commonMaxMinor: max, totalMinMinor, totalMaxMinor } = group;
 
@@ -66,6 +79,9 @@ export function GroupBudgetCard({ ctx }: { ctx: TripContext }) {
             </Text>
           </>
         )}
+        {mine && !shown && canShow ? (
+          <Button title={t('budget.group.showMine')} icon="people-outline" variant="tonal" size="sm" onPress={() => void showMine()} style={styles.start} testID="group-budget-show-mine" />
+        ) : null}
       </View>
     </Card>
   );
@@ -74,4 +90,5 @@ export function GroupBudgetCard({ ctx }: { ctx: TripContext }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   flex: { flex: 1 },
+  start: { alignSelf: 'flex-start' },
 });

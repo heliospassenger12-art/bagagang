@@ -127,6 +127,10 @@ describe('ligne reçue du serveur', () => {
     expect(interests.ideas).toEqual([]);
     expect(interests.budget).toEqual({ minMinor: null, maxMinor: 10000 });
     expect(fromRemoteRow('tripInterests', { id: 'j', budget: null }).budget).toBeNull();
+    const profile = { id: 'p', trip_budgets: JSON.parse('{"v1": {"minMinor": "x", "maxMinor": 5000, "note": 1}, "v2": 3, "__proto__": {"minMinor": 1, "maxMinor": 2}}') };
+    expect(fromRemoteRow('profiles', profile).tripBudgets).toEqual({ v1: { minMinor: null, maxMinor: 5000 } });
+    expect(fromRemoteRow('profiles', { id: 'p', trip_budgets: null }).tripBudgets).toEqual({});
+    expect(fromRemoteRow('profiles', { id: 'p' })).not.toHaveProperty('tripBudgets');
   });
 
   it('ne crée pas de champ absent', () => {

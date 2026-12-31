@@ -22,6 +22,7 @@ import { deleteFile } from './files';
 import type { ShareableTable } from './guards';
 import { handOverSubgroupsAfterRemoval } from './planningGroups';
 import { syncRemindersForCurrentUser } from './reminderSync';
+import { keepTripBudget } from './tripBudgets';
 
 export interface TripInput {
   name: string;
@@ -296,6 +297,7 @@ export async function removeMember(tripId: ID, userId: ID, actorId: ID): Promise
   requireRemovable(tripId, [userId]);
   const updated = db.update('trips', tripId, { memberIds: trip.memberIds.filter((id) => id !== userId) });
   if (updated) {
+    if (userId === actorId) keepTripBudget(tripId, null, actorId);
     tidySharesAfterRemoval(updated, [userId]);
     await syncRemindersForCurrentUser();
   }
@@ -351,6 +353,7 @@ export async function deleteTrip(tripId: ID, actorId: ID): Promise<void> {
   db.removeWhere('checklistItems', inTrip);
   const checklists = db.removeWhere('checklists', inTrip);
   db.remove('trips', tripId);
+  keepTripBudget(tripId, null, actorId);
 
   // Préférence « masquer les éléments effectués » des listes supprimées : inutile de la garder.
   const hideDone = { ...session.get().hideDoneByChecklist };

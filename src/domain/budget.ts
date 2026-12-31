@@ -3,8 +3,9 @@
  * fourchette commune du groupe, pour ORIENTER les suggestions (lieux, repas, activités, logement).
  *
  * Règles :
- * - le budget suit le partage des goûts (`TripInterests`) : privé, il ne sert qu'à son titulaire ;
- *   seuls les budgets PARTAGÉS comptent pour le groupe (jamais un montant deviné chez un autre) ;
+ * - le budget est privé et rangé dans la fiche de la personne (`UserProfile.tripBudgets`) : partager ses envies ne le
+ *   montre JAMAIS. Le montrer est un geste à part (`shareMyBudget`), qui en pose une copie dans `TripInterests` ;
+ *   seuls les budgets montrés comptent pour le groupe (jamais un montant deviné chez un autre) ;
  * - fourchette commune = le plus haut des minimums et le plus bas des maximums (ce qui va à tout le monde) ;
  * - les repères (part logement / repas / activités, niveaux €, €€, €€€) sont des ESTIMATIONS BagaGang,
  *   toujours affichées avec « ≈ » : ce ne sont jamais des prix de lieux.
@@ -12,7 +13,7 @@
 import { canView } from './permissions';
 import { defaultRate, convertMinor, getCurrency } from './money';
 import type { Place, PlaceKind, PriceLevel } from './places';
-import type { CurrencyCode, ID, Trip, TripBudget, TripInterests } from './types';
+import type { CurrencyCode, ID, Trip, TripBudget, TripInterests, UserProfile } from './types';
 
 /** Plafond d'un montant saisi (10 millions d'unités) : au-delà, c'est une faute de frappe. */
 const MAX_MAJOR = 10_000_000;
@@ -30,6 +31,38 @@ const ACTIVITY_LEVELS_EUR = [5, 20, 45] as const;
 /** Budget vide (aucune borne). */
 export function isEmptyBudget(budget: TripBudget | null | undefined): boolean {
   return !budget || (budget.minMinor === null && budget.maxMinor === null);
+}
+
+type BudgetRow = Pick<TripInterests, 'visibility' | 'budget'>;
+
+/** Vrai si le gang voit ce budget : les envies sont partagées ET la personne a choisi de le montrer. */
+export function budgetShared(row: BudgetRow | null | undefined): boolean {
+  return !!row && row.visibility !== 'private' && !isEmptyBudget(row.budget);
+}
+
+/** Mon budget : celui que je montre, sinon celui de ma fiche, sinon celui d'une ligne privée d'avant (31/12). */
+export function myBudgetOf(
+  row: BudgetRow | null | undefined,
+  profile: Pick<UserProfile, 'tripBudgets'> | null | undefined,
+  tripId: ID,
+): TripBudget | null {
+  const kept = profile?.tripBudgets;
+  const mine = budgetShared(row) ? row?.budget : ((kept && Object.hasOwn(kept, tripId) ? kept[tripId] : null) ?? row?.budget);
+  return mine && !isEmptyBudget(mine) ? mine : null;
+}
+
+/** Voyages dont on garde le budget au plus : les plus anciens s'effacent. */
+export const MOST_TRIP_BUDGETS = 60;
+
+/** Mes budgets, avec celui de ce voyage remplacé (ou retiré avec `null`), le plus récent en dernier. */
+export function withTripBudget(kept: Record<ID, TripBudget> | undefined, tripId: ID, budget: TripBudget | null): Record<ID, TripBudget> {
+  const others = Object.entries(kept ?? {}).filter(([id]) => id !== tripId);
+  return Object.fromEntries([...others, ...(budget && !isEmptyBudget(budget) ? [[tripId, budget] as const] : [])].slice(-MOST_TRIP_BUDGETS));
+}
+
+/** Deux fiches de la même personne réunies : `over` l'emporte voyage par voyage. `undefined` si aucune ne parle de budget. */
+export function joinTripBudgets(under: Record<ID, TripBudget> | undefined, over: Record<ID, TripBudget> | undefined): Record<ID, TripBudget> | undefined {
+  return under && over ? { ...under, ...over } : (over ?? under);
 }
 
 /**
@@ -51,7 +84,7 @@ export function normalizeBudget(budget: TripBudget, currency: CurrencyCode): Tri
 }
 
 export interface GroupBudget {
-  /** Personnes dont le budget est PARTAGÉ et visible (elles seules comptent). */
+  /** Personnes qui montrent leur budget (elles seules comptent). */
   contributors: ID[];
   /** Fourchette commune par personne : plus haut minimum, plus bas maximum (`null` si personne n'en donne). */
   commonMinMinor: number | null;
@@ -63,7 +96,7 @@ export interface GroupBudget {
   totalMaxMinor: number | null;
 }
 
-/** Budget du groupe vu par `viewerId` : seules les lignes PARTAGÉES et visibles comptent (comme les goûts). */
+/** Budget du groupe vu par `viewerId` : seuls les budgets montrés, et visibles par cette personne, comptent. */
 export function groupBudget(
   rows: readonly TripInterests[],
   trip: Pick<Trip, 'id' | 'memberIds'>,
@@ -97,9 +130,9 @@ export function groupBudget(
 
 /**
  * Budget ESTIMÉ de toute l'équipe (sur place, hors trajet aller-retour), vu par `viewerId` :
- * - chaque budget connu compte tel quel : ceux PARTAGÉS et visibles, plus celui de la personne
- *   elle-même (même privé : l'estimation ne s'affiche que chez elle) ;
- * - les autres (participants sans budget partagé, personnes prévues) comptent pour la MOYENNE
+ * - chaque budget connu compte tel quel : ceux que les autres montrent, plus celui de la personne
+ *   elle-même (`mine`, même privé : l'estimation ne s'affiche que chez elle) ;
+ * - les autres (participants sans budget montré, personnes prévues) comptent pour la MOYENNE
  *   des budgets connus. Une borne « sans limite » rend le total ouvert (« au moins … »).
  * `headcount` : participants + personnes prévues (`tripHeadcount`). `null` sans aucun budget connu.
  */
@@ -119,19 +152,17 @@ export function teamEstimate(
   trip: Pick<Trip, 'id' | 'memberIds'>,
   viewerId: ID,
   headcount: number,
+  mine: TripBudget | null,
 ): TeamEstimate | null {
   const members = new Set(trip.memberIds);
-  const known = rows.filter(
-    (row) =>
-      row.tripId === trip.id &&
-      members.has(row.ownerId) &&
-      !isEmptyBudget(row.budget) &&
-      (row.ownerId === viewerId || (row.visibility !== 'private' && canView(row, viewerId, trip))),
+  const shown = rows.filter(
+    (row) => row.tripId === trip.id && row.ownerId !== viewerId && members.has(row.ownerId) && budgetShared(row) && canView(row, viewerId, trip),
   );
+  const known = [...(isEmptyBudget(mine) ? [] : [mine]), ...shown.map((row) => row.budget)];
   if (known.length === 0) return null;
   const people = Math.max(known.length, Math.floor(headcount));
-  const mins = known.map((row) => row.budget?.minMinor ?? 0);
-  const maxs = known.map((row) => row.budget?.maxMinor ?? null);
+  const mins = known.map((budget) => budget?.minMinor ?? 0);
+  const maxs = known.map((budget) => budget?.maxMinor ?? null);
   // Une fourchette « au moins X » sans maximum : on compte X comme repère haut, mais le total reste ouvert.
   const open = maxs.some((value) => value === null);
   const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);

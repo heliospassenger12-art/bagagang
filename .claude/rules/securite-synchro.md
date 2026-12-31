@@ -116,7 +116,7 @@ paths:
   ou une couleur faux MANQUENT, et la valeur de la base reste. La couleur entre dans le dessin de l'avatar : `backdropShapes` ne laisse passer
   que `#RRVVBB`. Une nouvelle colonne de la carte s'ajoute à `CARD`.
 - **Champs que la base ne connaît pas** (`SEALED_ONLY`, `src/domain/sealedShape.ts`, 30/12/2026 ; dépenses : `guests`, `edited_by`,
-  `edited_at`) : la façon d'ajouter une donnée SANS toucher à la base. Ils ne voyagent que dans le contenu chiffré ; un voyage en clair s'en passe
+  `edited_at` ; fiche personnelle : `trip_budgets`) : la façon d'ajouter une donnée SANS toucher à la base. Ils ne voyagent que dans le contenu chiffré ; un voyage en clair s'en passe
   (`withoutSealedOnly`), sinon la file d'envoi se bloquerait. Jamais dans `NEUTRAL_VALUES` ni dans les colonnes. Absents ou faux, ils sont laissés
   de côté et la ligne reste bonne ; une app plus ancienne les ignore (et les perd si elle modifie la ligne) : rien d'indispensable
   n'y va. Écrits par l'app d'un participant, ils sont DÉCLARATIFS : la base ne les vérifie pas (« modifiée par » n'est pas une preuve).

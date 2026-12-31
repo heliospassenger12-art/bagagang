@@ -27,6 +27,7 @@ import { capturedInviteKey, forgetCapturedKey } from './sync/inviteKey';
 import { RemoteFailure, type InvitePreview, type Remote } from './sync/remote';
 import { replaceTripKey } from './sync/tripKeys';
 import { checkSealing, createTripKey, isTripSealed, noteClearTrip } from './sync/vault';
+import { keepTripBudget } from './tripBudgets';
 import { membersWithExpenses } from './trips';
 
 function requireAccount(actorId: ID): { me: ID; remote: Remote } {
@@ -78,6 +79,10 @@ export async function shareTripOnline(tripId: ID, actorId: ID): Promise<void> {
   syncState.addOnlineTrip(tripId);
   noteChange({ table: 'users', id: me, op: 'upsert' });
   noteChange({ table: 'trips', id: tripId, op: 'upsert' });
+  // Mon budget de ce voyage est dans ma fiche privée : mes autres appareils le reçoivent avec lui.
+  db.list('profiles', (row) => row.userId === me && Object.hasOwn(row.tripBudgets ?? {}, tripId)).forEach((row) => {
+    noteChange({ table: 'profiles', id: row.id, op: 'upsert' });
+  });
   // Tout ce que la personne peut écrire dans ce voyage part avec lui (le reste appartient à d'autres).
   TRIP_TABLES.forEach((table) => {
     db.list(table, (row) => row.tripId === tripId).forEach((row) => {
@@ -296,6 +301,7 @@ export async function leaveTrip(tripId: ID, actorId: ID): Promise<void> {
     throw fromRemote(error);
   }
   removeTripLocally(tripId);
+  keepTripBudget(tripId, null, me);
   await syncRemindersForCurrentUser();
 }
 

@@ -4,13 +4,14 @@
  * Règles (décrites par discover.test.ts) :
  * - chacun n'écrit QUE sa propre ligne de goûts (`TripInterests.ownerId` = la personne qui agit) ;
  * - une ligne naît PRIVÉE ; seul son propriétaire la partage ou la repasse en privé ;
+ * - son budget reste dans sa fiche privée : partager ses envies ne le montre jamais (`shareMyBudget` est un geste à part) ;
  * - ajouter un lieu au programme crée un événement du planning par le service du planning
  *   (mêmes contrôles : participant du voyage, privé par défaut, point GPS valide).
  */
 import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
-import { isEmptyBudget, normalizeBudget } from '@/domain/budget';
+import { budgetShared, isEmptyBudget, myBudgetOf, normalizeBudget } from '@/domain/budget';
 import { interestsOf, normalizeThemes } from '@/domain/interests';
 import { profileOf, profileThemes } from '@/domain/profile';
 import { isValidLatitude, isValidLongitude, roundCoordinate } from '@/domain/itinerary';
@@ -24,6 +25,7 @@ import { MAX_IDEAS, makeIdea, parseIdeas } from '@/domain/wishes';
 import { ServiceError } from './errors';
 import { requireTripMember } from './guards';
 import { createPlanEvent } from './planning';
+import { keepTripBudget } from './tripBudgets';
 
 /** Nombre maximal d'envies par personne (une liste courte reste lisible). */
 export const MAX_WISHES = 30;
@@ -63,16 +65,37 @@ export async function setMyThemes(tripId: ID, themes: readonly InterestTheme[], 
 }
 
 /**
- * Règle (ou efface, avec deux bornes vides) le budget de la personne qui agit pour ce voyage, dans la devise
- * du voyage. Même partage que ses goûts. `invalid` si le minimum dépasse le maximum ou si un montant est absurde.
+ * Règle (ou efface, avec deux bornes vides) le budget de la personne qui agit pour ce voyage, dans la devise du voyage. Il reste dans sa
+ * fiche privée ; si elle le montre déjà au gang, le gang voit le nouveau. `invalid` si le minimum dépasse le maximum ou si un montant est absurde.
  */
-export async function setMyBudget(tripId: ID, budget: TripBudget, actorId: ID): Promise<TripInterests> {
-  const row = ensureOwnRow(tripId, actorId);
-  const trip = db.get('trips', tripId);
-  if (!trip) throw new ServiceError('not-found', `trips/${tripId}`);
+export async function setMyBudget(tripId: ID, budget: TripBudget, actorId: ID): Promise<void> {
+  const trip = requireTripMember(tripId, actorId);
   const clean = normalizeBudget(budget, trip.baseCurrency);
   if (!clean) throw new ServiceError('invalid', 'budget');
-  return save(row, { budget: isEmptyBudget(clean) ? null : clean });
+  const mine = isEmptyBudget(clean) ? null : clean;
+  keepTripBudget(tripId, mine, actorId);
+  const row = interestsOf(db.list('tripInterests'), tripId, actorId);
+  // Une ligne privée d'avant le 31/12 portait le budget : elle n'en garde pas de copie.
+  if (row?.budget) save(row, { budget: budgetShared(row) ? mine : null });
+}
+
+/** Le budget quitte la ligne que le gang lit (ou lira) : il ne reste que dans la fiche de son auteur. */
+function withoutBudget(row: TripInterests): Pick<TripInterests, 'budget'> {
+  if (!isEmptyBudget(row.budget)) keepTripBudget(row.tripId, row.budget ?? null, row.ownerId);
+  return row.budget ? { budget: null } : {};
+}
+
+/** Montre SON budget au gang, ou le reprend. `invalid` : ses envies sont privées, ou il n'y a pas de budget à montrer. */
+export async function shareMyBudget(tripId: ID, shown: boolean, actorId: ID): Promise<void> {
+  requireTripMember(tripId, actorId);
+  const row = interestsOf(db.list('tripInterests'), tripId, actorId);
+  if (!shown) {
+    if (row?.budget) save(row, withoutBudget(row));
+    return;
+  }
+  const mine = myBudgetOf(row, profileOf(db.list('profiles'), actorId), tripId);
+  if (!row || row.visibility === 'private' || !mine) throw new ServiceError('invalid', 'no budget to show');
+  save(row, { budget: mine });
 }
 
 /** Ajoute ou retire un thème. */
@@ -216,13 +239,14 @@ export async function setIdeaOutdoor(tripId: ID, key: string, outdoor: boolean |
 }
 
 /**
- * Partage (ou repasse en privé) SES goûts et envies. Seul le propriétaire de la ligne peut le faire :
+ * Partage (ou repasse en privé) SES goûts et envies, jamais son budget. Seul le propriétaire de la ligne peut le faire :
  * la ligne visée est toujours celle de la personne qui agit.
  */
 export async function setMyInterestsShare(tripId: ID, share: ShareSettings, actorId: ID): Promise<TripInterests> {
   const trip = requireTripMember(tripId, actorId);
   const row = ensureOwnRow(tripId, actorId);
-  return save(row, normalizeShare(share, actorId, trip));
+  const next = normalizeShare(share, actorId, trip);
+  return save(row, { ...next, ...(row.visibility === 'private' || next.visibility === 'private' ? withoutBudget(row) : null) });
 }
 
 /** Change le partage d'une ligne précise : refusé si elle n'est pas à la personne qui agit. */

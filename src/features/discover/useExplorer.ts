@@ -8,14 +8,14 @@ import { formatTime } from '@/domain/dates';
 import { startTimeKnown } from '@/domain/eventTime';
 import { familiesOf, isFamily, placesInFamily, snowyFor, type ExploreKey } from '@/domain/families';
 import { farParksNear } from '@/domain/farParks';
-import { INTEREST_THEMES } from '@/domain/interests';
+import { INTEREST_THEMES, wishCountOf } from '@/domain/interests';
 import { osmCacheKey, RADIUS_CHOICES_KM, rankPlaces, type Place, type RankedPlace } from '@/domain/places';
 import { SIGHT_KM } from '@/domain/sights';
 import { fittingThemes, kindFits, tripStyle } from '@/domain/themeGroups';
 import { areaPlaces } from '@/domain/tripCatalog';
 import { useStayCatalog } from '@/features/stay/useStayCatalog';
 import { t } from '@/i18n';
-import { useCompanions } from '@/services/companions';
+import { useCompanions, useGangSize } from '@/services/companions';
 import { useOsmCache } from '@/services/discoverOsm';
 
 import { findPlace, type AwayFrom } from './discoverDisplay';
@@ -116,6 +116,7 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
     [profiles, style],
   );
   const peopleWithThemes = profiles.filter((profile) => profile.themes.length > 0).length;
+  const gangSize = useGangSize(ctx.trip, ctx.me.id);
   const snowy = snowyFor(style, resort !== null, ctx.trip.startDate, ranked);
   const families = useMemo(() => familiesOf(ranked, style, snowy), [ranked, style, snowy]);
   const hasEvents = (!!city && seasonal.during.length + seasonal.later.length > 0) || (!!stay && !!placeName) || !!stayCatalog.focus;
@@ -147,7 +148,8 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
     budgetLevels: budget.levels.max,
     farParks: useMemo(() => farParksNear(FAR_PARKS, anchor, candidates), [anchor, candidates]),
     /** Envies à moi : le nombre écrit sur le cœur. */
-    wishCount: (myRow?.wishes.length ?? 0) + (myRow?.ideas?.length ?? 0),
+    wishCount: wishCountOf(myRow),
+    gangSize,
   };
 }
 

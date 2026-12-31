@@ -7,14 +7,15 @@ import { formatMoney } from '@/domain/money';
 import type { TripBudget } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { setMyBudget } from '@/services/discover';
+import { setMyBudget, shareMyBudget } from '@/services/discover';
 import { haptics } from '@/services/haptics';
-import { Button, Card, InfoButton, RangeSlider, Text, useTheme, useToast } from '@/ui';
+import { Button, Card, InfoButton, RangeSlider, SwitchRow, Text, useTheme, useToast } from '@/ui';
 
 import { levelLabel, useTripBudget } from './useTripBudget';
 
 /**
- * « Mon budget » : un curseur à deux poignées pour tout le séjour sur place, et les repères qui en découlent.
+ * « Mon budget » : un curseur à deux poignées pour tout le séjour sur place, et les repères qui en découlent. Personne d'autre ne le voit,
+ * sauf si la personne touche « Montrer au gang » (jamais proposé pendant la création, où l'on ne partage encore rien).
  * Avec `onDraft` (question « Quel budget ? » de la création), ni titre ni bouton « Enregistrer » : l'écran reçoit le budget réglé
  * (ou `null` si rien n'a changé) et l'enregistre lui-même quand on continue.
  */
@@ -22,7 +23,7 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
   const { tripId, me } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
-  const { mine, currency, days } = useTripBudget(ctx);
+  const { mine, shown, canShow, currency, days } = useTripBudget(ctx);
   // Échelle fixée à l'ouverture, visible en entier : de 0 à « sans limite ». Rien de réglé : les poignées sont aux deux bouts.
   const [scale] = useState(() => budgetScale(currency, mine));
   const empty = isEmptyBudget(mine);
@@ -63,15 +64,27 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
     setRange({ low: 0, high: scale.steps });
   };
 
-  const save = async () => {
+  const run = async (action: () => Promise<void>) => {
     try {
-      await setMyBudget(tripId, budget, me.id);
-      haptics.success();
-      toast.show(minMinor === null && maxMinor === null ? t('budget.cleared') : t('budget.saved'), { tone: 'success' });
+      await action();
     } catch (failure) {
       toast.show(errorMessage(failure, { invalid: t('budget.invalid') }), { tone: 'danger' });
     }
   };
+  const save = () =>
+    run(async () => {
+      await setMyBudget(tripId, budget, me.id);
+      haptics.success();
+      toast.show(minMinor === null && maxMinor === null ? t('budget.cleared') : t('budget.saved'), { tone: 'success' });
+    });
+  // Ce qui se montre est ce qui se lit au-dessus : un réglage pas encore enregistré l'est au passage.
+  const show = (next: boolean) =>
+    run(async () => {
+      if (next && dirty) await setMyBudget(tripId, budget, me.id);
+      await shareMyBudget(tripId, next, me.id);
+      toast.show(t(next ? 'budget.shown' : 'budget.hidden'), { icon: next ? 'people' : 'lock-closed' });
+    });
+  const showable = !onDraft && canShow && (shown || minMinor !== null || maxMinor !== null);
 
   const value = (
     <Text variant={onDraft ? 'title2' : 'title'} weight="bold" accessibilityLiveRegion="polite" style={styles.value} testID="budget-range">
@@ -117,9 +130,13 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
             })}
           </Text>
         ) : null}
-        <Text variant="caption" tone="tertiary">
-          {t('budget.shareNote')}
-        </Text>
+        {showable ? (
+          <SwitchRow label={t('budget.show')} value={shown} onValueChange={(next) => void show(next)} icon={shown ? 'people-outline' : 'lock-closed-outline'} style={styles.flush} testID="budget-share" />
+        ) : (
+          <Text variant="caption" tone="tertiary" testID="budget-who">
+            {t(shown ? 'budget.gangSees' : 'budget.onlyMe')}
+          </Text>
+        )}
         {onDraft ? null : <Button title={t('budget.save')} onPress={() => void save()} testID="budget-save" />}
         {touched ? (
           <Button title={t(onDraft ? 'budget.range.none' : 'budget.clear')} variant="ghost" size="sm" onPress={reset} testID="budget-clear" />
@@ -132,4 +149,6 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
 const styles = StyleSheet.create({
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   value: { flexShrink: 1 },
+  // La carte a déjà sa marge.
+  flush: { paddingHorizontal: 0 },
 });

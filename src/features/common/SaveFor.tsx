@@ -4,13 +4,12 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { GROUP, PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ID, Trip } from '@/domain/types';
 import { t } from '@/i18n';
-import { useParty } from '@/services/companions';
+import { useGangSize } from '@/services/companions';
 import { ActionSheet, Button, Text, useTheme, type ButtonSize, type IconName } from '@/ui';
 
 /** On part à plusieurs : le gang est déjà là, ou attendu. */
 export function useTogether(trip: Trip, userId: ID): boolean {
-  const { adults } = useParty(trip, userId);
-  return adults > 1 || trip.memberIds.length > 1;
+  return useGangSize(trip, userId) > 1;
 }
 
 export interface SaveForProps {

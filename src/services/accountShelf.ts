@@ -9,6 +9,7 @@ import { db, useDbStore, type TableState } from '@/data/db';
 import { session, type SessionState } from '@/data/session';
 import { flushStorage, isStored, lockedStorageKeys, readShelf, removeShelf, writeShelf } from '@/data/storage';
 import { syncState, type SyncState } from '@/data/syncState';
+import { joinTripBudgets } from '@/domain/budget';
 import { replaceIdEverywhere } from '@/domain/sync';
 import type { ID } from '@/domain/types';
 
@@ -87,11 +88,14 @@ export function mergeShelf(shelf: Shelf, visitor: Shelf, userId: ID): Shelf {
   (Object.keys(visitor.tables) as (keyof TableState)[]).forEach((name) => {
     (tables as Record<string, unknown>)[name] = { ...visitor.tables[name], ...shelf.tables[name] };
   });
-  // Une seule fiche privée par personne.
-  if (Object.values(shelf.tables.profiles ?? {}).some((profile) => profile.userId === userId)) {
+  // Une seule fiche privée par personne : celle à l'abri, avec les budgets des voyages faits entre-temps.
+  const kept = Object.values(shelf.tables.profiles ?? {}).find((profile) => profile.userId === userId);
+  if (kept) {
+    const since = Object.values(visitor.tables.profiles).find((profile) => profile.userId === userId && profile.tripBudgets);
     tables.profiles = Object.fromEntries(
       Object.entries(tables.profiles).filter(([id, profile]) => profile.userId !== userId || id in shelf.tables.profiles),
     );
+    if (since) tables.profiles[kept.id] = { ...kept, tripBudgets: joinTripBudgets(since.tripBudgets, kept.tripBudgets) };
   }
   const mine = visitor.session as unknown as Record<string, unknown>;
   const merged: Record<string, unknown> = { ...mine, ...shelf.session };

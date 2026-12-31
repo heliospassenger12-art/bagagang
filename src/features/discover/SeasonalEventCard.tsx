@@ -26,6 +26,7 @@ export function SeasonalEventCard({
   tripId,
   meId,
   during,
+  onWished,
 }: {
   item: StayEvent;
   cityName: string;
@@ -33,6 +34,8 @@ export function SeasonalEventCard({
   meId: ID;
   /** Le rendez-vous croise les dates du séjour. */
   during: boolean;
+  /** Ajouté à mes envies : l'écran dit qui les voit. */
+  onWished: () => void;
 }) {
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
@@ -48,7 +51,8 @@ export function SeasonalEventCard({
     try {
       const added = await addIdeas(tripId, event.name, meId);
       haptics.success();
-      toast.show(t(added > 0 ? 'discover.seasonal.wished' : 'discover.seasonal.alreadyWished'), { tone: added > 0 ? 'success' : undefined });
+      if (added > 0) onWished();
+      else toast.show(t('discover.seasonal.alreadyWished'));
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     } finally {

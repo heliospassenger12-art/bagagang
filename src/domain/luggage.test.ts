@@ -137,6 +137,37 @@ describe('la défaire', () => {
   });
 });
 
+describe('mes budgets', () => {
+  const kept = { minMinor: null, maxMinor: 30000 };
+  const other = { minMinor: null, maxMinor: 90000 };
+  const packed = () => {
+    const tables = safari();
+    tables.profiles[uuid('eeee', 1)].tripBudgets = { [ROME]: kept, [ONLINE]: other };
+    return packLuggage(tables, settings, ME, [rome], null);
+  };
+  const budgets = (tables: LuggageTables) => Object.values(tables.profiles).map((one) => one.tripBudgets);
+
+  it('partent avec leur voyage, et eux seuls', () => {
+    expect(packed().rows.profiles[0].tripBudgets).toEqual({ [ROME]: kept });
+    expect(pack().rows.profiles[0]).not.toHaveProperty('tripBudgets');
+    const tampered = packed();
+    tampered.rows.profiles[0].tripBudgets = { [ROME]: kept, [uuid('cccc', 9)]: other };
+    expect(paste(tampered)?.rows.profiles[0].tripBudgets).toEqual({ [ROME]: kept });
+  });
+
+  it('s’ajoutent à la fiche d’ici, même connecté ; celui déjà réglé ici reste', () => {
+    const here = (signedIn: boolean, tripBudgets?: UserProfile['tripBudgets']) => ({
+      tables: { ...none(), users: byId(person(NEW_ME, 'Zo')), profiles: byId(profile(uuid('eeee', 5), NEW_ME, { homeCurrency: 'CHF', tripBudgets })) },
+      session: { tripOrder: [], pinnedTripIds: [] }, me: NEW_ME, signedIn,
+    });
+    for (const signedIn of [false, true]) {
+      expect(budgets(joinLuggage(here(signedIn), paste(packed()) as Luggage, uuid('bbbb', 9)).tables)).toEqual([{ [ROME]: kept }]);
+      expect(budgets(joinLuggage(here(signedIn, { [ROME]: other }), paste(packed()) as Luggage, uuid('bbbb', 9)).tables)).toEqual([{ [ROME]: other }]);
+    }
+    expect(budgets(joinLuggage(firstOpening, paste(packed()) as Luggage, NEW_ME).tables)).toEqual([{ [ROME]: kept }]);
+  });
+});
+
 describe('un texte collé qui n’est pas le nôtre', () => {
   it('n’est pas un bagage', () => {
     for (const value of [null, 'bonjour', [], {}, { me: ME }, { me: 'moi', rows: {} }, { me: ME, rows: { users: [person(LEA, 'Léa')] } }]) expect(readLuggage(value)).toBeNull();

@@ -106,6 +106,11 @@ export interface UserProfile extends BaseEntity {
   fuelPriceMinor?: number | null;
   /** « Je connais le trajet » : ne plus proposer « Aller à l'aéroport » sur les vols. */
   airportAccessOff?: boolean | null;
+  /**
+   * Mon budget de chaque voyage, pour moi seul : le montrer au gang en pose une copie dans `TripInterests.budget`.
+   * Ne voyage que sous scellé (`SEALED_ONLY`) ; vide après un effacement, absent s'il n'y en a jamais eu.
+   */
+  tripBudgets?: Record<ID, TripBudget>;
 }
 
 export type TripType = 'beach' | 'boat' | 'ski' | 'trek' | 'city' | 'weekend' | 'other';
@@ -695,7 +700,10 @@ export interface TripInterests extends BaseEntity, Shareable {
    * Ce ne sont PAS des envies (absent sur les anciennes lignes : lire avec `?? []`). Même partage que les goûts.
    */
   maybes?: WishPlace[];
-  /** Budget de la personne pour le séjour sur place (absent ou `null` : pas de budget). Même partage que les goûts. */
+  /**
+   * Budget que la personne MONTRE au gang (`shareMyBudget`) ; `null` ou absent : elle n'en montre pas. Partager ses envies
+   * ne le remplit jamais. Son budget privé est dans sa fiche (`UserProfile.tripBudgets`).
+   */
   budget?: TripBudget | null;
 }
 

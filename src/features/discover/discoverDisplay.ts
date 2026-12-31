@@ -238,6 +238,25 @@ export function joinNames(names: readonly string[]): string {
   return `${names.slice(0, -1).join(', ')} ${t('discover.and')} ${names[names.length - 1]}`;
 }
 
+/** « Camille et vous » : les autres d'abord, moi à la fin. */
+export function namesWithMe(ids: readonly ID[], meId: ID, usersById: Readonly<Record<ID, { name: string }>>): string {
+  const others = ids.filter((id) => id !== meId).map((id) => usersById[id]?.name ?? '?');
+  return joinNames(ids.includes(meId) ? [...others, t('discover.group.andYou')] : others);
+}
+
+/** Ce qui fait proposer ce lieu : un incontournable, une envie, des goûts. `gangSize` : « tout le gang » ne se dit que s'ils y sont tous. */
+export function reasonOf(
+  { mustBy, wishedBy, likedBy }: Pick<RankedPlace, 'mustBy' | 'wishedBy' | 'likedBy'>,
+  { meId, usersById, gangSize }: { meId: ID; usersById: Readonly<Record<ID, { name: string }>>; gangSize: number },
+): string | null {
+  const say = (ids: readonly ID[], mine: TKey, of: TKey) => (ids.length === 1 && ids[0] === meId ? t(mine) : t(of, { names: namesWithMe(ids, meId, usersById) }));
+  if (mustBy.length > 0) return say(mustBy, 'discover.screen.mustMine', 'discover.screen.mustOf');
+  if (wishedBy.length > 0) return say(wishedBy, 'discover.screen.wishMine', 'discover.screen.wishOf');
+  if (likedBy.length === 0) return null;
+  if (gangSize > 1 && likedBy.length >= gangSize) return t('discover.screen.tasteEveryone');
+  return say(likedBy, 'discover.screen.tasteMine', 'discover.screen.tasteOf');
+}
+
 export function discoverPath(tripId: ID): string {
   return `/trip/${tripId}/discover`;
 }

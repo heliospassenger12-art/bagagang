@@ -49,7 +49,8 @@ participants ont la clé. L'hébergeur (Supabase) et la titulaire du projet ne v
 7. **À la réception**, le contenu ouvert est encore vérifié (`sealedShape.ts`) : la base ne peut plus
    refuser une dépense aux parts fausses, c'est donc le téléphone qui le fait.
    Quelques champs n'existent QUE là (`SEALED_ONLY`) : qui a modifié une dépense et quand, le prénom d'un ami sans
-   l'app qui l'a payée ou partagée, et qui a changé l'heure d'une étape. Le serveur n'en sait rien.
+   l'app qui l'a payée ou partagée, qui a changé l'heure d'une étape, et le budget de chaque voyage dans la fiche personnelle
+   (fermée avec la clé de la personne : le gang ne le lit que si elle le montre). Le serveur n'en sait rien.
 8. **Signaler un message** : le texte part avec le signalement, sans la clé du voyage.
 
 ## Quand quelqu'un part : une nouvelle clé

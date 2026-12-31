@@ -19,6 +19,7 @@ import { AppState, type AppStateStatus } from 'react-native';
 
 import { db, type Change } from '@/data/db';
 import { syncState } from '@/data/syncState';
+import { joinTripBudgets } from '@/domain/budget';
 import { boxAddress } from '@/domain/keyBoxes';
 import { isBareCard, openCard, pickCard, sealCard } from '@/domain/sealing';
 import {
@@ -257,7 +258,7 @@ async function sendOne(remote: Remote, entry: OutboxEntry): Promise<boolean> {
 
 /**
  * Fiche privée : une seule par personne sur le serveur. Si un autre téléphone en a déjà envoyé une
- * (autre identifiant), on garde la plus récente des deux, sous l'identifiant du serveur.
+ * (autre identifiant), on garde la plus récente des deux, sous l'identifiant du serveur ; les budgets des deux s'ajoutent.
  */
 async function sendProfile(remote: Remote, profile: UserProfile): Promise<boolean> {
   const [existing] = await remote.selectWhere('profiles', 'user_id', [profile.userId]);
@@ -266,14 +267,25 @@ async function sendProfile(remote: Remote, profile: UserProfile): Promise<boolea
     return true;
   }
   const server = fromRemoteRow('profiles', existing);
-  const merged = profile.updatedAt > server.updatedAt ? { ...profile, id: server.id, createdAt: server.createdAt } : server;
+  const merged: UserProfile =
+    profile.updatedAt > server.updatedAt
+      ? { ...profile, id: server.id, createdAt: server.createdAt, tripBudgets: joinTripBudgets(server.tripBudgets, profile.tripBudgets) }
+      : server;
   if (merged !== server) await remote.save('profiles', toRemoteRow('profiles', merged));
   adoptProfile(merged);
   return true;
 }
 
-/** Range la fiche du serveur sur le téléphone, à la place d'une copie locale d'un autre identifiant. */
-function adoptProfile(profile: UserProfile): void {
+/**
+ * Range la fiche du serveur sur le téléphone, à la place d'une copie locale d'un autre identifiant. Y restent les budgets qu'elle ne peut
+ * pas connaître : ceux des voyages qui n'existent qu'ici ; tous, si elle vient d'une version de l'app qui n'en parlait pas.
+ */
+function adoptProfile(server: UserProfile): void {
+  const here = db
+    .list('profiles', (row) => row.userId === server.userId)
+    .flatMap((row) => Object.entries(row.tripBudgets ?? {}))
+    .filter(([tripId]) => !server.tripBudgets || (!!db.get('trips', tripId) && !syncState.isTripOnline(tripId)));
+  const profile = here.length > 0 ? { ...server, tripBudgets: joinTripBudgets(server.tripBudgets, Object.fromEntries(here)) } : server;
   db.list('profiles', (row) => row.userId === profile.userId && row.id !== profile.id).forEach((old) => {
     db.applyRemote({ table: 'profiles', op: 'delete', id: old.id, row: null, at: profile.updatedAt });
     syncState.set({ outbox: syncState.get().outbox.filter((entry) => !(entry.table === 'profiles' && entry.id === old.id)) });

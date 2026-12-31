@@ -66,6 +66,8 @@ export interface InterestProfile {
   maybes?: WishPlace[];
   /** `true` si la ligne est partagée (au groupe ou à certains), `false` si privée. */
   shared: boolean;
+  /** Lieux que la personne affichée a refusés : ses thèmes ne les lui proposent plus. Vient de SON téléphone, jamais de la ligne partagée. */
+  passed?: readonly string[];
 }
 
 function toProfile(row: TripInterests): InterestProfile {
@@ -96,18 +98,24 @@ export function interestsOf(
   return rows.find((row) => row.tripId === tripId && row.ownerId === userId);
 }
 
+/** Combien d'envies une personne a : lieux, idées écrites et « pourquoi pas ». Le même nombre sur le cœur et dans la liste. */
+export function wishCountOf(row: Pick<TripInterests, 'wishes' | 'ideas' | 'maybes'> | undefined): number {
+  return (row?.wishes.length ?? 0) + (row?.ideas?.length ?? 0) + (row?.maybes?.length ?? 0);
+}
+
 /**
  * Profils servant aux suggestions de `viewerId` : sa propre ligne (même privée) et celles que les
- * autres ont partagées avec lui. Une ligne privée d'un autre n'est jamais lue.
+ * autres ont partagées avec lui. Une ligne privée d'un autre n'est jamais lue. `passed` : ce que LUI a refusé.
  */
 export function profilesForViewer(
   rows: readonly TripInterests[],
   trip: Pick<Trip, 'id' | 'memberIds'>,
   viewerId: ID,
+  passed: readonly string[] = [],
 ): InterestProfile[] {
   return rowsOfTrip(rows, trip)
     .filter((row) => row.ownerId === viewerId || (row.visibility !== 'private' && canView(row, viewerId, trip)))
-    .map(toProfile);
+    .map((row) => (row.ownerId === viewerId && passed.length > 0 ? { ...toProfile(row), passed } : toProfile(row)));
 }
 
 export interface ThemeVote {
@@ -135,7 +143,9 @@ export interface GroupAgreement {
   contributors: ID[];
   /** Thèmes partagés, du plus populaire au moins populaire. */
   themes: ThemeVote[];
-  /** Thèmes aimés par TOUS les contributeurs (s'ils sont au moins deux). */
+  /** Combien de personnes ont partagé des thèmes : « tout le monde » ne se dit que si c'est tout le gang. */
+  tasters: number;
+  /** Thèmes aimés par TOUTES ces personnes (si elles sont au moins deux). */
   commonThemes: InterestTheme[];
   /** Envies partagées, les plus demandées d'abord. */
   wishes: WishVote[];
@@ -190,9 +200,8 @@ export function groupAgreement(
   const themes = Array.from(themeVotes, ([theme, userIds]) => ({ theme, userIds })).sort(
     (a, b) => b.userIds.length - a.userIds.length || order(a.theme) - order(b.theme),
   );
-  const withThemes = shared.filter((row) => row.themes.length > 0).length;
-  const commonThemes =
-    withThemes >= 2 ? themes.filter((vote) => vote.userIds.length === withThemes).map((vote) => vote.theme) : [];
+  const tasters = shared.filter((row) => normalizeThemes(row.themes).length > 0).length;
+  const commonThemes = tasters >= 2 ? themes.filter((vote) => vote.userIds.length === tasters).map((vote) => vote.theme) : [];
   // « Pourquoi pas » : compté seulement pour un lieu que quelqu'un veut vraiment.
   for (const row of shared) {
     for (const maybe of row.maybes ?? []) {
@@ -211,5 +220,5 @@ export function groupAgreement(
   const ideas = Array.from(ideaVotes.values()).sort(
     (a, b) => b.userIds.length - a.userIds.length || a.idea.title.localeCompare(b.idea.title, 'fr'),
   );
-  return { contributors, themes, commonThemes, wishes, ideas };
+  return { contributors, themes, tasters, commonThemes, wishes, ideas };
 }

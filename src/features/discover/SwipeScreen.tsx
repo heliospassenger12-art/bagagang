@@ -4,6 +4,7 @@ import { Animated, Image, PanResponder, StyleSheet, useWindowDimensions, View } 
 
 import { useSession } from '@/data/session';
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { wishCountOf } from '@/domain/interests';
 import { photoCredit } from '@/domain/placePhotos';
 import type { GeoPoint } from '@/domain/itinerary';
 import { POLAR_IDEAS, polarCard, polarKeyOf, polarKeysFor } from '@/domain/polarIdeas';
@@ -15,6 +16,7 @@ import { ideaKey } from '@/domain/wishes';
 import { excursionsPath } from '@/features/planning/excursionDisplay';
 import { PrepNextButton, TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
+import { useGangSize } from '@/services/companions';
 import { addMaybe, addWish, joinIdea, removeIdea, removeMaybe, removeWish, skipPlace, unskipPlace } from '@/services/discover';
 import { useEventTastes } from '@/services/eventTastes';
 import { addPolarPhotos } from '@/services/aroundPlaces';
@@ -23,7 +25,7 @@ import { knownPlacePhoto, loadPlacePhoto } from '@/services/placePhotos';
 import { Button, Card, EmptyState, Icon, PressableScale, RemoteImage, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 import { brand } from '@/ui/brand';
 
-import { joinNames, placeLine, placePath, programPath, themeLabel, themesPath } from './discoverDisplay';
+import { joinNames, placeLine, placePath, programPath, reasonOf, themeLabel, themesPath } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { EventTastesCard } from './EventTastesCard';
 import { kindDrawing } from './kindArt';
@@ -32,6 +34,7 @@ import { WishesHeart } from './RoundIcon';
 import { useDiscoverData } from './useDiscoverData';
 import { usePlacePhoto } from './usePlacePhoto';
 import { useSwipeCandidates } from './useSwipeCandidates';
+import { useWishShare } from './useWishShare';
 
 type Action = SwipeAction;
 
@@ -61,6 +64,8 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const tripDays = tripDurationDays(trip.startDate, trip.endDate);
   const data = useDiscoverData(ctx);
   const mustLeft = mustsLeft(data.myRow?.wishes ?? [], tripDays);
+  const gangSize = useGangSize(trip, me.id);
+  const keep = useWishShare(ctx);
   const skipped = useSession((state) => state.skippedPlacesByKey?.[swipeKey(tripId, me.id)]);
 
   // Le paquet est tiré UNE fois à l'ouverture (et quand on demande à revoir les idées passées) :
@@ -156,6 +161,8 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
     }
     setHistory((list) => [...list, { placeId: current.place.id, action }]);
     setIndex((value) => value + 1);
+    // Premier « J'aime » d'un voyage à plusieurs : « Juste moi » ou « Tout le gang » ? Rien d'écrit sur la carte.
+    if (action === 'like' || action === 'must') keep.wished(null);
   };
 
   const decide = (action: Action) => {
@@ -247,7 +254,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
       right={
         <>
         <PrepNextButton />
-        <WishesHeart tripId={tripId} count={(data.myRow?.wishes.length ?? 0) + (data.myRow?.ideas?.length ?? 0)} />
+        <WishesHeart tripId={tripId} count={wishCountOf(data.myRow)} />
         </>
       }
     />
@@ -334,12 +341,13 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
             <Button title={t('discover.swipe.restart')} variant="ghost" icon="refresh-outline" onPress={() => void restart()} testID="swipe-restart" />
           ) : null}
         </View>
+        {keep.sheet}
       </Screen>
     );
   }
 
   // --- Carte en cours ------------------------------------------------------------------------
-  const { place, likedBy, wishedBy, mustBy, distanceMeters } = current;
+  const { place, likedBy, wishedBy, distanceMeters } = current;
   // La distance se lit depuis le logement ; depuis le centre, seulement au-delà des 15 km annoncés.
   const fromHome = center?.kind === 'lodging';
   const far = distanceMeters !== null && distanceMeters > SWIPE_RADIUS_KM * 1000;
@@ -347,25 +355,9 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const facts = idea
     ? [t('discover.polar.label')]
     : placeLine({ place, distanceMeters: fromHome || wide || far ? distanceMeters : null }, fromHome ? 'lodging' : data.city || data.centerKnown ? 'center' : undefined);
-  const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
-  const peopleWithThemes = data.profiles.filter((profile) => profile.themes.length > 0).length;
-  const reason =
-    mustBy.length > 0
-      ? mustBy.length === 1 && mustBy[0] === me.id
-        ? t('discover.screen.mustMine')
-        : t('discover.screen.mustOf', { names: joinNames(mustBy.map(nameOf)) })
-      : wishedBy.length > 0
-      ? wishedBy.length === 1 && wishedBy[0] === me.id
-        ? t('discover.screen.wishMine')
-        : t('discover.screen.wishOf', { names: joinNames(wishedBy.map(nameOf)) })
-      : likedBy.length > 0
-        ? likedBy.length === peopleWithThemes && peopleWithThemes > 1
-          ? t('discover.screen.matchEveryone')
-          : // Seul (ou seul concerné) : tout vient de mes thèmes, inutile de l'écrire sur chaque carte.
-            likedBy.length === 1 && likedBy[0] === me.id
-            ? null
-            : t('discover.screen.matchFor', { names: joinNames(likedBy.map(nameOf)) })
-        : null;
+  // Seul (ou seul concerné) : tout vient de mes thèmes, inutile de l'écrire sur chaque carte.
+  const onlyMyTastes = wishedBy.length === 0 && likedBy.length === 1 && likedBy[0] === me.id;
+  const reason = onlyMyTastes ? null : reasonOf(current, { meId: me.id, usersById, gangSize });
   const rotate = pan.x.interpolate({ inputRange: [-width, 0, width], outputRange: ['-12deg', '-1.5deg', '9deg'] });
   const likeOpacity = pan.x.interpolate({ inputRange: [0, SWIPE_THRESHOLD], outputRange: [0, 1], extrapolate: 'clamp' });
   const skipOpacity = pan.x.interpolate({ inputRange: [-SWIPE_THRESHOLD, 0], outputRange: [1, 0], extrapolate: 'clamp' });
@@ -487,6 +479,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
         </View>
       </Animated.View>
       </View>
+      {keep.sheet}
     </Screen>
   );
 }

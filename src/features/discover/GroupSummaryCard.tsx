@@ -13,10 +13,12 @@ export interface GroupSummaryCardProps {
   agreement: GroupAgreement;
   myRow: TripInterests | undefined;
   usersById: Record<ID, User>;
+  /** Combien on est, personnes attendues comprises. */
+  gangSize: number;
 }
 
 /** En tête des envies du groupe : l'accord du groupe en un coup d'œil, et l'accès à ses propres goûts. */
-export function GroupSummaryCard({ tripId, agreement, myRow, usersById }: GroupSummaryCardProps) {
+export function GroupSummaryCard({ tripId, agreement, myRow, usersById, gangSize }: GroupSummaryCardProps) {
   const { colors, radius, spacing } = useTheme();
   const contributors = agreement.contributors.map((id) => usersById[id]).filter((user): user is User => !!user);
   const myThemes = myRow?.themes.length ?? 0;
@@ -30,9 +32,11 @@ export function GroupSummaryCard({ tripId, agreement, myRow, usersById }: GroupS
         <View style={[styles.flex, { gap: 2 }]}>
           <Text variant="headline">{t('discover.screen.groupCardTitle')}</Text>
           <Text variant="footnote" tone="secondary">
-            {contributors.length > 0
-              ? tn('discover.screen.groupCardSummary', contributors.length)
-              : t('discover.screen.groupCardEmpty')}
+            {contributors.length === 0
+              ? t('discover.screen.groupCardEmpty')
+              : contributors.length >= gangSize
+                ? t('discover.screen.groupCardEveryone')
+                : tn('discover.screen.groupCardSummary', contributors.length, { total: gangSize })}
           </Text>
         </View>
         {contributors.length > 0 ? <AvatarStack users={contributors} size={26} ringColor={colors.surface} /> : null}

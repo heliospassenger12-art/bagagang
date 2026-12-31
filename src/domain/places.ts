@@ -237,7 +237,7 @@ export interface RankedPlace {
   score: number;
   /** Distance au point « Autour de… », en mètres (`null` sans point). */
   distanceMeters: number | null;
-  /** Personnes dont au moins un thème correspond. */
+  /** Personnes dont au moins un thème correspond (sauf la personne affichée, si elle a refusé ce lieu). */
   likedBy: ID[];
   /** Thèmes du lieu aimés par quelqu'un. */
   matchedThemes: InterestTheme[];
@@ -257,11 +257,11 @@ export function scorePlace(
   radiusKm: number = DEFAULT_RADIUS_KM,
 ): Omit<RankedPlace, 'place' | 'distanceMeters'> {
   const people = profiles.filter((profile) => profile.themes.length > 0);
-  const likedBy = people
-    .filter((profile) => profile.themes.some((theme) => place.themes.includes(theme)))
-    .map((profile) => profile.userId);
+  // Un lieu refusé dans « Ça vous tente ? » n'est plus « dans vos goûts », même si son thème l'est.
+  const fans = people.filter((profile) => !profile.passed?.includes(place.id) && profile.themes.some((theme) => place.themes.includes(theme)));
+  const likedBy = fans.map((profile) => profile.userId);
   const matched = new Set<InterestTheme>();
-  for (const profile of people) for (const theme of profile.themes) if (place.themes.includes(theme)) matched.add(theme);
+  for (const profile of fans) for (const theme of profile.themes) if (place.themes.includes(theme)) matched.add(theme);
   const matchedThemes = place.themes.filter((theme) => matched.has(theme));
   const wishedBy = profiles
     .filter((profile) => profile.wishes.some((wish) => wish.placeId === place.id))

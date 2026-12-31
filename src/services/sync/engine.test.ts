@@ -10,6 +10,7 @@ import { db, useDbStore, type TableState } from '@/data/db';
 import { session, type SessionState } from '@/data/session';
 import { syncState, type SyncState } from '@/data/syncState';
 import { computeBalances } from '@/domain/balances';
+import { toRemoteRow } from '@/domain/sync';
 import { makeAlbum, makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from '@/domain/testing';
 import { readExcursion, writeExcursionNotes } from '@/domain/excursion';
 import { DEFAULT_MONTAGE_EDIT } from '@/domain/montageEdit';
@@ -21,7 +22,7 @@ import { completeLinkSignIn, forgetAccountLocally, linkAccount } from '@/service
 import { sendTextMessage, toggleMessageReaction } from '@/services/chat';
 import { sendPlaceToChat } from '@/services/chatShare';
 import { ServiceError } from '@/services/errors';
-import { addIdeas, joinIdea, setMyInterestsShare } from '@/services/discover';
+import { addIdeas, joinIdea, setMyBudget, setMyInterestsShare } from '@/services/discover';
 import { createInvite, inviteLink, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
 import * as filesModule from '@/services/files';
 import { setPlannedGuests } from '@/services/trips';
@@ -34,7 +35,8 @@ import { settleForTests, setRemoteForTests, stopSync, syncNow } from './engine';
 import * as clientModule from './client';
 import { createFakeServer, type FakeServer } from './fakeRemote';
 import { setPendingLinkForTests } from './linkSignIn';
-import { resetVaultForTests } from './vault';
+import { sealedRemote } from './sealedRemote';
+import { resetVaultForTests, vault } from './vault';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -140,6 +142,7 @@ beforeEach(() => {
 afterEach(() => {
   stopSync();
   setRemoteForTests(undefined);
+  mockIds.distinct = false;
 });
 
 /** Alice crée un voyage sur son téléphone, se connecte et le met en ligne. */
@@ -1157,6 +1160,61 @@ describe('cartes postales, films souvenirs et fiche privée', () => {
     await signIn(BRUNO);
     expect(db.list('profiles')).toEqual([]);
     expect(await server.as(BRUNO).selectWhere('profiles', 'user_id', [ALICE])).toEqual([]);
+  });
+
+  it('mes budgets suivent sur mon 2e téléphone, sous scellé seulement ; un effacement aussi, et celui d’un voyage d’ici reste', async () => {
+    const budget = (maxMinor: number) => ({ minMinor: null, maxMinor });
+    const mine = () => db.list('profiles')[0]?.tripBudgets;
+    const HERE = '77777777-0000-4000-8000-0000000000e1';
+    const PHONE_2 = 'a0000000-0000-4000-8000-0000000000aa';
+    mockIds.distinct = true;
+
+    // Avant la connexion, puis voyage mis en ligne.
+    newPhone(LOCAL_A, 'Alice');
+    db.insert('trips', makeTrip({ id: TRIP, memberIds: [LOCAL_A], createdBy: LOCAL_A }));
+    await setMyBudget(TRIP, budget(60000), LOCAL_A);
+    await signIn(ALICE);
+    await shareTripOnline(TRIP, ALICE);
+    await settle();
+    expect(mine()).toEqual({ [TRIP]: budget(60000) });
+    const line = JSON.stringify([...server.tables.profiles.values(), ...server.tables.trip_interests.values()]);
+    expect(line).not.toContain('60000');
+    const first = snapshot();
+
+    // Second téléphone : il avait déjà un budget pour un voyage qui n'existe que chez lui.
+    newPhone(PHONE_2, 'Alice');
+    db.insert('trips', makeTrip({ id: HERE, memberIds: [PHONE_2], createdBy: PHONE_2 }));
+    await setMyBudget(HERE, budget(20000), PHONE_2);
+    await signIn(ALICE);
+    if (SEALED) await enterRecoveryCode(first.sync.recoveryCode ?? '');
+    await settle();
+    expect(db.list('profiles')).toHaveLength(1);
+    // Base pas encore chiffrée : les budgets ne quittent pas le téléphone.
+    expect(mine()).toEqual(SEALED ? { [TRIP]: budget(60000), [HERE]: budget(20000) } : { [HERE]: budget(20000) });
+    const second = snapshot();
+
+    // Le premier efface le sien : l'autre l'apprend, et garde celui du voyage que lui seul connaît.
+    restore(first);
+    await settle();
+    await setMyBudget(TRIP, { minMinor: null, maxMinor: null }, ALICE);
+    await settle();
+    restore(second);
+    await settle();
+    expect(mine()).toEqual({ [HERE]: budget(20000) });
+  });
+
+  it('une fiche envoyée par une version de l’app qui ignore les budgets ne les efface pas', async () => {
+    newPhone(LOCAL_A, 'Alice');
+    db.insert('trips', makeTrip({ id: TRIP, memberIds: [LOCAL_A], createdBy: LOCAL_A }));
+    await setMyBudget(TRIP, { minMinor: null, maxMinor: 60000 }, LOCAL_A);
+    await signIn(ALICE);
+    await shareTripOnline(TRIP, ALICE);
+    await settle();
+    const [{ tripBudgets, ...before }] = db.list('profiles');
+    expect(tripBudgets).toEqual({ [TRIP]: { minMinor: null, maxMinor: 60000 } });
+    await sealedRemote(server.as(ALICE), vault).save('profiles', toRemoteRow('profiles', { ...before, themes: ['art'], updatedAt: '2030-01-01T00:00:00.000Z' }));
+    await settle();
+    expect(db.list('profiles')).toEqual([expect.objectContaining({ themes: ['art'], tripBudgets })]);
   });
 });
 

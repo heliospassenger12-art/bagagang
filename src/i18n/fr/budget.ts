@@ -18,7 +18,12 @@ export const budget = {
   saved: 'Budget enregistré',
   cleared: 'Budget effacé',
   invalid: 'Le minimum doit être plus petit que le maximum.',
-  shareNote: 'Partagé comme vos goûts : le groupe le voit seulement si vous les partagez.',
+  /** Qui voit mon budget : personne, tant que je ne le montre pas moi-même. */
+  onlyMe: 'Personne d’autre ne le voit.',
+  gangSees: 'Le gang le voit.',
+  show: 'Montrer au gang',
+  shown: 'Le gang voit votre budget.',
+  hidden: 'Votre budget est de nouveau privé.',
   guide: '≈ {perDay} par jour · logement ≈ {lodging} la nuit · repas {meal} · activités {activities}',
   guideTitle: 'Repères',
   guideInfo:
@@ -33,10 +38,11 @@ export const budget = {
     commonMax: 'Jusqu’à {max} par personne',
     commonMin: 'Au moins {min} par personne',
     total: 'Enveloppe du groupe : {range}',
-    people: 'Budgets partagés : {count}',
+    people: 'Budgets montrés : {count}',
     conflict: 'Les budgets ne se recoupent pas : à discuter ensemble.',
-    none: 'Personne n’a encore partagé de budget.',
-    info: 'Seuls les budgets PARTAGÉS comptent. La fourchette commune prend le plus haut des minimums et le plus bas des maximums : ce qui va à tout le monde. Un budget privé ne sert qu’à son titulaire.',
+    none: 'Personne n’a encore montré son budget.',
+    showMine: 'Montrer le mien',
+    info: 'Seuls les budgets que chacun a choisi de MONTRER comptent. La fourchette commune prend le plus haut des minimums et le plus bas des maximums : ce qui va à tout le monde. Un budget privé ne sert qu’à la personne qui l’a réglé.',
   },
   team: {
     title: 'Budget estimé du voyage',
@@ -55,7 +61,7 @@ export const budget = {
     setBudget: 'Mon budget',
     addPeople: 'Ajouter des personnes prévues',
     info:
-      'Estimation BagaGang, pas un devis. Chaque budget connu compte tel quel (ceux partagés avec vous, et le vôtre). Les autres participants et les personnes prévues comptent pour la moyenne de ces budgets. Le budget de chacun couvre le séjour sur place (logement, repas, activités), sans le trajet aller-retour. Un budget « sans limite » rend le total ouvert.',
+      'Estimation BagaGang, pas un devis. Chaque budget connu compte tel quel (ceux que les autres montrent, et le vôtre). Les autres participants et les personnes prévues comptent pour la moyenne de ces budgets. Le budget de chacun couvre le séjour sur place (logement, repas, activités), sans le trajet aller-retour. Un budget « sans limite » rend le total ouvert.',
   },
   discover: {
     line: 'Budget : repas {meal} · activités {activities}',

@@ -130,6 +130,15 @@ function safeBudget(value: unknown): Row | null {
   return { minMinor: bound(value.minMinor), maxMinor: bound(value.maxMinor) };
 }
 
+/** Mes budgets par voyage. `Object.fromEntries` : une clé « __proto__ » n'atteint jamais le prototype. */
+function safeTripBudgets(value: unknown): Row {
+  if (!isRecord(value)) return {};
+  return Object.fromEntries(Object.entries(value).flatMap(([tripId, one]) => {
+    const budget = tripId === '__proto__' ? null : safeBudget(one);
+    return budget ? [[tripId, budget]] : [];
+  }));
+}
+
 /** Dessin d'une carte postale : on garde tout, sauf une photo dont le fichier n'est pas un chemin partagé. */
 function safeDesign(value: unknown): Row {
   if (!isRecord(value)) return {};
@@ -162,6 +171,7 @@ const JSON_COLUMNS: Record<string, Record<string, (value: unknown) => unknown>> 
   postcards: { design: safeDesign, sends: safeSends },
   montages: { edit: (value) => (isRecord(value) ? value : {}) },
   tripInterests: { wishes: safeWishes, maybes: safeWishes, ideas: safeIdeas, budget: safeBudget },
+  profiles: { tripBudgets: safeTripBudgets },
 };
 
 /**

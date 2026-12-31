@@ -3,15 +3,16 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { GROUP } from '@/domain/permissions';
 import type { ID, WishIdea, WishPlace } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { GroupSummaryCard } from '@/features/discover/GroupSummaryCard';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
+import { useWishShare } from '@/features/discover/useWishShare';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
-import { joinNames, swipePath, themesPath } from '@/features/discover/discoverDisplay';
-import { addIdeas, addWish, joinIdea, removeIdea, removeMaybe, removeWish, setIdeaOutdoor, setMyInterestsShare, setWishMust } from '@/services/discover';
+import { namesWithMe, swipePath, themesPath } from '@/features/discover/discoverDisplay';
+import { useGangSize } from '@/services/companions';
+import { addIdeas, addWish, joinIdea, removeIdea, removeMaybe, removeWish, setIdeaOutdoor, setWishMust } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { ServiceError } from '@/services/errors';
 import {
@@ -75,6 +76,8 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
   const { spacing } = useTheme();
   const toast = useToast();
   const { myRow, agreement } = useDiscoverData(ctx);
+  const gangSize = useGangSize(ctx.trip, me.id);
+  const keep = useWishShare(ctx);
   const [draft, setDraft] = useState('');
   // « Mes envies » ou « Le groupe » : choisi depuis Explorer (`?show=mine|group`), modifiable ici.
   const params = useLocalSearchParams<{ show?: string | string[]; add?: string }>();
@@ -87,7 +90,6 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
   const myIdeas = useMemo(() => myRow?.ideas ?? [], [myRow]);
   const myPlaces = useMemo(() => myRow?.wishes ?? [], [myRow]);
   const myMaybes = useMemo(() => myRow?.maybes ?? [], [myRow]);
-  const isPrivate = (myRow?.visibility ?? 'private') === 'private';
 
   const rows = useMemo<Row[]>(() => {
     const byKey = new Map<string, Row>();
@@ -158,8 +160,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
   // Mes envies encore privées restent dans « Mes envies ».
   const groupRows = rows.filter((row) => row.shared && row.userIds.length > 0);
   const shownRows = show === 'mine' ? myRows : groupRows;
-  const nameOf = (id: ID) => (id === me.id ? t('discover.group.you') : (ctx.usersById[id]?.name ?? '?'));
-  const mustLabel = (ids: ID[]) => (ids.length === 1 && ids[0] === me.id ? t('wishes.mustMine') : t('wishes.mustOf', { names: joinNames(ids.map(nameOf)) }));
+  const mustLabel = (ids: ID[]) => (ids.length === 1 && ids[0] === me.id ? t('wishes.mustMine') : t('wishes.mustOf', { names: namesWithMe(ids, me.id, ctx.usersById) }));
   const subtitleOf = (row: Row) =>
     [
       row.mustIds.length > 0 ? mustLabel(row.mustIds) : row.isPlace ? t('wishes.place') : null,
@@ -184,14 +185,8 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
       const count = await addIdeas(tripId, draft, me.id);
       setDraft('');
       haptics.success();
-      toast.show(count > 0 ? tn('wishes.added', count) : t('wishes.nothingNew'), { tone: count > 0 ? 'success' : undefined });
-    });
-
-  const share = () =>
-    run(async () => {
-      await setMyInterestsShare(tripId, GROUP, me.id);
-      haptics.light();
-      toast.show(t('wishes.shared'), { icon: 'people' });
+      if (count > 0) keep.wished(tn('wishes.added', count));
+      else toast.show(t('wishes.nothingNew'));
     });
 
   return (
@@ -206,7 +201,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
       }
       testID="wishes-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
-        {isPrivate && myIdeas.length > 0 ? (
+        {keep.together && keep.isPrivate && myRows.length > 0 ? (
           <Card testID="wishes-private">
             <View style={[styles.row, { gap: spacing.sm }]}>
               <Icon name="lock-closed-outline" tone="secondary" />
@@ -222,7 +217,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
               icon="people-outline"
               variant="secondary"
               size="sm"
-              onPress={() => void share()}
+              onPress={() => void keep.share(true)}
               style={{ marginTop: spacing.sm, alignSelf: 'flex-start' }}
               testID="wishes-share"
             />
@@ -243,7 +238,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
             accessibilityLabel={t('wishes.show')}
             testID="wishes-show"
           />
-          {show === 'group' && ctx.members.length > 1 ? <GroupSummaryCard tripId={tripId} agreement={agreement} myRow={myRow} usersById={ctx.usersById} /> : null}
+          {show === 'group' && ctx.members.length > 1 ? <GroupSummaryCard tripId={tripId} agreement={agreement} myRow={myRow} usersById={ctx.usersById} gangSize={gangSize} /> : null}
           <Card padding="none" testID="wishes-list">
             {shownRows.length === 0 ? (
               <View style={{ padding: spacing.lg, gap: spacing.md }}>
@@ -259,7 +254,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
                     subtitle={subtitleOf(row)}
                     accessibilityLabel={t('wishes.votesA11y', { title: row.title, votes: subtitleOf(row) })}
                     left={<Icon name={row.mustIds.length > 0 ? 'star' : row.userIds.length === 0 ? 'thumbs-up-outline' : row.isPlace ? 'location-outline' : 'bulb-outline'} tone={row.mustIds.length > 0 ? 'primary' : 'accent'} />}
-                    right={<RowActions row={row} tripId={tripId} me={me.id} run={run} />}
+                    right={<RowActions row={row} tripId={tripId} me={me.id} run={run} onWished={keep.wished} />}
                     testID={`wish-row-${row.key}`}
                   />
                 </View>
@@ -286,6 +281,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
           <Button title={t('wishes.addByHand')} icon="create-outline" variant="ghost" size="sm" onPress={() => setAdding(true)} style={styles.centered} testID="wishes-add-open" />
         )}
       </View>
+      {keep.sheet}
     </Screen>
   );
 }
@@ -295,11 +291,14 @@ function RowActions({
   tripId,
   me,
   run,
+  onWished,
 }: {
   row: Row;
   tripId: ID;
   me: ID;
   run: (action: () => Promise<unknown>) => Promise<void>;
+  /** « Moi aussi » : qui voit cette envie. */
+  onWished: () => void;
 }) {
   const { spacing } = useTheme();
   const toast = useToast();
@@ -393,7 +392,7 @@ function RowActions({
         void run(async () => {
           await join();
           haptics.success();
-          toast.show(t('wishes.meTooDone'), { tone: 'success' });
+          onWished();
         })
       }
       accessibilityLabel={t('wishes.meTooA11y', { title: row.title })}

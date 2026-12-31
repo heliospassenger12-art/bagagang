@@ -6,7 +6,7 @@ import type { ID, User } from '@/domain/types';
 import { t } from '@/i18n';
 import { AvatarStack, Card, Icon, RemoteImage, Text, useTheme } from '@/ui';
 
-import { joinNames, placeLine, themeLabel, type AwayFrom } from './discoverDisplay';
+import { placeLine, reasonOf, themeLabel, type AwayFrom } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { PlaceThumb } from './PlaceThumb';
 import { usePlacePhoto } from './usePlacePhoto';
@@ -15,8 +15,8 @@ export interface PlaceCardProps {
   ranked: RankedPlace;
   usersById: Record<ID, User>;
   meId: ID;
-  /** Nombre de personnes dont les goûts sont connus (pour « Plaît à tout le groupe »). */
-  peopleWithThemes: number;
+  /** Combien on est (« Dans les goûts de tout le gang »). */
+  gangSize: number;
   /** Ligne d'en-tête facultative (« Pour Malik »). */
   eyebrow?: string;
   /** Carte serrée (sous la carte de la ville) : petite vignette au lieu de la grande photo. */
@@ -34,30 +34,16 @@ export interface PlaceCardProps {
  * Avec une photo (Wikimedia Commons, crédit sur la fiche du lieu), elle s'affiche EN GRAND en tête
  * de carte : c'est elle qui donne envie. Sans photo, ou en version `compact`, une petite vignette.
  */
-export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, compact = false, from, closed, onPress, testID }: PlaceCardProps) {
+export function PlaceCard({ ranked, usersById, meId, gangSize, eyebrow, compact = false, from, closed, onPress, testID }: PlaceCardProps) {
   const { colors, spacing, radius } = useTheme();
   const photo = usePlacePhoto(ranked.place);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const bigPhoto = !compact && photo !== null && failedUrl !== photo.url ? photo : null;
-  const { place, likedBy, wishedBy, mustBy, matchedThemes } = ranked;
-  const name = (id: ID) => (id === meId ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
+  const { place, likedBy, wishedBy, matchedThemes } = ranked;
   const likers = likedBy.map((id) => usersById[id]).filter((user): user is User => !!user);
   const facts = placeLine(ranked, from);
 
-  const reason =
-    mustBy.length > 0
-      ? mustBy.length === 1 && mustBy[0] === meId
-        ? t('discover.screen.mustMine')
-        : t('discover.screen.mustOf', { names: joinNames(mustBy.map(name)) })
-      : wishedBy.length > 0
-      ? wishedBy.length === 1 && wishedBy[0] === meId
-        ? t('discover.screen.wishMine')
-        : t('discover.screen.wishOf', { names: joinNames(wishedBy.map(name)) })
-      : likedBy.length > 0
-        ? likedBy.length === peopleWithThemes && peopleWithThemes > 1
-          ? t('discover.screen.matchEveryone')
-          : t('discover.screen.matchFor', { names: joinNames(likedBy.map(name)) })
-        : null;
+  const reason = reasonOf(ranked, { meId, usersById, gangSize });
 
   return (
     <Card onPress={onPress} accessibilityLabel={[place.name, facts.join(', '), closed, reason].filter(Boolean).join('. ')} testID={testID}>

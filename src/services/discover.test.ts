@@ -8,12 +8,14 @@ import { session } from '@/data/session';
 import { catalogPlace } from '@/data/catalog';
 import { groupBudget } from '@/domain/budget';
 import { groupAgreement, interestsOf } from '@/domain/interests';
+import { profileOf } from '@/domain/profile';
 import { makeTrip } from '@/domain/testing';
 import type { ID, User } from '@/domain/types';
 
 import * as discover from './discover';
 import { cachedOsmPlaces, clearOsmCache, searchOsmPlaces, type Fetcher } from './discoverOsm';
 import { ServiceError } from './errors';
+import { deleteTrip, removeMember } from './trips';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -157,14 +159,68 @@ describe('goûts et envies', () => {
 });
 
 describe('budget du séjour', () => {
-  it('chacun règle SON budget, privé par défaut ; il ne compte pour le groupe qu’une fois partagé', async () => {
-    await discover.setMyBudget(TRIP, { minMinor: 30000, maxMinor: 60000 }, 'lea');
-    const lea = interestsOf(rows(), TRIP, 'lea')!;
-    expect(lea).toMatchObject({ ownerId: 'lea', visibility: 'private', budget: { minMinor: 30000, maxMinor: 60000 } });
-    const trip = db.get('trips', TRIP)!;
-    expect(groupBudget(rows(), trip, 'me').contributors).toEqual([]);
-    await discover.setMyInterestsShare(TRIP, { visibility: 'group', sharedWith: [] }, 'lea');
-    expect(groupBudget(rows(), trip, 'me').commonMaxMinor).toBe(60000);
+  const GANG = { visibility: 'group' as const, sharedWith: [] };
+  const lea = { minMinor: 30000, maxMinor: 60000 };
+  const kept = (id: ID) => profileOf(db.list('profiles'), id)?.tripBudgets?.[TRIP];
+  const seen = () => groupBudget(rows(), db.get('trips', TRIP)!, 'me').contributors;
+
+  it('chacun règle SON budget, dans sa fiche privée ; partager ses envies ne le montre jamais', async () => {
+    await discover.setMyBudget(TRIP, lea, 'lea');
+    expect(kept('lea')).toEqual(lea);
+    expect(rows()).toEqual([]);
+    await discover.toggleMyTheme(TRIP, 'museums', 'lea');
+    await discover.setMyInterestsShare(TRIP, GANG, 'lea');
+    expect(interestsOf(rows(), TRIP, 'lea')).toMatchObject({ visibility: 'group', themes: ['museums'] });
+    expect(JSON.stringify(rows())).not.toContain('60000');
+    expect(seen()).toEqual([]);
+  });
+
+  it('« Montrer au gang » : un geste à part, qui suit les changements et se reprend', async () => {
+    await discover.setMyBudget(TRIP, lea, 'lea');
+    // Envies privées : rien à montrer.
+    await expectError(discover.shareMyBudget(TRIP, true, 'lea'), 'invalid');
+    await discover.setMyInterestsShare(TRIP, GANG, 'lea');
+    await discover.shareMyBudget(TRIP, true, 'lea');
+    expect(groupBudget(rows(), db.get('trips', TRIP)!, 'me').commonMaxMinor).toBe(60000);
+    await discover.setMyBudget(TRIP, { minMinor: null, maxMinor: 80000 }, 'lea');
+    expect(groupBudget(rows(), db.get('trips', TRIP)!, 'me').commonMaxMinor).toBe(80000);
+    await discover.shareMyBudget(TRIP, false, 'lea');
+    expect(seen()).toEqual([]);
+    expect(JSON.stringify(rows())).not.toContain('80000');
+    expect(kept('lea')).toEqual({ minMinor: null, maxMinor: 80000 });
+    // Personne ne montre un budget qui n'existe pas, ni celui d'un voyage dont il ne fait pas partie.
+    await discover.setMyInterestsShare(TRIP, GANG, 'malik');
+    await expectError(discover.shareMyBudget(TRIP, true, 'malik'), 'invalid');
+    await expectError(discover.shareMyBudget(TRIP, true, 'stranger'), 'forbidden');
+  });
+
+  it('envies reprises en privé : le budget repart avec elles, et ne revient pas tout seul', async () => {
+    await discover.setMyBudget(TRIP, lea, 'lea');
+    await discover.setMyInterestsShare(TRIP, GANG, 'lea');
+    await discover.shareMyBudget(TRIP, true, 'lea');
+    await discover.setMyInterestsShare(TRIP, { visibility: 'private', sharedWith: [] }, 'lea');
+    expect(interestsOf(rows(), TRIP, 'lea')!.budget).toBeNull();
+    await discover.setMyInterestsShare(TRIP, GANG, 'lea');
+    expect(seen()).toEqual([]);
+    expect(kept('lea')).toEqual(lea);
+  });
+
+  it('une ligne privée d’avant, qui portait le budget : il passe dans la fiche, le gang ne le voit pas', async () => {
+    await discover.toggleMyTheme(TRIP, 'museums', 'lea');
+    db.update('tripInterests', interestsOf(rows(), TRIP, 'lea')!.id, { budget: lea });
+    await discover.setMyInterestsShare(TRIP, GANG, 'lea');
+    expect(interestsOf(rows(), TRIP, 'lea')!.budget).toBeNull();
+    expect(kept('lea')).toEqual(lea);
+  });
+
+  it('voyage quitté ou supprimé : son budget s’oublie, celui des autres voyages reste', async () => {
+    db.insert('trips', makeTrip({ id: 'trip-2', createdBy: 'lea', memberIds: ['lea'] }));
+    await discover.setMyBudget(TRIP, lea, 'lea');
+    await discover.setMyBudget('trip-2', lea, 'lea');
+    await removeMember(TRIP, 'lea', 'lea');
+    expect(profileOf(db.list('profiles'), 'lea')!.tripBudgets).toEqual({ 'trip-2': lea });
+    await deleteTrip('trip-2', 'lea');
+    expect(profileOf(db.list('profiles'), 'lea')!.tripBudgets).toEqual({});
   });
 
   it('refuse un minimum au-dessus du maximum, un non-participant ; deux bornes vides effacent', async () => {
@@ -172,7 +228,9 @@ describe('budget du séjour', () => {
     await expectError(discover.setMyBudget(TRIP, { minMinor: null, maxMinor: 10000 }, 'stranger'), 'forbidden');
     await discover.setMyBudget(TRIP, { minMinor: null, maxMinor: 10000 }, 'me');
     await discover.setMyBudget(TRIP, { minMinor: null, maxMinor: null }, 'me');
-    expect(interestsOf(rows(), TRIP, 'me')!.budget).toBeNull();
+    expect(kept('me')).toBeUndefined();
+    // Vide, et non absent : l'effacement doit atteindre les autres appareils de la personne.
+    expect(profileOf(db.list('profiles'), 'me')!.tripBudgets).toEqual({});
   });
 });
 

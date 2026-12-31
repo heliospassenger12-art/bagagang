@@ -52,12 +52,23 @@ describe('contenu chiffré, vérifié à la réception', () => {
     expect(checkedSecret('expenses', {}, neutral)).not.toHaveProperty('guests');
   });
 
+  it('fiche privée : mes budgets passent sous scellé ; mal formés, ils sont laissés de côté', () => {
+    const neutral = NEUTRAL_VALUES.profiles(row);
+    const budgets = { v1: { minMinor: null, maxMinor: 60000 }, v2: { minMinor: 0, maxMinor: null } };
+    expect(checkedSecret('profiles', { trip_budgets: budgets }, neutral)).toEqual({ ...neutral, trip_budgets: budgets });
+    expect(checkedSecret('profiles', { trip_budgets: {} }, neutral)).toEqual({ ...neutral, trip_budgets: {} });
+    for (const broken of [null, [], 'x', { v1: 5 }, { v1: { minMinor: -1, maxMinor: null } }, { v1: { maxMinor: 5 } }, { v1: { minMinor: 1.5, maxMinor: null } }]) {
+      expect(checkedSecret('profiles', { trip_budgets: broken }, neutral)).toEqual(neutral);
+    }
+  });
+
   it('aucun de ces champs ne part comme une colonne', () => {
-    const neutral = NEUTRAL_VALUES.expenses(row);
-    ['guests', 'edited_by', 'edited_at'].forEach((column) => {
+    const neutral = { ...NEUTRAL_VALUES.expenses(row), ...NEUTRAL_VALUES.profiles(row) };
+    ['guests', 'edited_by', 'edited_at', 'trip_budgets'].forEach((column) => {
       expect(neutral).not.toHaveProperty(column);
       expect(schema).not.toMatch(new RegExp(`^\\s+${column}\\s+(jsonb|uuid|timestamptz)`, 'm'));
     });
+    expect(withoutSealedOnly('profiles', { id: 'x', themes: [], trip_budgets: {} })).toEqual({ id: 'x', themes: [] });
     expect(withoutSealedOnly('expenses', { id: 'x', title: 'Taxi', guests: [], edited_by: 'u', edited_at: null })).toEqual({ id: 'x', title: 'Taxi' });
     expect(withoutSealedOnly('albums', { id: 'x', edited_by: 'u' })).toEqual({ id: 'x', edited_by: 'u' });
   });

@@ -4,11 +4,12 @@
  * `services/luggage.ts`.
  *
  * Partent : les voyages qui n'existent QUE dans ce navigateur (ceux en ligne reviennent avec le compte), leurs listes, dépenses, billets,
- * programme, messages écrits et envies, ma fiche et mes réglages.
+ * programme, messages écrits, envies et mon budget, ma fiche et mes réglages.
  * Ne partent JAMAIS : la session, les clés des voyages, « Mes papiers », les codes d'ouverture. Ni les fichiers (photos, films, cartes
  * postales, PDF des billets) : trop lourds pour un presse-papiers.
  */
 import { cleanAvatar } from './avatar/options';
+import { joinTripBudgets } from './budget';
 import { checkedCard, checkedSecret } from './sealedShape';
 import { CLEAR_COLUMNS, NEUTRAL_VALUES, parseRecoveryCode } from './sealing';
 import { fromRemoteRow, remoteTableName, replaceIdEverywhere, toRemoteRow, type RemoteRow, type SyncedTable } from './sync';
@@ -126,13 +127,20 @@ function checkedSettings(source: Row, me: ID, tripIds: ReadonlySet<ID>, listIds:
 // Faire et défaire la valise
 // ---------------------------------------------------------------------------
 
+/** Ma fiche, avec mes budgets de ces voyages-là seulement. */
+function forTrips({ tripBudgets, ...profile }: UserProfile, trips: readonly Trip[]): UserProfile {
+  const tripIds = new Set(trips.map((trip) => trip.id));
+  const kept = Object.entries(tripBudgets ?? {}).filter(([tripId]) => tripIds.has(tripId));
+  return kept.length > 0 ? { ...profile, tripBudgets: Object.fromEntries(kept) } : profile;
+}
+
 /** Ce qui part. `trips` : mes voyages qui n'existent que sur cet appareil. */
 export function packLuggage(tables: LuggageTables, session: Row, me: ID, trips: readonly Trip[], recoveryCode: string | null): Luggage {
   const tripIds = new Set(trips.map((trip) => trip.id));
   const people = new Set([me, ...trips.flatMap((trip) => trip.memberIds)]);
   const rows = {
     users: Object.values(tables.users).filter((user) => people.has(user.id)),
-    profiles: Object.values(tables.profiles).filter((profile) => profile.userId === me),
+    profiles: Object.values(tables.profiles).filter((profile) => profile.userId === me).map((profile) => forTrips(profile, trips)),
     trips: [...trips],
   } as LuggageRows;
   for (const table of TRIP_ROWS) {
@@ -160,7 +168,8 @@ export function readLuggage(value: unknown): Luggage | null {
     return memberIds.includes(me) && memberIds.every((member) => people.has(member)) ? checkedRow('trips', one, { memberIds }) : null;
   });
   const tripIds = new Set(trips.map((trip) => trip.id));
-  const rows = { users, trips, profiles: all('profiles', (one) => checkedRow('profiles', one)).filter((profile) => profile.userId === me) } as LuggageRows;
+  const profiles = all('profiles', (one) => checkedRow('profiles', one)).filter((profile) => profile.userId === me).map((profile) => forTrips(profile, trips));
+  const rows = { users, trips, profiles } as LuggageRows;
   for (const table of TRIP_ROWS) {
     (rows as Record<string, unknown[]>)[table] = all(table, (one) => checkedRow(table, one)).filter((row) => tripIds.has(row.tripId));
   }
@@ -183,7 +192,7 @@ function completed<T extends object>(mine: T, other: T | undefined): T {
 
 /**
  * Réunit le bagage et ce qui est déjà là. `me` : qui utilise cette app-ci (`null` : première ouverture, `freshId` devient mon identifiant).
- * `signedIn` : connecté ici, ma fiche en ligne fait foi ; la copie ne la change pas.
+ * `signedIn` : connecté ici, ma fiche en ligne fait foi ; la copie n'y ajoute que mes budgets de ces voyages, qu'elle ne peut pas connaître.
  * Le même voyage des deux côtés (repris une deuxième fois) : pour chaque élément, le plus récent reste.
  */
 export function joinLuggage(
@@ -208,8 +217,10 @@ export function joinLuggage(
   if (mine && !here.signedIn) tables.users[me] = completed(isUnnamed(mine) && packed ? { ...mine, name: packed.name } : mine, packed);
 
   const profile: UserProfile | undefined = Object.values(here.tables.profiles).find((one) => one.userId === me);
-  const next = profile ? completed(profile, rows.profiles[0]) : rows.profiles[0];
-  if (next && !here.signedIn) tables.profiles = { ...here.tables.profiles, [next.id]: next };
+  const [other] = rows.profiles;
+  const next = profile && !here.signedIn ? completed(profile, other) : (profile ?? other);
+  const tripBudgets = joinTripBudgets(other?.tripBudgets, profile?.tripBudgets);
+  if (next) tables.profiles = { ...here.tables.profiles, [next.id]: tripBudgets ? { ...next, tripBudgets } : next };
 
   const session: Row = { ...here.session, deviceUserId: me, currentUserId: me, onboardingDone: true };
   for (const name of Object.keys(KEYED)) if (settings[name]) session[name] = { ...(settings[name] as object), ...((here.session[name] as object | undefined) ?? {}) };

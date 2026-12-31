@@ -21,6 +21,7 @@ import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { openBookingLink } from '@/services/booking';
 import { sendPlaceToChat } from '@/services/chatShare';
+import { useGangSize } from '@/services/companions';
 import { openOfficialLink } from '@/services/officialLinks';
 import { addWish, removeWish } from '@/services/discover';
 import { haptics } from '@/services/haptics';
@@ -49,11 +50,11 @@ import {
   dietLabel,
   durationLabel,
   findPlace,
-  joinNames,
   KIND_ICONS,
   kindLabel,
   placePath,
   priceLabel,
+  reasonOf,
   THEME_ICONS,
   themeLabel,
 } from './discoverDisplay';
@@ -66,6 +67,7 @@ import { PlacePhotoHeader } from './PlacePhotoHeader';
 import { clearSlotTarget, slotTargetLabel, useSlotTarget } from './slotTarget';
 import { useDiscoverData } from './useDiscoverData';
 import { useGangPlace } from './useGangPlace';
+import { useWishShare } from './useWishShare';
 
 /** Fiche d'un lieu : description, durée, horaires, prix, itinéraire, ajout au programme et aux envies. */
 export function PlaceDetailScreen() {
@@ -111,9 +113,12 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
   const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
 
   const wished = !!data.myRow?.wishes.some((wish) => wish.placeId === place.id);
+  const keep = useWishShare(ctx);
+  const gangSize = useGangSize(trip, me.id);
   const match = scorePlace(place, data.profiles, null, data.radiusKm);
   const likers = match.likedBy.map((id) => usersById[id]).filter((user): user is User => !!user);
-  const likerNames = likers.map((user) => (user.id === me.id ? t('discover.group.you') : user.name));
+  // Les thèmes sont écrits juste au-dessus : ici, seulement à qui ils parlent.
+  const tastes = reasonOf({ likedBy: match.likedBy, wishedBy: [], mustBy: [] }, { meId: me.id, usersById, gangSize });
   // Déjà au programme : une étape VISIBLE au même nom et au même endroit (à 100 m près).
   const inProgram =
     justAdded ||
@@ -156,7 +161,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
       } else {
         await addWish(tripId, place, me.id);
         haptics.success();
-        toast.show(t('discover.place.wishAdded'), { tone: 'success', icon: 'heart' });
+        keep.wished();
       }
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
@@ -356,12 +361,14 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
                 <Chip key={theme} label={themeLabel(theme)} icon={THEME_ICONS[theme]} selected={match.matchedThemes.includes(theme)} />
               ))}
             </View>
-            <View style={[styles.row, { gap: spacing.sm, marginTop: spacing.xs }]}>
-              {likers.length > 0 ? <AvatarStack users={likers} size={24} ringColor={colors.background} /> : null}
-              <Text variant="footnote" tone="secondary" style={styles.flex}>
-                {likers.length > 0 ? `${t('discover.place.whoLikes')} ${joinNames(likerNames)}` : t('discover.place.nobodyYet')}
-              </Text>
-            </View>
+            {tastes ? (
+              <View style={[styles.row, { gap: spacing.sm, marginTop: spacing.xs }]}>
+                <AvatarStack users={likers} size={24} ringColor={colors.background} />
+                <Text variant="footnote" tone="secondary" style={styles.flex} testID="place-tastes">
+                  {tastes}
+                </Text>
+              </View>
+            ) : null}
           </View>
         ) : null}
 
@@ -423,6 +430,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
           setAddedName(null);
         }}
       />
+      {keep.sheet}
     </Screen>
   );
 }

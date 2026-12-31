@@ -123,6 +123,19 @@ it('reconnexion au même compte : tout revient, avec ce que le visiteur a créé
   expect(await hasShelves()).toBe(false);
 });
 
+it('reconnexion : la fiche à l’abri reste, et gagne les budgets des voyages faits entre-temps', async () => {
+  const budget = (maxMinor: number) => ({ minMinor: null, maxMinor });
+  await aliceLeft();
+  db.insert('profiles', { id: 'fiche-a', createdAt: AT, updatedAt: AT, userId: ALICE, homeCurrency: 'CHF', themes: [], tripBudgets: { 'trip-a': budget(10000) } });
+  await hideAccountData();
+  start(VISITOR, 'Zoé');
+  db.insert('profiles', { id: 'fiche-v', createdAt: AT, updatedAt: AT, userId: VISITOR, homeCurrency: null, themes: [], tripBudgets: { 'trip-v': budget(20000) } });
+  await linkAccount(ALICE, 'a@example.com');
+  expect(db.list('profiles')).toEqual([
+    expect.objectContaining({ id: 'fiche-a', userId: ALICE, homeCurrency: 'CHF', tripBudgets: { 'trip-a': budget(10000), 'trip-v': budget(20000) } }),
+  ]);
+});
+
 it('un autre compte se connecte entre-temps : il ne voit rien d’Alice, et elle retrouve tout ensuite', async () => {
   await aliceLeft();
   await hideAccountData();

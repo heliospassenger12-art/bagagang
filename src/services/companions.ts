@@ -62,3 +62,8 @@ export function useParty(trip: Trip, userId: ID): Party {
   const counts = useCompanions(trip.id, userId);
   return useMemo(() => partyOf(counts, tripHeadcount(trip)), [counts, trip]);
 }
+
+/** Le gang au complet : les personnes déjà là, et les adultes attendus. */
+export function useGangSize(trip: Trip, userId: ID): number {
+  return Math.max(trip.memberIds.length, useParty(trip, userId).adults);
+}

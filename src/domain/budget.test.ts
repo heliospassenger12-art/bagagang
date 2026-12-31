@@ -5,13 +5,18 @@ import {
   budgetGuide,
   budgetLevels,
   budgetScale,
+  budgetShared,
   budgetToSlider,
   effectiveBudget,
   groupBudget,
   isEmptyBudget,
+  joinTripBudgets,
+  MOST_TRIP_BUDGETS,
+  myBudgetOf,
   normalizeBudget,
   sliderToBudget,
   teamEstimate,
+  withTripBudget,
 } from './budget';
 import type { TripBudget, TripInterests } from './types';
 
@@ -142,13 +147,14 @@ describe('curseur de budget', () => {
   });
 
   it('budget estimé de l’équipe : budgets connus + moyenne pour les autres et les personnes prévues', () => {
+    const mine = { minMinor: 40000, maxMinor: 60000 };
     const rows = [
-      row('a', { minMinor: 40000, maxMinor: 60000 }),
+      row('a', mine),
       row('b', { minMinor: 60000, maxMinor: 100000 }),
       row('c', { minMinor: 0, maxMinor: 10000 }, 'private'), // privé d'un autre : jamais lu
     ];
     // 3 participants + 9 personnes prévues = 12 ; moyenne 500 – 800 € pour les 10 sans budget connu.
-    const team = teamEstimate(rows, trip, 'a', 12)!;
+    const team = teamEstimate(rows, trip, 'a', 12, mine)!;
     expect(team).toEqual({
       people: 12,
       known: 2,
@@ -158,10 +164,50 @@ describe('curseur de budget', () => {
       perPersonMaxMinor: 80000,
     });
     // Son propre budget compte même s'il est privé (l'estimation ne s'affiche que chez soi).
-    expect(teamEstimate([row('c', { minMinor: 30000, maxMinor: 30000 }, 'private')], trip, 'c', 4)?.totalMaxMinor).toBe(120000);
+    expect(teamEstimate([], trip, 'c', 4, { minMinor: 30000, maxMinor: 30000 })?.totalMaxMinor).toBe(120000);
     // … mais pas chez les autres.
-    expect(teamEstimate([row('c', { minMinor: 30000, maxMinor: 30000 }, 'private')], trip, 'a', 4)).toBeNull();
+    expect(teamEstimate([row('c', { minMinor: 30000, maxMinor: 30000 }, 'private')], trip, 'a', 4, null)).toBeNull();
     // Un budget « sans limite » rend le total ouvert.
-    expect(teamEstimate([row('a', { minMinor: 50000, maxMinor: null })], trip, 'a', 3)).toMatchObject({ totalMinMinor: 150000, totalMaxMinor: null });
+    expect(teamEstimate([], trip, 'a', 3, { minMinor: 50000, maxMinor: null })).toMatchObject({ totalMinMinor: 150000, totalMaxMinor: null });
+  });
+});
+
+describe('mon budget', () => {
+  const kept = { minMinor: null, maxMinor: 30000 };
+  const shown = { minMinor: null, maxMinor: 50000 };
+
+  it('celui que je montre au gang, sinon celui de ma fiche, sinon celui d’une ligne privée d’avant', () => {
+    const profile = { tripBudgets: { [trip.id]: kept, ailleurs: shown } };
+    expect(myBudgetOf(row('a', shown), profile, trip.id)).toEqual(shown);
+    expect(myBudgetOf(row('a', null), profile, trip.id)).toEqual(kept);
+    expect(myBudgetOf(undefined, profile, trip.id)).toEqual(kept);
+    expect(myBudgetOf(row('a', shown, 'private'), undefined, trip.id)).toEqual(shown);
+    expect(myBudgetOf(row('a', shown, 'private'), profile, trip.id)).toEqual(kept);
+    expect(myBudgetOf(undefined, undefined, trip.id)).toBeNull();
+    // Un nom hérité de l'objet n'est pas un voyage.
+    expect(myBudgetOf(undefined, profile, 'constructor')).toBeNull();
+  });
+
+  it('le gang ne le voit que si les envies sont partagées ET le budget montré', () => {
+    expect(budgetShared(row('a', shown))).toBe(true);
+    expect(budgetShared(row('a', shown, 'private'))).toBe(false);
+    expect(budgetShared(row('a', null))).toBe(false);
+    expect(budgetShared(undefined)).toBe(false);
+  });
+
+  it('un seul par voyage, les plus anciens s’effacent ; vide, la liste reste (l’effacement doit suivre sur mes autres appareils)', () => {
+    let budgets: Record<string, TripBudget> = {};
+    for (let index = 0; index <= MOST_TRIP_BUDGETS; index += 1) budgets = withTripBudget(budgets, `v${index}`, kept);
+    expect(Object.keys(budgets)).toHaveLength(MOST_TRIP_BUDGETS);
+    expect(budgets).not.toHaveProperty('v0');
+    expect(withTripBudget({ v1: kept }, 'v1', shown)).toEqual({ v1: shown });
+    expect(withTripBudget({ v1: kept }, 'v1', null)).toEqual({});
+    expect(withTripBudget(undefined, 'v1', { minMinor: null, maxMinor: null })).toEqual({});
+  });
+
+  it('deux fiches de la même personne : voyage par voyage, la seconde l’emporte', () => {
+    expect(joinTripBudgets({ a: kept, b: kept }, { b: shown })).toEqual({ a: kept, b: shown });
+    expect(joinTripBudgets({ a: kept }, undefined)).toEqual({ a: kept });
+    expect(joinTripBudgets(undefined, undefined)).toBeUndefined();
   });
 });

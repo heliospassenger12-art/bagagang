@@ -10,6 +10,7 @@ import { kindFits, tripStyle } from '@/domain/themeGroups';
 import type { User } from '@/domain/types';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
+import { useGangSize } from '@/services/companions';
 import {
   Avatar,
   AvatarStack,
@@ -47,6 +48,8 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
   const { colors, radius, spacing } = useTheme();
   const { agreement, myRow, rows, places, profiles, center, radiusKm, reachKm } = useDiscoverData(ctx);
   const contributors = agreement.contributors.length;
+  const gangSize = useGangSize(trip, me.id);
+  const everyone = agreement.tasters >= gangSize;
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const usersOf = (ids: readonly string[]) => ids.map((id) => usersById[id]).filter((user): user is User => !!user);
 
@@ -88,11 +91,18 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
           </Card>
         ) : null}
 
-        {/* --- Ce qui plaît à tout le monde --------------------------------------------- */}
+        {/* --- Ce qui plaît à tout le monde : dit seulement quand tout le gang a répondu ------ */}
         <View style={{ gap: spacing.sm }}>
-          <Text variant="title2" accessibilityRole="header">
-            {t('discover.group.common')}
-          </Text>
+          <View>
+            <Text variant="title2" accessibilityRole="header" testID="group-common-title">
+              {t(everyone ? 'discover.group.common' : 'discover.group.commonNow')}
+            </Text>
+            {!everyone && agreement.commonThemes.length > 0 ? (
+              <Text variant="footnote" tone="secondary" testID="group-common-from">
+                {t('discover.group.commonFrom', { count: agreement.tasters, total: gangSize })}
+              </Text>
+            ) : null}
+          </View>
           {agreement.commonThemes.length > 0 ? (
             <View style={[styles.wrap, { gap: spacing.sm }]} testID="group-common">
               {agreement.commonThemes.map((theme) => (
@@ -151,7 +161,7 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
                 ranked={pick.ranked}
                 usersById={usersById}
                 meId={me.id}
-                peopleWithThemes={sharedProfiles.filter((profile) => profile.themes.length > 0).length}
+                gangSize={gangSize}
                 eyebrow={t('discover.screen.balancedFor', { name: nameOf(pick.userId) })}
                 onPress={() => router.push(placePath(tripId, pick.ranked.place.id))}
               />

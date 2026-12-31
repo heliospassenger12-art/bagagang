@@ -2,7 +2,7 @@
 import type { Place } from '@/domain/places';
 import { closedLabel } from '@/features/stay/stayDisplay';
 
-import { awayLabel, cuisineNames, durationLabel, placeLine } from './discoverDisplay';
+import { awayLabel, cuisineNames, durationLabel, namesWithMe, placeLine, reasonOf } from './discoverDisplay';
 import { fameOf, starsLegend } from './EscaleStars';
 
 jest.mock('@react-native-async-storage/async-storage', () => jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'));
@@ -46,4 +46,33 @@ it('« Fermé le lundi » : pour ce jour-là, et seulement d’après les horair
   expect(closedLabel(place({ hours: 'Tu-Su 12:00-14:00' }), '2027-01-05')).toBeNull();
   expect(closedLabel(place({ hours: 'Tu-Su 12:00-14:00' }), null)).toBeNull();
   expect(closedLabel(place({ id: 'rome-colosseum', hours: 'Tu-Su 12:00-14:00' }), '2027-01-04')).toBeNull();
+});
+
+describe('ce qui fait proposer un lieu', () => {
+  const usersById = { camille: { name: 'Camille' }, ines: { name: 'Inès' }, moi: { name: 'Moi' } };
+  const why = (found: Partial<Parameters<typeof reasonOf>[0]>, gangSize = 4) => reasonOf({ likedBy: [], wishedBy: [], mustBy: [], ...found }, { meId: 'moi', usersById, gangSize });
+
+  it('les autres d’abord, « vous » à la fin', () => {
+    expect(namesWithMe(['moi', 'camille'], 'moi', usersById)).toBe('Camille et vous');
+    expect(namesWithMe(['parti'], 'moi', usersById)).toBe('?');
+  });
+
+  it('jamais « Plaît à » pour des thèmes : ce sont des goûts, pas un avis sur le lieu', () => {
+    expect(why({ likedBy: ['moi'] })).toBe('Dans vos goûts');
+    expect(why({ likedBy: ['moi', 'camille'] })).toBe('Dans les goûts de Camille et vous');
+    expect(why({ likedBy: ['ines'] })).toBe('Dans les goûts d’Inès');
+    expect(why({})).toBeNull();
+  });
+
+  it('« tout le gang » seulement s’ils y sont tous', () => {
+    expect(why({ likedBy: ['moi', 'camille'] }, 2)).toBe('Dans les goûts de tout le gang');
+    expect(why({ likedBy: ['moi'] }, 1)).toBe('Dans vos goûts');
+  });
+
+  it('un incontournable passe devant une envie, une envie devant les goûts', () => {
+    expect(why({ likedBy: ['moi'], wishedBy: ['ines'], mustBy: ['moi'] })).toBe('Votre incontournable');
+    expect(why({ mustBy: ['ines', 'moi'] })).toBe('Incontournable d’Inès et vous');
+    expect(why({ likedBy: ['moi'], wishedBy: ['camille'] })).toBe('Envie de Camille');
+    expect(why({ wishedBy: ['moi'] })).toBe('Votre envie');
+  });
 });

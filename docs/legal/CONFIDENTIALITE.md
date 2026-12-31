@@ -14,7 +14,8 @@ Hébergeur du site : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 
 ## Le principe
 
 BagaGang est gratuit et **ne vend aucune donnée**. Il n'y a ni publicité ciblée, ni outil de pistage publicitaire.
-Ce que vous créez est **privé par défaut** : vous choisissez ce que vous partagez avec votre groupe.
+Ce que vous créez est **privé par défaut** : vous choisissez ce que vous partagez avec votre groupe. Votre budget reste à
+vous : partager vos envies ne le montre pas, il faut choisir « Montrer au gang ».
 
 ## Le chiffrement
 

@@ -31,7 +31,6 @@ export const wishes = {
   votesA11y: '{title} : {votes}',
   meToo: 'Moi aussi',
   meTooA11y: 'Moi aussi : ajouter « {title} » à mes envies',
-  meTooDone: 'Ajoutée à vos envies',
   remove: 'Retirer « {title} »',
   place: 'Lieu',
   mustOf: 'Incontournable de {names}',
@@ -53,7 +52,15 @@ export const wishes = {
   privateTitle: 'Vos envies sont privées',
   privateHint: 'Le groupe ne les voit pas et elles ne comptent pas dans les votes.',
   share: 'Partager au groupe',
-  shared: 'Envies partagées avec le groupe',
+  shared: 'Le gang voit vos goûts et vos envies.',
+  sharedNotBudget: 'Le gang voit vos goûts et vos envies, pas votre budget.',
+  /** À la première envie d'un voyage à plusieurs : « Garder mes envies pour… Juste moi / Tout le gang ». */
+  keepFor: 'Garder mes envies',
+  keptPrivate: 'Vos goûts et vos envies restent privés.',
+  /** Après chaque ajout : qui la voit. */
+  wished: 'Dans vos envies',
+  wishedMine: 'Dans vos envies, rien que pour vous',
+  wishedGang: 'Dans vos envies, partagées avec le gang',
   organizeScreen: {
     title: 'Proposition de séjour',
     info: 'BagaGang place les envies les plus demandées en premier : dehors les jours de beau temps, à l’abri les jours de pluie, les lieux proches le même jour, dans l’ordre du chemin. Entre deux visites, touchez le trajet pour voir où monter et où descendre. Déjeuner et dîner sont réservés mais pas cochés tant qu’ils sont vides : cochez-les si vous voulez les voir au programme (sans rappel). Météo : prévisions à 15 jours, sinon le temps de l’an dernier aux mêmes dates (une simple indication). Décochez ce qui ne vous va pas, puis ajoutez au programme.',

@@ -23,7 +23,7 @@ jest.mock('./useDiscoverData', () => ({
   }),
 }));
 jest.mock('@/features/stay/useStayCatalog', () => ({ useStayCatalog: () => ({ area: undefined, daily: [], focus: null }) }));
-jest.mock('@/services/companions', () => ({ useCompanions: () => ({ babies: 0, children: 0, pets: 0 }) }));
+jest.mock('@/services/companions', () => ({ useCompanions: () => ({ babies: 0, children: 0, pets: 0 }), useGangSize: () => 1 }));
 const mockAsked: string[] = [];
 jest.mock('@/services/discoverOsm', () => {
   // Chaque coin demandé au relevé gardé d'OpenStreetMap laisse une trace.

@@ -60,7 +60,7 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
   const [radius, setRadius] = useState<number | null>(null);
   const [dieting, setDieting] = useState(false);
   const explorer = useExplorer(ctx, { around, allPrices, radius });
-  const { anchor, anchors, from, reachKm, usualKm, searchKm, placesOf, peopleWithThemes, stayCatalog, candidates, noDog } = explorer;
+  const { anchor, anchors, from, reachKm, usualKm, searchKm, placesOf, peopleWithThemes, gangSize, stayCatalog, candidates, noDog } = explorer;
   const { resort, stay, placeName, at, profiles } = explorer.data;
   const nearMe = anchor?.key === 'me';
   const position = useAroundMe(me.id);
@@ -96,7 +96,7 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
   const legend = starsLegend(list.slice(0, limit).map((entry) => entry.place));
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const card = (entry: RankedPlace, eyebrow?: string, testID?: string) => (
-    <PlaceCard key={testID ?? entry.place.id} ranked={entry} usersById={usersById} meId={me.id} peopleWithThemes={peopleWithThemes} eyebrow={eyebrow} from={from} closed={closedLabel(entry.place, day)} onPress={() => open(entry.place.id)} testID={testID ?? `discover-place-${entry.place.id}`} />
+    <PlaceCard key={testID ?? entry.place.id} ranked={entry} usersById={usersById} meId={me.id} gangSize={gangSize} eyebrow={eyebrow} from={from} closed={closedLabel(entry.place, day)} onPress={() => open(entry.place.id)} testID={testID ?? `discover-place-${entry.place.id}`} />
   );
 
   const places = (

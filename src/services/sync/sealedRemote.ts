@@ -196,7 +196,7 @@ export function sealedRemote(base: Remote, vault: Vault): Remote {
     async save(table, row) {
       if (table === 'users') return base.save(table, vault.active() ? sealUser(row) : withoutAvatar(row));
       if (table === 'profiles') {
-        if (!vault.active()) return base.save(table, row);
+        if (!vault.active()) return base.save(table, withoutSealedOnly(table, row));
         const key = vault.selfReady() ? vault.selfKey() : null;
         // Trousseau fermé : la fiche partira une fois le code de secours donné (jamais en clair).
         return key ? base.save(table, sealRow(table, row, key, vault.random)) : undefined;

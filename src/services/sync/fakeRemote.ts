@@ -339,8 +339,10 @@ export function createFakeServer(): FakeServer {
     if (row.sealed !== undefined && !server.sealing) throw new RemoteFailure('column "sealed" does not exist', 'PGRST204', 400);
     // La vraie table n'a pas cette colonne : l'avatar ne voyage que dans la carte chiffrée.
     if (table === 'users' && 'avatar' in row) throw new RemoteFailure('column "avatar" does not exist', 'PGRST204', 400);
-    // Pareil pour la trace d'une dépense et ses amis sans l'app, ou d'une heure changée : ils ne voyagent que sous scellé.
-    const sealedOnly: Record<string, string[]> = { expenses: ['guests', 'edited_by', 'edited_at'], plan_events: ['moved_by', 'moved_at', 'moved_from', 'voices', 'authored'] };
+    // Pareil pour la trace d'une dépense et ses amis sans l'app, une heure changée, ou mes budgets : ils ne voyagent que sous scellé.
+    const sealedOnly: Record<string, string[]> = {
+      expenses: ['guests', 'edited_by', 'edited_at'], plan_events: ['moved_by', 'moved_at', 'moved_from', 'voices', 'authored'], profiles: ['trip_budgets'],
+    };
     const unknown = sealedOnly[table]?.find((column) => column in row);
     if (unknown) throw new RemoteFailure(`column "${unknown}" does not exist`, 'PGRST204', 400);
     if (!server.sealing || table === 'users' || table === 'profiles') return;
