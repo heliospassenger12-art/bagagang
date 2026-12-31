@@ -32,11 +32,16 @@ function WhoContent({ ctx }: { ctx: TripContext }) {
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={t('trip.start.whoTitle')} back />}
+      header={
+        // La scène ne défile pas : on voit arriver chacun en touchant « + ».
+        <View style={{ paddingBottom: spacing.sm }}>
+          <ScreenHeader title={t('trip.start.whoTitle')} back />
+          <TravelersStage ctx={ctx} />
+        </View>
+      }
       footer={<Button title={t(alone ? 'trip.start.solo' : 'common.done')} variant="accent" size="lg" fullWidth onPress={done} testID="who-done" />}
       testID="who-screen">
-      <View style={{ gap: spacing.xl, paddingTop: spacing.md, paddingBottom: spacing.xl }}>
-        <TravelersStage ctx={ctx} />
+      <View style={{ paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
         <CompanionCounters trip={trip} meId={me.id} />
       </View>
     </Screen>

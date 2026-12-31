@@ -138,6 +138,11 @@ export function wear(look: AvatarLook, part: AvatarPart, choice: string): Avatar
   return next;
 }
 
+/** Ce qu'on met ou qu'on enlève sans rien changer d'autre. */
+const EXTRAS = ['hat', 'glasses', 'neck', 'bag', 'item', 'jacket', 'earrings', 'piercing'] as const satisfies readonly AvatarPart[];
+/** Ce que l'avatar porte en plus, à enlever d'un toucher. */
+export const wornExtras = (look: AvatarLook): (typeof EXTRAS)[number][] => EXTRAS.filter((part) => look[part] !== 'none');
+
 /** Un chapeau posé sur la tête (casquette, paille…). Une fleur ou un casque audio ne gêne pas ; un foulard ne s'enlève pas pour rien. */
 const wearsHat = (look: AvatarLook) => HAT_FIT[look.hat] === 'press';
 const DARK_GLASSES: ReadonlySet<AvatarLook['glasses']> = new Set(['sunRound', 'sunSquare', 'sunAviator', 'heart']);

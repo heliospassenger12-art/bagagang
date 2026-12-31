@@ -2,7 +2,7 @@ import { Fredoka_700Bold } from '@expo-google-fonts/fredoka/700Bold';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, {
   Easing,
   ReduceMotion,
@@ -18,9 +18,9 @@ import Animated, {
 
 import { t } from '@/i18n';
 import { brand } from '@/ui/brand';
+import { GANG_PICTURES, type GangPictureId } from '@/ui/gangPictures';
 
 import { Suitcase } from './Suitcase';
-import { Traveler, TRAVELER_HEIGHT, TRAVELER_WIDTH, type TravelerId } from './Traveler';
 
 /**
  * Animation d'ouverture BagaGang : 1,84 s en tout, jamais plus de 2 s.
@@ -47,17 +47,17 @@ const STAGE_W = 360;
 const STAGE_H = 480;
 const GROUND = 410;
 const TRAVELER_W = 60;
-const TRAVELER_H = (TRAVELER_W / TRAVELER_WIDTH) * TRAVELER_HEIGHT;
+const TRAVELER_H = 146;
 const BAG = { x: 180, w: 100, h: 126 };
 const BAG_Y = GROUND - BAG.h / 2;
 /** Point du haut de la valise où plongent les voyageurs. */
 const MOUTH = { x: BAG.x, y: GROUND - BAG.h + 10 };
 
-const CAST: readonly { id: TravelerId; x: number; delay: number }[] = [
-  { id: 'curly', x: 100, delay: 0 },
-  { id: 'hat', x: 38, delay: 110 },
-  { id: 'beard', x: 260, delay: 60 },
-  { id: 'bun', x: 322, delay: 150 },
+const CAST: readonly { id: GangPictureId; x: number; delay: number }[] = [
+  { id: 'adultCurly', x: 100, delay: 0 },
+  { id: 'adultHat', x: 38, delay: 110 },
+  { id: 'adultGlasses', x: 260, delay: 60 },
+  { id: 'adultBun', x: 322, delay: 150 },
 ];
 
 /** Trajectoire de la valise : une courbe qui monte vers la gauche puis part en haut à droite. */
@@ -278,7 +278,7 @@ export function LaunchAnimation({ onDone }: LaunchAnimationProps) {
 }
 
 interface JumperProps {
-  id: TravelerId;
+  id: GangPictureId;
   x: number;
   jump: SharedValue<number>;
   appear: SharedValue<number>;
@@ -307,7 +307,7 @@ function Jumper({ id, x, jump, appear }: JumperProps) {
   });
   return (
     <Animated.View style={[styles.abs, { width: TRAVELER_W, height: TRAVELER_H }, style]}>
-      <Traveler id={id} width={TRAVELER_W} />
+      <Image source={GANG_PICTURES[id].source} style={styles.traveler} resizeMode="contain" fadeDuration={0} />
     </Animated.View>
   );
 }
@@ -338,6 +338,7 @@ function Puff({ puff, flight, gather, reduced }: PuffProps) {
 }
 
 const styles = StyleSheet.create({
+  traveler: { width: '100%', height: '100%' },
   // Couleurs de marque fixes (voir `src/ui/brand.ts`) : l'ouverture est la même en clair et en sombre.
   curtain: { backgroundColor: brand.colors.lagon, zIndex: 1000 },
   fill: { flex: 1, alignItems: 'center', justifyContent: 'center' },

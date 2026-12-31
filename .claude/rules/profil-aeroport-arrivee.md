@@ -43,6 +43,8 @@ paths:
   - `null` = retiré par la personne, `undefined` = jamais fait. Une fiche venue d'une version plus ancienne n'efface pas l'avatar connu (`pickCard`).
   - Il voyage CHIFFRÉ, dans la fiche que chacun remet à ses compagnons (`sealing.ts`), jamais en clair ni en colonne : une peau, un foulard ou un
     fauteuil peuvent dire quelque chose de quelqu'un. Chaque choix est nommé avec respect, sans mot « normal » ni catégorie homme/femme.
+  - Ce qui est porté en plus (casque, lunettes, sac, veste…) s'enlève d'un toucher en haut de « Modèles » et d'« Extras » (`AvatarWorn`). Le casque audio n'est
+    ni dans un modèle ni tiré au hasard (31/12 : « pourquoi le personnage a un casque jaune ? ») ; on peut toujours le choisir soi-même.
   - Les voyageurs de l'exemple ont le leur (`DEMO_AVATARS`). Vitesse : une vignette se dessine en 1 ms environ (`remember`) ; ne pas ajouter de traits
     invisibles à petite taille (`forSize`).
 

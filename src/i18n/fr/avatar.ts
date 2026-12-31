@@ -10,6 +10,7 @@ export const avatar = {
   removed: 'Avatar retiré',
   random: 'Au hasard',
   undo: 'Annuler le dernier choix',
+  takeOff: 'Enlever : {name}',
   more: 'Plus',
   stage: 'Votre avatar',
   starter: 'Modèle {number}',

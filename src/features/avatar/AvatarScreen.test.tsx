@@ -138,4 +138,15 @@ describe('AvatarScreen', () => {
     expect(db.get('users', me)?.avatar).toBeNull();
     expect(mockToast).toHaveBeenCalledWith('Avatar retiré', { tone: 'success' });
   });
+
+  it('enlève d’un toucher ce que porte le personnage (casque, lunettes…)', async () => {
+    await setUserAvatar(me, writeAvatar({ ...STARTERS[0]!, neck: 'headphones', glasses: 'round' }), me);
+    await show();
+    await press('avatar-section-start');
+    expect(byId('avatar-off-glasses').length).toBeGreaterThan(0);
+    await press('avatar-off-neck');
+    expect(byId('avatar-off-neck')).toHaveLength(0);
+    await press('avatar-save');
+    expect(saved()).toEqual({ ...STARTERS[0], neck: 'none', glasses: 'round' });
+  });
 });

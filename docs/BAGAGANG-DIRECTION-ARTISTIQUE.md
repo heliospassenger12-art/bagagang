@@ -75,8 +75,7 @@ La version définitive du symbole sera redessinée en vectoriel par Higgsfield (
 
 Un toucher la passe. Avec « Réduire les animations » (réglage de l'iPhone), seul le nuage avec le nom s'affiche,
 sans mouvement, puis s'efface. Elle ne se joue qu'à l'ouverture de l'app, pas quand on y revient.
-Les voyageurs sont redessinés en vectoriel d'après l'illustration d'accueil (`src/features/launch/Traveler.tsx`) ;
-leurs couleurs sont dans `src/ui/brand.ts` (`people`).
+Les voyageurs sont ceux de « Qui vient ? » (`src/ui/gangPictures.ts`, planches et consignes dans `docs/gang/`).
 
 ## 7. Visuels à générer avec Higgsfield (en attente de la recharge)
 

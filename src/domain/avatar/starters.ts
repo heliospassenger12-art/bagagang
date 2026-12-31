@@ -10,7 +10,7 @@ const LEA = ready({
 });
 const MALIK = ready({
   skin: 's9', face: 'square', eyes: 'oval', brows: 'bold', nose: 'wide', mouth: 'smile', hair: 'fade', hairColor: 'black', beard: 'short',
-  build: 'broad', height: 'tall', top: 'hoodie', topColor: 'purple', bottom: 'joggers', bottomColor: 'black', shoes: 'highTops', shoesColor: 'white', neck: 'headphones', neckColor: 'sun', backdrop: 'city',
+  build: 'broad', height: 'tall', top: 'hoodie', topColor: 'purple', bottom: 'joggers', bottomColor: 'black', shoes: 'highTops', shoesColor: 'white', backdrop: 'city',
 });
 const CHLOE = ready({
   skin: 's2', face: 'round', freckles: 'many', eyes: 'oval', brows: 'round', nose: 'button', mouth: 'soft', hair: 'bobFringe', hairColor: 'ginger',

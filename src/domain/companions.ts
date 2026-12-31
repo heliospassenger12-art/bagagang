@@ -50,7 +50,7 @@ export function isCompanion(value: unknown): value is Companion {
   return typeof value === 'string' && (COMPANIONS as readonly string[]).includes(value);
 }
 
-const isPet = (companion: Companion): companion is Pet => (PETS as readonly string[]).includes(companion);
+export const isPet = (companion: Companion): companion is Pet => (PETS as readonly string[]).includes(companion);
 const petCount = (counts: CompanionCounts) => PETS.reduce((sum, pet) => sum + counts[pet], 0);
 const kidCount = (counts: CompanionCounts) => KIDS.reduce((sum, kid) => sum + counts[kid], 0);
 

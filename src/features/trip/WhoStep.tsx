@@ -33,9 +33,9 @@ export function WhoStep({ ctx, caption, onBack, onNext }: WhoStepProps) {
       onBack={onBack}
       onSkip={alone ? () => onNext(false) : undefined}
       testID="trip-start-who"
+      pinned={<TravelersStage ctx={ctx} />}
       footer={<Button title={t(alone ? 'trip.start.solo' : 'trip.start.next')} variant="accent" onPress={() => onNext(alone)} size="lg" fullWidth testID="trip-start-next" />}>
-      <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.xl, gap: spacing.xl }}>
-        <TravelersStage ctx={ctx} />
+      <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.md }}>
         <CompanionCounters trip={ctx.trip} meId={ctx.me.id} />
       </View>
     </StepScreen>
