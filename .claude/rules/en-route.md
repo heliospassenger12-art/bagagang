@@ -58,6 +58,12 @@ paths:
   couleurs). Des dessins : ni livrée ni logo d'une compagnie. « BagaGang » sur leurs flancs est le nom de l'APP, écrit à
   l'affichage, partout sauf sur le radar (vrais trains et avions) : police et place dans `src/earth/cinema/nameplate.ts`, seul endroit à changer
   (`docs/vehicules/README.md`). Un train raconté tient EN ENTIER sur son chemin (`drawnAt`) : la queue en gare au départ, la tête en gare à l'arrivée.
+- **Jamais une voiture détachée** (31/12, `src/earth/travellers/rake.ts`) : les attelages sont posés SUR le chemin et partagés par deux voitures, toutes de
+  la même taille. Si la place manque (train plus long qu'un cinquième du chemin : carte vue de loin, trajet court) ou si un virage est trop serré, la
+  MOTRICE SEULE, son milieu sur le chemin ; les voitures ne reviennent qu'après 1,2 s sans virage, elles ne clignotent pas. Ne jamais poser une voiture
+  avec `placeAt(distance − n)` : avant la gare, le chemin se prolonge tout droit, jusque dans la mer.
+- **Le décor dessiné** (`SkyScene`, places dans `sceneBox.ts`) : le train y est COMPLÈTEMENT de profil, roues sur le rail au demi-point près, sans
+  sautiller ; c'est le décor qui file (traverses, poteaux). Dans une petite vignette, `VehicleIcon` montre sa motrice.
 - **Le radar** (`src/features/radar/`, filtres « Avions » et « Trains » du globe ; sources et règles : `docs/radar/README.md`) : ÉTEINT par défaut, un seul à
   la fois ; toucher un véhicule = sa fiche, puis « Monter à bord ». `useGlobeRadar` tient la caméra et la météo ; `useTrainRadar` et `usePlaneRadar`, les
   véhicules. Trains : horaires en direct de la SNCF, position CALCULÉE, toujours dit. Avions : positions VRAIES d'adsb.lol, 75 s de retard, jamais au-delà

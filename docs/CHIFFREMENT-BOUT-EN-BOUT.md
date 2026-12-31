@@ -82,7 +82,7 @@ ouvertures n'est pas signalé (mais son départ change la clé).
 - Les éléments privés utilisent la clé du voyage : un participant ne les reçoit pas, mais un serveur
   malhonnête ET un participant complice pourraient les lire.
 - Le serveur pourrait resservir une ancienne version d'une ligne, ou ne rien envoyer.
-- Safari peut vider un site inutilisé pendant 7 jours : d'où le code de secours.
+- Safari peut vider un site après 7 jours de navigation sans y toucher : d'où le code de secours.
 - Plus d'assistance possible sur le contenu d'un voyage. Téléphone ET code perdus, sans ami : perdu pour de bon.
 - Sur le site, la protection dépend aussi de la page servie, et l'adresse `github.io` est partagée :
   passer sur `bagagang.com`.

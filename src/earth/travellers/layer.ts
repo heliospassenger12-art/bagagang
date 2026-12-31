@@ -11,12 +11,14 @@ import { clamp01, locator, makeProgram, smooth } from '../gl';
 import type { EarthTheme } from '../protocol';
 import { sunAt } from '../sun';
 import { sceneLight, skyAt, type SceneLight, type Tint } from './light';
-import { LAMPS, TRAIN } from './lamps';
+import { LAMPS } from './lamps';
 import { loadModel, loadPicture, STAMP, type VehicleKind, type VehicleModel } from './models';
 import { Pile } from './pile';
+import type { Car } from './rake';
 import { aboveClouds, type Ride, type Rides } from './rides';
 import { AIR_FRAGMENT, FALL_FRAGMENT, FULL_VERTEX, RIBBON_FRAGMENT, RIBBON_VERTEX, RIDE_FRAGMENT, RIDE_VERTEX, SPRITE_FRAGMENT, SPRITE_VERTEX } from './shaders';
 import { dot, EARTH_AROUND, leaned, Space, unit, type Base, type Vec3 } from './space';
+import { distanceBetween } from './track';
 
 const RAD = Math.PI / 180;
 type Program = { program: WebGLProgram; at: (name: string) => WebGLUniformLocation | null };
@@ -39,7 +41,8 @@ const BREEZE = 24;
 /** Un éclair doux, de temps en temps : jamais de clignotement. */
 const STORM = { every: 9700, length: 420 };
 
-const ALONE = [{ part: 'body', back: 0, turned: false }] as const;
+/** Un véhicule d'une seule pièce. */
+const ALONE: readonly (Car | undefined)[] = [undefined];
 /** Sur le radar : deux motrices dos à dos, d'un seul bloc, élargies pour rester lisibles. */
 const SMALL_TRAIN = [false, true] as const;
 const SMALL_TRAIN_WIDE = 1.9;
@@ -214,8 +217,8 @@ export class TravellerLayer implements CustomLayerInterface {
     const center = map.getCenter();
     this.perPixel = (EARTH_AROUND * Math.cos(center.lat * RAD)) / (512 * 2 ** map.getZoom());
     this.tilt = { pitch: map.getPitch(), bearing: map.getBearing() };
-    rides.frame(this.perPixel, this.calm);
     this.space.set(args, center, this.size.height);
+    rides.frame(this.perPixel, this.calm, (ride, { lon, lat }) => this.grown(ride, this.space.at(lon, lat, 0)));
     const clock = performance.now();
     const step = Math.min(200, clock - this.last);
     this.last = clock;
@@ -286,18 +289,25 @@ export class TravellerLayer implements CustomLayerInterface {
     return this.ground?.(lon, lat) ?? 0;
   }
 
-  /** `distance` : place sur son chemin ; `turned` : il regarde en arrière. */
-  private pose(ride: Ride, distance: number, turned = false): Pose {
-    const { track, size } = ride;
+  /** Plus il est loin, plus il est petit, mais jamais autant qu'en vrai. */
+  private grown({ alpha, traveller: { small } }: Ride, { away }: Base): number {
+    return Math.max(0.6, away) ** (small ? 1 : 0.45) * (0.4 + 0.6 * alpha);
+  }
+
+  /** `car` : une voiture d'un train raconté ; sa motrice d'office. */
+  private pose(ride: Ride, car: Car | undefined = ride.cars[0]): Pose {
+    const { track, size, distance } = ride;
     const { kind, small, picked } = ride.traveller;
-    const place = track.placeAt(distance);
+    const place = car ? { lon: car.lon, lat: car.lat, metres: 0 } : track.placeAt(distance);
     const lift = this.rides.liftOf(ride, place.metres, this.perPixel);
-    const base = this.space.at(place.lon, place.lat, lift + this.floor(place.lon, place.lat));
+    // Une voiture s'appuie sur ses deux attelages : la suivante part de la même hauteur.
+    const [front, back] = car ? [car.front, car.back].map(({ lon, lat }) => this.floor(lon, lat)) : [0, 0];
+    const base = this.space.at(place.lon, place.lat, lift + (car ? (front + back) / 2 : this.floor(place.lon, place.lat)));
     const lean = small ? (LEAN[kind] ?? 0) - this.tilt.pitch : 0;
-    // Plus il est loin, plus il est petit, mais jamais autant qu'en vrai.
-    const drawn = size * Math.max(0.6, base.away) ** (small ? 1 : 0.45) * (0.4 + 0.6 * ride.alpha);
-    const heading = (track.headingAt(distance, small && kind === 'train' ? drawn * 2 : drawn) + (turned ? 180 : 0)) * RAD;
-    let climb = 0;
+    // Les voitures d'un train ont toutes la taille calculée pour lui.
+    const drawn = car ? size : size * this.grown(ride, base);
+    const heading = ((car?.heading ?? track.headingAt(distance, small && kind === 'train' ? drawn * 2 : drawn)) + (car?.turned ? 180 : 0)) * RAD;
+    let climb = car ? Math.atan2(car.turned ? back - front : front - back, distanceBetween(car.front, car.back) || 1) : 0;
     let roll = 0;
     if (track.top > 0) {
       const [before, after] = [-1, 1].map((side) => this.rides.liftOf(ride, track.placeAt(distance + side * drawn * 0.5).metres, this.perPixel));
@@ -380,7 +390,7 @@ export class TravellerLayer implements CustomLayerInterface {
     const high = smooth(0.25, 0.75, ride.track.top > 0 ? ride.metres / ride.track.top : 0);
     if (!ride.moving || high <= 0) return;
     const scene = ride.traveller.id === this.rides.sceneId;
-    const pose = this.pose(ride, ride.distance);
+    const pose = this.pose(ride);
     const wings = pose.size * 0.215;
     const steps = scene ? 12 : 7;
     const reach = pose.size * (scene ? 2.1 : 1.5);
@@ -408,7 +418,7 @@ export class TravellerLayer implements CustomLayerInterface {
   /** L'écume derrière un bateau, en V. */
   private wake(ride: Ride, light: SceneLight) {
     if (!ride.moving) return;
-    const pose = this.pose(ride, ride.distance);
+    const pose = this.pose(ride);
     const heading = ride.heading * RAD;
     const tint = this.lights.foam.map((v, i) => v * (0.4 + 0.6 * light.cloud[i])) as Tint;
     for (const [open, wide, long] of [[-0.42, 0.1, 1.5], [0.42, 0.1, 1.5], [0, 0.32, 1.1]]) {
@@ -464,7 +474,7 @@ export class TravellerLayer implements CustomLayerInterface {
   private lamps(ride: Ride, light: SceneLight, clock: number) {
     if (light.lit <= 0.02) return;
     const { kind } = ride.traveller;
-    const pose = this.pose(ride, ride.distance);
+    const pose = this.pose(ride);
     if (pose.base.front <= 0) return;
     const scene = ride.traveller.id === this.rides.sceneId;
     // Phares d'atterrissage : seulement près du sol, et tant qu'il roule ou vole.
@@ -538,7 +548,7 @@ export class TravellerLayer implements CustomLayerInterface {
   }
 
   /** Range tous les véhicules d'une sorte, puis les dessine. */
-  private drawKinds(stamp: (ride: Ride, pose: Pose, back: boolean) => void) {
+  private drawKinds(stamp: (ride: Ride, pose: Pose, back: boolean, alpha: number) => void) {
     const { gl, rides, stamps } = this;
     if (!gl) return;
     const kinds = new Set(rides.list.map((ride) => ride.traveller.kind));
@@ -561,12 +571,12 @@ export class TravellerLayer implements CustomLayerInterface {
           for (const ride of rides.list) {
             if (ride.traveller.kind !== kind || (ride.size / this.perPixel >= FINE_FROM) !== fine) continue;
             const { small } = ride.traveller;
-            for (const car of kind === 'train' && !small ? TRAIN : ALONE) {
-              if (car.part !== part) continue;
-              const pose = this.pose(ride, ride.distance - car.back * ride.size, car.turned);
+            for (const [rank, car] of (ride.cars.length ? ride.cars : ALONE).entries()) {
+              if ((car?.part ?? 'body') !== part) continue;
+              const pose = this.pose(ride, car);
               if (pose.base.front <= 0) continue;
-              if (kind === 'train' && small) for (const turned of SMALL_TRAIN) stamp(ride, half(pose, turned), turned);
-              else stamp(ride, pose, car.turned);
+              if (kind === 'train' && small) for (const turned of SMALL_TRAIN) stamp(ride, half(pose, turned), turned, 1);
+              else stamp(ride, pose, car?.turned ?? false, rank ? ride.whole : 1);
             }
           }
           if (!stamps.size) continue;
@@ -595,12 +605,12 @@ export class TravellerLayer implements CustomLayerInterface {
     gl.uniform3fv(at('u_sky'), light.sky);
     gl.uniform3fv(at('u_ground'), light.ground);
     gl.uniform2f(at('u_lit'), light.lit, light.lit);
-    this.drawKinds((ride, pose, back) => {
+    this.drawKinds((ride, pose, back, alpha) => {
       const { base, ahead, right, up, size } = pose;
       const wide = size * widthOf(ride);
       this.stamps.push(...column(base, ahead, size), ...column(base, right, wide), ...column(base, up, wide), ...base.axes.subarray(12, 16));
       this.stamps.push(dot(toLamp, ahead), dot(toLamp, right), dot(toLamp, up), back ? 1 : 0);
-      this.stamps.push(dot(base.eye, ahead), dot(base.eye, right), dot(base.eye, up), ride.alpha * base.front);
+      this.stamps.push(dot(base.eye, ahead), dot(base.eye, right), dot(base.eye, up), ride.alpha * base.front * alpha);
       // Sur le radar, ce sont les vrais trains et avions de compagnies : jamais notre nom dessus.
       this.stamps.push(...(ride.paint ?? UNPAINTED), ride.paint ? 1 : ride.traveller.small ? -1 : 0);
     });
@@ -621,7 +631,7 @@ export class TravellerLayer implements CustomLayerInterface {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const { at } = this.useProgram(this.programs!.ride);
     gl.uniform4f(at('u_shadow'), 0.02, 0.05, 0.13, 0.36 * (1 - 0.55 * light.cover) * (1 - 0.35 * light.lit));
-    this.drawKinds((ride, pose) => {
+    this.drawKinds((ride, pose, _back, alpha) => {
       const flying = ride.track.top > 0;
       if (ride.traveller.small && flying) return;
       const { ahead, right, up, size } = pose;
@@ -634,7 +644,7 @@ export class TravellerLayer implements CustomLayerInterface {
       const squash = (v: Vec3): Vec3 => [v[0] + cast[0] * v[2] * lean, v[1] + cast[1] * v[2] * lean, 0];
       this.stamps.push(...column(ground, squash(ahead), size), ...column(ground, squash(right), wide), ...column(ground, squash(up), wide), ...ground.axes.subarray(12, 16));
       // Plus il vole haut, plus son ombre est pâle.
-      this.stamps.push(0, 0, 1, 0, 0, 0, 1, ride.alpha * ground.front * (flying || ride.traveller.small ? 0.62 : 1), 0, 0, 0, 0);
+      this.stamps.push(0, 0, 1, 0, 0, 0, 1, ride.alpha * alpha * ground.front * (flying || ride.traveller.small ? 0.62 : 1), 0, 0, 0, 0);
     });
     gl.disable(gl.STENCIL_TEST);
   }

@@ -54,7 +54,8 @@ describe('plans des lignes', () => {
 
 describe('la ville d’un voyage', () => {
   it('trouve chaque plan par son nom, avec ou sans pays', () => {
-    for (const network of PLAN_NETWORKS) expect([network.id, cityNetworkOf(network.city)?.id]).toEqual([network.id, network.id]);
+    const written = (city: string) => (city === 'Valence' ? 'Valence, Espagne' : city);
+    for (const network of PLAN_NETWORKS) expect([network.id, cityNetworkOf(written(network.city))?.id]).toEqual([network.id, network.id]);
     expect(planNetworkOfCity('Lyon, France')?.id).toBe('lyon');
     expect(planNetworkOfCity('grenoble')?.id).toBe('grenoble');
   });
@@ -66,7 +67,7 @@ describe('la ville d’un voyage', () => {
     // Un endroit cherché sur le globe : son nom ne suffit pas. Valence, dans la Drôme, n'est pas Valence en Espagne.
     expect(cityNetworkAt({ latitude: 44.9333, longitude: 4.8917 })?.id).toBe('valence-drome');
     expect(cityNetworkAt({ latitude: 39.4699, longitude: -0.3763 })?.id).toBe('valence');
-    expect([cityNetworkOf('Valence')?.id, cityNetworkOf('Valence, France')?.id]).toEqual(['valence', 'valence-drome']);
+    expect(['Valence', 'Valence, France', 'Valence, Espagne', 'Valencia'].map((name) => cityNetworkOf(name)?.id)).toEqual(['valence-drome', 'valence-drome', 'valence', 'valence']);
   });
 
   it('préfère les véhicules en direct au simple plan', () => {

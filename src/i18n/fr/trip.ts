@@ -511,9 +511,9 @@ export const trip = {
     first: 'Aujourd’hui',
     tomorrow: 'Demain',
   },
-  /** Safari d'un iPhone, une fois par voyage. */
+  /** Safari d'un iPhone, une fois par voyage. Sa règle : 7 jours où l'on se sert de Safari sans toucher au site. */
   keep: {
-    why: 'Dans Safari, ce voyage peut s’effacer après 7 jours sans visite.',
+    why: 'Safari peut effacer ce voyage si vous naviguez 7 jours sans toucher à BagaGang. Avec l’icône, cette limite disparaît.',
     action: 'Le garder',
     close: 'Ne plus me le dire',
   },

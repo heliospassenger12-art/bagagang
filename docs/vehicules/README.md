@@ -31,6 +31,9 @@ node portraits.cjs plane                                      # les images de la
 
 Puis relancer l'app et REGARDER le véhicule de jour, de nuit et de tout près.
 
+Le portrait du train est de PROFIL pur (`eye [0, 1, 0]`) : ses roues sont sur une seule ligne, que `SkyScene` pose sur le rail (`sceneBox.ts`). Le refaire
+de trois quarts le décollerait des rails.
+
 ## « BagaGang » sur les flancs
 
 Le nom n'est PAS dans les modèles : la vue « À bord » (`src/earth/cinema/`), la carte et les portraits l'écrivent eux-mêmes, des deux

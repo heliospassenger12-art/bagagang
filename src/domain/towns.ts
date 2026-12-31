@@ -47,8 +47,16 @@ const EUROPE = new Set(
   'AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FO GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM VA XK'.split(' '),
 );
 
-/** « Bayonne » veut d'abord dire celle de France et « Sagres » celle du Portugal, sauf si l'autre est bien plus grande. */
-const weight = ({ country, population }: Town) => (country === 'FR' ? 10 : EUROPE.has(country) ? 3 : 1) * population;
+/** Habitants, celles de France et d'Europe comptées davantage. */
+const near = ({ country, population }: Pick<Town, 'country' | 'population'>): number => (country === 'FR' ? 10 : EUROPE.has(country) ? 3 : 1) * population;
+/** Une ville de France de cette taille est la première à laquelle on pense ici : « Valence » seul est celle de la Drôme. */
+const GREAT = 50_000;
+
+/**
+ * Un nom seul, c'est la ville la plus connue vue d'ici : « Bayonne » et « Valence » sont en France, « Sagres » au Portugal, sauf si l'autre
+ * est bien plus grande (« Lagos » au Nigeria, « Vienne » en Autriche, « Bruges » en Belgique).
+ */
+export const renown = (town: Pick<Town, 'country' | 'population'>): number => (town.country === 'FR' && town.population >= GREAT ? 5 : 1) * near(town);
 
 /** Relit un fichier ; une ligne abîmée est sautée. Les plus peuplées d'abord, celles de France et d'Europe un peu avant. */
 export function readTowns(json: unknown): Town[] {
@@ -70,12 +78,12 @@ export function readTowns(json: unknown): Town[] {
       },
     ];
   });
-  return towns.sort((a, b) => weight(b) - weight(a));
+  return towns.sort((a, b) => renown(b) - renown(a));
 }
 
 /** Plusieurs fichiers lus ensemble (« st malo » : « st » et « sa »), rangés comme un seul. */
 export const joinTowns = (lists: readonly (readonly Town[])[]): readonly Town[] =>
-  lists.length === 1 ? (lists[0] ?? []) : lists.flat().sort((a, b) => weight(b) - weight(a));
+  lists.length === 1 ? (lists[0] ?? []) : lists.flat().sort((a, b) => renown(b) - renown(a));
 
 /** Son nom sans la région qui la distingue de ses homonymes : « Lagos (Faro) » → « lagos ». */
 const plain = new WeakMap<Town, string>();
@@ -87,22 +95,29 @@ function plainName(town: Town): string {
   return name;
 }
 
-/** Ne garde que les villes que la précision désigne. Une précision qui n'est ni un pays ni une de leurs régions ne compte pas. */
+/**
+ * Ne garde que les villes que la précision désigne. Une précision qui n'est ni un pays ni une de leurs régions ne compte pas ; une région où
+ * l'une d'elles se trouve ne vaut pas pour tout le pays (« Winslow, Arizona » n'est pas celle du New Jersey).
+ */
 function precise(found: readonly Town[], hints: readonly string[], countryOf: CountryOf): readonly Town[] {
-  const said = hints.filter((hint) => countryOf(hint) !== null || found.some((town) => agrees(hint, town.country, town.region, countryOf)));
-  return said.length === 0 ? found : found.filter((town) => said.every((hint) => agrees(hint, town.country, town.region, countryOf) === true));
+  return hints.reduce((left, hint) => {
+    const inRegion = left.filter((town) => agrees(hint, town.country, town.region, () => null) === true);
+    if (inRegion.length > 0) return inRegion;
+    return countryOf(hint) === null ? left : left.filter((town) => agrees(hint, town.country, town.region, countryOf) === true);
+  }, found);
 }
 
 /** Le nom de tous les jours d'une ville d'Europe bien plus grande que le village qui s'écrit ainsi : « Cherbourg », « Évry », « Le Puy ». */
 const everydayName = (name: string, town: Town, towns: readonly Town[]): Town | undefined =>
   name.length < 4
     ? undefined
-    : towns.find((one) => (one.country === 'FR' || EUROPE.has(one.country)) && weight(one) >= 50 * weight(town) && plainName(one).startsWith(`${name} `));
+    : towns.find((one) => (one.country === 'FR' || EUROPE.has(one.country)) && near(one) >= 50 * near(town) && plainName(one).startsWith(`${name} `));
 
 function townNamed({ name, inside, after }: PlaceQuery, towns: readonly Town[], countryOf: CountryOf): Town | null {
   const written = inside ? `${name} ${inside}` : name;
   // « Sagres (Faro) », ou « Sagres Faro » d'un voyage déjà écrit : le nom entier d'une seule ville.
-  const itself = towns.find((town) => town.name.includes('(') && namesOf(town)[0] === written);
+  const whole = [name, ...after].join(', ');
+  const itself = towns.find((town) => (town.name.includes('(') && namesOf(town)[0] === written) || (after.length > 0 && town.name.includes(',') && namesOf(town)[0] === whole));
   if (itself) return itself;
   const hints = inside ? [inside, ...after] : after;
   const full = spelledOut(name);
@@ -113,7 +128,7 @@ function townNamed({ name, inside, after }: PlaceQuery, towns: readonly Town[], 
     return town && hints.length === 0 ? (everydayName(name, town, towns) ?? town) : town;
   }
   // « st malo », « st louis » : la plus grande, mais ce qui s'écrit vraiment ainsi compte triple.
-  const score = (town: Town) => weight(town) * (namesOf(town).includes(name) ? 3 : 1);
+  const score = (town: Town) => near(town) * (namesOf(town).includes(name) ? 3 : 1);
   return [...own, ...others].reduce<Town | null>((best, town) => (best && score(best) >= score(town) ? best : town), null);
 }
 
@@ -129,12 +144,16 @@ export function exactTown(text: string, towns: readonly Town[], countryOf: Count
   return null;
 }
 
-const ARTICLE = /^(le|la|les|l|los|las|el|the) /;
 /** Un homonyme se propose s'il est assez grand pour qu'on y parte, ou presque autant que la ville reconnue. */
 const NOTABLE = 10_000;
+const worthNaming = (town: Town, best: Town) => town.population >= NOTABLE || renown(town) >= renown(best) / 10;
 
+/** Le nom tapé est aussi le début de celui d'une ville bien plus connue : « Valen » est un village de Norvège, « Nant » un autre de l'Aveyron. */
+export const farBetterKnown = (town: Town, than: Town): boolean => than.population < NOTABLE && renown(town) >= 10 * Math.max(renown(than), NOTABLE);
+
+const ARTICLE = /^(le|la|les|l|los|las|el|the) /;
 /**
- * Les autres villes du même nom qu'on a pu vouloir dire (« Valence » : celle de la Drôme). `itself` : la ville reconnue ; sans elle, la
+ * Les autres villes du même nom qu'on a pu vouloir dire (« Valence » : celle d'Espagne). `itself` : la ville reconnue ; sans elle, la
  * plus grande de `country` est la ville que l'app connaît déjà.
  */
 export function homonyms(name: string, country: string, towns: readonly Town[], itself: Town | null = null, limit = 3): Town[] {
@@ -147,29 +166,37 @@ export function homonyms(name: string, country: string, towns: readonly Town[], 
       const place = `${town.country}|${town.region}`;
       if (town === own || seen.has(place)) return false;
       seen.add(place);
-      return town.population >= NOTABLE || (own !== null && weight(town) >= weight(own) / 10);
+      return own ? worthNaming(town, own) : town.population >= NOTABLE;
     })
     .slice(0, limit);
 }
 
 /** Moins loin, ce n'est pas une étape de plus ; plus loin, un nom partagé ne prouve rien. */
 const NEXT_STOP_KM = [20, 300] as const;
+/** Une étape vers une plus grande ville encore se fait de plus loin : « Séville → Valence ». */
+const BIG_STOP_KM = 600;
+/** Le même endroit, relevé par deux sources. */
+const SAME_TOWN_M = 25_000;
 
 /**
  * Road trip : la ville du même nom qui est vraiment sur la route, quand celle à laquelle on pense d'abord (`usual`) est bien plus loin des
- * autres étapes. « Sagres → Lagos » reste au Portugal, « Lyon → Valence » va dans la Drôme, « Barcelone → Valence » en Espagne.
+ * autres étapes, ou plus loin tout court si l'homonyme est la plus grande des deux. « Sagres → Lagos » reste au Portugal, « Lyon → Valence »
+ * va dans la Drôme, « Barcelone → Valence » en Espagne.
  */
 export function onTheWay(name: string, usual: GeoPoint, others: readonly GeoPoint[], towns: readonly Town[]): Town | null {
   const km = (point: GeoPoint) => Math.min(...others.map((other) => haversineMeters(point, other))) / 1000;
   const wanted = normalizeDestination(name);
   const usually = km(usual);
   const [nearest, farthest] = NEXT_STOP_KM;
+  const own = towns.find((town) => plainName(town) === wanted && haversineMeters(town.point, usual) <= SAME_TOWN_M);
   // Les plus grandes d'abord (`readTowns`).
   return (
     towns.find((town) => {
       if (plainName(town) !== wanted || town.population === 0) return false;
       const away = km(town.point);
-      return away >= nearest && away <= farthest && usually > away * 3;
+      if (away < nearest) return false;
+      const bigger = own !== undefined && town.population > own.population;
+      return (away <= farthest && usually > away * 3) || (bigger && away <= BIG_STOP_KM && usually > away * 1.25);
     }) ?? null
   );
 }
@@ -178,13 +205,14 @@ export function onTheWay(name: string, usual: GeoPoint, others: readonly GeoPoin
 export function townsNamedLike(zone: Zone, towns: readonly Town[], limit = 2): Town[] {
   const name = normalizeDestination(zone.name);
   return towns
-    .filter((town) => plainName(town) === name && weight(town) >= NOTABLE * 10 && haversineMeters(town.point, zone.point) > 5_000)
+    .filter((town) => plainName(town) === name && renown(town) >= NOTABLE * 10 && haversineMeters(town.point, zone.point) > 5_000)
     .slice(0, limit);
 }
 
 /**
- * Villes qui commencent par ce qui est tapé, les plus peuplées d'abord (« grand bornand » trouve « Le Grand-Bornand »). Quand rien ne
- * commence ainsi, une faute de frappe est rattrapée (« Anecy » → Annecy).
+ * Villes qui commencent par ce qui est tapé, les plus peuplées d'abord (« grand bornand » trouve « Le Grand-Bornand »). Un village lointain
+ * au nom d'une ville bien plus connue ne se propose que si sa précision est écrite : « Strasb » n'offre pas « Strasbourg (Canada) », qu'on
+ * toucherait sans le vouloir ; « Strasbourg Can » oui. Quand rien ne commence ainsi, une faute de frappe est rattrapée (« Anecy » → Annecy).
  */
 export function searchTowns(text: string, towns: readonly Town[], limit = 5): Town[] {
   const [query] = placeQueries(text);
@@ -194,7 +222,13 @@ export function searchTowns(text: string, towns: readonly Town[], limit = 5): To
   const starts = towns.filter((town) =>
     namesOf(town).some((one) => one.startsWith(typed) || one.startsWith(full) || one.replace(ARTICLE, '').startsWith(full)),
   );
-  if (starts.length > 0) return starts.slice(0, limit);
+  if (starts.length > 0) {
+    // Les plus connues d'abord (`readTowns`) : la première à porter un nom est celle qu'il désigne.
+    const best = new Map<string, Town>();
+    for (const town of starts) if (!best.has(plainName(town))) best.set(plainName(town), town);
+    const asked = (town: Town) => typed.length > plainName(town).length;
+    return starts.filter((town) => asked(town) || worthNaming(town, best.get(plainName(town)) ?? town)).slice(0, limit);
+  }
   return towns
     .flatMap((town) => {
       const distance = town.population > 0 ? looksLike(full, plainName(town)) : null;

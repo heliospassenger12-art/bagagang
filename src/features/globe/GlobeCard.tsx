@@ -2,9 +2,10 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { catalogPlacesOf } from '@/data/catalog';
-import { DESTINATION_COUNTRIES } from '@/data/destinations';
+import { DESTINATION_COUNTRIES, DESTINATIONS, placeInCountry, writtenPlace } from '@/data/destinations';
 import type { LiveNetwork } from '@/data/transport/liveNetworks';
 import { cityNetworkAt, cityNetworkOf, isLive, type PlanNetwork } from '@/data/transport/planNetworks';
+import { findDestination } from '@/domain/destinations';
 import { PLACE_FAMILIES, type PlaceFamily } from '@/domain/globe';
 import { skiAltitudeLabel } from '@/features/discover/skiDisplay';
 import { kindLabel } from '@/features/discover/discoverDisplay';
@@ -31,6 +32,12 @@ interface GlobeCardProps {
   /** Ses bus et ses trams, là où ils roulent, ou le plan de ses lignes. */
   onLive: (networkId: string) => void;
   onLayout: (event: LayoutChangeEvent) => void;
+}
+
+/** Une ville de nos guides, écrite pour qu'un voyage y mène bien : « Valence, Espagne ». */
+function cityText(name: string): string {
+  const place = findDestination(name, DESTINATIONS);
+  return place ? writtenPlace(place) : name;
 }
 
 /** Fiche du bas : la ville, l'idée ou le lieu choisi sur le globe (ou une simple invitation à toucher). */
@@ -88,7 +95,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
               {tn('globe.cityPlaces', catalogPlacesOf(city.key).length)}
             </Text>
           </View>
-          {seeLines(cityNetworkOf(city.name))}
+          {seeLines(cityNetworkOf(cityText(city.name)))}
           {close}
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.xs }}>
@@ -110,7 +117,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
             title={t('globe.createTrip')}
             size="sm"
             variant="secondary"
-            onPress={() => onCreateTrip(city.name)}
+            onPress={() => onCreateTrip(cityText(city.name))}
             style={styles.flex}
             testID="globe-create-trip"
           />
@@ -155,7 +162,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
             style={styles.flex}
             testID="globe-like"
           />
-          <Button title={t('globe.createTrip')} size="sm" onPress={() => onCreateTrip(idea.name)} style={styles.flex} testID="globe-create-trip" />
+          <Button title={t('globe.createTrip')} size="sm" onPress={() => onCreateTrip(placeInCountry(idea.name, idea.country))} style={styles.flex} testID="globe-create-trip" />
         </View>
       </View>
     );
@@ -186,7 +193,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
           </Text>
         ) : null}
         {city ? (
-          <Button title={t('globe.createTrip')} size="sm" variant="secondary" onPress={() => onCreateTrip(city.name)} testID="globe-create-trip" />
+          <Button title={t('globe.createTrip')} size="sm" variant="secondary" onPress={() => onCreateTrip(cityText(city.name))} testID="globe-create-trip" />
         ) : null}
       </View>
     );
@@ -240,7 +247,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
           {fly}
           {close}
         </View>
-        <Button title={t('globe.createTrip')} size="sm" onPress={() => onCreateTrip(marker.label)} testID="globe-create-trip" />
+        <Button title={t('globe.createTrip')} size="sm" onPress={() => onCreateTrip(placeInCountry(marker.label, marker.detail?.split(', ').at(-1) ?? ''))} testID="globe-create-trip" />
       </View>
     );
   }

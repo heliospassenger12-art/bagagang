@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 
 import { catalogCityFor, catalogPlacesOf } from '@/data/catalog';
+import { ideaDestination } from '@/domain/ideas';
 import { isValidLatitude, isValidLongitude, type GeoPoint } from '@/domain/itinerary';
 import { rankPlaces, type Place, type RankedPlace } from '@/domain/places';
 import { fitsShelf, isShelf, shelvesOf, type ShelfKey } from '@/domain/shelves';
@@ -52,7 +53,7 @@ function useCityPlaces(name: string, country: string, point: GeoPoint | null): R
   }, [point, tiles]);
   return useMemo(() => {
     if (!point || ready?.tiles !== tiles) return null;
-    const known = catalogCityFor(name);
+    const known = catalogCityFor(country ? ideaDestination(name, countryLabel(country)) : name);
     const near = known && Math.abs(known.center.latitude - point.latitude) + Math.abs(known.center.longitude - point.longitude) < 1;
     const own: readonly Place[] = near ? catalogPlacesOf(known.key) : [];
     const sights = sightsNear(tiles.flatMap((tile) => byTile[tile] ?? []), point);
