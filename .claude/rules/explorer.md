@@ -4,6 +4,9 @@ paths:
   - "src/features/wishes/**"
   - "src/domain/families.ts"
   - "src/domain/swipe.ts"
+  - "src/domain/resortStay.ts"
+  - "src/domain/trades.ts"
+  - "src/domain/placeLinks.ts"
   - "src/domain/places.ts"
   - "src/domain/explorerSearch.ts"
   - "src/domain/foodTags.ts"
@@ -32,6 +35,20 @@ paths:
   allume l'épingle et y amène la ville, toucher l'épingle amène sa carte ; la carte ne se recadre JAMAIS toute seule une fois déplacée au doigt, `useHeldFrame`) et le CŒUR (`/wishes`, avec l'accord du gang). `useExplorer` donne les lieux aux trois.
   « Se détendre » : salles de sport et bibliothèques en dernier (`LAST`, `placesInFamily`), sauf pour qui les aime.
   Tout nouveau genre de lieu doit avoir sa famille (test). « Sur place » est dans le menu du voyage, les transports aussi.
+
+- **Séjour dans une station de ski** (31/12, demande du propriétaire : « on reste très proche de la station ») : `useDiscoverData().resort` est rempli par le nom de la
+  station, ou par un voyage de type Ski à moins de 4 km d'elle. Alors, partout (Explorer, « Ça vous tente ? », « Que faire à… », proposition) :
+  - AUCUNE autre station, ni la sienne en « activité » (`withoutResorts` : elle a sa carte). Pas non plus de « À une journée d'ici ».
+  - On part de la station, le plus près d'abord. Rayon d'office (`resortReachKm`) : 3 km s'il y a 40 activités, 5 km s'il y en a 15, sinon 10 ; boutiques et
+    restaurants ne comptent pas dans ce calcul. « Voir plus loin », en bas d'une famille, ouvre à 10 km. Rien d'ajouté à l'accueil d'Explorer.
+  - Le plus possible de boutiques et d'activités : genres `localShop` et `resortFun`, dont le MÉTIER (`trades.ts` : boulangerie, sport, souvenirs, laverie,
+    luge sur rails, chiens de traîneau…) est dans `Place.topKind`. Lus dans `public/neige/` (fiche `catalogues.md`) et montrés SEULEMENT en station (`fitsStay`).
+    Un métier nouveau reçoit son nom, son icône et ses mots de recherche. Une boutique ne sort jamais dans « Ça vous tente ? » ni toute seule dans la proposition.
+- **Un lien vers le site partout où il existe** (31/12, « TRÈS IMPORTANT » pour le propriétaire) : `PlaceLinkButtons`, le même sur la fiche d'un lieu, d'une idée,
+  d'un top et d'une étape du programme. Dans l'ordre : « Voir le menu », « Site du restaurant » / « Site officiel », sinon « Site de l'enseigne » (dit comme tel),
+  sinon, pour une activité au ski, « Site de la station ». Aucun : « Chercher sur le web », qui dit que c'est une recherche (nom et ville, rien d'autre).
+  JAMAIS un lien deviné. Une envie écrite se cherche en la touchant ; une envie de lieu et un commerce de « Sur place » ouvrent leur fiche.
+  Le menu s'ouvre sur le site du restaurant : ces sites refusent d'être affichés dans une autre page, ne pas promettre le contraire.
 
 - **Trouver ce qu'on cherche** (30/12, essai à plusieurs) :
   - La recherche comprend les mots des gens (`src/domain/explorerSearch.ts`, synonymes écrits à la main : « fondue », « luge », « quand il pleut », « avec les

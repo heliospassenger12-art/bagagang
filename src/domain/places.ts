@@ -1221,6 +1221,8 @@ export function safeWebsite(value: unknown): string | null {
   if (typeof value !== 'string') return null;
   let raw = value.split(';')[0].trim();
   if (!raw || raw.length > 200 || /\s/.test(raw)) return null;
+  // Une adresse e-mail glissée dans le lien : celle de quelqu'un, on ne la recopie pas.
+  if (/(@|%40)[a-z0-9-]+\.[a-z]{2,}/i.test(raw)) return null;
   if (/^http:\/\//i.test(raw)) raw = `https://${raw.slice(7)}`;
   else if (!/^https:\/\//i.test(raw)) {
     if (!/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(\/.*)?$/i.test(raw)) return null;

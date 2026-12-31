@@ -27,6 +27,9 @@ paths:
   au groupe. Toute rémunération est signalée JUSTE À CÔTÉ par `PartnerMention` ; la page `/suggestions` explique le
   classement (art. L111-7 du Code de la consommation). Aucune donnée personnelle dans un lien de réservation. Listes
   livrées VIDES : n'y ajouter un partenaire qu'à la demande du propriétaire, contrat signé. Voir `docs/legal/`.
+- **Fiche d'un restaurant** (31/12, demande du propriétaire) : « Réserver une table » reste, et JUSTE DESSOUS le menu ou le site (`PlaceLinkButtons`, fiche
+  `explorer.md`). Ailleurs, le site passe avant la billetterie. Une boutique de station n'a rien à réserver (`bookingCategoryFor`). Ces liens sont
+  neutres : ni suivi, ni mention « Partenaire ».
 - « Chercher un billet », « Chercher un logement » (30/12, `src/data/searchSites.ts`, `SearchSites`, étapes du fil encore vides) : la page d'accueil de sites connus,
   par genre puis par ordre alphabétique, selon le pays (pas de train pour New York). Rien du voyage dans l'adresse (ni ville, ni dates, ni nom), aucun prix
   recopié. C'est la seule aide à la réservation : BagaGang range, il ne vend pas.

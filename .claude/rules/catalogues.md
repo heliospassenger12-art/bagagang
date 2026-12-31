@@ -9,6 +9,9 @@ paths:
   - "docs/envies/**"
   - "docs/activites/**"
   - "docs/fermes/**"
+  - "docs/liens/**"
+  - "public/neige/**"
+  - "public/liens/**"
   - "scripts/stay/**"
   - "public/france/**"
   - "public/monde/**"
@@ -44,6 +47,7 @@ paths:
   - "src/domain/kindDrawing.ts"
   - "src/services/tripCatalog.ts"
   - "src/services/siteCatalog.ts"
+  - "src/services/placeLinks.ts"
   - "src/services/placePhotos.ts"
   - "src/services/discoverOsm.ts"
   - "src/ui/RemoteImage.tsx"
@@ -112,6 +116,13 @@ paths:
   Wikidata et Wikipédia référencent, et l'app le dit. Fiche fausse → `REJECTED` dans `gen.py` (on écarte, on ne corrige pas).
   Pays d'une station : dans `DESTINATION_COUNTRIES` ; sans relevé de papiers, dans `ENTRY_RULES_PENDING` (l'app dit
   « pas encore de relevé » et renvoie au site officiel). Test : `src/data/ski/resorts.test.ts`.
+  Noms de tous les jours (« Chamonix », « Les 2 Alpes », « Orcières ») : `SPOKEN` dans `src/data/ski/index.ts`, écrit à la main, par identifiant.
+- **Le village de chaque station** (31/12) : `public/neige/<Q…>.json`, GÉNÉRÉ par `scripts/stay/stations.mjs` depuis la planète (marche à suivre : `docs/liens/README.md`) :
+  boutiques et activités à moins de 5 km, SANS ce que `sorties/` a déjà ; au plus 60 par métier et 400 par station, les plus proches. Une activité sans nom porte
+  celui de son genre. `siteCatalog.ts` l'ajoute aux loisirs quand il y a de la neige.
+- **Les liens** (31/12) : `public/liens/<0 à 511>.json` et `enseignes.json`, GÉNÉRÉS par `scripts/stay/liens.mjs` depuis la même lecture de la planète (site,
+  menu, à défaut page Facebook ou Instagram, que le bouton nomme) et `docs/liens/wikidata.py` (site officiel, P856). Une fiche n'en lit qu'un ou deux. À relancer
+  après toute réfection de `france/`, `monde/`, `lieux/` ou `neige/`. Une enseigne n'a un site que si son nom désigne une seule fiche Wikidata (95 % des magasins).
 - **Catalogue du séjour** (`src/domain/tripCatalog.ts`, `src/services/tripCatalog.ts`, `src/features/stay/`) : dès
   qu'un voyage est prévu, l'app télécharge D'AVANCE ce qu'OpenStreetMap connaît autour de chaque étape (visites,
   restos, loisirs, stades, commerces utiles) et le garde sur le téléphone (`escale.trip-catalog.v1`, 30 jours, puis

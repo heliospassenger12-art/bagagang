@@ -701,6 +701,8 @@ describe('OpenStreetMap : commerces utiles, stades, plusieurs familles dans une 
   it('site web : https seulement, rien de douteux', () => {
     expect(safeWebsite('https://exemple.fr/a')).toBe('https://exemple.fr/a');
     expect(safeWebsite('exemple.fr')).toBe('https://exemple.fr/');
+    expect(safeWebsite('https://exemple.fr/?L=lea%40mail.test')).toBeNull();
+    expect(safeWebsite('https://exemple.fr/@lea')).toBe('https://exemple.fr/@lea');
     expect(safeWebsite('http://exemple.fr;https://autre.fr')).toBe('https://exemple.fr/');
     for (const bad of ['javascript:alert(1)', 'ftp://exemple.fr', 'https://moi:secret@exemple.fr', 'un site', 'localhost', '', 42, null]) {
       expect(safeWebsite(bad)).toBeNull();

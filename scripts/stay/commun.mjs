@@ -6,7 +6,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SERVER = 'https://overpass.openstreetmap.fr/api/interpreter';
+/** `OVERPASS=…` : un autre serveur public, quand celui-ci refuse ou s'arrête. */
+const SERVER = process.env.OVERPASS ?? 'https://overpass.openstreetmap.fr/api/interpreter';
 const PAUSE_MS = 1000;
 /** Un fichier plus récent que cela n'est pas refait. */
 export const FRESH_MS = 25 * 24 * 3_600_000;

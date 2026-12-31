@@ -135,5 +135,9 @@ paths:
 
 - **Sous le titre d'une étape**, le lieu ou le trajet, jamais ce que le titre dit déjà (`routeLabel`, `planModel.ts`, 31/12) : « Brasserie Le Stern »
   ne s'écrit pas deux fois, et « Le Stern, 1 rue du Dôme » laisse l'adresse seule.
+- **Le site d'une étape** (31/12, `EventPlaceLinks`) : une étape ajoutée depuis un lieu montre ses liens. L'étape ne garde ni lien ni identifiant (rien de neuf en
+  base) : le lieu est retrouvé au même NOM et au même POINT. Une étape écrite à la main ne montre rien. Ce que le gang envoie n'a jamais de site
+  (il pourrait être inventé) : la fiche le reprend dans nos fichiers (`useFullPlace`).
+- Un texte écrit en arabe ou en hébreu reste rangé à gauche (`Text` de `@/ui`).
 - **Photos du Programme** (`placeOfEvent`, `src/domain/eventPlace.ts`) : une étape montre la photo d'un lieu du catalogue
   seulement si le NOM et le POINT concordent. Transports : la ville sur son illustration (`CityBanner`), sinon son nom seul.
