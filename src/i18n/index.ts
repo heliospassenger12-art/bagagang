@@ -56,6 +56,12 @@ export function tn(baseKey: string, count: number, params?: TParams): string {
   return t(`${baseKey}.${form}` as TKey, { count, ...params });
 }
 
+/** « de » ou « d’ » devant un prénom : Album de Léa, Album d’Hugo, Album d’Élise. */
+export function dePrefix(name: string): string {
+  const first = name.trim().charAt(0).toLowerCase().normalize('NFD').charAt(0);
+  return first !== '' && 'aeiouyh'.includes(first) ? 'd’' : 'de ';
+}
+
 /** Langue de l'interface (pour les formats de date et de nombre). */
 export const LOCALE = 'fr-FR';
 

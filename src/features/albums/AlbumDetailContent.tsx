@@ -43,6 +43,7 @@ import { MediaTile } from './MediaTile';
 import { MediaTransferSheet, type TransferMode } from './MediaTransferSheet';
 import { SelectionBar } from './SelectionBar';
 import { useAlbumMedia } from './useAlbumData';
+import { useAlbumNote } from './useAlbumNote';
 import { useMediaActions } from './useMediaActions';
 
 const COLUMNS = 3;
@@ -78,6 +79,7 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
     [allMedia, sort, favoritesOnly, me.id],
   );
   const counts = useMemo(() => countMedia(allMedia), [allMedia]);
+  const note = useAlbumNote(ctx, album, allMedia);
 
   // --- Sélection multiple --------------------------------------------------
   const [selecting, setSelecting] = useState(false);
@@ -499,6 +501,7 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
             ctx={ctx}
             album={album}
             counts={counts}
+            note={note}
             sort={sort}
             onToggleSort={() => setSort((value) => (value === 'newest' ? 'oldest' : 'newest'))}
             favoritesOnly={favoritesOnly}

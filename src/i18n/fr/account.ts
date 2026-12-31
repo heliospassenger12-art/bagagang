@@ -91,7 +91,8 @@ export const account = {
     shareMessage: 'Rejoins notre voyage « {name} » sur BagaGang : {link}\nOu tape le code {code} dans « Rejoindre un voyage ».',
     online: 'En ligne',
     onlineHint: 'Dépenses, listes, programme et chat se mettent à jour chez tous.',
-    onlineHintWeb: 'Sur le site, les fichiers (photos, PDF) restent sur votre téléphone.',
+    onlineHintWeb: 'Les photos et billets partagés aussi. Les vidéos ajoutées sur le site restent sur cet appareil.',
+    onlineHintStays: 'Voyage d’avant le chiffrement : vos photos et billets ajoutés sur le site restent sur cet appareil.',
   },
 
   join: {

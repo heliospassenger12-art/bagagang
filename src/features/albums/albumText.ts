@@ -1,6 +1,8 @@
 /** Phrases des albums construites à partir du dictionnaire (compteurs, propriétaire, auteur). */
 import { formatDayLong, zonedDayOf } from '@/domain/dates';
+import { MOST_SHARED_PHOTOS, type AlbumSending } from '@/domain/sharedFiles';
 import type { Album, ID, MediaItem, Trip, User } from '@/domain/types';
+import type { FilesReach } from '@/features/common/useSharedFiles';
 import { t, tn } from '@/i18n';
 
 import { dePrefix, type MediaCounts } from './albumModel';
@@ -27,6 +29,27 @@ export function authorText(media: Pick<MediaItem, 'kind' | 'authorId'>, author: 
   if (media.authorId === currentUserId) return video ? t('albums.viewer.yourVideo') : t('albums.viewer.yourPhoto');
   const name = author?.name ?? '?';
   return t(video ? 'albums.viewer.videoOf' : 'albums.viewer.photoOf', { de: dePrefix(name), name });
+}
+
+export interface AlbumFacts {
+  mine: boolean;
+  shared: boolean;
+  reach: FilesReach;
+  offline: boolean;
+  /** Mes photos et vidéos qui ne sont pas chez les autres. */
+  sending: AlbumSending;
+}
+
+/** Une seule phrase, la plus utile : pourquoi les autres ne voient pas tout, sinon une invitation à ajouter ses photos. */
+export function albumNote({ mine, shared, reach, offline, sending }: AlbumFacts): string | null {
+  if (!shared) return null;
+  if (reach === 'notOnline') return t('albums.detail.notOnline');
+  if (reach === 'stays') return t('albums.detail.staysHere');
+  if (sending.waiting > 0) return tn(offline ? 'albums.detail.sendingOffline' : 'albums.detail.sending', sending.waiting);
+  if (sending.over > 0) return tn('albums.detail.overLimit', sending.over, { most: MOST_SHARED_PHOTOS });
+  if (sending.refused > 0) return tn('albums.detail.refused', sending.refused);
+  if (sending.videos > 0) return tn('albums.detail.videosStay', sending.videos);
+  return mine ? null : t('albums.detail.contributeHint');
 }
 
 /** Jour de prise de vue, à l'heure du lieu du voyage : « samedi 9 janvier 2027 ». */

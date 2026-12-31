@@ -274,10 +274,12 @@ function ViewerContent({ ctx, mediaId, sort, favoritesOnly }: ViewerContentProps
       : []),
   ];
 
-  const renderPage = ({ item }: { item: MediaItem }) =>
-    item.kind === 'video' ? (
+  const renderPage = ({ item }: { item: MediaItem }) => {
+    const authorName = item.authorId === me.id ? undefined : (usersById[item.authorId]?.name ?? '?');
+    return item.kind === 'video' ? (
       <ViewerVideoPage
         media={item}
+        authorName={authorName}
         width={width}
         height={height}
         active={focused && item.id === current.id}
@@ -287,12 +289,14 @@ function ViewerContent({ ctx, mediaId, sort, favoritesOnly }: ViewerContentProps
     ) : (
       <ViewerPhotoPage
         media={item}
+        authorName={authorName}
         width={width}
         height={height}
         settled={item.id === settledId}
         onToggleBars={toggleBars}
       />
     );
+  };
 
   const day = takenDayText(current, trip);
   const position = t('albums.viewer.position', { index: index + 1, total: items.length });

@@ -38,7 +38,9 @@ participants ont la clé. L'hébergeur (Supabase) et la titulaire du projet ne v
    L'auteur d'un message, la devise et les fichiers restent lisibles par la base, mais une copie scellée
    empêche de les changer.
    Les colonnes d'origine reçoivent une valeur neutre (« Voyage protégé »).
-4. **Chaque fichier** a sa propre clé, tirée de celle du voyage et de son chemin (AES-256-GCM).
+4. **Chaque fichier** a sa propre clé, tirée de celle du voyage et de son chemin (AES-256-GCM). Même format sur l'iPhone et sur
+   le site (`fileSeal.ts`, `fileTransport.web.ts`) : chacun ouvre les fichiers de l'autre. Le site ne dépose que ce que
+   quelqu'un d'autre voit, et jamais dans un voyage en clair.
 5. **Les coordonnées** partent dans une carte chiffrée par voyage (`trip_cards`). Elle porte aussi ce que la personne dit des
    étapes du gang (« J'y vais », une autre heure) : chaque marque est fermée une seconde fois, avec une clé tirée de l'étape. Un
    participant qui ne voit pas cette étape ne peut ni lire la marque, ni savoir qu'elle existe.

@@ -4,6 +4,8 @@ paths:
   - "src/services/sync/**"
   - "src/services/account*"
   - "src/services/files.ts"
+  - "src/services/webFiles.ts"
+  - "src/domain/sharedFiles.ts"
   - "src/services/appLock.ts"
   - "src/services/webLock.ts"
   - "src/services/recovery.ts"
@@ -117,10 +119,9 @@ paths:
 - **Fichiers dans le navigateur** (29 décembre 2026) : `src/services/webFiles.ts` garde photos, billets et images de cartes
   dans IndexedDB (`bagagang-fichiers`), toujours chiffrés (clé des données) ; sans clé, le fichier ne vit que le temps de
   la page et l'écran le dit. « Mes papiers » n'y vont JAMAIS. Photos réduites et sans position (`photoShrink.web.ts`).
-  Affichage : `useFilesArrival` dans tout composant qui appelle `uriFor` ; action : `await localUri(...)`. Le site n'envoie
-  et ne reçoit toujours aucun fichier. « Réinitialiser » vide tout. Safari peut effacer un site non visité pendant 7 jours,
-  sauf s'il est posé sur l'écran d'accueil ; à dire, avec le changement d'adresse (rien ne suit vers `bagagang.com`).
-
+  Affichage : `useFilesArrival` dans tout composant qui appelle `uriFor` ; action : `await localUri(...)`. « Réinitialiser »
+  vide tout. Safari peut effacer un site non visité pendant 7 jours, sauf s'il est posé sur l'écran d'accueil ; à dire, avec
+  le changement d'adresse (rien ne suit vers `bagagang.com`).
 - **La valise, de Safari à l'icône** (30 décembre 2026) : `domain/luggage.ts` (pur) et `services/luggage.ts`. Les voyages passent par le presse-papiers du téléphone,
   chiffrés (XChaCha20) avec un code de 8 caractères tiré à chaque fois et étiré par PBKDF2 (2 000 000 de tours : ne pas baisser). N'y vont JAMAIS : la session
   du compte, les clés des voyages, « Mes papiers », le code d'ouverture, un fichier. Le code de secours y est, chiffré avec le reste ; à l'arrivée il va dans
@@ -129,3 +130,15 @@ paths:
   s'il n'arrive pas, on le tape. Ne rien y mettre d'autre : un cookie part aussi vers l'hébergeur du site.
 - **Voyage fermé** : le code de secours OU le lien d'invitation du gang le rouvre (`RecoveryRow`, `RecoverySheet` ; le lien porte la clé, prouvé par `sealedSync.test.ts`).
   Il n'existe pas d'accord donné depuis un autre appareil : ne pas le promettre.
+- **Photos et billets partagés DEPUIS LE SITE** (choix du propriétaire, 30 décembre 2026 : « envoyer aussi depuis le site, chiffré et réduit »).
+  Ce qui part : `src/domain/sharedFiles.ts` (pur, testé). Seulement ce que QUELQU'UN D'AUTRE voit (album ou billet partagé, photo du chat, carte
+  partagée), d'un voyage chiffré dont on a la clé ; jamais un voyage en clair, une vidéo, un son ou un film. La place est comptée (1 Go en ligne,
+  5 Go relus par mois) : photo 1 600 px en JPEG 0,75 (1,5 Mo au plus), billet 5 Mo, 300 photos partagées par voyage. L'app du téléphone, elle,
+  envoie tout, comme avant. L'échange : `fileTransport.ts` et son jumeau `.web.ts`, même chiffre des deux côtés (`fileSeal.ts`).
+  `siteFiles.ts` : ce qui est partagé après coup part au passage suivant (`lateRows`), puis sa ligne est renvoyée pour prévenir les autres ; un
+  fichier reçu est demandé par l'écran qui le montre (`webFiles.asked`), les billets d'office. Les photos partent EN DERNIER et par petits
+  passages (`SENT_LAST`, dix secondes) : un message ne les attend pas. Aucune règle de la base n'a changé.
+  L'écran dit toujours vrai : `useFilesReach`, `useMissingFile` (`features/common/useSharedFiles.ts`), `useAlbumNote`. Une nouvelle phrase
+  « tout le groupe voit… » passe par eux (voyage pas en ligne, voyage en clair).
+- **Une ligne relue à l'identique n'est PAS réécrite** (`sameContent`, `db.applyRemote`) : sinon chaque passage de synchro change toutes les
+  références, le livre se défait et la carte d'Explorer se recadre. Un écran qui calcule longtemps compare un contenu (`useSteady`), jamais une référence.

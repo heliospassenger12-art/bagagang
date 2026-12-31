@@ -3,11 +3,11 @@ import { Platform, View } from 'react-native';
 
 import { useTripContext } from '@/data/hooks';
 import { useIsTripOnline, useSyncState } from '@/data/syncState';
+import { useFilesReach } from '@/features/common/useSharedFiles';
+import { PlannedGuestsCard } from '@/features/trip/PlannedGuestsCard';
 import { t } from '@/i18n';
 import { simulatedMembersOf } from '@/services/onlineTrips';
 import { Card, EmptyState, Icon, Screen, ScreenHeader, Text, useTheme } from '@/ui';
-
-import { PlannedGuestsCard } from '@/features/trip/PlannedGuestsCard';
 
 import { InvitePanel } from './InvitePanel';
 import { RecoveryRow } from './RecoveryRow';
@@ -19,6 +19,7 @@ export default function InviteScreen() {
   const { spacing } = useTheme();
   const accountUserId = useSyncState((state) => state.accountUserId);
   const online = useIsTripOnline(ctx?.tripId ?? '');
+  const reach = useFilesReach(ctx?.tripId ?? '');
 
   const header = <ScreenHeader title={t('account.invite.title')} back />;
   if (!ctx) return <Screen header={header} testID="invite" />;
@@ -71,7 +72,7 @@ export default function InviteScreen() {
               </Text>
               {Platform.OS === 'web' ? (
                 <Text variant="footnote" tone="secondary">
-                  {t('account.invite.onlineHintWeb')}
+                  {t(reach === 'stays' ? 'account.invite.onlineHintStays' : 'account.invite.onlineHintWeb')}
                 </Text>
               ) : null}
               <SyncStatusLine />

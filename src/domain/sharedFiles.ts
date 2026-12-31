@@ -20,9 +20,10 @@ export interface SendPlan {
 
 /** Une photo d'album : assez grande pour un écran et une page de livre, environ 300 Ko. */
 const PHOTO: SendPlan = { maxEdge: 1600, quality: 0.75, keepBelow: 350_000, maxBytes: 1_500_000 };
+export const MOST_TICKET_BYTES = 5_000_000;
 /** Un billet pris en photo : le code-barres doit rester net. */
-const TICKET_IMAGE: SendPlan = { maxEdge: 2048, quality: 0.8, keepBelow: 1_000_000, maxBytes: 5_000_000 };
-const TICKET_FILE: SendPlan = { maxBytes: 5_000_000 };
+const TICKET_IMAGE: SendPlan = { maxEdge: 2048, quality: 0.8, keepBelow: 1_000_000, maxBytes: MOST_TICKET_BYTES };
+const TICKET_FILE: SendPlan = { maxBytes: MOST_TICKET_BYTES };
 
 /** Photos d'albums partagés qui partent du site, par voyage (les siennes et celles des autres). */
 export const MOST_SHARED_PHOTOS = 300;
@@ -73,7 +74,7 @@ export interface AlbumSending {
   waiting: number;
   /** Restent ici : limite du voyage atteinte. */
   over: number;
-  /** Restent ici : trop lourdes, ou refusées. */
+  /** Restent ici : trop lourdes, refusées, ou que ce navigateur n'a pas pu garder. */
   refused: number;
   /** Restent ici : le site n'envoie pas les vidéos. */
   videos: number;
@@ -90,11 +91,13 @@ export function albumSending(
   },
 ): AlbumSending {
   const out: AlbumSending = { waiting: 0, over: 0, refused: 0, videos: 0 };
-  for (const item of mine) {
-    if (item.kind === 'video') out.videos += 1;
-    else if (known.refused(item.file)) out.refused += 1;
-    else if (known.sent(item.file) || !known.here(item.file)) continue;
-    else if (known.over.has(item.file)) out.over += 1;
+  for (const { file, kind } of mine) {
+    if (!known.here(file)) continue;
+    // Une vidéo venue de mon téléphone est en ligne : elle, les autres l'ont.
+    if (kind === 'video') out.videos += known.sent(file) ? 0 : 1;
+    else if (known.refused(file)) out.refused += 1;
+    else if (known.sent(file)) continue;
+    else if (known.over.has(file)) out.over += 1;
     else out.waiting += 1;
   }
   return out;

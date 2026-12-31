@@ -14,6 +14,8 @@ export interface AlbumHeaderProps {
   ctx: TripContext;
   album: Album;
   counts: MediaCounts;
+  /** Ce que les autres voient, ou pas encore (`useAlbumNote`). */
+  note: string | null;
   sort: MediaSort;
   onToggleSort: () => void;
   favoritesOnly: boolean;
@@ -34,6 +36,7 @@ export function AlbumHeader({
   ctx,
   album,
   counts,
+  note,
   sort,
   onToggleSort,
   favoritesOnly,
@@ -45,7 +48,6 @@ export function AlbumHeader({
   const { colors, spacing, radius } = useTheme();
   const { me, members, usersById } = ctx;
   const owner = usersById[album.ownerId];
-  const mine = album.ownerId === me.id;
   const sortLabel = sort === 'newest' ? t('albums.detail.sortNewest') : t('albums.detail.sortOldest');
 
   return (
@@ -84,9 +86,9 @@ export function AlbumHeader({
         <Text variant="subhead" weight="semibold" testID="album-counts">
           {countsText(counts)}
         </Text>
-        {!mine ? (
-          <Text variant="footnote" tone="tertiary">
-            {t('albums.detail.contributeHint')}
+        {note ? (
+          <Text variant="footnote" tone="secondary" testID="album-note">
+            {note}
           </Text>
         ) : null}
       </View>

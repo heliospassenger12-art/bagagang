@@ -3,12 +3,14 @@ import { memo, useEffect } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import type { MediaItem } from '@/domain/types';
-import { t } from '@/i18n';
 import { useLocalFileUri } from '@/features/common/useLocalFileUri';
-import { Icon, Text } from '@/ui';
+
+import { ViewerMissing } from './ViewerMissing';
 
 export interface ViewerVideoPageProps {
   media: MediaItem;
+  /** Prénom de l'auteur ; absent : c'est moi. */
+  authorName?: string;
   width: number;
   height: number;
   /** Page actuellement à l'écran : la vidéo se met en pause dès qu'on la quitte. */
@@ -21,25 +23,23 @@ export interface ViewerVideoPageProps {
 /** Une page de la visionneuse : la vidéo, avec les commandes de lecture du téléphone. */
 export const ViewerVideoPage = memo(function ViewerVideoPage({
   media,
+  authorName,
   width,
   height,
   active,
   topInset,
   bottomInset,
 }: ViewerVideoPageProps) {
-  const uri = useLocalFileUri(media.file);
+  // Sur le site, une vidéo ne se télécharge que si on la regarde : pas celle d'à côté.
+  const wanted = active || Platform.OS !== 'web';
+  const uri = useLocalFileUri(wanted ? media.file : null);
   return (
     <View style={{ width, height, paddingTop: topInset, paddingBottom: bottomInset }}>
       {uri ? (
         <VideoPlayerView uri={uri} active={active} testID={`viewer-video-${media.id}`} />
-      ) : (
-        <View style={styles.missing}>
-          <Icon name="videocam-off-outline" size={40} tone="inverse" />
-          <Text variant="callout" tone="inverse" align="center">
-            {t('albums.viewer.fileMissing')}
-          </Text>
-        </View>
-      )}
+      ) : wanted ? (
+        <ViewerMissing media={media} authorName={authorName} />
+      ) : null}
     </View>
   );
 });
@@ -66,5 +66,4 @@ function VideoPlayerView({ uri, active, testID }: { uri: string; active: boolean
 
 const styles = StyleSheet.create({
   video: { flex: 1 },
-  missing: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
 });

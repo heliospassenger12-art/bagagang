@@ -101,6 +101,12 @@ export function isFleeting(path: string): boolean {
   return isWeb && /^blob:/i.test(path);
 }
 
+/** Vrai si ce fichier est sur cet appareil, même s'il n'est pas encore lu (site). */
+export function isHere(path: string): boolean {
+  if (!isWeb) return uriFor(path) !== null;
+  return isFleeting(path) || (isSafeRelativePath(path) && webFiles.holds(path));
+}
+
 /**
  * Copie un fichier dans le dossier de l'app et renvoie son chemin RELATIF
  * (`dossier/identifiant.extension`). Le fichier d'origine n'est pas touché.

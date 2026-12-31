@@ -5,6 +5,8 @@
  */
 import type { Album, ID, MediaItem } from '@/domain/types';
 
+export { dePrefix } from '@/i18n';
+
 /** Ordre d'affichage des médias d'un album. */
 export type MediaSort = 'newest' | 'oldest';
 
@@ -91,12 +93,6 @@ export function formatDuration(durationMs: number | null | undefined): string {
   const seconds = totalSeconds % 60;
   const two = (value: number) => String(value).padStart(2, '0');
   return hours > 0 ? `${hours}:${two(minutes)}:${two(seconds)}` : `${minutes}:${two(seconds)}`;
-}
-
-/** « de » ou « d’ » devant un prénom : Album de Léa, Album d’Hugo, Album d’Élise. */
-export function dePrefix(name: string): string {
-  const first = name.trim().charAt(0).toLowerCase().normalize('NFD').charAt(0);
-  return first !== '' && 'aeiouyh'.includes(first) ? 'd’' : 'de ';
 }
 
 /** Un paramètre d'adresse peut arriver en double (`?a=1&a=2`) : on garde le premier. */

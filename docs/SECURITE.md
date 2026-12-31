@@ -20,6 +20,7 @@ corrections qui ont suivi. Écrit pour être lu sans être développeur.
 | Quelqu'un part | La base lui ferme la porte aussitôt. La suite est en plus fermée avec une nouvelle clé (`docs/CHIFFREMENT-BOUT-EN-BOUT.md`). |
 | Élément privé | Lu par son auteur seul ; un élément « pour certains » par ces personnes seulement. Retirer un partage le fait disparaître des autres téléphones. |
 | Photos, billets, vidéos en ligne | Dossier privé. Un fichier n'est lisible que par qui voit l'élément qui le cite. On ne peut ni écraser ni s'approprier le fichier d'un autre. Les fichiers devenus inutiles sont effacés automatiquement. |
+| Photos et billets partagés depuis le site | Chiffrés dans le navigateur avec la clé du voyage, comme sur iPhone, et sans leur position. Ne partent jamais du site : ce qui est privé ou vu de personne d'autre, les vidéos, et tout fichier d'un voyage d'avant le chiffrement. |
 | Compte | Connexion par e-mail, sans mot de passe à voler. Session rangée dans le coffre chiffré du téléphone (Trousseau iOS / Keystore Android), jamais dans une sauvegarde. |
 | Lien de connexion (web) | Vérifié auprès du serveur avant d'être accepté ; si ce navigateur ne l'a pas demandé, l'app montre le compte et demande confirmation. |
 | Supprimer son compte | Efface aussi ses fichiers en ligne. « Réinitialiser » oublie le compte et la session sur l'appareil. |
@@ -157,6 +158,8 @@ jour, et le radar des avions du site se tait jusqu'au lendemain. Un compteur plu
   Restent visibles du serveur : prénoms, qui participe à quel voyage, dates et heures d'envoi.
 - La position GPS cachée dans les photos et vidéos est effacée avant l'envoi au groupe (25 décembre 2026).
   Pas encore pour un partage lancé soi-même vers une autre app.
+- Un album ou un billet partagé depuis le site puis repassé en privé : son fichier chiffré reste en ligne, mais plus personne
+  d'autre ne peut le lire. Il s'efface avec la photo ou le billet (ménage une fois par jour).
 - Sur le web, la session est gardée par le navigateur (chiffrée, mais sans vrai coffre). Sur un
   ordinateur partagé : se déconnecter. Tant que le site est sur `github.io`, ne publier AUCUN autre
   site sur le même compte GitHub : il partagerait le même stockage.

@@ -3,12 +3,15 @@ import { memo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import type { MediaItem } from '@/domain/types';
-import { t } from '@/i18n';
 import { useLocalFileUri } from '@/features/common/useLocalFileUri';
-import { Icon, Text } from '@/ui';
+import { t } from '@/i18n';
+
+import { ViewerMissing } from './ViewerMissing';
 
 export interface ViewerPhotoPageProps {
   media: MediaItem;
+  /** Prénom de l'auteur ; absent : c'est moi. */
+  authorName?: string;
   width: number;
   height: number;
   /** Le défilement s'est arrêté sur cette page (sert à annuler le zoom une fois la photo quittée). */
@@ -20,6 +23,7 @@ export interface ViewerPhotoPageProps {
 /** Une page de la visionneuse : la photo entière, ajustée à l'écran. */
 export const ViewerPhotoPage = memo(function ViewerPhotoPage({
   media,
+  authorName,
   width,
   height,
   settled,
@@ -54,12 +58,7 @@ export const ViewerPhotoPage = memo(function ViewerPhotoPage({
           style={StyleSheet.absoluteFill}
         />
       ) : (
-        <View style={[StyleSheet.absoluteFill, styles.missing]}>
-          <Icon name="image-outline" size={40} tone="inverse" />
-          <Text variant="callout" tone="inverse" align="center">
-            {t('albums.viewer.fileMissing')}
-          </Text>
-        </View>
+        <ViewerMissing media={media} authorName={authorName} />
       )}
     </Pressable>
   );
@@ -82,8 +81,4 @@ export const ViewerPhotoPage = memo(function ViewerPhotoPage({
       {photo}
     </ScrollView>
   );
-});
-
-const styles = StyleSheet.create({
-  missing: { alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
 });

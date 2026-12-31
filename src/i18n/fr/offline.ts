@@ -233,7 +233,8 @@ export const offline = {
   copy: {
     online: 'Ce voyage est aussi en ligne',
     onlineBody: 'Chiffré, lisible par le gang seul. Un nouveau téléphone le retrouve avec votre compte et votre code de secours.',
-    siteFiles: 'Les photos et les fichiers, eux, restent sur cet appareil.',
+    siteFiles: 'Sauf vos vidéos, et vos photos et billets privés : sur le site, ils restent sur cet appareil.',
+    siteStays: 'Les photos et les fichiers, eux, restent sur cet appareil.',
     here: 'Ce voyage n’est que sur ce téléphone',
     hereBody: 'Perdu ou réinitialisé, il disparaît avec lui. Le carnet PDF en garde une trace.',
   },

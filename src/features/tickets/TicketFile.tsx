@@ -2,9 +2,13 @@ import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
+import { useSyncState } from '@/data/syncState';
+import { MOST_TICKET_BYTES } from '@/domain/sharedFiles';
+import { storagePathOf } from '@/domain/sync';
 import type { Ticket } from '@/domain/types';
 import { DocumentViewer } from '@/features/common/DocumentViewer';
 import { useLocalFileUri } from '@/features/common/useLocalFileUri';
+import { missingFileText, useFilesReach, useMissingFile } from '@/features/common/useSharedFiles';
 import { t } from '@/i18n';
 import { previewDocument, shareDocument } from '@/services/documents';
 import { keepPdfReader } from '@/services/pdfPages';
@@ -16,7 +20,7 @@ import { Button, PressableScale, Text, useTheme, useToast } from '@/ui';
 import { fileKindOf } from './ticketModel';
 
 export interface TicketFileProps {
-  ticket: Pick<Ticket, 'file' | 'fileKind' | 'fileName' | 'title'>;
+  ticket: Pick<Ticket, 'tripId' | 'visibility' | 'file' | 'fileKind' | 'fileName' | 'title'>;
   /** Prénom de qui a ajouté le document ; absent : c'est moi. */
   ownerName?: string;
   /** « Ouvrir le billet » par défaut. */
@@ -32,6 +36,8 @@ export function TicketFile({ ticket, ownerName, openLabel = t('tickets.detail.op
   const toast = useToast();
   const kind = fileKindOf(ticket);
   const uri = useLocalFileUri(ticket.file);
+  const missing = useMissingFile(ticket.tripId, ticket.file);
+  const note = useOwnFileNote(ticket, !ownerName);
   const [open, setOpen] = useState(false);
   const web = Platform.OS === 'web';
   const pdfHere = kind === 'pdf' && !!uri;
@@ -44,7 +50,7 @@ export function TicketFile({ ticket, ownerName, openLabel = t('tickets.detail.op
   if (!uri) {
     return (
       <Text variant="footnote" tone="secondary" testID="ticket-file-absent">
-        {ownerName ? t('common.document.elsewhere', { name: ownerName }) : t('common.document.notHere')}
+        {missingFileText(missing, ownerName)}
       </Text>
     );
   }
@@ -89,9 +95,23 @@ export function TicketFile({ ticket, ownerName, openLabel = t('tickets.detail.op
         fullWidth
         testID="ticket-share-file"
       />
+      {note ? (
+        <Text variant="footnote" tone="secondary" testID="ticket-file-note">
+          {note}
+        </Text>
+      ) : null}
       {web ? <DocumentViewer file={open && shown ? { uri, kind } : null} title={ticket.title} onClose={() => setOpen(false)} onShare={share} /> : null}
     </View>
   );
+}
+
+/** Mon billet est partagé, mais les autres n'auront pas son fichier : on le dit sur sa fiche. */
+function useOwnFileNote({ tripId, visibility, file }: TicketFileProps['ticket'], mine: boolean): string | null {
+  const reach = useFilesReach(tripId);
+  const refused = useSyncState((state) => !!file && state.refusedFiles.includes(storagePathOf(tripId, file)));
+  if (!mine || visibility === 'private') return null;
+  if (refused) return t('tickets.detail.fileRefused', { most: Platform.OS === 'web' ? MOST_TICKET_BYTES / 1_000_000 : 50 });
+  return reach === 'stays' ? t('tickets.detail.fileStays') : null;
 }
 
 const styles = StyleSheet.create({

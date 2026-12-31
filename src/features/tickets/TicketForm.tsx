@@ -11,6 +11,7 @@ import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import { livesByItself } from '@/domain/ticketLinks';
 import type { ISODateTime, PlanEvent, Ticket, TicketType, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { useFilesReach } from '@/features/common/useSharedFiles';
 import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { goBackOr, planEventPath, planningPath, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
 import { ShareCard } from '@/features/planning/ShareCard';
@@ -115,6 +116,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
   const { saving, setSaving, askFirst } = useUnsavedGuard([title, day, time, location, reference, seat, passengerName, notes]);
   // Une excursion garde son rendez-vous, un logement ses nuits, même si leur billet perd sa date.
   const linkedEvent = useRow('planEvents', ticket?.planEventId);
+  const reach = useFilesReach(tripId);
   const keepsEvent = !!linkedEvent && livesByItself(linkedEvent);
   // Champs facultatifs rangés ; ouverts d'office s'ils sont déjà remplis (billet lu ou modifié).
   const [optionsOpen, setOptionsOpen] = useState(
@@ -405,8 +407,8 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
               ownerId={me.id}
               hints={{
                 private: t('tickets.form.privateHint'),
-                group: t('tickets.form.groupHint'),
-                custom: t('tickets.form.customHint'),
+                group: t(reach === 'notOnline' ? 'tickets.form.laterHint' : reach === 'stays' ? 'tickets.form.groupHintStays' : 'tickets.form.groupHint'),
+                custom: t(reach === 'notOnline' ? 'tickets.form.laterHint' : reach === 'stays' ? 'tickets.form.customHintStays' : 'tickets.form.customHint'),
               }}
               changeLabel={t('tickets.form.changeVisibility')}
               testID="ticket-form"

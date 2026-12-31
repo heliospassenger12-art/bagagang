@@ -124,6 +124,11 @@ export function failedLately(path: string): boolean {
   return at !== undefined && Date.now() - at < DOWNLOAD_RETRY_MS;
 }
 
+/** On l'a demandé, et le serveur ne l'a pas (encore) : il est toujours sur l'appareil de la personne qui l'a ajouté. */
+export function isElsewhere(tripId: ID, relativePath: string): boolean {
+  return Platform.OS === 'web' ? webFiles.isLacking(relativePath) : failedLately(storagePathOf(tripId, relativePath));
+}
+
 /** Version (heure du serveur) de chaque ligne à fichier déjà reçue. */
 export const fileRows = new Map<ID, unknown>();
 

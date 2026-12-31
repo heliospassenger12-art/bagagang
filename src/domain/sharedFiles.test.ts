@@ -85,11 +85,13 @@ describe('limite par voyage', () => {
 
 it('dit où en sont mes photos d’un album', () => {
   const items = ['parti', 'attend', 'trop', 'lourde', 'ailleurs'].map((id) => photo(id));
-  const sending = albumSending([...items, photo('film', { kind: 'video', file: 'media/film.mp4' })], {
-    sent: (file) => file === 'media/parti.jpg' || file === 'media/lourde.jpg',
+  const film = (id: string) => photo(id, { kind: 'video', file: `media/${id}.mp4` });
+  // Un film ajouté ici, un autre envoyé par mon téléphone (reçu ici depuis), un dernier jamais regardé ici.
+  const sending = albumSending([...items, film('film'), film('venu'), film('loin')], {
+    sent: (file) => ['media/parti.jpg', 'media/lourde.jpg', 'media/venu.mp4'].includes(file),
     refused: (file) => file === 'media/lourde.jpg',
     over: new Set(['media/trop.jpg', 'media/parti.jpg']),
-    here: (file) => file !== 'media/ailleurs.jpg',
+    here: (file) => file !== 'media/ailleurs.jpg' && file !== 'media/loin.mp4',
   });
   expect(sending).toEqual({ waiting: 1, over: 1, refused: 1, videos: 1 });
 });

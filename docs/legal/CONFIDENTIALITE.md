@@ -31,9 +31,13 @@ d'envoi, la devise et le type de déplacement du voyage, la taille des fichiers.
   retrouver.
 - Quand quelqu'un quitte un voyage, il n'y a plus accès. La clé change ensuite, à la prochaine ouverture de BagaGang
   par le créateur du voyage. Ce que cette personne avait déjà vu ou copié ne peut pas être repris.
-- Un voyage mis en ligne avant le 25 décembre 2026 n'est pas chiffré de cette façon.
+- Un voyage mis en ligne avant le 25 décembre 2026 n'est pas chiffré de cette façon. Le site internet n'y envoie aucun
+  fichier.
 - La position cachée dans les photos et les vidéos est effacée avant l'envoi au groupe.
-- Sur le site internet, les fichiers (photos, vidéos, PDF) ne sont pas envoyés : ils restent dans votre navigateur, chiffrés.
+- Depuis le site internet partent seulement les photos, les images et les billets que quelqu'un d'autre peut voir : un album,
+  un billet ou une carte postale que vous partagez, une photo envoyée au groupe. Les photos sont réduites, puis tout est
+  chiffré dans votre navigateur avec la clé du voyage. Vos vidéos et ce que vous gardez privé ne partent pas : ils restent
+  dans votre navigateur, chiffrés.
 - Le site garde aussi dans votre navigateur une copie de ses propres fichiers (écrans, dessins), pour s'ouvrir sans réseau. Elle ne contient aucune donnée personnelle.
 - Sur iPhone, « Emporter mes voyages » copie vos voyages, chiffrés, dans le presse-papiers de votre téléphone, pour les reprendre dans l'icône de l'écran d'accueil. Ils ne passent pas
   par nos serveurs. Un cookie nécessaire à cette copie, le seul du site, garde pendant un jour au plus le code qui les rouvre, inutile sans la copie ; il s'efface dès qu'ils sont repris.
@@ -47,7 +51,7 @@ d'envoi, la devise et le type de déplacement du voyage, la taille des fichiers.
 | Cartes postales, montages | Les fonctions de l'app | Sur votre téléphone ; ceux d'un voyage partagé aussi sur le serveur, chiffrés, selon ce que vous partagez |
 | Papiers et documents personnels (« Mes papiers ») | Les avoir sous la main | Sur votre téléphone seulement, chiffrés |
 | Appareils connectés à votre compte (type d'appareil, dates de connexion) | Vous prévenir d'un nouvel appareil et vous permettre de le déconnecter | Chez notre hébergeur ; visible de vous seul |
-| Photos et vidéos que vous ajoutez | Albums, chat, cartes postales, films souvenirs | Sur votre téléphone ; celles d'un voyage partagé aussi sur le serveur, lisibles des seules personnes qui voient l'album ou le message |
+| Photos et vidéos que vous ajoutez | Albums, chat, cartes postales, films souvenirs | Sur votre téléphone ; celles d'un voyage partagé aussi sur le serveur, chiffrées, lisibles des seules personnes qui voient l'album ou le message. Depuis le site internet : jamais les vidéos ni les albums privés |
 | Numéro de téléphone (facultatif) | Appeler un participant ; être remboursé par Wero | Visible seulement des personnes qui partagent un voyage avec vous |
 | Avatar (facultatif : un personnage dessiné, réglé à la main, sans aucune photo) | Vous reconnaître d'un coup d'œil dans le groupe | Sur votre téléphone. Si vous partagez un voyage : chiffré avant de partir, visible des seules personnes qui partagent un voyage avec vous, jamais de nous. Une couleur de peau, un foulard ou un fauteuil peuvent dire quelque chose de vous : rien ne vous oblige à vous ressembler, et vous le changez ou le retirez quand vous voulez |
 | Nom de famille (facultatif) | Vous reconnaître dans le groupe | Visible seulement des personnes qui partagent un voyage avec vous |

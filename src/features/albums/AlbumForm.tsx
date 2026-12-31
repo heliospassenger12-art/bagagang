@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
@@ -8,6 +8,7 @@ import type { Album, CoverKey } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { peopleChosen, PeopleShare } from '@/features/common/PeopleShare';
 import { SaveFor, useTogether } from '@/features/common/SaveFor';
+import { useFilesReach } from '@/features/common/useSharedFiles';
 import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { ShareCard } from '@/features/planning/ShareCard';
 import { CoverPicker } from '@/features/trip/CoverPicker';
@@ -94,15 +95,21 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
     }
   };
 
+  // « Tous les participants voient l'album » n'est vrai qu'une fois le gang invité.
+  const reach = useFilesReach(tripId);
+  const later = reach === 'notOnline';
   const card = {
     title: t('albums.form.visibilitySection'),
     onChange: setShare,
     members,
     ownerId: album?.ownerId ?? me.id,
-    hints: { private: t('albums.form.privateHint'), group: t('albums.form.groupHint'), custom: t('albums.form.customHint') },
+    hints: { private: t('albums.form.privateHint'), group: t(later ? 'albums.form.laterHint' : 'albums.form.groupHint'), custom: t(later ? 'albums.form.laterHint' : 'albums.form.customHint') },
     changeLabel: t('albums.form.changeVisibility'),
     testID: 'album-form',
   };
+  // Un média n'a pas de réglage à lui : il est vu par ceux qui voient l'album. Le site, lui, n'envoie pas tout.
+  const fromSite = Platform.OS === 'web' && !later && !!share && share.visibility !== 'private';
+  const follow = !fromSite ? t('albums.form.mediaFollow') : t(reach === 'stays' ? 'albums.detail.staysHere' : 'albums.form.mediaFollowSite');
 
   return (
     <Screen
@@ -158,11 +165,10 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
         {editing && share ? (
           <View style={{ gap: spacing.sm }}>
             <ShareCard {...card} value={share} />
-            {/* Un média n'a pas de réglage à lui : il est vu par ceux qui voient l'album. */}
             <View style={[styles.follow, { gap: spacing.xs + 2 }]}>
               <Icon name="information-circle-outline" size={16} tone="secondary" />
               <Text variant="footnote" tone="secondary" style={styles.flex}>
-                {t('albums.form.mediaFollow')}
+                {follow}
               </Text>
             </View>
           </View>

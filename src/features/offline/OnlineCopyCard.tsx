@@ -2,6 +2,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 
 import { useIsTripOnline } from '@/data/syncState';
 import type { ID } from '@/domain/types';
+import { useFilesReach } from '@/features/common/useSharedFiles';
 import { t } from '@/i18n';
 import { Card, Icon, Text, useTheme } from '@/ui';
 
@@ -9,9 +10,10 @@ import { Card, Icon, Text, useTheme } from '@/ui';
 export function OnlineCopyCard({ tripId }: { tripId: ID }) {
   const { spacing } = useTheme();
   const online = useIsTripOnline(tripId);
+  const reach = useFilesReach(tripId);
   const title = t(online ? 'offline.copy.online' : 'offline.copy.here');
   const body = online
-    ? `${t('offline.copy.onlineBody')}${Platform.OS === 'web' ? ` ${t('offline.copy.siteFiles')}` : ''}`
+    ? `${t('offline.copy.onlineBody')}${Platform.OS === 'web' ? ` ${t(reach === 'stays' ? 'offline.copy.siteStays' : 'offline.copy.siteFiles')}` : ''}`
     : t('offline.copy.hereBody');
   return (
     <Card elevated={false} testID="offline-copy">

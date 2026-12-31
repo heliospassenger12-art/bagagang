@@ -62,9 +62,9 @@ export const MediaTile = memo(function MediaTile({
           style={StyleSheet.absoluteFill}
         />
       ) : (
-        // Vidéo sans miniature (import depuis un navigateur, fichier illisible) : tuile neutre.
+        // Vidéo sans miniature (import depuis un navigateur), ou photo pas encore arrivée : tuile neutre.
         <View style={[StyleSheet.absoluteFill, styles.center]}>
-          <Icon name="videocam" size={28} tone="tertiary" />
+          <Icon name={media.kind === 'video' ? 'videocam' : 'image-outline'} size={28} tone="tertiary" />
         </View>
       )}
 

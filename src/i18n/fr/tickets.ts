@@ -62,7 +62,7 @@ export const tickets = {
     camera: 'Prendre en photo',
     several: 'Plusieurs à la fois, ou un mail',
     manual: 'Saisir à la main',
-    privacy: 'Le fichier reste sur ce téléphone. Le billet est privé tant que vous ne le partagez pas.',
+    privacy: 'Lu sur cet appareil, et privé tant que vous ne le partagez pas.',
     analysing: 'Lecture du billet…',
     cameraDenied:
       'L’appareil photo est refusé pour cette app. Pour l’autoriser : Réglages de l’iPhone → BagaGang → Appareil photo.',
@@ -132,6 +132,9 @@ export const tickets = {
     privateHint: 'Vous seul voyez ce billet.',
     groupHint: 'Tout le groupe voit ce billet et son fichier.',
     customHint: 'Les personnes choisies voient ce billet et son fichier.',
+    laterHint: 'Le gang verra ce billet et son fichier quand vous l’aurez invité.',
+    groupHintStays: 'Tout le groupe voit ce billet. Son fichier, lui, reste sur cet appareil.',
+    customHintStays: 'Les personnes choisies voient ce billet. Son fichier, lui, reste sur cet appareil.',
     addToPlanning: 'Ajouter au programme',
     addToPlanningHint: 'Crée l’événement correspondant, avec le même partage que le billet.',
     addToPlanningNeedsDate: 'Indiquez une date pour l’ajouter au programme.',
@@ -164,6 +167,9 @@ export const tickets = {
     passenger: 'Nom sur le billet',
     notes: 'Notes',
     file: 'Fichier',
+    /** Mon billet partagé, dont le fichier n'est pas parti : trop lourd, refusé, ou voyage en clair (site). */
+    fileRefused: 'Ce fichier n’a pas pu partir ({most} Mo au plus) : il reste sur cet appareil.',
+    fileStays: 'Voyage d’avant le chiffrement : ce fichier reste sur cet appareil.',
     previewLabel: 'Image du billet',
     open: 'Ouvrir le billet',
     wallet: 'Ajouter à Apple Wallet',
