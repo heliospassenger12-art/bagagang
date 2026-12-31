@@ -57,6 +57,7 @@ paths:
   horaires d'OpenStreetMap s'ils sont sûrs, sinon l'heure du genre de lieu (12 h 30 ou 19 h 30 pour un restaurant, le soir pour un bar). MON temps =
   `useMyTime` (étapes, billets, « Mon trajet »). Deux choses à la même heure : une ligne le dit (`SameTimeLine`), sans empêcher. Dans la proposition, le
   premier jour commence à l'arrivée du dernier du gang (`gangLegs.ts`, seulement ce qu'il partage) ; une heure ou une fin inconnue ne s'invente pas.
+  L'heure de là-bas (« Lisbonne (UTC+0) », `zoneSuffix`) s'écrit seulement quand elle diffère de celle du téléphone.
 - **Journées par quartier** (28/12, demande de la personne) : `draftProgram` place d'abord les envies les plus demandées, puis `arrangeStay`
   (`src/domain/stayDays.ts`) déplace et échange les visites tant que le séjour y gagne : trajet de la journée du logement au logement (sinon
   centre de l'étape, `stayBases`), météo, journées trop pleines, deux visites du même genre, heure d'un café, d'un glacier, d'un marché.

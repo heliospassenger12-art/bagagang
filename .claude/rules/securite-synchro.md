@@ -76,6 +76,8 @@ paths:
   serveur, effacée de l'adresse. N'importe qui peut fabriquer un lien : l'annonce est du texte court et nettoyé, jamais une preuve ; le vrai voyage
   la remplace dès la connexion. L'ordre de « Rejoindre » (`JoinTripScreen`) : qui m'invite et où, mon e-mail (`SignIn`, sur la même page), « C'est
   vous ? » (mon prénom déjà choisi s'il est dans la liste, sinon RIEN de coché), et c'est fait.
+  Un lien coupé par une messagerie se DIT tout de suite (« Ce lien est incomplet »), avant de demander un e-mail pour rien : `noteBrokenInvite`
+  le retient en mémoire le temps de la première ouverture (`rememberInvite.ts`).
 - **« Vous connaissez cette personne ? »** (`ArrivalsCard`) : « Oui » / « Non ». « Non » : qui a créé le voyage la retire ici même
   (`removeMember`) ; les autres lisent à qui le dire.
 - **Fichiers en ligne** : chemin `^(media|thumbnails|tickets|chat|postcards|montages)/nom` seulement

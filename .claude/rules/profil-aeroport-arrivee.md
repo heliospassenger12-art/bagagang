@@ -60,7 +60,9 @@ paths:
   modifier l'événement) ; aucune info officielle de port (`PORT_BUFFERS`, rappeler l'heure limite du billet).
 - « Je suis arrivé » (`src/domain/arrival.ts`, `src/data/phrases.ts`, `src/features/arrival/`, carte sur la fiche d'un
   vol, train ou bateau) : « On se débrouille » range la carte (rien n'est enregistré), « Aide-moi » ouvre l'aide :
-  itinéraire vers le logement (logement PLACÉ et visible, `lodgingAfter`), « Montrer au chauffeur », options de
+  itinéraire vers le logement visible de cette nuit-là (`lodgingAfter`, `canReachLodging` : son point, SINON son adresse écrite, que l'appli de cartes
+  cherche ; sans rien, « Ajouter son adresse » ; au retour, pas de logement à rejoindre), « Montrer au chauffeur » (jamais le code de la porte ni
+  l'étage : `mapAddress`), options de
   « Comment se déplacer ici ? » (`?arrival=`), Google Traduction, phrases utiles EMBARQUÉES (marchent sans réseau,
   langue du pays d'arrivée). TOUT EN HAUT (30/12, `EmergencyCard`) : les numéros d'urgence du pays d'arrivée (`emergencyNumbers` : 112, 15, 17, 18 et 114 en
   France, le 112 là où il répond, `has112`, sinon rien), puis « Médecin », « Pharmacie », « Hôpital » cherchés dans Plans ou Google Maps avec le nom de la

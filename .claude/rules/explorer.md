@@ -46,6 +46,8 @@ paths:
     aussi plus loin ». Une distance dit d'où elle part (`awayLabel` : « 300 m du centre », « tout près »), une durée se lit « 30 min sur place ».
   - La renommée est une pastille « Très connu » / « Connu » (`fameOf`), JAMAIS des étoiles : on les lisait « bien noté ». Les étoiles sont celles de la rédaction.
     « Incontournable » est pris (l'envie forte d'une personne).
+  - « Église », « Mosquée »… (`sacredKindOf`, `worship.ts`) seulement si le NOM du lieu le dit ; sinon « Église, temple, mosquée ». Jamais pour une ancienne
+    église devenue mosquée (Sainte-Sophie, Chora) : on ne tranche pas.
   - « Fermé le lundi » (`closedOn`, `osmHours.ts`) : seulement quand les horaires d'OpenStreetMap le disent sans aucun doute ; jamais « ouvert ».
 
 - **« Choisir » pour une case libre** (30/12, `slotTarget`) : Explorer repart d'une page neuve (ni l'ancienne recherche, ni la carte) ; pour un déjeuner

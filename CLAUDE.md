@@ -154,6 +154,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   « retour » (`useBackCloses`, `@/ui` ; `Sheet` l'a déjà), sans quitter la page. Un formulaire demande avant de jeter ce qui est écrit
   (`useUnsavedGuard`, `features/common`). Liste qui défile avec un champ : `KEYBOARD_DISMISS`, jamais `keyboardDismissMode` (sur le site, il
   referme le clavier dès qu'il s'ouvre). « Enregistrer » qui ne peut pas enregistrer DIT ce qui manque.
+  Une page vide n'a qu'UN bouton, au milieu : pas de bouton flottant qui fait la même chose.
 - Identifiant du voyage : toujours `useTripIdParam()` / `useTripContext()` (`src/data/hooks.ts`), jamais
   `useLocalSearchParams().tripId` directement. Un onglet ouvert depuis la barre d'onglets ne reçoit PAS les paramètres
   de l'adresse ; c'est `TripIdProvider`, posé dans les mises en page `src/app/trip/[tripId]/`, qui le lui transmet.
@@ -187,7 +188,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Typographie : Fredoka pour la marque, la police du téléphone ailleurs. Choix définitif du propriétaire (27/12), trois autres comparées puis retirées.
 - Titres de marque : `KineticTitle` (mot à mot) ; montants principaux des Dépenses : `CountUp` (compte jusqu'à la vraie valeur).
 - Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant. Écrire « de {name} », « que {name} » : `t()` fait l'élision
-  (« d'Annecy », « du Mans », « qu'Inès »).
+  (« d'Annecy », « du Mans », « qu'Inès »). Espaces ordinaires avant « ? ! : ; » » : `glued()` les rend insécables à l'affichage.
 - Un seul mot par chose à l'écran : « Programme » (jamais « planning » ; « itinéraire » = seulement le chemin à suivre dans
   Plans), « Envies », « Papiers ». « Nouvelle liste » ne montre d'abord que le modèle du voyage, ceux de « Qui vient ? » et
   « Liste vide » ; les autres se déplient.
