@@ -30,20 +30,24 @@ export function ShareSheet({ ctx, positions, visible, onClose }: ShareSheetProps
   const alone = ctx.members.length < 2;
   return (
     <Sheet visible={visible} onClose={onClose} title={t(mine.length > 0 ? 'position.share.active' : 'position.share.title')} scroll testID="position-sheet">
-      {block || alone ? <Blocked ctx={ctx} block={block} onClose={onClose} /> : <ShareForm ctx={ctx} positions={positions} onClose={onClose} />}
+      {block || alone ? <Blocked ctx={ctx} positions={positions} onClose={onClose} /> : <ShareForm ctx={ctx} positions={positions} onClose={onClose} />}
     </Sheet>
   );
 }
 
-function Blocked({ ctx: { tripId }, block, onClose }: { ctx: TripContext; block: Positions['block']; onClose: () => void }) {
+function Blocked({ ctx, positions, onClose }: Omit<ShareSheetProps, 'visible'>) {
   const { spacing } = useTheme();
+  const { tripId } = ctx;
+  const { block, mine } = positions;
   const leave = (path: '/account' | `/trip/${string}/invite`) => {
     onClose();
     router.push(path);
   };
-  const text = block === 'account' ? 'account' : block === 'offline-trip' ? 'offlineTrip' : (block ?? 'alone');
+  const text = block === 'account' ? (mine.length > 0 ? 'accountStop' : 'account') : block === 'offline-trip' ? 'offlineTrip' : (block ?? 'alone');
   return (
     <View style={{ gap: spacing.lg, paddingBottom: spacing.lg }} testID="position-blocked">
+      {/* Clé changée : on ne peut plus partager ici, mais on peut toujours arrêter. */}
+      {block === 'locked' ? <Ongoing ctx={ctx} positions={positions} /> : null}
       <Text variant="body" tone="secondary">
         {t(`position.block.${text}`)}
       </Text>
@@ -56,7 +60,37 @@ function Blocked({ ctx: { tripId }, block, onClose }: { ctx: TripContext; block:
   );
 }
 
-function ShareForm({ ctx: { trip, tripId, me, members }, positions: { mine, now, refresh }, onClose }: Omit<ShareSheetProps, 'visible'>) {
+/** Ce que je partage déjà, et de quoi l'arrêter. */
+function Ongoing({ ctx: { tripId, me, members }, positions: { mine, now, refresh } }: Pick<ShareSheetProps, 'ctx' | 'positions'>) {
+  const { spacing } = useTheme();
+  const toast = useToast();
+  if (mine.length === 0) return null;
+  const stop = async (viewerIds: readonly ID[] | null) => {
+    try {
+      const told = await stopSharing(tripId, viewerIds, me.id);
+      haptics.light();
+      toast.show(t(told ? 'position.share.stopped' : 'position.share.stoppedOffline'));
+      refresh();
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    }
+  };
+  return (
+    <View style={{ gap: spacing.sm }} testID="position-mine">
+      <Text variant="subhead" weight="medium" tone="secondary">
+        {t('position.share.now')}
+      </Text>
+      {mine.map((share) => (
+        <ShareRow key={share.viewerId} share={share} person={members.find(({ id }) => id === share.viewerId)} now={now} onStop={() => void stop([share.viewerId])} />
+      ))}
+      {mine.length > 1 ? <Button title={t('position.share.stopAll')} variant="danger" icon="stop-circle-outline" fullWidth onPress={() => void stop(null)} testID="position-stop-all" /> : null}
+    </View>
+  );
+}
+
+function ShareForm({ ctx, positions, onClose }: Omit<ShareSheetProps, 'visible'>) {
+  const { trip, tripId, me, members } = ctx;
+  const { mine, now, refresh } = positions;
   const { colors, spacing } = useTheme();
   const toast = useToast();
   const [reachable, setReachable] = useState<readonly ID[] | null>(null);
@@ -118,30 +152,10 @@ function ShareForm({ ctx: { trip, tripId, me, members }, positions: { mine, now,
       setBusy(false);
     }
   };
-  const stop = async (viewerIds: readonly ID[] | null) => {
-    try {
-      const told = await stopSharing(tripId, viewerIds, me.id);
-      haptics.light();
-      toast.show(t(told ? 'position.share.stopped' : 'position.share.stoppedOffline'));
-      refresh();
-    } catch (error) {
-      toast.show(errorMessage(error), { tone: 'danger' });
-    }
-  };
 
   return (
     <View style={{ gap: spacing.lg, paddingBottom: spacing.lg }}>
-      {mine.length > 0 ? (
-        <View style={{ gap: spacing.sm }} testID="position-mine">
-          <Text variant="subhead" weight="medium" tone="secondary">
-            {t('position.share.now')}
-          </Text>
-          {mine.map((share) => (
-            <ShareRow key={share.viewerId} share={share} person={members.find(({ id }) => id === share.viewerId)} now={now} onStop={() => void stop([share.viewerId])} />
-          ))}
-          {mine.length > 1 ? <Button title={t('position.share.stopAll')} variant="danger" icon="stop-circle-outline" fullWidth onPress={() => void stop(null)} testID="position-stop-all" /> : null}
-        </View>
-      ) : null}
+      <Ongoing ctx={ctx} positions={positions} />
       {following === 'denied' || refused ? <Refused /> : null}
 
       {failed ? (

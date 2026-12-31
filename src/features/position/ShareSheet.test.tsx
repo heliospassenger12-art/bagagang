@@ -81,6 +81,23 @@ it('quelqu’un sans adresse n’est pas proposé ; un partage en cours s’arr�
   expect(stopSharing).toHaveBeenCalledWith('t', ['lea'], 'me');
 });
 
+it('clé changée : on ne peut plus partager, mais on peut toujours arrêter', async () => {
+  await show({ block: 'locked', mine: [{ viewerId: 'lea', endsAt: Date.now() + HOUR, elsewhere: false }] });
+  expect(find('position-blocked')).toBeDefined();
+  expect(find('position-submit')).toBeUndefined();
+  await press('position-stop-lea');
+  expect(stopSharing).toHaveBeenCalledWith('t', ['lea'], 'me');
+});
+
+it('session perdue pendant un partage : on dit comment l’arrêter, sans bouton qui échouerait', async () => {
+  const says = (text: string) => root.container.queryAll((node) => node.props.children === text).length > 0;
+  await show({ block: 'account', mine: [{ viewerId: 'lea', endsAt: Date.now() + HOUR, elsewhere: false }] });
+  expect(find('position-stop-lea')).toBeUndefined();
+  expect(says('Connectez-vous pour arrêter ce partage.')).toBe(true);
+  await show({ block: 'account' });
+  expect(says('Connectez-vous d’abord pour partager votre position.')).toBe(true);
+});
+
 it('voyage pas en ligne : on explique, sans formulaire', async () => {
   await show({ block: 'offline-trip' });
   expect(find('position-blocked')).toBeDefined();

@@ -27,6 +27,10 @@ describe('« Où est le gang ? » dit toujours qui me voit', () => {
     expect(said({ mine: until('tom'), known: false })?.seen).toBe(true);
   });
 
+  it('arrêté pour l’un sans réseau, pas pour l’autre : les deux se disent', () => {
+    expect(said({ mine: until('lea'), known: false, stopping: true })?.text).toBe('Léa voit où vous êtes · jusqu’à 18:00 · un arrêt attend le réseau');
+  });
+
   it('à deux, le prénom plutôt que « tout le gang »', () => {
     expect(seenByText({ mine: until('lea'), known: true, stopping: false, now }, others.slice(0, 1))?.text).toBe('Léa voit où vous êtes · jusqu’à 18:00');
   });

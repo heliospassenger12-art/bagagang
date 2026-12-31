@@ -18,6 +18,7 @@ export const position = {
     seen: { one: '{names} voit où vous êtes', other: '{names} voient où vous êtes' },
     everyone: 'Tout le gang voit où vous êtes',
     stopping: 'Votre dernière position reste visible jusqu’au retour du réseau',
+    waitingStop: 'un arrêt attend le réseau',
   },
 
   infoTitle: 'Qui voit quoi ?',
@@ -64,6 +65,7 @@ export const position = {
 
   block: {
     account: 'Connectez-vous d’abord pour partager votre position.',
+    accountStop: 'Connectez-vous pour arrêter ce partage.',
     accountAction: 'Mon compte',
     offlineTrip: 'Invitez d’abord le gang dans ce voyage.',
     offlineTripAction: 'Inviter',

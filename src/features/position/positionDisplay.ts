@@ -61,7 +61,8 @@ export function seenByText({ mine, known, stopping, now }: MySharing, others: re
   const who = names.length === 0 ? t('position.card.mine') : others.length > 1 && names.length === others.length ? t('position.me.everyone') : tn('position.me.seen', names.length, { names: joinNames(names) });
   // Des fins différentes se lisent dans « En cours », personne par personne.
   const [until, ...rest] = [...new Set(mine.map(({ endsAt }) => untilText(endsAt, now)))];
-  return { text: rest.length === 0 ? `${who} · ${until.charAt(0).toLowerCase()}${until.slice(1)}` : who, seen: true };
+  const parts = [who, rest.length === 0 && `${until.charAt(0).toLowerCase()}${until.slice(1)}`, stopping && t('position.me.waitingStop')];
+  return { text: parts.filter(Boolean).join(' · '), seen: true };
 }
 
 /** L'heure de fin se compte depuis l'appui, pas depuis l'ouverture de la feuille. */

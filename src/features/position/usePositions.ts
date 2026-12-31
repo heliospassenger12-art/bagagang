@@ -3,7 +3,7 @@ import { AppState } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { useStoresHydrated } from '@/data/hydration';
-import { syncState, useSyncState } from '@/data/syncState';
+import { syncState, useIsTripOnline, useSyncState } from '@/data/syncState';
 import type { ID } from '@/domain/types';
 import { useNow, useTurns, useWatching } from '@/features/live/useLiveTransit';
 import {
@@ -26,7 +26,7 @@ export interface Positions extends TripPositions {
   block: ShareBlock | null;
   /** La dernière demande est restée sans réponse. */
   failing: boolean;
-  /** On sait vraiment à qui je montre ma position : le serveur a répondu, ou rien ne peut être partagé ici. */
+  /** On sait vraiment à qui je montre ma position : le serveur a répondu, ou rien n'a jamais pu partir d'ici. */
   known: boolean;
   /** Un arrêt fait sans réseau attend encore : ma dernière position reste visible. */
   stopping: boolean;
@@ -41,6 +41,7 @@ export function usePositions({ tripId, me }: Pick<TripContext, 'tripId' | 'me'>,
   const now = useNow(10_000, looking);
   const block = useSyncState((): ShareBlock | null => shareBlock(tripId, me.id));
   const here = useSyncState((state) => state.positionShares[tripId]);
+  const online = useIsTripOnline(tripId);
   const [read, setRead] = useState<TripPositions>(NOTHING);
   const [failing, setFailing] = useState(false);
   const [answered, setAnswered] = useState(false);
@@ -71,11 +72,16 @@ export function usePositions({ tripId, me }: Pick<TripContext, 'tripId' | 'me'>,
   const refresh = useCallback(() => setRound((before) => before + 1), []);
   const stops = stopsOf(waiting, tripId);
 
-  if (block) return { ...NOTHING, now, block, failing: false, known: stops.length === 0, stopping: stops.length > 0, offline, refresh };
+  // Mon téléphone sait mieux que le serveur ce que je viens d'arrêter ou de commencer.
+  const local = Object.entries(here ?? {}).map(([viewerId, end]) => ({ viewerId, endsAt: Date.parse(end), elsewhere: false })).filter(({ endsAt }) => endsAt > now);
+  if (block) {
+    // Voyage pas en ligne, ou en clair : rien n'a jamais pu partir. Clé changée, session perdue : ce que j'ai partagé se voit peut-être encore, et
+    // je ne peux plus le demander au serveur.
+    const never = !online || block === 'unsealed';
+    return { seen: [], mine: never ? [] : local, now, block, failing: false, known: never && stops.length === 0, stopping: stops.length > 0, offline, refresh };
+  }
   // Même sans réseau, une fin passée efface : on n'affiche jamais quelqu'un au-delà de ce qu'il a accepté.
   const seen = read.seen.filter(({ endsAt }) => endsAt > now);
-  // Mon téléphone sait mieux que le serveur ce que je viens d'arrêter ou de commencer.
-  const local = Object.entries(here ?? {}).map(([viewerId, end]) => ({ viewerId, endsAt: Date.parse(end), elsewhere: false }));
   const mine = [...local, ...read.mine.filter(({ viewerId, elsewhere }) => elsewhere && !here?.[viewerId] && !stopping(stops, viewerId))].filter(({ endsAt }) => endsAt > now);
   const lost = failing || offline;
   return { seen, mine, now, block, failing, known: answered && !lost && stops.length === 0, stopping: stops.length > 0 && lost, offline, refresh };
