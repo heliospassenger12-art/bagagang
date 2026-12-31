@@ -8,7 +8,7 @@
  * de l'affichage) et le pass n'est jamais modifié.
  */
 import { File } from 'expo-file-system';
-import JSZip from 'jszip';
+import type JSZip from 'jszip';
 import { Platform } from 'react-native';
 
 import { uriFor } from '@/services/files';
@@ -21,6 +21,7 @@ import {
   pickPassStringsPath,
   type ParsedPass,
 } from './serviceHelpers';
+import { loadZip } from './zip';
 
 export {
   parsePassJson,
@@ -98,7 +99,7 @@ export async function readPkpass(relativePath: string): Promise<ParsedPass | nul
     const bytes = await readBytes(uri);
     if (bytes.length === 0 || bytes.length > MAX_PASS_BYTES) return null;
 
-    const zip = await JSZip.loadAsync(bytes);
+    const zip = await (await loadZip()).loadAsync(bytes);
     const paths = Object.keys(zip.files);
     // pass.json est normalement à la racine ; on tolère une archive créée avec un dossier englobant.
     const passPath =

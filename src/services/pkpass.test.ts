@@ -18,6 +18,9 @@ jest.mock('expo-file-system', () => ({
   },
 }));
 
+// `import()` n'existe pas dans les tests.
+jest.mock('./zip', () => ({ loadZip: async () => jest.requireActual('jszip') }));
+
 jest.mock('@/services/files', () => ({
   uriFor: (relativePath: string | null | undefined) => (relativePath ? `file:///app/escale/${relativePath}` : null),
 }));

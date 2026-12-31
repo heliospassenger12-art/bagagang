@@ -2,13 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
-import { GLOBE_WORLD } from '@/data/globe/world';
 import { buildGlobeLayer, type GlobeLayer } from '@/domain/globe';
 import type { GeoPoint } from '@/domain/itinerary';
 import { recapDeparture, recapMap, type RecapMapDrawing } from '@/domain/recap';
 import { stopNames } from '@/domain/roadTrip';
 import type { PlanEvent } from '@/domain/types';
 import { catalogCityFor } from '@/data/catalog';
+import { useGlobeWorld } from '@/features/globe/useGlobeWorld';
 import { useRoutePoints } from '@/features/roadtrip/routePoints';
 
 import { recapView, type RecapView } from './recapView';
@@ -29,14 +29,15 @@ export function useRecapMap(ctx: TripContext, events: readonly PlanEvent[], widt
   const subgroups = useRows('subgroups', (row) => row.tripId === trip.id, [trip.id]);
   // Les contours sont préparés après le premier affichage : la page s'ouvre sans attendre.
   const [layer, setLayer] = useState<GlobeLayer | null>(cached);
+  const world = useGlobeWorld();
   useEffect(() => {
-    if (cached) return undefined;
+    if (cached || !world) return undefined;
     const id = setTimeout(() => {
-      cached = buildGlobeLayer(GLOBE_WORLD.high);
+      cached = buildGlobeLayer(world.high);
       setLayer(cached);
     }, 50);
     return () => clearTimeout(id);
-  }, []);
+  }, [world]);
   return useMemo(() => {
     const stops = found.filter((point): point is GeoPoint => point !== null && point !== 'searching');
     const firstStop = stops[0];

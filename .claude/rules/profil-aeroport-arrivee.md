@@ -51,7 +51,7 @@ paths:
   Ce sont des ESTIMATIONS (distance × 1,3, prix moyens) toujours marquées « ≈ » et expliquées derrière un « i » ;
   jamais de prix, numéro ou lien inventé pour un aéroport (`AIRPORTS` = noms, pays et coordonnées ; liens =
   Plans / Google Maps ou recherche neutre). Les infos OFFICIELLES (navettes, taxis, VTC, loueurs, parkings, téléphone)
-  sont dans `src/data/airportInfo.ts`, GÉNÉRÉ depuis les sites des aéroports avec citation vérifiée mot pour mot
+  sont dans `src/data/airportInfo.ts` (lu après l'ouverture, par `useAirportInfo` : pas d'import direct), GÉNÉRÉ depuis les sites des aéroports avec citation vérifiée mot pour mot
   (`docs/aeroports/`) : ne jamais l'éditer à la main ni le compléter de mémoire ; `AirportInfoCard` rappelle la date. Le trajet ajouté au planning est PRIVÉ et ne concerne que la personne
   (`addAccessTripToPlanning`, sur un vol qu'elle voit, arrivée au plus tard au décollage). Point de départ et voiture
   sont retenus dans la fiche PRIVÉE (`setTravelDefaults`, titulaire seul), comme « Je connais le trajet »

@@ -4,7 +4,7 @@
  *
  * Ne lève jamais d'erreur : sans réseau, un chemin dessiné, et l'écran le dit.
  */
-import { GLOBE_WORLD } from '@/data/globe/world';
+import { loadGlobeWorld } from '@/data/globe';
 import { coastsOf, groundPath } from '@/domain/groundPath';
 import type { Journey } from '@/domain/journey';
 import { journeyLine, type PathPoint } from '@/domain/journeyPath';
@@ -34,8 +34,8 @@ const MOST_KEPT = 60;
 let coasts: ReturnType<typeof coastsOf> | null = null;
 
 /** Un bateau contourne les îles, une voiture ne roule pas sur l'eau. */
-function drawn(journey: Journey): JourneyWay {
-  coasts ??= coastsOf(GLOBE_WORLD.high);
+async function drawn(journey: Journey): Promise<JourneyWay> {
+  coasts ??= coastsOf((await loadGlobeWorld()).high);
   return { kind: 'drawn', path: groundPath(coasts, journeyLine(journey), journey.vehicle === 'boat' ? 'sea' : 'land') };
 }
 
@@ -67,6 +67,7 @@ const kept = new Map<string, Promise<JourneyWay>>();
 /** Vide la mémoire (tests). */
 export function clearJourneyWays(): void {
   kept.clear();
+  coasts = null;
   turn = Promise.resolve();
 }
 
@@ -89,6 +90,11 @@ export function journeyWay(journey: Journey): Promise<JourneyWay> {
       // Sans réponse, un dessin pour cette fois ; la prochaine ouverture redemandera.
       if (!way && find) kept.delete(key);
       return way ?? drawn(journey);
+    })
+    // Même les contours des côtes n'ont pas pu être lus.
+    .catch((): JourneyWay => {
+      kept.delete(key);
+      return { kind: 'drawn', path: null };
     });
   kept.set(key, found);
   return found;

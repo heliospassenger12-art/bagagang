@@ -12,7 +12,6 @@ import {
 import { useReducedMotion } from 'react-native-reanimated';
 import Svg, { Circle, Defs, Ellipse, G, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-import { GLOBE_WORLD } from '@/data/globe/world';
 import {
   angularDistance,
   buildGlobeLayer,
@@ -33,6 +32,7 @@ import {
   type GlobeCamera,
   type GlobeLayer,
   type GlobeViewport,
+  type GlobeWorldData,
   type PinCluster,
 } from '@/domain/globe';
 import { t, tn } from '@/i18n';
@@ -40,6 +40,7 @@ import { globeColors, Icon, Text, useTheme } from '@/ui';
 
 import { GlobeSky } from './GlobeSky';
 import type { GlobeMarker } from './globeData';
+import { useGlobeWorld } from './useGlobeWorld';
 
 /** Dès ce zoom, les contours fins remplacent les contours grossiers. */
 const HIGH_ZOOM = 2.4;
@@ -94,8 +95,8 @@ let cachedLow: GlobeLayer | null = null;
 let cachedHigh: GlobeLayer | null = null;
 let cachedFine: GlobeLayer | null = null;
 
-function lowLayer(): GlobeLayer {
-  cachedLow ??= buildGlobeLayer(GLOBE_WORLD.low);
+function lowLayer(world: GlobeWorldData): GlobeLayer {
+  cachedLow ??= buildGlobeLayer(world.low);
   return cachedLow;
 }
 
@@ -135,6 +136,7 @@ export const GlobeView = forwardRef<GlobeViewHandle, GlobeViewProps>(function Gl
   const reduced = useReducedMotion();
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
   const [camera, setCamera] = useState<GlobeCamera>(() => clampCamera(initial));
+  const world = useGlobeWorld();
   const [high, setHigh] = useState<GlobeLayer | null>(cachedHigh);
   const [fine, setFine] = useState<GlobeLayer | null>(cachedFine);
   const [touched, setTouched] = useState(false);
@@ -155,25 +157,25 @@ export const GlobeView = forwardRef<GlobeViewHandle, GlobeViewProps>(function Gl
 
   // Les contours fins sont préparés juste après l'ouverture, pour ne pas retarder le premier dessin.
   useEffect(() => {
-    if (cachedHigh) return undefined;
+    if (cachedHigh || !world) return undefined;
     const id = setTimeout(() => {
-      cachedHigh = buildGlobeLayer(GLOBE_WORLD.high);
+      cachedHigh = buildGlobeLayer(world.high);
       setHigh(cachedHigh);
     }, 250);
     return () => clearTimeout(id);
-  }, []);
+  }, [world]);
 
   // Les contours les plus fins ne sont préparés que si on s'approche d'une zone qui en a.
-  const inFineZone = inGlobeZones(GLOBE_WORLD.fineZones, camera.lon, camera.lat);
+  const inFineZone = world !== null && inGlobeZones(world.fineZones, camera.lon, camera.lat);
   const wantsFine = inFineZone && camera.zoom >= FINE_READY_ZOOM;
   useEffect(() => {
-    if (!wantsFine || cachedFine) return undefined;
+    if (!wantsFine || cachedFine || !world) return undefined;
     const id = setTimeout(() => {
-      cachedFine = buildGlobeLayer(GLOBE_WORLD.fine);
+      cachedFine = buildGlobeLayer(world.fine);
       setFine(cachedFine);
     }, 0);
     return () => clearTimeout(id);
-  }, [wantsFine]);
+  }, [wantsFine, world]);
 
   const commit = useCallback((next: GlobeCamera) => {
     cameraRef.current = clampCamera(next);
@@ -342,11 +344,11 @@ export const GlobeView = forwardRef<GlobeViewHandle, GlobeViewProps>(function Gl
   // --- Fond de carte ------------------------------------------------------
   const scale = viewport ? viewport.radius * camera.zoom : 0;
   const finest = inFineZone && camera.zoom >= FINE_ZOOM ? fine : null;
-  const layer = finest ?? (camera.zoom >= HIGH_ZOOM && high ? high : lowLayer());
+  const layer = finest ?? (camera.zoom >= HIGH_ZOOM && high ? high : world && lowLayer(world));
   const [fadeFrom, fadeTo] = finest ? FINE_FADE : HIGH_FADE;
   const fade = camera.zoom <= fadeFrom ? 1 : camera.zoom >= fadeTo ? 0 : 1 - Math.log(camera.zoom / fadeFrom) / Math.log(fadeTo / fadeFrom);
   const map = useMemo(() => {
-    if (!viewport || fade <= 0) return null;
+    if (!layer || !viewport || fade <= 0) return null;
     return { lands: landPaths(layer, camera, viewport), lines: linePaths(layer, camera, viewport) };
   }, [layer, camera, viewport, fade]);
   // Le bord du globe est-il à l'écran ? (sinon la mer remplit tout)

@@ -2,7 +2,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
-import { AIRPORT_INFO } from '@/data/airportInfo';
 import { AIRPORTS } from '@/data/airports';
 import { useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
@@ -21,7 +20,7 @@ import {
   type AccessMode,
   type Airport,
 } from '@/domain/airportAccess';
-import { airportInfoOf, hasAccessInfo } from '@/domain/airportInfo';
+import { hasAccessInfo } from '@/domain/airportInfo';
 import { formatTime, zonedDayOf } from '@/domain/dates';
 import { startTimeKnown } from '@/domain/eventTime';
 import { appleMapsRouteUrl, googleMapsRouteUrl, isValidLatitude, isValidLongitude, type GeoPoint } from '@/domain/itinerary';
@@ -59,6 +58,7 @@ import {
 } from '@/ui';
 
 import { AirportInfoCard } from './AirportInfoCard';
+import { useAirportInfo } from './useAirportInfo';
 import { accessNotes, approxMoney, costLines, decimalText, durationLabel, parseDecimal } from './airportModel';
 
 /**
@@ -225,7 +225,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
     value: item.code,
     label: t('airport.airportOption', { code: item.code, name: item.name }),
   }));
-  const official = isPort ? null : airportInfoOf(airport?.code, AIRPORT_INFO);
+  const official = useAirportInfo(isPort ? null : airport?.code);
   const fuelText = fuelValue !== null ? formatMoney(Math.round(fuelValue * 100), currency) : '—';
 
   return (
@@ -428,7 +428,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
               fullWidth
               testID="airport-route"
             />
-            {mode === 'car' && !official?.parkingUrl ? (
+            {mode === 'car' && official !== undefined && !official?.parkingUrl ? (
               <Button
                 title={t('airport.parkings')}
                 icon="car-outline"

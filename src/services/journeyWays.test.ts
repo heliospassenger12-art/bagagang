@@ -2,6 +2,8 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
+import { loadGlobeWorld } from '@/data/globe';
+import { GLOBE_WORLD } from '@/data/globe/world';
 import type { Journey, JourneyVehicle } from '@/domain/journey';
 import { decodeRails } from '@/domain/rails';
 
@@ -9,6 +11,8 @@ import { clearJourneyWays, journeyWay } from './journeyWays';
 import { loadRails } from './radarFiles';
 
 jest.mock('./radarFiles', () => ({ loadRails: jest.fn() }));
+// `import()` n'existe pas dans les tests.
+jest.mock('@/data/globe', () => ({ loadGlobeWorld: jest.fn() }));
 
 const rails = decodeRails(JSON.parse(readFileSync(join(__dirname, '../../public/radar/rails.json'), 'utf8')));
 const PLACES = { Lyon: [45.76, 4.84], Paris: [48.86, 2.35], Berlin: [52.52, 13.4], Nice: [43.7, 7.27], Bastia: [42.7, 9.45] } as const;
@@ -31,6 +35,7 @@ beforeEach(() => {
   fetcher.mockReset();
   global.fetch = fetcher as unknown as typeof fetch;
   (loadRails as jest.Mock).mockReset().mockResolvedValue(rails);
+  (loadGlobeWorld as jest.Mock).mockReset().mockResolvedValue(GLOBE_WORLD);
 });
 afterEach(() => jest.useRealTimers());
 const answer = (json: unknown, ok = true) => ({ ok, headers: { get: () => null }, json: async () => json });
@@ -83,4 +88,10 @@ it('un bateau contourne la Corse', async () => {
   const way = await journeyWay(journey('boat', 'Nice', 'Bastia'));
   expect(way.kind).toBe('drawn');
   expect(Math.max(...way.path!.map(([lon]) => lon))).toBeGreaterThan(9.5);
+});
+
+it("sans les contours des côtes, garde la courbe de l'app et les redemande la fois suivante", async () => {
+  (loadGlobeWorld as jest.Mock).mockRejectedValueOnce(new Error('sans réseau'));
+  expect(await journeyWay(journey('boat', 'Nice', 'Bastia'))).toEqual({ kind: 'drawn', path: null });
+  expect((await journeyWay(journey('boat', 'Nice', 'Bastia'))).path).not.toBeNull();
 });
