@@ -12,6 +12,7 @@ import { useFilesReach } from '@/features/common/useSharedFiles';
 import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { ShareCard } from '@/features/planning/ShareCard';
 import { CoverPicker } from '@/features/trip/CoverPicker';
+import { coverChoice } from '@/features/trip/tripCover';
 import { t } from '@/i18n';
 import { createAlbum, setAlbumShare, updateAlbum } from '@/services/albums';
 import { haptics } from '@/services/haptics';
@@ -144,7 +145,7 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
           testID="album-form-name"
         />
 
-        <CoverPicker value={coverKey} onChange={setCoverKey} size={104} />
+        <CoverPicker value={coverKey} onChange={setCoverKey} art={(key) => coverChoice(key, trip)} size={104} />
 
         <MoreOptions
           // Facultatif : rangé, sauf si l'album modifié a déjà une description.

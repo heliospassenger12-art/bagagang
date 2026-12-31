@@ -2,7 +2,7 @@ import { DESTINATIONS } from '@/data/destinations';
 import { AMBIENCE_ART, destinationArt } from '@/data/destinationArt';
 import { COVERS } from '@/ui/covers';
 
-import { coverChoice, tripCover } from './tripCover';
+import { coverChoice, tripCover, wantsTownArt } from './tripCover';
 
 const city = { type: 'city', coverKey: 'city' } as const;
 
@@ -19,6 +19,16 @@ describe('illustration du voyage', () => {
 
   it('ne montre jamais une autre ville pour un lieu inconnu', () => {
     expect(tripCover({ ...city, destination: 'Essai-sur-Mer' })).toBe(AMBIENCE_ART.village);
+  });
+
+  it('« ville », choisie à la main ou par un album, est celle du voyage : jamais Rome à Lyon', () => {
+    const covers = (['weekend', 'beach', 'ski', 'other'] as const).map((type) => tripCover({ type, coverKey: 'city', destination: 'Lyon' }));
+    expect(new Set(covers)).toEqual(new Set([destinationArt('lyon')]));
+    expect(tripCover({ type: 'weekend', coverKey: 'city', destination: 'Rome, Italie' })).toBe(destinationArt('rome'));
+    expect(tripCover({ type: 'weekend', coverKey: 'city', destination: 'Essai-sur-Mer' })).toBe(AMBIENCE_ART.village);
+    expect(wantsTownArt({ type: 'ski', coverKey: 'city', destination: 'Annecy' })).toBe(true);
+    expect(wantsTownArt({ type: 'ski', coverKey: 'mountain', destination: 'Annecy' })).toBe(false);
+    expect(wantsTownArt({ type: 'city', coverKey: 'city', destination: 'Lisbonne (2 nuits) → Porto' })).toBe(false);
   });
 
   it('raconte la route, le bivouac, le bateau et le ski avant la ville', () => {

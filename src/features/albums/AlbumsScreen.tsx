@@ -86,6 +86,7 @@ function AlbumsContent({ ctx }: { ctx: TripContext }) {
         renderItem={({ item, index }) => (
           <AlbumCard
             album={item}
+            trip={trip}
             index={index}
             media={mediaByAlbum[item.id] ?? NO_MEDIA}
             owner={usersById[item.ownerId]}

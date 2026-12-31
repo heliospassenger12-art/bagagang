@@ -10,14 +10,17 @@ import { COVER_BY_TRIP_TYPE, COVERS } from '@/ui/covers';
  * L'illustration d'un voyage. La clé enregistrée (six choix) reste celle de la base : une illustration
  * choisie à la main est donc toujours respectée. Tant qu'on a gardé celle d'office, l'app montre mieux :
  * la ville du voyage si elle est dessinée, la route pour un road trip, sinon une image sans lieu précis.
+ * « Ville » veut toujours dire celle du voyage : le dessin d'origine montre Rome. Les albums sans photo suivent la même règle.
  */
-export function tripCover(trip: Pick<Trip, 'coverKey' | 'destination' | 'type'>): ImageSourcePropType {
-  return trip.coverKey === COVER_BY_TRIP_TYPE[trip.type] ? defaultCover(trip) : COVERS[trip.coverKey];
+export function tripCover({ coverKey, destination, type }: Pick<Trip, 'coverKey' | 'destination' | 'type'>): ImageSourcePropType {
+  if (coverKey === 'city') return defaultCover({ destination, type: 'city' });
+  return coverKey === COVER_BY_TRIP_TYPE[type] ? defaultCover({ destination, type }) : COVERS[coverKey];
 }
 
 /** Le voyage montre-t-il sa ville ? Pas quand une image a été choisie à la main, ni quand le type de voyage raconte mieux. */
 export function wantsTownArt({ coverKey, destination, type }: Pick<Trip, 'coverKey' | 'destination' | 'type'>): boolean {
-  return coverKey === COVER_BY_TRIP_TYPE[type] && type !== 'ski' && type !== 'trek' && type !== 'boat' && !isRoadTrip(destination);
+  if (isRoadTrip(destination)) return false;
+  return coverKey === 'city' || (coverKey === COVER_BY_TRIP_TYPE[type] && type !== 'ski' && type !== 'trek' && type !== 'boat');
 }
 
 /** L'image à montrer pour un choix du sélecteur (le choix d'office prend l'image de la destination). */

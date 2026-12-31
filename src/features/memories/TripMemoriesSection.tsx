@@ -173,6 +173,7 @@ export function TripMemoriesSection({
               <AlbumCard
                 key={album.id}
                 album={album}
+                trip={trip}
                 index={index}
                 media={media}
                 owner={usersById[album.ownerId]}

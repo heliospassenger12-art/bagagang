@@ -1,17 +1,20 @@
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { Image as NativeImage, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import type { Album, MediaItem, User } from '@/domain/types';
-import { t } from '@/i18n';
+import type { Album, MediaItem, Trip, User } from '@/domain/types';
 import { useLocalFileUri } from '@/features/common/useLocalFileUri';
-import { Avatar, BrandTitle, Card, COVERS, roundColor, Text, useTheme, VisibilityBadge, visibilityMeta } from '@/ui';
+import { TripCoverImage } from '@/features/trip/TripCoverImage';
+import { t } from '@/i18n';
+import { Avatar, BrandTitle, Card, roundColor, Text, useTheme, VisibilityBadge, visibilityMeta } from '@/ui';
 
 import { countMedia, coverMediaOf, previewFile } from './albumModel';
 import { countsText } from './albumText';
 
 export interface AlbumCardProps {
   album: Album;
+  /** Sans photo, l'album montre la ville de son voyage. */
+  trip: Pick<Trip, 'destination' | 'type'>;
   /** Médias VISIBLES de cet album (compteurs et couverture). */
   media: readonly MediaItem[];
   /** Propriétaire ; son avatar n'est affiché que si l'album n'est pas à moi. */
@@ -28,7 +31,7 @@ export interface AlbumCardProps {
  * Carte d'un album dans la grille : couverture, nom, « 12 photos · 2 vidéos »
  * et badge privé / partagé toujours visible.
  */
-export function AlbumCard({ album, media, owner, mine, index = 0, width, onPress }: AlbumCardProps) {
+export function AlbumCard({ album, trip, media, owner, mine, index = 0, width, onPress }: AlbumCardProps) {
   const theme = useTheme();
   const { colors, spacing, radius } = theme;
   const counts = countsText(countMedia(media));
@@ -65,8 +68,12 @@ export function AlbumCard({ album, media, owner, mine, index = 0, width, onPress
               style={StyleSheet.absoluteFill}
             />
           ) : (
-            // Pas de photo à montrer : l'illustration choisie à la création de l'album (image embarquée dans l'app).
-            <NativeImage source={COVERS[album.coverKey]} resizeMode="cover" style={styles.illustration} />
+            // Pas de photo à montrer : l'illustration choisie à la création de l'album ; « ville », c'est celle du voyage.
+            <TripCoverImage
+              trip={{ destination: trip.destination, type: trip.type, coverKey: album.coverKey }}
+              accessibilityIgnoresInvertColors
+              style={styles.illustration}
+            />
           )}
           {!mine && owner ? (
             <Avatar
