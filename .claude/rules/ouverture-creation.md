@@ -24,10 +24,12 @@ paths:
 
   Écran de démarrage de l'app (`expo-splash-screen` dans `app.json`) : fond crème `#FEF3E7`, comme la vidéo et comme l'icône (le nom écrit, rien d'autre : `docs/logo/`).
   Sur le site, si l'iPhone refuse la vidéo (économie d'énergie) : le MÊME film en image animée (`ouverture.webp`, à refaire avec la vidéo), jamais l'ancienne animation dessinée.
-  Sur le site, c'est `LaunchVideo.web.tsx` : la balise vidéo du navigateur, muette dès sa création (Safari sur iPhone ne lance rien sinon).
+  Sur le site, l'ouverture est dans la PAGE, pas dans l'app (30/12 : la première visite commençait par cinq secondes de page blanche) : le logo, tout de
+  suite, puis le film pendant que l'app se télécharge ; sa dernière image attend si l'app n'est pas prête (`scripts/web-app/ouverture.js`, `site-web.md`).
+  L'app dit seulement quand son premier écran est là (`pageCover.web.ts`). Vidéo muette dès sa création, sinon Safari sur iPhone ne lance rien.
   Ouverture (24/12, rythme refait le 27/12) : VIDÉO de 3 s (`LaunchVideo`, `assets/videos/ouverture.mp4`, dessin animé fait par IA depuis l'illustration
   d'accueil, consignes dans `docs/kling-ouverture/` ; pauses, charge et propulsion de la valise montées par `rythme.py`), muette, un toucher la passe ; « Réduire les animations », vidéo qui ne démarre pas en 3 s
-  ou en erreur : l'animation dessinée (`LaunchAnimation`) reprend. Jamais plus de 6 s. Sur le site : à chaque ouverture (`?launch=0` la saute ; un navigateur piloté par un programme ne la joue qu'avec `?launch=1`).
+  ou en erreur : l'animation dessinée (`LaunchAnimation`) reprend (sur le site : le logo, immobile). Jamais plus de 6 s. Sur le site : à chaque ouverture (`?launch=0` la saute ; un navigateur piloté par un programme ne la joue qu'avec `?launch=1`).
   Le début, court : animation d'ouverture → le prénom, seul et FACULTATIF (`OnboardingScreen` ; pas d'e-mail) → DEUX
   façons de commencer (`src/features/start/StartChoice` : organiser, chercher des idées ; « J'importe mon voyage » retirée le 28/12, son image est passée à « Mon voyage de A à Z », l'import est dans la création du voyage : `ImportCall`, bouton JAUNE qui respire et brille, demande du propriétaire) et, discret,
   « Découvrir l'app en 1 minute » (`/tutorial`, aussi dans « Mon compte »). Le carrousel se retrouve toujours (27/12, demande du

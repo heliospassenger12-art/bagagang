@@ -1,7 +1,7 @@
 import { ThemeProvider, usePathname } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
@@ -16,7 +16,6 @@ import { StorageLockedScreen } from '@/features/common/StorageLockedScreen';
 import { useBackgroundTasks } from '@/features/common/useBackgroundTasks';
 import { PositionSender } from '@/features/position/usePositions';
 import { LaunchVideo } from '@/features/launch/LaunchVideo';
-import { shouldPlayLaunch } from '@/features/launch/shouldPlayLaunch';
 import { noteOpening } from '@/features/start/opening';
 import { StartVeil } from '@/features/start/StartVeil';
 import { AppThemeProvider, navigationTheme, ToastProvider, useTheme } from '@/ui';
@@ -42,8 +41,9 @@ function RootNavigator() {
   const storageLocked = useStorageLocked();
   const pathname = usePathname();
   const onboardingDone = useSession((state) => state.onboardingDone);
-  // Petite animation BagaGang par-dessus l'app, au premier affichage seulement (moins de 2 s).
-  const [launching, setLaunching] = useState(shouldPlayLaunch);
+  // Le film d'ouverture par-dessus l'app, une fois par lancement. Sur le site, il a commencé avant elle : ici, on attend qu'il s'efface.
+  const [launching, setLaunching] = useState(true);
+  const launched = useCallback(() => setLaunching(false), []);
 
   // Notifications, rappels du planning, messages en attente (ne fait rien avant la relecture des données).
   useBackgroundTasks();
@@ -97,7 +97,7 @@ function RootNavigator() {
         </Stack>
         <StartVeil />
         <InAppGate />
-        {launching ? <LaunchVideo onDone={() => setLaunching(false)} /> : null}
+        {launching ? <LaunchVideo onDone={launched} /> : null}
         {/* Verrou de l'app (Réglages › Sécurité) : par-dessus tout le reste. */}
         {Platform.OS === 'web' ? <WebLockGate /> : <AppLockGate />}
       </ToastProvider>

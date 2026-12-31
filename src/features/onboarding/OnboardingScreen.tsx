@@ -37,6 +37,8 @@ export function OnboardingScreen() {
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [choosing, setChoosing] = useState(false);
+  // L'image de cet écran d'abord ; celles des pochettes, qu'on ne voit pas encore, ensuite.
+  const [pictured, setPictured] = useState(false);
   const field = useRef<TextFieldRef>(null);
   const left = useRef(false);
   // L'icône de l'écran d'accueil d'un iPhone démarre vide. `waiting` : des voyages viennent d'être emportés de Safari, on commence par eux.
@@ -115,7 +117,7 @@ export function OnboardingScreen() {
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined} testID="onboarding-step-welcome">
       <StatusBar style="dark" />
-      {invited ? null : <PackPreload />}
+      {pictured && !invited ? <PackPreload /> : null}
       <ScrollView
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
@@ -125,7 +127,13 @@ export function OnboardingScreen() {
           <Wordmark size={46} />
           {/* L'image remplit la place qui reste : c'est elle qui rétrécit, jamais le prénom ni le bouton. */}
           <View style={styles.picture}>
-            <Image source={ONBOARDING_IMAGES[0]} resizeMode="cover" accessibilityLabel={t('onboarding.imageLabel')} style={styles.image} />
+            <Image
+              source={ONBOARDING_IMAGES[0]}
+              resizeMode="cover"
+              accessibilityLabel={t('onboarding.imageLabel')}
+              onLoadEnd={() => setPictured(true)}
+              style={styles.image}
+            />
           </View>
         </View>
         <Animated.View

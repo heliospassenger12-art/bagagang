@@ -4,6 +4,10 @@
 """
 from pathlib import Path
 
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,6 +45,38 @@ def on_cream(size, share):
     out.alpha_composite(words(size, share))
     return out.convert('RGB')
 
+
+def drawing():
+    """Le même logo en tracés, sans police à charger : écrit dans la page du site, il s'affiche avant tout le reste (`scripts/web-app.mjs`).
+
+    Largeur et hauteur écrites : Safari ne montre une page que s'il y voit une image d'une certaine taille.
+    """
+    font = TTFont(FONT)
+    glyphs, letters = font.getGlyphSet(), font.getBestCmap()
+    step = round(font['head'].unitsPerEm * 600 / 700)
+    lines, sides = [], []
+    for row, parts in enumerate(((('Bag', LAGOON), ('a', SUN)), (('Gang', CORAL),))):
+        # Chaque mot est centré sur son encre, comme dans `words`.
+        whole, x = BoundsPen(glyphs), 0
+        for letter in ''.join(text for text, _ in parts):
+            glyphs[letters[ord(letter)]].draw(TransformPen(whole, (1, 0, 0, 1, x, 0)))
+            x += glyphs[letters[ord(letter)]].width
+        left, low, right, high = whole.bounds
+        x = -(left + right) / 2
+        sides.append((x + left, row * step - high, x + right, row * step - low))
+        for text, colour in parts:
+            pen = SVGPathPen(glyphs, ntos=lambda value: str(round(value)))
+            for letter in text:
+                glyphs[letters[ord(letter)]].draw(TransformPen(pen, (1, 0, 0, -1, x, row * step)))
+                x += glyphs[letters[ord(letter)]].width
+            lines.append(f'<path fill="{colour}" d="{pen.getCommands()}"/>')
+    left, top = min(side[0] for side in sides), min(side[1] for side in sides)
+    width, height = max(side[2] for side in sides) - left, max(side[3] for side in sides) - top
+    box = f'width="640" height="{640 * height / width:.0f}" viewBox="{left:.0f} {top:.0f} {width:.0f} {height:.0f}"'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" {box}>{"".join(lines)}</svg>\n'
+
+
+(ROOT / 'scripts' / 'web-app' / 'logo.svg').write_text(drawing(), encoding='utf-8')
 
 icon = on_cream(1024, 0.8)
 icon.save(IMAGES / 'icon.png', optimize=True)

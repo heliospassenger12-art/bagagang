@@ -11,7 +11,8 @@ let asked: { color: string; over: boolean }[] = [];
 
 function paint(): void {
   const color = (asked.findLast((one) => one.over) ?? asked[asked.length - 1])?.color ?? base;
-  if (!color) return;
+  // Le logo de la page est encore devant (`scripts/web-app/ouverture.js`) : la barre reste crème comme lui.
+  if (!color || document.getElementById('ouverture')) return;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
 }
 

@@ -19,6 +19,7 @@ paths:
   - "src/domain/luggage*"
   - "src/features/home/HomeTiles*"
   - "src/ui/barColor.ts"
+  - "src/features/launch/**"
   - "supabase/emails/**"
   - ".github/workflows/**"
 ---
@@ -38,6 +39,12 @@ paths:
   ouverture, accueil sans voyage, Réglages › Données). Moteur : `services/luggage.ts` ; ce qui part ou non : `domain/luggage.ts` ; règles de sécurité dans
   `securite-synchro.md`. Ne suivent pas : photos, films, cartes postales, fichiers des billets, « Mes papiers » (dit derrière le « i »). Deux pièges de l'iPhone : on ne
   copie que DANS le toucher (la valise est prête avant), et lire le presse-papiers affiche sa bulle « Coller » : jamais sans un toucher, jamais deux fois.
+- **Ouverture du site** (30/12) : `web-app.mjs` écrit dans la page le logo (`logo.svg`, fabriqué par `docs/logo/installer.py`) et la police des titres, puis
+  `ouverture.js` joue le film pendant que l'app arrive. Le logo est une IMAGE (`<img>`, adresse `data:`) : Safari garde l'écran blanc tant que la page n'a ni
+  image ni 200 lettres, et un `<svg>` posé dans la page ne compte pas. Film et script portent un nom tiré de leur contenu. Tout écran qui peut être le premier sans
+  passer par `LaunchVideo` (erreur, données fermées) appelle `uncover()`, sinon le logo reste devant.
+- **Premier chargement** : Expo range dans un seul fichier (`__common`), lu avant le premier écran, tout module utilisé par deux écrans. Un gros fichier de données
+  dont le premier écran n'a pas besoin se lit donc par `import()` (contours des pays, `loadGlobeWorld` ; infos des aéroports, `useAirportInfo` ; jszip).
 - **Site sans réseau** (27/12) : `scripts/web-app/sw.js` (posé à la racine par `web-app.mjs`, inscrit par `public/app/hors-ligne.js`) garde les fichiers
   de l'app, jamais les données. La page vient toujours du réseau d'abord : ne pas inverser, sinon d'anciennes versions restent sur les téléphones.
   Les lecteurs lourds (`public/pdf/`, `ocr/`, `codes/`) ne sont gardés qu'une fois servis : un billet PDF se rouvre alors dans le train, sans réseau.

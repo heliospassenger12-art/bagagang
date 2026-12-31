@@ -62,7 +62,7 @@ Version finale : `draft_job_id` = le brouillon validé, `resolution: 1080p`.
 
 ## Le même film en image animée (site)
 
-L'iPhone en économie d'énergie refuse la vidéo : `LaunchVideo.web.tsx` montre alors `assets/videos/ouverture.webp`. À refaire à CHAQUE
+L'iPhone en économie d'énergie refuse la vidéo : le site (`scripts/web-app/ouverture.js`) montre alors `assets/videos/ouverture.webp`. À refaire à CHAQUE
 changement de `ouverture.mp4`, sinon une ancienne ouverture réapparaît :
 
 `ffmpeg -y -i assets/videos/ouverture.mp4 -vf "fps=25" -c:v libwebp_anim -quality 62 -compression_level 6 -loop 1 assets/videos/ouverture.webp`

@@ -2,6 +2,7 @@ import { router, type ErrorBoundaryProps } from 'expo-router';
 import { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
 
+import { uncover } from '@/features/launch/pageCover';
 import { t } from '@/i18n';
 import { darkTheme, lightTheme, radius, readableOn, spacing, textStyle } from '@/ui/theme';
 
@@ -17,6 +18,7 @@ export function AppErrorScreen({ error, retry }: ErrorBoundaryProps) {
   useEffect(() => {
     console.warn('Écran en erreur :', error?.message);
   }, [error]);
+  useEffect(() => uncover(), []);
 
   const goHome = () => {
     try {

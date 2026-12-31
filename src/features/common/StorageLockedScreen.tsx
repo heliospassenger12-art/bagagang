@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
 
 import { retryHydration, startOverAfterLock } from '@/data/hydration';
+import { uncover } from '@/features/launch/pageCover';
 import { t } from '@/i18n';
 import { darkTheme, lightTheme, radius, readableOn, spacing, textStyle } from '@/ui/theme';
 
@@ -15,6 +16,7 @@ export function StorageLockedScreen() {
   const [busy, setBusy] = useState(false);
   // « Repartir de zéro » demande un second appui, sur un bouton qui dit ce qu'il fait.
   const [confirming, setConfirming] = useState(false);
+  useEffect(() => uncover(), []);
 
   const run = (work: () => Promise<void>) => {
     if (busy) return;
