@@ -4,14 +4,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 
 import { catalogCityFor, catalogPlacesOf } from '@/data/catalog';
+import { skiResortFor, skiResorts } from '@/data/ski';
 import { isValidLatitude, isValidLongitude, type GeoPoint } from '@/domain/itinerary';
-import { rankPlaces, type Place, type RankedPlace } from '@/domain/places';
+import { isEatingPlace, isShopKind, rankPlaces, type Place, type RankedPlace } from '@/domain/places';
+import { resortReachKm, withoutResorts } from '@/domain/resortStay';
 import { fitsShelf, isShelf, shelvesOf, type ShelfKey } from '@/domain/shelves';
 import { SIGHT_KM, sightsNear, tilesAround } from '@/domain/sights';
 import { regionBeside } from '@/domain/towns';
 import { isCompanionOnly } from '@/domain/companions';
 import { PlaceShelf } from '@/features/discover/PlaceShelf';
-import { awayLabel, KIND_ICONS, shelfLabel } from '@/features/discover/discoverDisplay';
+import { awayLabel, placeIcon, shelfLabel } from '@/features/discover/discoverDisplay';
 import { kindDrawing } from '@/features/discover/kindArt';
 import { withStayPlaces } from '@/features/discover/useShelves';
 import { usePlacePhoto } from '@/features/discover/usePlacePhoto';
@@ -43,13 +45,13 @@ function useCityPlaces(name: string, country: string, point: GeoPoint | null): R
   useEffect(() => {
     let alive = true;
     // Tout arrive ensemble : des rayons qui changent de place sous le doigt, c'est pénible.
-    void Promise.all([point ? siteAround(point) : [], ...tiles.map(loadSights)]).then(([around]) => {
+    void Promise.all([point ? siteAround(point, skiResortFor(name) !== null) : [], ...tiles.map(loadSights)]).then(([around]) => {
       if (alive) setReady({ tiles, around: around ?? [] });
     });
     return () => {
       alive = false;
     };
-  }, [point, tiles]);
+  }, [name, point, tiles]);
   return useMemo(() => {
     if (!point || ready?.tiles !== tiles) return null;
     const known = catalogCityFor(name);
@@ -57,6 +59,11 @@ function useCityPlaces(name: string, country: string, point: GeoPoint | null): R
     const own: readonly Place[] = near ? catalogPlacesOf(known.key) : [];
     const sights = sightsNear(tiles.flatMap((tile) => byTile[tile] ?? []), point);
     const pool = withStayPlaces(withStayPlaces(own, sights), ready.around).filter((place) => !isCompanionOnly(place.kind));
+    // Station de ski : on reste à ses pieds, sans aucune autre station.
+    if (skiResortFor(name)) {
+      const close = withoutResorts(pool, skiResorts()).filter((place) => !isShopKind(place.kind));
+      return rankPlaces(close, { profiles: [], anchor: point, radiusKm: resortReachKm(close.filter((place) => !isEatingPlace(place)), point) });
+    }
     return rankPlaces(pool, { profiles: [], anchor: point, radiusKm: SIGHT_KM });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name, country, point, tiles, ready, byTile]);
@@ -161,7 +168,7 @@ function PlaceRow({ entry: { place, distanceMeters }, onPress }: { entry: Ranked
       note={place.odd || undefined}
       source={photo ? { uri: thumbUrl(photo, 250) } : (drawing?.mini ?? null)}
       drawn={!!drawing}
-      icon={KIND_ICONS[place.kind]}
+      icon={placeIcon(place)}
       onPress={onPress}
       testID={`ideas-place-${place.id}`}
     />

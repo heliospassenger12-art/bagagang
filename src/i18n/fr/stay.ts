@@ -124,6 +124,7 @@ export const stay = {
     goA11y: 'Itinéraire vers {name}',
     call: 'Appeler',
     callA11y: 'Appeler {name}',
+    sheetA11y: 'Ouvrir la fiche de {name}',
     more: {
       one: 'Voir {count} autre',
       other: 'Voir les {count} autres',

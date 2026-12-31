@@ -3,11 +3,11 @@ import { catalogPlace } from '@/data/catalog';
 import type { Cuisine, Diet } from '@/domain/foodTags';
 import { formatDistance } from '@/domain/itinerary';
 import { atTown, placeFrom } from '@/domain/placeNames';
-import { isEatingPlace, normalizeSearch, type Place, type PlaceKind, type PriceLevel, type RankedPlace } from '@/domain/places';
+import { isEatingPlace, normalizeSearch, type Place, type PlaceKind, type PreciseKind, type PriceLevel, type RankedPlace } from '@/domain/places';
 import type { ShelfKey } from '@/domain/shelves';
 import type { EventTaste } from '@/domain/themeGroups';
 import type { ID, InterestTheme } from '@/domain/types';
-import type { OddKind, TopKind } from '@/domain/tops';
+import { isTrade, type Trade } from '@/domain/trades';
 import { sacredKindOf, worshipKindOf } from '@/domain/worship';
 import { t, type TKey } from '@/i18n';
 import { findAroundPlace } from '@/services/aroundPlaces';
@@ -142,7 +142,25 @@ export const KIND_ICONS: Record<PlaceKind, IconName> = {
   petShop: 'paw-outline',
   guide: 'compass-outline',
   travelAgency: 'briefcase-outline',
+  localShop: 'storefront-outline',
+  resortFun: 'sparkles-outline',
 };
+
+/** Boutiques et activités d'une station : une icône par métier. */
+const TRADE_ICONS: Record<Trade, IconName> = {
+  sportshop: 'pricetags-outline', bikeshop: 'bicycle-outline', supermarket: 'cart-outline', grocery: 'basket-outline', bakery: 'cafe-outline', butcher: 'restaurant-outline',
+  cheese: 'nutrition-outline', deli: 'nutrition-outline', greengrocer: 'leaf-outline', winestore: 'wine-outline', sweets: 'ice-cream-outline', gifts: 'gift-outline', toys: 'happy-outline',
+  clothes: 'shirt-outline', jewelry: 'diamond-outline', beauty: 'rose-outline', hairdresser: 'cut-outline', optician: 'glasses-outline', drugstore: 'medical-outline',
+  pharmacy: 'medkit-outline', press: 'newspaper-outline', tobacco: 'storefront-outline', books: 'book-outline', florist: 'flower-outline', homeshop: 'home-outline',
+  hardware: 'hammer-outline', electronics: 'phone-portrait-outline', photo: 'camera-outline', gallery: 'color-palette-outline', laundry: 'water-outline', passes: 'ticket-outline',
+  touristoffice: 'information-circle-outline', postoffice: 'mail-outline', bank: 'card-outline', doctor: 'medkit-outline', hospital: 'medkit-outline', veterinary: 'medkit-outline',
+  lockers: 'lock-closed-outline', sledcoaster: 'trending-down-outline', dogsled: 'paw-outline', snowmobile: 'snow-outline', bobsleigh: 'trending-down-outline', curling: 'disc-outline',
+  ride: 'happy-outline', sportscentre: 'basketball-outline', racket: 'tennisball-outline', archery: 'disc-outline', skatepark: 'happy-outline', bikepark: 'bicycle-outline',
+  fishing: 'fish-outline', nightclub: 'musical-notes-outline', casino: 'dice-outline', refuge: 'home-outline',
+};
+
+/** L'icône d'un lieu : celle de son métier quand on le connaît, sinon celle de son genre. */
+export const placeIcon = (place: Pick<Place, 'kind' | 'topKind'>): IconName => (isTrade(place.topKind) ? TRADE_ICONS[place.topKind] : KIND_ICONS[place.kind]);
 
 export const EVENT_TASTE_ICONS: Record<EventTaste, IconName> = {
   matches: 'trophy-outline',
@@ -166,8 +184,9 @@ function worshipLabel(name: string): string | null {
   return kind ? t(`discover.worship.${kind}` as TKey) : null;
 }
 
-/** Genre d'un lieu ; `topKind` (destination hors catalogue) est plus précis : « Cascade », pas « Point de vue ». */
-export function kindLabel(kind: PlaceKind, topKind?: TopKind | OddKind, name = ''): string {
+/** Genre d'un lieu ; `topKind` est plus précis : « Cascade », pas « Point de vue » ; « Fromagerie », pas « Boutique ». */
+export function kindLabel(kind: PlaceKind, topKind?: PreciseKind, name = ''): string {
+  if (isTrade(topKind)) return t(`discover.trades.${topKind}` as TKey);
   if (topKind) {
     const said = topKind === 'sacred' ? sacredKindOf(name) : null;
     if (said) return said === 'church' ? t('discover.kinds.church') : t(`discover.worship.${said}` as TKey);

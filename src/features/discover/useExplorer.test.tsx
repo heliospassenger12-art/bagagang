@@ -16,10 +16,11 @@ const KM = 1 / 111.2;
 const at = (name: string, km: number, kind: PlaceKind = 'museum') =>
   ({ id: `osm:node/${name}`, name, kind, themes: [], latitude: CENTER.latitude + km * KM, longitude: CENTER.longitude, durationMin: null, price: null, hours: '', description: '', address: '', escaleStars: null, source: 'osm' }) as unknown as Place;
 const mockPlaces = [at('Loin', 28), at('Quartier', 8), at('Gare', 2), at('Centre', 0.2), at('Jeux', 0.3, 'playground')];
+let mockResort: unknown = null;
 jest.mock('./useDiscoverData', () => ({
   useDiscoverData: () => ({
     city: { key: 'annecy', name: 'Annecy', center: { latitude: 45.9, longitude: 6.12 } }, places: mockPlaces, profiles: [], myRow: undefined, steps: [], center: { latitude: 45.9, longitude: 6.12 }, radiusKm: 3,
-    placeName: 'Annecy', wide: false, from: 'center', resort: null, centerKnown: false, seasonal: { during: [], later: [] }, stay: null, reachKm: null,
+    placeName: 'Annecy', wide: false, from: 'center', resort: mockResort, centerKnown: false, seasonal: { during: [], later: [] }, stay: null, reachKm: null,
   }),
 }));
 jest.mock('@/features/stay/useStayCatalog', () => ({ useStayCatalog: () => ({ area: undefined, daily: [], focus: null }) }));
@@ -59,6 +60,21 @@ it('depuis la ville : ses environs, sauf si on choisit un rayon', () => {
   expect(explorer().from).toBe('center');
   // Les aires de jeux ne se mêlent pas aux idées ; la recherche les trouve quand on les demande.
   expect(names(explorer().everywhere)).toContain('Jeux');
+});
+
+it('en station de ski : tout près et le plus près d’abord ; ses boutiques se voient là, pas ailleurs', () => {
+  mockPlaces.push(...Array.from({ length: 16 }, (_, index) => at(`Piste ${index}`, 4 + index / 100, 'sledRun')), at('Boulangerie', 0.1, 'localShop'));
+  expect(names(explorer().everywhere)).not.toContain('Boulangerie');
+  mockResort = { id: 'Q1', name: 'Ma station' };
+  const here = explorer();
+  expect(here.reachKm).toBe(5);
+  expect(names(here.ranked).slice(0, 3)).toEqual(['Boulangerie', 'Centre', 'Gare']);
+  expect(names(here.ranked)).not.toContain('Loin');
+  expect(here.farParks).toEqual([]);
+  expect(here.radiusChoices).toEqual([1, 3, 5, 10, 30]);
+  expect(names(explorer({ radius: 30 }).ranked)).toContain('Loin');
+  mockResort = null;
+  mockPlaces.splice(5);
 });
 
 it('« Ma position » : le plus près d’abord, jamais d’office, et aucune recherche OpenStreetMap autour de moi', () => {

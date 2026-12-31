@@ -47,6 +47,7 @@ import {
 import { AddToCalendar } from './AddToCalendar';
 import { AttendeesLine } from './AttendeesLine';
 import { DetailRow } from './DetailRow';
+import { EventPlaceLinks } from './EventPlaceLinks';
 import { EventTickets } from './EventTickets';
 import { coversTrip, isHomeStay, planEventIcon, planEventLabel } from './excursionDisplay';
 import { ExcursionSummary } from './ExcursionSummary';
@@ -357,6 +358,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
 
         {/* --- Actions ---------------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>
+          {excursion || stay || transport ? null : <EventPlaceLinks event={event} city={trip.destination.split(',')[0] ?? ''} />}
           {excursion || stay ? null : <EventTickets tripId={tripId} tickets={tickets} hidden={ticketHidden} />}
           {excursion ? (
             <Button

@@ -22,7 +22,7 @@ import { findPlace, type AwayFrom } from './discoverDisplay';
 import { useMyPosition } from './phoneMemory';
 import { useDiscoverData } from './useDiscoverData';
 import { useGangPlace } from './useGangPlace';
-import { withStayPlaces } from './useShelves';
+import { fitsStay, stayReachKm, withStayPlaces } from './useShelves';
 import { useTripBudget } from './useTripBudget';
 
 /** Un point autour duquel regarder : le centre de la ville, ma position (`me`), une étape du programme, une envie. */
@@ -86,12 +86,13 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
   const osmEntry = useOsmCache((state) => (osmKey ? state.entries[osmKey] : undefined));
   const stayCatalog = useStayCatalog(ctx);
   const candidates = useMemo<Place[]>(
-    () => withStayPlaces(places, [...areaPlaces(stayCatalog.area), ...(osmEntry?.places ?? [])]),
-    [places, stayCatalog.area, osmEntry],
+    () => withStayPlaces(places, [...areaPlaces(stayCatalog.area), ...(osmEntry?.places ?? [])]).filter((place) => fitsStay(place, resort)),
+    [places, stayCatalog.area, osmEntry, resort],
   );
 
   // Depuis la ville, on regarde d'abord aux environs : un lac ou une grotte n'est pas au centre. Un rayon choisi est tenu tel quel.
-  const cityKm = Math.max(radiusKm, aroundKm ?? 0, SIGHT_KM);
+  // En station de ski, au contraire, on reste au pied des pistes : le cercle s'élargit seulement s'il est presque vide.
+  const cityKm = useMemo(() => (resort ? stayReachKm({ resort, center, reachKm: aroundKm }, candidates) : Math.max(radiusKm, stayReachKm({ resort, center, reachKm: aroundKm }, candidates))), [resort, center, aroundKm, candidates, radiusKm]);
   const usualKm = anchor?.key === 'city' ? cityKm : radiusKm;
   const reachKm = radius ?? usualKm;
   const budget = useTripBudget(ctx);
@@ -107,8 +108,8 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
       ),
     [candidates, style, profiles, anchor, reachKm, budget.levels, allPrices],
   );
-  // Autour de moi, le plus près d'abord. Aires de jeux et parcs à chiens : seulement sous « Avec un enfant » ou « Avec un animal » (ils noieraient les autres idées).
-  const found = useMemo(() => (nearMe ? [...everything.list].sort((a, b) => (a.distanceMeters ?? 0) - (b.distanceMeters ?? 0)) : everything.list), [everything.list, nearMe]);
+  // Autour de moi et en station de ski, le plus près d'abord. Aires de jeux et parcs à chiens : seulement sous « Avec un enfant » ou « Avec un animal » (ils noieraient les autres idées).
+  const found = useMemo(() => (nearMe || resort ? [...everything.list].sort((a, b) => (a.distanceMeters ?? 0) - (b.distanceMeters ?? 0)) : everything.list), [everything.list, nearMe, resort]);
   const ranked = useMemo(() => found.filter(({ place }) => !isCompanionOnly(place.kind)), [found]);
 
   const groupThemes = useMemo(
@@ -141,12 +142,12 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
     /** D'où partent les distances, dit sous chaque lieu ; un autre point est écrit en tête de l'écran. */
     from: (nearMe ? 'me' : anchor?.key === 'city' ? data.from : undefined) as AwayFrom | undefined,
     /** Les rayons proposés : ceux d'un lieu et, depuis la ville, toute la ville et ses environs. */
-    radiusChoices: anchor?.key === 'city' ? [...RADIUS_CHOICES_KM, cityKm] : RADIUS_CHOICES_KM,
+    radiusChoices: anchor?.key !== 'city' ? RADIUS_CHOICES_KM : resort ? [...RADIUS_CHOICES_KM, SIGHT_KM] : [...RADIUS_CHOICES_KM, cityKm],
     usualKm, searchKm,
     data, style, anchors, anchor, reachKm, candidates, ranked, tiles, families, placesOf, stayCatalog, peopleWithThemes, noDog,
     hidden: everything.hidden,
     budgetLevels: budget.levels.max,
-    farParks: useMemo(() => farParksNear(FAR_PARKS, anchor, candidates), [anchor, candidates]),
+    farParks: useMemo(() => (resort ? [] : farParksNear(FAR_PARKS, anchor, candidates)), [anchor, candidates, resort]),
     /** Envies à moi : le nombre écrit sur le cœur. */
     wishCount: wishCountOf(myRow),
     gangSize,

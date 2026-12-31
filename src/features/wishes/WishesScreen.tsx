@@ -1,8 +1,10 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { webSearchUrl } from '@/data/transport/build';
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { placeSearchQuery } from '@/domain/placeLinks';
 import type { ID, WishIdea, WishPlace } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { GroupSummaryCard } from '@/features/discover/GroupSummaryCard';
@@ -10,11 +12,12 @@ import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { useWishShare } from '@/features/discover/useWishShare';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
-import { namesWithMe, swipePath, themesPath } from '@/features/discover/discoverDisplay';
+import { namesWithMe, placePath, swipePath, themesPath } from '@/features/discover/discoverDisplay';
 import { useGangSize } from '@/services/companions';
 import { addIdeas, addWish, joinIdea, removeIdea, removeMaybe, removeWish, setIdeaOutdoor, setWishMust } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { ServiceError } from '@/services/errors';
+import { openOfficialLink } from '@/services/officialLinks';
 import {
   ActionSheet,
   Button,
@@ -75,7 +78,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
   const { tripId, me } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
-  const { myRow, agreement } = useDiscoverData(ctx);
+  const { myRow, agreement, placeName } = useDiscoverData(ctx);
   const gangSize = useGangSize(ctx.trip, me.id);
   const keep = useWishShare(ctx);
   const [draft, setDraft] = useState('');
@@ -166,9 +169,19 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
       row.mustIds.length > 0 ? mustLabel(row.mustIds) : row.isPlace ? t('wishes.place') : null,
       row.userIds.length > 0 ? tn('wishes.votes', row.userIds.length) : null,
       row.maybeIds.length > 0 ? tn('wishes.maybes', row.maybeIds.length) : null,
+      row.isPlace ? null : t('discover.links.search'),
     ]
       .filter(Boolean)
       .join(' · ');
+
+  /** Un lieu : sa fiche (son site, l'itinéraire). Une envie écrite n'a pas de lieu : une recherche web, dite sous son nom. */
+  const open = (row: Row) => {
+    const placeId = row.isPlace ? row.key.slice('place:'.length) : null;
+    if (placeId) return router.push(placePath(tripId, placeId) as Href);
+    void openOfficialLink(webSearchUrl(placeSearchQuery({ name: row.title, address: '' }, placeName))).then((ok) => {
+      if (!ok) toast.show(t('wishes.events.cannotOpen'), { tone: 'danger' });
+    });
+  };
 
   const run = async (action: () => Promise<unknown>) => {
     try {
@@ -252,7 +265,8 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
                   <ListRow
                     title={row.title}
                     subtitle={subtitleOf(row)}
-                    accessibilityLabel={t('wishes.votesA11y', { title: row.title, votes: subtitleOf(row) })}
+                    accessibilityLabel={`${t('wishes.votesA11y', { title: row.title, votes: subtitleOf(row) })}. ${row.isPlace ? t('discover.swipe.details') : t('discover.links.search')}`}
+                    onPress={() => open(row)}
                     left={<Icon name={row.mustIds.length > 0 ? 'star' : row.userIds.length === 0 ? 'thumbs-up-outline' : row.isPlace ? 'location-outline' : 'bulb-outline'} tone={row.mustIds.length > 0 ? 'primary' : 'accent'} />}
                     right={<RowActions row={row} tripId={tripId} me={me.id} run={run} onWished={keep.wished} />}
                     testID={`wish-row-${row.key}`}

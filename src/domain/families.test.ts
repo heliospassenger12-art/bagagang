@@ -11,7 +11,7 @@ const KINDS: PlaceKind[] = [
   'monument', 'museum', 'church', 'park', 'viewpoint', 'market', 'restaurant', 'pizzeria', 'streetFood', 'gelateria', 'cafe', 'bar', 'neighborhood', 'experience', 'shopping', 'beach',
   'waterSport', 'swimming', 'harbor', 'themePark', 'waterPark', 'zoo', 'aquarium', 'bowling', 'miniGolf', 'escapeGame', 'arcade', 'cinema', 'theatre', 'opera', 'golf', 'spa', 'themedShop',
   'gym', 'iceRink', 'skiShop', 'skiSchool', 'sledRun', 'sleighRide', 'nordicSki', 'snowshoe', 'skiTour', 'iceSkating', 'snowPark', 'zipLine', 'paragliding', 'skydiving', 'bungee',
-  'viaFerrata', 'adventurePark', 'climbing', 'karting', 'indoorPlay', 'pool', 'library', 'artsCentre', 'horseRiding', 'winery', 'farmShop', 'guide', 'travelAgency',
+  'viaFerrata', 'adventurePark', 'climbing', 'karting', 'indoorPlay', 'pool', 'library', 'artsCentre', 'horseRiding', 'winery', 'farmShop', 'guide', 'travelAgency', 'localShop', 'resortFun',
 ];
 
 describe('familles d’Explorer', () => {

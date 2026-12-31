@@ -2,7 +2,7 @@ import type { Href } from 'expo-router';
 import { router } from 'expo-router';
 
 import type { Idea } from '@/domain/ideas';
-import { KIND_ICONS } from '@/features/discover/discoverDisplay';
+import { placeIcon } from '@/features/discover/discoverDisplay';
 
 import { ideaWhere, photoSource, placeKind } from './ideaDisplay';
 import { PhotoCard } from './PhotoCard';
@@ -31,7 +31,7 @@ export function IdeaRail({ title, ideas, onOpen, inCountry = false, all, testID 
           title={idea.place.name}
           subtitle={ideaWhere(idea, inCountry) || placeKind(idea.place)}
           source={photoSource(idea.photo)}
-          icon={KIND_ICONS[idea.place.kind]}
+          icon={placeIcon(idea.place)}
           onPress={() => onOpen(idea)}
           testID={`${testID}-${index}`}
         />

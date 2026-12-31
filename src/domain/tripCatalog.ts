@@ -31,6 +31,7 @@ import {
   type PlaceKind,
 } from './places';
 import { normalizeSports } from './sports';
+import { isTrade } from './trades';
 import type { Nearby } from './themeGroups';
 import type { InterestTheme, PlanEvent } from './types';
 
@@ -253,7 +254,8 @@ const ID_PREFIXES: readonly (readonly [short: string, long: string])[] = [
  * Un lieu d'OpenStreetMap en une ligne courte (des milliers tiennent sur le téléphone) :
  * identifiant, nom, genre, latitude, longitude, goûts (minuscules) puis cuisines et régimes (`foodTags.ts`), horaires, adresse, enseigne, fiche Wikidata,
  * photo Commons, téléphone, site, sports, places, faits (« c » table à langer ; chiens : « y » acceptés,
- * « n » interdits, « l » en laisse). Les champs vides de la fin sont omis.
+ * « n » interdits, « l » en laisse), métier d'une boutique ou d'une activité de station (`trades.ts`), page du menu.
+ * Les champs vides de la fin sont omis.
  */
 export type CatalogRow = readonly (string | number)[];
 
@@ -276,6 +278,8 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
     (place.sports ?? []).join(';'),
     place.capacity ?? 0,
     `${place.changingTable ? 'c' : ''}${place.dogs ? DOG_CODES[place.dogs] : ''}`,
+    isTrade(place.topKind) ? place.topKind : '',
+    place.menu ?? '',
   ];
   while (row.length > 5 && (row[row.length - 1] === '' || row[row.length - 1] === 0)) row.pop();
   return row;
@@ -286,8 +290,13 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
  * OpenStreetMap). Stades de Wikidata ; cuisine et régimes des restos.
  */
 const SITE_SINCE: Readonly<Partial<Record<CatalogJob, number>>> = { sport: Date.parse('2026-12-28T19:00:00Z'), eat: Date.parse('2026-12-30T21:00:00Z') };
+/** Au ski, les loisirs ont gagné les boutiques et les activités du village (`public/neige/`). */
+const SNOW_SINCE = Date.parse('2026-12-31T10:00:00Z');
+const sinceOf = (job: CatalogJob, snow: boolean): number => Math.max(SITE_SINCE[job] ?? 0, snow && job === 'fun' ? SNOW_SINCE : 0);
 /** Partie datée du jour où on l'a lue, et non du jour du relevé : sans cela, elle serait relue à chaque ouverture. */
-export const datedWhenRead = (job: CatalogJob): boolean => SITE_SINCE[job] !== undefined;
+export const datedWhenRead = (job: CatalogJob, snow = false): boolean => sinceOf(job, snow) > 0;
+/** Le fichier du site en sait plus qu'OpenStreetMap demandé d'ici : stades de Wikidata, village d'une station. Une mise à jour le relit. */
+export const siteKnowsBest = (job: CatalogJob, snow = false): boolean => job === 'sport' || (job === 'fun' && snow);
 
 const text = (value: unknown, max: number): string => (typeof value === 'string' ? value.slice(0, max) : '');
 
@@ -308,6 +317,7 @@ export function decodeCatalogPlace(row: unknown): Place | null {
   const themes = [...codes].map((code) => THEME_OF_CODE.get(code)).filter((theme): theme is InterestTheme => !!theme);
   const phone = text(row[11], 30);
   const website = safeWebsite(row[12]);
+  const menu = safeWebsite(row[17]);
   const sports = normalizeSports(text(row[13], 200).split(';'));
   const capacity = typeof row[14] === 'number' && row[14] > 0 ? row[14] : null;
   const placeKind = kind as PlaceKind;
@@ -318,6 +328,7 @@ export function decodeCatalogPlace(row: unknown): Place | null {
     city: null,
     name: name.slice(0, 80),
     kind: placeKind,
+    ...(isTrade(row[16]) ? { topKind: row[16] } : {}),
     themes,
     latitude,
     longitude,
@@ -330,6 +341,7 @@ export function decodeCatalogPlace(row: unknown): Place | null {
     brand: text(row[8], 40) || null,
     ...(phone ? { phone } : {}),
     ...(website ? { website } : {}),
+    ...(menu ? { menu } : {}),
     ...(placeKind === 'stadium' ? { sports, capacity } : {}),
     escaleStars: null,
     bookingAdvised: false,
@@ -432,7 +444,7 @@ export function catalogTasks(state: CatalogState, targets: readonly CatalogTarge
     for (const job of CATALOG_PARTS) {
       const entry = area?.parts[job];
       // Les loisirs demandés sans la neige ne suffisent plus si le voyage est devenu un séjour au ski.
-      push({ job, key, point: target.center, snow: target.snow }, entry, (job === 'fun' && target.snow && !entry?.snow) || (!!entry && Date.parse(entry.at) < (SITE_SINCE[job] ?? 0)));
+      push({ job, key, point: target.center, snow: target.snow }, entry, (job === 'fun' && target.snow && !entry?.snow) || (!!entry && Date.parse(entry.at) < sinceOf(job, target.snow)));
     }
   }
   for (const target of targets) {

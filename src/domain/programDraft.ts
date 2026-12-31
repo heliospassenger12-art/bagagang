@@ -582,7 +582,7 @@ const OUTDOOR_KINDS: readonly string[] = [
   'zipLine', 'paragliding', 'skydiving', 'bungee', 'viaFerrata', 'adventurePark', 'playground', 'dogPark',
   'sleighRide', 'nordicSki', 'snowshoe', 'skiTour', 'iceSkating', 'snowPark',
 ];
-export const INDOOR_KINDS: readonly string[] = ['aquarium', 'bowling', 'escapeGame', 'arcade', 'cinema', 'theatre', 'opera', 'spa', 'themedShop', 'gym', 'skiShop', 'indoorPlay', 'library', 'artsCentre'];
+export const INDOOR_KINDS: readonly string[] = ['aquarium', 'bowling', 'escapeGame', 'arcade', 'cinema', 'theatre', 'opera', 'spa', 'themedShop', 'gym', 'skiShop', 'indoorPlay', 'library', 'artsCentre', 'localShop'];
 
 /**
  * Envies à placer, vues par une personne : les siennes (même privées) et celles que les autres ont

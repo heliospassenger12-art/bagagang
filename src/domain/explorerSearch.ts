@@ -8,15 +8,14 @@
  */
 import { matchesCompanion } from './companions';
 import type { Cuisine, Diet } from './foodTags';
-import { EATING_KINDS, isDailyKind, MEAL_KINDS, normalizeSearch, SNOW_KINDS, THRILL_KINDS, type Place, type PlaceKind, type RankedPlace } from './places';
+import { EATING_KINDS, isDailyKind, isShopKind, MEAL_KINDS, normalizeSearch, SNOW_KINDS, THRILL_KINDS, type Place, type PlaceKind, type PreciseKind, type RankedPlace } from './places';
 import { INDOOR_KINDS } from './programDraft';
-import type { OddKind, TopKind } from './tops';
 import type { InterestTheme } from './types';
 
 /** Un lieu convient s'il remplit UNE de ces lignes. */
 interface Rule {
   kinds?: readonly PlaceKind[];
-  tops?: readonly (TopKind | OddKind)[];
+  tops?: readonly PreciseKind[];
   themes?: readonly InterestTheme[];
   cuisines?: readonly Cuisine[];
   diets?: readonly Diet[];
@@ -38,7 +37,7 @@ interface Idea extends Rule {
   wide?: true;
   /** Un moment (« ce soir ») : seul, il veut dire ceci ; avec un autre mot, il ne trie rien et `note` renvoie aux horaires. */
   when?: Rule;
-  /** BagaGang n'a pas cette liste. */
+  /** BagaGang n'a pas cette liste, sauf au pied d'une station de ski (`tops`) : dit seulement si l'on n'a rien trouvé. */
   outside?: true;
   /** Une urgence : les numéros sont dans l'app. */
   emergency?: true;
@@ -50,11 +49,11 @@ const isLocal = (place: Place) => MEAL_KINDS.includes(place.kind) && place.theme
 const LOCAL: Rule = { also: isLocal };
 const ASIAN: Rule = { cuisines: ['asian', 'japanese', 'chinese', 'thai', 'vietnamese', 'korean'] };
 /** Ce qui se fait : ni un repas, ni une course. */
-const OUTINGS: Rule = { also: ({ kind }) => !EATING_KINDS.includes(kind) && !isDailyKind(kind) };
+const OUTINGS: Rule = { also: ({ kind }) => !EATING_KINDS.includes(kind) && !isDailyKind(kind) && !isShopKind(kind) };
 const BARS: Rule = { kinds: ['bar'] };
 const CAFES: Rule = { kinds: ['cafe'] };
 /** Une sortie où l'on est en général à l'abri (d'après le genre : jamais dit d'un lieu précis). */
-const isSheltered = ({ kind }: Place) => kind === 'museum' || kind === 'church' || (INDOOR_KINDS.includes(kind) && kind !== 'gym' && kind !== 'skiShop');
+const isSheltered = ({ kind }: Place) => kind === 'museum' || kind === 'church' || (INDOOR_KINDS.includes(kind) && kind !== 'gym' && !isShopKind(kind));
 
 const IDEAS: readonly Idea[] = [
   // --- Régimes : seulement les étiquettes d'OpenStreetMap ---------------------
@@ -67,7 +66,7 @@ const IDEAS: readonly Idea[] = [
   { words: 'allergie, allergique, intolérant, intolérante, intolérance', diets: ['glutenFree', 'lactoseFree'], note: 'allergy' },
 
   // --- Cuisines ------------------------------------------------------------------
-  { words: 'fondue, raclette, tartiflette, fromage, reblochon, croziflette', cuisines: ['fondue'], near: { cuisines: ['savoyard'], also: isLocal } },
+  { words: 'fondue, raclette, tartiflette, fromage, reblochon, croziflette', cuisines: ['fondue'], tops: ['cheese'], near: { cuisines: ['savoyard'], also: isLocal } },
   { words: 'savoyard, savoyarde', cuisines: ['savoyard', 'fondue'], near: LOCAL },
   { words: 'choucroute, tarte flambée, flammekueche, flamm, winstub, alsacien, alsacienne, baeckeoffe', cuisines: ['alsatian'], near: LOCAL },
   { words: 'typique, régional, régionale, terroir, spécialité, traditionnel, traditionnelle, plat du coin, cuisine du coin, cuisine locale', also: isLocal },
@@ -114,7 +113,7 @@ const IDEAS: readonly Idea[] = [
   { words: 'bar, bière, pub, pinte, cocktail, apéro, apéritif, boire, verre', ...BARS },
   { words: 'bar à vin, wine bar', also: (place) => place.kind === 'bar' && / (vin|vins|vino|wine|cave)\b/.test(` ${normalizeSearch(place.name)}`), near: BARS },
   { words: 'vin, vignoble, vigneron, cave, dégustation, œnologie', kinds: ['winery'], near: BARS },
-  { words: 'boîte, boîte de nuit, discothèque, night club, danser', outside: true, near: BARS },
+  { words: 'boîte, boîte de nuit, discothèque, night club, danser', tops: ['nightclub'], outside: true, near: BARS },
 
   // --- Voir, comprendre ------------------------------------------------------------
   { words: 'marché de noël, noël', dated: true, near: { kinds: ['market'] } },
@@ -150,7 +149,7 @@ const IDEAS: readonly Idea[] = [
   { words: 'piscine', kinds: ['pool'], precise: true, near: { kinds: ['waterPark', 'spa', 'swimming'] } },
   { words: 'cascade', tops: ['waterfall'] },
   { words: 'grotte, gouffre', tops: ['cave'] },
-  { words: 'montagne, sommet, alpage', tops: ['mountain', 'glacier'], near: { kinds: ['viewpoint'] } },
+  { words: 'montagne, sommet, alpage', tops: ['mountain', 'glacier'], near: { kinds: ['viewpoint'], tops: ['refuge'] } },
   { words: 'randonnée, rando, balade, promenade, marcher, sentier, trek', tops: ['hike'], near: { themes: ['nature'] } },
   { words: 'point de vue, vue, panorama, belvédère, coucher de soleil', kinds: ['viewpoint'], near: { tops: ['mountain', 'tower'] } },
   { words: 'bateau, croisière, kayak, canoë, paddle, voile, plongée, surf, pédalo, wakeboard, sport nautique', kinds: ['waterSport'], near: { kinds: ['harbor'] } },
@@ -159,12 +158,15 @@ const IDEAS: readonly Idea[] = [
   { words: 'cheval, chevaux, poney, équitation', kinds: ['horseRiding'] },
 
   // --- Neige ------------------------------------------------------------------------
-  { words: 'luge', kinds: ['sledRun'], near: { kinds: ['snowPark', 'snowshoe', 'nordicSki', 'sleighRide'] } },
+  { words: 'luge', kinds: ['sledRun'], tops: ['sledcoaster', 'bobsleigh'], near: { kinds: ['snowPark', 'snowshoe', 'nordicSki', 'sleighRide'] } },
   { words: 'raquettes', kinds: ['snowshoe'], near: { kinds: ['nordicSki', 'skiTour', 'sledRun'] } },
   { words: 'ski, skier, snowboard, piste de ski', kinds: ['nordicSki', 'skiTour', 'skiSchool', 'snowPark', 'skiShop'], tops: ['ski'] },
-  { words: 'location de ski, louer des skis', kinds: ['skiShop'] },
+  { words: 'location de ski, louer des skis', kinds: ['skiShop'], near: { tops: ['sportshop'] } },
+  { words: 'magasin de sport, équipement, gants, masque de ski', kinds: ['skiShop'], tops: ['sportshop'] },
+  { words: 'forfait, forfait de ski, caisse, billetterie', tops: ['passes'] },
+  { words: 'motoneige, scooter des neiges', tops: ['snowmobile'] },
   { words: 'patinoire, patin, patiner, patinage, patin à glace', kinds: ['iceRink', 'iceSkating'] },
-  { words: 'traîneau, chien de traîneau, husky', kinds: ['sleighRide'], near: { kinds: ['nordicSki', 'snowshoe'] } },
+  { words: 'traîneau, chien de traîneau, husky', kinds: ['sleighRide'], tops: ['dogsled'], near: { kinds: ['nordicSki', 'snowshoe'] } },
   { words: 'neige, sport d’hiver', kinds: [...SNOW_KINDS, 'snowPark'], tops: ['ski'] },
 
   // --- S'amuser ----------------------------------------------------------------------
@@ -186,17 +188,25 @@ const IDEAS: readonly Idea[] = [
   { words: 'escalade, grimper', kinds: ['climbing'], near: { kinds: ['viaFerrata', 'adventurePark'] } },
   { words: 'karting, kart', kinds: ['karting'] },
   { words: 'sensations, sensations fortes, adrénaline', kinds: THRILL_KINDS },
+  { words: 'refuge, chalet d’altitude', tops: ['refuge'] },
+  { words: 'tennis, padel, squash, badminton', tops: ['racket'] },
+  { words: 'casino', tops: ['casino'] },
   { words: 'sport', themes: ['sport', 'fitness'] },
   { words: 'salle de sport, musculation, fitness', kinds: ['gym'] },
 
   // --- Se détendre, acheter ------------------------------------------------------------
   { words: 'spa, massage, hammam, sauna, jacuzzi, thermes, bien être, détente, se détendre', kinds: ['spa'], tops: ['spa', 'hotspring'], near: { kinds: ['pool'] } },
-  { words: 'shopping, boutique, magasin, souvenir, cadeau', kinds: ['shopping', 'themedShop', 'market', 'farmShop'] },
-  { words: 'producteur, ferme, produit local, produits locaux', kinds: ['farmShop', 'market'] },
-  { words: 'pharmacie, médicament', kinds: ['pharmacy'] },
-  { words: 'boulangerie, boulanger, pain, croissant, baguette, viennoiserie', kinds: ['bakery'] },
-  { words: 'supermarché, hypermarché, supérette, épicerie, courses, faire les courses', kinds: ['supermarket', 'grocery'] },
-  { words: 'vétérinaire, véto', kinds: ['vet'] },
+  { words: 'shopping, boutique, magasin, souvenir, cadeau', kinds: ['shopping', 'themedShop', 'market', 'farmShop'], tops: ['gifts', 'clothes', 'toys', 'jewelry', 'sweets', 'sportshop'] },
+  { words: 'boucherie, boucher, charcuterie', tops: ['butcher', 'deli'] },
+  { words: 'fromagerie, fromager', tops: ['cheese'], near: { kinds: ['farmShop'], tops: ['deli'] } },
+  { words: 'librairie, livre, journal, presse', tops: ['books', 'press'] },
+  { words: 'office de tourisme', tops: ['touristoffice'] },
+  { words: 'consigne, casier, bagages', tops: ['lockers'] },
+  { words: 'producteur, ferme, produit local, produits locaux', kinds: ['farmShop', 'market'], tops: ['cheese', 'deli', 'butcher'] },
+  { words: 'pharmacie, médicament', kinds: ['pharmacy'], tops: ['pharmacy'] },
+  { words: 'boulangerie, boulanger, pain, croissant, baguette, viennoiserie', kinds: ['bakery'], tops: ['bakery'] },
+  { words: 'supermarché, hypermarché, supérette, épicerie, courses, faire les courses', kinds: ['supermarket', 'grocery'], tops: ['supermarket', 'grocery'] },
+  { words: 'vétérinaire, véto', kinds: ['vet'], tops: ['veterinary'] },
   { words: 'animalerie, croquettes', kinds: ['petShop'] },
 
   // --- Avec qui, quel temps, quel prix ----------------------------------------------------
@@ -215,18 +225,19 @@ const IDEAS: readonly Idea[] = [
   },
 
   // --- Ce que BagaGang n'a pas ---------------------------------------------------------------
-  { words: 'médecin, docteur, généraliste, sos médecin', outside: true, emergency: true },
-  { words: 'hôpital, urgence, clinique, samu, pompier, police, gendarmerie, commissariat', outside: true, emergency: true },
-  { words: 'dentiste, opticien, kiné', outside: true },
-  { words: 'distributeur, banque, retrait, liquide', outside: true },
+  { words: 'médecin, docteur, généraliste, sos médecin', tops: ['doctor'], outside: true, emergency: true },
+  { words: 'hôpital, urgence, clinique, samu, pompier, police, gendarmerie, commissariat', tops: ['hospital'], outside: true, emergency: true },
+  { words: 'opticien, lunettes', tops: ['optician'], outside: true },
+  { words: 'dentiste, kiné', outside: true },
+  { words: 'distributeur, banque, retrait, liquide', tops: ['bank'], outside: true },
   { words: 'parking, se garer, stationnement', outside: true },
   { words: 'essence, station service, borne de recharge', outside: true },
-  { words: 'laverie, pressing', outside: true },
+  { words: 'laverie, pressing', tops: ['laundry'], outside: true },
   { words: 'toilettes, wc', outside: true },
-  { words: 'poste, timbre', outside: true },
-  { words: 'vélo, vtt, trottinette, location de vélo', outside: true },
-  { words: 'coiffeur, coiffeuse, barbier', outside: true },
-  { words: 'tabac, cigarette', outside: true },
+  { words: 'poste, timbre', tops: ['postoffice'], outside: true },
+  { words: 'vélo, vtt, trottinette, location de vélo', tops: ['bikeshop', 'bikepark'], outside: true },
+  { words: 'coiffeur, coiffeuse, barbier', tops: ['hairdresser'], outside: true },
+  { words: 'tabac, cigarette', tops: ['tobacco'], outside: true },
   { words: 'hôtel, logement, dormir, auberge, camping, gîte, chambre d’hôtes', outside: true },
   { words: 'gare, taxi, location de voiture, louer une voiture', outside: true },
 ];
@@ -437,7 +448,7 @@ export function searchPlacesHere(ranked: readonly RankedPlace[], text: string, w
     ...answer,
     note: ideas(used).find((idea) => idea.note)?.note ?? null,
     ignored: typed.join(' '),
-    outside: ideas(groups).some((idea) => idea.outside),
+    outside: ideas(groups).some((idea) => idea.outside && !answer.found.some(({ place }) => follows(idea, place))),
     emergency: ideas(groups).some((idea) => idea.emergency),
     dated: ideas(groups).some((idea) => idea.dated),
   };

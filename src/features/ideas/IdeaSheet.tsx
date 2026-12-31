@@ -6,6 +6,7 @@ import { appleMapsPlaceUrl, googleMapsPlaceUrl } from '@/domain/itinerary';
 import { photoCredit } from '@/domain/placePhotos';
 import { t } from '@/i18n';
 import { PlaceDrawing } from '@/features/discover/PlacePhotoHeader';
+import { PlaceLinkButtons } from '@/features/discover/PlaceLinkButtons';
 import { usePlacePhoto } from '@/features/discover/usePlacePhoto';
 import { DetailRow } from '@/features/planning/DetailRow';
 import { hoursLabel } from '@/features/stay/stayDisplay';
@@ -77,6 +78,7 @@ export function IdeaSheet({ idea, visible, onClose, onClosed, onCreateTrip }: Id
               {t('ideas.createFrom', { town: idea.town })}
             </Text>
           ) : null}
+          <PlaceLinkButtons place={place} city={idea.town} />
           <Button title={t('tops.map')} icon="map-outline" variant="secondary" onPress={() => void openMap()} fullWidth testID="idea-map" />
           {article ? <Button title={t('ideas.article')} icon="book-outline" variant="secondary" onPress={() => void openArticle(article)} fullWidth testID="idea-article" /> : null}
           <Text variant="footnote" tone="secondary">

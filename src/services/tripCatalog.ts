@@ -33,6 +33,7 @@ import {
   findCatalogPlace,
   JOB_MODE,
   sanitizeCatalog,
+  siteKnowsBest,
   touchCatalog,
   trimCatalog,
   withCatalogResult,
@@ -270,9 +271,9 @@ export async function downloadTripCatalog(targets: readonly CatalogTarget[], opt
       useCatalogRun.setState({ status: 'running' });
       // Ce qui MANQUE vient du fichier préparé s'il existe ; une mise à jour demande à OpenStreetMap, sauf les stades : le fichier du
       // site en connaît plus (Wikidata).
-      const ready = task.refresh && !task.reread && task.job !== 'sport' ? null : await fromSite(task);
+      const ready = task.refresh && !task.reread && !siteKnowsBest(task.job, task.snow) ? null : await fromSite(task);
       if (ready) {
-        save(task, ready.places, false, keysOf(current.targets), datedWhenRead(task.job) ? new Date(now()).toISOString() : ready.at);
+        save(task, ready.places, false, keysOf(current.targets), datedWhenRead(task.job, task.snow) ? new Date(now()).toISOString() : ready.at);
         continue;
       }
       if (asked) await sleep(pauseMs);

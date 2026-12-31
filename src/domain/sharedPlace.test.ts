@@ -59,7 +59,7 @@ describe('la fiche d’un lieu envoyée au gang', () => {
       fame: 'beaucoup',
       wikidata: 'Q1; DROP',
       commonsFile: '../../secret.svg',
-      topKind: 'casino',
+      topKind: 'martien',
       cuisines: ['french', 'martienne'],
       dogs: 'peut-être',
       source: 'ailleurs',

@@ -23,9 +23,9 @@ describe('dessin d’un lieu sans photo', () => {
     expect(new Set(Array.from({ length: 30 }, (_, index) => drawingIndex(`osm:node/${index}`, 3))).size).toBe(3);
   });
 
-  it('couvre tous les genres d’activité (les commerces de « Sur place » n’ont que leur icône)', () => {
+  it('couvre tous les genres d’activité (commerces : leur icône ; boutique ou activité de station : le dessin de son métier)', () => {
     const missing = Object.keys(DEFAULT_DURATION_BY_KIND).filter((kind) => !KIND_ART[kind]);
-    expect(missing.sort()).toEqual(['bakery', 'grocery', 'petShop', 'pharmacy', 'supermarket', 'vet']);
+    expect(missing.sort()).toEqual(['bakery', 'grocery', 'localShop', 'petShop', 'pharmacy', 'resortFun', 'supermarket', 'vet']);
     expect(KIND_ART.iceFishing).toHaveLength(1);
   });
 });

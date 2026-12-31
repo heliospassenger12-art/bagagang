@@ -12,6 +12,7 @@ import { commonsFileOf, wikidataIdOf } from './placePhotos';
 import { isPlaceKind, type DogRule, type Place, type PriceLevel } from './places';
 import { isSpectatorSport } from './sports';
 import { isOddKind, isTopKind } from './tops';
+import { isTrade } from './trades';
 import type { ChatMessage, PlaceAttachment, WishPlace } from './types';
 
 /** `rome-colosseum`, `osm:node/123` : ni espace, ni « % » (l'identifiant passe dans l'adresse de la fiche). */
@@ -67,7 +68,7 @@ export function readPlace(value: unknown): Place | null {
   if (sports.length) place.sports = sports;
   if (cuisines.length) place.cuisines = cuisines;
   if (diets.length) place.diets = diets;
-  if (isTopKind(raw.topKind) || isOddKind(raw.topKind)) place.topKind = raw.topKind;
+  if (isTopKind(raw.topKind) || isOddKind(raw.topKind) || isTrade(raw.topKind)) place.topKind = raw.topKind;
   if (typeof raw.odd === 'string') place.odd = words(raw.odd, 300);
   if (raw.changingTable === true) place.changingTable = true;
   if (DOG_RULES.includes(raw.dogs as DogRule)) place.dogs = raw.dogs as DogRule;

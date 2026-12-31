@@ -31,13 +31,13 @@ export function swipeCenter(lodgings: readonly { ownerId: ID; point: GeoPoint }[
  * intérêt égal. Les goûts des autres et les coups de cœur continuent de jouer dans la note.
  * `kinds` : genres voulus par une envie d'événement (stade, théâtre, cinéma), même hors de mes thèmes ; ils comptent
  * alors comme un goût à moi, sinon les thèmes les repousseraient tout au bout du paquet.
- * `reachKm` : destination hors catalogue (une région entière), où l'on va plus loin que 15 km.
+ * `reachKm` : destination hors catalogue (une région entière), où l'on va plus loin que 15 km. `closeKm` : station de ski, où l'on reste tout près.
  */
 export function swipePool(
   places: readonly Place[],
-  { themes, profiles, center, wide = false, kinds = [], reachKm = null }: { themes: readonly InterestTheme[]; kinds?: readonly PlaceKind[]; profiles: readonly InterestProfile[]; center: SwipeCenter | null; wide?: boolean; reachKm?: number | null },
+  { themes, profiles, center, wide = false, kinds = [], reachKm = null, closeKm = null }: { themes: readonly InterestTheme[]; kinds?: readonly PlaceKind[]; profiles: readonly InterestProfile[]; center: SwipeCenter | null; wide?: boolean; reachKm?: number | null; closeKm?: number | null },
 ): RankedPlace[] {
-  const options = { profiles, anchor: center?.point ?? null, radiusKm: Math.max(wide ? 500 : SWIPE_RADIUS_KM, reachKm ?? 0) };
+  const options = { profiles, anchor: center?.point ?? null, radiusKm: closeKm !== null && !wide ? closeKm : Math.max(wide ? 500 : SWIPE_RADIUS_KM, reachKm ?? 0) };
   if (wide || kinds.length === 0) return rankPlaces(places, { ...options, themes: wide ? [] : themes });
   const people = profiles.filter((profile) => profile.themes.length > 0).length;
   const mine = (place: Place) => place.themes.some((theme) => themes.includes(theme));
