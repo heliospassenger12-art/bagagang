@@ -130,7 +130,7 @@ paths:
   s'il n'arrive pas, on le tape. Ne rien y mettre d'autre : un cookie part aussi vers l'hébergeur du site.
 - **Voyage fermé** : le code de secours OU le lien d'invitation du gang le rouvre (`RecoveryRow`, `RecoverySheet` ; le lien porte la clé, prouvé par `sealedSync.test.ts`).
   Il n'existe pas d'accord donné depuis un autre appareil : ne pas le promettre.
-- **Photos et billets partagés DEPUIS LE SITE** (choix du propriétaire, 30 décembre 2026 : « envoyer aussi depuis le site, chiffré et réduit »).
+- **Photos et billets partagés DEPUIS LE SITE** (30 décembre 2026 : notre conseil, appliqué sans réponse du propriétaire, modifiable).
   Ce qui part : `src/domain/sharedFiles.ts` (pur, testé). Seulement ce que QUELQU'UN D'AUTRE voit (album ou billet partagé, photo du chat, carte
   partagée), d'un voyage chiffré dont on a la clé ; jamais un voyage en clair, une vidéo, un son ou un film. La place est comptée (1 Go en ligne,
   5 Go relus par mois) : photo 1 600 px en JPEG 0,75 (1,5 Mo au plus), billet 5 Mo, 300 photos partagées par voyage. L'app du téléphone, elle,

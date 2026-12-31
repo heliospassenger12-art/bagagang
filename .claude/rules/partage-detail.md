@@ -63,7 +63,7 @@ paths:
   même règle pour l'itinéraire et l'écran Hors ligne. Seul le propriétaire d'une étape pose, bouge ou retire
   son point (`updatePlanEvent` vérifie `canManage`), même si elle est partagée avec le groupe. À l'écran, un point se dit avec des mots (« Placé sur
   la carte », « Pas encore placé »), jamais avec ses coordonnées ; seule la feuille « Y aller » les montre, en petit.
-- **Ce que chacun dit d'une étape partagée** (30/12, choix du propriétaire ; règles `src/domain/stepVoices.ts`, services `stepVoices.ts`) :
+- **Ce que chacun dit d'une étape partagée** (30/12, notre conseil, appliqué sans réponse du propriétaire : modifiable ; règles `src/domain/stepVoices.ts`, services `stepVoices.ts`) :
   « J'y vais / Je n'y vais pas » pour SOI (`answerPlanEvent` ; passe avant la liste de l'auteur, compté partout par `attendeesOf`), et un autre
   jour ou une autre heure pour toute personne qui VOIT l'étape (`movePlanEvent`, fiche et agenda ; la durée ne change pas). Jamais une étape
   privée, l'horaire d'un billet ni « chez soi ». Titre, partage et suppression restent à l'auteur. On n'écrit jamais dans l'étape d'un autre :

@@ -266,6 +266,7 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
             key: event.id,
             startsAt: event.startsAt,
             endsAt,
+            open: !event.endsAt,
             title: event.title,
             icon: planEventIcon(event),
             tone: event.visibility === 'private' ? 'neutral' : 'primary',

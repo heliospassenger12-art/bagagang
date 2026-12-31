@@ -15,6 +15,8 @@ export interface AgendaEntry {
   key: string;
   startsAt: string;
   endsAt: string;
+  /** Personne n'a dit quand cela finit : le bloc prend une heure, mais seul le début est écrit. */
+  open?: boolean;
   title: string;
   icon: IconName;
   tone: Tone;
@@ -97,7 +99,8 @@ export function AgendaBoard({
     entries
       .filter((entry) => dayOf(entry) === day)
       .map((entry): AgendaBlock => {
-        const time = `${formatTime(entry.startsAt, timezone)} – ${formatTime(entry.endsAt, timezone)}`;
+        const hours = (span: { startsAt: string; endsAt: string }) => (entry.open ? formatTime(span.startsAt, timezone) : `${formatTime(span.startsAt, timezone)} – ${formatTime(span.endsAt, timezone)}`);
+        const time = hours(entry);
         const { onMove } = entry;
         return {
           key: entry.key,
@@ -112,10 +115,7 @@ export function AgendaBoard({
           testID: entry.testID,
           drag: onMove
             ? {
-                timeAt: (dy) => {
-                  const span = moveSpan(entry, day, dy, timezone);
-                  return `${formatTime(span.startsAt, timezone)} – ${formatTime(span.endsAt, timezone)}`;
-                },
+                timeAt: (dy) => hours(moveSpan(entry, day, dy, timezone)),
                 onStart: () => {
                   setDragDay(day);
                   rects.current = [];

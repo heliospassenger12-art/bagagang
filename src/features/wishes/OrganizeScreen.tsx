@@ -30,6 +30,7 @@ import { isTransport } from '@/domain/itinerary';
 import { shortPlaceName } from '@/domain/placeNames';
 import { datedStops, parseRoute, stopOnDay } from '@/domain/roadTrip';
 import type { DaySea } from '@/domain/sea';
+import { answerOf } from '@/domain/stepVoices';
 import { errorMessage } from '@/features/common/errorMessage';
 import { SaveFor, useTogether } from '@/features/common/SaveFor';
 import { discoverPath, findPlace as findKnownPlace, themesPath } from '@/features/discover/discoverDisplay';
@@ -155,8 +156,9 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const others = useOthersLegs(ctx);
   const taken = useMemo(() => {
     const ids = new Set(mine.map(({ id }) => id));
-    return [...mine, ...events.filter((event) => !isTransport(event.type) && !ids.has(event.id))];
-  }, [mine, events]);
+    // « Je n'y vais pas » : ce moment-là reste à moi.
+    return [...mine, ...events.filter((event) => !isTransport(event.type) && !ids.has(event.id) && answerOf(event, me.id) !== false)];
+  }, [mine, events, me.id]);
   const takenById = useMemo(() => new Map(taken.map((one) => [one.id, one])), [taken]);
   const eventById = useMemo(() => new Map(events.map((event) => [event.id, event])), [events]);
   const titleOf = (id: string) => takenById.get(id)?.title ?? '';

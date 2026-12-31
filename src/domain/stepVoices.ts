@@ -1,6 +1,6 @@
 /**
  * Ce que chacun dit LUI-MÊME d'une étape partagée : « J'y vais », « Je n'y vais pas », ou un autre jour et une autre heure
- * (30/12, choix du propriétaire : tout le gang peut décaler une étape ; le titre, le partage et la suppression restent à l'auteur).
+ * (30/12 : tout le gang peut décaler une étape ; le titre, le partage et la suppression restent à l'auteur).
  *
  * La base ne laisse écrire une étape qu'à son auteur : chacun range ce qu'il dit dans SA carte scellée du voyage
  * (`stepMarks.ts`), et chaque téléphone calcule l'étape montrée à partir des deux.

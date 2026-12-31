@@ -20,7 +20,7 @@ export const START_WAYS: readonly StartWay[] = ['organize', 'ideas', 'future', '
 export const TRAVEL_WAYS: readonly StartWay[] = ['future', 'past', 'organize', 'ideas'];
 /** Au retour : ses souvenirs d'abord. Le même manège, tourné : chaque pochette garde ses voisines. */
 export const BACK_WAYS: readonly StartWay[] = ['past', 'organize', 'ideas', 'future'];
-/** « Au retour » dure deux semaines (choix du propriétaire, 30/12). */
+/** « Au retour » dure deux semaines (30/12, notre conseil : modifiable). */
 export const BACK_DAYS = 14;
 
 /** Rentré depuis deux semaines au plus. Aller simple : compté depuis le jour où il rejoint les anciens. */
