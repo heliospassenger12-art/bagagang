@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { budgetGuide, budgetScale, budgetToSlider, isEmptyBudget, sliderToBudget } from '@/domain/budget';
-import { formatMoney } from '@/domain/money';
+import { formatAbout, formatMoney } from '@/domain/money';
 import type { TripBudget } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
@@ -123,8 +123,8 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
         {guide ? (
           <Text variant="footnote" tone="secondary" testID="budget-guide">
             {t('budget.guide', {
-              perDay: money(guide.perDayMinor),
-              lodging: money(guide.lodgingPerNightMinor),
+              perDay: formatAbout(guide.perDayMinor, currency),
+              lodging: formatAbout(guide.lodgingPerNightMinor, currency),
               meal: levelLabel(guide.mealLevel),
               activities: levelLabel(guide.activityLevel),
             })}

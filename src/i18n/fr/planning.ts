@@ -329,6 +329,7 @@ export const planning = {
     and: 'et',
     hint: 'Les rappels sont pour ceux qui y vont.',
     me: 'Moi',
+    andMe: 'moi',
     all: 'Tout le groupe',
     people: 'Certaines personnes',
     personLabel: '{name} y va',

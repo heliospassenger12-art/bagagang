@@ -3,6 +3,7 @@ import { useFonts } from 'expo-font';
 import { StyleSheet, Text as RNText, type StyleProp, type TextStyle } from 'react-native';
 
 import { brand } from './brand';
+import { glued } from './glued';
 
 /** Charge la police du logo. `false` tant qu'elle n'est pas prête : le texte s'affiche alors en gras simple. */
 export function useBrandFont(): boolean {
@@ -45,7 +46,7 @@ export function BrandTitle({ children, size = 32, color, numberOfLines, style }:
       numberOfLines={numberOfLines}
       maxFontSizeMultiplier={1.3}
       style={[{ fontSize: size, lineHeight: Math.round(size * 1.18), color }, loaded ? styles.brand : styles.fallback, style]}>
-      {children}
+      {glued(children)}
     </RNText>
   );
 }

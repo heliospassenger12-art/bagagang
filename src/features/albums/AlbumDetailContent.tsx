@@ -479,8 +479,9 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
           />
         ) : undefined
       }
+      // Album vide : son bouton au centre suffit.
       floating={
-        selecting ? undefined : (
+        selecting || counts.total === 0 ? undefined : (
           <Fab
             icon="add"
             label={t('albums.detail.add')}

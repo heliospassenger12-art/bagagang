@@ -44,9 +44,11 @@ export function joinNames(names: readonly string[]): string {
   return `${names.slice(0, -1).join(', ')} ${t('planning.attendees.and')} ${names[names.length - 1]}`;
 }
 
-/** Prénoms de participants, dans l'ordre donné ; « Vous » pour l'identité affichée. */
+/** Prénoms de participants, dans l'ordre donné, moi en dernier : « Camille et moi » ; seul : « Moi ». */
 export function peopleNames(ids: readonly ID[], usersById: Record<ID, User>, meId: ID): string[] {
-  return ids.map((id) => (id === meId ? t('planning.attendees.me') : usersById[id]?.name ?? '?'));
+  const others = ids.filter((id) => id !== meId).map((id) => usersById[id]?.name ?? '?');
+  if (!ids.includes(meId)) return others;
+  return [...others, t(others.length > 0 ? 'planning.attendees.andMe' : 'planning.attendees.me')];
 }
 
 /** Libellé court d'un filtre de programme. */

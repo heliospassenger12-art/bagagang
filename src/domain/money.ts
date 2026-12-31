@@ -147,6 +147,12 @@ export function formatMoney(
   return `${sign}${text}${NBSP}${symbol}`;
 }
 
+/** Un ordre de grandeur, à l'unité près : « 633 € », à écrire après « ≈ ». */
+export function formatAbout(minor: number, currency: CurrencyCode): string {
+  const factor = 10 ** getCurrency(currency).decimals;
+  return formatMoney(Math.round(minor / factor) * factor, currency, { compact: true });
+}
+
 /** Garde 6 chiffres significatifs : assez précis, lisible dans un champ de saisie. */
 export function roundRate(rate: number): number {
   if (!Number.isFinite(rate) || rate <= 0) return 1;

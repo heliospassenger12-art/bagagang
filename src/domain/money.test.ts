@@ -4,6 +4,7 @@ import {
   NBSP,
   convertMinor,
   defaultRate,
+  formatAbout,
   formatMoney,
   fromMinor,
   getCurrency,
@@ -91,6 +92,12 @@ describe('parseAmountInput', () => {
     expect(parseAmountInput('1200', 'JPY')).toBe(1200);
     expect(parseAmountInput('1200,5', 'JPY')).toBeNull();
   });
+});
+
+it('arrondit un ordre de grandeur à l’unité, jamais « ≈ 633,33 € »', () => {
+  expect(formatAbout(63333, 'EUR')).toBe(`633${NBSP}€`);
+  expect(formatAbout(38050, 'EUR')).toBe(`381${NBSP}€`);
+  expect(formatAbout(12345, 'JPY')).toBe(`12${NBSP}345${NBSP}¥`);
 });
 
 describe('formatMoney', () => {

@@ -111,7 +111,10 @@ function PostcardsContent({ ctx }: { ctx: TripContext }) {
     <Screen
       padded={false}
       edges={['bottom']}
-      floating={<Fab icon="add" label={t('postcards.list.add')} onPress={openNew} accessibilityLabel={t('postcards.list.add')} testID="postcards-add" />}
+      // Page vide : son bouton au centre suffit.
+      floating={
+        visible.length > 0 ? <Fab icon="add" label={t('postcards.list.add')} onPress={openNew} accessibilityLabel={t('postcards.list.add')} testID="postcards-add" /> : null
+      }
       testID="postcards-screen">
       <ScrollView
         showsVerticalScrollIndicator={false}

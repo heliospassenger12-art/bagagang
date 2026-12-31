@@ -71,7 +71,8 @@ function MontagesContent({ ctx }: { ctx: TripContext }) {
     <Screen
       padded={false}
       edges={['bottom']}
-      floating={<Fab icon="add" onPress={openNew} accessibilityLabel={t('montage.list.add')} testID="montage-add" />}
+      // Page vide : son bouton au centre suffit.
+      floating={montages.length > 0 ? <Fab icon="add" onPress={openNew} accessibilityLabel={t('montage.list.add')} testID="montage-add" /> : null}
       testID="montages-screen">
       <FlatList
         data={montages}

@@ -442,7 +442,7 @@ export const montage = {
     },
   },
   capcut: {
-    choose: 'Choisir les médias à exporter',
+    choose: 'Choisir les médias',
     chosen: {
       one: '{count} média choisi pour CapCut',
       other: '{count} médias choisis pour CapCut',

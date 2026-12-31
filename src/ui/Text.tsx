@@ -1,5 +1,6 @@
 import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
 
+import { glued } from './glued';
 import type { FontWeight, TypographyVariant } from './theme';
 import { useTheme } from './ThemeProvider';
 import { textToneColor, type TextTone } from './tones';
@@ -31,7 +32,7 @@ export interface TextProps extends RNTextProps {
  * couleurs viennent toujours du thème. La taille suit le réglage
  * « Taille du texte » du téléphone.
  */
-export function Text({ variant = 'body', tone = 'default', weight, align, strike, style, ...rest }: TextProps) {
+export function Text({ variant = 'body', tone = 'default', weight, align, strike, style, children, ...rest }: TextProps) {
   const theme = useTheme();
   return (
     <RNText
@@ -43,7 +44,8 @@ export function Text({ variant = 'body', tone = 'default', weight, align, strike
         align ? { textAlign: align } : null,
         strike ? { textDecorationLine: 'line-through' } : null,
         style,
-      ]}
-    />
+      ]}>
+      {glued(children)}
+    </RNText>
   );
 }
