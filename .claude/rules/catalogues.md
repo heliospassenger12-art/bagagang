@@ -85,9 +85,11 @@ paths:
   mémoire : le test le compare à nos données. Pays : `ALL_COUNTRIES`. `catalogCityFor` ne donne que la ville écrite (jamais une voisine ni un homonyme :
   « Lagos » n'est pas l'Algarve) ; une ville hors catalogue montre aussi les lieux du catalogue tout proches (`catalogPlacesNear`). L'import d'un
   billet lit `BOOKING_PLACES` (villes qu'une réservation cite souvent), pas les fichiers.
-- **« Je cherche des idées »** (28/12, `/ideas`, `src/features/ideas/`, `src/domain/ideas.ts`, `src/services/ideas.ts`) : la pochette ouvre le
-  monde entier. Une recherche (pays, villes), UNE rangée de continents, puis des rangées de photos : à ne pas manquer, insolite, pays, tops 100,
-  « Où partir ? ». Page d'un pays (`/ideas/JP`), d'une ville (`/ideas/city`), listes entières ; tout mène à « Nouveau voyage », destination écrite.
+- **« Je cherche des idées »** (28/12, `/ideas`, `src/features/ideas/`, `src/domain/ideas.ts`, `src/services/ideas.ts`) : refait le 31/12
+  à la demande du propriétaire (les rangées de photos « ne donnent pas du tout envie »). On LANCE L'AVION EN PAPIER (`FlightScene.tsx` : tiré au
+  doigt ou « Décollage ! ») : il traverse les affiches d'« Où partir ? » et se pose sur une destination surprise (`src/domain/landing.ts`,
+  `useLandings.ts` : France, Europe ou monde ; jamais au hasard un pays en guerre, un cimetière, une statue ni une image de satellite).
+  Dessous, une recherche et cinq grandes tuiles, jamais de rangées ; les continents sont dans les listes. Mouvement réduit : ni vol ni nuages. Page d'un pays (`/ideas/JP`), d'une ville (`/ideas/city`), listes entières ; tout mène à « Nouveau voyage », destination écrite.
   `public/pays/` est GÉNÉRÉ (`docs/villes/pays.py`). Numéro = nombre d'articles, jamais une note ; l'insolite n'est pas numéroté (`Place.odd`).
 - **Dessins des villes** (`townArt(nom, pays)`, `src/services/townArt.ts`) : celui de l'app, sinon celui du site (`public/villes-dessins/`, vingt
   par pays, et pour la France les 200 plus grandes et 52 villes de vacances : `docs/villes/france.json`) ; « Illustration », jamais une photo. Couverture d'un voyage : `TripCoverImage` (l'image de l'app dessous, donc jamais de trou sans réseau).
@@ -171,8 +173,9 @@ paths:
 - **La vie d'une petite commune** (`EVERYDAY_THEMES`) : piscine, bibliothèque, centre culturel, centre équestre, domaine viticole, vente à la ferme ;
   un bassin privé n'est jamais proposé (`leisure=swimming_pool` seulement si la carte le dit ouvert à tous).
 
-- **« Les tops »** (`src/features/tops/`, `src/domain/tops.ts`, `/tops`, ligne sur l'accueil) : 32 catégories en tuiles
-  photo (`TOP_GROUPS`), puis `/tops/<genre>` : 100 lieux au plus par région, pays, continent et monde, rangés par notoriété (nombre de
+- **« Les tops »** (`src/features/tops/`, `src/domain/tops.ts`, `/tops`, tuile sur l'accueil) : présentés comme « Quelle carte
+  postale ? » (demande du propriétaire) : une question, un filtre par famille (`TOP_GROUPS`), « Surprends-moi », puis 32 images encadrées de
+  couleur, deux par ligne (`FramedTile`, `CardPicture`) ; même chose dans `/tops/<genre>` (numéro en pastille, le 1 en grand) : 100 lieux au plus par région, pays, continent et monde, rangés par notoriété (nombre de
   Wikipédia, sans ceux des robots) ; sans article, pas de numéro. Jamais « meilleurs ». `src/data/catalog/tops/` est GÉNÉRÉ par
   `docs/tops/gen.py` (méthode : `docs/tops/README.md`) : ne pas l'éditer. Un fichier par genre, chargé à son ouverture (`loadTopRows`) :
   ne jamais importer `rows/*` directement, l'app deviendrait énorme.

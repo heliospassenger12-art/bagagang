@@ -75,8 +75,7 @@ La version définitive du symbole sera redessinée en vectoriel par Higgsfield (
 
 Un toucher la passe. Avec « Réduire les animations » (réglage de l'iPhone), seul le nuage avec le nom s'affiche,
 sans mouvement, puis s'efface. Elle ne se joue qu'à l'ouverture de l'app, pas quand on y revient.
-Les voyageurs sont redessinés en vectoriel d'après l'illustration d'accueil (`src/features/launch/Traveler.tsx`) ;
-leurs couleurs sont dans `src/ui/brand.ts` (`people`).
+Les voyageurs sont ceux de « Qui vient ? » (`src/ui/gangPictures.ts`, planches et consignes dans `docs/gang/`).
 
 ## 7. Visuels à générer avec Higgsfield (en attente de la recharge)
 
@@ -142,3 +141,19 @@ changement de nom dans l'app, sinon on y verrait encore « Escale ».
 - Faire vérifier le nom par un avocat en marques (INPI, EUIPO, WIPO), en signalant la demande américaine « BANGARANG »
   (n° 99567712, classes 9 et 42).
 - Ensuite seulement : renommer l'app d'Escale en BagaGang (nom, identifiant, textes) et produire les captures App Store.
+
+## 9. Chaque page de l'app (31 décembre 2026)
+
+Toutes les pages ont été photographiées puis reprises avec les mêmes pièces (`src/ui`) :
+
+| Pièce | Ce que c'est |
+| --- | --- |
+| `ScreenHeader` | Bandeau de couleur bord à bord, titre rond, autocollant et rayons. `look` : la couleur de la page (`pageColors`) ; `large` : page d'entrée |
+| `IconTile` | Icône pleine sur un carré arrondi de couleur franche ; la couleur vient de l'icône (`iconColors`), la même partout |
+| `ChoiceTiles` | Choisir une sorte (événement, voyage, dépense, billet) : grosses touches, celle choisie se remplit |
+| `FramedTile` | Une image encadrée d'une couleur, son nom dessous : cartes postales, « Les tops » |
+| `SurpriseTile` | « Surprends-moi », la grande bande violette au-dessus des tuiles |
+| `EmptyState` | Page vide : un autocollant, un titre rond, un seul bouton au milieu |
+
+Les boutons posés sur un bandeau sont des ronds blancs (`OnBand`). Sans photo, une vignette prend une couleur franche et une grande icône
+(le drapeau pour un pays), jamais un carré pâle.

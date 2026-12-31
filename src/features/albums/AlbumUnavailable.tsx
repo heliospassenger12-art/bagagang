@@ -22,10 +22,10 @@ export interface AlbumUnavailableProps {
 export function AlbumUnavailable({ tripId }: AlbumUnavailableProps) {
   const back = () => backToAlbums(tripId);
   return (
-    <Screen header={<ScreenHeader title={t('albums.title')} back={back} />} testID="album-unavailable">
+    <Screen header={<ScreenHeader look="photos" title={t('albums.title')} back={back} />} testID="album-unavailable">
       <View style={styles.center}>
         <EmptyState
-          icon="eye-off-outline"
+          sticker="instant"
           title={t('albums.unavailable.title')}
           message={t('albums.unavailable.message')}
           actionLabel={t('albums.unavailable.back')}

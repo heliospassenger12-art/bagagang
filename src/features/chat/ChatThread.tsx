@@ -25,6 +25,7 @@ import { captureWithCamera, deleteImportedMedia, pickFromLibrary } from '@/servi
 import {
   ActionSheet,
   confirm,
+  HeaderEdges,
   Icon,
   KEYBOARD_DISMISS,
   Screen,
@@ -372,8 +373,9 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
         `keyboardVerticalOffset` = la marge de l'encoche, déjà réservée au-dessus de ce bloc par `Screen`.
       */}
       <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={insets.top} style={styles.flex}>
-        <View style={{ paddingHorizontal: spacing.lg }}>
+        <HeaderEdges.Provider value={{ top: insets.top, side: 0 }}>
           <ScreenHeader
+            look="gang"
             title={trip.name}
             right={
               <>
@@ -382,7 +384,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
               </>
             }
           />
-        </View>
+        </HeaderEdges.Provider>
         <GroupBar tripId={tripId} members={members} meId={me.id} />
 
         {offline ? (

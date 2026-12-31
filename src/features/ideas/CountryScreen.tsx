@@ -20,7 +20,7 @@ import { useIdeaSheet } from './useIdeaSheet';
 
 /** Villes que l'on dessine : les vingt plus grandes. */
 const DRAWN = 20;
-const TOP_TILE = { width: 170, flexGrow: 0, height: 120 } as const;
+const TOP_TILE = 170;
 
 /** Un pays : ses grandes villes dessinées, ce qu'il ne faut pas manquer, l'insolite, ses tops. */
 export function CountryScreen() {
@@ -35,7 +35,7 @@ export function CountryScreen() {
 
   if (page && all) {
     return (
-      <Screen padded={false} edges={['top']} header={<ScreenHeader title={t(`ideas.${all}`)} subtitle={name} back />} testID="ideas-country-list">
+      <Screen padded={false} edges={['top']} header={<ScreenHeader look="ideas" sticker="beacon" title={t(`ideas.${all}`)} subtitle={name} back />} testID="ideas-country-list">
         {all === 'cities' ? <CityList cities={page.cities} /> : <IdeaList ideas={page[all]} onOpen={open} inCountry ranked={all === 'sights'} />}
         {sheet}
       </Screen>
@@ -45,12 +45,12 @@ export function CountryScreen() {
     <Screen
       scroll
       padded={false}
-      header={<ScreenHeader title={name} back right={<InfoButton title={name} lines={ideaInfo()} testID="ideas-info" />} />}
+      header={<ScreenHeader look="ideas" sticker="beacon" title={name} back right={<InfoButton title={name} lines={ideaInfo()} testID="ideas-info" />} />}
       testID="ideas-country">
       {page ? (
         <CountryPage page={page} code={code} name={name} onOpen={open} />
       ) : failed ? (
-        <EmptyState icon="cloud-offline-outline" title={t('ideas.offline')} actionLabel={t('ideas.retry')} onAction={retry} testID="ideas-offline" />
+        <EmptyState sticker="beacon" title={t('ideas.offline')} actionLabel={t('ideas.retry')} onAction={retry} testID="ideas-offline" />
       ) : (
         <ActivityIndicator style={{ marginTop: spacing.xl }} color={colors.primary} accessibilityLabel={t('ideas.loading')} />
       )}
@@ -78,7 +78,7 @@ function CountryPage({ page, code, name, onOpen }: { page: CountryIdeas; code: s
       {page.tops.length > 0 ? (
         <Rail title={t('ideas.topsHere')} testID="ideas-tops">
           {page.tops.map((kind) => (
-            <KindTile key={kind} kind={kind} country={code} style={TOP_TILE} />
+            <KindTile key={kind} kind={kind} country={code} width={TOP_TILE} />
           ))}
         </Rail>
       ) : null}

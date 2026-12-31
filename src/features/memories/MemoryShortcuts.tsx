@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import type { MemoryFilter } from '@/domain/memories';
 import type { Trip } from '@/domain/types';
 import { newMontagePath } from '@/features/montage';
 import { newPostcardPath } from '@/features/postcards';
 import { t, type TKey } from '@/i18n';
-import { Card, Divider, Icon, ListRow, Text, useTheme, type IconName } from '@/ui';
+import { Card, Divider, IconTile, ListRow, Text, useTheme, type IconName } from '@/ui';
 
 import { tripAlbumsPath, tripPath } from './memoriesPaths';
 
@@ -76,7 +76,7 @@ const ORDER: Record<MemoryFilter, readonly ShortcutId[]> = {
 
 /** Raccourcis d'un état vide : créer une carte, un montage, ouvrir les albums ou le voyage. */
 export function MemoryShortcuts({ trip, filter }: MemoryShortcutsProps) {
-  const { colors, spacing, radius } = useTheme();
+  const { spacing } = useTheme();
   const shortcuts = ORDER[filter].map((id) => SHORTCUTS[id]);
 
   return (
@@ -92,9 +92,7 @@ export function MemoryShortcuts({ trip, filter }: MemoryShortcutsProps) {
               title={t(shortcut.title)}
               subtitle={t(shortcut.hint)}
               left={
-                <View style={[styles.icon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-                  <Icon name={shortcut.icon} size={22} tone="primary" />
-                </View>
+                <IconTile icon={shortcut.icon} size={40} />
               }
               chevron
               onPress={() => router.push(shortcut.href(trip.id))}
@@ -106,7 +104,3 @@ export function MemoryShortcuts({ trip, filter }: MemoryShortcutsProps) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  icon: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-});

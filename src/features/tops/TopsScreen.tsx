@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 
 import { TOP_ATLAS } from '@/data/catalog/tops/atlas';
+import { pairs } from '@/domain/pairs';
 import { thumbUrl } from '@/domain/placePhotos';
 import {
   EUROPE_SCOPE,
@@ -15,15 +16,28 @@ import {
   type TopScope,
 } from '@/domain/tops';
 import { t, tn } from '@/i18n';
-import { Button, Divider, EmptyState, Icon, InfoButton, ListRow, PressableScale, RemoteImage, Screen, ScreenHeader, SectionHeader, Text, useTheme } from '@/ui';
+import {
+  BrandTitle,
+  Button,
+  EmptyState,
+  FramedTile,
+  homeColors,
+  InfoButton,
+  pageColors,
+  roundColor,
+  Screen,
+  ScreenHeader,
+  SectionHeader,
+  useTheme,
+} from '@/ui';
 
-import { TOP_ICONS, WILD_KINDS } from './topKinds';
+import { CardPicture, PICTURE, tiltOf } from './TopKindTile';
+import { WILD_KINDS } from './topKinds';
 import { countryName, placeWhere, scopeName } from './topNames';
 import { TopPlaceSheet } from './TopPlaceSheet';
 import { TopScopeSheet } from './TopScopeSheet';
 import { useTopPlaces } from './useTopPlaces';
 
-const THUMB = 64;
 /** L'endroit choisi suit d'une catégorie à l'autre, tant que l'app reste ouverte. */
 let lastScope: TopScope = EUROPE_SCOPE;
 
@@ -58,7 +72,7 @@ export function warningOf(kind: TopKind): string {
 export function TopsScreen() {
   const params = useLocalSearchParams<{ kind?: string; country?: string }>();
   const kind = isTopKind(params.kind) ? params.kind : 'beach';
-  const { colors, radius, spacing } = useTheme();
+  const { colors, spacing } = useTheme();
   const { places, failed, retry } = useTopPlaces(kind);
   const [wanted, setWanted] = useState<TopScope>(() => countryScope(params.country) ?? lastScope);
   const [choosing, setChoosing] = useState(false);
@@ -73,7 +87,6 @@ export function TopsScreen() {
   const rankedCount = list.filter((place) => place.fame > 0).length;
   const placeLabel = scopeName(scope);
   const hero = rankedCount > 0 && list[0]?.photo ? list[0] : null;
-  const rows = hero ? list.slice(1) : list;
   const offset = hero ? 1 : 0;
 
   const open = (place: TopPlace) => {
@@ -81,41 +94,41 @@ export function TopsScreen() {
     setShowing(true);
   };
 
-  const renderRow = ({ item, index }: { item: TopPlace; index: number }) => {
-    const rank = index + offset + 1;
+  // Deux par ligne ; « Aussi à découvrir » recommence une ligne.
+  const ranked = list.slice(offset, rankedCount);
+  const others = list.slice(Math.max(offset, rankedCount));
+  const lines: Line[] = [
+    ...pairs(ranked).map((places, index): Line => ({ places, from: offset + index * 2 })),
+    ...pairs(others).map((places, index): Line => ({ places, from: rankedCount + index * 2, title: index === 0 && rankedCount > 0 })),
+  ];
+
+  const tile = (place: TopPlace | undefined, index: number) => {
+    if (!place) return <View style={styles.flex} />;
+    const rank = index + 1;
     const numbered = rank <= rankedCount;
-    const firstOther = !numbered && rank === rankedCount + 1;
-    const first = index === 0 || firstOther;
-    const last = index === rows.length - 1 || rank === rankedCount;
-    const corner = { top: first ? radius.lg : 0, bottom: last ? radius.lg : 0 };
     return (
-      <View>
-        {firstOther && rankedCount > 0 ? <SectionHeader title={t('tops.others')} /> : null}
-        <View
-          style={[
-            styles.row,
-            {
-              backgroundColor: colors.surface,
-              borderTopLeftRadius: corner.top,
-              borderTopRightRadius: corner.top,
-              borderBottomLeftRadius: corner.bottom,
-              borderBottomRightRadius: corner.bottom,
-            },
-          ]}>
-          {first ? null : <Divider inset={spacing.lg + THUMB + spacing.md} />}
-          <TopRowItem
-            place={item}
-            kind={kind}
-            rank={numbered ? rank : null}
-            subtitle={placeWhere(item, scope)}
-            placeLabel={placeLabel}
-            onOpen={open}
-            testID={numbered ? `top-${rank}` : `top-other-${rank - rankedCount}`}
-          />
-        </View>
-      </View>
+      <PlaceTile
+        place={place}
+        kind={kind}
+        index={index}
+        rank={numbered ? rank : null}
+        subtitle={placeWhere(place, scope)}
+        placeLabel={placeLabel}
+        onOpen={open}
+        testID={numbered ? `top-${rank}` : `top-other-${rank - rankedCount}`}
+      />
     );
   };
+
+  const renderLine = ({ item: { places: [left, right], from, title } }: { item: Line }) => (
+    <View style={{ paddingBottom: spacing.md }}>
+      {title ? <SectionHeader title={t('tops.others')} /> : null}
+      <View style={[styles.line, { gap: spacing.md }]}>
+        {tile(left, from)}
+        {tile(right, from + 1)}
+      </View>
+    </View>
+  );
 
   return (
     <Screen
@@ -123,6 +136,8 @@ export function TopsScreen() {
       edges={['top']}
       header={
         <ScreenHeader
+          look="tops"
+          sticker="sunsetIsle"
           title={t(`tops.kinds.${kind}`)}
           subtitle={places ? `${placeLabel} · ${tn('tops.count', list.length)}` : undefined}
           back
@@ -132,7 +147,7 @@ export function TopsScreen() {
       testID="tops-screen">
       {!places ? (
         failed ? (
-          <EmptyState icon="cloud-offline-outline" title={t('tops.offline')} actionLabel={t('tops.retry')} onAction={retry} testID="tops-offline" />
+          <EmptyState sticker="beacon" title={t('tops.offline')} actionLabel={t('tops.retry')} onAction={retry} testID="tops-offline" />
         ) : (
           <ActivityIndicator style={{ marginTop: spacing.xl }} color={colors.primary} accessibilityLabel={t('tops.loading')} />
         )
@@ -140,10 +155,10 @@ export function TopsScreen() {
         <FlatList
           // Un autre endroit : la liste repart du haut.
           key={placeLabel}
-          data={rows}
-          keyExtractor={(place) => place.id}
-          renderItem={renderRow}
-          initialNumToRender={12}
+          data={lines}
+          keyExtractor={(line) => line.places[0].id}
+          renderItem={renderLine}
+          initialNumToRender={6}
           windowSize={7}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl }}
@@ -157,7 +172,7 @@ export function TopsScreen() {
                 accessibilityLabel={t('tops.whereA11y', { place: placeLabel })}
                 testID="tops-where"
               />
-              {hero ? <TopHero place={hero} subtitle={placeWhere(hero, scope)} placeLabel={placeLabel} onOpen={open} /> : null}
+              {hero ? <PlaceTile big place={hero} kind={kind} index={0} rank={1} subtitle={placeWhere(hero, scope)} placeLabel={placeLabel} onOpen={open} testID="top-1" /> : null}
             </View>
           }
         />
@@ -193,101 +208,62 @@ export function TopsScreen() {
   );
 }
 
-interface TopHeroProps {
+/** Une ligne de deux tuiles ; `from` : place de la première dans la liste entière. */
+interface Line {
+  places: [TopPlace, TopPlace?];
+  from: number;
+  title?: boolean;
+}
+
+interface PlaceTileProps {
   place: TopPlace;
+  kind: TopKind;
+  index: number;
+  /** `null` : sans article, donc sans numéro. */
+  rank: number | null;
   subtitle: string;
   placeLabel: string;
   onOpen: (place: TopPlace) => void;
-}
-
-/** Le numéro 1, en grande photo. */
-function TopHero({ place, subtitle, placeLabel, onOpen }: TopHeroProps) {
-  const { colors, radius, spacing } = useTheme();
-  return (
-    <PressableScale
-      onPress={() => onOpen(place)}
-      accessibilityRole="button"
-      accessibilityLabel={t('tops.rowA11y', { rank: 1, name: place.name, place: subtitle || placeLabel })}
-      style={[styles.hero, { borderRadius: radius.lg, backgroundColor: colors.primary }]}
-      testID="top-1">
-      <RemoteImage source={{ uri: place.photo?.url }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
-      <View style={[styles.heroCaption, { backgroundColor: colors.overlay, padding: spacing.md, gap: spacing.md }]}>
-        <Rank rank={1} />
-        <View style={styles.flex}>
-          <Text variant="headline" numberOfLines={2} style={{ color: colors.onMedia }}>
-            {place.name}
-          </Text>
-          {subtitle ? (
-            <Text variant="footnote" numberOfLines={1} style={{ color: colors.onMedia }}>
-              {subtitle}
-            </Text>
-          ) : null}
-        </View>
-      </View>
-    </PressableScale>
-  );
-}
-
-function Rank({ rank }: { rank: number }) {
-  const { colors } = useTheme();
-  const podium = rank <= 3;
-  return (
-    <View style={[styles.rank, { backgroundColor: podium ? colors.primary : colors.surface }]}>
-      <Text variant="caption" weight="bold" style={{ color: podium ? colors.onPrimary : colors.primary }} maxFontSizeMultiplier={1.2}>
-        {rank}
-      </Text>
-    </View>
-  );
-}
-
-interface TopRowItemProps extends TopHeroProps {
-  kind: TopKind;
-  /** `null` : sans article, donc sans numéro. */
-  rank: number | null;
+  /** Le numéro 1 : toute la largeur. */
+  big?: boolean;
   testID: string;
 }
 
-function TopRowItem({ place, kind, rank, subtitle, placeLabel, onOpen, testID }: TopRowItemProps) {
-  const { colors, radius } = useTheme();
-  const [failed, setFailed] = useState(false);
+/** Un lieu : sa photo en carte postale sur une couleur, son nom et son numéro. */
+function PlaceTile({ place, kind, index, rank, subtitle, placeLabel, onOpen, big = false, testID }: PlaceTileProps) {
+  const { photo } = place;
   return (
-    <ListRow
-      title={place.name}
-      subtitle={subtitle || undefined}
-      left={
-        <View style={[styles.thumb, { borderRadius: radius.md, backgroundColor: colors.primarySoft }]}>
-          {place.photo && !failed ? (
-            <RemoteImage
-              source={{ uri: thumbUrl(place.photo) }}
-              style={StyleSheet.absoluteFill}
-              resizeMode="cover"
-              onError={() => setFailed(true)}
-              accessibilityIgnoresInvertColors
-            />
-          ) : (
-            <Icon name={TOP_ICONS[kind]} size={26} tone="primary" />
-          )}
-          {rank === null ? null : (
-            <View style={styles.badge}>
-              <Rank rank={rank} />
-            </View>
-          )}
-        </View>
-      }
+    <FramedTile
+      label={place.name}
+      hint={subtitle || undefined}
+      colors={roundColor(index)}
+      previewHeight={big ? 196 : PICTURE}
+      lines={2}
       onPress={() => onOpen(place)}
       accessibilityLabel={rank === null ? undefined : t('tops.rowA11y', { rank, name: place.name, place: subtitle || placeLabel })}
-      chevron
-      testID={testID}
-    />
+      full={big}
+      testID={testID}>
+      <CardPicture uri={photo ? (big ? photo.url : thumbUrl(photo, 500)) : undefined} kind={kind} tilt={big ? 0 : tiltOf(index)}>
+        {rank === null ? null : <Rank rank={rank} />}
+      </CardPicture>
+    </FramedTile>
+  );
+}
+
+/** Le numéro, en pastille ; les trois premiers en jaune. */
+function Rank({ rank }: { rank: number }) {
+  const { fill, ink } = rank <= 3 ? homeColors.example : pageColors.tops;
+  return (
+    <View style={[styles.rank, { backgroundColor: fill }]}>
+      <BrandTitle size={15} color={ink} numberOfLines={1}>
+        {String(rank)}
+      </BrandTitle>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  row: { overflow: 'hidden' },
-  thumb: { width: THUMB, height: THUMB, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  badge: { position: 'absolute', left: 4, top: 4 },
-  rank: { minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 5, alignItems: 'center', justifyContent: 'center' },
-  hero: { height: 200, overflow: 'hidden', justifyContent: 'flex-end' },
-  heroCaption: { flexDirection: 'row', alignItems: 'center' },
+  line: { flexDirection: 'row' },
+  rank: { position: 'absolute', left: -4, top: -4, minWidth: 32, height: 32, borderRadius: 16, paddingHorizontal: 6, borderWidth: 2, borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
 });

@@ -1,5 +1,7 @@
 import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
 
+import { brand } from './brand';
+import { useBrandFont } from './BrandText';
 import { glued } from './glued';
 import type { FontWeight, TypographyVariant } from './theme';
 import { useTheme } from './ThemeProvider';
@@ -32,7 +34,19 @@ export interface TextProps extends RNTextProps {
  * couleurs viennent toujours du thème. La taille suit le réglage
  * « Taille du texte » du téléphone.
  */
-export function Text({ variant = 'body', tone = 'default', weight, align, strike, style, children, ...rest }: TextProps) {
+export function Text(props: TextProps) {
+  return props.variant === 'largeTitle' || props.variant === 'title' || props.variant === 'title2' ? <TitleText {...props} /> : <PlainText {...props} />;
+}
+
+/** Les titres portent la police ronde du logo, comme `BrandTitle`. */
+function TitleText({ style, weight, ...props }: TextProps) {
+  const loaded = useBrandFont();
+  return <PlainText {...props} weight={loaded ? 'regular' : weight} style={[loaded ? BRAND : null, style]} />;
+}
+
+const BRAND = { fontFamily: brand.fontFamily, letterSpacing: 0 } as const;
+
+function PlainText({ variant = 'body', tone = 'default', weight, align, strike, style, children, ...rest }: TextProps) {
   const theme = useTheme();
   return (
     <RNText

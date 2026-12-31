@@ -1,12 +1,12 @@
 import { router, type Href } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useContext, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useCurrentUser, useTripIdParam } from '@/data/hooks';
 import { RecoverySheet } from '@/features/account/RecoverySheet';
 import { useProfileAlerts } from '@/features/account/useProfileAlerts';
 import { t } from '@/i18n';
-import { AlertDot, Avatar, Icon, IconButton, PressableScale, Sheet, useTheme } from '@/ui';
+import { AlertDot, Avatar, Icon, IconButton, OnBand, PressableScale, Sheet, useTheme } from '@/ui';
 
 import { AccountMenu } from './AccountMenu';
 
@@ -27,7 +27,7 @@ export interface CurrentUserChipProps {
  * « Mon compte » (infos, code de secours, goûts, papiers, réglages).
  * Une pastille rouge signale un code de secours à noter ou un e-mail à ajouter.
  */
-export function CurrentUserChip({ size = 36, ringColor, hideNearby = false, onPhoto = false, testID = 'current-user-chip' }: CurrentUserChipProps) {
+export function CurrentUserChip({ size = 36, ringColor: ring, hideNearby = false, onPhoto = false, testID = 'current-user-chip' }: CurrentUserChipProps) {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [recoveryOpen, setRecoveryOpen] = useState(false);
@@ -38,19 +38,22 @@ export function CurrentUserChip({ size = 36, ringColor, hideNearby = false, onPh
   // Page demandée dans le menu : ouverte une fois la feuille fermée.
   const pending = useRef<Href | null>(null);
   const { colors } = theme;
+  // Sur le bandeau en couleur d'une page : des ronds blancs.
+  const onBand = useContext(OnBand);
+  const ringColor = ring ?? (onBand ? '#FFFFFF' : undefined);
 
   if (!current) return null;
 
   return (
-    <View style={[styles.row, onPhoto ? { gap: theme.spacing.xs } : null]}>
+    <View style={[styles.row, onPhoto || onBand ? { gap: theme.spacing.xs } : null]}>
       {/* Dans un voyage : le globe ouvre la Terre en 3D (« Où partir ? »). */}
-      {tripId && !hideNearby && onPhoto ? (
+      {tripId && !hideNearby && (onPhoto || onBand) ? (
         <IconButton
           icon="earth"
           onPress={() => router.push('/globe')}
           accessibilityLabel={t('trip.nearby.open')}
-          tone="inverse"
-          filled
+          tone={onBand ? 'primary' : 'inverse'}
+          filled={!onBand}
           testID="nearby-globe"
         />
       ) : tripId && !hideNearby ? (

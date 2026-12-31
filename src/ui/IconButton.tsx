@@ -1,11 +1,13 @@
+import { useContext } from 'react';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import type { HapticKind } from '@/services/haptics';
 
 import { a11yState } from './a11y';
+import { OnBand } from './bandContext';
 import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
-import type { Theme } from './theme';
+import { elevation, type Theme } from './theme';
 import { useTheme } from './ThemeProvider';
 import { textToneColor, type TextTone } from './tones';
 
@@ -70,7 +72,9 @@ export function IconButton({
   testID,
 }: IconButtonProps) {
   const theme = useTheme();
-  const spec = SIZES[size];
+  // Sur un bandeau en couleur : un rond blanc de 44 pt, comme le bouton retour.
+  const band = useContext(OnBand) && !filled;
+  const spec = band ? { box: 44, icon: 22 } : SIZES[size];
   const slop = Math.max(0, (44 - spec.box) / 2);
 
   return (
@@ -88,9 +92,10 @@ export function IconButton({
         styles.base,
         { width: spec.box, height: spec.box, borderRadius: spec.box / 2 },
         filled ? { backgroundColor: fillColor(theme, tone) } : null,
+        band ? [elevation(theme, 'sm'), { backgroundColor: theme.colors.surface }] : null,
         style,
       ]}>
-      <Icon name={icon} size={spec.icon} color={textToneColor(theme, tone)} />
+      <Icon name={icon} size={spec.icon} color={textToneColor(theme, band && tone === 'secondary' ? 'default' : tone)} />
     </PressableScale>
   );
 }

@@ -9,7 +9,7 @@ export function NotFoundScreen() {
   return (
     <Screen edges={['top', 'bottom']} testID="not-found">
       <View style={styles.center}>
-        <EmptyState icon="compass-outline" title={t('trip.notFound.title')} message={t('trip.notFound.message')} actionLabel={t('trip.notFound.back')} onAction={() => router.replace('/')} />
+        <EmptyState sticker="worldGlobe" title={t('trip.notFound.title')} message={t('trip.notFound.message')} actionLabel={t('trip.notFound.back')} onAction={() => router.replace('/')} />
       </View>
     </Screen>
   );

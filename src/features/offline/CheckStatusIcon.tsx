@@ -54,7 +54,7 @@ export function CheckStatusIcon({ busy, complete, size = 56 }: CheckStatusIconPr
     transform: [{ rotate: `${rotation.get()}deg` }, { scale: scale.get() }],
   }));
 
-  const background = busy ? colors.primarySoft : complete ? colors.successSoft : colors.warningSoft;
+  const background = busy ? colors.primary : complete ? colors.success : colors.warning;
   return (
     <Animated.View
       // Décoratif : le texte voisin dit déjà l'état.
@@ -66,9 +66,9 @@ export function CheckStatusIcon({ busy, complete, size = 56 }: CheckStatusIconPr
         animated,
       ]}>
       <Icon
-        name={busy ? 'sync-outline' : complete ? 'cloud-done-outline' : 'alert-circle-outline'}
+        name={busy ? 'sync' : complete ? 'cloud-done' : 'alert-circle'}
         size={Math.round(size * 0.5)}
-        tone={busy ? 'primary' : complete ? 'success' : 'warning'}
+        color={colors.onPrimary}
       />
     </Animated.View>
   );

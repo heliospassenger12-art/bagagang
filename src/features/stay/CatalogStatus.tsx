@@ -2,7 +2,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { formatDayShort } from '@/domain/dates';
 import { t, tn } from '@/i18n';
-import { Button, Card, Icon, IconButton, InfoButton, ProgressBar, Text, useTheme } from '@/ui';
+import { Button, Card, Icon, IconButton, IconTile, InfoButton, ProgressBar, Text, useTheme } from '@/ui';
 
 import { lastOverpassIssue } from '@/services/discoverOsm';
 
@@ -104,9 +104,7 @@ export function CatalogStatus({ stay, when, compact = false, style }: CatalogSta
     <Card style={style} testID="stay-catalog-pending">
       <View style={{ gap: spacing.sm }}>
         <View style={[styles.row, { gap: spacing.md }]}>
-          <View style={[styles.icon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-            <Icon name="cloud-download-outline" size={22} tone="primary" />
-          </View>
+          <IconTile icon="cloud-download" size={44} />
           <View style={[styles.flex, { gap: 2 }]}>
             <Text variant="headline">{t('stay.catalog.title')}</Text>
             <Text variant="footnote" tone="secondary" testID="stay-catalog-line">

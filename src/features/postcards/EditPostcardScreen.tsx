@@ -71,7 +71,7 @@ function ReadOnlyPostcard({ ctx, postcard, onBack }: { ctx: TripContext; postcar
   return (
     <Screen
       padded={false}
-      header={<ScreenHeader title={postcard.title} subtitle={t('postcards.editor.readOnlyTitle')} back={onBack} right={<CurrentUserChip />} />}
+      header={<ScreenHeader look="cards" sticker="writer" title={postcard.title} subtitle={t('postcards.editor.readOnlyTitle')} back={onBack} right={<CurrentUserChip />} />}
       testID="postcard-readonly">
       <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.md }}>
         <View style={styles.badge}>

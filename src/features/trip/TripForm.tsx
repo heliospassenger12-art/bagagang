@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import { ALL_COUNTRIES } from '@/data/destinations';
@@ -15,7 +15,7 @@ import { haptics } from '@/services/haptics';
 import { settledDestination } from '@/services/towns';
 import {
   Button,
-  Chip,
+  ChoiceTiles,
   COVER_BY_TRIP_TYPE,
   KEYBOARD_DISMISS,
   MoreOptions,
@@ -203,18 +203,7 @@ export function TripForm({
         <Text variant="subhead" weight="medium" tone="secondary">
           {t('trip.form.type')}
         </Text>
-        <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
-          {TRIP_TYPES.map((type) => (
-            <Chip
-              key={type}
-              label={t(`trip.form.types.${type}`)}
-              icon={TYPE_ICONS[type]}
-              selected={values.type === type}
-              onPress={() => setType(type)}
-              testID={`trip-type-${type}`}
-            />
-          ))}
-        </View>
+        <ChoiceTiles options={TRIP_TYPES.map((type) => ({ value: type, label: t(`trip.form.types.${type}`), icon: TYPE_ICONS[type], testID: `trip-type-${type}` }))} value={values.type} onChange={setType} />
       </View>
 
       <CoverPicker value={values.coverKey} onChange={setCover} art={(key) => coverChoice(key, values)} />
@@ -349,7 +338,3 @@ export function TripForm({
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  chips: { flexDirection: 'row', flexWrap: 'wrap' },
-});

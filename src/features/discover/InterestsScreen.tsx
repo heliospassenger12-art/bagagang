@@ -127,6 +127,8 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
       scroll
       header={
         <ScreenHeader
+          look="wishes"
+          sticker="cones"
           title={welcome ? t('discover.interests.welcomeTitle') : toIdeas ? t('discover.interests.stepTitle') : t('discover.interests.title')}
           back={!welcome}
           right={

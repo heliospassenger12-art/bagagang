@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import type { GroupAgreement } from '@/domain/interests';
 import type { ID, TripInterests, User } from '@/domain/types';
 import { t, tn } from '@/i18n';
-import { AvatarStack, Button, Card, Chip, Icon, Text, useTheme, VisibilityBadge } from '@/ui';
+import { AvatarStack, Button, Card, Chip, IconTile, Text, useTheme, VisibilityBadge } from '@/ui';
 
 import { groupPath, interestsPath, THEME_ICONS, themeLabel } from './discoverDisplay';
 
@@ -19,16 +19,14 @@ export interface GroupSummaryCardProps {
 
 /** En tête des envies du groupe : l'accord du groupe en un coup d'œil, et l'accès à ses propres goûts. */
 export function GroupSummaryCard({ tripId, agreement, myRow, usersById, gangSize }: GroupSummaryCardProps) {
-  const { colors, radius, spacing } = useTheme();
+  const { colors, spacing } = useTheme();
   const contributors = agreement.contributors.map((id) => usersById[id]).filter((user): user is User => !!user);
   const myThemes = myRow?.themes.length ?? 0;
 
   return (
     <Card testID="discover-group-card">
       <View style={[styles.row, { gap: spacing.md }]}>
-        <View style={[styles.icon, { backgroundColor: colors.accentSoft, borderRadius: radius.md }]}>
-          <Icon name="heart-outline" size={22} tone="accent" />
-        </View>
+        <IconTile icon="heart" size={44} />
         <View style={[styles.flex, { gap: 2 }]}>
           <Text variant="headline">{t('discover.screen.groupCardTitle')}</Text>
           <Text variant="footnote" tone="secondary">

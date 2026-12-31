@@ -2,11 +2,11 @@
  * Ce qui a été importé (« Déjà réservé ? Importer »), en attendant d'être ajouté au voyage : une
  * réservation par document choisi, les documents d'une même réservation étant réunis. Tout reste modifiable.
  */
-import { BOOKING_PLACES, DESTINATION_COUNTRIES } from '@/data/destinations';
+import { bookingCity, bookingStayCity } from '@/data/bookingTowns';
+import { ALL_COUNTRIES, BOOKING_PLACES, writtenPlace } from '@/data/destinations';
 import {
   arrivalCityIn,
   citiesIn,
-  destinationIn,
   emptyBooking,
   emptyOuting,
   isEmptyBooking,
@@ -306,7 +306,7 @@ export function destinationOf(items: readonly PendingItem[]): { name: string; ma
 
   const stays: { city: Destination; nights: number | null }[] = [];
   for (const item of of(['lodging'])) {
-    const city = destinationIn(item.booking.address, item.text, BOOKING_PLACES);
+    const city = bookingStayCity(item.booking.address, item.text);
     const days = itemDays(item);
     const nights = days && days.end > days.start ? diffDays(days.start, days.end) : null;
     const last = stays.at(-1);
@@ -315,23 +315,26 @@ export function destinationOf(items: readonly PendingItem[]): { name: string; ma
     else stays.push({ city, nights });
   }
   if (stays.length > 1 && stays.length <= MAX_ROUTE_STOPS) {
-    return { name: formatRoute(stays.map(({ city, nights }) => ({ name: city.name, nights }))), main: stays[0].city };
+    return { name: formatRoute(stays.map(({ city, nights }) => ({ name: writtenPlace(city), nights }))), main: stays[0].city };
   }
-  if (stays.length) return { name: stays[0].city.name, main: stays[0].city };
+  if (stays.length) return { name: writtenPlace(stays[0].city), main: stays[0].city };
 
   for (const item of of(['activity', 'excursion', 'other'])) {
-    const city = destinationIn(item.booking.address, item.text, BOOKING_PLACES);
-    if (city) return { name: city.name, main: city };
+    const city = bookingStayCity(item.booking.address, item.text);
+    if (city) return { name: writtenPlace(city), main: city };
   }
   const journeys = of(['flight', 'train', 'bus', 'boat', 'car']);
   for (const item of journeys) {
-    const city = stationCity(item.booking.outbound?.to ?? '', BOOKING_PLACES) ?? arrivalCityIn(item.text, BOOKING_PLACES);
-    if (city) return { name: city.name, main: city };
+    const { kind, outbound } = item.booking;
+    const read = stationCity(outbound?.to ?? '', BOOKING_PLACES);
+    const city = bookingCity(read ?? arrivalCityIn(item.text, BOOKING_PLACES), read ? (outbound?.to ?? '') : item.text, { kind, from: outbound?.from ?? '' });
+    if (city) return { name: writtenPlace(city), main: city };
   }
   // Voiture louée sur place : la seule ville citée.
   for (const item of journeys.filter((entry) => entry.booking.kind === 'car')) {
     const cities = citiesIn(item.text, BOOKING_PLACES);
-    if (cities.length === 1) return { name: cities[0].name, main: cities[0] };
+    const city = cities.length === 1 ? bookingCity(cities[0], item.text) : null;
+    if (city) return { name: writtenPlace(city), main: city };
   }
   return null;
 }
@@ -341,7 +344,7 @@ export function formPatchFrom(pending: PendingImport, values: TripFormValues): P
   const patch: Partial<TripFormValues> = {};
   const found = destinationOf(pending.items);
   if (found && !values.destination.trim()) {
-    const { timezone, currency } = destinationDefaults(found.main, DESTINATION_COUNTRIES);
+    const { timezone, currency } = destinationDefaults(found.main, ALL_COUNTRIES);
     patch.destination = found.name;
     if (timezone) patch.timezone = timezone;
     if (currency) patch.baseCurrency = currency;

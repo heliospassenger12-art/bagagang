@@ -1,6 +1,6 @@
 import {
   AVATAR_OPTIONS, AVATAR_PAGES, AVATAR_PARTS, AVATAR_SECTIONS, avatarSvg, avatarUri, choicesOf, cropTo, DEMO_AVATARS, drawAvatar, drawPortrait, groundShadow, hasEffect, isWorn, pageView, PLAIN_LOOK, randomLook, readAvatar, rowsOf,
-  shownChoices, STARTERS, tileLook, tileShape, tileView, tintOf, uncovered, wear, writeAvatar, type AvatarLook, type AvatarPage,
+  shownChoices, STARTERS, tileLook, tileShape, tileView, tintOf, uncovered, wear, wornExtras, writeAvatar, type AvatarLook, type AvatarPage,
 } from '.';
 
 const PAGES = Object.keys(AVATAR_PAGES) as AvatarPage[];
@@ -208,5 +208,19 @@ describe('écrit en SVG', () => {
       const same = JSON.stringify(drawAvatar(look)) === JSON.stringify(drawAvatar(look, true));
       expect([eyes, same]).toEqual([eyes, eyes === 'smiling' || eyes === 'calm']);
     }
+  });
+});
+
+describe('le casque audio (retour du propriétaire, 31/12)', () => {
+  test('ni un modèle, ni le hasard n’en met jamais', () => {
+    const looks = [...STARTERS, ...Array.from({ length: 400 }, (_, seed) => randomLook(dice(seed + 1)))];
+    expect(looks.filter((look) => look.hat === 'headphones' || look.neck === 'headphones')).toEqual([]);
+  });
+
+  test('tout ce qui est porté en plus peut s’enlever, et rien d’autre', () => {
+    expect(wornExtras(PLAIN_LOOK)).toEqual([]);
+    const look: AvatarLook = { ...PLAIN_LOOK, neck: 'headphones', glasses: 'round', bag: 'backpack' };
+    expect([...wornExtras(look)].sort()).toEqual(['bag', 'glasses', 'neck']);
+    expect(wornExtras(wear(look, 'neck', 'none'))).not.toContain('neck');
   });
 });

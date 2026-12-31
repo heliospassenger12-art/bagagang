@@ -389,7 +389,7 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
       />
     ) : (
       <EmptyState
-        icon="heart-outline"
+        sticker="snapshots"
         title={t('albums.detail.emptyFavoritesTitle')}
         message={t('albums.detail.emptyFavoritesMessage')}
         actionLabel={t('albums.detail.showAll')}

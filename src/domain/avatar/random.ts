@@ -15,7 +15,7 @@ const DARK_SKIN: ReadonlySet<AvatarLook['skin']> = new Set(['s7', 's8', 's9', 's
 
 /**
  * `next` : un nombre entre 0 et 1 (`Math.random` dans l'app, une suite fixe dans les tests).
- * Ne tire jamais au sort ce qui est trop personnel : fauteuil roulant, appareil auditif, foulard, turban.
+ * Jamais de casque audio : on ne comprend pas d'où il sort (retour du propriétaire). Ne tire jamais au sort ce qui est trop personnel : fauteuil roulant, appareil auditif, foulard, turban.
  */
 export function randomLook(next: () => number, keep: AvatarLook = PLAIN_LOOK): AvatarLook {
   const one = <T,>(list: readonly T[]): T => list[Math.min(list.length - 1, Math.floor(next() * list.length))] as T;
@@ -26,7 +26,7 @@ export function randomLook(next: () => number, keep: AvatarLook = PLAIN_LOOK): A
   const hairColor = next() < 0.12 ? one(FUN_HAIR) : one<AvatarLook['hairColor']>(DARK_SKIN.has(skin) ? DARK_HAIR : LIGHT_HAIR);
   const top = one(O.top);
   const pattern = maybe(0.45, O.pattern.slice(1), 'plain');
-  const hat = maybe(0.3, O.hat.filter((kind) => kind !== 'none' && kind !== 'scarf' && kind !== 'turban' && kind !== 'helmet' && kind !== 'goggles'), 'none');
+  const hat = maybe(0.3, O.hat.filter((kind) => kind !== 'none' && kind !== 'scarf' && kind !== 'turban' && kind !== 'helmet' && kind !== 'goggles' && kind !== 'headphones'), 'none');
   return {
     ...PLAIN_LOOK,
     skin,
@@ -66,7 +66,7 @@ export function randomLook(next: () => number, keep: AvatarLook = PLAIN_LOOK): A
     shoes: one(O.shoes.filter((kind) => kind !== 'bare')),
     shoesColor,
     socks: maybe(0.3, O.socks.slice(1), 'none'),
-    neck: maybe(0.35, O.neck.slice(1), 'none'),
+    neck: maybe(0.35, O.neck.filter((kind) => kind !== 'none' && kind !== 'headphones'), 'none'),
     neckColor: accent,
     bag: maybe(0.3, O.bag.slice(1), 'none'),
     bagColor: accent,

@@ -112,7 +112,7 @@ export function ShareComposer({ trip, me, usersById, selection, sources, onRemov
   return (
     <Screen
       padded={false}
-      header={<ScreenHeader title={t('share.title')} subtitle={t('share.subtitle')} back right={<CurrentUserChip />} />}
+      header={<ScreenHeader look="photos" sticker="selfie" title={t('share.title')} subtitle={t('share.subtitle')} back right={<CurrentUserChip />} />}
       footer={
         <ShareFooter
           ready={ready}

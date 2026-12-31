@@ -83,10 +83,16 @@ paths:
   (`recapImage.web.ts`, à garder pareil que `RecapMap`), car Safari n'ouvre le partage que juste après le toucher.
 
 - **« Où dormez-vous ? »** (`StayHomeCard`, « Sur place ») : tout le monde ne réserve pas (amis, famille). Sans
-  logement visible (adresse écrite ou point), la carte ouvre l'écran « Où dormez-vous ? » (`/planning/new?stay=1`, `StayForm`, refait le 24/12) :
-  DEUX choix (« Chez moi, chez des proches » / « Location »), puis un menu de la sorte de logement (`KINDS` : elle ne donne que le
-  TITRE, aucune colonne en base). Chez soi ou des proches : l'ADRESSE, « Enregistrer », AUCUN rappel (le « check-in » ne vaut que pour une location). Ni heure ni rappel à l'écran (`isHomeStay` : logement sans rappel ni billet) : « Tout le séjour », ou ses JOURS s'il ne vaut que pour une partie du voyage (`coversTrip`), et on n'y est pas envoyé après « Enregistrer ». Location : « Ajouter ma réservation »
-  (capture, PDF, mail : le même import que les billets, `ImportBookingSheet`), ou l'adresse à la main. Voyage à UN endroit : AUCUNE
+  logement visible (adresse écrite ou point), la carte ouvre l'écran « Où dormez-vous ? » (`/planning/new?stay=1`, `StayForm`, refait le 24/12,
+  redessiné le 31/12) : bandeau Lagon avec, TOUJOURS visible, le bouton jaune « Déjà réservé ? Importer » (`ImportCall`, le même que dans la création ;
+  il ouvre `ImportBookingSheet`) ; DEUX grandes images (« Chez moi, chez des proches » / « Location », `StayTiles`), puis la sorte de logement en images
+  (`STAY_KINDS`, `domain/savedStays.ts` : elle ne donne que le TITRE, aucune colonne en base). Que des dessins du dépôt et `stayColors`. Chez soi ou des
+  proches : l'ADRESSE, AUCUN rappel (le « check-in » ne vaut que pour une location). Ni heure ni rappel à l'écran (`isHomeStay` : logement sans rappel
+  ni billet) : « Tout le séjour », ou ses JOURS s'il ne vaut que pour une partie du voyage (`coversTrip`), et on n'y est pas envoyé après
+  « Ajouter au voyage ». Location SEULEMENT : « Chercher une location » (`SearchSites rental` : les mêmes sites, rien du voyage n'y part) ; l'adresse
+  s'écrit aussi à la main. « Enregistrer ce logement » le garde pour d'autres voyages (`services/savedStays.ts`, `session.staysByUser` : sorte, nom,
+  adresse, JAMAIS de dates ; sur cet appareil seulement, voir `securite-synchro.md`) ; « Mes logements » apparaît alors sous le bandeau, un toucher
+  remplit tout, la croix le retire. Voyage à UN endroit : AUCUNE
   date demandée (tout le séjour), SAUF quand un autre toit est déjà réservé pour une partie des nuits ; road trip : arrivée et départ.
   Les dates sont alors remplies d'avance avec les premières nuits sans toit (`firstGap`). Étape privée. Le point GPS n'est RÉCLAMÉ nulle part pour un
   logement (ni ici, ni dans le fil) ; sur le téléphone, l'adresse est cherchée

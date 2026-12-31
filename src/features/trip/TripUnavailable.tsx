@@ -24,7 +24,7 @@ export function TripUnavailable({ edges = ['top', 'bottom'] }: TripUnavailablePr
     <Screen edges={edges} testID="trip-unavailable">
       <View style={styles.center}>
         <EmptyState
-          icon="compass-outline"
+          sticker="worldGlobe"
           title={t('trip.unavailable.title')}
           message={notMember ? t('trip.unavailable.messageNotMember', { name: me.name }) : t('trip.unavailable.message')}
           actionLabel={t('trip.unavailable.back')}

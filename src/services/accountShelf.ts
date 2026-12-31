@@ -10,6 +10,7 @@ import { session, type SessionState } from '@/data/session';
 import { flushStorage, isStored, lockedStorageKeys, readShelf, removeShelf, writeShelf } from '@/data/storage';
 import { syncState, type SyncState } from '@/data/syncState';
 import { joinTripBudgets } from '@/domain/budget';
+import { withSavedStay } from '@/domain/savedStays';
 import { replaceIdEverywhere } from '@/domain/sync';
 import type { ID } from '@/domain/types';
 
@@ -103,6 +104,12 @@ export function mergeShelf(shelf: Shelf, visitor: Shelf, userId: ID): Shelf {
     const added = mine[name];
     if (Array.isArray(kept) && Array.isArray(added)) merged[name] = [...new Set([...kept, ...added])];
     else if (isRecord(kept) && isRecord(added) && name !== 'webLock') merged[name] = { ...added, ...kept };
+  }
+  // `?.` : copie rangée par une version plus ancienne. Un visiteur peut avoir gardé des logements, comme des papiers.
+  const stays = visitor.session.staysByUser?.[userId] ?? [];
+  if (stays.length > 0) {
+    const both = [...stays].reverse().reduce(withSavedStay, shelf.session.staysByUser?.[userId] ?? []);
+    merged.staysByUser = { ...(merged.staysByUser as object), [userId]: both };
   }
   const papers = visitor.session.papersByUser[userId] ?? [];
   if (papers.length > 0) {

@@ -182,7 +182,7 @@ function BalancesContent({ ctx }: { ctx: ExpenseContext }) {
   return (
     <Screen
       padded={false}
-      header={<ScreenHeader title={t('expenses.balances.title')} back={leave} />}
+      header={<ScreenHeader look="money" sticker="crew" title={t('expenses.balances.title')} back={leave} />}
       testID="balances-screen">
       <FlatList
         data={settlements}

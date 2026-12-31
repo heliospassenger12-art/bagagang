@@ -19,6 +19,7 @@ import {
   Chip,
   Divider,
   Icon,
+  IconTile,
   ListRow,
   ProgressBar,
   Screen,
@@ -63,7 +64,7 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
   }, [places, sharedProfiles, center, radiusKm, reachKm, style]);
 
   return (
-    <Screen scroll header={<ScreenHeader title={t('discover.group.title')} back />} testID="group-interests-screen">
+    <Screen scroll header={<ScreenHeader look="gang" sticker="crew" title={t('discover.group.title')} back />} testID="group-interests-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
         <Text variant="callout" tone="secondary">
           {t('discover.group.intro')}
@@ -74,7 +75,7 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
         {myRow?.visibility === 'private' || !myRow ? (
           <Card style={{ backgroundColor: colors.privateSoft }} elevated={false} testID="group-you-private">
             <View style={[styles.row, { gap: spacing.md }]}>
-              <Icon name="lock-closed" tone="secondary" />
+              <IconTile icon="lock-closed" />
               <Text variant="footnote" style={styles.flex}>
                 {t('discover.group.youPrivate')}
               </Text>
@@ -127,7 +128,7 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
                 {agreement.themes.map((vote) => (
                   <View key={vote.theme} style={{ gap: spacing.xs }}>
                     <View style={[styles.row, { gap: spacing.sm }]}>
-                      <Icon name={THEME_ICONS[vote.theme]} size={18} tone="primary" />
+                      <IconTile icon={THEME_ICONS[vote.theme]} size={28} />
                       <Text variant="subhead" weight="semibold" style={styles.flex}>
                         {themeLabel(vote.theme)}
                       </Text>
@@ -186,7 +187,7 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
                   <ListRow
                     title={vote.wish.name}
                     subtitle={vote.userIds.map(nameOf).join(', ')}
-                    left={<Icon name="heart" tone="accent" />}
+                    left={<IconTile icon="heart" />}
                     right={<AvatarStack users={usersOf(vote.userIds)} size={24} ringColor={colors.surface} />}
                     onPress={() => router.push(placePath(tripId, vote.wish.placeId))}
                     chevron

@@ -207,6 +207,8 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
       scroll
       header={
         <ScreenHeader
+          look="wishes"
+          sticker="cones"
           title={t('wishes.title')}
           back
           right={<InfoButton title={t('wishes.title')} lines={[t('wishes.info')]} testID="wishes-info" />}

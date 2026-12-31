@@ -40,7 +40,7 @@ export function IdeaList({ ideas, onOpen, inCountry = false, ranked = false }: I
         />
       )}
       ItemSeparatorComponent={() => <View style={{ height: spacing.sm }} />}
-      ListEmptyComponent={<EmptyState icon="compass-outline" title={t('ideas.empty')} />}
+      ListEmptyComponent={<EmptyState sticker="beacon" title={t('ideas.empty')} />}
       initialNumToRender={10}
       windowSize={7}
       showsVerticalScrollIndicator={false}

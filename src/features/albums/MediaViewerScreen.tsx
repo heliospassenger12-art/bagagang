@@ -175,10 +175,10 @@ function ViewerContent({ ctx, mediaId, sort, favoritesOnly }: ViewerContentProps
     // On avait des médias : l'écran est en train de se refermer, on reste sur le fond noir.
     if (hadMedia) return <View style={[styles.root, { backgroundColor: VIEWER_BACKGROUND }]} testID="media-viewer-closing" />;
     return (
-      <Screen header={<ScreenHeader title={t('albums.title')} back={close} />} testID="media-unavailable">
+      <Screen header={<ScreenHeader look="photos" title={t('albums.title')} back={close} />} testID="media-unavailable">
         <View style={styles.center}>
           <EmptyState
-            icon="eye-off-outline"
+            sticker="instant"
             title={t('albums.viewer.unavailableTitle')}
             message={t('albums.viewer.unavailableMessage')}
             actionLabel={t('albums.viewer.back')}

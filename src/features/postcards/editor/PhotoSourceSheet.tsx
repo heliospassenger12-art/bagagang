@@ -276,7 +276,7 @@ export function PhotoSourceSheet({ visible, onClose, ctx, onPhoto }: PhotoSource
             testID="postcard-photo-back"
           />
           {choices.length === 0 ? (
-            <EmptyState icon="images-outline" title={t('postcards.editor.photos.albumsEmpty')} testID="postcard-photo-albums-empty" />
+            <EmptyState sticker="snapshots" title={t('postcards.editor.photos.albumsEmpty')} testID="postcard-photo-albums-empty" />
           ) : (
             <>
               <Text variant="footnote" tone="secondary">

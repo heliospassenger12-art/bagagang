@@ -142,11 +142,11 @@ export function JoinTripScreen() {
     else withName(() => void join(guestId));
   };
 
-  const header = <ScreenHeader title={t('account.join.title')} back />;
+  const header = <ScreenHeader look="gang" sticker="crew" large title={t('account.join.title')} back />;
   if (!isAccountAvailable()) {
     return (
       <Screen header={header} testID="join">
-        <EmptyState icon="cloud-outline" title={t('account.soonTitle')} message={t('account.soonMessage')} />
+        <EmptyState sticker="crew" title={t('account.soonTitle')} message={t('account.soonMessage')} />
       </Screen>
     );
   }

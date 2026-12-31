@@ -15,12 +15,36 @@ import { ZoneListScreen } from './ZoneListScreen';
 jest.mock('@react-native-async-storage/async-storage', () => jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 const mockPush = jest.fn();
 let mockParams: Record<string, string> = {};
-jest.mock('expo-router', () => ({ router: { push: (path: string) => mockPush(path) }, useLocalSearchParams: () => mockParams }));
+jest.mock('expo-router', () => ({ router: { push: (path: string) => mockPush(path) }, useLocalSearchParams: () => mockParams, useIsFocused: () => true }));
+jest.mock('expo-status-bar', () => ({ StatusBar: () => null }));
+jest.mock('react-native-gesture-handler', () => ({ GestureDetector: ({ children }: { children: ReactNode }) => children, usePanGesture: () => ({}) }));
+jest.mock('react-native-reanimated', () => {
+  const chain: unknown = new Proxy(() => chain, { get: () => chain });
+  const same = (value: unknown) => value;
+  return {
+    __esModule: true,
+    default: { View: 'View' },
+    Easing: chain,
+    FadeIn: chain,
+    FadeOut: chain,
+    ZoomIn: chain,
+    cancelAnimation: () => undefined,
+    useAnimatedStyle: () => ({}),
+    useReducedMotion: () => false,
+    useSharedValue: (first: unknown) => ({ get: () => first, set: () => undefined }),
+    withRepeat: same,
+    withSequence: same,
+    withSpring: same,
+    withTiming: same,
+  };
+});
+jest.mock('@/services/haptics', () => ({ haptics: { medium: jest.fn(), success: jest.fn(), selection: jest.fn() } }));
+jest.mock('@/features/inspiration/PosterFan', () => ({ PosterFan: () => null }));
 jest.mock('expo-linear-gradient', () => ({ LinearGradient: 'View' }));
 jest.mock('@/features/discover/PlaceShelf', () => ({ PlaceShelf: 'PlaceShelf' }));
 jest.mock('@/features/discover/usePlacePhoto', () => ({ usePlacePhoto: () => null }));
 jest.mock('@/features/discover/useShelves', () => ({ withStayPlaces: (own: unknown[], more: unknown[]) => [...own, ...more] }));
-jest.mock('@/features/inspiration/envieLook', () => ({ lookOf: () => ({ poster: 1 }) }));
+jest.mock('@/features/inspiration/envieLook', () => ({ lookOf: () => ({ poster: 1, mini: 1, sky: 'white', deep: 'navy', pop: 'gold', ink: 'black' }) }));
 jest.mock('@/services/places', () => ({ openMapLink: jest.fn() }));
 const mockOpen = jest.fn(async (_url: string) => true);
 jest.mock('@/services/officialLinks', () => ({ openOfficialLink: (url: string) => mockOpen(url) }));
@@ -41,10 +65,17 @@ jest.mock('@/ui', () => {
   const Box = (props: { children?: ReactNode }) => h(View, props);
   const None = () => null;
   return {
-    ...Object.fromEntries(['Button', 'Card', 'Chip', 'EmptyState', 'PressableScale', 'Text', 'TextField', 'ListRow', 'IconButton'].map((name) => [name, Box])),
+    ...Object.fromEntries(['Button', 'Card', 'Chip', 'EmptyState', 'PressableScale', 'Text', 'TextField', 'ListRow', 'IconButton', 'FramedTile', 'StickerTile', 'StickerTiles', 'BrandTitle', 'GlassButton', 'RoundIcon'].map((name) => [name, Box])),
     Icon: None,
+    OnBand: { Provider: Box },
+    useBarColor: () => undefined,
+    useSafeInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+    a11yState: () => ({}),
     InfoButton: None,
     RemoteImage: None,
+    roundColor: () => ({ fill: 'teal', ink: 'white' }),
+    solid: (icon: string) => icon,
+    iconColors: () => ({ fill: 'teal', ink: 'white' }),
     ScreenHeader: Box,
     Screen: ({ header, children, testID }: { header?: ReactNode; children?: ReactNode; testID?: string }) => h(Fragment, null, h(View, { testID }), header, children),
     Sheet: ({ visible, children, ...props }: { visible: boolean; children?: ReactNode }) => h(View, { ...props, visible }, visible ? children : null),
@@ -78,19 +109,34 @@ const find = (testID: string) => root.container.queryAll((node) => node.props.te
 const press = (testID: string) => act(async () => find(testID).props.onPress());
 
 describe('« Je cherche des idées »', () => {
-  it('montre le monde : lieux, insolites, tops, pays et envies, chacun mène plus loin', async () => {
+  it('montre cinq grandes tuiles, chacune mène plus loin', async () => {
     await show(createElement(IdeasScreen));
-    for (const rail of ['ideas-sights', 'ideas-odd', 'ideas-tops', 'ideas-countries', 'ideas-themes']) expect(find(rail)).toBeTruthy();
-    await press('ideas-sights-all');
-    await press('ideas-tops-all');
-    await press('ideas-land-IN');
-    await press('ideas-themes-all');
-    expect(mockPush.mock.calls.flat()).toEqual(['/ideas/list?what=sights', '/tops', '/ideas/IN', '/inspiration']);
+    for (const tile of ['ideas-themes', 'ideas-countries', 'ideas-sights', 'ideas-odd', 'ideas-tops']) await press(tile);
+    expect(mockPush.mock.calls.flat()).toEqual(['/inspiration', '/ideas/countries', '/ideas/list?what=sights', '/ideas/list?what=odd', '/tops']);
+  });
+
+  it('lance l’avion : il se pose sur une destination, où l’on crée son voyage', async () => {
+    jest.useFakeTimers();
+    await show(createElement(IdeasScreen));
+    await press('ideas-reach-world');
+    expect(find('ideas-landing')).toBeUndefined();
+    await press('ideas-launch');
+    // Pendant le vol, on ne relance pas.
+    expect(find('ideas-launch')).toBeUndefined();
+    await act(async () => jest.runAllTimers());
+    expect(find('ideas-landing').props.accessibilityLabel).toMatch(/^(Lieu \d|Drôle de tour), Agra · Inde/);
+    await press('ideas-go');
+    expect(mockPush).toHaveBeenCalledWith(`/trip/new?destination=${encodeURIComponent('Agra, Inde')}`);
+    // Toucher la carte ouvre la fiche du lieu.
+    await press('ideas-landing');
+    expect(find('idea-place').props.visible).toBe(true);
+    jest.useRealTimers();
   });
 
   it('ouvre un lieu, son article, puis un voyage dans la ville la plus proche', async () => {
-    await show(createElement(IdeasScreen));
-    await press('ideas-odd-0');
+    mockParams = { what: 'odd' };
+    await show(createElement(ZoneListScreen));
+    await press('idea-0');
     expect(find('idea-place').props.visible).toBe(true);
     await press('idea-article');
     expect(mockOpen).toHaveBeenCalledWith('https://www.wikidata.org/wiki/Special:GoToLinkedPage?site=frwiki,enwiki&itemid=Q9');
@@ -110,14 +156,15 @@ describe('« Je cherche des idées »', () => {
     expect(mockPush.mock.calls.flat()).toEqual(['/ideas/JP', '/ideas/city?name=Japy&country=FR&region=Doubs&lat=47.5&lon=7']);
   });
 
-  it('sans réseau : le dit et propose de réessayer, mais garde les tops et les envies', async () => {
+  it('sans réseau : la liste le dit et propose de réessayer ; l’avion vole quand même', async () => {
     const retry = jest.fn();
     mockZone = { data: null, failed: true, retry };
-    await show(createElement(IdeasScreen));
+    await show(createElement(ZoneListScreen));
     await act(async () => find('ideas-offline').props.onAction());
     expect(retry).toHaveBeenCalledTimes(1);
-    expect(find('ideas-tops')).toBeTruthy();
-    expect(find('ideas-themes')).toBeTruthy();
+    mockCountry = { data: null, failed: true };
+    await show(createElement(IdeasScreen, { key: 'avion' }));
+    expect(find('ideas-launch').props.disabled).toBe(false);
   });
 
   it('un pays : ses villes, ses lieux, ses tops et les conseils officiels', async () => {

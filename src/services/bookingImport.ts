@@ -5,7 +5,8 @@
  * documents et ses prix restent à elle. Rien n'est envoyé hors du téléphone.
  */
 import { db } from '@/data/db';
-import { BOOKING_PLACES, DESTINATION_COUNTRIES } from '@/data/destinations';
+import { bookingCity } from '@/data/bookingTowns';
+import { ALL_COUNTRIES, BOOKING_PLACES } from '@/data/destinations';
 import { bookingInstants, isJourneyKind, stationCity, ticketTypeOfBooking, type BookingKind, type BookingOuting } from '@/domain/bookingImport';
 import type { BookingLeg } from '@/domain/bookingLegs';
 import { addDays, zonedDayOf } from '@/domain/dates';
@@ -95,8 +96,8 @@ function categoryOf(kind: BookingKind): ExpenseCategory {
  * cela, un vol Paris → Lisbonne partirait à l'heure de Lisbonne, et son rappel sonnerait une heure trop tard.
  */
 function zoneOfPlace(place: string | undefined, fallback: TimeZone): TimeZone {
-  const city = place ? stationCity(place, BOOKING_PLACES) : null;
-  return (city && destinationDefaults(city, DESTINATION_COUNTRIES).timezone) ?? fallback;
+  const city = place ? bookingCity(stationCity(place, BOOKING_PLACES), place) : null;
+  return (city && destinationDefaults(city, ALL_COUNTRIES).timezone) ?? fallback;
 }
 
 function excursionNotes({ outing, notes }: NonNullable<BookingImportInput['event']>): string {

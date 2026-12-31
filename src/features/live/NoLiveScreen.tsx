@@ -7,9 +7,9 @@ import { EmptyState, Screen, ScreenHeader } from '@/ui';
 export function NoLiveScreen({ onPick }: { onPick: (networkId: string) => void }) {
   const [first] = LIVE_NETWORKS;
   return (
-    <Screen header={<ScreenHeader title={t('linePlan.title')} back />} testID="live-none">
+    <Screen header={<ScreenHeader look="transport" sticker="scooter" title={t('linePlan.title')} back />} testID="live-none">
       <EmptyState
-        icon="git-branch-outline"
+        sticker="scooter"
         title={t('live.notHere')}
         message={t('live.notHereHint', { count: LIVE_NETWORKS.length + PLAN_NETWORKS.length })}
         actionLabel={t('live.seeCity', { city: first.city })}

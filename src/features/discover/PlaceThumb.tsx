@@ -4,7 +4,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import { thumbUrl } from '@/domain/placePhotos';
 import type { Place } from '@/domain/places';
 import { t } from '@/i18n';
-import { Icon, RemoteImage, Text, useTheme } from '@/ui';
+import { Icon, iconColors, RemoteImage, solid, Text, useTheme } from '@/ui';
 
 import { placeIcon, kindLabel } from './discoverDisplay';
 import { kindDrawing } from './kindArt';
@@ -18,15 +18,17 @@ import { usePlacePhoto } from './usePlacePhoto';
 export function PlaceThumb({ place, size = 48 }: { place: Place; size?: number }) {
   const { colors, radius } = useTheme();
   const photo = usePlacePhoto(place);
+  const icon = placeIcon(place);
+  const { fill, ink } = iconColors(icon);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const showPhoto = photo !== null && failedUrl !== photo.url;
   const drawing = showPhoto ? null : kindDrawing(place);
   const illustration = showPhoto ? photo.illustration : drawing ? kindLabel(place.kind, place.topKind, place.name) : undefined;
   return (
     <View
-      style={[styles.box, { width: size, height: size, backgroundColor: colors.primarySoft, borderRadius: radius.md }]}
+      style={[styles.box, { width: size, height: size, backgroundColor: fill, borderRadius: radius.md }]}
       testID={showPhoto ? 'place-thumb-photo' : drawing ? 'place-thumb-drawing' : 'place-thumb-icon'}>
-      <Icon name={placeIcon(place)} size={Math.round(size / 2)} tone="primary" />
+      <Icon name={solid(icon)} size={Math.round(size / 2)} color={ink} />
       {showPhoto ? (
         <RemoteImage
           source={{ uri: size > 100 ? photo.url : thumbUrl(photo) }}

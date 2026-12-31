@@ -10,6 +10,7 @@ import type { CompanionCounts } from '@/domain/companions';
 import type { TravelPaper } from '@/domain/papers';
 import type { OwnWay } from '@/domain/ownWay';
 import { firstPrepMemory, prepKey, type PrepMemory, type PrepProgress, type PrepStep } from '@/domain/prepThread';
+import type { SavedStay } from '@/domain/savedStays';
 import type { EventTaste } from '@/domain/themeGroups';
 import type { ID } from '@/domain/types';
 
@@ -63,6 +64,11 @@ export interface SessionState {
    * `src/services/papers.ts` uniquement.
    */
   papersByUser: Record<ID, TravelPaper[]>;
+  /**
+   * Par personne : les logements où elle retourne (sorte, nom, adresse ; jamais de dates). Sur cet appareil seulement,
+   * jamais synchronisé. Écrit par `src/services/savedStays.ts`.
+   */
+  staysByUser: Record<ID, SavedStay[]>;
   /**
    * Par personne : les participants qu'elle a bloqués dans le chat (leurs messages sont masqués chez
    * elle). Gardé sur ce téléphone seulement ; écrit par `src/services/moderation.ts`.
@@ -133,6 +139,7 @@ const initialState: SessionState = {
   capcutSelectionByMontage: {},
   dismissedStepsByTrip: {},
   papersByUser: {},
+  staysByUser: {},
   blockedByUser: {},
   skippedPlacesByKey: {},
   newsSeenByKey: {},

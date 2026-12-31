@@ -17,6 +17,7 @@ import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { Badge, Button, Chip, EmptyState, IconButton, Screen, ScreenHeader, Text, useTheme } from '@/ui';
 import { familyColors } from '@/ui/familyColors';
+import type { PictureStickerId } from '@/domain/postcardPictures';
 
 import { ChipScroller } from './ChipScroller';
 import { DietSheet } from './DietSheet';
@@ -41,6 +42,12 @@ const PAGE = 15;
 const FARTHER_KM = RESORT_RINGS_KM[RESORT_RINGS_KM.length - 1];
 const HINTS = { baby: 'discover.screen.withBabyHint', child: 'discover.screen.withChildHint', pet: 'discover.screen.withPetHint' } as const;
 const labelOf = (place: Place) => kindLabel(place.kind, place.topKind, place.name);
+
+/** L'autocollant du bandeau de chaque famille. */
+const STICKERS: Readonly<Record<ExploreKey, PictureStickerId>> = {
+  see: 'worldGlobe', eat: 'pizza', nature: 'campfire', fun: 'hotAir', out: 'cones', relax: 'parasol', shop: 'trunk', events: 'clapper',
+  snow: 'chalet', gang: 'crew', all: 'beacon', baby: 'parasol', child: 'cones', pet: 'campfire',
+};
 
 /** Une grande image d'Explorer, ouverte : ses lieux, du plus au moins fait pour le gang. `?f=see&around=<lieu>`. */
 export function FamilyScreen() {
@@ -222,6 +229,8 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
       scroll
       header={
         <ScreenHeader
+          colors={familyColors[family]}
+          sticker={STICKERS[family]}
           title={title}
           subtitle={subtitle}
           back

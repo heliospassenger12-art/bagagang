@@ -179,13 +179,18 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 
 ## Conventions
 
+- **Même ligne directrice sur TOUTES les pages** (demande du propriétaire, 31/12/2026) : bandeau de couleur `ScreenHeader look=… sticker=…`
+  (`large` pour une page d'entrée), titres Fredoka (`Text` `title*`, `BrandTitle`, `SectionHeader`), icône en carré de couleur (`IconTile`,
+  couleurs dans `src/ui/iconColors.ts` : une même icône garde partout la même), page vide avec autocollant (`EmptyState sticker`),
+  choix de quelques sortes en grosses touches (`ChoiceTiles`), images encadrées deux par ligne (`FramedTile`, `SurpriseTile`).
+  Jamais un en-tête blanc, un rond bleu pâle ni une icône grise seule. Détail : `docs/BAGAGANG-DIRECTION-ARTISTIQUE.md` § 9.
 - TypeScript strict, pas de `any` (sauf frontière avec une lib, commentée). Alias `@/` = `src/`, `@/assets/` = `assets/`.
 - Composants en fonctions, un composant par fichier, nommage `PascalCase.tsx` ; hooks `useXxx`.
 - Styles : `StyleSheet.create` + couleurs/espacements du thème (`useTheme()`). **Aucune couleur en dur** dans les écrans. Clair ET sombre.
 - Identité visuelle : couleurs de marque (`src/ui/brand.ts` : lagon, corail, soleil, sable), police Fredoka (`BrandTitle`,
-  `Wordmark`), voyageurs illustrés, avion en papier (`PlaneTrail`). Réservée aux moments de marque : ouverture,
-  bienvenue, haut de l'accueil, les trois questions de la création (« Où allez-vous ? »…). Ailleurs, le thème.
-- Typographie : Fredoka pour la marque, la police du téléphone ailleurs. Choix définitif du propriétaire (27/12), trois autres comparées puis retirées.
+  `Wordmark`), voyageurs illustrés, avion en papier (`PlaneTrail`). Fredoka porte le logo et TOUS les titres ;
+  le mot à mot et l'avion restent réservés aux moments de marque (ouverture, bienvenue, accueil, trois questions de la création).
+- Typographie : Fredoka pour les titres, la police du téléphone pour le texte. Choix définitif du propriétaire (27/12), trois autres comparées puis retirées.
 - Titres de marque : `KineticTitle` (mot à mot) ; montants principaux des Dépenses : `CountUp` (compte jusqu'à la vraie valeur).
 - Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant. Écrire « de {name} », « que {name} » : `t()` fait l'élision
   (« d'Annecy », « du Mans », « qu'Inès »). Espaces ordinaires avant « ? ! : ; » » : `glued()` les rend insécables à l'affichage.

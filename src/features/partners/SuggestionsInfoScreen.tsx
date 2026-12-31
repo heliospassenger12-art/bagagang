@@ -6,10 +6,23 @@ import { partnerPhotographers } from '@/domain/partnerPhotos';
 import { isActiveProgram, isPartnershipActive } from '@/domain/partners';
 import { t } from '@/i18n';
 import { openOfficialLink } from '@/services/officialLinks';
-import { Card, Screen, ScreenHeader, Text, useTheme } from '@/ui';
+import { Card, type IconName, IconTile, Screen, ScreenHeader, Text, useTheme } from '@/ui';
 
 /** Clés des sections, dans l'ordre d'affichage. */
 const SECTIONS = ['ranking', 'stars', 'paid', 'partners', 'seasonal', 'brands', 'daily', 'photos', 'privacy', 'contact'] as const;
+
+const ICONS: Record<(typeof SECTIONS)[number], IconName> = {
+  ranking: 'podium',
+  stars: 'star',
+  paid: 'shield-checkmark',
+  partners: 'pricetag',
+  seasonal: 'calendar',
+  brands: 'storefront',
+  daily: 'cart',
+  photos: 'camera',
+  privacy: 'lock-closed',
+  contact: 'mail',
+};
 
 /**
  * Page « Comment sont choisies les suggestions ? » : critères de classement, rôle des partenaires,
@@ -28,15 +41,18 @@ export function SuggestionsInfoScreen() {
   // Photographes dont une licence court : leur nom, et le lien qu'ils ont choisi.
   const photographers = partnerPhotographers(PARTNER_PHOTOS, today);
   return (
-    <Screen scroll header={<ScreenHeader title={t('partners.rules.title')} back />} testID="suggestions-info">
+    <Screen scroll header={<ScreenHeader look="ideas" sticker="beacon" large title={t('partners.rules.title')} back />} testID="suggestions-info">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
         <Text variant="body">{t('partners.rules.intro')}</Text>
         {SECTIONS.map((key) => (
           <Card key={key} elevated={false} padding="md">
             <View style={{ gap: spacing.xs }}>
-              <Text variant="headline" accessibilityRole="header">
-                {t(`partners.rules.${key}Title`)}
-              </Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                <IconTile icon={ICONS[key]} />
+                <Text variant="headline" accessibilityRole="header" style={{ flex: 1 }}>
+                  {t(`partners.rules.${key}Title`)}
+                </Text>
+              </View>
               <Text variant="subhead" tone="secondary">
                 {t(`partners.rules.${key}`)}
               </Text>

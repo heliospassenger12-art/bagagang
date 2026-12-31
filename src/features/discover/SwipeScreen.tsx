@@ -251,6 +251,8 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const maybeCount = history.filter((item) => item.action === 'maybe').length;
   const header = (
     <ScreenHeader
+      look="wishes"
+      sticker="hotAir"
       title={t('discover.swipe.title')}
       subtitle={current ? t('discover.swipe.progress', { current: index + 1, total: deck.length }) : undefined}
       back
@@ -367,10 +369,12 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const mustOpacity = pan.y.interpolate({ inputRange: [-SWIPE_THRESHOLD, -20], outputRange: [1, 0], extrapolate: 'clamp' });
   const maybeOpacity = pan.y.interpolate({ inputRange: [20, SWIPE_THRESHOLD], outputRange: [0, 1], extrapolate: 'clamp' });
 
+  // Petit téléphone : les cinq boutons tiennent sans dépasser.
+  const narrow = width < 360;
   const footer = (
     <View style={{ gap: spacing.xs, paddingBottom: spacing.sm }}>
-      <View style={[styles.actions, { gap: spacing.sm }]}>
-        <RoundButton icon="close" label={t('discover.swipe.skip')} caption={t('discover.swipe.skipShort')} size={68} background={colors.surface} color={colors.textSecondary} border={colors.border} onPress={() => decide('skip')} testID="swipe-skip" />
+      <View style={[styles.actions, { gap: narrow ? 0 : spacing.sm }]}>
+        <RoundButton icon="close" label={t('discover.swipe.skip')} caption={t('discover.swipe.skipShort')} size={narrow ? 56 : 68} background={colors.surface} color={colors.textSecondary} border={colors.border} onPress={() => decide('skip')} testID="swipe-skip" />
         {idea ? null : <RoundButton icon="thumbs-up-outline" label={t('discover.swipe.maybe')} caption={t('discover.swipe.maybeShort')} size={48} background={colors.surface} color={colors.primary} border={colors.border} onPress={() => decide('maybe')} testID="swipe-maybe" />}
         <RoundButton
           icon="arrow-undo"
@@ -393,7 +397,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
           onPress={() => decide('must')}
           testID="swipe-must"
         />}
-        <RoundButton icon="heart" label={t('discover.swipe.like')} caption={t('discover.swipe.likeShort')} size={68} background={colors.accent} color={colors.onAccent} onPress={() => decide('like')} testID="swipe-like" />
+        <RoundButton icon="heart" label={t('discover.swipe.like')} caption={t('discover.swipe.likeShort')} size={narrow ? 56 : 68} background={colors.accent} color={colors.onAccent} onPress={() => decide('like')} testID="swipe-like" />
       </View>
     </View>
   );

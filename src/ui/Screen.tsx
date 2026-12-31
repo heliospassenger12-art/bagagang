@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { isValidElement, type ReactNode } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import type { Edge } from 'react-native-safe-area-context';
 
+import { HeaderEdges } from './bandContext';
 import { KEYBOARD_DISMISS } from './keyboard';
 import { hairline } from './theme';
 import { useTheme } from './ThemeProvider';
@@ -32,7 +33,7 @@ export interface ScreenProps {
   edges?: readonly ScreenEdge[];
   /** Remonte le contenu quand le clavier s'ouvre (écrans avec champs de saisie). */
   keyboardAvoiding?: boolean;
-  /** En-tête fixe au-dessus du contenu (souvent un `ScreenHeader`), toujours avec marge latérale. */
+  /** En-tête fixe au-dessus du contenu (souvent un `ScreenHeader`), toujours avec marge latérale. `large` : il défile avec la page. */
   header?: ReactNode;
   /** Zone collée en bas de l'écran (bouton principal, barre de saisie). */
   footer?: ReactNode;
@@ -76,20 +77,31 @@ export function Screen({
   const right = edges.includes('right') ? insets.right : 0;
   const horizontal = padded ? spacing.lg : 0;
 
+  // Un grand en-tête prend de la place : il part avec la page quand on descend.
+  const rolls = scroll && isValidElement<{ large?: boolean }>(header) && header.props.large === true;
+  const headed = (inside: number) => (
+    <HeaderEdges.Provider value={{ top, side: spacing.lg }}>
+      <View style={{ paddingHorizontal: spacing.lg, marginHorizontal: -inside }}>{header}</View>
+    </HeaderEdges.Provider>
+  );
+
   // Avec un pied de page, c'est lui qui porte la marge du bas.
   const contentPadding: ViewStyle = {
     paddingHorizontal: horizontal,
+    // Un peu d'air sous le bandeau en couleur.
+    paddingTop: rolls ? top : header ? spacing.md : 0,
     paddingBottom: footer ? spacing.lg : bottom + (scroll ? spacing.xl : 0),
   };
 
   const body = scroll ? (
     <ScrollView
-        key={scrollKey}
+      key={scrollKey}
       style={styles.flex}
       contentContainerStyle={[styles.scrollContent, contentPadding, contentContainerStyle]}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode={KEYBOARD_DISMISS}
       showsVerticalScrollIndicator={false}>
+      {rolls ? <View style={{ marginBottom: spacing.md }}>{headed(horizontal)}</View> : null}
       {children}
     </ScrollView>
   ) : (
@@ -98,7 +110,7 @@ export function Screen({
 
   const content = (
     <>
-      {header ? <View style={{ paddingHorizontal: spacing.lg }}>{header}</View> : null}
+      {header && !rolls ? headed(0) : null}
       {body}
       {footer ? (
         <View
@@ -123,7 +135,7 @@ export function Screen({
       testID={testID}
       style={[
         styles.flex,
-        { backgroundColor: colors.background, paddingTop: top, paddingLeft: left, paddingRight: right },
+        { backgroundColor: colors.background, paddingTop: rolls ? 0 : top, paddingLeft: left, paddingRight: right },
         style,
       ]}>
       {keyboardAvoiding ? (

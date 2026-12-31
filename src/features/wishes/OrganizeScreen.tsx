@@ -432,6 +432,8 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
 
   const header = (
     <ScreenHeader
+      look="wishes"
+      sticker="hotAir"
       title={t('wishes.organizeScreen.title')}
       back
       right={
@@ -443,7 +445,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   if (days.length === 0) {
     return (
       <Screen header={header} testID="organize-screen">
-        <EmptyState icon="calendar-outline" title={t('wishes.organizeScreen.noDays')} testID="organize-no-days" />
+        <EmptyState sticker="hotAir" title={t('wishes.organizeScreen.noDays')} testID="organize-no-days" />
       </Screen>
     );
   }

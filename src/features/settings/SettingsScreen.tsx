@@ -75,7 +75,7 @@ export function SettingsScreen() {
   };
 
   return (
-    <Screen scroll header={<ScreenHeader title={t('settings.title')} back />} testID="settings">
+    <Screen scroll header={<ScreenHeader look="account" sticker="van" large title={t('settings.title')} back />} testID="settings">
       <SectionHeader title={t('settings.appearance')} style={{ marginTop: spacing.sm }} />
       <Card>
         <View style={{ gap: spacing.md }}>

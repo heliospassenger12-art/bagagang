@@ -136,6 +136,23 @@ it('reconnexion : la fiche à l’abri reste, et gagne les budgets des voyages f
   ]);
 });
 
+it('logements gardés : cachés à la déconnexion, revenus avec ceux du visiteur, jamais lisibles sur le disque', async () => {
+  const stay = (id: ID, address: string) => ({ id, who: 'own' as const, kind: 'home' as const, name: '', address });
+  start(LOCAL, 'Alice');
+  session.set({ staysByUser: { [LOCAL]: [stay('a', '3 rue des Lilas')] } });
+  // Le compte se crée après coup : ce qui était rangé à son nom sur l'appareil la suit.
+  await linkAccount(ALICE, 'a@example.com');
+  expect(session.get().staysByUser).toEqual({ [ALICE]: [stay('a', '3 rue des Lilas')] });
+  syncState.set({ accountUserId: null, accountEmail: null, status: 'off' });
+  await hideAccountData();
+  expect(session.get().staysByUser).toEqual({});
+  expect(JSON.stringify(await AsyncStorage.multiGet(await AsyncStorage.getAllKeys()))).not.toContain('Lilas');
+  start(VISITOR, 'Zoé');
+  session.set({ staysByUser: { [VISITOR]: [stay('v1', '3 Rue des Lilas'), stay('v2', 'Quimper')] } });
+  await linkAccount(ALICE, 'a@example.com');
+  expect(session.get().staysByUser[ALICE]!.map((one) => one.id)).toEqual(['v1', 'v2']);
+});
+
 it('un autre compte se connecte entre-temps : il ne voit rien d’Alice, et elle retrouve tout ensuite', async () => {
   await aliceLeft();
   await hideAccountData();

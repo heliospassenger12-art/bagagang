@@ -12,13 +12,13 @@ export function TastesScreen() {
   const me = useCurrentUser();
   const { spacing } = useTheme();
   return (
-    <Screen scroll header={<ScreenHeader title={t('profile.tastes')} back={() => goBackOr('/')} />} testID="tastes-screen">
+    <Screen scroll header={<ScreenHeader look="wishes" sticker="cones" large title={t('profile.tastes')} back={() => goBackOr('/')} />} testID="tastes-screen">
       {me ? (
         <View key={me.id} style={{ paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
           <ProfileTastes me={me} title={false} />
         </View>
       ) : (
-        <EmptyState icon="heart-outline" title={t('profile.tastes')} />
+        <EmptyState sticker="cones" title={t('profile.tastes')} />
       )}
     </Screen>
   );

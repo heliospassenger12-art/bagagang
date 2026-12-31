@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { computeProgress, remainingCount } from '@/domain/checklists';
 import type { Checklist, ChecklistItem, User } from '@/domain/types';
 import { dePrefix, t, tn } from '@/i18n';
-import { Avatar, Card, Icon, ProgressBar, Text, useTheme, VisibilityBadge, visibilityMeta } from '@/ui';
+import { Avatar, Card, Icon, IconTile, ProgressBar, Text, useTheme, VisibilityBadge, visibilityMeta } from '@/ui';
 
 import { progressText } from './progressText';
 
@@ -25,7 +25,7 @@ export interface ChecklistCardProps {
  */
 export function ChecklistCard({ list, items, owner, mine, onPress }: ChecklistCardProps) {
   const theme = useTheme();
-  const { colors, spacing, radius } = theme;
+  const { colors, spacing } = theme;
   const progress = computeProgress(items);
   const complete = progress.total > 0 && progress.done === progress.total;
   const text = progressText(progress);
@@ -46,9 +46,7 @@ export function ChecklistCard({ list, items, owner, mine, onPress }: ChecklistCa
       }
       testID={`list-card-${list.id}`}>
       <View style={[styles.top, { gap: spacing.md }]}>
-        <View style={[styles.bubble, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-          <Icon name={list.kind === 'packing' ? 'briefcase-outline' : 'checkbox-outline'} size={20} tone="primary" />
-        </View>
+        <IconTile icon={list.kind === 'packing' ? 'briefcase-outline' : 'checkbox-outline'} />
         <View style={[styles.flex, { gap: spacing.xs }]}>
           <Text variant="headline" numberOfLines={2}>
             {list.title}
@@ -96,7 +94,6 @@ export function ChecklistCard({ list, items, owner, mine, onPress }: ChecklistCa
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   top: { flexDirection: 'row', alignItems: 'flex-start' },
-  bubble: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   owner: { flexDirection: 'row', alignItems: 'center' },
   bottom: { flexDirection: 'row', alignItems: 'center' },
   pill: {

@@ -130,7 +130,7 @@ function NobodyYet({ ctx, now, onExample }: { ctx: TripContext; now: number; onE
   return (
     <Screen
       scroll
-      header={<ScreenHeader title={t('journey.title')} back={() => leave(tripId)} right={<InfoButton title={t('journey.infoTitle')} lines={lines} testID="journey-info" />} />}
+      header={<ScreenHeader look="route" sticker="paperPlane" title={t('journey.title')} back={() => leave(tripId)} right={<InfoButton title={t('journey.infoTitle')} lines={lines} testID="journey-info" />} />}
       testID="journey-empty">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xxl }}>
         <View style={[styles.hero, { borderRadius: radius.xl }]}>

@@ -22,14 +22,16 @@ export interface StepScreenProps {
   onSkip?: () => void;
   /** Sous le titre, sur le fond Lagon (champ de la destination). */
   hero?: ReactNode;
+  /** Reste collé en haut quand le reste défile (la scène de « Qui vient ? »). */
+  pinned?: ReactNode;
   footer: ReactNode;
   children: ReactNode;
   testID: string;
 }
 
 /** Une question de la création du voyage : bandeau Lagon, trois traits de progression, UN bouton en bas. */
-export function StepScreen({ step, title, caption, onBack, closing = false, onSkip, hero, footer, children, testID }: StepScreenProps) {
-  const { spacing } = useTheme();
+export function StepScreen({ step, title, caption, onBack, closing = false, onSkip, hero, pinned, footer, children, testID }: StepScreenProps) {
+  const { colors, spacing } = useTheme();
   const insets = useSafeInsets();
   useBarColor(useIsFocused() ? brand.colors.lagon : null);
   // Retour du téléphone : la question d'avant, pas la sortie. À la première question, la croix et le retour quittent.
@@ -37,17 +39,20 @@ export function StepScreen({ step, title, caption, onBack, closing = false, onSk
 
   return (
     <Screen padded={false} edges={['bottom']} footer={footer} testID={testID}>
+      {/* Avec un bloc collé en haut, la bande de l'heure reste Lagon, hors du défilement : le bloc ne passe pas dessous. */}
+      {pinned ? <View style={[styles.time, { height: insets.top }]} /> : null}
       {/* Ce défilement remonte tout seul le champ en cours de saisie au-dessus du clavier. */}
       <KeyboardAwareScrollView
         bottomOffset={spacing.xl}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={KEYBOARD_DISMISS}
         showsVerticalScrollIndicator={false}
+        stickyHeaderIndices={pinned ? PINNED : undefined}
         contentContainerStyle={{ paddingBottom: spacing.xxl }}>
-        <View style={[styles.hero, { paddingTop: insets.top + spacing.sm, paddingHorizontal: spacing.xl, paddingBottom: spacing.xl }]}>
+        <View style={[styles.hero, { paddingTop: (pinned ? 0 : insets.top) + spacing.sm, paddingHorizontal: spacing.xl, paddingBottom: spacing.xl }]}>
           {/* Prolonge la couleur au-dessus quand on tire l'écran vers le bas. */}
           <View style={styles.above} />
-          <View style={[styles.plane, { top: insets.top + (hero ? 14 : 58) }]} pointerEvents="none">
+          <View style={[styles.plane, { top: (pinned ? 0 : insets.top) + (hero ? 14 : 58) }]} pointerEvents="none">
             <PlaneTrail width={hero ? 74 : 92} />
           </View>
           <View style={styles.bar}>
@@ -90,13 +95,19 @@ export function StepScreen({ step, title, caption, onBack, closing = false, onSk
           </View>
           {hero ? <View style={{ marginTop: spacing.lg, gap: spacing.md }}>{hero}</View> : null}
         </View>
+        {pinned ? <View style={[styles.pinned, { paddingTop: spacing.md, paddingBottom: spacing.sm, backgroundColor: colors.background }]}>{pinned}</View> : null}
         {children}
       </KeyboardAwareScrollView>
     </Screen>
   );
 }
 
+/** Le deuxième bloc du défilement, juste après le bandeau. */
+const PINNED = [1];
+
 const styles = StyleSheet.create({
+  time: { backgroundColor: brand.colors.lagon },
+  pinned: { zIndex: 2 },
   hero: { backgroundColor: brand.colors.lagon, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
   above: { position: 'absolute', left: 0, right: 0, top: -600, height: 600, backgroundColor: brand.colors.lagon },
   plane: { position: 'absolute', right: 22 },

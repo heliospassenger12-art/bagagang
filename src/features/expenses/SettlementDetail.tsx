@@ -51,7 +51,7 @@ export function SettlementDetail({ ctx, settlement }: SettlementDetailProps) {
   return (
     <Screen
       scroll
-      header={<ScreenHeader title={t('expenses.settlement.title')} back={leave} />}
+      header={<ScreenHeader look="money" title={t('expenses.settlement.title')} back={leave} />}
       contentContainerStyle={{ gap: spacing.lg, paddingTop: spacing.sm }}
       testID="settlement-detail">
       <Card style={[styles.card, { gap: spacing.md }]}>

@@ -33,7 +33,7 @@ import { haptics } from '@/services/haptics';
 import { reverseGeocode } from '@/services/places';
 import { createPlanEvent, updatePlanEvent } from '@/services/planning';
 import { setPlanEventAttendance } from '@/services/planningGroups';
-import { Button, Chip, DateField, MoreOptions, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
+import { Button, ChoiceTiles, DateField, MoreOptions, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
 
 import { AttendeesField } from './AttendeesField';
 import { EXCURSION_ICONS, excursionKindLabel } from './excursionDisplay';
@@ -245,7 +245,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={t(editing ? 'planning.excursion.form.editTitle' : 'planning.excursion.form.createTitle')} back={() => void askFirst(leave)} />}
+      header={<ScreenHeader look="program" sticker="regatta" title={t(editing ? 'planning.excursion.form.editTitle' : 'planning.excursion.form.createTitle')} back={() => void askFirst(leave)} />}
       footer={
         <SaveFor
           title={t(editing ? 'planning.form.save' : 'planning.excursion.form.create')}
@@ -261,21 +261,11 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
           <Text variant="subhead" weight="medium" tone="secondary">
             {t('planning.excursion.form.kind')}
           </Text>
-          <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
-            {EXCURSION_KINDS.map((option) => (
-              <Chip
-                key={option}
-                label={option === 'other' ? t('planning.types.other') : excursionKindLabel(option)}
-                icon={EXCURSION_ICONS[option]}
-                selected={option === kind}
-                onPress={() => {
-                  haptics.selection();
-                  setKind(option);
-                }}
-                testID={`excursion-kind-${option}`}
-              />
-            ))}
-          </View>
+          <ChoiceTiles
+            options={EXCURSION_KINDS.map((option) => ({ value: option, label: option === 'other' ? t('planning.types.other') : excursionKindLabel(option), icon: EXCURSION_ICONS[option], testID: `excursion-kind-${option}` }))}
+            value={kind}
+            onChange={setKind}
+          />
         </View>
 
         <TextField

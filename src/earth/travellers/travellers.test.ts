@@ -1,7 +1,7 @@
 import type { EarthTraveller } from '../protocol';
 import { CLEAR, sceneLight, skyAt } from './light';
 import { Pile } from './pile';
-import { aboveClouds, bodyOf, LENGTH, Rides, shotOf, SMALL } from './rides';
+import { aboveClouds, bodyOf, LENGTH, type Ride, Rides, shotOf, SMALL } from './rides';
 import { invert, leaned, type Base } from './space';
 import { distanceBetween, headingBetween, Track, type TrackPoint } from './track';
 
@@ -177,28 +177,82 @@ describe('voyageurs en route', () => {
     expect(aboveClouds({ ...ride, metres: 500 })).toBe(0);
   });
 
-  it('un train tient en entier sur son chemin : la queue en gare au départ, la tête en gare à l’arrivée', () => {
-    // Marseille → Lyon, tout droit vers le nord : derrière la gare, c'est la mer.
-    const track: TrackPoint[] = [[5.38, 43.3, 0, T0], [5.38, 45.76, 0, T0 + 2 * HOUR]];
+  /** Un train raconté à cette heure, vu à cette échelle (mètres dans un point). */
+  const trainAt = (track: TrackPoint[], at: number, perPixel: number) => {
     const list = new Rides();
     list.update([{ id: 't', kind: 'train', track, color: '#F2603F' }]);
-    const seen = (at: number, perPixel: number) => {
-      list.clock = { from: at, at: Date.now(), speed: 0 };
-      list.frame(perPixel, true);
-      const lats = bodyOf(list.find('t')!).map(({ lat }) => lat);
-      return { head: Math.max(...lats), tail: Math.min(...lats) };
-    };
-    for (const perPixel of [10, 400]) {
-      expect(seen(T0 - HOUR, perPixel).tail).toBeCloseTo(43.3, 6);
-      expect(seen(T0 + 9 * HOUR, perPixel).head).toBeCloseTo(45.76, 6);
+    list.clock = { from: at, at: Date.now(), speed: 0 };
+    list.frame(perPixel, true);
+    return list.find('t')!;
+  };
+  // Marseille → Lyon, tout droit vers le nord : derrière la gare, c'est la mer.
+  const NORTH: TrackPoint[] = [[5.38, 43.3, 0, T0], [5.38, 45.76, 0, T0 + 2 * HOUR]];
+  const ends = (ride: Ride) => {
+    const lats = bodyOf(ride).map(({ lat }) => lat);
+    return { head: Math.max(...lats), tail: Math.min(...lats), cars: ride.cars.length };
+  };
+
+  it('un train tient en entier sur son chemin : la queue en gare au départ, la tête en gare à l’arrivée', () => {
+    // De près, les trois voitures ; de loin, elles couvriraient toute la Provence : la motrice seule.
+    for (const [perPixel, cars] of [[10, 3], [400, 3], [1500, 1]]) {
+      const start = ends(trainAt(NORTH, T0 - HOUR, perPixel));
+      expect(start.cars).toBe(cars);
+      expect(start.tail).toBeCloseTo(43.3, 3);
+      expect(start.tail).toBeGreaterThan(43.2999);
+      expect(ends(trainAt(NORTH, T0 + 9 * HOUR, perPixel)).head).toBeCloseTo(45.76, 3);
       // À mi-chemin, il est à mi-chemin ; et il avance toujours.
-      const half = seen(T0 + HOUR, perPixel);
-      expect((half.head + half.tail) / 2).toBeCloseTo(44.53, 6);
-      expect(seen(T0 + 0.1 * HOUR, perPixel).tail).toBeGreaterThan(43.3);
+      const half = ends(trainAt(NORTH, T0 + HOUR, perPixel));
+      expect((half.head + half.tail) / 2).toBeCloseTo(44.53, 3);
+      expect(ends(trainAt(NORTH, T0 + 0.1 * HOUR, perPixel)).tail).toBeGreaterThan(43.3);
     }
-    // De très loin, il est plus long que son chemin : posé au milieu, autant devant que derrière.
-    const wide = seen(T0, 9000);
-    expect((wide.head + wide.tail) / 2).toBeCloseTo(44.53, 6);
+    // De très loin, même la motrice est plus longue que son chemin : posée au milieu.
+    const wide = ends(trainAt(NORTH, T0, 12000));
+    expect((wide.head + wide.tail) / 2).toBeCloseTo(44.53, 2);
+  });
+
+  it('aucune voiture ne se détache ni ne quitte le chemin, à toute heure, à toute échelle, sur une ligne qui tourne', () => {
+    // La sortie de Marseille : vers l'est, puis un coude vers le nord, puis des virages.
+    const spots = [[5.38, 43.303], [5.4, 43.302], [5.43, 43.31], [5.42, 43.36], [5.38, 43.42], [5.3, 43.5], [5.32, 43.62], [5.12, 43.75], [4.87, 43.93], [4.78, 44.3], [4.95, 44.9], [4.86, 45.76]];
+    const winding = spots.map(([lon, lat], i): TrackPoint => [lon, lat, 0, T0 + (i * 2 * HOUR) / (spots.length - 1)]);
+    const seen = new Set<number>();
+    for (const perPixel of [7, 40, 150, 300, 900]) {
+      for (let share = 0; share <= 1; share += 0.02) {
+        const ride = trainAt(winding, T0 + share * 2 * HOUR, perPixel);
+        seen.add(ride.cars.length);
+        expect(ride.cars[0].part).toBe('body');
+        ride.cars.forEach((car, i) => {
+          expect(ride.track.nearest(car).away / ride.size).toBeLessThan(0.13);
+          if (i > 0) expect(distanceBetween(car.front, ride.cars[i - 1].back)).toBe(0);
+          if (i > 0) expect(distanceBetween(car.front, car.back) / ride.size).toBeCloseTo(car.part === 'wagon' ? 0.782 : 1.01, 1);
+        });
+      }
+    }
+    // Tout ou rien : trois voitures attelées, ou la motrice.
+    expect([...seen].sort()).toEqual([1, 3]);
+  });
+
+  it('dans un virage serré les voitures s’effacent, et ne reviennent qu’après un moment', () => {
+    const corner: TrackPoint[] = [[5, 44, 0, T0], [5, 45, 0, T0 + HOUR], [6, 44.2, 0, T0 + 2 * HOUR]];
+    const list = new Rides();
+    const time = jest.spyOn(performance, 'now');
+    let clock = 0;
+    const run = (share: number, ms: number) => {
+      list.clock = { from: T0 + share * HOUR, at: Date.now(), speed: 0 };
+      for (let left = ms; left > 0; left -= 100) {
+        time.mockReturnValue((clock += 100));
+        list.frame(40, false);
+      }
+      return list.find('t')!;
+    };
+    list.update([{ id: 't', kind: 'train', track: corner, color: '#F2603F' }]);
+    expect(run(0.5, 100).whole).toBe(1);
+    expect(run(1, 200).whole).toBeLessThan(1);
+    expect(list.wait(false)).toBe(33);
+    expect(run(1, 800).cars).toHaveLength(1);
+    expect(run(1.5, 1000).cars).toHaveLength(1);
+    expect(run(1.5, 1500).whole).toBe(1);
+    expect(list.find('t')!.cars).toHaveLength(3);
+    time.mockRestore();
   });
 
   it('un retard annoncé à un train raconté : il repart de l’endroit où on le voit', () => {
@@ -219,12 +273,13 @@ describe('voyageurs en route', () => {
   });
 
   it('le doigt répond sur toute la longueur : la tête, et la queue du train', () => {
+    rides.frame(300, true);
     const long = (id: string) => {
       const ride = rides.find(id)!;
       const body = bodyOf(ride);
       return distanceBetween(body[0], body[body.length - 1]) / ride.size;
     };
-    expect(long('train')).toBeCloseTo(2.7, 1);
+    expect(long('train')).toBeCloseTo(2.8, 1);
     expect(long('ami')).toBeCloseTo(0.7, 1);
   });
 

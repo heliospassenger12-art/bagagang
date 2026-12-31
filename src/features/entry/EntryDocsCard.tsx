@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { ALL_COUNTRIES } from '@/data/destinations';
 import { t } from '@/i18n';
 import { useDestination } from '@/services/towns';
-import { Card, Icon, Text, useTheme } from '@/ui';
+import { Card, Icon, IconTile, Text, useTheme } from '@/ui';
 
 import { AlertDot } from './AlertDot';
 import { useEntryInfo } from './useEntryInfo';
@@ -32,7 +32,7 @@ export function EntryDocsCard({ tripId, destination, userId }: { tripId: string;
       accessibilityLabel={missing ? `${label}. ${t('entry.missing')}` : label}
       testID="entry-card">
       <View style={[styles.row, { gap: spacing.md }]}>
-        <Icon name="id-card-outline" size={24} tone="primary" />
+        <IconTile icon="id-card-outline" />
         <View style={styles.flex}>
           <Text variant="body" weight="semibold">
             {t('entry.title')}

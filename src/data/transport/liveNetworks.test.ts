@@ -76,11 +76,11 @@ it('sait où refaire chaque plan avant sa date de fin', () => {
 it('ne se trompe pas de ville', () => {
   expect(liveNetworkOfCity('Bordeaux, France')?.id).toBe('bordeaux');
   expect(['Rennes', 'le mans', 'CANNES, France', 'Vannes'].map((name) => liveNetworkOfCity(name)?.id)).toEqual(['rennes', 'le-mans', 'cannes', 'vannes']);
-  // Deux Valence : écrit seul, c'est celle d'Espagne, que l'app propose.
-  expect(['Valence', 'Valence, Espagne', 'Valence, France', 'Valence (Drôme)'].map((name) => liveNetworkOfCity(name)?.id ?? null)).toEqual([null, null, 'valence-drome', null]);
+  // Deux Valence : écrit seul, c'est celle de la Drôme.
+  expect(['Valence', 'Valence, Espagne', 'Valence, France', 'Valence (Drôme)'].map((name) => liveNetworkOfCity(name)?.id ?? null)).toEqual(['valence-drome', null, 'valence-drome', null]);
   // Écrit seul, un nom suffit, sauf s'il désigne d'abord un autre endroit.
   const alone = LIVE_NETWORKS.flatMap(({ id, city, also = [] }) => [city, ...also].filter((name) => liveNetworkOfCity(name)?.id !== id));
-  expect(alone).toEqual(['Valence', 'Vienne', 'Saint-Pierre', 'George Town']);
+  expect(alone).toEqual(['Vienne', 'Saint-Pierre', 'George Town']);
   // Vienne est d'abord celle d'Autriche ; et l'app ne sait pas de quel Saint-Pierre on parle.
   expect(['Vienne', 'Vienne, Autriche', 'Vienne, France', 'Vienne, Isère'].map((name) => liveNetworkOfCity(name)?.id ?? null)).toEqual([null, null, 'vienne-isere', 'vienne-isere']);
   expect(['Saint-Pierre', 'Saint-Pierre, Martinique', 'Saint-Pierre, La Réunion', 'La Réunion'].map((name) => liveNetworkOfCity(name)?.id ?? null)).toEqual([null, null, 'saint-pierre-reunion', 'saint-pierre-reunion']);

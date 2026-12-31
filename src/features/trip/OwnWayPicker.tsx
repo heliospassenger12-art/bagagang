@@ -8,8 +8,7 @@ import { prepKey } from '@/domain/prepThread';
 import type { ID } from '@/domain/types';
 import { journeySharePath } from '@/features/journey/journeyDisplay';
 import { t } from '@/i18n';
-import { haptics } from '@/services/haptics';
-import { Button, Chip, Text, useTheme, type IconName } from '@/ui';
+import { Button, Chip, ChoiceTiles, Text, useTheme, type IconName } from '@/ui';
 
 const ICONS: Readonly<Record<OwnWay, IconName>> = { carpool: 'people-outline', car: 'car-outline', apart: 'walk-outline' };
 
@@ -28,21 +27,11 @@ export function OwnWayPicker({ tripId, userId }: { tripId: ID; userId: ID }) {
       <Text variant="subhead" tone="secondary" align="center">
         {t('trip.prep.byCar.how')}
       </Text>
-      <View style={[styles.chips, { gap: spacing.sm }]}>
-        {OWN_WAYS.map((one) => (
-          <Chip
-            key={one}
-            label={t(`trip.prep.byCar.ways.${one}`)}
-            icon={ICONS[one]}
-            selected={way === one}
-            onPress={() => {
-              haptics.selection();
-              session.setPrepOwnWay(tripId, userId, way === one ? undefined : one);
-            }}
-            testID={`own-way-${one}`}
-          />
-        ))}
-      </View>
+      <ChoiceTiles
+        options={OWN_WAYS.map((one) => ({ value: one, label: t(`trip.prep.byCar.ways.${one}`), icon: ICONS[one], testID: `own-way-${one}` }))}
+        value={way ?? null}
+        onChange={(one) => session.setPrepOwnWay(tripId, userId, way === one ? undefined : one)}
+      />
       {costs.length > 0 ? (
         <>
           <Text variant="subhead" tone="secondary" align="center" style={{ marginTop: spacing.xs }}>

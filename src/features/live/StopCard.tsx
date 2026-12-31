@@ -2,7 +2,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
 import type { LiveLine, LiveStop } from '@/domain/liveTransit';
 import { t } from '@/i18n';
-import { Icon, PressableScale, Text, useTheme } from '@/ui';
+import { Icon, IconTile, PressableScale, Text, useTheme } from '@/ui';
 
 import { LineBadge } from './LineBadge';
 import { thenLabel, timeLabel } from './liveDisplay';
@@ -41,9 +41,7 @@ export function StopCard({ stop, lines, departures, untold = false, failing, bra
       testID="live-stop"
       head={
         <>
-          <View style={[styles.sign, { backgroundColor: colors.primarySoft }]}>
-            <Icon name="location" size={20} tone="primary" />
-          </View>
+          <IconTile icon="location" size={40} />
           <View style={styles.flex}>
             <Text variant="headline" numberOfLines={1} testID="live-stop-name">
               {stop.name}
@@ -128,7 +126,6 @@ function DepartureRow({ departure, first, timezone, onMap, onPress }: { departur
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center' },
-  sign: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   lines: { flexGrow: 0 },
   empty: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
   soft: { opacity: 0.9 },

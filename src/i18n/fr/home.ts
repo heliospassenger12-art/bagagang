@@ -15,7 +15,7 @@ export const home = {
     title: 'Installer l’appli',
     hint: 'Sur l’écran d’accueil, en plein écran',
     hintBefore: 'À faire avant de créer un voyage',
-    safari: 'Dans Safari, un voyage peut s’effacer après 7 jours sans visite. Avec l’icône, il reste.',
+    safari: 'Safari peut effacer un site si vous naviguez 7 jours sans y toucher. Avec l’icône, cette limite disparaît.',
     iphone: {
       one: 'Touchez « Partager » (le carré avec une flèche), parfois rangé derrière « ••• ».',
       two: 'Choisissez « Sur l’écran d’accueil », puis « Ajouter ».',
@@ -35,7 +35,7 @@ export const home = {
     /** En tête du texte copié, pour qui le collerait ailleurs. */
     note: 'Mes voyages BagaGang (illisibles sans leur code). À reprendre dans l’appli, avec « Reprendre mes voyages ».',
     title: 'Ce qui ne suit pas',
-    stays: 'Restent dans Safari : les photos, les films, les cartes postales, les fichiers des billets et « Mes papiers ».',
+    stays: 'Restent dans Safari : les photos, les films, les cartes postales, les fichiers des billets, « Mes papiers » et « Mes logements ».',
     shared: 'Les voyages partagés en ligne reviennent d’eux-mêmes quand vous vous connectez avec la même adresse.',
     sealed: 'Ce qui est copié est illisible sans son code, et ne passe pas par Internet.',
     after: 'Ensuite, ouvrez toujours BagaGang par son icône : ce que vous changez dans Safari n’y arrive plus.',

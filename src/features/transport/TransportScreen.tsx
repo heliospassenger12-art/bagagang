@@ -33,7 +33,7 @@ import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { useIsOffline } from '@/services/network';
 import { openTransportOption } from '@/services/transport';
-import { Card, CategoryTiles, Chip, Icon, PressableScale, Screen, ScreenHeader, SubTabs, Text, tonePalette, useTheme, useToast, type SubTabOption } from '@/ui';
+import { Card, CategoryTiles, Chip, Icon, IconTile, PressableScale, Screen, ScreenHeader, SubTabs, Text, tonePalette, useTheme, useToast, type SubTabOption } from '@/ui';
 
 import { CityBanner } from './CityBanner';
 import { OwnVehicleNotice } from './OwnVehicleNotice';
@@ -95,7 +95,7 @@ export default function TransportScreen() {
 
   if (!ctx || !trip) return <TripUnavailable />;
 
-  const header = <ScreenHeader title={t('transport.title')} subtitle={trip.name} back />;
+  const header = <ScreenHeader look="transport" sticker="scooter" title={t('transport.title')} subtitle={trip.name} back />;
 
   // Propre véhicule : on ne propose rien (seulement de quoi changer le réglage).
   if (!wantsTransportIdeas(trip)) {
@@ -224,7 +224,7 @@ export default function TransportScreen() {
                       borderColor: colors.border,
                     },
                   ]}>
-                  <Icon name={CATEGORY_ICONS[section.category]} size={22} color={palette.fg} />
+                  <IconTile icon={CATEGORY_ICONS[section.category]} />
                   <Text variant="headline" style={styles.flex}>
                     {t(`transport.categories.${section.category}`)}
                   </Text>
@@ -314,7 +314,7 @@ export default function TransportScreen() {
         // Villes et onglets restent en haut : on change de sujet sans remonter la page.
         <View style={{ paddingBottom: spacing.sm }}>
           {header}
-          <View style={{ gap: spacing.md }}>
+          <View style={{ gap: spacing.md, paddingTop: spacing.md }}>
             {cities.length > 1 ? (
               <CategoryTiles
                 options={cities.map((candidate) => ({

@@ -114,7 +114,7 @@ export function EditTripScreen() {
 
   return (
     <TripForm
-      header={<ScreenHeader title={t('trip.form.editTitle')} subtitle={trip.name} back />}
+      header={<ScreenHeader look="trip" sticker="worldGlobe" title={t('trip.form.editTitle')} subtitle={trip.name} back />}
       initialValues={initialValues}
       knownUsers={knownUsers}
       currentUserId={me.id}

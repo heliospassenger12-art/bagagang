@@ -129,7 +129,7 @@ function ExpensesContent({ ctx }: { ctx: ExpenseContext }) {
     <Screen
       edges={['top']}
       padded={false}
-      header={<ScreenHeader title={t('expenses.title')} right={<CurrentUserChip />} />}
+      header={<ScreenHeader look="money" sticker="cones" title={t('expenses.title')} right={<CurrentUserChip />} />}
       // Page vide : son bouton au centre suffit.
       floating={isEmpty ? null : (
         <Fab

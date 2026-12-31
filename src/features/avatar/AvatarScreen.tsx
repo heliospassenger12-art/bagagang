@@ -17,6 +17,7 @@ import { AvatarPanel } from './AvatarPanel';
 import { AvatarSections, type AvatarTab } from './AvatarSections';
 import { AvatarStage } from './AvatarStage';
 import { AvatarStarters } from './AvatarStarters';
+import { AvatarWorn } from './AvatarWorn';
 import { useAvatarEditor } from './useAvatarEditor';
 
 /** Le panneau monte un peu sur la scène, avec ses coins ronds. */
@@ -129,6 +130,7 @@ function AvatarStudio({ me }: { me: User }) {
       </View>
       <View style={[styles.panel, beside ? { width: panelWidth } : styles.over, { backgroundColor: colors.background }]}>
         <View style={styles.flex}>
+          {tab === 'start' || tab === 'extras' ? <AvatarWorn look={look} onChoose={onChoose} /> : null}
           {tab === 'start' || page === null ? (
             <AvatarStarters look={look} mine={me.color} width={panelWidth} onPick={onPick} />
           ) : (

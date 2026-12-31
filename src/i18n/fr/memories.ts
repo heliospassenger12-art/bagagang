@@ -57,7 +57,7 @@ export const memories = {
     body: 'Sur ce téléphone, même sans réseau.',
     caveat: 'Pas encore de sauvegarde en ligne : gardez vos préférés dans Photos.',
     caveatSite: 'Vos photos d’origine restent dans Photos : gardez aussi le livre du voyage.',
-    caveatSafari: 'Dans Safari, revenez chaque semaine ou gardez le livre : sans visite, tout peut s’effacer.',
+    caveatSafari: 'Safari peut tout effacer si vous naviguez 7 jours sans toucher à BagaGang : revenez chaque semaine, ou gardez le livre.',
     private: 'Chacun ne retrouve ici que ses propres souvenirs et ceux que les autres ont partagés avec lui.',
   },
   empty: {

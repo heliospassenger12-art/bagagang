@@ -234,7 +234,7 @@ function PostcardDetail({ ctx, postcard, onBack }: { ctx: TripContext; postcard:
   return (
     <Screen
       padded={false}
-      header={<ScreenHeader title={postcard.title} subtitle={trip.name} back={onBack} right={<CurrentUserChip />} />}
+      header={<ScreenHeader look="cards" title={postcard.title} subtitle={trip.name} back={onBack} right={<CurrentUserChip />} />}
       testID="postcard-detail">
       <ScrollView
         showsVerticalScrollIndicator={false}

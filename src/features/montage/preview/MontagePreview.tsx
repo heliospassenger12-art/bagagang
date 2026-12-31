@@ -43,10 +43,10 @@ export function MontagePreview({ ctx, montage }: MontagePreviewProps) {
   // Aucun média visible : un carton de titre tout seul ne ferait pas un aperçu.
   if (selection.items.length === 0 || playback.slides.length === 0) {
     return (
-      <Screen header={<ScreenHeader title={t('montage.preview.title')} back={close} />} testID="montage-preview-empty">
+      <Screen header={<ScreenHeader look="films" title={t('montage.preview.title')} back={close} />} testID="montage-preview-empty">
         <View style={styles.center}>
           <EmptyState
-            icon="film-outline"
+            sticker="clapper"
             title={t('montage.preview.emptyTitle')}
             message={t('montage.preview.emptyMessage')}
             actionLabel={t('montage.preview.back')}

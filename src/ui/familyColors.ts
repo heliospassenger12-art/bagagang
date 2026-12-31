@@ -62,6 +62,21 @@ export const homeColors = {
   globe: { fill: '#7B4FC9', ink: LIGHT },
 } as const satisfies Readonly<Record<string, { fill: string; ink: string }>>;
 
+/** « Où dormez-vous ? » : les deux choix, et les sortes de logement. */
+export const stayColors = {
+  own: { fill: '#E5502F', ink: LIGHT },
+  rental: { fill: '#7B4FC9', ink: LIGHT },
+  search: { fill: '#2F6FD6', ink: LIGHT },
+  home: { fill: '#FF9DB6', ink: DARK },
+  flat: { fill: '#FFB52E', ink: DARK },
+  hotel: { fill: '#C2337A', ink: LIGHT },
+  campsite: { fill: '#3A964A', ink: LIGHT },
+  tent: { fill: '#3A964A', ink: LIGHT },
+  camper: { fill: '#E5502F', ink: LIGHT },
+  boat: { fill: '#2F6FD6', ink: LIGHT },
+  other: { fill: '#7B4FC9', ink: LIGHT },
+} as const satisfies Readonly<Record<string, { fill: string; ink: string }>>;
+
 /** Les souvenirs : chaque page a sa couleur. */
 export const memoryColors = {
   memories: { fill: '#0A7E8C', ink: LIGHT },

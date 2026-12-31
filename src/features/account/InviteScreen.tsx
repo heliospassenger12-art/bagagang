@@ -21,7 +21,7 @@ export default function InviteScreen() {
   const online = useIsTripOnline(ctx?.tripId ?? '');
   const reach = useFilesReach(ctx?.tripId ?? '');
 
-  const header = <ScreenHeader title={t('account.invite.title')} back />;
+  const header = <ScreenHeader look="gang" sticker="crew" large title={t('account.invite.title')} back />;
   if (!ctx) return <Screen header={header} testID="invite" />;
   const { me, tripId } = ctx;
 
@@ -29,7 +29,7 @@ export default function InviteScreen() {
     return (
       <Screen scroll header={header} testID="invite">
         <EmptyState
-          icon="person-circle-outline"
+          sticker="crew"
           title={t('account.invite.title')}
           message={t('account.invite.needAccount')}
           actionLabel={t('account.invite.signIn')}
@@ -46,7 +46,7 @@ export default function InviteScreen() {
     return (
       <Screen scroll header={header} testID="invite">
         <EmptyState
-          icon="people-outline"
+          sticker="crew"
           title={t('account.invite.demoTitle')}
           message={t('account.invite.demoMessage', { names })}
           actionLabel={t('account.invite.editTrip')}

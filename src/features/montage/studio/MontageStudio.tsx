@@ -154,7 +154,7 @@ export function MontageStudio({ ctx, montage }: MontageStudioProps) {
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={t('montage.studio.title')} subtitle={montage.title} back={leave} />}
+      header={<ScreenHeader look="films" sticker="clapper" title={t('montage.studio.title')} subtitle={montage.title} back={leave} />}
       footer={
         <View style={{ gap: spacing.xs }}>
           {dirty ? (

@@ -35,6 +35,7 @@ import {
   EmptyState,
   Icon,
   IconButton,
+  IconTile,
   KEYBOARD_DISMISS,
   ProgressBar,
   Screen,
@@ -347,7 +348,7 @@ export function ChecklistDetailContent({ ctx, list, frozenItems, onFreeze, onBac
           })}
           style={[styles.categoryHeader, { gap: spacing.sm, marginTop: spacing.lg, marginBottom: spacing.sm }]}
           testID={`category-${group.category}`}>
-          <Icon name={categoryIcon(group.category)} size={18} tone="secondary" />
+          <IconTile icon={categoryIcon(group.category)} size={26} />
           <Text variant="subhead" weight="semibold" tone="secondary" style={styles.flex}>
             {categoryLabel(group.category)}
           </Text>
@@ -438,6 +439,8 @@ export function ChecklistDetailContent({ ctx, list, frozenItems, onFreeze, onBac
       keyboardAvoiding
       header={
         <ScreenHeader
+          look="lists"
+          sticker="trunk"
           title={list.title}
           back={onBack}
           right={

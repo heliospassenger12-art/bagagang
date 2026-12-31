@@ -12,7 +12,7 @@ import { deleteFile, uriFor } from '@/services/files';
 import { isSealedPaper, paperImageUri, previewPaper } from '@/services/paperVault';
 import { haptics } from '@/services/haptics';
 import { addPaper, removePaper } from '@/services/papers';
-import { ActionSheet, Button, Card, Icon, IconButton, PressableScale, Sheet, Text, confirm, useTheme, useToast, type IconName } from '@/ui';
+import { ActionSheet, Button, Card, Icon, IconButton, IconTile, PressableScale, Sheet, Text, confirm, useTheme, useToast, type IconName } from '@/ui';
 
 import { AlertDot } from './AlertDot';
 import { useMyPapers } from './useMyPapers';
@@ -28,7 +28,8 @@ function slotLabel(slot: PaperSlot): string {
  * « Mes papiers » : photo ou PDF de sa carte d'identité, de son passeport et de l'autorisation
  * demandée (ESTA…), pour les montrer au guichet. Gardés sur ce téléphone seulement.
  */
-export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: ID }) {
+/** `titled` : `false` quand le titre de la page dit déjà « Mes papiers ». */
+export function PapersCard({ rule, userId, titled = true }: { rule: EntryRule | null; userId: ID; titled?: boolean }) {
   const { colors, spacing, radius } = useTheme();
   const toast = useToast();
   const papers = useMyPapers(userId);
@@ -102,12 +103,14 @@ export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: I
   return (
     <Card testID="papers-card">
       <View style={{ gap: spacing.md }}>
-        <View style={[styles.row, { gap: spacing.sm }]}>
-          <Icon name="lock-closed" size={18} tone="secondary" />
-          <Text variant="title2" accessibilityRole="header" style={styles.flex}>
-            {t('entry.papers.title')}
-          </Text>
-        </View>
+        {titled ? (
+          <View style={[styles.row, { gap: spacing.sm }]}>
+            <Icon name="lock-closed" size={18} tone="secondary" />
+            <Text variant="title2" accessibilityRole="header" style={styles.flex}>
+              {t('entry.papers.title')}
+            </Text>
+          </View>
+        ) : null}
         {paperSlots(rule, papers).map((slot) => {
           const label = slotLabel(slot);
           const paper = paperFor(slot, papers);
@@ -118,8 +121,8 @@ export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: I
           const uri = paper?.fileKind === 'image' && !isSealedPaper(paper.file) ? uriFor(paper.file) : null;
           return (
             <View key={key} style={[styles.row, { gap: spacing.md }]} testID={`paper-${key}`}>
-              <View style={[styles.icon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-                <Icon name={ICONS[slot.kind]} size={22} tone="primary" />
+              <View>
+                <IconTile icon={ICONS[slot.kind]} size={44} />
                 {alert ? <AlertDot size={18} style={styles.iconDot} testID={`paper-${key}-alert`} /> : null}
               </View>
               <View style={styles.flex}>

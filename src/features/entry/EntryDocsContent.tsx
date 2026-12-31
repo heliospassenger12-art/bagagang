@@ -5,7 +5,7 @@ import { formatMonthYear } from '@/domain/dates';
 import type { EntryInfo } from '@/domain/entryRules';
 import { t } from '@/i18n';
 import { openOfficialLink } from '@/services/officialLinks';
-import { Button, Icon, PressableScale, Text, useTheme, useToast } from '@/ui';
+import { Button, Icon, IconTile, PressableScale, Text, useTheme, useToast } from '@/ui';
 
 export interface EntryDocsContentProps {
   info: EntryInfo;
@@ -27,7 +27,7 @@ export function EntryDocsContent({ info, size = 'sheet' }: EntryDocsContentProps
   return (
     <View style={{ gap: big ? spacing.lg : spacing.md }}>
       <View style={[styles.row, { gap: spacing.sm }]}>
-        <Icon name={rule.document === 'passport' ? 'book' : 'id-card'} size={big ? 32 : 22} tone="primary" />
+        <IconTile icon={rule.document === 'passport' ? 'book' : 'id-card'} size={big ? 44 : 32} />
         <Text variant={big ? 'title2' : 'headline'} style={styles.flex} testID="entry-document">
           {t(`entry.document.${rule.document}`)}
         </Text>

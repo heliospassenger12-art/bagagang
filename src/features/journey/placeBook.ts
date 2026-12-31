@@ -1,8 +1,10 @@
 import { AIRPORTS } from '@/data/airports';
-import { DESTINATION_COUNTRIES, DESTINATIONS } from '@/data/destinations';
+import { FRENCH_TWINS } from '@/data/bookingTowns';
+import { DESTINATION_COUNTRIES, DESTINATIONS, writtenPlace } from '@/data/destinations';
 import { INSPIRATION } from '@/data/inspirationThemes';
 import { skiResorts } from '@/data/ski';
 import type { PlaceBook } from '@/domain/journeyPlan';
+import { shortPlaceName } from '@/domain/placeNames';
 import type { SearchBook, SearchTown } from '@/domain/placeSearch';
 import type { Rails } from '@/domain/rails';
 import { mainDestination, parseRoute } from '@/domain/roadTrip';
@@ -32,9 +34,14 @@ let known: { towns: SearchTown[]; resorts: SearchTown[]; airports: PlaceBook['ai
 /** Les villes de l'app et les idées de « Où partir ? » ; les stations de ski à part. Préparés une seule fois. */
 function knownPlaces() {
   if (known) return known;
-  const towns = DESTINATIONS.flatMap(({ name, country, aliases, timezone }) => {
+  const towns = DESTINATIONS.flatMap((place) => {
+    const { country, aliases, timezone } = place;
+    // « Lyon → Valence » reste en France : celle d'Espagne porte son pays.
+    const name = writtenPlace(place);
+    const french = place.frenchFirst ? FRENCH_TWINS.find((twin) => twin.key === place.key) : undefined;
     const point = knownStopPoint(name);
-    return point ? [town(name, point, timezone ?? zoneOf(country), DESTINATION_COUNTRIES[country]?.name ?? '', aliases)] : [];
+    const own = point ? [town(name, point, timezone ?? zoneOf(country), DESTINATION_COUNTRIES[country]?.name ?? '', aliases)] : [];
+    return french ? [town(shortPlaceName(french.name), french.point, zoneOf('FR'), DESTINATION_COUNTRIES.FR?.name ?? ''), ...own] : own;
   });
   const names = new Set(towns.map(({ name }) => name));
   const countries = Object.values(DESTINATION_COUNTRIES);

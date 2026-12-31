@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 
 import { catalogCityFor, catalogPlacesOf } from '@/data/catalog';
+import { ideaDestination } from '@/domain/ideas';
 import { skiResortFor, skiResorts } from '@/data/ski';
 import { isValidLatitude, isValidLongitude, type GeoPoint } from '@/domain/itinerary';
 import { isEatingPlace, isShopKind, rankPlaces, type Place, type RankedPlace } from '@/domain/places';
@@ -54,7 +55,7 @@ function useCityPlaces(name: string, country: string, point: GeoPoint | null): R
   }, [name, point, tiles]);
   return useMemo(() => {
     if (!point || ready?.tiles !== tiles) return null;
-    const known = catalogCityFor(name);
+    const known = catalogCityFor(country ? ideaDestination(name, countryLabel(country)) : name);
     const near = known && Math.abs(known.center.latitude - point.latitude) + Math.abs(known.center.longitude - point.longitude) < 1;
     const own: readonly Place[] = near ? catalogPlacesOf(known.key) : [];
     const sights = sightsNear(tiles.flatMap((tile) => byTile[tile] ?? []), point);
@@ -65,7 +66,6 @@ function useCityPlaces(name: string, country: string, point: GeoPoint | null): R
       return rankPlaces(close, { profiles: [], anchor: point, radiusKm: resortReachKm(close.filter((place) => !isEatingPlace(place)), point) });
     }
     return rankPlaces(pool, { profiles: [], anchor: point, radiusKm: SIGHT_KM });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name, country, point, tiles, ready, byTile]);
 }
 
@@ -88,7 +88,7 @@ export function CityIdeasScreen() {
   const title = shelf ? shelfLabel(shelf) : name;
   const all = (key: ShelfKey) => router.push(cityPath({ name, country, region, point: point ?? START }, key));
 
-  const header = <ScreenHeader title={title} subtitle={shelf ? name : place} back right={<InfoButton title={title} lines={ideaInfo(true)} testID="ideas-info" />} />;
+  const header = <ScreenHeader look="ideas" sticker="beacon" title={title} subtitle={shelf ? name : place} back right={<InfoButton title={title} lines={ideaInfo(true)} testID="ideas-info" />} />;
 
   if (shelf && ranked) {
     return (
@@ -117,7 +117,7 @@ export function CityIdeasScreen() {
         {ranked === null && point ? (
           <ActivityIndicator style={{ marginTop: spacing.lg }} color={colors.primary} accessibilityLabel={t('ideas.loading')} />
         ) : shelves.length === 0 ? (
-          <EmptyState icon="compass-outline" title={t('ideas.emptyCity')} actionLabel={country ? t('ideas.seeCountry', { country: countryLabel(country) }) : undefined} onAction={country ? () => router.push(countryPath(country)) : undefined} testID="ideas-city-empty" />
+          <EmptyState sticker="beacon" title={t('ideas.emptyCity')} actionLabel={country ? t('ideas.seeCountry', { country: countryLabel(country) }) : undefined} onAction={country ? () => router.push(countryPath(country)) : undefined} testID="ideas-city-empty" />
         ) : (
           shelves.map(({ key, places, total }) => (
             <PlaceShelf

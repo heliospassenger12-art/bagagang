@@ -14,10 +14,10 @@ export interface ExpenseUnavailableProps {
 export function ExpenseUnavailable({ tripId }: ExpenseUnavailableProps) {
   const leave = () => leaveToExpenses(tripId);
   return (
-    <Screen header={<ScreenHeader title={t('expenses.form.editTitle')} back={leave} />} testID="expense-unavailable">
+    <Screen header={<ScreenHeader look="money" title={t('expenses.form.editTitle')} back={leave} />} testID="expense-unavailable">
       <View style={styles.center}>
         <EmptyState
-          icon="receipt-outline"
+          sticker="cones"
           title={t('expenses.unavailable.title')}
           message={t('expenses.unavailable.message')}
           actionLabel={t('expenses.unavailable.back')}

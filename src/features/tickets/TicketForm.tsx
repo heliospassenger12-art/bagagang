@@ -23,7 +23,7 @@ import { attachTicketToEvent, createTicket, updateTicket } from '@/services/tick
 import {
   Button,
   Card,
-  Chip,
+  ChoiceTiles,
   DateField,
   Icon,
   MoreOptions,
@@ -229,7 +229,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={editing ? t('tickets.form.editTitle') : t(scope === 'program' ? 'tickets.form.createProgramTitle' : 'tickets.form.createTitle')} back={() => void askFirst(leave)} />}
+      header={<ScreenHeader look="tickets" sticker="paperPlane" title={editing ? t('tickets.form.editTitle') : t(scope === 'program' ? 'tickets.form.createProgramTitle' : 'tickets.form.createTitle')} back={() => void askFirst(leave)} />}
       footer={
         <Button
           title={editing ? t('tickets.form.save') : t('tickets.form.create')}
@@ -255,22 +255,14 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
           <Text variant="subhead" weight="medium" tone="secondary">
             {t('tickets.form.typeLabel')}
           </Text>
-          <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
-            {types.map((option) => (
-              <Chip
-                key={option}
-                label={ticketTypeLabel(option)}
-                icon={TICKET_TYPE_ICONS[option]}
-                selected={option === type}
-                onPress={() => {
-                  haptics.selection();
-                  setType(option);
-                  setTypeError(false);
-                }}
-                testID={`ticket-form-type-${option}`}
-              />
-            ))}
-          </View>
+          <ChoiceTiles
+            options={types.map((option) => ({ value: option, label: ticketTypeLabel(option), icon: TICKET_TYPE_ICONS[option], testID: `ticket-form-type-${option}` }))}
+            value={type}
+            onChange={(option) => {
+              setType(option);
+              setTypeError(false);
+            }}
+          />
           {typeError ? (
             <Text variant="footnote" tone="danger" accessibilityLiveRegion="polite" testID="ticket-form-type-error">
               {t('tickets.form.typeRequired')}

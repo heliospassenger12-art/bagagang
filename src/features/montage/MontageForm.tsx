@@ -204,7 +204,7 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={editing ? t('montage.form.editTitle') : t('montage.form.createTitle')} back />}
+      header={<ScreenHeader look="films" sticker="clapper" title={editing ? t('montage.form.editTitle') : t('montage.form.createTitle')} back />}
       footer={
         <SaveFor
           title={editing ? t('montage.form.save') : t('montage.form.create')}

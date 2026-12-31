@@ -16,6 +16,7 @@ paths:
   - "src/data/zones.ts"
   - "src/services/towns.ts"
   - "docs/pochettes/**"
+  - "docs/gang/**"
   - "docs/kling-ouverture/**"
   - "docs/logo/**"
 ---
@@ -60,7 +61,7 @@ paths:
   retour, qui est au plus tôt le lendemain ; le DÉPART SEUL suffit, « Sans date de retour » : c'est un ALLER SIMPLE, `Trip.oneWay`, `src/domain/oneWay.ts` ; ne jamais inventer ni
   réclamer un retour, ne jamais montrer `endDate` ni une durée dans ce cas : `formatTripDates` partout ; `endDate` n'est alors que la fin de la période à
   organiser ; en ligne `end_date` = `OPEN_END`, sans nouvelle colonne ; rangé avec les anciens voyages 30 jours après le départ) ; le voyage est CRÉÉ ici, puis `/trip/<id>/start?step=who|budget|where` (`TripStartScreen`) :
-  2 « Qui vient ? » (`WhoStep` : adultes, enfants, animaux ; chacun est dessiné, `TravelersStage` ; aucune invitation ici) ; 3 « Quel budget ? » (`BudgetStep`). Tout est enregistré au fur et à mesure : le
+  2 « Qui vient ? » (`WhoStep` : adultes, enfants, animaux ; aucune invitation ici ; scène `TravelersStage`, qui reste en haut quand on défile : voyageurs ILLUSTRÉS (`docs/gang/README.md`), jamais de petits bonshommes dessinés par le code ; enfants et ados ont leurs propres dessins ; chaque « + » a son entrée, jamais deux fois de suite la même (`arrivals.ts`), sauf le BÉBÉ : un fondu, rien d'autre ; « Réduire les animations » : chacun est là tout de suite) ; 3 « Quel budget ? » (`BudgetStep`). Tout est enregistré au fur et à mesure : le
   chevron revient en arrière sans rien perdre (`where` = la question 1 remplie, elle modifie le voyage). « Je pars en solo »
   règle l'étape Gang du fil ; « Passer » la laisse à faire. Fin : la page du voyage, directement, sans animation (28/12). Ne pas rajouter de question. Ensuite, le fil « Préparer le voyage » guide
   jusqu'au départ ; pendant et après, UNE suggestion (`NextStepCard`, `nextTripStep` ; au retour : le livre s'il y a des photos à soi sur l'appareil ; sinon, pour l'invité qui n'a jamais organisé de voyage, « À votre tour ? » vers `/trip/new` ; sinon les photos à ajouter), fermée pour de bon par sa croix.
@@ -69,7 +70,14 @@ paths:
   `src/data/destinations.ts`, recherche dans `src/domain/destinations.ts`), des régions, îles, pays et parcs (`ZONES`, liste écrite à la main dans
   `src/data/zones.ts` : « Bretagne », « Italie », « Disneyland ») et de toutes les villes (`useDestinationSearch`) ; un endroit reconnu règle fuseau et devise
   (jamais une devise que l'app ne gère pas) ; un endroit INCONNU ne bloque jamais la création et n'est jamais corrigé. « st malo » et une faute légère se
-  retrouvent. Un nom partagé (30/12) : la ville que tout le monde connaît, les autres sont proposées ; « , Portugal » ou « (Canada) » écrit est respecté.
+  retrouvent.
+  Un nom partagé par plusieurs pays (31/12, 8 336 noms, `docs/villes/doublons.py`) : seul, c'est la ville la plus connue vue de France (`renown` : la
+  française dès 50 000 habitants, sinon l'écart de taille décide). « Valence » est dans la Drôme, « Lagos » au Nigeria, « Vienne » en Autriche. Les autres
+  viennent APRÈS, pays et région sur leur propre ligne ; un village sans habitants connus (« Strasbourg (Canada) ») n'est proposé que si sa précision est
+  tapée. Une ville de `DESTINATIONS` au nom d'une grande ville française porte `frenchFirst` et ne se trouve qu'avec son pays. Tout ce que l'app écrit
+  elle-même dans une destination passe par `townText`, `writtenPlace` ou `placeInCountry`, jamais `city.name` brut ; un billet par `bookingCity` ou
+  `bookingStayCity` (gare, code postal, pays de l'adresse, ville de départ). `src/services/townTwins.test.ts` relit la liste entière.
+  « , Portugal » ou « (Canada) » écrit est respecté, une région aussi (« Winslow, Arizona »).
   Titres : `atPlace` (« en Corse », « au Japon ») et `fromPlace` (« d’Annecy »), jamais « à » ou « de » collé à la main devant une destination.
 
 - **Dates : on repart toujours de la dernière date vue** (`src/ui/dateAnchor.ts`, `DateField`) : valeur, sinon `openAt`, sinon la dernière
@@ -87,7 +95,7 @@ paths:
   la première) pour Activités, Organiser et la météo ; Transports liste toutes les étapes. Distances TOUJOURS « à vol
   d'oiseau » (`routeLegs`), jamais de temps de route inventé : « Voir la route » ouvre Plans / Google Maps. Point
   d'une étape (30/12) : TOUJOURS le sien (`knownStopPoint` ; villes lues à l'ouverture du voyage, `TripTowns`), jamais celui d'une voisine du catalogue
-  (Sagres et Lagos ne sont pas Faro) ; un nom partagé prend la ville qui est sur la route (`onTheWay` : Lagos après Sagres est au Portugal) ;
+  (Sagres et Lagos ne sont pas Faro) ; un nom partagé prend la ville qui est sur la route (`onTheWay` : Lagos après Sagres est au Portugal, Valence après Barcelone en Espagne) ;
   sinon cherché par son nom (Open-Meteo, comme la météo). Ville du jour : `stopOnDay`, `daysByStop` (nuits non décidées : on y est le jour d'arrivée,
   et la dernière étape jusqu'au bout). La route
   est tracée sur la Terre en 3D (`EarthCard`, étapes numérotées ; toucher une étape y vole). Valise : activité `roadTrip` (papiers,
