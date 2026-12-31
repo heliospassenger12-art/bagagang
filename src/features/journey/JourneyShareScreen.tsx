@@ -63,11 +63,11 @@ function Loader({ ctx }: { ctx: TripContext }) {
   const [asked] = useState(() => ({ edit: one(params.edit), gone: !!params.edit && !shown }));
 
   const source = event ? sourceOfEvent(event, ticket, me.id) : ticket ? sourceOfTicket(ticket, trip) : null;
-  const header = <ScreenHeader title={t('journey.form.title')} back={() => goBackOr(journeyPath(tripId))} />;
+  const header = <ScreenHeader look="route" sticker="scooter" title={t('journey.form.title')} back={() => goBackOr(journeyPath(tripId))} />;
   if (asked.gone) {
     return (
       <Screen header={header}>
-        <EmptyState icon="eye-off-outline" title={t('journey.form.gone')} />
+        <EmptyState sticker="beacon" title={t('journey.form.gone')} />
       </Screen>
     );
   }
@@ -189,7 +189,7 @@ function ShareForm({ ctx: { trip, tripId, me }, files, initial, number, numbered
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={t('journey.form.title')} back={() => goBackOr(journeyPath(tripId))} />}
+      header={<ScreenHeader look="route" sticker="scooter" title={t('journey.form.title')} back={() => goBackOr(journeyPath(tripId))} />}
       footer={
         <Button title={t(editId ? 'journey.form.save' : 'journey.form.submit')} icon="eye-outline" variant="accent" size="lg" fullWidth loading={saving} onPress={() => void submit()} testID="journey-form-submit" />
       }

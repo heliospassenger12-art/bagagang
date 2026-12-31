@@ -66,7 +66,6 @@ function useCityPlaces(name: string, country: string, point: GeoPoint | null): R
       return rankPlaces(close, { profiles: [], anchor: point, radiusKm: resortReachKm(close.filter((place) => !isEatingPlace(place)), point) });
     }
     return rankPlaces(pool, { profiles: [], anchor: point, radiusKm: SIGHT_KM });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name, country, point, tiles, ready, byTile]);
 }
 

@@ -4,7 +4,7 @@ import { FlatList, Image, StyleSheet, View } from 'react-native';
 import { thumbUrl } from '@/domain/placePhotos';
 import type { Place, RankedPlace } from '@/domain/places';
 import { t } from '@/i18n';
-import { Icon, PressableScale, RemoteImage, Text, elevation, useTheme } from '@/ui';
+import { Icon, iconColors, PressableScale, RemoteImage, solid, Text, elevation, useTheme } from '@/ui';
 
 import { awayOf, placeIcon, kindLabel, type AwayFrom } from './discoverDisplay';
 import { kindDrawing } from './kindArt';
@@ -93,14 +93,16 @@ function ShelfCard({ entry, from, onPress, testID }: { entry: RankedPlace; from:
 
 /** Photo du lieu (crédit sur sa fiche), sinon le dessin de son genre, sinon son icône. */
 function ShelfPhoto({ place }: { place: Place }) {
+  const icon = placeIcon(place);
+  const { fill, ink } = iconColors(icon);
   const { colors, radius, spacing } = useTheme();
   const photo = usePlacePhoto(place);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const shown = photo && failedUrl !== photo.url ? photo : null;
   const drawing = shown ? null : kindDrawing(place);
   return (
-    <View style={[styles.photo, { backgroundColor: colors.primarySoft, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg }]}>
-      <Icon name={placeIcon(place)} size={40} tone="primary" />
+    <View style={[styles.photo, { backgroundColor: fill, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg }]}>
+      <Icon name={solid(icon)} size={44} color={ink} />
       {shown ? (
         <RemoteImage source={{ uri: thumbUrl(shown, 500) }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => setFailedUrl(shown.url)} accessibilityIgnoresInvertColors />
       ) : drawing ? (

@@ -34,6 +34,7 @@ import {
   Divider,
   EmptyState,
   Icon,
+  IconTile,
   Screen,
   ScreenHeader,
   Text,
@@ -89,7 +90,7 @@ function PlaceLookup({ ctx, placeId, from }: { ctx: TripContext; placeId: string
   const place = known ?? shared;
   if (!place) {
     return (
-      <Screen header={<ScreenHeader title={t('discover.title')} back />} testID="place-unavailable">
+      <Screen header={<ScreenHeader look="ideas" title={t('discover.title')} back />} testID="place-unavailable">
         <EmptyState
           icon="compass-outline"
           title={t('discover.place.unavailableTitle')}
@@ -105,7 +106,7 @@ function PlaceLookup({ ctx, placeId, from }: { ctx: TripContext; placeId: string
 
 function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; from?: string }) {
   const { tripId, trip, me, members, usersById } = ctx;
-  const { colors, radius, spacing } = useTheme();
+  const { colors, spacing } = useTheme();
   const toast = useToast();
   const data = useDiscoverData(ctx);
   const [adding, setAdding] = useState(false);
@@ -221,14 +222,12 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
   ].filter((row): row is { icon: 'time-outline'; label: string; value: string } => row !== null);
 
   return (
-    <Screen scroll header={<ScreenHeader title={kindLabel(place.kind, place.topKind, place.name)} back />} testID="place-screen">
+    <Screen scroll header={<ScreenHeader look="ideas" sticker="worldGlobe" title={kindLabel(place.kind, place.topKind, place.name)} back />} testID="place-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
         <PlacePhotoHeader place={place} />
         {/* --- En-tête ----------------------------------------------------------------- */}
         <View style={[styles.row, { gap: spacing.md }]}>
-          <View style={[styles.hero, { backgroundColor: colors.primarySoft, borderRadius: radius.lg }]}>
-            <Icon name={placeIcon(place)} size={30} tone="primary" />
-          </View>
+          <IconTile icon={placeIcon(place)} size={56} />
           <View style={[styles.flex, { gap: spacing.xs }]}>
             <Text variant="title" accessibilityRole="header" testID="place-name">
               {place.name}

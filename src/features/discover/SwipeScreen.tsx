@@ -251,6 +251,8 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const maybeCount = history.filter((item) => item.action === 'maybe').length;
   const header = (
     <ScreenHeader
+      look="wishes"
+      sticker="hotAir"
       title={t('discover.swipe.title')}
       subtitle={current ? t('discover.swipe.progress', { current: index + 1, total: deck.length }) : undefined}
       back

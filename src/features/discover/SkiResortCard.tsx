@@ -12,7 +12,7 @@ import { t } from '@/i18n';
 import { openEventLink } from '@/services/localEvents';
 import { openOfficialLink } from '@/services/officialLinks';
 import { catalogPhoto } from '@/services/placePhotos';
-import { Badge, Button, Card, Chip, Icon, InfoButton, RemoteImage, Text, useTheme, useToast, type IconName } from '@/ui';
+import { Badge, Button, Card, Chip, IconTile, InfoButton, RemoteImage, Text, useTheme, useToast, type IconName } from '@/ui';
 
 import { skiAltitudeLabel } from './skiDisplay';
 
@@ -62,9 +62,7 @@ export function SkiResortCard({ resort, stayStart }: { resort: SkiResort; staySt
         </View>
       ) : null}
       <View style={[styles.row, { gap: spacing.md }]}>
-        <View style={[styles.icon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-          <Icon name="snow" size={24} tone="primary" />
-        </View>
+        <IconTile icon="snow" size={44} />
         <View style={[styles.flex, { gap: 2 }]}>
           <View style={[styles.row, { gap: spacing.sm }]}>
             <Badge text={t('discover.ski.badge')} />

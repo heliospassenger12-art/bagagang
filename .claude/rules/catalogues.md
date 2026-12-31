@@ -81,9 +81,11 @@ paths:
   mémoire : le test le compare à nos données. Pays : `ALL_COUNTRIES`. `catalogCityFor` ne donne que la ville écrite (jamais une voisine ni un homonyme :
   « Lagos » n'est pas l'Algarve) ; une ville hors catalogue montre aussi les lieux du catalogue tout proches (`catalogPlacesNear`). L'import d'un
   billet lit `BOOKING_PLACES` (villes qu'une réservation cite souvent), pas les fichiers.
-- **« Je cherche des idées »** (28/12, `/ideas`, `src/features/ideas/`, `src/domain/ideas.ts`, `src/services/ideas.ts`) : la pochette ouvre le
-  monde entier. Une recherche (pays, villes), UNE rangée de continents, puis des rangées de photos : à ne pas manquer, insolite, pays, tops 100,
-  « Où partir ? ». Page d'un pays (`/ideas/JP`), d'une ville (`/ideas/city`), listes entières ; tout mène à « Nouveau voyage », destination écrite.
+- **« Je cherche des idées »** (28/12, `/ideas`, `src/features/ideas/`, `src/domain/ideas.ts`, `src/services/ideas.ts`) : refait le 31/12
+  à la demande du propriétaire (les rangées de photos « ne donnent pas du tout envie »). On LANCE L'AVION EN PAPIER (`FlightScene.tsx` : tiré au
+  doigt ou « Décollage ! ») : il traverse les affiches d'« Où partir ? » et se pose sur une destination surprise (`src/domain/landing.ts`,
+  `useLandings.ts` : France, Europe ou monde ; jamais au hasard un pays en guerre, un cimetière, une statue ni une image de satellite).
+  Dessous, une recherche et cinq grandes tuiles, jamais de rangées ; les continents sont dans les listes. Mouvement réduit : ni vol ni nuages. Page d'un pays (`/ideas/JP`), d'une ville (`/ideas/city`), listes entières ; tout mène à « Nouveau voyage », destination écrite.
   `public/pays/` est GÉNÉRÉ (`docs/villes/pays.py`). Numéro = nombre d'articles, jamais une note ; l'insolite n'est pas numéroté (`Place.odd`).
 - **Dessins des villes** (`townArt(nom, pays)`, `src/services/townArt.ts`) : celui de l'app, sinon celui du site (`public/villes-dessins/`, vingt
   par pays, et pour la France les 200 plus grandes et 52 villes de vacances : `docs/villes/france.json`) ; « Illustration », jamais une photo. Couverture d'un voyage : `TripCoverImage` (l'image de l'app dessous, donc jamais de trou sans réseau).

@@ -5,7 +5,7 @@ import { searchThemes } from '@/domain/themeSearch';
 import { themeLayout, type EventTaste, type ThemeGroupKey, type Nearby, type ThemeSection, type TripStyle } from '@/domain/themeGroups';
 import type { InterestTheme } from '@/domain/types';
 import { t, tn } from '@/i18n';
-import { a11yState, Badge, Card, Icon, PressableScale, Text, tonePalette, useTheme, type IconName, type Tone } from '@/ui';
+import { a11yState, Badge, Card, Icon, IconTile, PressableScale, Text, useTheme, type IconName, type Tone } from '@/ui';
 
 import { EVENT_TASTE_ICONS, eventTasteLabel, THEME_ICONS, themeLabel } from './discoverDisplay';
 import { ThemeTile } from './ThemeTile';
@@ -155,9 +155,8 @@ export function ThemePicker({ themes, onToggle, events, style = 'any', nearby = 
 
 function GroupCard({ group, part, open, onToggleOpen }: { group: Group; part: 'featured' | 'others'; open: boolean; onToggleOpen: () => void }) {
   const theme = useTheme();
-  const { radius, spacing } = theme;
+  const { spacing } = theme;
   const look = GROUP_LOOK[group.key];
-  const palette = tonePalette(theme, look.tone);
   const title = t(`discover.themeGroups.${group.key}`);
   const chosen = chosenIn(group);
   const summary = (chosen.length > 0 ? chosen : group.options).map((option) => option.label).join(', ');
@@ -172,9 +171,7 @@ function GroupCard({ group, part, open, onToggleOpen }: { group: Group; part: 'f
         style={[styles.header, { gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.md }]}
         // Une catégorie peut être en deux morceaux (« Sport » : devant pour un bivouac, le reste dans « Autres envies »).
         testID={part === 'featured' ? `theme-group-${group.key}` : `theme-other-${group.key}`}>
-        <View style={[styles.icon, { backgroundColor: palette.soft, borderRadius: radius.pill }]}>
-          <Icon name={look.icon} size={20} color={palette.fg} />
-        </View>
+        <IconTile icon={look.icon} />
         <View style={styles.text}>
           <Text variant="headline">{title}</Text>
           {open ? null : (
