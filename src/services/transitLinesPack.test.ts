@@ -1,6 +1,6 @@
 /** Lignes préparées d'avance : lues sur le site, jamais redemandées à OpenStreetMap ; et jamais de recherche au point 0, 0. */
 import { readOpen } from './openFiles';
-import { downloadTransitLines, useTransitLines } from './transitLines';
+import { downloadTransitLines, loadPreparedLines, useTransitLines } from './transitLines';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -28,6 +28,26 @@ it('première fois : le fichier du site ; « Mettre à jour » : OpenStreetMap',
   expect(osm).not.toHaveBeenCalled();
   await downloadTransitLines(LYON, osm as never);
   expect(osm).toHaveBeenCalledTimes(2);
+});
+
+it('à l’ouverture de « Lignes » : le plan préparé arrive tout seul, une fois, sans jamais OpenStreetMap', async () => {
+  answer(FILE);
+  await loadPreparedLines(LYON);
+  expect(useTransitLines.getState().entries['45.76,4.83']).toMatchObject({ lines: [{ ref: 'A' }] });
+  await loadPreparedLines(LYON);
+  await loadPreparedLines({ latitude: 43.6, longitude: 1.44 });
+  expect(read).toHaveBeenCalledTimes(1);
+  expect(osm).not.toHaveBeenCalled();
+});
+
+it('des lignes relues du téléphone pendant la lecture du fichier restent', async () => {
+  const mine = { fetchedAt: '2027-01-02T10:00:00.000Z', lines: [] };
+  read.mockImplementation(async (_url, _ms, _cache, take) => {
+    useTransitLines.setState({ entries: { '45.76,4.83': mine } });
+    return take({ json: async () => FILE, arrayBuffer: async () => new ArrayBuffer(0) }, 0);
+  });
+  await loadPreparedLines(LYON);
+  expect(useTransitLines.getState().entries['45.76,4.83']).toEqual(mine);
 });
 
 it('fichier illisible : OpenStreetMap', async () => {

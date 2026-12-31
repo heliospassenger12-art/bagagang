@@ -37,6 +37,7 @@ paths:
   Serveurs Overpass : trois (`OVERPASS_URLS`). Essai RÉEL du catalogue du séjour le 24/12 depuis le cloud (Lyon, Strasbourg :
   les 7 parties arrivées, ~25 s par ville, par `overpass.openstreetmap.fr` ; les deux autres serveurs ne répondaient pas d'ici).
   Les plans des lignes n'ont pas été essayés ce jour-là.
+- À l'ouverture de « Lignes », le plan préparé s'affiche tout seul (`loadPreparedLines`) : le bouton « Télécharger » ne sert qu'aux villes sans plan préparé.
 - **« Lignes de métro et tram »** (`TransitLinesCard` dans Transports, `src/domain/transitLines.ts`,
   `src/services/transitLines.ts`) : téléchargées à la demande depuis OpenStreetMap (relations « route », étiquettes
   seulement) et gardées sur le téléphone (`escale.transit-lines.v1`, 12 villes) : numéro, terminus, couleur officielle.

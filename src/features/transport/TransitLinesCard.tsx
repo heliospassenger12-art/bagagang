@@ -1,12 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { GeoPoint } from '@/domain/itinerary';
 import { formatDayLong } from '@/domain/dates';
-import { TRANSIT_MODES, transitLineRoute, type TransitLine, type TransitMode } from '@/domain/transitLines';
+import { TRANSIT_MODES, transitKey, transitLineRoute, type TransitLine, type TransitMode } from '@/domain/transitLines';
 import { t, tn } from '@/i18n';
 import { useIsOffline } from '@/services/network';
-import { downloadTransitLines, storedTransitLines, useTransitLines } from '@/services/transitLines';
+import { downloadTransitLines, loadPreparedLines, storedTransitLines, useTransitLines } from '@/services/transitLines';
 import { Button, Card, CategoryTiles, Divider, Icon, InfoButton, PressableScale, Text, useTheme, useToast, type IconName, type Tone } from '@/ui';
 
 const MODE_ICONS: Record<TransitMode, IconName> = {
@@ -45,6 +45,13 @@ export function TransitLinesCard({ center, at }: { /** `null` : ville pas encore
   const [busy, setBusy] = useState(false);
   const [all, setAll] = useState(false);
   const [mode, setMode] = useState<TransitMode | 'all'>('all');
+
+  const centerKey = center ? transitKey(center) : null;
+  useEffect(() => {
+    if (!centerKey || offline) return;
+    const [latitude, longitude] = centerKey.split(',').map(Number);
+    void loadPreparedLines({ latitude: latitude!, longitude: longitude! });
+  }, [centerKey, offline]);
 
   const download = async () => {
     if (!center) return;

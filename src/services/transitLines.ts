@@ -98,8 +98,18 @@ async function linesFromPack(key: string): Promise<boolean> {
   const url = TRANSIT_PACKS.includes(key) ? siteFile(`stay/lignes/${key}.json`) : null;
   const entry = url && (await readOpen(url, PACK_MS, 'default', async (response) => sanitize({ entries: { [key]: await response.json() } }).entries[key] ?? null));
   if (!entry || entry.lines.length === 0) return false;
-  keep(key, () => entry);
+  // Des lignes arrivées entre-temps (relues du téléphone, mises à jour à la main) sont plus fraîches : on les garde.
+  keep(key, (old) => old ?? entry);
   return true;
+}
+
+/**
+ * À l'ouverture de « Lignes » : le plan livré avec le site s'affiche tout seul, sans bouton ni attente du catalogue du séjour.
+ * Rien n'est demandé à OpenStreetMap ; ville sans plan préparé, ou déjà gardée : rien ne se passe.
+ */
+export async function loadPreparedLines(center: GeoPoint): Promise<void> {
+  const key = transitKey(center);
+  if (key && !useTransitLines.getState().entries[key]) await linesFromPack(key);
 }
 
 /** Garde les lignes d'une ville ; les villes les plus anciennes sont oubliées. */
