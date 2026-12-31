@@ -400,6 +400,20 @@ export function sealCard(card: Row, tripId: string, userId: string, key: Uint8Ar
   return sealJson(card, key, sealContext('trip_cards', userId, tripId), random);
 }
 
+/** Une carte plus longue serait refusée par la base (`length(sealed) <= 8000`) : le contenu tient dans 46 blocs. */
+const CARD_BYTES = 46 * PADDING - 1;
+
+/** Signes qu'on peut encore ajouter à cette carte pour les marques d'étapes (`stepMarks.ts`). */
+export function roomInCard(card: Row): number {
+  return CARD_BYTES - utf8Encode(JSON.stringify({ ...card, steps: '' })).length;
+}
+
+/** Les marques d'étapes de sa carte, encore fermées ; `null` si la carte ne s'ouvre pas avec cette clé. */
+export function openCardSteps(sealed: unknown, tripId: string, userId: string, key: Uint8Array): { steps: unknown } | null {
+  const card = openJson(sealed, key, sealContext('trip_cards', userId, tripId));
+  return card && { steps: card.steps };
+}
+
 /** L'adresse de sa boîte (`keyBoxes.ts`), jointe à sa carte. */
 export function openCardBox(sealed: unknown, tripId: string, userId: string, key: Uint8Array): string | null {
   const box = openJson(sealed, key, sealContext('trip_cards', userId, tripId))?.box;

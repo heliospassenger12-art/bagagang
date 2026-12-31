@@ -7,10 +7,12 @@
  * Règle de confidentialité : on ne va jamais à un événement qu'on ne voit pas. `attendeesOf`
  * renvoie donc toujours des personnes qui le voient ; un écran ou un service qui veut ajouter
  * quelqu'un qui ne le voit pas doit d'abord élargir le partage (`widenShareFor`), en le disant.
+ * L'auteur choisit une liste, mais chacun répond pour soi (`stepVoices.ts`) : sa réponse passe avant.
  */
 import { startTimeKnown } from './eventTime';
 import { isExcursion } from './excursion';
 import { audienceOf, normalizeShare, PRIVATE, type ShareSettings } from './permissions';
+import { answerOf } from './stepVoices';
 import type { AttendeeMode, ID, PlanEvent, Subgroup, SubgroupColor, Trip } from './types';
 
 /** Couleurs proposées aux sous-groupes, dans l'ordre d'attribution. */
@@ -73,7 +75,7 @@ export type Attendance =
   | { mode: 'people'; userIds: ID[] };
 
 type AttendanceFields = Pick<PlanEvent, 'attendeeMode' | 'attendeeSubgroupId' | 'attendeeIds'>;
-type AttendeeEvent = Pick<PlanEvent, 'ownerId' | 'visibility' | 'sharedWith'> & AttendanceFields;
+type AttendeeEvent = Pick<PlanEvent, 'ownerId' | 'visibility' | 'sharedWith' | 'voices'> & AttendanceFields;
 
 /** Réglage « Qui y va ? » d'un événement ; `null` pour un ancien événement (= tous ceux qui le voient). */
 export function attendanceOf(event: AttendanceFields): Attendance | null {
@@ -134,12 +136,14 @@ export function intendedAttendees(
 }
 
 /**
- * Personnes qui vont réellement à l'événement : celles voulues ET qui le voient.
- * Un événement privé reste privé, même si son auteur y avait inscrit quelqu'un d'autre.
+ * Personnes qui vont réellement à l'événement : celles voulues ET qui le voient, sauf qui a dit « Je n'y vais pas », plus qui a
+ * dit « J'y vais ». Un événement privé reste privé, même si son auteur y avait inscrit quelqu'un d'autre. Peut être vide.
  */
 export function attendeesOf(event: AttendeeEvent, trip: Pick<Trip, 'memberIds'>, subgroups: readonly Subgroup[]): ID[] {
-  const viewers = new Set(audienceOf(event, trip));
-  return intendedAttendees(attendanceOf(event), event, trip, subgroups).filter((id) => viewers.has(id));
+  const viewers = audienceOf(event, trip);
+  const intended = intendedAttendees(attendanceOf(event), event, trip, subgroups).filter((id) => viewers.includes(id));
+  const added = viewers.filter((id) => !intended.includes(id) && answerOf(event, id) === true);
+  return [...intended.filter((id) => answerOf(event, id) !== false), ...added];
 }
 
 export function isAttending(
@@ -242,11 +246,13 @@ export function matchingSubgroup(
   subgroups: readonly Subgroup[],
 ): Subgroup | null {
   const attendance = attendanceOf(event);
-  if (attendance?.mode === 'subgroup') {
+  const answered = trip.memberIds.some((id) => answerOf(event, id) !== null);
+  if (attendance?.mode === 'subgroup' && !answered) {
     const group = subgroups.find((candidate) => candidate.id === attendance.subgroupId);
     if (group) return group;
   }
   const goers = new Set(attendeesOf(event, trip, subgroups));
+  if (goers.size === 0) return null;
   return (
     subgroups.find((group) => {
       const members = activeMembers(group, trip);

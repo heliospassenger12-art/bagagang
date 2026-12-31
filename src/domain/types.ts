@@ -384,6 +384,39 @@ export interface PlanEvent extends BaseEntity, Shareable {
   attendeeMode?: AttendeeMode;
   attendeeSubgroupId?: ID | null;
   attendeeIds?: ID[];
+  /** Dernier changement de jour ou d'heure : par qui, quand, et le début montré juste avant (`null` : personne ne l'avait vu). */
+  movedBy?: ID | null;
+  movedAt?: ISODateTime | null;
+  movedFrom?: ISODateTime | null;
+  /** Ce que chacun dit LUI-MÊME de l'étape (`stepVoices.ts`). Sur ce téléphone ; en ligne, dans la carte scellée de chacun. */
+  voices?: Record<ID, StepVoice>;
+  /** L'horaire écrit par l'auteur, quand celui qu'on montre vient d'un autre. Sur ce téléphone seulement. */
+  authored?: StepTimes;
+}
+
+/** L'horaire d'une étape, et d'où il vient. */
+export interface StepTimes {
+  startsAt: ISODateTime;
+  endsAt: ISODateTime | null;
+  movedBy: ID | null;
+  movedAt: ISODateTime | null;
+  movedFrom: ISODateTime | null;
+}
+
+export interface StepVoice {
+  /** « J'y vais » ou « Je n'y vais pas », et quand la personne l'a dit. */
+  answer?: { going: boolean; at: ISODateTime };
+  move?: StepMove;
+}
+
+/** Un autre jour ou une autre heure pour l'étape de quelqu'un d'autre. La durée reste celle de l'auteur. */
+export interface StepMove {
+  startsAt: ISODateTime;
+  /** Le début écrit par l'auteur à ce moment-là : s'il en change ensuite, le sien compte. */
+  base: ISODateTime;
+  /** Le début montré juste avant (« 20:00 → 21:00 »). */
+  from: ISODateTime;
+  at: ISODateTime;
 }
 
 export type AttendeeMode = 'all' | 'subgroup' | 'people';

@@ -99,6 +99,8 @@ export interface SyncState {
   lockedTripIds: ID[];
   /** Coordonnées déjà envoyées à chaque voyage chiffré (pour ne les renvoyer que si elles changent). */
   sentCards: Record<ID, string>;
+  /** Ce que ma carte en ligne de chaque voyage dit déjà des étapes (« J'y vais », heure changée : `markPrints`). */
+  saidSteps: Record<ID, string[]>;
   /** Avis écrits sans réseau, envoyés dès que possible. */
   pendingFeedback: FeedbackDraft[];
   /** Signalements de messages faits sans réseau, envoyés dès que possible. */
@@ -179,6 +181,7 @@ const initialState: SyncState = {
   savedKeyTrips: [],
   lockedTripIds: [],
   sentCards: {},
+  saidSteps: {},
   pendingFeedback: [],
   pendingReports: [],
   outbox: [],
@@ -223,6 +226,8 @@ export const syncState = {
       delete knownMembers[tripId];
       const sentCards = { ...state.sentCards };
       delete sentCards[tripId];
+      const saidSteps = { ...state.saidSteps };
+      delete saidSteps[tripId];
       const positionShares = { ...state.positionShares };
       delete positionShares[tripId];
       const guestPlaces = { ...state.guestPlaces };
@@ -237,6 +242,7 @@ export const syncState = {
         clearTripIds: state.clearTripIds.filter((id) => id !== tripId),
         knownMembers,
         sentCards,
+        saidSteps,
         positionShares,
         guestPlaces,
       };
@@ -280,6 +286,7 @@ export const NO_KEYS = {
   savedKeyTrips: [],
   lockedTripIds: [],
   sentCards: {},
+  saidSteps: {},
 } satisfies Partial<SyncState>;
 
 /** Vrai si ce voyage est partagé en ligne. */

@@ -52,15 +52,18 @@ import {
   TRIP_TABLES,
   withMontageClips,
 } from '@/domain/sync';
-import type { ID, Montage, TableName, Tables, Trip, User, UserProfile } from '@/domain/types';
+import type { ID, Montage, PlanEvent, TableName, Tables, Trip, User, UserProfile } from '@/domain/types';
 import { isUnnamed } from '@/domain/users';
 import { takeMyGuestPlaces } from '@/services/expenses';
 import { deleteFile } from '@/services/files';
+import { syncRemindersForCurrentUser } from '@/services/reminderSync';
+import { adoptMoves } from '@/services/stepVoices';
 
 import { supabaseClient } from './client';
 import { checkDevices } from './devices';
 import { RemoteFailure, supabaseRemote, type Remote } from './remote';
 import { isShut, MissingKey, sealedRemote } from './sealedRemote';
+import { addSteps, hasUnsaid, hearSteps, keepVoices } from './stepCards';
 import { followTripKeys, rotateDueKeys } from './tripKeys';
 import { checkSealing, isTripSealed, noteCompanions, syncKeyring, vault } from './vault';
 
@@ -122,6 +125,11 @@ function onLocalChange(change: Change): void {
   const me = syncState.get().accountUserId;
   if (!me) return;
   const row = (change.row ?? change.before) as unknown as Record<string, unknown> | undefined;
+  if (change.aside) {
+    // Ma réponse, ou l'heure que je change : elles partent dans ma carte, pas avec la ligne.
+    if (syncState.isTripOnline(row?.tripId as ID | undefined)) schedule(PUSH_DELAY_MS);
+    return;
+  }
   if (shouldSend(change.table, row, change.id, me)) {
     noteChange({ table: change.table, id: change.id, op: change.op });
     return;
@@ -454,7 +462,29 @@ function applyRow<K extends SyncedTable>(table: K, row: Tables[K]): void {
     if (others.some((other) => other?.tripId && other.tripId !== tripId)) return;
   }
   // Sinon, le serveur fait foi : il date lui-même chaque écriture (l'heure du téléphone peut être fausse).
-  db.applyRemote({ table, op: 'upsert', id: row.id, row, at: row.updatedAt }, { serverWins: true });
+  const ready = table === 'planEvents' ? (keepVoices(row as PlanEvent) as Tables[K]) : row;
+  db.applyRemote({ table, op: 'upsert', id: row.id, row: ready, at: row.updatedAt }, { serverWins: true });
+}
+
+/**
+ * Dernière version vue de chaque fiche et de chaque étape : les cartes ne sont relues que si l'une a changé (qui dépose sa carte
+ * renvoie sa fiche). Au démarrage, elles le sont une fois.
+ */
+const seenRows = new Map<string, unknown>();
+let stepsDue = true;
+
+function noteSeen(table: string, rows: readonly RemoteRow[]): void {
+  for (const row of rows) {
+    const key = `${table}/${String(row.id)}`;
+    if (seenRows.get(key) === row.synced_at) continue;
+    seenRows.set(key, row.synced_at);
+    stepsDue = true;
+  }
+}
+
+function forgetSeen(): void {
+  seenRows.clear();
+  stepsDue = true;
 }
 
 /** Fichiers (chemins relatifs) cités par une ligne du téléphone. */
@@ -548,6 +578,7 @@ async function refreshMembers(remote: Remote, tripId: ID, me: ID, everyone = fal
   }
   setKnownMembers(tripId, memberIds);
   if (trip && trip.memberIds.join() !== merged.join()) {
+    stepsDue = true;
     // Même `updatedAt` : seule la liste des participants change (sans passer par la file d'envoi).
     db.applyRemote({ table: 'trips', op: 'upsert', id: tripId, row: { ...trip, memberIds: merged }, at: trip.updatedAt });
   }
@@ -571,6 +602,7 @@ export async function fetchTripFully(remote: Remote, tripId: ID, me: ID): Promis
     else rows.forEach((raw) => applyRow(table, fromRemoteRow(table, raw)));
     rows.forEach((raw) => authors.push(...authorsOf(raw)));
   }
+  stepsDue = true;
   // Anciens participants cités (payeur d'une vieille dépense, auteur d'un message…).
   await fetchMissingUsers(remote, authors);
   const { lockedTripIds, openedTripIds } = syncState.get();
@@ -663,9 +695,10 @@ async function prepareKeys(remote: Remote, me: ID): Promise<void> {
 
 /**
  * Dépose mes coordonnées, chiffrées, dans chaque voyage chiffré où elles ont changé ; ma fiche est
- * ensuite renvoyée, pour que les autres téléphones voient qu'il y a du nouveau.
+ * ensuite renvoyée, pour que les autres téléphones voient qu'il y a du nouveau. `steps` : aussi dès que j'ai quelque chose à dire
+ * d'une étape (après la réception : on connaît alors toutes celles dont un autre de mes téléphones a parlé).
  */
-async function sendCards(remote: Remote, me: ID): Promise<void> {
+async function sendCards(remote: Remote, me: ID, steps = false): Promise<void> {
   const user = db.get('users', me);
   // Trousseau fermé, fiche pas encore relue : ce téléphone ne connaît peut-être pas ses vraies coordonnées.
   if (!user || isUnnamed(user) || !vault.active() || !vault.selfReady()) return;
@@ -679,17 +712,20 @@ async function sendCards(remote: Remote, me: ID): Promise<void> {
     const epoch = syncState.get().tripEpochs[tripId] ?? 0;
     let card: RemoteRow = { ...contacts, box };
     const print = JSON.stringify([card, epoch]);
-    if (!key || syncState.get().strandedTripIds.includes(tripId) || syncState.get().sentCards[tripId] === print || waitingInOutbox('trips', tripId)) continue;
+    if (!key || syncState.get().strandedTripIds.includes(tripId) || waitingInOutbox('trips', tripId)) continue;
+    if (syncState.get().sentCards[tripId] === print && !(steps && hasUnsaid(tripId, me))) continue;
     if (refusedCards.get(tripId) === print) continue;
+    const mine = (await remote.selectWhere('trip_cards', 'trip_id', [tripId])).find((row) => row.user_id === me);
     if (empty && !syncState.get().sentCards[tripId]) {
       // Rien à dire et rien envoyé d'ici : on garde ce qu'un autre de mes téléphones a déposé.
-      const mine = (await remote.selectWhere('trip_cards', 'trip_id', [tripId])).find((row) => row.user_id === me);
       const known = vault.readingKeys(tripId).map((one) => openCard(mine?.sealed, tripId, me, one)).find((one) => one !== null);
       if (known) card = { ...known, name: contacts.name, color: contacts.color, box };
     }
     try {
-      await remote.saveCard(tripId, me, sealCard(card, tripId, me, key, vault.random));
+      const full = addSteps(card, mine, tripId, me, key);
+      await remote.saveCard(tripId, me, sealCard(full.card, tripId, me, key, vault.random));
       syncState.set({ sentCards: { ...syncState.get().sentCards, [tripId]: print } });
+      full.sent();
       // Notée dans la file : même si l'app se ferme ici, les autres seront prévenus.
       noteChange({ table: 'users', id: me, op: 'upsert' });
       sent = true;
@@ -830,9 +866,9 @@ async function pull(remote: Remote, me: ID): Promise<void> {
     if (db.get('trips', tripId) && syncState.isTripOnline(tripId)) touchedTrips.add(tripId);
     else newTrips.add(tripId);
   }
-  for (const raw of await readSince(remote, 'users')) {
-    applyUser(raw);
-  }
+  const users = await readSince(remote, 'users');
+  users.forEach(applyUser);
+  noteSeen('users', users);
   // Ma fiche privée (le serveur ne renvoie que la sienne). Si une fiche locale attend l'envoi, même
   // sous un autre identifiant (2e téléphone), c'est l'envoi qui choisira la plus récente des deux.
   const profileWaiting = syncState.get().outbox.some((entry) => entry.table === 'profiles');
@@ -854,12 +890,21 @@ async function pull(remote: Remote, me: ID): Promise<void> {
     }
     if (table === 'montages') (await withVisibleClips(remote, known)).forEach((montage) => applyRow('montages', montage));
     else known.forEach((raw) => applyRow(table, fromRemoteRow(table, raw)));
+    if (table === 'planEvents') noteSeen(table, known);
   }
   await fetchMissingUsers(remote, authors);
 
   for (const tripId of newTrips) await fetchTripFully(remote, tripId, me);
   for (const tripId of touchedTrips) if (!newTrips.has(tripId)) await refreshMembers(remote, tripId, me);
   takeMyGuestPlaces(me);
+
+  if (stepsDue) {
+    await hearSteps(remote, me);
+    stepsDue = false;
+    // Une étape a pu changer d'heure, ou de monde : ses rappels suivent sans attendre la prochaine ouverture.
+    void syncRemindersForCurrentUser();
+  }
+  await adoptMoves(me);
 
   if (!syncState.get().pulledOnce) {
     syncState.set({ pulledOnce: true });
@@ -930,6 +975,7 @@ export async function syncNow(): Promise<void> {
           await sendCards(remote, me);
           await changeKeys(remote, me);
           await pull(remote, me);
+          await sendCards(remote, me, true);
           await downloadMissingFiles(remote);
           await sweepOrphanFiles(remote);
           await checkDevices(remote).catch((error) => console.warn('[sync] appareils non lus', error));
@@ -965,6 +1011,7 @@ let stopFns: (() => void)[] = [];
  */
 export function startSync(): () => void {
   stopSync();
+  forgetSeen();
   stopFns.push(db.subscribe(onLocalChange));
   const remote = currentRemote();
   if (remote && syncState.get().accountUserId) stopFns.push(remote.watch(requestSync));
@@ -1025,6 +1072,7 @@ export async function settleForTests(): Promise<void> {
   failedDownloads.clear();
   localFailures.clear();
   refusedCards.clear();
+  forgetSeen();
   if (timer) clearTimeout(timer);
   timer = null;
   if (running) await running;

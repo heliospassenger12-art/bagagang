@@ -118,6 +118,8 @@ const SEALED_ONLY: Record<string, Record<string, Check>> = {
     edited_by: filled,
     edited_at: moment,
   },
+  // Dernier changement d'heure : par qui, quand, et le début d'avant (`stepVoices.ts`).
+  plan_events: { moved_by: filled, moved_at: moment, moved_from: moment },
 };
 
 /** La même ligne, sans les champs que la base ne connaît pas (voyage envoyé en clair). */

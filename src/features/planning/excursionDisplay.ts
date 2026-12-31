@@ -1,6 +1,6 @@
 /** Icônes et libellés des excursions guidées, et des événements en général (une excursion est rangée comme une activité). */
 import { formatDayShort, zonedDayOf } from '@/domain/dates';
-import { eventDay, startTimeKnown } from '@/domain/eventTime';
+import { eventDay, isHomeStay, startTimeKnown } from '@/domain/eventTime';
 import { readExcursion, type ExcursionKind } from '@/domain/excursion';
 import type { ID, PlanEvent, Trip } from '@/domain/types';
 import { t } from '@/i18n';
@@ -42,13 +42,7 @@ export function excursionsPath(tripId: ID): string {
   return `/trip/${tripId}/discover/excursions`;
 }
 
-/**
- * Chez soi ou chez des proches : un logement créé sans rappel ni billet, à une heure posée par l'app (jamais 0 h, qui dit
- * une réservation importée sans heure d'arrivée). Ni heures ni rappels à l'écran : on n'y fait pas de « check-in ».
- */
-export function isHomeStay(event: PlanEvent): boolean {
-  return event.type === 'lodging' && event.reminders.length === 0 && !event.ticketId && startTimeKnown(event);
-}
+export { isHomeStay };
 
 type TripDates = Pick<Trip, 'startDate' | 'endDate' | 'oneWay'>;
 

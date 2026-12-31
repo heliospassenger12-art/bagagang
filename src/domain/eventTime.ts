@@ -26,6 +26,14 @@ export function startTimeKnown(event: StartTime): boolean {
   return !atMidnight(event.startsAt, event.startTimezone) || event.reminders.length > 0;
 }
 
+/**
+ * Chez soi ou chez des proches : un logement créé sans rappel ni billet, à une heure posée par l'app (jamais 0 h, qui dit
+ * une réservation importée sans heure d'arrivée). Ni heures ni rappels à l'écran : on n'y fait pas de « check-in ».
+ */
+export function isHomeStay(event: StartTime & Pick<PlanEvent, 'type' | 'ticketId'>): boolean {
+  return event.type === 'lodging' && event.reminders.length === 0 && !event.ticketId && startTimeKnown(event);
+}
+
 /** Heure de fin connue. On ne quitte pas un logement « à minuit », et une étape sans heure de début n'en a pas à la fin : seul le jour compte alors. */
 export function endTimeKnown(event: EventSpan): boolean {
   if (!event.endsAt) return false;

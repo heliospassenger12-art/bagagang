@@ -68,6 +68,8 @@ export interface Change<K extends TableName = TableName> {
   before?: Tables[K];
   at: ISODateTime;
   origin: 'local' | 'remote';
+  /** Seuls des champs gardés ici ont changé (`LOCAL_ONLY_FIELDS`, src/domain/sync.ts) : la ligne ne part pas pour autant. */
+  aside?: boolean;
 }
 
 export const useDbStore = create<TableState>()(
@@ -136,6 +138,12 @@ export const db = {
     writeRow(table, row);
     emit({ table, op: 'upsert', id, row, at: row.updatedAt, origin: 'local' });
     return row;
+  },
+
+  /** Range une ligne dont seuls des champs propres à ce téléphone ont changé : `updatedAt` reste, la ligne n'est pas renvoyée. */
+  putAside<K extends TableName>(table: K, row: Tables[K]): void {
+    writeRow(table, row);
+    emit({ table, op: 'upsert', id: row.id, row, at: nowIso(), origin: 'local', aside: true });
   },
 
   remove<K extends TableName>(table: K, id: ID): void {

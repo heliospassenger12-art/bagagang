@@ -1,8 +1,9 @@
 /**
  * Planning (vols, trains, hébergements, activités…) : toutes les écritures.
  * Un événement est privé par défaut ; seul son propriétaire le modifie, le
- * supprime ou change son partage. Chaque écriture relance la synchronisation
- * des rappels (notifications locales).
+ * supprime ou change son partage (les autres : leur réponse et l'heure, voir
+ * `stepVoices.ts`). Chaque écriture relance la synchronisation des rappels
+ * (notifications locales).
  */
 import { db } from '@/data/db';
 import { newEntity, newId } from '@/data/ids';
@@ -11,6 +12,7 @@ import { EXCURSION_REMINDERS, isExcursion } from '@/domain/excursion';
 import { isTransport, isValidLatitude, isValidLongitude, roundCoordinate } from '@/domain/itinerary';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import { defaultReminders } from '@/domain/reminders';
+import { authoredTimes, traceOf } from '@/domain/stepVoices';
 import type { Attendance } from '@/domain/subgroups';
 import type { ID, ISODateTime, PlanEvent, PlanEventType, Reminder, Ticket, TimeZone } from '@/domain/types';
 
@@ -161,6 +163,8 @@ export async function updatePlanEvent(
 ): Promise<PlanEvent> {
   const event = requireRow('planEvents', eventId);
   requireCanManage(event, actorId);
+  // L'heure montrée vient peut-être de quelqu'un d'autre : l'enregistrer telle quelle, c'est la reprendre à son compte.
+  const written = authoredTimes(event);
   const startsAt = patch.startsAt ?? event.startsAt;
   const endsAt = patch.endsAt === undefined ? event.endsAt : patch.endsAt;
   checkDates(startsAt, endsAt);
@@ -169,7 +173,9 @@ export async function updatePlanEvent(
   const next: Partial<PlanEvent> = {
     startsAt: new Date(startsAt).toISOString(),
     endsAt: endsAt ? new Date(endsAt).toISOString() : null,
+    authored: undefined,
   };
+  if (Date.parse(startsAt) !== Date.parse(event.startsAt)) Object.assign(next, traceOf(event, actorId, new Date()));
   if (point) {
     next.latitude = point.latitude;
     next.longitude = point.longitude;
@@ -197,7 +203,7 @@ export async function updatePlanEvent(
   if (patch.ticketId !== undefined) next.ticketId = patch.ticketId;
   if (patch.reminders !== undefined) next.reminders = buildReminders(patch.reminders, event.reminders);
   // On n'en savait que le jour, voici son heure : ses rappels habituels.
-  else if (patch.startsAt !== undefined && !startTimeKnown(event) && !atMidnight(startsAt, patch.startTimezone ?? event.startTimezone)) {
+  else if (patch.startsAt !== undefined && !startTimeKnown({ ...event, ...written }) && !atMidnight(startsAt, patch.startTimezone ?? event.startTimezone)) {
     next.reminders = buildReminders(isExcursion(event) ? [...EXCURSION_REMINDERS] : defaultReminders(patch.type ?? event.type));
   }
   const updated = db.update('planEvents', eventId, next) ?? event;
@@ -208,7 +214,7 @@ export async function updatePlanEvent(
     const main = ticket.id === updated.ticketId;
     const mirror: Partial<Ticket> = {};
     // Le billet d'un autre voyageur pour le même train : il garde son nom et sa référence, et suit l'heure si c'était la même.
-    if (main || ticket.startsAt === event.startsAt) {
+    if (main || ticket.startsAt === written.startsAt) {
       if (patch.startsAt !== undefined) mirror.startsAt = updated.startsAt;
       if (patch.startTimezone !== undefined) mirror.timezone = updated.startTimezone;
     }
@@ -228,7 +234,10 @@ export async function updatePlanEvent(
 
 /** Passe l'événement en privé, partagé au groupe ou à certains participants. */
 export async function setPlanEventShare(eventId: ID, share: ShareSettings, actorId: ID): Promise<PlanEvent> {
-  const updated = applyShare('planEvents', eventId, share, actorId);
+  const before = requireRow('planEvents', eventId).visibility;
+  let updated = applyShare('planEvents', eventId, share, actorId);
+  // Montrée pour la première fois : personne n'a connu ses anciennes heures, on n'annonce pas de changement.
+  if (before === 'private' && updated.movedFrom) updated = db.update('planEvents', eventId, { movedFrom: null }) ?? updated;
   void syncRemindersForCurrentUser();
   return updated;
 }

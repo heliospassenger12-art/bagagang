@@ -188,6 +188,8 @@ const LOCAL_ONLY_FIELDS: Partial<Record<TableName, readonly string[]>> = {
   // `Trip.memberIds` vit dans la table trip_members.
   // `Trip.oneWay` s'écrit dans `end_date` (`OPEN_END`).
   trips: ['memberIds', 'oneWay'],
+  // Ce que chacun dit d'une étape : chez lui, dans sa carte scellée (`stepMarks.ts`).
+  planEvents: ['voices', 'authored'],
 };
 
 /** Colonnes numériques que la base peut renvoyer en texte (grands entiers, décimaux). */
@@ -277,10 +279,11 @@ export function normalizeTimestamp(value: unknown): unknown {
  */
 export function fromRemoteRow<K extends SyncedTable>(table: K, raw: RemoteRow, extra?: Partial<Tables[K]>): Tables[K] {
   const numeric: readonly string[] = NUMERIC_FIELDS[table] ?? [];
+  const local: readonly string[] = LOCAL_ONLY_FIELDS[table] ?? [];
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(raw)) {
-    if (key === 'synced_at') continue;
     const camel = snakeToCamel(key);
+    if (key === 'synced_at' || local.includes(camel)) continue;
     if (key.endsWith('_at')) out[camel] = normalizeTimestamp(value);
     else if (numeric.includes(camel) && value !== null) out[camel] = Number(value);
     else out[camel] = value;

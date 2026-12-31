@@ -16,9 +16,11 @@
  */
 import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
+import { answerOf, withAnswer } from '@/domain/stepVoices';
 import {
   activeMembers,
   attendanceFields,
+  attendeesOf,
   hiddenAttendees,
   nextSubgroupColor,
   sameSubgroupName,
@@ -196,7 +198,14 @@ export async function setPlanEventAttendance(
   requireCanManage(event, actorId);
   const trip = requireTripMember(event.tripId, actorId);
   const { fields, share } = resolveAttendance(trip, event, attendance, options.widenShare === true);
-  const updated = db.update('planEvents', eventId, { ...fields, ...(share ?? {}) }) ?? event;
+  let updated = db.update('planEvents', eventId, { ...fields, ...(share ?? {}) }) ?? event;
+  // L'auteur avait répondu pour lui-même : la liste qu'il vient de choisir dit s'il y va. Les autres gardent leur réponse.
+  const answer = answerOf(updated, actorId);
+  const listed = attendeesOf({ ...updated, voices: undefined }, trip, subgroupsVisibleTo(trip.id, actorId)).includes(actorId);
+  if (answer !== null && answer !== listed) {
+    updated = { ...updated, voices: withAnswer(updated, actorId, listed, new Date()) };
+    db.putAside('planEvents', updated);
+  }
   void syncRemindersForCurrentUser();
   return updated;
 }
