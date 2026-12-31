@@ -6,6 +6,7 @@ import { eventDay } from '@/domain/eventTime';
 import { addedExpenseNews, editedExpenseNews, movedEventNews, newsSince, tripNews, type NewsEntry, type NewsLine } from '@/domain/news';
 import { canView, canViewMedia } from '@/domain/permissions';
 import type { ID, Trip } from '@/domain/types';
+import { findPlace } from '@/features/discover/discoverDisplay';
 import { moveLine } from '@/features/planning/planModel';
 
 /** Ce que les AUTRES ont ajouté depuis ma dernière lecture, seulement ce que j'ai le droit de voir. */
@@ -28,7 +29,8 @@ export function useTripNews(trip: Trip, meId: ID): { lines: NewsLine[]; total: n
     ];
     for (const row of interests) {
       if (!canView(row, meId, trip)) continue;
-      for (const wish of row.wishes) entries.push({ kind: 'wish', authorId: row.ownerId, at: wish.addedAt, title: wish.name, opens: wish.placeId });
+      // Une envie d'une ancienne version, sur un lieu que ce téléphone n'a jamais chargé, n'a pas de fiche : on ouvre la liste.
+      for (const wish of row.wishes) entries.push({ kind: 'wish', authorId: row.ownerId, at: wish.addedAt, title: wish.name, opens: wish.kind || findPlace(wish.placeId) ? wish.placeId : undefined });
       for (const idea of row.ideas ?? []) entries.push({ kind: 'wish', authorId: row.ownerId, at: idea.addedAt, title: idea.title });
     }
     for (const event of seenEvents) {

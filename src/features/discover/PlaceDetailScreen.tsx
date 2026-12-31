@@ -20,6 +20,7 @@ import { capacityLabel, hoursLabel, sportsLabel } from '@/features/stay/stayDisp
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { openBookingLink } from '@/services/booking';
+import { sendPlaceToChat } from '@/services/chatShare';
 import { openOfficialLink } from '@/services/officialLinks';
 import { addWish, removeWish } from '@/services/discover';
 import { haptics } from '@/services/haptics';
@@ -64,6 +65,7 @@ import { PlaceMap } from './PlaceMap';
 import { PlacePhotoHeader } from './PlacePhotoHeader';
 import { clearSlotTarget, slotTargetLabel, useSlotTarget } from './slotTarget';
 import { useDiscoverData } from './useDiscoverData';
+import { useGangPlace } from './useGangPlace';
 
 /** Fiche d'un lieu : description, durée, horaires, prix, itinéraire, ajout au programme et aux envies. */
 export function PlaceDetailScreen() {
@@ -78,7 +80,8 @@ export function PlaceDetailScreen() {
 
 function PlaceLookup({ ctx, placeId, from }: { ctx: TripContext; placeId: string; from?: string }) {
   const { places } = useDiscoverData(ctx);
-  const place = findPlace(placeId) ?? places.find((item) => item.id === placeId);
+  const gangPlace = useGangPlace(ctx, placeId);
+  const place = findPlace(placeId) ?? places.find((item) => item.id === placeId) ?? gangPlace;
   if (!place) {
     return (
       <Screen header={<ScreenHeader title={t('discover.title')} back />} testID="place-unavailable">
@@ -96,7 +99,7 @@ function PlaceLookup({ ctx, placeId, from }: { ctx: TripContext; placeId: string
 }
 
 function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; from?: string }) {
-  const { tripId, trip, me, usersById } = ctx;
+  const { tripId, trip, me, members, usersById } = ctx;
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
   const data = useDiscoverData(ctx);
@@ -155,6 +158,16 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
         haptics.success();
         toast.show(t('discover.place.wishAdded'), { tone: 'success', icon: 'heart' });
       }
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    }
+  };
+
+  const sendToChat = async () => {
+    try {
+      await sendPlaceToChat(tripId, place, me.id);
+      haptics.success();
+      toast.show(t('chatShare.sent'), { tone: 'success', icon: 'chatbubbles' });
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     }
@@ -289,6 +302,16 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
               testID="place-directions"
             />
           </View>
+          {members.length > 1 ? (
+            <Button
+              title={t('chatShare.action')}
+              icon="chatbubbles-outline"
+              variant="secondary"
+              onPress={() => void sendToChat()}
+              fullWidth
+              testID="place-chat"
+            />
+          ) : null}
           {website ? (
             <Button
               title={t('discover.place.website')}
@@ -325,20 +348,22 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
         <PlaceMap place={place} />
 
         {/* --- Thèmes et goûts du groupe ------------------------------------------------------- */}
-        <View style={{ gap: spacing.sm }}>
-          <Text variant="headline">{t('discover.place.themes')}</Text>
-          <View style={[styles.wrap, { gap: spacing.sm }]}>
-            {place.themes.map((theme) => (
-              <Chip key={theme} label={themeLabel(theme)} icon={THEME_ICONS[theme]} selected={match.matchedThemes.includes(theme)} />
-            ))}
+        {place.themes.length > 0 ? (
+          <View style={{ gap: spacing.sm }}>
+            <Text variant="headline">{t('discover.place.themes')}</Text>
+            <View style={[styles.wrap, { gap: spacing.sm }]}>
+              {place.themes.map((theme) => (
+                <Chip key={theme} label={themeLabel(theme)} icon={THEME_ICONS[theme]} selected={match.matchedThemes.includes(theme)} />
+              ))}
+            </View>
+            <View style={[styles.row, { gap: spacing.sm, marginTop: spacing.xs }]}>
+              {likers.length > 0 ? <AvatarStack users={likers} size={24} ringColor={colors.background} /> : null}
+              <Text variant="footnote" tone="secondary" style={styles.flex}>
+                {likers.length > 0 ? `${t('discover.place.whoLikes')} ${joinNames(likerNames)}` : t('discover.place.nobodyYet')}
+              </Text>
+            </View>
           </View>
-          <View style={[styles.row, { gap: spacing.sm, marginTop: spacing.xs }]}>
-            {likers.length > 0 ? <AvatarStack users={likers} size={24} ringColor={colors.background} /> : null}
-            <Text variant="footnote" tone="secondary" style={styles.flex}>
-              {likers.length > 0 ? `${t('discover.place.whoLikes')} ${joinNames(likerNames)}` : t('discover.place.nobodyYet')}
-            </Text>
-          </View>
-        </View>
+        ) : null}
 
         {/* --- Activités proches ----------------------------------------------------------------- */}
         <Card

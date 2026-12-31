@@ -1123,6 +1123,10 @@ export const DEFAULT_DURATION_BY_KIND: Record<PlaceKind, number> = {
   travelAgency: 30,
 };
 
+export function isPlaceKind(value: unknown): value is PlaceKind {
+  return typeof value === 'string' && Object.keys(DEFAULT_DURATION_BY_KIND).includes(value);
+}
+
 /** Guides et agences (« Excursions ») : l'étiquette le dit (`office=guide`, `shop=travel_agency`), jamais le nom. */
 export const GUIDE_FILTERS = { guides: ['["office"="guide"]'], agencies: ['["shop"="travel_agency"]'] } as const;
 

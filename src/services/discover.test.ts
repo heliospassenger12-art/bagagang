@@ -71,6 +71,15 @@ describe('goûts et envies', () => {
     expect(interestsOf(rows(), TRIP, 'lea')!.wishes).toEqual([]);
   });
 
+  it('une envie garde le genre de son lieu, pour ouvrir sa fiche chez les autres', async () => {
+    await discover.addWish(TRIP, COLISEE, 'lea');
+    await discover.setWishMust(TRIP, 'rome-colosseum', true, 'lea');
+    expect(interestsOf(rows(), TRIP, 'lea')!.wishes).toMatchObject([{ kind: 'monument', must: true }]);
+    await discover.setWishMust(TRIP, 'rome-colosseum', false, 'lea');
+    await discover.addMaybe(TRIP, COLISEE, 'lea');
+    expect(interestsOf(rows(), TRIP, 'lea')).toMatchObject({ wishes: [], maybes: [{ kind: 'monument' }] });
+  });
+
   it('incontournable : un par jour de voyage, pas plus ; change de niveau sans doublon', async () => {
     const trip = db.get('trips', TRIP)!;
     db.update('trips', TRIP, { endDate: trip.startDate }); // voyage d'un jour : un seul incontournable

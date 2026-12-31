@@ -82,7 +82,10 @@ export async function toggleMyTheme(tripId: ID, theme: InterestTheme, actorId: I
   return save(row, { themes: normalizeThemes(next) });
 }
 
-function wishFrom(place: Pick<Place, 'id' | 'name' | 'latitude' | 'longitude'>): WishPlace {
+/** Un lieu à mettre dans une liste d'envies. Son genre suit quand on le connaît. */
+export type WishedPlace = Pick<Place, 'id' | 'name' | 'latitude' | 'longitude'> & Partial<Pick<Place, 'kind'>>;
+
+function wishFrom(place: WishedPlace): WishPlace {
   if (!place.id || !place.name.trim()) throw new ServiceError('invalid', 'place');
   if (!isValidLatitude(place.latitude) || !isValidLongitude(place.longitude)) {
     throw new ServiceError('invalid', 'latitude/longitude');
@@ -93,6 +96,7 @@ function wishFrom(place: Pick<Place, 'id' | 'name' | 'latitude' | 'longitude'>):
     latitude: roundCoordinate(place.latitude),
     longitude: roundCoordinate(place.longitude),
     addedAt: new Date().toISOString(),
+    ...(place.kind ? { kind: place.kind } : null),
   };
 }
 
@@ -110,7 +114,7 @@ function mustsLeftFor(row: TripInterests, exceptPlaceId?: string): number {
  */
 export async function addWish(
   tripId: ID,
-  place: Pick<Place, 'id' | 'name' | 'latitude' | 'longitude'>,
+  place: WishedPlace,
   actorId: ID,
   options: { must?: boolean } = {},
 ): Promise<TripInterests> {
@@ -134,7 +138,7 @@ export async function setWishMust(tripId: ID, placeId: string, must: boolean, ac
   const row = ensureOwnRow(tripId, actorId);
   const wish = row.wishes.find((item) => item.placeId === placeId);
   if (!wish) throw new ServiceError('not-found', `wish/${placeId}`);
-  return addWish(tripId, { id: wish.placeId, name: wish.name, latitude: wish.latitude, longitude: wish.longitude }, actorId, { must });
+  return addWish(tripId, { ...wish, id: wish.placeId }, actorId, { must });
 }
 
 /** Retire un lieu de ses envies. */
@@ -149,7 +153,7 @@ export async function removeWish(tripId: ID, placeId: string, actorId: ID): Prom
  */
 export async function addMaybe(
   tripId: ID,
-  place: Pick<Place, 'id' | 'name' | 'latitude' | 'longitude'>,
+  place: WishedPlace,
   actorId: ID,
 ): Promise<TripInterests> {
   const maybe = wishFrom(place);

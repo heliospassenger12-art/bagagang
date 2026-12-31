@@ -7,6 +7,8 @@
  * Fichier PUR (aucun import React/Expo).
  */
 import { readJourney, readSource } from './journey';
+import { isPlaceKind } from './places';
+import { readPlace } from './sharedPlace';
 
 /** Dossiers de fichiers partagés en ligne. « Mes papiers » (`papers`) et `exports` n'en font JAMAIS partie. */
 export const SHARED_FILE_PATH = /^(media|thumbnails|tickets|chat|postcards|montages)\/[A-Za-z0-9._-]{1,120}$/;
@@ -65,6 +67,10 @@ function safeAttachment(value: unknown): Row | null {
     const source = readSource(value.source);
     return journey && { type: 'journey', refId: value.refId, journey, ...(source ? { source } : null) };
   }
+  if (value.type === 'place') {
+    const place = readPlace(value.place);
+    return place && { type: 'place', refId: place.id, place };
+  }
   return ATTACHMENT_TYPES.includes(value.type) ? { type: value.type, refId: value.refId } : null;
 }
 
@@ -109,7 +115,7 @@ function safeWishes(value: unknown): Row[] {
       isFiniteNumber(item.latitude) &&
       isFiniteNumber(item.longitude) &&
       typeof item.addedAt === 'string',
-  ).map(({ must, ...rest }) => (must === true ? { ...rest, must: true } : rest));
+  ).map(({ must, kind, ...rest }) => ({ ...rest, ...(must === true ? { must: true } : null), ...(isPlaceKind(kind) ? { kind } : null) }));
 }
 
 function safeIdeas(value: unknown): Row[] {

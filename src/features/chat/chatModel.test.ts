@@ -1,3 +1,4 @@
+import { readPlace } from '@/domain/sharedPlace';
 import type { ChatMessage } from '@/domain/types';
 
 import {
@@ -171,6 +172,8 @@ describe('attachmentPath', () => {
     const from = { name: 'Paris', latitude: 48.86, longitude: 2.35, timezone: 'Europe/Paris' };
     const journey = { vehicle: 'train' as const, from, to: { ...from, name: 'Lyon', latitude: 45.76 }, departsAt: '2027-05-12T08:00:00.000Z', arrivesAt: '2027-05-12T10:00:00.000Z' };
     expect(attachmentPath('t1', { type: 'journey', refId: 'p1', journey })).toBe('/trip/t1/journey');
+    const place = readPlace({ id: 'osm:node/42', name: 'Lac', kind: 'park', latitude: 45, longitude: 6 })!;
+    expect(attachmentPath('t1', { type: 'place', refId: place.id, place })).toBe('/trip/t1/discover/place/osm%3Anode%2F42');
   });
 });
 

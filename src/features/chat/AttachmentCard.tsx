@@ -2,8 +2,10 @@ import { router, type Href } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useRow } from '@/data/db';
+import { deviceTimeZone } from '@/domain/dates';
 import { canView } from '@/domain/permissions';
 import type { ID, ItemAttachment, Shareable, Trip } from '@/domain/types';
+import { stepWhen } from '@/features/planning/excursionDisplay';
 import { t, type TKey } from '@/i18n';
 import { Icon, Text, useTheme, useToast, type IconName } from '@/ui';
 
@@ -52,6 +54,8 @@ export function AttachmentCard({ attachment, trip, currentUserId, width, onPrima
 
   const exists = !!row && row.tripId === trip.id;
   const visible = exists && canView(row, currentUserId, trip);
+  // Une étape dit son jour et son heure, relus eux aussi : la carte suit si elle est décalée.
+  const when = visible && planEvent ? stepWhen(planEvent, deviceTimeZone(), trip) : null;
   const meta = META[attachment.type];
   const kind = t(meta.label);
 
@@ -64,7 +68,7 @@ export function AttachmentCard({ attachment, trip, currentUserId, width, onPrima
   };
 
   const label = visible
-    ? t('chat.attachment.open', { kind, title })
+    ? t('chat.attachment.open', { kind, title: when ? `${title}, ${when}` : title })
     : exists
       ? t('chat.attachment.privateTitle')
       : t('chat.attachment.deletedTitle');
@@ -110,6 +114,11 @@ export function AttachmentCard({ attachment, trip, currentUserId, width, onPrima
             <Text variant="subhead" weight="semibold" tone={tone} numberOfLines={2}>
               {title}
             </Text>
+            {when ? (
+              <Text variant="footnote" tone={tone} testID="chat-attachment-when">
+                {when}
+              </Text>
+            ) : null}
           </>
         ) : (
           <Text variant="subhead" weight="semibold" tone={tone}>

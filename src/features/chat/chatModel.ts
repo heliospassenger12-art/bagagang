@@ -155,6 +155,7 @@ const ATTACHMENT_SEGMENT: Record<ItemAttachment['type'], string> = {
 /** Adresse de l'écran de détail d'un élément partagé dans le chat. */
 export function attachmentPath(tripId: ID, attachment: ChatAttachment): string {
   if (attachment.type === 'journey') return `/trip/${tripId}/journey`;
+  if (attachment.type === 'place') return `/trip/${tripId}/discover/place/${encodeURIComponent(attachment.refId)}`;
   return `/trip/${tripId}/${ATTACHMENT_SEGMENT[attachment.type]}/${attachment.refId}`;
 }
 

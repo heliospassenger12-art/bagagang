@@ -2,11 +2,12 @@
 import { formatDayShort, zonedDayOf } from '@/domain/dates';
 import { eventDay, isHomeStay, startTimeKnown } from '@/domain/eventTime';
 import { readExcursion, type ExcursionKind } from '@/domain/excursion';
-import type { ID, PlanEvent, Trip } from '@/domain/types';
+import type { ID, PlanEvent, TimeZone, Trip } from '@/domain/types';
 import { t } from '@/i18n';
 import type { IconName } from '@/ui';
 
 import { PLAN_TYPE_ICONS, planTypeLabel } from './planDisplay';
+import { dayWithTime } from './planModel';
 
 export const EXCURSION_ICONS: Record<ExcursionKind, IconName> = {
   boat: 'boat-outline',
@@ -59,4 +60,12 @@ export function planEventWhen(event: PlanEvent, time: string, trip: TripDates | 
     return `${formatDayShort(eventDay(event))} → ${formatDayShort(zonedDayOf(event.endsAt, event.endTimezone ?? event.startTimezone))}`;
   }
   return startTimeKnown(event) || event.type === 'lodging' ? time : t('planning.timeMissing');
+}
+
+/** Le jour et l'heure d'une étape envoyée dans la discussion : « sam. 16 mai · 20:00 », « sam. 16 mai · Heure à préciser ». */
+export function stepWhen(event: PlanEvent, deviceTz: TimeZone, trip: TripDates | undefined): string {
+  if (isHomeStay(event)) return planEventWhen(event, '', trip);
+  const known = startTimeKnown(event);
+  const when = dayWithTime(event.startsAt, event.startTimezone, deviceTz, known);
+  return known ? when : `${when} · ${t('planning.timeMissing')}`;
 }

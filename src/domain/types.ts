@@ -15,6 +15,7 @@
  */
 
 import type { Journey, JourneySource } from './journey';
+import type { Place, PlaceKind } from './places';
 import type { PostcardDesign } from './postcards';
 
 export type ID = string;
@@ -306,7 +307,15 @@ export interface JourneyAttachment {
   source?: JourneySource;
 }
 
-export type ChatAttachment = ItemAttachment | JourneyAttachment;
+/** Lieu d'Explorer envoyé au gang, avec sa fiche (voir `sharedPlace.ts`). */
+export interface PlaceAttachment {
+  type: 'place';
+  /** Identifiant du lieu (`Place.id`). */
+  refId: string;
+  place: Place;
+}
+
+export type ChatAttachment = ItemAttachment | JourneyAttachment | PlaceAttachment;
 
 export interface ChatMessage extends BaseEntity {
   tripId: ID;
@@ -653,6 +662,8 @@ export interface WishPlace {
   addedAt: ISODateTime;
   /** « Incontournable » : la personne y tient absolument. Limité à un par jour de voyage (`mustQuota`). */
   must?: boolean;
+  /** Genre du lieu : la fiche s'ouvre ainsi chez qui ne l'a jamais chargé. Absent : envie d'une ancienne version. */
+  kind?: PlaceKind;
 }
 
 /**

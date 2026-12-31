@@ -1,16 +1,19 @@
+import { router, type Href } from 'expo-router';
 import { memo, useRef } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { messagePreview } from '@/domain/chat';
 import { deviceTimeZone, formatTime } from '@/domain/dates';
 import { journeyIn } from '@/domain/onTheWay';
+import { placeIn } from '@/domain/sharedPlace';
 import type { ChatMessage, ID, Trip, User } from '@/domain/types';
+import { PlacePoster } from '@/features/discover/PlacePoster';
 import { JourneyMessageCard } from '@/features/journey/JourneyMessageCard';
 import { t } from '@/i18n';
 import { Avatar, hairline, Icon, Text, useTheme, type IconName } from '@/ui';
 
 import { AttachmentCard } from './AttachmentCard';
-import { DOUBLE_TAP_EMOJI, isDoubleTap, quoteSnippet, reactionEntries, shouldAddHeart, type ReceiptState } from './chatModel';
+import { attachmentPath, DOUBLE_TAP_EMOJI, isDoubleTap, quoteSnippet, reactionEntries, shouldAddHeart, type ReceiptState } from './chatModel';
 import { MediaThumbnail } from './MediaThumbnail';
 import { ReactionChips } from './ReactionChips';
 import { ReplyQuote } from './ReplyQuote';
@@ -49,6 +52,8 @@ const RECEIPT_ICON: Record<ReceiptState, IconName> = {
 };
 
 const AVATAR = 28;
+/** Hauteur de la carte d'un lieu. */
+const POSTER = 150;
 
 /**
  * Une bulle du fil : texte, photo/vidéo ou élément partagé, avec la citation
@@ -78,8 +83,9 @@ function MessageBubbleBase({
   // Photo, vidéo ou carte d'un élément partagé : le contenu va presque jusqu'au bord de la bulle.
   const framed = isMedia || (message.kind === 'attachment' && !!message.attachment);
   const journey = journeyIn(message);
-  // Un trajet se montre par sa carte ; son texte n'est là que pour une ancienne version de l'app.
-  const text = journey ? '' : message.text.trim();
+  const place = placeIn(message);
+  // Un trajet ou un lieu se montre par sa carte ; son texte n'est là que pour une ancienne version de l'app.
+  const text = journey || place ? '' : message.text.trim();
   const time = formatTime(message.createdAt, deviceTimeZone());
   const status = mine ? t(`chat.status.${receipt}`) : null;
   const reactions = reactionEntries(message.reactions, currentUserId);
@@ -175,7 +181,16 @@ function MessageBubbleBase({
               onPrimary={mine}
               onLongPress={longPress}
             />
-          ) : message.kind === 'attachment' && message.attachment && message.attachment.type !== 'journey' ? (
+          ) : place ? (
+            <PlacePoster
+              entry={{ place: place.place, distanceMeters: null }}
+              width={maxMediaWidth}
+              height={POSTER}
+              onPress={() => router.push(attachmentPath(trip.id, place) as Href)}
+              onLongPress={longPress}
+              testID="chat-attachment-place"
+            />
+          ) : message.kind === 'attachment' && message.attachment && message.attachment.type !== 'journey' && message.attachment.type !== 'place' ? (
             <AttachmentCard
               attachment={message.attachment}
               trip={trip}

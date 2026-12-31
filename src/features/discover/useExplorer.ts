@@ -21,6 +21,7 @@ import { useOsmCache } from '@/services/discoverOsm';
 import { findPlace, type AwayFrom } from './discoverDisplay';
 import { useMyPosition } from './phoneMemory';
 import { useDiscoverData } from './useDiscoverData';
+import { useGangPlace } from './useGangPlace';
 import { withStayPlaces } from './useShelves';
 import { useTripBudget } from './useTripBudget';
 
@@ -54,6 +55,7 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
   const counts = useCompanions(ctx.tripId, ctx.me.id);
   const noDog = withoutDog(counts);
   const myPosition = useMyPosition(ctx.me.id);
+  const gangPlace = useGangPlace(ctx, around);
 
   const anchors = useMemo(() => {
     const list: Anchor[] = [];
@@ -69,11 +71,11 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
     for (const wish of myRow?.wishes ?? []) list.push({ key: wish.placeId, label: wish.name, latitude: wish.latitude, longitude: wish.longitude, placeId: wish.placeId });
     // Lieu choisi depuis une fiche (« Activités proches de celle-ci »).
     if (around && !list.some((anchor) => anchor.key === around)) {
-      const place = findPlace(around);
+      const place = findPlace(around) ?? gangPlace;
       if (place) list.splice(1, 0, { key: place.id, label: place.name, latitude: place.latitude, longitude: place.longitude, placeId: place.id });
     }
     return list;
-  }, [center, centerKnown, placeName, wide, steps, myRow, around, myPosition]);
+  }, [center, centerKnown, placeName, wide, steps, myRow, around, gangPlace, myPosition]);
   // Ma position ne sert que si on la choisit : jamais de point de départ d'office.
   const anchor: Anchor | null = anchors.find((item) => item.key === around) ?? anchors.find((item) => item.key !== 'me') ?? null;
   const nearMe = anchor?.key === 'me';

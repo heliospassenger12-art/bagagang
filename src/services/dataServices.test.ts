@@ -2,6 +2,7 @@
  * Tests des services d'écriture : on vérifie surtout que les règles
  * privé / partagé sont appliquées à CHAQUE écriture, pour chaque participant.
  */
+import { catalogPlace } from '@/data/catalog';
 import { db } from '@/data/db';
 import { session } from '@/data/session';
 import { syncState } from '@/data/syncState';
@@ -12,7 +13,7 @@ import type { ID, User } from '@/domain/types';
 
 import * as albums from './albums';
 import * as chat from './chat';
-import { sendAttachmentToChat } from './chatShare';
+import { sendAttachmentToChat, sendPlaceToChat } from './chatShare';
 import * as checklists from './checklists';
 import { ServiceError } from './errors';
 import * as expenses from './expenses';
@@ -657,6 +658,17 @@ describe('pièces jointes du chat', () => {
     const message = await sendAttachmentToChat(TRIP, 'lea', attachment(shared.id), 'Regardez');
     expect(message).toMatchObject({ kind: 'attachment', senderId: 'lea', status: 'sent', text: 'Regardez' });
     await expectError(chat.markMessagesRead(TRIP, [message.id], 'intrus'), 'forbidden');
+  });
+
+  it('un lieu d’Explorer part avec sa fiche, sans site ni numéro, et avec un texte pour les anciennes versions', async () => {
+    const place = catalogPlace('rome-colosseum')!;
+    await expectError(sendPlaceToChat(TRIP, place, 'intrus'), 'forbidden');
+    await expectError(sendPlaceToChat(TRIP, { ...place, latitude: 120 }, 'me'), 'invalid');
+    expect(db.list('messages')).toEqual([]);
+    const message = await sendPlaceToChat(TRIP, { ...place, website: 'https://exemple.fr/', phone: '+33 4 00 00 00 00' }, 'lea');
+    expect(message).toMatchObject({ kind: 'attachment', senderId: 'lea', status: 'sent', attachment: { type: 'place', refId: 'rome-colosseum', place: { name: place.name, kind: place.kind } } });
+    expect(message.text.startsWith(`📍 ${place.name}`)).toBe(true);
+    expect(JSON.stringify(message)).not.toMatch(/exemple\.fr|00 00 00/);
   });
 });
 

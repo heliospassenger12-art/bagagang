@@ -1,6 +1,6 @@
 import { makeEvent, makeTrip } from '@/domain/testing';
 
-import { coversTrip, isHomeStay, planEventWhen } from './excursionDisplay';
+import { coversTrip, isHomeStay, planEventWhen, stepWhen } from './excursionDisplay';
 
 const trip = makeTrip({ startDate: '2027-05-10', endDate: '2027-05-19', timezone: 'Europe/Lisbon' });
 const home = makeEvent({
@@ -36,5 +36,22 @@ describe('chez soi ou chez des proches : jamais d’heure d’arrivée', () => {
     expect(planEventWhen(rental, '15:00 → 11:00', trip)).toBe('15:00 → 11:00');
     const visit = makeEvent({ type: 'activity', startsAt: '2027-05-11T23:00:00.000Z', startTimezone: 'Europe/Lisbon', endsAt: null, reminders: [] });
     expect(planEventWhen(visit, '00:00', trip)).toBe('Heure à préciser');
+  });
+});
+
+describe('une étape envoyée dans la discussion dit quand elle a lieu', () => {
+  const dinner = makeEvent({ type: 'activity', startsAt: '2027-05-15T19:00:00.000Z', startTimezone: 'Europe/Lisbon', reminders: [] });
+
+  it('son jour et son heure, à l’heure du lieu', () => {
+    expect(stepWhen(dinner, 'Europe/Lisbon', trip)).toBe('sam. 15 mai · 20:00');
+    expect(stepWhen(dinner, 'Europe/Paris', trip)).toBe('sam. 15 mai · 20:00 · Lisbonne (UTC+1)');
+  });
+
+  it('« Heure à préciser » quand on ne sait que le jour, jamais « 00:00 »', () => {
+    expect(stepWhen({ ...dinner, startsAt: '2027-05-14T23:00:00.000Z' }, 'Europe/Lisbon', trip)).toBe('sam. 15 mai · Heure à préciser');
+  });
+
+  it('chez soi : ses jours, sans heure', () => {
+    expect(stepWhen(home, 'Europe/Lisbon', trip)).toBe('Tout le séjour');
   });
 });

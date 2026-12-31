@@ -12,7 +12,7 @@ import { kindDrawing } from './kindArt';
 import { usePlacePhoto } from './usePlacePhoto';
 
 /** Une carte d'un lieu, l'image partout et le nom dessus (photo créditée sur la fiche, sinon le dessin de son genre). */
-export function PlacePoster({ entry, width, height, selected, from, onPress, testID }: { entry: RankedPlace; width: number; height: number; selected: boolean; from?: AwayFrom; onPress: () => void; testID: string }) {
+export function PlacePoster({ entry, width, height, selected = false, from, onPress, onLongPress, testID }: { entry: Pick<RankedPlace, 'place' | 'distanceMeters'>; width: number; height: number; selected?: boolean; from?: AwayFrom; onPress: () => void; /** Dans la discussion : le menu du message. */ onLongPress?: () => void; testID: string }) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
   const { place, distanceMeters } = entry;
@@ -24,6 +24,8 @@ export function PlacePoster({ entry, width, height, selected, from, onPress, tes
   return (
     <PressableScale
       onPress={onPress}
+      onLongPress={onLongPress}
+      delayLongPress={350}
       accessibilityRole="button"
       accessibilityLabel={`${place.name}. ${facts}`}
       accessibilityState={{ selected }}

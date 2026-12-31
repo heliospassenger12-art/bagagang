@@ -1,6 +1,7 @@
 /** Logique du chat : réactions, regroupement par jour, non-lus, aperçus. */
 import { deviceTimeZone, groupByDay } from './dates';
 import { journeyTitle } from './journey';
+import { placeTitle } from './sharedPlace';
 import type { ChatMessage, ID, ISODate, ItemAttachment, TimeZone } from './types';
 
 export const QUICK_REACTIONS: string[] = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
@@ -68,7 +69,8 @@ export function messagePreview(message: ChatMessage, senderName: string): string
   else if (message.kind === 'video') content = '🎬 Vidéo';
   else if (message.kind === 'attachment' && message.attachment) {
     const { attachment } = message;
-    content = attachment.type === 'journey' ? journeyTitle(attachment.journey) : ATTACHMENT_LABEL[attachment.type];
+    if (attachment.type === 'journey') content = journeyTitle(attachment.journey);
+    else content = attachment.type === 'place' ? placeTitle(attachment.place) : ATTACHMENT_LABEL[attachment.type];
   }
   else content = message.text.trim();
   if (message.kind === 'system') return content;
