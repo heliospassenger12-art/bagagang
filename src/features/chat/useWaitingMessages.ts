@@ -10,7 +10,7 @@ import { useIsOffline } from '@/services/network';
  * `stuck` : l'envoi ne passe pas (l'app le dit alors en toutes lettres ; pendant un envoi normal, la petite horloge suffit).
  */
 export function useWaitingMessages(tripId: ID): { waiting: ReadonlySet<ID>; offline: boolean; stuck: boolean } {
-  const simulated = useSession((state) => state.simulateOffline);
+  const simulated = useSession((state) => __DEV__ && state.simulateOffline);
   const cut = useIsOffline();
   const shared = useSyncState((state) => state.onlineTripIds.includes(tripId));
   const offline = simulated || (cut && shared);

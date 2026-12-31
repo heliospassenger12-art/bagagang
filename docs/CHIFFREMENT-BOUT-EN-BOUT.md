@@ -39,12 +39,14 @@ participants ont la clé. L'hébergeur (Supabase) et la titulaire du projet ne v
    empêche de les changer.
    Les colonnes d'origine reçoivent une valeur neutre (« Voyage protégé »).
 4. **Chaque fichier** a sa propre clé, tirée de celle du voyage et de son chemin (AES-256-GCM).
-5. **Les coordonnées** partent dans une carte chiffrée par voyage (`trip_cards`).
+5. **Les coordonnées** partent dans une carte chiffrée par voyage (`trip_cards`). Elle porte aussi ce que la personne dit des
+   étapes du gang (« J'y vais », une autre heure) : chaque marque est fermée une seconde fois, avec une clé tirée de l'étape. Un
+   participant qui ne voit pas cette étape ne peut ni lire la marque, ni savoir qu'elle existe.
 6. **Le trousseau** (toutes mes clés) est en ligne, chiffré par le code de secours (`keyrings`).
 7. **À la réception**, le contenu ouvert est encore vérifié (`sealedShape.ts`) : la base ne peut plus
    refuser une dépense aux parts fausses, c'est donc le téléphone qui le fait.
-   Quelques champs n'existent QUE là (`SEALED_ONLY`) : qui a modifié une dépense et quand, et le prénom d'un ami sans
-   l'app qui l'a payée ou partagée. Le serveur n'en sait rien.
+   Quelques champs n'existent QUE là (`SEALED_ONLY`) : qui a modifié une dépense et quand, le prénom d'un ami sans
+   l'app qui l'a payée ou partagée, et qui a changé l'heure d'une étape. Le serveur n'en sait rien.
 8. **Signaler un message** : le texte part avec le signalement, sans la clé du voyage.
 
 ## Quand quelqu'un part : une nouvelle clé

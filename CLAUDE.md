@@ -140,6 +140,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   **Privé par défaut** (`PRIVATE` dans `src/domain/permissions.ts`). Exceptions partagées d'office : dépenses communes, chat.
 - Toute liste affichée est filtrée avec `canView(item, currentUserId, trip)`. Un média hérite de la visibilité de son album (`canViewMedia`).
 - Seul le propriétaire change le partage, renomme ou supprime (`canManage`). Voir = pouvoir contribuer (`canContribute`).
+  Le jour et l'heure d'une étape partagée : toute personne qui la voit (`canReschedule`).
 - L'état privé/partagé est **toujours visible** : composant `VisibilityBadge` (cadenas / personnes) sur chaque carte et en-tête,
   `VisibilityPicker` pour le modifier.
 - Diffusion externe (réseaux sociaux) : passer par `canBroadcastMedia`. Rien n'est publié sans action explicite ;

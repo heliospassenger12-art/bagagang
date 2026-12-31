@@ -16,6 +16,7 @@ paths:
   - "src/data/db.ts"
   - "src/domain/sync.ts"
   - "src/domain/seal*"
+  - "src/domain/stepMarks.ts"
   - "src/domain/keyBoxes.ts"
   - "src/domain/remoteShape.ts"
   - "src/domain/hiddenLocation.ts"
@@ -48,6 +49,13 @@ paths:
   `supabase/tests/securite/nuit-2026-12-22-*`) : appliqué en ligne le 22/12.
   Connecté à un compte, un nouveau voyage ne propose aucun voyageur simulé.
   Tests : `src/services/sync/engine.test.ts` (deux téléphones simulés, `fakeRemote.ts`).
+- **Ma carte du voyage** (`trip_cards`, la seule ligne à moi que tout le voyage reçoit) porte aussi ce que je dis des étapes des autres (30/12,
+  `src/services/sync/stepCards.ts`, `src/domain/stepMarks.ts`) : une carte se lit par TOUS, une étape n'y est donc jamais nommée. Chaque
+  marque est fermée avec une clé tirée de celle du voyage ET de l'identifiant de l'étape, taille fixe, fausses marques ajoutées, mélangées et
+  refaites à chaque envoi ; 40 au plus. Une ancienne app l'ignore. Cartes relues seulement si une fiche ou une étape a bougé (`noteSeen`).
+  `db.putAside` range ce qui reste sur ce téléphone (`LOCAL_ONLY_FIELDS` : `voices`, `authored`, `heardAt`) sans renvoyer la ligne ;
+  `movedBy`/`movedAt`/`movedFrom` d'une étape : chiffrés seulement (`SEALED_ONLY`). Tests : `stepCards.test.ts`.
+  File d'envoi : `fresh` = la ligne n'est encore jamais partie d'ici (`enqueue`, `dequeue`).
 
 - **Base** : le bloc « Durcissement » reste à la FIN de `supabase/schema.sql` ; même contenu que
   `supabase/mise-a-jour-2026-12-19.sql` (déjà appliqué en ligne). Toute NOUVELLE table : `grant` explicite à

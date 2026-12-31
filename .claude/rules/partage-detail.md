@@ -4,6 +4,8 @@ paths:
   - "src/domain/permissions.ts"
   - "src/domain/types.ts"
   - "src/domain/subgroups.ts"
+  - "src/domain/step*"
+  - "src/domain/sharedPlace.ts"
   - "src/domain/itinerary.ts"
   - "src/domain/reminders.ts"
   - "src/domain/chat.ts"
@@ -28,6 +30,14 @@ paths:
   met l'autre à jour, dans les deux sens.
 - Chat : une pièce jointe (dépense, billet, liste, album, événement) doit appartenir au voyage ET être partagée avec le
   groupe (`sendAttachmentToChat`). Un message `pending`/`failed` n'est visible que de son auteur.
+  Une étape y dit son jour et son heure, relus à chaque affichage (`stepWhen`, « Heure à préciser »). Un lieu d'Explorer part avec sa
+  fiche (`sendPlaceToChat`, `sharedPlace.ts` : chaque champ vérifié ; jamais de site web, de numéro, de distance ni de position) et s'ouvre
+  donc chez tous ; à défaut, d'après une envie que l'on voit (`useGangPlace`, `WishPlace.kind`).
+  « Lu » = VU à l'écran (31/12, trois testeurs sur quatre rataient des messages) : `chatReader.ts`, sans React, testé. On s'ouvre sur le premier
+  message pas encore vu ; plus haut, le bouton « 2 nouveaux » y mène et la pastille de l'onglet reste. Ce qu'un saut de l'app survole n'est
+  pas lu ; au-delà de 50 en retard, les plus vieux comptent comme lus. Pas de `maintainVisibleContentPosition`.
+  « En attente » (`useWaitingMessages`) : tant que le message n'a JAMAIS quitté ce téléphone (`OutboxEntry.fresh`) ; en toutes lettres
+  seulement si l'envoi ne passe pas.
   Sécurité du chat (`src/services/moderation.ts`, exigée par Apple) : appui long sur le message d'un AUTRE →
   « Signaler » (voyage en ligne, compte connecté, en son nom : `canReportInTrip` ; fonction SQL `report_message`, copie
   dans `message_reports`, illisible depuis l'app, lue dans le tableau de bord Supabase ; sans réseau : `pendingReports`)
@@ -50,9 +60,16 @@ paths:
   `endLongitude` pour un transport) ; points toujours par paires, sinon `invalid`. Tout part des seuls événements
   visibles (`buildItinerary` filtre avec `canView`) : une étape privée d'un autre n'est ni affichée, ni numérotée, ni
   comptée dans les distances. Une étape est « sur la carte » dès qu'elle a un point de départ OU d'arrivée (`isPlaced`) :
-  même règle pour l'itinéraire et l'écran Hors ligne. Seul le propriétaire d'une étape la place, la déplace ou retire
+  même règle pour l'itinéraire et l'écran Hors ligne. Seul le propriétaire d'une étape pose, bouge ou retire
   son point (`updatePlanEvent` vérifie `canManage`), même si elle est partagée avec le groupe. À l'écran, un point se dit avec des mots (« Placé sur
   la carte », « Pas encore placé »), jamais avec ses coordonnées ; seule la feuille « Y aller » les montre, en petit.
+- **Ce que chacun dit d'une étape partagée** (30/12, choix du propriétaire ; règles `src/domain/stepVoices.ts`, services `stepVoices.ts`) :
+  « J'y vais / Je n'y vais pas » pour SOI (`answerPlanEvent` ; passe avant la liste de l'auteur, compté partout par `attendeesOf`), et un autre
+  jour ou une autre heure pour toute personne qui VOIT l'étape (`movePlanEvent`, fiche et agenda ; la durée ne change pas). Jamais une étape
+  privée, l'horaire d'un billet ni « chez soi ». Titre, partage et suppression restent à l'auteur. On n'écrit jamais dans l'étape d'un autre :
+  cela part dans SA carte scellée (voir securite-synchro), le dernier changement gagne, qu'il vienne de l'auteur ou non (`withVoices`), et le téléphone
+  de l'auteur le reprend dans l'étape (`adoptMoves`). La fiche dit qui a décalé, et quand (`StepTimeChange`). Voyage en ligne d'avant le
+  chiffrement : rien ne peut le porter, ces choix y sont cachés (`carriesVoices`).
 
 - Numéros de téléphone (`User.phone`) : visibles seulement des personnes qui partagent un voyage avec leur titulaire ;
   on ne modifie que le sien ou celui d'un voyageur simulé (`setUserPhone`).
@@ -61,7 +78,7 @@ paths:
   (`src/features/offline/offlineText.ts`) : toute nouvelle action qui a besoin d'Internet s'y ajoute.
 - « Qui y va ? » (`attendeeMode`… sur `PlanEvent`, `src/domain/subgroups.ts`) : distinct de la visibilité. Sans choix
   explicite, rien n'est enregistré et tous ceux qui voient l'événement y vont (billet ajouté au planning, Découvrir,
-  « Où manger ensuite ? ») ; seul le formulaire du planning envoie un choix. On n'y inscrit JAMAIS quelqu'un qui ne voit
+  « Où manger ensuite ? ») ; seul le formulaire du planning envoie un choix, et la réponse de chacun passe avant. On n'y inscrit JAMAIS quelqu'un qui ne voit
   pas l'événement (`invalid`, sauf `widenShare: true` annoncé à l'écran) ; les rappels ne sonnent que chez ceux qui y vont.
 - Une étape NOUVELLE (30/12) : le partage vient de la question « Juste moi / Tout le gang » (`SaveFor`), et « Qui y va ? » suit (`newStepFor`) ;
   des personnes nommées dans « Qui y va ? » valent réponse. Modifier une étape ne pose jamais la question : son partage a sa pastille, sur la fiche.
