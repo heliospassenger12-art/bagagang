@@ -18,7 +18,7 @@ describe('la fiche d’un train', () => {
       title: 'TGV INOUI 6964',
       status: 'Prochain arrêt : Paris Gare de Lyon, 12:25',
       line: { from: { name: 'Annecy', time: '08:29' }, to: { name: 'Paris Gare de Lyon', time: '12:25' }, late: '+10 min' },
-      spoken: 'TGV INOUI 6964. Prochain arrêt : Paris Gare de Lyon, 12:25. De Annecy, 08:29, à Paris Gare de Lyon, 12:25.',
+      spoken: 'TGV INOUI 6964. Prochain arrêt : Paris Gare de Lyon, 12:25. D’Annecy, 08:29, à Paris Gare de Lyon, 12:25.',
       facts: [],
       note: 'Position calculée d’après les horaires de la SNCF',
     });

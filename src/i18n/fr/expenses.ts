@@ -123,7 +123,7 @@ export const expenses = {
     deleted: 'Remboursement supprimé',
   },
   budget: {
-    hint: 'Vous seul voyez ces dépenses.',
+    hint: 'Personne d’autre ne voit ces dépenses.',
   },
   empty: {
     groupTitle: 'Qui a payé quoi ?',

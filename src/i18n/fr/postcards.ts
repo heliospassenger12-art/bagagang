@@ -215,7 +215,7 @@ export const postcards = {
     showFront: 'Voir le recto',
     showBack: 'Voir le verso',
     sharedReadOnly: 'Carte partagée par {name} : vous pouvez la regarder, mais seul son auteur peut la modifier, la dupliquer ou la supprimer.',
-    ownerRule: 'Partagée, les autres participants voient cette carte ; vous seul pouvez la modifier, la dupliquer ou la supprimer.',
+    ownerRule: 'Partagée, les autres participants voient cette carte, sans pouvoir la modifier, la dupliquer ni la supprimer.',
     photoOf: 'Cette carte contient une photo de {names}.',
     // Grille des cartes : filtres, vignettes, états vides.
     filterLabel: 'Filtrer les cartes',
@@ -606,7 +606,7 @@ export const postcards = {
     delete: 'Supprimer',
     duplicated: 'Copie créée. Elle est privée : adaptez-la pour un autre destinataire.',
     ownerRule:
-      'Vous seul pouvez envoyer, imprimer, enregistrer, dupliquer ou supprimer cette carte. Si vous la partagez, les autres participants peuvent seulement la regarder.',
+      'Personne d’autre ne peut envoyer, imprimer, enregistrer, dupliquer ou supprimer cette carte. Si vous la partagez, les autres participants peuvent seulement la regarder.',
     outsideRule: 'Envoyer ou imprimer la carte ne change pas son partage dans l’app.',
     readOnlyTitle: 'Vous pouvez seulement regarder',
     readOnly:

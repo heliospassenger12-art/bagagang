@@ -87,12 +87,6 @@ export function defaultCategory(kind: ChecklistKind, lastUsed?: ChecklistCategor
   return kind === 'todo' ? 'tasks' : 'clothes';
 }
 
-/** « de » ou « d’ » devant un prénom : Liste de Léa, Liste d’Hugo, Liste d’Élise. */
-export function dePrefix(name: string): string {
-  const first = name.trim().charAt(0).toLowerCase().normalize('NFD').charAt(0);
-  return 'aeiouyh'.includes(first) && first !== '' ? 'd’' : 'de ';
-}
-
 /** Quantité saisie avec le « + / − » : toujours entre 1 et 99. */
 export function clampQuantity(value: number): number {
   if (!Number.isFinite(value)) return 1;

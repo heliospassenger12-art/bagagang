@@ -102,7 +102,7 @@ it('la phrase du partage ne promet la vidéo que si elle peut partir', async () 
     await show(createElement(Hint, { visibility, key: `${visibility}${JSON.stringify(world)}` }), world);
     return text(find('hint'));
   };
-  expect(await hint('private')).toContain('Vous seul');
+  expect(await hint('private')).toContain('Personne d’autre');
   expect(await hint('group')).toContain('vidéo');
   expect(await hint('group', { reach: 'notOnline' })).toContain('quand vous l’aurez invité');
   jest.replaceProperty(Platform, 'OS', 'web');

@@ -36,15 +36,33 @@ function lookup(dictionary: unknown, key: string): string | undefined {
 }
 
 /**
+ * Un nom devant lequel « de » devient « d’ » : une voyelle, un « y » suivi d'une consonne (Yves, Yvoire), un « h » muet (Hugo, Hyères).
+ * Les villes au « h » aspiré gardent « de » : Hambourg, Hanoï, Haguenau, Harlem, Honfleur, Hong Kong, Houston…
+ */
+const ELIDES = /^(?:[aeiouœæ]|y(?![aeiouy])|h(?!agu|amb|ano[iv]|ang|arb|arl|onf|ong|oul|ous|uel|uit))/;
+const elides = (word: string) => ELIDES.test(word.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
+
+/** « de » + « Annecy » → « d’Annecy », « que » + « Inès » → « qu’Inès », « de » + « Le Mans » → « du Mans ». */
+function joined(small: string, value: string): string {
+  if (elides(value)) return `${small.slice(0, -2)}’${value}`;
+  const [, article, rest] = /^de $/i.test(small) ? (/^(Les?) (\p{Lu}.*)$/su.exec(value) ?? []) : [];
+  if (article && rest) return `${small.charAt(0)}${article === 'Les' ? 'es' : 'u'} ${rest}`;
+  return `${small}${value}`;
+}
+
+/**
  * Traduit une clé. Les variables s'écrivent `{nom}` dans le texte :
  * `t('checklists.progress', { done: 12, total: 20 })` → « 12/20 effectués ».
+ * Écrire simplement « de {name} » : l'élision se fait ici (« Dépenses d’Inès », « autour du Mans »).
  */
 export function t(key: TKey, params?: TParams): string {
   const template = lookup(fr, key) ?? key;
   if (!params) return template;
-  return template.replace(/\{(\w+)\}/g, (match, name: string) =>
-    name in params ? String(params[name]) : match,
-  );
+  return template.replace(/(?:(^|[^\p{L}])(de |que ))?\{(\w+)\}/giu, (match, before: string | undefined, small: string | undefined, name: string) => {
+    if (!(name in params)) return match;
+    const value = String(params[name]);
+    return small ? `${before ?? ''}${joined(small, value)}` : value;
+  });
 }
 
 /**
@@ -56,10 +74,9 @@ export function tn(baseKey: string, count: number, params?: TParams): string {
   return t(`${baseKey}.${form}` as TKey, { count, ...params });
 }
 
-/** « de » ou « d’ » devant un prénom : Album de Léa, Album d’Hugo, Album d’Élise. */
+/** « de » ou « d’ » devant un prénom, pour un texte qui n'est pas une traduction : Album de Léa, Album d’Hugo, Album d’Élise. */
 export function dePrefix(name: string): string {
-  const first = name.trim().charAt(0).toLowerCase().normalize('NFD').charAt(0);
-  return first !== '' && 'aeiouyh'.includes(first) ? 'd’' : 'de ';
+  return elides(name) ? 'd’' : 'de ';
 }
 
 /** Langue de l'interface (pour les formats de date et de nombre). */

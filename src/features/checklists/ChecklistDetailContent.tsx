@@ -11,7 +11,7 @@ import { canManage, GROUP, type ShareSettings } from '@/domain/permissions';
 import type { Checklist, ChecklistCategory, ChecklistItem, ID } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
-import { t, tn } from '@/i18n';
+import { dePrefix, t, tn } from '@/i18n';
 import {
   addChecklistItem,
   deleteChecklist,
@@ -51,7 +51,7 @@ import {
 
 import { categoryIcon, categoryLabel } from './categories';
 import { CategorySheet } from './CategorySheet';
-import { buildDetailRows, defaultCategory, dePrefix, type DetailRow } from './checklistModel';
+import { buildDetailRows, defaultCategory, type DetailRow } from './checklistModel';
 import { ChecklistItemRow } from './ChecklistItemRow';
 import { ItemEditSheet } from './ItemEditSheet';
 import { progressText } from './progressText';

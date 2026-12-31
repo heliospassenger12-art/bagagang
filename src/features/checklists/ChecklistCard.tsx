@@ -2,10 +2,9 @@ import { StyleSheet, View } from 'react-native';
 
 import { computeProgress, remainingCount } from '@/domain/checklists';
 import type { Checklist, ChecklistItem, User } from '@/domain/types';
-import { t, tn } from '@/i18n';
+import { dePrefix, t, tn } from '@/i18n';
 import { Avatar, Card, Icon, ProgressBar, Text, useTheme, VisibilityBadge, visibilityMeta } from '@/ui';
 
-import { dePrefix } from './checklistModel';
 import { progressText } from './progressText';
 
 export interface ChecklistCardProps {

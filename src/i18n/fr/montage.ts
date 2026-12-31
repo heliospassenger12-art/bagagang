@@ -84,7 +84,7 @@ export const montage = {
     willDrop: 'Ils seront retirés du montage à l’enregistrement.',
     visibilitySection: 'Qui peut voir ce montage ?',
     changeVisibility: 'Modifier',
-    privateHint: 'Vous seul voyez ce montage.',
+    privateHint: 'Personne d’autre ne voit ce montage.',
     groupHint: 'Le groupe verra le film, et la vidéo terminée en entier.',
     customHint: 'Ces personnes verront le film, et la vidéo terminée en entier.',
     groupHintSite: 'Le groupe verra le film.',

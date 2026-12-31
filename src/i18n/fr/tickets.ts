@@ -129,7 +129,7 @@ export const tickets = {
     notesPlaceholder: 'Conditions, bagages, consignes…',
     visibilitySection: 'Qui peut voir ce billet ?',
     changeVisibility: 'Modifier',
-    privateHint: 'Vous seul voyez ce billet.',
+    privateHint: 'Personne d’autre ne voit ce billet.',
     groupHint: 'Tout le groupe voit ce billet et son fichier.',
     customHint: 'Les personnes choisies voient ce billet et son fichier.',
     laterHint: 'Le gang verra ce billet et son fichier quand vous l’aurez invité.',

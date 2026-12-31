@@ -116,7 +116,7 @@ export const common = {
     groupShort: 'Groupe',
     custom: 'Partagé avec certains',
     customShort: 'Certains',
-    privateHint: 'Vous seul voyez cet élément.',
+    privateHint: 'Personne d’autre ne voit cet élément.',
     groupHint: 'Tous les participants du voyage le voient.',
     customHint: 'Seules les personnes choisies le voient.',
     sheetTitle: 'Qui peut voir ?',

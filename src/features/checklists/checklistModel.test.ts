@@ -6,7 +6,6 @@ import {
   buildSections,
   clampQuantity,
   defaultCategory,
-  dePrefix,
   itemsByChecklist,
   matchesFilter,
   sortLists,
@@ -126,13 +125,6 @@ describe('petits utilitaires', () => {
     expect(defaultCategory('todo')).toBe('tasks');
     expect(defaultCategory('packing')).toBe('clothes');
     expect(defaultCategory('packing', 'health')).toBe('health');
-  });
-
-  it('élide « de » devant une voyelle ou un h', () => {
-    expect(dePrefix('Léa')).toBe('de ');
-    expect(dePrefix('Hugo')).toBe('d’');
-    expect(dePrefix('Élise')).toBe('d’');
-    expect(dePrefix('')).toBe('de ');
   });
 
   it('borne la quantité entre 1 et 99', () => {

@@ -186,7 +186,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   bienvenue, haut de l'accueil, les trois questions de la création (« Où allez-vous ? »…). Ailleurs, le thème.
 - Typographie : Fredoka pour la marque, la police du téléphone ailleurs. Choix définitif du propriétaire (27/12), trois autres comparées puis retirées.
 - Titres de marque : `KineticTitle` (mot à mot) ; montants principaux des Dépenses : `CountUp` (compte jusqu'à la vraie valeur).
-- Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant.
+- Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant. Écrire « de {name} », « que {name} » : `t()` fait l'élision
+  (« d'Annecy », « du Mans », « qu'Inès »).
 - Un seul mot par chose à l'écran : « Programme » (jamais « planning » ; « itinéraire » = seulement le chemin à suivre dans
   Plans), « Envies », « Papiers ». « Nouvelle liste » ne montre d'abord que le modèle du voyage, ceux de « Qui vient ? » et
   « Liste vide » ; les autres se déplient.
