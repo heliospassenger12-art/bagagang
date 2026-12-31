@@ -8,6 +8,7 @@ import { useSession } from '@/data/session';
 import { useSyncState } from '@/data/syncState';
 import { knownCurrency } from '@/domain/profile';
 import { errorMessage } from '@/features/common/errorMessage';
+import { useResumeTrips } from '@/features/home/useResumeTrips';
 import { PackPreload } from '@/features/start/Pack';
 import { StartChoice } from '@/features/start/StartChoice';
 import { START_PATHS, START_WAYS } from '@/features/start/startPaths';
@@ -17,6 +18,7 @@ import { deviceCurrency } from '@/services/device';
 import { haptics } from '@/services/haptics';
 import { setHomeCurrency } from '@/services/profile';
 import { completeOnboarding } from '@/services/users';
+import { isInstalledSite, leftForIcon, onIphone } from '@/services/webApp';
 import { Button, KineticTitle, ONBOARDING_IMAGES, PressableScale, Text, TextField, type TextFieldRef, useSafeInsets, useTheme, useToast, Wordmark } from '@/ui';
 import { brand } from '@/ui/brand';
 
@@ -37,6 +39,11 @@ export function OnboardingScreen() {
   const [choosing, setChoosing] = useState(false);
   const field = useRef<TextFieldRef>(null);
   const left = useRef(false);
+  // L'icône de l'écran d'accueil d'un iPhone démarre vide. `waiting` : des voyages viennent d'être emportés de Safari, on commence par eux.
+  const [icon] = useState(() => onIphone() && isInstalledSite());
+  const [waiting, setWaiting] = useState(() => icon && leftForIcon() !== null);
+  const [toAccount, setToAccount] = useState(false);
+  const resume = useResumeTrips(setToAccount);
 
   // On remplace la première ouverture par l'accueil : « retour » ne redemande jamais le prénom. Les écrans suivants
   // s'ouvrent par-dessus : depuis celui d'une pochette, « retour » mène au carrousel.
@@ -48,10 +55,10 @@ export function OnboardingScreen() {
   };
 
   // Accueil déjà fait (utilisateur existant, adresse rouverte) : on n'y repasse pas. Arrivé par un lien
-  // d'invitation : pas de choix à faire, le voyage de l'ami s'ouvre.
+  // d'invitation : pas de choix à faire, le voyage de l'ami s'ouvre. Voyages repris de Safari : les autres reviennent avec le compte.
   useEffect(() => {
-    if (onboardingDone && !busy && !choosing) leave(...(invited ? (['/join'] as const) : []));
-  }, [onboardingDone, busy, choosing, invited]);
+    if (onboardingDone && !busy && !resume.busy && !choosing) leave(...(toAccount ? (['/account'] as const) : invited ? (['/join'] as const) : []));
+  }, [onboardingDone, busy, resume.busy, choosing, invited, toAccount]);
 
   /** `member` : la personne a déjà un compte (nouveau téléphone, retour après déconnexion), on va droit à la connexion. */
   const submit = async (given: string | null, member = false) => {
@@ -86,6 +93,19 @@ export function OnboardingScreen() {
     );
   }
 
+  const resumeButton = icon ? (
+    <Button
+      title={resume.title}
+      icon="briefcase-outline"
+      onPress={resume.start}
+      loading={resume.busy}
+      variant={waiting ? 'accent' : 'secondary'}
+      size={waiting ? 'lg' : 'md'}
+      fullWidth
+      testID="onboarding-resume"
+    />
+  ) : null;
+
   const given = name.trim();
   // « Continuer » sans rien écrire : on montre où écrire (« Passer » est juste dessous).
   const next = () => {
@@ -111,50 +131,64 @@ export function OnboardingScreen() {
         <Animated.View
           entering={FadeInDown.duration(420)}
           style={[styles.panel, { padding: spacing.xl, paddingBottom: Math.max(insets.bottom, spacing.xl), gap: spacing.lg }]}>
-          <KineticTitle size={28} color={brand.colors.sable} align="center" delay={260}>
-            {t('onboarding.title')}
+          <KineticTitle key={String(waiting)} size={28} color={brand.colors.sable} align="center" delay={260}>
+            {t(waiting ? 'onboarding.waiting' : 'onboarding.title')}
           </KineticTitle>
-          <TextField
-            ref={field}
-            value={name}
-            onChangeText={setName}
-            placeholder={t('onboarding.namePlaceholder')}
-            accessibilityLabel={t('onboarding.namePlaceholder')}
-            maxLength={30}
-            autoCapitalize="words"
-            autoComplete="given-name"
-            textContentType="givenName"
-            autoCorrect={false}
-            returnKeyType="go"
-            onSubmitEditing={next}
-            testID="onboarding-name"
-          />
-          <View style={{ gap: spacing.xs }}>
-            <Button
-              title={t(invited ? 'onboarding.submitInvited' : 'onboarding.submit')}
-              onPress={next}
-              loading={busy}
-              variant="accent"
-              size="lg"
-              fullWidth
-              testID="onboarding-submit"
-            />
-            <PressableScale onPress={() => void submit(null)} disabled={busy} accessibilityRole="button" style={styles.skip} testID="onboarding-skip">
-              <Text variant="callout" weight="semibold" style={{ color: brand.colors.sable }}>
-                {t('onboarding.skip')}
-              </Text>
-            </PressableScale>
-          </View>
-          {isAccountAvailable() ? (
-            <PressableScale onPress={() => void submit(null, true)} disabled={busy} accessibilityRole="button" style={styles.skip} testID="onboarding-member">
-              <Text variant="footnote" style={{ color: brand.colors.sable }}>
-                {t('onboarding.member')}
-              </Text>
-            </PressableScale>
-          ) : null}
+          {waiting ? (
+            <View style={{ gap: spacing.xs }}>
+              {resumeButton}
+              <PanelLink title={t('onboarding.fresh')} onPress={() => setWaiting(false)} disabled={resume.busy} testID="onboarding-fresh" />
+            </View>
+          ) : (
+            <>
+              <TextField
+                ref={field}
+                value={name}
+                onChangeText={setName}
+                placeholder={t('onboarding.namePlaceholder')}
+                accessibilityLabel={t('onboarding.namePlaceholder')}
+                maxLength={30}
+                autoCapitalize="words"
+                autoComplete="given-name"
+                textContentType="givenName"
+                autoCorrect={false}
+                returnKeyType="go"
+                onSubmitEditing={next}
+                testID="onboarding-name"
+              />
+              <View style={{ gap: spacing.xs }}>
+                <Button
+                  title={t(invited ? 'onboarding.submitInvited' : 'onboarding.submit')}
+                  onPress={next}
+                  loading={busy}
+                  variant="accent"
+                  size="lg"
+                  fullWidth
+                  testID="onboarding-submit"
+                />
+                <PanelLink title={t('onboarding.skip')} onPress={() => void submit(null)} disabled={busy} testID="onboarding-skip" />
+              </View>
+              {resumeButton}
+              {isAccountAvailable() ? (
+                <PanelLink small title={t('onboarding.member')} onPress={() => void submit(null, true)} disabled={busy} testID="onboarding-member" />
+              ) : null}
+            </>
+          )}
+          {icon ? resume.sheet : null}
         </Animated.View>
       </ScrollView>
     </KeyboardAvoidingView>
+  );
+}
+
+/** Un choix discret, écrit en clair sur le panneau. */
+function PanelLink({ title, onPress, disabled, small = false, testID }: { title: string; onPress: () => void; disabled: boolean; small?: boolean; testID: string }) {
+  return (
+    <PressableScale onPress={onPress} disabled={disabled} accessibilityRole="button" style={styles.link} testID={testID}>
+      <Text variant={small ? 'footnote' : 'callout'} weight={small ? undefined : 'semibold'} style={{ color: brand.colors.sable }}>
+        {title}
+      </Text>
+    </PressableScale>
   );
 }
 
@@ -167,5 +201,5 @@ const styles = StyleSheet.create({
   picture: { flex: 1, width: '100%', maxWidth: 520, minHeight: 180, marginBottom: -36, overflow: 'hidden' },
   image: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   panel: { backgroundColor: brand.colors.lagon, borderTopLeftRadius: 36, borderTopRightRadius: 36 },
-  skip: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  link: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
 });

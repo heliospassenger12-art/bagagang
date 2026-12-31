@@ -35,6 +35,8 @@ d'envoi, la devise et le type de déplacement du voyage, la taille des fichiers.
 - La position cachée dans les photos et les vidéos est effacée avant l'envoi au groupe.
 - Sur le site internet, les fichiers (photos, vidéos, PDF) ne sont pas envoyés : ils restent dans votre navigateur, chiffrés.
 - Le site garde aussi dans votre navigateur une copie de ses propres fichiers (écrans, dessins), pour s'ouvrir sans réseau. Elle ne contient aucune donnée personnelle.
+- Sur iPhone, « Emporter mes voyages » copie vos voyages, chiffrés, dans le presse-papiers de votre téléphone, pour les reprendre dans l'icône de l'écran d'accueil. Ils ne passent pas
+  par nos serveurs. Un cookie nécessaire à cette copie, le seul du site, garde pendant un jour au plus le code qui les rouvre, inutile sans la copie ; il s'efface dès qu'ils sont repris.
 
 ## Quelles données, pourquoi
 

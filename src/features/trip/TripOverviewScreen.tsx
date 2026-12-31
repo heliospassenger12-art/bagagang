@@ -32,6 +32,7 @@ import {
 
 import { CoverParticipants } from './CoverParticipants';
 import { CurrentUserChip } from './CurrentUserChip';
+import { KeepTripCard } from './KeepTripCard';
 import { NewsCard } from './NewsCard';
 import { NextStepCard } from './NextStepCard';
 import { PrepCard } from './PrepCard';
@@ -141,6 +142,7 @@ export function TripOverviewScreen() {
         {status !== 'past' ? <WhatToDo key={`todo-${me.id}`} ctx={context} /> : null}
         <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, gap: spacing.lg }}>
           <OfflineBanner />
+          {status !== 'past' ? <KeepTripCard trip={trip} /> : null}
           {/* --- Seulement quand quelqu'un voyage, ou part dans la journée -- */}
           <JourneyTripCard key={`journey-${me.id}`} ctx={context} />
           {/* --- Seulement quand quelqu'un me montre sa position, ou que je montre la mienne -- */}

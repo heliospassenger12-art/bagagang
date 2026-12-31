@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -23,6 +24,7 @@ export function RecoverySheet({ visible, onClose }: RecoverySheetProps) {
   const [input, setInput] = useState('');
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
+  const [joining, setJoining] = useState(false);
 
   const run = async (action: () => Promise<void>, done: () => void) => {
     if (busy) return;
@@ -65,7 +67,16 @@ export function RecoverySheet({ visible, onClose }: RecoverySheetProps) {
   };
 
   return (
-    <Sheet visible={visible} onClose={onClose} title={t('account.recovery.title')} scroll testID="recovery">
+    <Sheet
+      visible={visible}
+      onClose={onClose}
+      onClosed={() => {
+        if (joining) router.push('/join');
+        setJoining(false);
+      }}
+      title={t('account.recovery.title')}
+      scroll
+      testID="recovery">
       <View style={{ gap: spacing.md, paddingBottom: spacing.md }}>
         {locked || !code ? (
           <>
@@ -92,6 +103,18 @@ export function RecoverySheet({ visible, onClose }: RecoverySheetProps) {
               disabled={input.trim() === ''}
               fullWidth
               testID="recovery-unlock"
+            />
+            {/* Le lien d'invitation contient la clé du voyage : il le rouvre aussi, sans aucun code. */}
+            <Button
+              title={t('account.recovery.useLink')}
+              icon="link-outline"
+              variant="tonal"
+              onPress={() => {
+                setJoining(true);
+                onClose();
+              }}
+              fullWidth
+              testID="recovery-link"
             />
             <Button title={t('account.recovery.lost')} variant="ghost" onPress={() => void renew()} fullWidth testID="recovery-lost" />
           </>

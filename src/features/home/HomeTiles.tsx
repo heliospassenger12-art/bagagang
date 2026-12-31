@@ -3,10 +3,11 @@ import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
-import { installGuide } from '@/services/webApp';
+import { installGuide, isInstalledSite, onIphone } from '@/services/webApp';
 import { homeColors, StickerTile, StickerTiles, type StickerTileProps } from '@/ui';
 
 import { InstallSheet } from './InstallSheet';
+import { useResumeTrips } from './useResumeTrips';
 
 export interface HomeTilesProps {
   hasTrips: boolean;
@@ -15,10 +16,13 @@ export interface HomeTilesProps {
   loadingExample: boolean;
 }
 
-/** Le reste de l'accueil, en grandes tuiles comme dans Explorer : installer l'appli, rejoindre un ami, l'exemple, les tops, le globe. */
+/** Le reste de l'accueil, en grandes tuiles comme dans Explorer : installer l'appli (ou reprendre ses voyages), rejoindre un ami, l'exemple, les tops, le globe. */
 export function HomeTiles({ hasTrips, onExample, loadingExample }: HomeTilesProps) {
   const [guide] = useState(installGuide);
   const [installing, setInstalling] = useState(false);
+  // L'icône d'un iPhone, encore vide : les voyages sont peut-être restés dans Safari.
+  const [icon] = useState(() => onIphone() && isInstalledSite());
+  const resume = useResumeTrips();
   const tiles: StickerTileProps[] = [
     ...(guide
       ? [
@@ -29,6 +33,19 @@ export function HomeTiles({ hasTrips, onExample, loadingExample }: HomeTilesProp
             children: <AppIcon />,
             onPress: () => setInstalling(true),
             testID: 'open-install',
+          },
+        ]
+      : []),
+    ...(icon && !hasTrips
+      ? [
+          {
+            label: resume.title,
+            hint: t('home.resume.hint'),
+            colors: homeColors.install,
+            sticker: 'trunk' as const,
+            onPress: resume.start,
+            disabled: resume.busy,
+            testID: 'open-resume',
           },
         ]
       : []),
@@ -77,7 +94,8 @@ export function HomeTiles({ hasTrips, onExample, loadingExample }: HomeTilesProp
           <StickerTile key={tile.testID} {...tile} tall={!hasTrips} wide={index === 0 && tiles.length % 2 === 1} />
         ))}
       </StickerTiles>
-      {guide ? <InstallSheet guide={guide} hasTrips={hasTrips} visible={installing} onClose={() => setInstalling(false)} /> : null}
+      {guide ? <InstallSheet guide={guide} visible={installing} onClose={() => setInstalling(false)} /> : null}
+      {icon ? resume.sheet : null}
     </>
   );
 }

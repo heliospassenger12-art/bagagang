@@ -11,6 +11,12 @@ paths:
   - "src/features/common/InAppGate*"
   - "src/domain/loginCode.ts"
   - "src/features/home/InstallSheet*"
+  - "src/features/home/PackTrips*"
+  - "src/features/home/ResumeSheet*"
+  - "src/features/home/useResumeTrips*"
+  - "src/features/trip/KeepTripCard*"
+  - "src/services/luggage*"
+  - "src/domain/luggage*"
   - "src/features/home/HomeTiles*"
   - "src/ui/barColor.ts"
   - "supabase/emails/**"
@@ -26,6 +32,12 @@ paths:
   (`supabase/emails/connexion.html` : le code seul, sans lien ; envoi par la boîte OVH `contact@bagagang.com` depuis le 27/12) et le lien d'invitation à coller dans « Rejoindre un voyage ».
   L'iPhone recharge souvent l'appli pendant qu'on lit l'e-mail : l'écran du code revient tout seul (`pendingLogin`, 10 min, `domain/loginCode.ts`) et
   l'accueil y ramène (`LoginCodeRow`).
+- **Ne pas perdre son voyage** (essai du 30/12) : Safari efface un site non visité pendant 7 jours ; l'icône de l'iPhone a sa propre mémoire. C'est dit
+  UNE fois par voyage, en clair et avec un bouton (`KeepTripCard`, page du voyage), seulement là où c'est vrai : Safari d'un iPhone, voyage pas en ligne.
+  `InstallSheet` commence alors par « Emporter mes voyages » (`PackTrips`) et l'icône propose « Reprendre mes voyages » (`useResumeTrips` : première
+  ouverture, accueil sans voyage, Réglages › Données). Moteur : `services/luggage.ts` ; ce qui part ou non : `domain/luggage.ts` ; règles de sécurité dans
+  `securite-synchro.md`. Ne suivent pas : photos, films, cartes postales, fichiers des billets, « Mes papiers » (dit derrière le « i »). Deux pièges de l'iPhone : on ne
+  copie que DANS le toucher (la valise est prête avant), et lire le presse-papiers affiche sa bulle « Coller » : jamais sans un toucher, jamais deux fois.
 - **Site sans réseau** (27/12) : `scripts/web-app/sw.js` (posé à la racine par `web-app.mjs`, inscrit par `public/app/hors-ligne.js`) garde les fichiers
   de l'app, jamais les données. La page vient toujours du réseau d'abord : ne pas inverser, sinon d'anciennes versions restent sur les téléphones.
   Les lecteurs lourds (`public/pdf/`, `ocr/`, `codes/`) ne sont gardés qu'une fois servis : un billet PDF se rouvre alors dans le train, sans réseau.

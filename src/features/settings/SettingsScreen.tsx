@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import { useCurrentUser } from '@/data/hooks';
@@ -11,10 +12,12 @@ import { MyPaypalRow } from '@/features/payments';
 import { AccountRow } from '@/features/account/AccountRow';
 import { DiscoverRadiusSetting } from '@/features/discover/DiscoverRadiusSetting';
 import { CatalogSetting } from '@/features/stay/CatalogSetting';
+import { useResumeTrips } from '@/features/home/useResumeTrips';
 import { t } from '@/i18n';
 import { confirmHidden } from '@/features/position/confirmHidden';
 import { resetApp } from '@/services/users';
 import { sounds } from '@/services/sounds';
+import { isInstalledSite, onIphone } from '@/services/webApp';
 import {
   Avatar,
   Card,
@@ -52,6 +55,8 @@ export function SettingsScreen() {
   const deviceUserId = useSession((state) => state.deviceUserId);
   const codeToNote = useSyncState((state) => !state.recoveryNoted && Object.keys(state.tripKeys).length > 0);
   const me = useCurrentUser();
+  const [icon] = useState(() => onIphone() && isInstalledSite());
+  const resume = useResumeTrips();
   const { spacing } = theme;
   const version = Constants.expoConfig?.version ?? t('settings.about.versionUnknown');
 
@@ -144,6 +149,20 @@ export function SettingsScreen() {
 
       <SectionHeader title={t('settings.data.section')} />
       <Card padding="none">
+        {icon ? (
+          <>
+            <ListRow
+              title={resume.title}
+              subtitle={t('home.resume.hint')}
+              left={<Icon name="briefcase-outline" tone="primary" />}
+              onPress={resume.start}
+              disabled={resume.busy}
+              testID="settings-resume"
+            />
+            <Divider inset={spacing.lg} />
+            {resume.sheet}
+          </>
+        ) : null}
         <ListRow
           title={t('settings.data.reset')}
           subtitle={t('settings.data.resetHint')}

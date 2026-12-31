@@ -50,6 +50,11 @@ export function tripsOnlyHere(): Trip[] {
   return me ? db.list('trips', (trip) => trip.memberIds.includes(me) && isOnlyHere(trip)) : [];
 }
 
+/** Vrai s'il y a quelque chose à emporter dans l'icône. */
+export function hasLuggage(): boolean {
+  return tripsOnlyHere().length > 0 || syncState.get().recoveryCode !== null;
+}
+
 async function keyOf(code: string, salt: Uint8Array): Promise<Uint8Array> {
   const secret = await crypto.subtle.importKey('raw', utf8Encode(code) as BufferSource, 'PBKDF2', false, ['deriveBits']);
   const slow = { name: 'PBKDF2', hash: 'SHA-512', salt: salt as BufferSource, iterations: ROUNDS };
@@ -59,10 +64,8 @@ async function keyOf(code: string, salt: Uint8Array): Promise<Uint8Array> {
 /** Prépare la valise. `note` : la phrase qui la précède, pour qui collerait le texte ailleurs. `null` : rien à emporter. */
 export async function prepareLuggage(note: string): Promise<PackedLuggage | null> {
   const me = session.get().deviceUserId;
-  const trips = tripsOnlyHere();
-  const { recoveryCode } = syncState.get();
-  if (!me || !db.get('users', me) || (trips.length === 0 && !recoveryCode)) return null;
-  const luggage = packLuggage(pickTables(), { ...session.get() }, me, trips, recoveryCode);
+  if (!me || !db.get('users', me) || !hasLuggage()) return null;
+  const luggage = packLuggage(pickTables(), { ...session.get() }, me, tripsOnlyHere(), syncState.get().recoveryCode);
   const code = makeInviteCode(drawBytes(secureRandom, 8));
   const salt = drawBytes(secureRandom, SALT_BYTES);
   return { text: `${note}\nbagagang-valise.v1.${keyToText(salt)}.${sealJson(luggage, await keyOf(code, salt), CONTEXT, secureRandom)}`, code };

@@ -502,6 +502,12 @@ export const trip = {
     first: 'Aujourd’hui',
     tomorrow: 'Demain',
   },
+  /** Safari d'un iPhone, une fois par voyage. */
+  keep: {
+    why: 'Dans Safari, ce voyage peut s’effacer après 7 jours sans visite.',
+    action: 'Le garder',
+    close: 'Ne plus me le dire',
+  },
   nextStep: {
     label: 'À faire maintenant',
     after: 'Et après ?',

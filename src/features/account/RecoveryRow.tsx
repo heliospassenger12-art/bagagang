@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { useSyncState } from '@/data/syncState';
@@ -26,7 +27,7 @@ export function RecoveryRow({ kind }: { kind: 'setting' | 'reminder' | 'locked' 
   if (kind === 'locked' && closedTrips === 0) return null;
 
   const closed = kind === 'locked' || keyringLocked;
-  // Trousseau ouvert mais voyage fermé : seul le lien d'invitation a sa clé.
+  // Trousseau ouvert mais voyage fermé : seul le lien d'invitation a sa clé. On va le coller.
   const needsLink = kind === 'locked' && !keyringLocked;
   return (
     <>
@@ -43,8 +44,8 @@ export function RecoveryRow({ kind }: { kind: 'setting' | 'reminder' | 'locked' 
                   : 'account.recovery.rowHint',
           )}
           left={<Icon name={closed ? 'lock-closed-outline' : 'key-outline'} tone={closed || !noted ? 'warning' : 'primary'} />}
-          onPress={needsLink ? undefined : () => setOpen(true)}
-          chevron={!needsLink}
+          onPress={() => (needsLink ? router.push('/join') : setOpen(true))}
+          chevron
           testID={`recovery-${kind}`}
         />
       </Card>

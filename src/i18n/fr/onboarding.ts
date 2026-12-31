@@ -7,6 +7,9 @@ export const onboarding = {
   submitInvited: 'Rejoindre mes amis',
   skip: 'Passer',
   member: 'J’ai déjà un compte',
+  /** L'icône posée sur l'écran d'accueil, juste après « Emporter mes voyages ». */
+  waiting: 'Vos voyages\nvous attendent',
+  fresh: 'Commencer sans eux',
   later: 'Plus tard',
   /** Le carrousel retrouvé depuis l'accueil. */
   backA11y: 'Revenir au carrousel',

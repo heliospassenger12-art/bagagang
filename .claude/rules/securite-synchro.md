@@ -112,3 +112,12 @@ paths:
   Affichage : `useFilesArrival` dans tout composant qui appelle `uriFor` ; action : `await localUri(...)`. Le site n'envoie
   et ne reçoit toujours aucun fichier. « Réinitialiser » vide tout. Safari peut effacer un site non visité pendant 7 jours,
   sauf s'il est posé sur l'écran d'accueil ; à dire, avec le changement d'adresse (rien ne suit vers `bagagang.com`).
+
+- **La valise, de Safari à l'icône** (30 décembre 2026) : `domain/luggage.ts` (pur) et `services/luggage.ts`. Les voyages passent par le presse-papiers du téléphone,
+  chiffrés (XChaCha20) avec un code de 8 caractères tiré à chaque fois et étiré par PBKDF2 (2 000 000 de tours : ne pas baisser). N'y vont JAMAIS : la session
+  du compte, les clés des voyages, « Mes papiers », le code d'ouverture, un fichier. Le code de secours y est, chiffré avec le reste ; à l'arrivée il va dans
+  `pendingRecoveryCode` (essayé une fois), jamais dans `recoveryCode`. Ce qui revient est relu ligne par ligne (`readLuggage`), comme une ligne du serveur. Le code de la
+  valise passe par un cookie d'un jour (`leaveForIcon` : l'iPhone recopie les cookies en posant l'icône), le seul du site : inutile sans le texte copié, effacé dès la reprise ;
+  s'il n'arrive pas, on le tape. Ne rien y mettre d'autre : un cookie part aussi vers l'hébergeur du site.
+- **Voyage fermé** : le code de secours OU le lien d'invitation du gang le rouvre (`RecoveryRow`, `RecoverySheet` ; le lien porte la clé, prouvé par `sealedSync.test.ts`).
+  Il n'existe pas d'accord donné depuis un autre appareil : ne pas le promettre.
