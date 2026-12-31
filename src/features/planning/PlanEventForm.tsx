@@ -33,7 +33,7 @@ import { haptics } from '@/services/haptics';
 import { reverseGeocode } from '@/services/places';
 import { createPlanEvent, updatePlanEvent } from '@/services/planning';
 import { setPlanEventAttendance } from '@/services/planningGroups';
-import { Button, Chip, MoreOptions, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
+import { Button, ChoiceTiles, MoreOptions, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
 
 import { AttendeesField } from './AttendeesField';
 import { DayTimeField } from './DayTimeField';
@@ -396,6 +396,8 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
       keyboardAvoiding
       header={
         <ScreenHeader
+          look="program"
+          sticker="paperPlane"
           title={
             editing
               ? t('planning.form.editTitle')
@@ -421,27 +423,15 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
           <Text variant="subhead" weight="medium" tone="secondary">
             {t('planning.form.typeLabel')}
           </Text>
-          <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
-            {PLAN_TYPES.map((option) => (
-              <Chip
-                key={option}
-                label={planTypeLabel(option)}
-                icon={PLAN_TYPE_ICONS[option]}
-                selected={option === type}
-                onPress={() => chooseType(option)}
-                testID={`plan-form-type-${option}`}
-              />
-            ))}
-            <Chip
-              label={t('planning.excursion.label')}
-              icon="compass-outline"
-              onPress={() => {
-                haptics.selection();
-                setExcursion(true);
-              }}
-              testID="plan-form-type-excursion"
-            />
-          </View>
+          <ChoiceTiles
+            options={[
+              ...PLAN_TYPES.map((option) => ({ value: option, label: planTypeLabel(option), icon: PLAN_TYPE_ICONS[option], testID: `plan-form-type-${option}` })),
+              { value: 'excursion' as const, label: t('planning.excursion.label'), icon: 'compass-outline' as const, testID: 'plan-form-type-excursion' },
+            ]}
+            value={type}
+            onChange={(option) => (option === 'excursion' ? setExcursion(true) : chooseType(option))}
+            accessibilityLabel={t('planning.form.typeLabel')}
+          />
         </View>
 
         <TextField

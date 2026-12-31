@@ -3,7 +3,8 @@ import { Pressable, StyleSheet, Switch, View, type StyleProp, type ViewStyle } f
 import { haptics } from '@/services/haptics';
 
 import { a11yState } from './a11y';
-import { Icon, type IconName } from './Icon';
+import type { IconName } from './Icon';
+import { IconTile } from './IconTile';
 import { Text } from './Text';
 import { useTheme } from './ThemeProvider';
 
@@ -54,7 +55,7 @@ export function SwitchRow({
         disabled ? styles.disabled : null,
         style,
       ]}>
-      {icon ? <Icon name={icon} size={22} tone="secondary" /> : null}
+      {icon ? <IconTile icon={icon} /> : null}
       <View style={styles.texts}>
         <Text variant="body">{label}</Text>
         {description ? (

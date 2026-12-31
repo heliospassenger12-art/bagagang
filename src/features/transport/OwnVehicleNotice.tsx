@@ -1,9 +1,8 @@
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
 
 import type { Trip, User } from '@/domain/types';
 import { t } from '@/i18n';
-import { Button, Card, Icon, Text, useTheme } from '@/ui';
+import { Button, Card, IconTile, Text, useTheme } from '@/ui';
 
 export interface OwnVehicleNoticeProps {
   trip: Trip;
@@ -16,13 +15,11 @@ export interface OwnVehicleNoticeProps {
  * Seul le créateur du voyage voit le bouton pour changer ce réglage.
  */
 export function OwnVehicleNotice({ trip, me, creatorName }: OwnVehicleNoticeProps) {
-  const { colors, spacing, radius } = useTheme();
+  const { spacing } = useTheme();
   const isCreator = me.id === trip.createdBy;
   return (
     <Card testID="transport-own-vehicle">
-      <View style={[styles.icon, { backgroundColor: colors.surfaceAlt, borderRadius: radius.lg }]}>
-        <Icon name="car-outline" size={28} tone="secondary" />
-      </View>
+      <IconTile icon="car-outline" size={52} />
       <Text variant="headline" style={{ marginTop: spacing.md }} accessibilityRole="header">
         {t('transport.own.title')}
       </Text>
@@ -47,7 +44,3 @@ export function OwnVehicleNotice({ trip, me, creatorName }: OwnVehicleNoticeProp
     </Card>
   );
 }
-
-const styles = StyleSheet.create({
-  icon: { width: 52, height: 52, alignItems: 'center', justifyContent: 'center' },
-});

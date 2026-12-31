@@ -19,7 +19,7 @@ import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { openMapLink } from '@/services/places';
-import { Button, Chip, globeColors, Icon, InfoButton, PressableScale, Screen, ScreenHeader, Text, useTheme } from '@/ui';
+import { Button, Chip, EmptyState, globeColors, Icon, InfoButton, PressableScale, Screen, ScreenHeader, Text, useTheme } from '@/ui';
 
 import { placedPoints, useRoutePoints } from './routePoints';
 import { pickStop } from './useFocusDestination';
@@ -152,10 +152,8 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
 
   if (stops.length === 0) {
     return (
-      <Screen header={<ScreenHeader title={t('roadtrip.title')} subtitle={trip.name} back />}>
-        <Text variant="body" tone="secondary" style={{ marginTop: spacing.lg }}>
-          {t('roadtrip.helpEdit')}
-        </Text>
+      <Screen header={<ScreenHeader look="route" sticker="van" title={t('roadtrip.title')} subtitle={trip.name} back />}>
+        <EmptyState sticker="van" title={t('roadtrip.title')} message={t('roadtrip.helpEdit')} actionLabel={t('roadtrip.edit')} onAction={() => router.push(`/trip/${tripId}/edit`)} />
       </Screen>
     );
   }
@@ -165,14 +163,14 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
       padded={false}
       edges={['top']}
       header={
-        <View style={{ paddingHorizontal: spacing.lg }}>
-          <ScreenHeader
-            title={t('roadtrip.title')}
-            subtitle={trip.name}
-            back
-            right={<InfoButton title={t('roadtrip.title')} lines={[t('roadtrip.help'), t('roadtrip.helpRoute'), t('roadtrip.helpEdit')]} testID="route-info" />}
-          />
-        </View>
+        <ScreenHeader
+          look="route"
+          sticker="van"
+          title={t('roadtrip.title')}
+          subtitle={trip.name}
+          back
+          right={<InfoButton title={t('roadtrip.title')} lines={[t('roadtrip.help'), t('roadtrip.helpRoute'), t('roadtrip.helpEdit')]} testID="route-info" />}
+        />
       }
       testID="route-screen">
       <View style={{ paddingHorizontal: spacing.lg }}>

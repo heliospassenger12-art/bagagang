@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import { isValidElement, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { a11yState } from './a11y';
-import { Icon } from './Icon';
+import { Icon, type IconProps } from './Icon';
+import { IconTile } from './IconTile';
 import { Text } from './Text';
 import { useTheme } from './ThemeProvider';
 
@@ -55,9 +56,12 @@ export function ListRow({
   const { colors, spacing } = theme;
   const interactive = !!onPress || !!onLongPress;
 
+  // Une simple icône devient un repère en couleur : toutes les listes de l'appli se ressemblent.
+  const picture = isValidElement<IconProps>(left) && left.type === Icon ? <IconTile icon={left.props.name} /> : left;
+
   const content = (
     <>
-      {left}
+      {picture}
       <View style={styles.texts}>
         {kind ? (
           <Text variant="body" weight="bold">

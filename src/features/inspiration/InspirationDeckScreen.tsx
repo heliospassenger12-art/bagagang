@@ -33,7 +33,7 @@ export function InspirationDeckScreen() {
   if (!theme || !me) {
     return (
       <Screen header={<ScreenHeader title={t('inspiration.title')} back />} testID="inspiration-deck">
-        <EmptyState icon="compass-outline" title={t('inspiration.unknownTheme')} actionLabel={t('inspiration.explore')} onAction={() => router.replace('/inspiration')} />
+        <EmptyState sticker="worldGlobe" title={t('inspiration.unknownTheme')} actionLabel={t('inspiration.explore')} onAction={() => router.replace('/inspiration')} />
       </Screen>
     );
   }

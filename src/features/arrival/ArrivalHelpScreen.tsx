@@ -118,7 +118,7 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
   return (
     <Screen
       scroll
-      header={<ScreenHeader title={t('arrival.title')} back={() => goBackOr(planEventPath(tripId, event.id))} />}
+      header={<ScreenHeader look="transport" sticker="trunk" title={t('arrival.title')} back={() => goBackOr(planEventPath(tripId, event.id))} />}
       testID="arrival-screen"
     >
       <View style={{ gap: spacing.xl, paddingBottom: spacing.xl }}>

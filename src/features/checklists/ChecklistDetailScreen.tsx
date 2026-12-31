@@ -39,11 +39,11 @@ export default function ChecklistDetailScreen() {
   if (!list) {
     return (
       <Screen
-        header={<ScreenHeader title={t('checklists.title')} back={() => backToLists(ctx.tripId)} />}
+        header={<ScreenHeader look="lists" title={t('checklists.title')} back={() => backToLists(ctx.tripId)} />}
         testID="list-unavailable">
         <View style={styles.center}>
           <EmptyState
-            icon="eye-off-outline"
+            sticker="trunk"
             title={t('checklists.unavailable.title')}
             message={t('checklists.unavailable.message')}
             actionLabel={t('checklists.unavailable.back')}

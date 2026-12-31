@@ -1,4 +1,4 @@
-import type { TopKind } from '@/domain/tops';
+import type { TopGroup, TopKind } from '@/domain/tops';
 import type { IconName } from '@/ui';
 
 export const TOP_ICONS: Record<TopKind, IconName> = {
@@ -34,6 +34,14 @@ export const TOP_ICONS: Record<TopKind, IconName> = {
   museum: 'color-palette-outline',
   theatre: 'musical-notes-outline',
   stadium: 'football-outline',
+};
+
+export const GROUP_ICONS: Record<TopGroup, IconName> = {
+  nature: 'leaf-outline',
+  water: 'water-outline',
+  fun: 'walk-outline',
+  heritage: 'flag-outline',
+  city: 'business-outline',
 };
 
 /** Lieux naturels ou sportifs où l'on peut se mettre en danger : l'écran renvoie aux consignes sur place. */

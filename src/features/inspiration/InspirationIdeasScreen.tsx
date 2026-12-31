@@ -74,7 +74,7 @@ function IdeasList({ meId }: { meId: ID | null }) {
   return (
     <Screen
       scroll
-      header={<ScreenHeader title={t('inspiration.ideasTitle')} subtitle={ideas.length > 0 ? tn('inspiration.ideasCount', ideas.length) : undefined} back />}
+      header={<ScreenHeader look="ideas" sticker="snapshots" title={t('inspiration.ideasTitle')} subtitle={ideas.length > 0 ? tn('inspiration.ideasCount', ideas.length) : undefined} back />}
       footer={
         ideas.length > 0 ? (
           <View style={{ gap: spacing.xs, paddingVertical: spacing.sm }}>

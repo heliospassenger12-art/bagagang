@@ -330,6 +330,8 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
       edges={['top']}
       header={
         <ScreenHeader
+          look="program"
+          sticker="scrapbook"
           title={t('trip.sections.programTitle')}
           subtitle={trip.name}
           right={
@@ -400,7 +402,7 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
           visible.length > 0 ? undefined : (
           <View style={styles.empty}>
             <EmptyState
-              icon="calendar-outline"
+              sticker="scrapbook"
               title={t('planning.list.emptyTitle')}
               message={t('planning.list.emptyMessage')}
               actionLabel={t('planning.list.add')}

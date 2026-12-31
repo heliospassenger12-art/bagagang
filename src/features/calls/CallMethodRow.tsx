@@ -2,7 +2,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
 import type { CallMethod } from '@/services/calls';
-import { a11yState, Icon, Text, useTheme } from '@/ui';
+import { a11yState, Icon, IconTile, Text, useTheme } from '@/ui';
 
 import { CALL_METHOD_TEXT } from './callText';
 
@@ -41,9 +41,7 @@ export function CallMethodRow({ method, onPress, disabledReason, busy = false }:
           opacity: disabled ? 0.55 : 1,
         },
       ]}>
-      <View style={[styles.icon, { backgroundColor: disabled ? colors.border : colors.primarySoft }]}>
-        <Icon name={text.icon} size={22} tone={disabled ? 'tertiary' : 'primary'} />
-      </View>
+      <IconTile icon={text.icon} size={40} />
       <View style={styles.texts}>
         <Text variant="headline">{t(text.title)}</Text>
         <Text variant="footnote" tone="secondary">
@@ -57,6 +55,5 @@ export function CallMethodRow({ method, onPress, disabledReason, busy = false }:
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 60 },
-  icon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   texts: { flex: 1 },
 });

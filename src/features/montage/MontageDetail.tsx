@@ -74,6 +74,7 @@ export function MontageDetail({ ctx, montage }: MontageDetailProps) {
       scroll
       header={
         <ScreenHeader
+          look="films"
           title={t('montage.detail.headerTitle')}
           subtitle={trip.name}
           back={() => goBackOr(montagesPath(tripId))}

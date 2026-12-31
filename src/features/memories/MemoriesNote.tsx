@@ -3,23 +3,21 @@ import { Platform, StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
 import { installGuide } from '@/services/webApp';
-import { Card, Icon, Text, useTheme } from '@/ui';
+import { Card, Icon, IconTile, Text, useTheme } from '@/ui';
 
 /**
  * Mention rassurante ET exacte : les souvenirs sont sur ce téléphone (donc disponibles sans réseau
  * et après la fin du voyage), mais ils ne sont pas encore sauvegardés en ligne.
  */
 export function MemoriesNote() {
-  const { colors, spacing } = useTheme();
+  const { spacing } = useTheme();
   /** Safari peut effacer un site resté sept jours sans visite, sauf s'il est posé sur l'écran d'accueil. */
   const [fragile] = useState(() => installGuide() === 'iphone');
   const caveat = fragile ? 'caveatSafari' : Platform.OS === 'web' ? 'caveatSite' : 'caveat';
   return (
     <Card elevated={false} padding="md" testID="memories-note">
       <View style={[styles.row, { gap: spacing.md }]}>
-        <View style={[styles.bubble, { backgroundColor: colors.successSoft }]}>
-          <Icon name="phone-portrait-outline" size={20} tone="success" />
-        </View>
+        <IconTile icon="phone-portrait-outline" />
         <View style={[styles.texts, { gap: spacing.xs }]}>
           <Text variant="subhead" weight="semibold" accessibilityRole="header">
             {t('memories.note.title')}
@@ -45,6 +43,5 @@ export function MemoriesNote() {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start' },
   texts: { flex: 1 },
-  bubble: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   lock: { marginTop: 2 },
 });

@@ -22,12 +22,12 @@ export function ZoneListScreen() {
     <Screen
       padded={false}
       edges={['top']}
-      header={<ScreenHeader title={t(`ideas.${what}`)} subtitle={zoneLabel(zone)} back right={<InfoButton title={t(`ideas.${what}`)} lines={ideaInfo()} testID="ideas-info" />} />}
+      header={<ScreenHeader look="ideas" sticker="beacon" title={t(`ideas.${what}`)} subtitle={zoneLabel(zone)} back right={<InfoButton title={t(`ideas.${what}`)} lines={ideaInfo()} testID="ideas-info" />} />}
       testID="ideas-list">
       {page ? (
         <IdeaList ideas={page[what]} onOpen={open} ranked={what === 'sights'} />
       ) : failed ? (
-        <EmptyState icon="cloud-offline-outline" title={t('ideas.offline')} actionLabel={t('ideas.retry')} onAction={retry} testID="ideas-offline" />
+        <EmptyState sticker="beacon" title={t('ideas.offline')} actionLabel={t('ideas.retry')} onAction={retry} testID="ideas-offline" />
       ) : (
         <ActivityIndicator style={{ marginTop: spacing.xl }} color={colors.primary} accessibilityLabel={t('ideas.loading')} />
       )}

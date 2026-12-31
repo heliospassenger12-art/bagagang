@@ -9,6 +9,7 @@ export { AlertDot } from './AlertDot';
 export * from './theme';
 export * from './tones';
 export * from './tileColors';
+export { iconColors, pageColors, type PageLook } from './iconColors';
 export { homeColors, memoryColors, roundColor, stayColors } from './familyColors';
 export * from './globeColors';
 export { motion } from './motion';
@@ -31,9 +32,11 @@ export { PaperPlane } from './PaperPlane';
 export { PlaneTrail } from './PlaneTrail';
 export { RemoteImage } from './RemoteImage';
 export { Icon, type IconName, type IconProps } from './Icon';
+export { IconTile, solid, type IconTileProps } from './IconTile';
 
 // Structure d'écran
 export { Screen, type ScreenEdge, type ScreenProps } from './Screen';
+export { HeaderEdges, OnBand } from './bandContext';
 export { ScreenHeader, type ScreenHeaderProps } from './ScreenHeader';
 export { StickerTile, StickerTiles, type StickerTileProps } from './StickerTile';
 export { StickerTop, type StickerTopProps } from './StickerTop';
@@ -56,6 +59,9 @@ export { DateField, formatDateFieldValue, type DateFieldMode, type DateFieldProp
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './SegmentedControl';
 export { CategoryTile, CategoryTiles, type CategoryTileOption, type CategoryTileProps, type CategoryTilesProps } from './CategoryTiles';
 export { SubTabs, type SubTabOption, type SubTabsProps } from './SubTabs';
+export { FramedTile, type FramedTileProps } from './FramedTile';
+export { SurpriseTile, type SurpriseTileProps } from './SurpriseTile';
+export { ChoiceTiles, type ChoiceTileOption, type ChoiceTilesProps } from './ChoiceTiles';
 export { Chip, type ChipProps } from './Chip';
 export { SwitchRow, type SwitchRowProps } from './SwitchRow';
 export { SelectRow, type SelectRowProps } from './SelectRow';

@@ -44,10 +44,9 @@ export function IdeasScreen() {
       padded={false}
       scrollKey={searching ? 'search' : (zone ?? 'world')}
       header={
-        <View style={{ gap: spacing.sm, paddingBottom: spacing.sm }}>
-          <ScreenHeader title={t('ideas.title')} back right={<InfoButton title={t('ideas.title')} lines={ideaInfo()} testID="ideas-info" />} />
+        <ScreenHeader look="ideas" sticker="hotAir" title={t('ideas.title')} back right={<InfoButton title={t('ideas.title')} lines={ideaInfo()} testID="ideas-info" />}>
           <IdeaSearchField value={typed} onChange={setTyped} />
-        </View>
+        </ScreenHeader>
       }
       testID="ideas-screen">
       {searching ? (
@@ -76,7 +75,7 @@ export function IdeasScreen() {
               <IdeaRail title={t('ideas.odd')} ideas={page.odd} onOpen={open} all={zoneListPath(zone, 'odd')} testID="ideas-odd" />
             </>
           ) : failed ? (
-            <EmptyState icon="cloud-offline-outline" title={t('ideas.offline')} actionLabel={t('ideas.retry')} onAction={retry} testID="ideas-offline" />
+            <EmptyState sticker="beacon" title={t('ideas.offline')} actionLabel={t('ideas.retry')} onAction={retry} testID="ideas-offline" />
           ) : (
             <ActivityIndicator style={styles.waiting} color={colors.primary} accessibilityLabel={t('ideas.loading')} />
           )}
@@ -98,7 +97,7 @@ export function IdeasScreen() {
           ) : null}
           <Rail title={t('ideas.tops')} onAll={() => router.push('/tops')} testID="ideas-tops">
             {TOPS.filter((kind) => TOP_KINDS.includes(kind)).map((kind) => (
-              <KindTile key={kind} kind={kind} style={styles.top} />
+              <KindTile key={kind} kind={kind} width={170} />
             ))}
           </Rail>
           <Rail title={t('ideas.themes')} onAll={() => router.push('/inspiration')} testID="ideas-themes">
@@ -124,5 +123,4 @@ export function IdeasScreen() {
 
 const styles = StyleSheet.create({
   waiting: { height: 200 },
-  top: { width: 170, flexGrow: 0, height: 120 },
 });

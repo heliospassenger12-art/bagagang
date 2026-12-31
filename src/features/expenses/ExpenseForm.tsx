@@ -16,7 +16,7 @@ import { haptics } from '@/services/haptics';
 import {
   Button,
   Card,
-  Chip,
+  ChoiceTiles,
   DateField,
   KEYBOARD_DISMISS,
   MoreOptions,
@@ -225,7 +225,7 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
   return (
     <Screen
       padded={false}
-      header={<ScreenHeader title={t(expense ? 'expenses.form.editTitle' : 'expenses.form.newTitle')} back={() => void askFirst(leave)} />}
+      header={<ScreenHeader look="money" sticker="pizza" title={t(expense ? 'expenses.form.editTitle' : 'expenses.form.newTitle')} back={() => void askFirst(leave)} />}
       footer={
         <Button
           title={t(expense ? 'expenses.form.save' : 'expenses.form.create')}
@@ -379,18 +379,11 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
 
           <View style={{ gap: spacing.xs + 2 }}>
             {label(t('expenses.form.category'))}
-            <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
-              {EXPENSE_CATEGORIES.map((category) => (
-                <Chip
-                  key={category}
-                  label={t(`expenses.categories.${category}`)}
-                  icon={CATEGORY_ICONS[category]}
-                  selected={evaluation.category === category}
-                  onPress={() => patch({ category })}
-                  testID={`expense-category-${category}`}
-                />
-              ))}
-            </View>
+            <ChoiceTiles
+              options={EXPENSE_CATEGORIES.map((category) => ({ value: category, label: t(`expenses.categories.${category}`), icon: CATEGORY_ICONS[category], testID: `expense-category-${category}` }))}
+              value={evaluation.category}
+              onChange={(category) => patch({ category })}
+            />
           </View>
 
           {draft.isPrivate ? null : (

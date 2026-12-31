@@ -1,17 +1,23 @@
-import { router } from 'expo-router';
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useContext } from 'react';
+import { View } from 'react-native';
 
-import { t } from '@/i18n';
+import type { PictureStickerId } from '@/domain/postcardPictures';
 
-import { IconButton } from './IconButton';
-import { Text } from './Text';
-import { useTheme } from './ThemeProvider';
+import { HeaderEdges } from './bandContext';
+import { pageColors, type PageLook } from './iconColors';
+import { StickerTop } from './StickerTop';
 
 export interface ScreenHeaderProps {
   title: string;
   subtitle?: string;
-  /** Grand titre à la iOS (34 pt) sous la barre, pour les écrans principaux. */
+  /** La couleur de la page (`pageColors`) ; par défaut, le lagon. */
+  look?: PageLook;
+  /** Une autre couleur que celles de `pageColors` (les familles d'Explorer). */
+  colors?: { fill: string; ink: string };
+  /** L'autocollant posé à droite du titre. */
+  sticker?: PictureStickerId;
+  /** Grand titre sous les boutons, avec un grand autocollant : pour une page courte ou d'accueil. */
   large?: boolean;
   /**
    * `true` : chevron « retour » qui revient à l'écran précédent.
@@ -20,79 +26,19 @@ export interface ScreenHeaderProps {
   back?: boolean | (() => void);
   /** Actions à droite (un ou deux `IconButton`). */
   right?: ReactNode;
-}
-
-function goBack() {
-  // Sur le web, une page ouverte directement n'a pas d'historique : on revient alors à l'accueil.
-  if (router.canGoBack()) router.back();
-  else router.replace('/');
+  /** Sous le titre, dans la couleur : une recherche, des personnages… */
+  children?: ReactNode;
 }
 
 /**
- * En-tête affiché DANS l'écran (l'en-tête natif est masqué partout).
- * À placer dans `<Screen header={...}>` ou en premier enfant d'un `Screen`.
+ * En-tête affiché DANS l'écran (l'en-tête natif est masqué partout) : le même bandeau en couleur
+ * que les souvenirs et Explorer, d'un bord à l'autre. À placer dans `<Screen header={...}>`.
  */
-export function ScreenHeader({ title, subtitle, large = false, back = false, right }: ScreenHeaderProps) {
-  const theme = useTheme();
-  const { spacing } = theme;
-  const onBack = typeof back === 'function' ? back : goBack;
-
-  const backButton = back ? (
-    <IconButton
-      icon="chevron-back"
-      onPress={onBack}
-      accessibilityLabel={t('common.back')}
-      size="lg"
-      // Marge négative : le chevron s'aligne sur le bord du contenu malgré sa zone tactile de 48 pt.
-      style={styles.back}
-    />
-  ) : null;
-
-  if (large) {
-    return (
-      <View style={{ paddingBottom: spacing.md }}>
-        {back || right ? (
-          <View style={styles.bar}>
-            {backButton}
-            <View style={styles.flex} />
-            {right ? <View style={[styles.right, { gap: spacing.xs }]}>{right}</View> : null}
-          </View>
-        ) : (
-          <View style={{ height: spacing.md }} />
-        )}
-        <Text variant="largeTitle" accessibilityRole="header">
-          {title}
-        </Text>
-        {subtitle ? (
-          <Text variant="subhead" tone="secondary" style={{ marginTop: spacing.xs }}>
-            {subtitle}
-          </Text>
-        ) : null}
-      </View>
-    );
-  }
-
+export function ScreenHeader({ look = 'trip', colors = pageColors[look], back = false, large = false, ...top }: ScreenHeaderProps) {
+  const edges = useContext(HeaderEdges);
   return (
-    <View style={[styles.bar, { gap: spacing.xs, paddingBottom: spacing.sm }]}>
-      {backButton}
-      <View style={styles.flex}>
-        <Text variant="headline" numberOfLines={1} accessibilityRole="header">
-          {title}
-        </Text>
-        {subtitle ? (
-          <Text variant="footnote" tone="secondary" numberOfLines={1}>
-            {subtitle}
-          </Text>
-        ) : null}
-      </View>
-      {right ? <View style={[styles.right, { gap: spacing.xs }]}>{right}</View> : null}
+    <View style={{ marginTop: -edges.top, marginHorizontal: -edges.side }}>
+      <StickerTop {...top} colors={colors} compact={!large} insetTop={edges.top} back={back === true ? undefined : back} />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  bar: { flexDirection: 'row', alignItems: 'center', minHeight: 48 },
-  flex: { flex: 1 },
-  right: { flexDirection: 'row', alignItems: 'center' },
-  back: { marginLeft: -12 },
-});

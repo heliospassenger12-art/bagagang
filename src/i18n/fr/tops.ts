@@ -3,7 +3,11 @@ export const tops = {
   title: 'Les tops',
   entry: 'Les tops',
   entryHint: 'Plages, châteaux, cascades… du monde entier',
-  pick: 'Qu’avez-vous envie de voir ?',
+  pick: 'Quel top vous tente ?',
+  pickHint: 'Les plus connus, du monde entier',
+  all: 'Tout',
+  surprise: 'Surprends-moi',
+  surpriseHint: 'Un top tiré au hasard',
   groups: { nature: 'Nature', water: 'Au bord de l’eau', fun: 'Bouger et s’amuser', heritage: 'Patrimoine', city: 'Ville et culture' },
   kinds: {
     mountain: 'Montagnes',

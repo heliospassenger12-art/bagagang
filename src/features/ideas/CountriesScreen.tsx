@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, SectionList, View } from 'react-native';
 
+import { flagOf } from '@/domain/flag';
 import type { CountryTile } from '@/domain/ideas';
 import { CONTINENTS } from '@/domain/tops';
 import { t, tn } from '@/i18n';
@@ -28,17 +29,16 @@ export function CountriesScreen() {
   );
   const codes = useMemo(() => tiles?.map((tile) => tile.code) ?? [], [tiles]);
   const renderItem = ({ item }: { item: CountryTile }) => (
-    <PhotoRow title={countryLabel(item.code)} subtitle="" source={photoSource(item.photo, 250)} icon="flag-outline" onPress={() => router.push(countryPath(item.code))} testID={`ideas-country-${item.code}`} />
+    <PhotoRow title={countryLabel(item.code)} subtitle="" source={photoSource(item.photo, 250)} icon="flag-outline" emoji={flagOf(item.code)} onPress={() => router.push(countryPath(item.code))} testID={`ideas-country-${item.code}`} />
   );
   return (
     <Screen
       padded={false}
       edges={['top']}
       header={
-        <View style={{ gap: spacing.sm, paddingBottom: spacing.sm }}>
-          <ScreenHeader title={t('ideas.allCountries')} subtitle={tiles ? tn('ideas.countryCount', tiles.length) : undefined} back />
+        <ScreenHeader look="countries" sticker="worldGlobe" title={t('ideas.allCountries')} subtitle={tiles ? tn('ideas.countryCount', tiles.length) : undefined} back>
           <IdeaSearchField value={typed} onChange={setTyped} />
-        </View>
+        </ScreenHeader>
       }
       testID="ideas-countries-screen">
       {typed.trim().length > 1 ? (
@@ -62,7 +62,7 @@ export function CountriesScreen() {
           contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl }}
         />
       ) : failed ? (
-        <EmptyState icon="cloud-offline-outline" title={t('ideas.offline')} actionLabel={t('ideas.retry')} onAction={retry} testID="ideas-offline" />
+        <EmptyState sticker="beacon" title={t('ideas.offline')} actionLabel={t('ideas.retry')} onAction={retry} testID="ideas-offline" />
       ) : (
         <ActivityIndicator style={{ marginTop: spacing.xl }} color={colors.primary} accessibilityLabel={t('ideas.loading')} />
       )}

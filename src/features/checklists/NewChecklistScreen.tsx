@@ -24,6 +24,7 @@ import {
   a11yState,
   Button,
   Icon,
+  IconTile,
   Screen,
   ScreenHeader,
   SegmentedControl,
@@ -188,9 +189,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
             gap: spacing.md,
           },
         ]}>
-        <View style={[styles.choiceIcon, { backgroundColor: selected ? colors.surface : colors.surfaceAlt }]}>
-          <Icon name={icon} size={20} tone={selected ? 'primary' : 'secondary'} />
-        </View>
+        <IconTile icon={icon} />
         <View style={[styles.flex, { gap: 2 }]}>
           <View style={[styles.choiceTitle, { gap: spacing.sm }]}>
             <Text variant="callout" weight="semibold" style={styles.shrink}>
@@ -224,7 +223,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={t('checklists.create.title')} back />}
+      header={<ScreenHeader look="lists" sticker="trunk" title={t('checklists.create.title')} back />}
       footer={
         <SaveFor
           title={t('checklists.create.submit')}
@@ -333,6 +332,5 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   shrink: { flexShrink: 1 },
   choice: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, minHeight: 64 },
-  choiceIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   choiceTitle: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
 });

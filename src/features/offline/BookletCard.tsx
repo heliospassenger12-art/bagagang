@@ -11,7 +11,7 @@ import {
   type BookletOutcome,
   type BookletScope,
 } from '@/services/tripBooklet';
-import { Button, Card, Icon, InfoButton, SegmentedControl, Text, useTheme, type SegmentedOption } from '@/ui';
+import { Button, Card, IconTile, InfoButton, SegmentedControl, Text, useTheme, type SegmentedOption } from '@/ui';
 
 import { bookletLabels } from './bookletLabels';
 
@@ -54,7 +54,7 @@ function statusFor(outcome: BookletOutcome): Status | null {
  * puis partage ou impression. Le PDF est fabriqué sur le téléphone, sans réseau.
  */
 export function BookletCard({ tripId, viewerId }: BookletCardProps) {
-  const { colors, spacing, radius } = useTheme();
+  const { spacing } = useTheme();
   const [scope, setScope] = useState<BookletScope>('mine');
   const [running, setRunning] = useState<Action | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
@@ -92,9 +92,7 @@ export function BookletCard({ tripId, viewerId }: BookletCardProps) {
   return (
     <Card testID="offline-booklet">
       <View style={[styles.head, { gap: spacing.md }]}>
-        <View style={[styles.icon, { backgroundColor: colors.accentSoft, borderRadius: radius.md }]}>
-          <Icon name="book-outline" size={24} tone="accent" />
-        </View>
+        <IconTile icon="book-outline" size={44} />
         <Text variant="title2" accessibilityRole="header" style={styles.flex}>
           {t('offline.booklet.title')}
         </Text>
@@ -160,5 +158,4 @@ export function BookletCard({ tripId, viewerId }: BookletCardProps) {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   head: { flexDirection: 'row', alignItems: 'center' },
-  icon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Icon, Text, useTheme, type IconName } from '@/ui';
+import { Icon, iconColors, Text, useTheme, type IconName } from '@/ui';
 
 export interface DetailRowProps {
   icon: IconName;
@@ -18,7 +18,7 @@ export function DetailRow({ icon, label, value, hint, children, testID }: Detail
   const { spacing } = useTheme();
   return (
     <View style={[styles.row, { gap: spacing.md, paddingVertical: spacing.sm + 2 }]} testID={testID}>
-      <Icon name={icon} size={20} tone="secondary" style={styles.icon} />
+      <Icon name={icon} size={20} color={iconColors(icon).fill} style={styles.icon} />
       <View style={styles.flex}>
         <Text variant="footnote" tone="secondary">
           {label}

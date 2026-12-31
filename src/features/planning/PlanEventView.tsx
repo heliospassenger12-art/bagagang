@@ -34,6 +34,7 @@ import {
   Divider,
   Icon,
   IconButton,
+  IconTile,
   InfoButton,
   Screen,
   ScreenHeader,
@@ -70,7 +71,7 @@ export interface PlanEventViewProps {
  */
 export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
   const { tripId, trip, me, members, usersById } = ctx;
-  const { colors, radius, spacing } = useTheme();
+  const { spacing } = useTheme();
   const toast = useToast();
   const deviceTz = useMemo(() => deviceTimeZone(), []);
   const [openedAt] = useState(() => new Date());
@@ -150,6 +151,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
       scroll
       header={
         <ScreenHeader
+          look="program"
           title={planEventLabel(event)}
           back={back}
           right={
@@ -168,9 +170,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm }}>
         {/* --- Titre et partage ------------------------------------------- */}
         <View style={[styles.hero, { gap: spacing.md }]}>
-          <View style={[styles.bubble, { backgroundColor: colors.primarySoft, borderRadius: radius.lg }]}>
-            <Icon name={planEventIcon(event)} size={28} tone="primary" />
-          </View>
+          <IconTile icon={planEventIcon(event)} size={56} />
           <View style={[styles.flex, { gap: spacing.sm }]}>
             <Text variant="title" accessibilityRole="header" testID="plan-event-title">
               {event.title}
@@ -404,7 +404,6 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
 
 const styles = StyleSheet.create({
   hero: { flexDirection: 'row', alignItems: 'flex-start' },
-  bubble: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
   shareRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

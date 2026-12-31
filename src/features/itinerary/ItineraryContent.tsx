@@ -189,6 +189,8 @@ export function ItineraryContent({ ctx, onView }: { ctx: TripContext; onView?: (
       edges={onView ? ['top'] : undefined}
       header={
         <ScreenHeader
+          look="program"
+          sticker="scrapbook"
           title={t('trip.sections.programTitle')}
           subtitle={trip.name}
           back={onView ? undefined : () => goBackOr(`/trip/${tripId}`)}
@@ -323,7 +325,7 @@ export function ItineraryContent({ ctx, onView }: { ctx: TripContext; onView?: (
           <View style={styles.empty}>
             {itinerary.all.steps.length === 0 ? (
               <EmptyState
-                icon="trail-sign-outline"
+                sticker="van"
                 title={t('itinerary.empty.tripTitle')}
                 message={t('itinerary.empty.tripMessage')}
                 actionLabel={t('itinerary.add.fab')}
@@ -332,7 +334,7 @@ export function ItineraryContent({ ctx, onView }: { ctx: TripContext; onView?: (
               />
             ) : (
               <EmptyState
-                icon="calendar-clear-outline"
+                sticker="scrapbook"
                 title={t('itinerary.empty.dayTitle')}
                 message={t('itinerary.empty.dayMessage', { date: currentDay ? dayChipLabel(currentDay) : '' })}
                 actionLabel={t('itinerary.add.fab')}

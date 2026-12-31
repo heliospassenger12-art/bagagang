@@ -15,9 +15,10 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 
 import { t } from '@/i18n';
 
+import { OnBand } from './bandContext';
+import { BrandTitle } from './BrandText';
 import { IconButton } from './IconButton';
 import { motion } from './motion';
-import { Text } from './Text';
 import { hairline } from './theme';
 import { useTheme } from './ThemeProvider';
 import { useBackCloses } from './useBackCloses';
@@ -147,6 +148,8 @@ export function Sheet({
       navigationBarTranslucent
       onRequestClose={onClose}
       onDismiss={fireClosed}>
+      {/* Une feuille ouverte depuis un bandeau en couleur n'est plus sur le bandeau. */}
+      <OnBand.Provider value={false}>
       <View style={styles.root} testID={testID}>
         <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay }, backdropStyle]}>
           <Pressable
@@ -180,9 +183,9 @@ export function Sheet({
                   styles.header,
                   { paddingLeft: spacing.lg, paddingRight: spacing.md, paddingTop: spacing.sm, gap: spacing.md },
                 ]}>
-                <Text variant="title2" accessibilityRole="header" numberOfLines={2} style={styles.title}>
+                <BrandTitle size={23} color={colors.text} numberOfLines={2} style={styles.title}>
                   {title}
-                </Text>
+                </BrandTitle>
                 <IconButton icon="close" size="sm" filled onPress={onClose} accessibilityLabel={t('common.close')} />
               </View>
             ) : null}
@@ -220,6 +223,7 @@ export function Sheet({
           </Animated.View>
         </KeyboardAvoidingView>
       </View>
+      </OnBand.Provider>
     </Modal>
   );
 }

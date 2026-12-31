@@ -160,8 +160,9 @@ paths:
 - **La vie d'une petite commune** (`EVERYDAY_THEMES`) : piscine, bibliothèque, centre culturel, centre équestre, domaine viticole, vente à la ferme ;
   un bassin privé n'est jamais proposé (`leisure=swimming_pool` seulement si la carte le dit ouvert à tous).
 
-- **« Les tops »** (`src/features/tops/`, `src/domain/tops.ts`, `/tops`, ligne sur l'accueil) : 32 catégories en tuiles
-  photo (`TOP_GROUPS`), puis `/tops/<genre>` : 100 lieux au plus par région, pays, continent et monde, rangés par notoriété (nombre de
+- **« Les tops »** (`src/features/tops/`, `src/domain/tops.ts`, `/tops`, tuile sur l'accueil) : présentés comme « Quelle carte
+  postale ? » (demande du propriétaire) : une question, un filtre par famille (`TOP_GROUPS`), « Surprends-moi », puis 32 images encadrées de
+  couleur, deux par ligne (`FramedTile`, `CardPicture`) ; même chose dans `/tops/<genre>` (numéro en pastille, le 1 en grand) : 100 lieux au plus par région, pays, continent et monde, rangés par notoriété (nombre de
   Wikipédia, sans ceux des robots) ; sans article, pas de numéro. Jamais « meilleurs ». `src/data/catalog/tops/` est GÉNÉRÉ par
   `docs/tops/gen.py` (méthode : `docs/tops/README.md`) : ne pas l'éditer. Un fichier par genre, chargé à son ouverture (`loadTopRows`) :
   ne jamais importer `rows/*` directement, l'app deviendrait énorme.

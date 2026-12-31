@@ -33,8 +33,8 @@ export function ProfileScreen() {
   const me = useCurrentUser();
   if (!me) {
     return (
-      <Screen header={<ScreenHeader title={t('profile.title')} back />}>
-        <EmptyState icon="person-outline" title={t('profile.title')} />
+      <Screen header={<ScreenHeader look="account" title={t('profile.title')} back />}>
+        <EmptyState sticker="selfie" title={t('profile.title')} />
       </Screen>
     );
   }
@@ -92,7 +92,7 @@ function ProfileContent({ me }: { me: User }) {
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={t('profile.title')} back />}
+      header={<ScreenHeader look="account" title={t('profile.title')} back />}
       footer={<Button title={t('profile.save')} onPress={() => void save()} loading={saving} size="lg" fullWidth testID="profile-save" />}
       testID="profile-screen">
       <View style={{ gap: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>

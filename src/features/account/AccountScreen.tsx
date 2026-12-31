@@ -29,9 +29,9 @@ export function AccountScreen() {
   const available = isAccountAvailable();
 
   return (
-    <Screen scroll keyboardAvoiding header={<ScreenHeader title={t('account.title')} back />} testID="account">
+    <Screen scroll keyboardAvoiding header={<ScreenHeader look="account" sticker="selfie" large title={t('account.title')} back />} testID="account">
       {!available ? (
-        <EmptyState icon="cloud-outline" title={t('account.soonTitle')} message={t('account.soonMessage')} />
+        <EmptyState sticker="selfie" title={t('account.soonTitle')} message={t('account.soonMessage')} />
       ) : accountUserId ? (
         <SignedIn email={accountEmail ?? ''} />
       ) : (

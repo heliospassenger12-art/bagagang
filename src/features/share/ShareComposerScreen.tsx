@@ -127,11 +127,11 @@ export default function ShareComposerScreen() {
 
   return (
     <Screen
-      header={<ScreenHeader title={t('share.title')} back right={<CurrentUserChip />} />}
+      header={<ScreenHeader look="photos" sticker="selfie" large title={t('share.title')} back right={<CurrentUserChip />} />}
       testID="share-empty-screen">
       <View style={styles.center}>
         <EmptyState
-          icon={empty.icon}
+          sticker="snapshots"
           title={empty.title}
           message={empty.message}
           actionLabel={t('share.empty.back')}

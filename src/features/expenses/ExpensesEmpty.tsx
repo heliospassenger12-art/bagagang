@@ -6,7 +6,7 @@ import { EmptyState } from '@/ui';
 export function ExpensesEmpty({ onAdd }: { onAdd: (category?: ExpenseCategory) => void }) {
   return (
     <EmptyState
-      icon="wallet-outline"
+      sticker="cones"
       title={t('expenses.empty.groupTitle')}
       message={t('expenses.empty.groupMessage')}
       actionLabel={t('expenses.add')}

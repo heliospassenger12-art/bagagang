@@ -19,9 +19,9 @@ export interface ItemUnavailableProps {
  */
 export function ItemUnavailable({ headerTitle, title, message, backLabel, onBack, testID }: ItemUnavailableProps) {
   return (
-    <Screen header={<ScreenHeader title={headerTitle} back={onBack} />} testID={testID}>
+    <Screen header={<ScreenHeader look="program" title={headerTitle} back={onBack} />} testID={testID}>
       <View style={styles.center}>
-        <EmptyState icon="eye-off-outline" title={title} message={message} actionLabel={backLabel} onAction={onBack} />
+        <EmptyState sticker="paperPlane" title={title} message={message} actionLabel={backLabel} onAction={onBack} />
       </View>
     </Screen>
   );

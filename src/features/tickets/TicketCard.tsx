@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import type { Ticket, TimeZone } from '@/domain/types';
 import { dayWithTime } from '@/features/planning/planModel';
 import { t } from '@/i18n';
-import { Card, Chip, Icon, Text, useTheme, VisibilityBadge } from '@/ui';
+import { Card, Chip, Icon, IconTile, Text, useTheme, VisibilityBadge } from '@/ui';
 
 import { FILE_KIND_ICONS, fileKindLabel, TICKET_TYPE_ICONS, ticketTypeLabel } from './ticketDisplay';
 import { fileKindOf, isQrFormat } from './ticketModel';
@@ -25,7 +25,7 @@ export interface TicketCardProps {
  * billet (PDF, image, carte Wallet, QR code, lien avec le planning).
  */
 export function TicketCard({ ticket, deviceTz, tripTimezone, ownerName, onPress }: TicketCardProps) {
-  const { colors, radius, spacing } = useTheme();
+  const { spacing } = useTheme();
   const when = ticket.startsAt
     ? dayWithTime(ticket.startsAt, ticket.timezone ?? tripTimezone, deviceTz)
     : t('tickets.list.noDate');
@@ -37,9 +37,7 @@ export function TicketCard({ ticket, deviceTz, tripTimezone, ownerName, onPress 
       accessibilityLabel={t('tickets.list.cardLabel', { type: ticketTypeLabel(ticket.type), title: ticket.title, when })}
       testID={`ticket-card-${ticket.id}`}>
       <View style={[styles.row, { gap: spacing.md }]}>
-        <View style={[styles.bubble, { backgroundColor: colors.accentSoft, borderRadius: radius.md }]}>
-          <Icon name={TICKET_TYPE_ICONS[ticket.type]} size={22} tone="accent" />
-        </View>
+        <IconTile icon={TICKET_TYPE_ICONS[ticket.type]} size={44} />
         <View style={[styles.flex, { gap: 2 }]}>
           <Text variant="headline" numberOfLines={2}>
             {ticket.title}
@@ -79,6 +77,5 @@ export function TicketCard({ ticket, deviceTz, tripTimezone, ownerName, onPress 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start' },
   flex: { flex: 1 },
-  bubble: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   meta: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
 });

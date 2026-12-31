@@ -67,7 +67,7 @@ function ChecklistsContent({ ctx }: { ctx: TripContext }) {
   const empty =
     lists.length === 0 ? (
       <EmptyState
-        icon="checkbox-outline"
+        sticker="trunk"
         title={t('checklists.empty.title')}
         message={t('checklists.empty.message')}
         actionLabel={t('checklists.empty.action')}
@@ -89,7 +89,7 @@ function ChecklistsContent({ ctx }: { ctx: TripContext }) {
     <Screen
       // Sans marge latérale ici : c'est la liste qui la porte, pour ne pas couper l'ombre des cartes.
       padded={false}
-      header={<ScreenHeader title={t('checklists.title')} back={() => goBackOr(`/trip/${tripId}`)} right={<CurrentUserChip />} />}
+      header={<ScreenHeader look="lists" sticker="trunk" title={t('checklists.title')} back={() => goBackOr(`/trip/${tripId}`)} right={<CurrentUserChip />} />}
       // Page vide : son bouton au centre suffit.
       floating={lists.length > 0 ? (
         <Fab

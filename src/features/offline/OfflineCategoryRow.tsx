@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { formatBytes, type OfflineCategoryReport } from '@/domain/offline';
 import { t } from '@/i18n';
-import { Icon, Text, useTheme } from '@/ui';
+import { Icon, IconTile, Text, useTheme } from '@/ui';
 
 import { CATEGORY_TEXT, categoryDetail } from './offlineText';
 
@@ -12,7 +12,7 @@ export interface OfflineCategoryRowProps {
 
 /** Une rubrique du voyage : coche (ou alerte), nombre d'éléments et place occupée. */
 export function OfflineCategoryRow({ category }: OfflineCategoryRowProps) {
-  const { colors, spacing, radius } = useTheme();
+  const { spacing } = useTheme();
   const text = CATEGORY_TEXT[category.id];
   const detail = categoryDetail(category);
   // Dans un navigateur, la taille des fichiers est inconnue : on ne donne pas de chiffre trompeur.
@@ -31,9 +31,7 @@ export function OfflineCategoryRow({ category }: OfflineCategoryRowProps) {
       })}
       testID={`offline-category-${category.id}`}
       style={[styles.row, { gap: spacing.md, paddingVertical: spacing.md, paddingHorizontal: spacing.lg }]}>
-      <View style={[styles.icon, { backgroundColor: colors.primarySoft, borderRadius: radius.sm }]}>
-        <Icon name={text.icon} size={20} tone="primary" />
-      </View>
+      <IconTile icon={text.icon} />
       <View style={styles.texts}>
         <Text variant="headline">{t(text.title)}</Text>
         <Text variant="footnote" tone="secondary">
@@ -56,7 +54,6 @@ export function OfflineCategoryRow({ category }: OfflineCategoryRowProps) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 60 },
-  icon: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   texts: { flex: 1 },
   size: { textAlign: 'right' },
 });

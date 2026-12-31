@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { parseRoute, routeLabel } from '@/domain/roadTrip';
 import type { Trip } from '@/domain/types';
 import { t, tn } from '@/i18n';
-import { Icon, PressableScale, Text, useTheme } from '@/ui';
+import { Icon, IconTile, PressableScale, Text, useTheme } from '@/ui';
 
 /** Page du voyage : rappel des étapes d'un road trip, qui ouvre la route. Rien pour un voyage simple. */
 export function RouteCard({ trip }: { trip: Pick<Trip, 'id' | 'destination'> }) {
@@ -21,9 +21,7 @@ export function RouteCard({ trip }: { trip: Pick<Trip, 'id' | 'destination'> }) 
       accessibilityLabel={t('roadtrip.cardA11y', { route: label })}
       style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.lg, padding: spacing.md, gap: spacing.md }]}
       testID="route-card">
-      <View style={[styles.icon, { backgroundColor: colors.primary, borderRadius: radius.md }]}>
-        <Icon name="car-sport" size={24} tone="inverse" />
-      </View>
+      <IconTile icon="car-sport" size={48} />
       <View style={[styles.flex, { gap: 2 }]}>
         <Text variant="headline">{t('roadtrip.title')}</Text>
         <Text variant="subhead" numberOfLines={2}>
@@ -40,6 +38,5 @@ export function RouteCard({ trip }: { trip: Pick<Trip, 'id' | 'destination'> }) 
 
 const styles = StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center', borderWidth: StyleSheet.hairlineWidth },
-  icon: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
 });

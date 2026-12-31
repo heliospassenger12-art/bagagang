@@ -34,8 +34,8 @@ function WhoContent({ ctx }: { ctx: TripContext }) {
       keyboardAvoiding
       header={
         // La scène ne défile pas : on voit arriver chacun en touchant « + ».
-        <View style={{ paddingBottom: spacing.sm }}>
-          <ScreenHeader title={t('trip.start.whoTitle')} back />
+        <View style={{ gap: spacing.md, paddingBottom: spacing.sm }}>
+          <ScreenHeader look="gang" sticker="crew" title={t('trip.start.whoTitle')} back />
           <TravelersStage ctx={ctx} />
         </View>
       }

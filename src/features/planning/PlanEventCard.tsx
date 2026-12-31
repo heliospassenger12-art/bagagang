@@ -6,7 +6,7 @@ import type { Place } from '@/domain/places';
 import type { ISODate, PlanEvent, TimeZone } from '@/domain/types';
 import { PlaceThumb } from '@/features/discover/PlaceThumb';
 import { t, tn } from '@/i18n';
-import { Card, Icon, Text, useTheme, VisibilityBadge } from '@/ui';
+import { Card, Icon, IconTile, Text, useTheme, VisibilityBadge } from '@/ui';
 
 import { planEventIcon, planEventLabel, planEventWhen } from './excursionDisplay';
 import { eventTimeRange, routeLabel } from './planModel';
@@ -36,7 +36,7 @@ export interface PlanEventCardProps {
  * et un petit billet quand l'événement vient d'un billet.
  */
 export function PlanEventCard({ event, deviceTz, ownerName, shownOn, past = false, attendees, compact = false, place = null, onPress }: PlanEventCardProps) {
-  const { colors, radius, spacing } = useTheme();
+  const { spacing } = useTheme();
   const trip = useTripContext()?.trip;
   const when = planEventWhen(event, eventTimeRange(event, deviceTz, shownOn), trip);
   const route = routeLabel(event);
@@ -89,9 +89,7 @@ export function PlanEventCard({ event, deviceTz, ownerName, shownOn, past = fals
         {place ? (
           <PlaceThumb place={place} size={84} />
         ) : (
-          <View style={[styles.bubble, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-            <Icon name={planEventIcon(event)} size={22} tone="primary" />
-          </View>
+          <IconTile icon={planEventIcon(event)} size={44} />
         )}
         <View style={[styles.flex, { gap: 2 }]}>
           <Text variant="headline" numberOfLines={2}>
@@ -146,7 +144,6 @@ export function PlanEventCard({ event, deviceTz, ownerName, shownOn, past = fals
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start' },
   flex: { flex: 1 },
-  bubble: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   meta: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
   metaItem: { flexDirection: 'row', alignItems: 'center' },
   owner: { flexShrink: 1 },

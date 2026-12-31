@@ -50,9 +50,9 @@ export function MemoriesScreen() {
 
   if (!me) {
     return (
-      <Screen header={<ScreenHeader title={t('memories.title')} back />} testID="memories">
+      <Screen header={<ScreenHeader look="recap" title={t('memories.title')} back />} testID="memories">
         <View style={styles.center}>
-          <EmptyState icon="heart-outline" title={t('memories.title')} message={t('memories.noIdentity')} />
+          <EmptyState sticker="snapshots" title={t('memories.title')} message={t('memories.noIdentity')} />
         </View>
       </Screen>
     );
@@ -67,6 +67,7 @@ export function MemoriesScreen() {
 function useHeader(me: User, title: string, subtitle?: string) {
   return (
     <ScreenHeader
+      look="recap"
       title={title}
       subtitle={subtitle}
       back
@@ -209,7 +210,7 @@ function TripFolderContent({ me, tripId, initialFilter }: TripFolderContentProps
       <Screen header={header} scroll testID="memories">
         <View style={styles.center}>
           <EmptyState
-            icon="folder-open-outline"
+            sticker="snapshots"
             title={t('memories.folder.notFoundTitle')}
             message={t('memories.folder.notFoundMessage')}
             actionLabel={t('memories.folder.allTrips')}

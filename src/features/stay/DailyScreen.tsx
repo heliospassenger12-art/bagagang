@@ -81,13 +81,13 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
   );
 
   return (
-    <Screen scroll header={<ScreenHeader title={t('stay.daily.title')} subtitle={subtitle} back right={info} />} testID="daily-screen">
+    <Screen scroll header={<ScreenHeader look="daily" title={t('stay.daily.title')} subtitle={subtitle} back right={info} />} testID="daily-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
         <StopSwitcher trip={ctx.trip} />
         <CatalogStatus stay={stay} when="pending" />
         <StayHomeCard ctx={ctx} place={city} located={lodging} />
         {!daily ? (
-          <EmptyState icon="basket-outline" title={t('stay.daily.empty')} message={t('stay.daily.emptyHint')} testID="daily-empty" />
+          <EmptyState sticker="scooter" title={t('stay.daily.empty')} message={t('stay.daily.emptyHint')} testID="daily-empty" />
         ) : (
           <>
             <DailyMap groups={groups} start={start} onGo={(item) => void go(item)} />

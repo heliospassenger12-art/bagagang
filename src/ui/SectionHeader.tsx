@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { BrandTitle } from './BrandText';
 import { Text } from './Text';
 import { useTheme } from './ThemeProvider';
 
@@ -18,9 +19,9 @@ export function SectionHeader({ title, actionLabel, onAction, style }: SectionHe
 
   return (
     <View style={[styles.row, { gap: spacing.md, marginTop: spacing.xl, marginBottom: spacing.sm }, style]}>
-      <Text variant="title2" accessibilityRole="header" numberOfLines={2} style={styles.title}>
+      <BrandTitle size={21} color={theme.colors.text} numberOfLines={2} style={styles.title}>
         {title}
-      </Text>
+      </BrandTitle>
       {actionLabel && onAction ? (
         <Pressable
           onPress={onAction}

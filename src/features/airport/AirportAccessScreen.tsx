@@ -232,7 +232,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={t(tx('title'))} back={() => goBackOr(planEventPath(tripId, flight.id))} />}
+      header={<ScreenHeader look="transport" sticker="van" title={t(tx('title'))} back={() => goBackOr(planEventPath(tripId, flight.id))} />}
       testID="airport-screen"
     >
       <View style={{ gap: spacing.lg, paddingBottom: spacing.xl }}>

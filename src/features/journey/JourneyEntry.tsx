@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import type { TripContext } from '@/data/hooks';
 import { ridesForToday } from '@/domain/onTheWay';
 import { t } from '@/i18n';
-import { Card, Icon, Text, useTheme } from '@/ui';
+import { Card, Icon, IconTile, Text, useTheme } from '@/ui';
 
 import { journeyPath, rideNames, rideStatus } from './journeyDisplay';
 import { useJourneys } from './useJourneys';
@@ -20,7 +20,7 @@ export function JourneyEntry({ ctx }: { ctx: TripContext }) {
   return (
     <Card onPress={() => router.push(journeyPath(tripId) as Href)} accessibilityLabel={`${t('journey.title')} ${summary}`} testID="journey-entry">
       <View style={[styles.row, { gap: spacing.md }]}>
-        <Icon name="airplane-outline" size={24} tone="primary" />
+        <IconTile icon="airplane-outline" />
         <View style={styles.flex}>
           <Text variant="body" weight="semibold">
             {t('journey.title')}

@@ -2,6 +2,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { a11yState } from './a11y';
 import { Icon, type IconName } from './Icon';
+import { iconColors } from './iconColors';
 import { PressableScale } from './PressableScale';
 import { Text } from './Text';
 import { useTheme } from './ThemeProvider';
@@ -39,6 +40,8 @@ export function Chip({
   const { colors, radius, spacing } = theme;
   const palette = tonePalette(theme, tone);
   const foreground = selected ? palette.fg : colors.textSecondary;
+  // Pas choisie : son icône garde sa couleur à elle, la rangée reste gaie.
+  const tint = icon && icon !== 'close' && icon !== 'add' ? iconColors(icon).fill : foreground;
 
   const chipStyle: StyleProp<ViewStyle> = [
     styles.base,
@@ -54,7 +57,7 @@ export function Chip({
 
   const content = (
     <>
-      {icon ? <Icon name={icon} size={16} color={foreground} /> : null}
+      {icon ? <Icon name={icon} size={16} color={selected || disabled || !onPress ? foreground : tint} /> : null}
       <Text
         variant="subhead"
         weight={selected ? 'semibold' : 'medium'}

@@ -52,6 +52,7 @@ export function OfflineContent({ ctx }: OfflineContentProps) {
       scroll
       header={
         <ScreenHeader
+          look="offline"
           title={t('offline.title')}
           subtitle={trip.name}
           back={() => goBackOr(`/trip/${tripId}`)}

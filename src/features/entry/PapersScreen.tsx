@@ -12,14 +12,14 @@ export default function PapersScreen() {
   const me = useCurrentUser();
   const { spacing } = useTheme();
   return (
-    <Screen scroll header={<ScreenHeader title={t('entry.papers.title')} back={() => goBackOr('/')} />} testID="papers-screen">
+    <Screen scroll header={<ScreenHeader look="papers" sticker="trunk" large title={t('entry.papers.title')} back={() => goBackOr('/')} />} testID="papers-screen">
       {me ? (
         // `key` : repart de zéro quand on change d'identité.
         <View key={me.id} style={{ paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
-          <PapersCard rule={null} userId={me.id} />
+          <PapersCard rule={null} userId={me.id} titled={false} />
         </View>
       ) : (
-        <EmptyState icon="id-card" title={t('entry.papers.title')} />
+        <EmptyState sticker="trunk" title={t('entry.papers.title')} />
       )}
     </Screen>
   );

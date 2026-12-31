@@ -81,7 +81,7 @@ export function CityIdeasScreen() {
   const title = shelf ? shelfLabel(shelf) : name;
   const all = (key: ShelfKey) => router.push(cityPath({ name, country, region, point: point ?? START }, key));
 
-  const header = <ScreenHeader title={title} subtitle={shelf ? name : place} back right={<InfoButton title={title} lines={ideaInfo(true)} testID="ideas-info" />} />;
+  const header = <ScreenHeader look="ideas" sticker="beacon" title={title} subtitle={shelf ? name : place} back right={<InfoButton title={title} lines={ideaInfo(true)} testID="ideas-info" />} />;
 
   if (shelf && ranked) {
     return (
@@ -110,7 +110,7 @@ export function CityIdeasScreen() {
         {ranked === null && point ? (
           <ActivityIndicator style={{ marginTop: spacing.lg }} color={colors.primary} accessibilityLabel={t('ideas.loading')} />
         ) : shelves.length === 0 ? (
-          <EmptyState icon="compass-outline" title={t('ideas.emptyCity')} actionLabel={country ? t('ideas.seeCountry', { country: countryLabel(country) }) : undefined} onAction={country ? () => router.push(countryPath(country)) : undefined} testID="ideas-city-empty" />
+          <EmptyState sticker="beacon" title={t('ideas.emptyCity')} actionLabel={country ? t('ideas.seeCountry', { country: countryLabel(country) }) : undefined} onAction={country ? () => router.push(countryPath(country)) : undefined} testID="ideas-city-empty" />
         ) : (
           shelves.map(({ key, places, total }) => (
             <PlaceShelf

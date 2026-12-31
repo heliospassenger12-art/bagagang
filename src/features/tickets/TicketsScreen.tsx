@@ -17,7 +17,7 @@ import { JourneyOfferSheet } from '@/features/journey/JourneyOfferSheet';
 import { CurrentUserChip, OwnWayPicker, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { Button, Card, Icon, Screen, ScreenHeader, SectionHeader, Text, useTheme } from '@/ui';
+import { Button, Card, IconTile, Screen, ScreenHeader, SectionHeader, Text, useTheme } from '@/ui';
 
 import { TicketCard } from './TicketCard';
 import { sortTickets } from './ticketModel';
@@ -35,7 +35,7 @@ export default function TicketsScreen() {
 
 function TicketsContent({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me, usersById } = ctx;
-  const { colors, radius, spacing } = useTheme();
+  const { spacing } = useTheme();
   // Billet tout juste enregistré : on propose, une seule fois, de montrer ce trajet au gang.
   const { offer } = useLocalSearchParams<{ offer?: string }>();
   const deviceTz = useMemo(() => deviceTimeZone(), []);
@@ -68,6 +68,8 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
       scroll
       header={
         <ScreenHeader
+          look="tickets"
+          sticker="paperPlane"
           title={t('tickets.screenTitle')}
           subtitle={trip.name}
           back={() => goBackOr(`/trip/${tripId}`)}
@@ -85,9 +87,7 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
         ) : (
           <Card style={{ gap: spacing.md }} testID="tickets-empty">
             <View style={[styles.row, { gap: spacing.md }]}>
-              <View style={[styles.bubble, { backgroundColor: colors.accentSoft, borderRadius: radius.md }]}>
-                <Icon name={byCar ? 'car-outline' : 'ticket-outline'} size={26} tone="accent" />
-              </View>
+              <IconTile icon={byCar ? 'car-outline' : 'ticket-outline'} size={52} />
               <View style={styles.flex}>
                 <Text variant="title2" accessibilityRole="header">
                   {t(byCar ? 'trip.prep.byCar.done' : 'tickets.list.emptyTitle')}
@@ -138,5 +138,4 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   flex: { flex: 1 },
-  bubble: { width: 52, height: 52, alignItems: 'center', justifyContent: 'center' },
 });

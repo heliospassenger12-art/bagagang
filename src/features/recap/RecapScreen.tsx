@@ -128,7 +128,7 @@ function RecapContent({ ctx }: { ctx: TripContext }) {
   return (
     <Screen
       scroll
-      header={<ScreenHeader title={t('recap.title')} subtitle={trip.name} back />}
+      header={<ScreenHeader look="recap" sticker="hotAir" title={t('recap.title')} subtitle={trip.name} back />}
       footer={
         <Button
           title={t('recap.share')}

@@ -25,8 +25,8 @@ import {
   Card,
   confirm,
   Divider,
-  Icon,
   IconButton,
+  IconTile,
   Screen,
   ScreenHeader,
   Text,
@@ -55,7 +55,7 @@ export interface TicketViewProps {
  */
 export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
   const { tripId, trip, me, members, usersById } = ctx;
-  const { colors, radius, spacing } = useTheme();
+  const { spacing } = useTheme();
   const toast = useToast();
   const deviceTz = useMemo(() => deviceTimeZone(), []);
   const linkedEvent = useRow('planEvents', ticket.planEventId);
@@ -161,6 +161,7 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
       scroll
       header={
         <ScreenHeader
+          look="tickets"
           title={ticketTypeLabel(ticket.type)}
           back={back}
           right={
@@ -179,9 +180,7 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm }}>
         {/* --- Titre et partage ------------------------------------------- */}
         <View style={[styles.hero, { gap: spacing.md }]}>
-          <View style={[styles.bubble, { backgroundColor: colors.accentSoft, borderRadius: radius.lg }]}>
-            <Icon name={TICKET_TYPE_ICONS[ticket.type]} size={28} tone="accent" />
-          </View>
+          <IconTile icon={TICKET_TYPE_ICONS[ticket.type]} size={56} />
           <View style={[styles.flex, { gap: spacing.sm }]}>
             <Text variant="title" accessibilityRole="header" testID="ticket-title">
               {ticket.title}
@@ -302,7 +301,6 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
 
 const styles = StyleSheet.create({
   hero: { flexDirection: 'row', alignItems: 'flex-start' },
-  bubble: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
   shareRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
 });

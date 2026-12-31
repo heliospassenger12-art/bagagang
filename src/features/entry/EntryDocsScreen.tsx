@@ -11,7 +11,7 @@ import { OptionSheet, type SheetOption } from '@/features/trip/OptionSheet';
 import { t } from '@/i18n';
 import { openOfficialLink } from '@/services/officialLinks';
 import { useDestination } from '@/services/towns';
-import { Button, Card, Icon, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+import { Button, Card, IconTile, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
 import { EntryDocsContent } from './EntryDocsContent';
 import { PapersCard } from './PapersCard';
@@ -50,6 +50,8 @@ function EntryDocsBody({ ctx }: { ctx: TripContext }) {
       scroll
       header={
         <ScreenHeader
+          look="papers"
+          sticker="trunk"
           title={t('entry.screenTitle')}
           subtitle={trip.name}
           back={() => goBackOr(`/trip/${tripId}`)}
@@ -59,7 +61,7 @@ function EntryDocsBody({ ctx }: { ctx: TripContext }) {
       testID="entry-screen">
       <View style={{ gap: spacing.lg, paddingBottom: spacing.xl }}>
         <View style={[styles.row, { gap: spacing.sm }]}>
-          <Icon name="flag" size={20} tone="primary" />
+          <IconTile icon="flag" size={32} />
           <Text variant="headline" style={styles.flex} testID="entry-country">
             {countryName ? t('entry.forCountry', { country: countryName }) : t('entry.unknownCountry')}
           </Text>

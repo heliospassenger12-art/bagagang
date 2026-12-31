@@ -41,10 +41,13 @@ jest.mock('@/ui', () => {
   const Box = (props: { children?: ReactNode }) => h(View, props);
   const None = () => null;
   return {
-    ...Object.fromEntries(['Button', 'Card', 'Chip', 'EmptyState', 'PressableScale', 'Text', 'TextField', 'ListRow', 'IconButton'].map((name) => [name, Box])),
+    ...Object.fromEntries(['Button', 'Card', 'Chip', 'EmptyState', 'PressableScale', 'Text', 'TextField', 'ListRow', 'IconButton', 'FramedTile'].map((name) => [name, Box])),
     Icon: None,
     InfoButton: None,
     RemoteImage: None,
+    roundColor: () => ({ fill: 'teal', ink: 'white' }),
+    solid: (icon: string) => icon,
+    iconColors: () => ({ fill: 'teal', ink: 'white' }),
     ScreenHeader: Box,
     Screen: ({ header, children, testID }: { header?: ReactNode; children?: ReactNode; testID?: string }) => h(Fragment, null, h(View, { testID }), header, children),
     Sheet: ({ visible, children, ...props }: { visible: boolean; children?: ReactNode }) => h(View, { ...props, visible }, visible ? children : null),

@@ -6,7 +6,7 @@ import type { ID, Trip } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { setCompanionCount, setOtherPetName, useCompanions, useParty } from '@/services/companions';
-import { a11yState, Card, Divider, Icon, IconButton, PressableScale, Text, TextField, useTheme, useToast, type IconName } from '@/ui';
+import { a11yState, Card, Divider, Icon, IconButton, IconTile, PressableScale, Text, TextField, useTheme, useToast, type IconName } from '@/ui';
 
 type Section = 'kids' | 'pets';
 const SECTIONS: Record<Section, { icon: IconName; parts: readonly Companion[] }> = {
@@ -94,7 +94,7 @@ export function CompanionCounters({ trip, meId, titled = false, testID = 'compan
           {...a11yState({ expanded })}
           style={[styles.row, { gap: spacing.md, paddingLeft: spacing.lg, paddingRight: spacing.lg }]}
           testID={`${testID}-${key}`}>
-          <Icon name={icon} size={22} tone={total > 0 ? 'primary' : 'secondary'} />
+          <IconTile icon={icon} />
           <View style={styles.flex}>
             <Text variant="callout" weight="semibold">
               {title}
@@ -159,7 +159,7 @@ export function CompanionCounters({ trip, meId, titled = false, testID = 'compan
       ) : null}
       <Card padding="none" elevated={false}>
         <View style={[styles.row, { gap: spacing.md, paddingLeft: spacing.lg, paddingRight: spacing.sm }]} testID={`${testID}-adult`}>
-          <Icon name="person-outline" size={22} tone="primary" />
+          <IconTile icon="person-outline" />
           <View style={styles.flex}>
             <Text variant="callout" weight="semibold">
               {labelOf('adult')}

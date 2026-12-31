@@ -17,7 +17,7 @@ import { pickTicketDocument, pickTicketImage, type DocumentResult, type PickedDo
 import { deleteFile } from '@/services/files';
 import { haptics } from '@/services/haptics';
 import { attachTicketToEvent, createTicket } from '@/services/tickets';
-import { ActionSheet, Button, Card, Divider, Icon, ListRow, Screen, ScreenHeader, Text, useTheme, useToast, type IconName } from '@/ui';
+import { ActionSheet, Button, Card, Divider, Icon, IconTile, ListRow, Screen, ScreenHeader, Text, useTheme, useToast, type IconName } from '@/ui';
 
 import { TicketForm } from './TicketForm';
 import { WalletImportSheet } from './WalletImportSheet';
@@ -204,15 +204,13 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
   return (
     <Screen
       scroll
-      header={<ScreenHeader title={t(joining ? 'planning.document.add' : `tickets.source.${scope}.title`)} back={leave} />}
+      header={<ScreenHeader look="tickets" sticker="paperPlane" title={t(joining ? 'planning.document.add' : `tickets.source.${scope}.title`)} back={leave} />}
       testID="ticket-source-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm }}>
         {/* Le geste principal, seul ; le reste vient après, en petit. */}
         <Card style={{ gap: spacing.md }}>
           <View style={[styles.row, { gap: spacing.md }]}>
-            <View style={[styles.bubble, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-              <Icon name={joining ? 'bed-outline' : forEvent ? 'ticket-outline' : scope === 'program' ? 'musical-notes-outline' : 'airplane-outline'} size={22} tone="primary" />
-            </View>
+            <IconTile icon={joining ? 'bed-outline' : forEvent ? 'ticket-outline' : scope === 'program' ? 'musical-notes-outline' : 'airplane-outline'} size={44} />
             <View style={styles.flex}>
               <Text variant="headline" accessibilityRole="header">
                 {forEvent ? forEvent.title : t(`tickets.source.${scope}.intro`)}
@@ -336,5 +334,4 @@ function SourceRow({ first = false, title, icon, onPress, disabled, testID }: { 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   flex: { flex: 1 },
-  bubble: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });
