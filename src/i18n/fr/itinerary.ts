@@ -138,7 +138,12 @@ export const itinerary = {
     credit: '© OpenStreetMap',
     failedTitle: 'La carte ne répond pas',
     failedHint: 'Vérifiez le réseau, puis réessayez. Sinon, utilisez votre position ou vos coordonnées GPS, juste en dessous.',
-    searching: 'Recherche de « {place} » pour centrer la carte…',
+    searching: 'Recherche de « {place} »…',
+    found: 'Trouvé : {place}',
+    foundStreet: 'Rue trouvée : {place}. Touchez l’endroit exact.',
+    notFound: '« {place} » reste introuvable. Faites glisser la carte, zoomez, puis touchez l’endroit exact.',
+    searchDown: 'Le service d’adresses ne répond pas. Faites glisser la carte, zoomez, puis touchez l’endroit exact.',
+    privacySent: 'L’adresse est allée au service d’adresses de l’État, à personne d’autre. Les cartes ne voient que le quartier affiché.',
   },
   coordinates: {
     title: 'Coordonnées GPS',
@@ -157,6 +162,9 @@ export const itinerary = {
     onMap: 'Placer sur la carte',
     myPosition: 'Ma position actuelle',
     searchAddress: 'Chercher l’adresse',
+    /** Sur le site : la même chose, en disant à qui elle part. */
+    searchState: 'Chercher l’adresse (service de l’État)',
+    toState: 'L’adresse sera envoyée au service d’adresses de l’État, à personne d’autre.',
     typeCoordinates: 'Saisir ou coller des coordonnées',
     remove: 'Retirer le point',
     locating: 'Recherche de votre position…',

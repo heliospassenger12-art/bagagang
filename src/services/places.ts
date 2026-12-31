@@ -17,8 +17,8 @@ import { Linking, Platform } from 'react-native';
 import { appleMapsSearchUrl, googleMapsSearchUrl, toGeoPoint, type GeoPoint } from '@/domain/itinerary';
 
 /**
- * Faux dans un navigateur : pas de recherche d'adresse (aucun service n'est choisi, voir CLAUDE.md). Les
- * écrans ne la proposent pas ; la position actuelle, elle, existe (celle du navigateur, avec son autorisation).
+ * La recherche d'adresse DU TÉLÉPHONE : elle n'existe pas dans un navigateur, où `services/addressSearch.ts` la remplace en France.
+ * La position actuelle, elle, existe partout (celle du navigateur, avec son autorisation).
  */
 export const ADDRESS_SEARCH_AVAILABLE = Platform.OS !== 'web';
 

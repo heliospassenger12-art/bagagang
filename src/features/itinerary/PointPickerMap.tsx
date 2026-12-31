@@ -12,7 +12,7 @@ import type { PointPickerMapProps } from './mapTypes';
 
 /** On choisit un point en touchant la carte. */
 export const POINT_PICKER_MAP = true;
-/** Site : la carte s'ouvre d'abord, sans menu. Téléphone : le menu d'abord (il y a aussi la recherche d'adresse). */
+/** Site : la carte s'ouvre d'abord, sans menu (en France, l'adresse s'y cherche toute seule). Téléphone : le menu d'abord. */
 export const MAP_FIRST = Platform.OS === 'web';
 
 /**
@@ -21,7 +21,7 @@ export const MAP_FIRST = Platform.OS === 'web';
  * ne peut pas s'afficher, l'ancienne carte à plat (`FlatPointPicker`) prend sa place.
  */
 export function PointPickerMap(props: PointPickerMapProps) {
-  const { value, onChange, initialRegion, height } = props;
+  const { value, onChange, initialRegion, about, height } = props;
   const { latitude, longitude, latitudeDelta } = initialRegion ?? {};
   // La zone est recalculée à chaque affichage : seules ses valeurs comptent, sinon la carte se recentrerait à chaque toucher.
   const frame = useMemo(
@@ -33,6 +33,7 @@ export function PointPickerMap(props: PointPickerMapProps) {
     <EarthCard
       height={height}
       frame={frame}
+      about={about}
       pins={pins}
       selectedId="point"
       lean={false}

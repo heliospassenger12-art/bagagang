@@ -48,6 +48,10 @@ paths:
   Aucune donnée personnelle sur le globe ; « Ça me tente » range l'idée comme « Où partir ? » (sur le téléphone).
   Le point d'une idée vient de sa fiche Wikidata (`point`, ou `pointFrom` dans `inspiration.json`).
 
-  « Placer sur la carte » (`PointChooser`, le même partout) ouvre la Terre en 3D vue du dessus (`PointPickerMap` ; seul
-  le quartier affiché part, jamais l'adresse ni le point ; repli à plat `FlatPointPicker`, carreaux OpenStreetMap sur le site, zoom plafonné à 16) ; les
-  coordonnées à la main sont en second. Chercher une adresse n'existe que sur le téléphone (`ADDRESS_SEARCH_AVAILABLE`).
+  « Placer sur la carte » (`PointChooser`, le même partout) ouvre la Terre en 3D vue du dessus (`PointPickerMap` ; les cartes ne voient que
+  le quartier affiché, jamais l'adresse ni le point ; repli à plat `FlatPointPicker`, carreaux OpenStreetMap sur le site, zoom plafonné à 16) ; les
+  coordonnées à la main sont en second. Chercher une adresse : la recherche du téléphone dans l'app (`ADDRESS_SEARCH_AVAILABLE`) ; sur le site, en
+  France, le service d'adresses de l'État (`domain/addressSearch.ts`, `services/addressSearch.ts`, `useAddressSearch`), sans clé. Notre conseil,
+  appliqué le 31/12 sans réponse du propriétaire : modifiable. Règles : rien ne part avant un toucher ; `AddressNote` (« L'adresse sera
+  envoyée… ») est JUSTE à côté du bouton (`noted`), sinon le bouton et la phrase sont dans la feuille ; jamais le code de la porte, l'étage, un
+  nom ; il répond toujours quelque chose : on ne garde qu'un endroit dont le nom ET la ville étaient écrits, sinon « introuvable ».

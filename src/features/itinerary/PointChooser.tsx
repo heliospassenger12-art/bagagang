@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 
 import type { GeoPoint } from '@/domain/itinerary';
+import type { ISODate } from '@/domain/types';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { isOfflineNow } from '@/services/network';
@@ -15,6 +16,7 @@ import { ActionSheet, confirm, useToast, type ActionSheetAction } from '@/ui';
 import { CoordinatesSheet } from './CoordinatesSheet';
 import { MAP_FIRST } from './PointPickerMap';
 import { PointPickerSheet } from './PointPickerSheet';
+import { useAddressAnswer, useSearchableAddress } from './useAddressSearch';
 import { useMapStart } from './useMapStart';
 
 /** D'où vient le point choisi (le formulaire s'en sert pour compléter le lieu). */
@@ -32,6 +34,13 @@ export interface PointChooserProps {
   placeText: string;
   /** Un autre lieu du voyage, pour ouvrir la carte au bon endroit. */
   around: GeoPoint | null;
+  /** Le jour de l'étape : dans un road trip, il dit la ville. */
+  day?: ISODate | null;
+  /**
+   * `AddressNote` est affichée à côté du bouton qui ouvre ce choix : la personne sait où va l'adresse, on la cherche aussitôt. Sinon la
+   * carte s'ouvre seule, avec « Chercher l'adresse » et la phrase.
+   */
+  noted?: boolean;
   /** Point choisi, ou `null` quand il est retiré. Rien n'est enregistré ici. */
   onChange: (point: GeoPoint | null, source: PointSource) => void;
   onBusyChange?: (busy: PointBusy) => void;
@@ -41,11 +50,11 @@ export interface PointChooserProps {
  * Toutes les façons de donner un point GPS : placer sur la carte, position actuelle, recherche de
  * l'adresse, saisie ou collage de coordonnées, retrait. Sert au formulaire d'un événement comme
  * au bouton « Placer sur la carte » de l'itinéraire.
- * Sur le site, sans point encore choisi, la carte s'ouvre tout de suite : la recherche d'adresse n'y existe
- * pas, un menu ne ferait qu'ajouter un toucher.
+ * Sur le site, sans point encore choisi, la carte s'ouvre tout de suite, l'épingle déjà posée quand l'adresse est trouvée (France : service
+ * d'adresses de l'État, `useAddressSearch`) ; un menu ne ferait qu'ajouter un toucher.
  * Les refus (position non autorisée, pas de réseau, adresse introuvable) sont expliqués, jamais muets.
  */
-export function PointChooser({ visible, onClose, title, value, placeText, around, onChange, onBusyChange }: PointChooserProps) {
+export function PointChooser({ visible, onClose, title, value, placeText, around, day = null, noted = false, onChange, onBusyChange }: PointChooserProps) {
   const toast = useToast();
   const [sheet, setSheet] = useState<'picker' | 'coordinates' | null>(null);
   // Réseau absent quand la carte a été ouverte : le fond de carte peut manquer, la feuille le dit.
@@ -56,9 +65,14 @@ export function PointChooser({ visible, onClose, title, value, placeText, around
   // La carte ouverte sans passer par le menu (site, rien de placé).
   const direct = MAP_FIRST && visible && !value && sheet === null;
   const pickerOpen = sheet === 'picker' || direct;
-  const start = useMapStart(pickerOpen && !value, around);
+  const start = useMapStart(pickerOpen && !value, around, day);
+  // Site : chercher l'adresse, tout de suite ou quand on le demande dans la feuille.
+  const address = useSearchableAddress(placeText, day);
+  const [wanted, setWanted] = useState(false);
+  const answer = useAddressAnswer(address, pickerOpen && ((noted && !value) || wanted));
   const closePicker = () => {
     setSheet(null);
+    setWanted(false);
     if (direct) onClose();
   };
 
@@ -132,7 +146,9 @@ export function PointChooser({ visible, onClose, title, value, placeText, around
     { key: 'position', label: t('itinerary.point.myPosition'), icon: 'locate-outline', onPress: () => void locate() },
     ...(ADDRESS_SEARCH_AVAILABLE
       ? [{ key: 'address', label: t('itinerary.point.searchAddress'), icon: 'search-outline' as const, onPress: () => void search() }]
-      : []),
+      : address
+        ? [{ key: 'address', label: t('itinerary.point.searchState'), icon: 'search-outline' as const, onPress: () => { setWanted(true); void openPicker(); } }]
+        : []),
     {
       key: 'coordinates',
       label: t('itinerary.point.typeCoordinates'),
@@ -160,10 +176,11 @@ export function PointChooser({ visible, onClose, title, value, placeText, around
         initial={value}
         around={start}
         placeText={placeText}
-        onConfirm={(point) => {
+        address={address && { sent: address.sent, answer, onSearch: () => setWanted(true) }}
+        onConfirm={(point, source) => {
           closePicker();
           haptics.success();
-          onChange(point, 'map');
+          onChange(point, source);
         }}
         onTypeInstead={() => leavePicker(() => setSheet('coordinates'))}
         offline={pickerOffline}

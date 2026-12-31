@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import type { GeoPoint } from '@/domain/itinerary';
+import type { ISODate } from '@/domain/types';
 import { t } from '@/i18n';
 import { Button, Icon, Text, useTheme } from '@/ui';
 
@@ -15,12 +16,13 @@ export interface GpsPointFieldProps {
   /** Texte du champ « Lieu » correspondant (pour « Chercher l'adresse »). */
   placeText: string;
   around: GeoPoint | null;
+  day: ISODate | null;
   /** Préfixe des testID (`<prefix>-button`, `<prefix>-value`). */
   testID: string;
 }
 
-/** Une ligne « Sur la carte » d'un formulaire : placé ou non, et le bouton qui ouvre les façons de le placer. Jamais de coordonnées. */
-export function GpsPointField({ label, value, onChange, placeText, around, testID }: GpsPointFieldProps) {
+/** Une ligne « Sur la carte » d'un formulaire : placé ou non, et le bouton qui ouvre les façons de le placer. Jamais de coordonnées. `GpsPointSection` montre `AddressNote` dessous. */
+export function GpsPointField({ label, value, onChange, placeText, around, day, testID }: GpsPointFieldProps) {
   const { colors, spacing } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [busy, setBusy] = useState<PointBusy>(null);
@@ -60,6 +62,8 @@ export function GpsPointField({ label, value, onChange, placeText, around, testI
         value={value}
         placeText={placeText}
         around={around}
+        day={day}
+        noted
         onChange={onChange}
         onBusyChange={setBusy}
       />

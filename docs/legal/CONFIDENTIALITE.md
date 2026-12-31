@@ -93,14 +93,21 @@ l'iPhone).
 - **Cartes en 3D** (le globe, le programme, les activités…) : votre appareil télécharge les morceaux de carte de la
   zone affichée, jamais plus précis qu'environ 800 m de côté, auprès d'**OpenFreeMap** (rues et immeubles
   d'OpenStreetMap), de l'**IGN** (en France) et de **Mapterhorn** (relief). Ces services voient votre adresse IP et la
-  zone affichée ; jamais votre nom, l'adresse que vous avez écrite, votre voyage ni les points posés sur la carte : ils
-  sont dessinés sur votre appareil. Dans l'application, la carte est rangée avec l'app : seuls ses images, ses polices
+  zone affichée ; jamais votre nom, votre voyage ni les points posés sur la carte : ils
+  sont dessinés sur votre appareil. L'adresse que vous avez écrite n'y va pas non plus, sauf si vous demandez à la placer (point suivant). Dans l'application, la carte est rangée avec l'app : seuls ses images, ses polices
   et le dessin de ses véhicules viennent de notre site, sans cookie.
   Si votre appareil ne sait pas afficher la 3D, « Placer sur la carte » utilise à la place une carte simple : celle
   d'**OpenStreetMap** sur le site, celle du téléphone dans l'application, aux mêmes conditions.
   Sur le globe seulement, si vous demandez les vraies photos du ciel, les images viennent de la **NASA**, d'**EOX**
   (Autriche) et de l'IGN, et suivent de plus près l'endroit que vous regardez. « On va où ? » envoie le mot tapé, et
   rien d'autre, à **Open-Meteo**.
+- **Placer une adresse sur la carte** : sur le site, en France seulement, quand vous touchez « Placer sur la carte » ou « Chercher
+  l'adresse », l'adresse écrite est envoyée au **service d'adresses de l'État** (Géoplateforme, tenue par l'IGN), qui répond l'endroit.
+  Une phrase le dit à côté du bouton ; tant que vous ne le touchez pas, rien ne part. Partent la rue, le numéro, le code postal et la
+  ville (celle du voyage si vous ne l'avez pas écrite), ou le nom d'un lieu (une gare, un camping…). L'app retire avant ce qui ne sert qu'à
+  la porte : code, étage, appartement, « chez … », numéro de téléphone. Ce service voit aussi votre adresse IP ; ni votre nom, ni votre
+  voyage, ni vos dates. Dans l'application, c'est la recherche d'adresse du téléphone (celle d'Apple sur iPhone) : elle reçoit l'adresse
+  quand vous touchez « Chercher l'adresse », et celle d'un logement ou d'une réservation quand vous l'enregistrez.
 - **« En direct »** (bus, trams et bateaux d'une ville) : tant que cet écran est ouvert, et seulement alors, votre
   appareil demande au réseau de transport où sont ses véhicules, toutes les quinze secondes environ. À Bordeaux, c'est le
   serveur de données ouvertes de **Bordeaux Métropole**, tenu par la société Mecatran. Il voit votre adresse IP et, si

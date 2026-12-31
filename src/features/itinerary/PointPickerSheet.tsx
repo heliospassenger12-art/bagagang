@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { regionForPoints, type GeoPoint } from '@/domain/itinerary';
+import { regionForPoints, samePoint, type GeoPoint } from '@/domain/itinerary';
 import { Notice } from '@/features/share/Notice';
 import { t } from '@/i18n';
+import type { AddressAnswer } from '@/services/addressSearch';
 import { Button, Sheet, Text, useTheme } from '@/ui';
 
 import { MAP_FIRST, POINT_PICKER_MAP, PointPickerMap } from './PointPickerMap';
@@ -18,7 +19,9 @@ export interface PointPickerSheetProps {
   around: GeoPoint | null;
   /** Adresse ou nom déjà noté : rappelé au-dessus de la carte, où l'on place le point à l'œil. */
   placeText?: string;
-  onConfirm: (point: GeoPoint) => void;
+  /** Site, en France : l'adresse peut être cherchée. `answer` à `null` : pas encore demandé. */
+  address?: { sent: string; answer: AddressAnswer | 'searching' | null; onSearch: () => void } | null;
+  onConfirm: (point: GeoPoint, source: 'map' | 'address') => void;
   /** Navigateur, ou hors ligne : passer à la saisie de coordonnées. */
   onTypeInstead: () => void;
   /** Téléphone hors ligne à l'ouverture : le fond de carte peut manquer, on le dit et on propose d'autres moyens. */
@@ -31,8 +34,8 @@ export interface PointPickerSheetProps {
 
 /**
  * « Placer sur la carte » : on touche la carte (la Terre en 3D), on touche ailleurs pour ajuster, puis on
- * valide. L'adresse notée est rappelée au-dessus (elle n'est envoyée nulle part) ; sur le site, deux autres
- * moyens sont proposés sous la carte.
+ * valide. L'adresse notée est rappelée au-dessus. En France, sur le site, elle peut être cherchée (`address`) : l'épingle
+ * se pose dessus, et la feuille dit ce qui a été trouvé et où l'adresse est partie. Sinon elle n'est envoyée nulle part.
  * Hors ligne, la carte s'ouvre quand même (des rues déjà vues peuvent rester en mémoire), avec une
  * note et deux autres moyens qui marchent sans réseau : la position GPS et la saisie de coordonnées.
  */
@@ -43,6 +46,7 @@ export function PointPickerSheet({
   initial,
   around,
   placeText = '',
+  address = null,
   onConfirm,
   onTypeInstead,
   offline = false,
@@ -52,16 +56,39 @@ export function PointPickerSheet({
   const { spacing } = useTheme();
   const offlineMap = POINT_PICKER_MAP && offline;
   const [draft, setDraft] = useState<GeoPoint | null>(initial);
+  /** La personne a posé l'épingle avant la réponse : on ne la lui déplace pas. */
+  const [early, setEarly] = useState(false);
   // À chaque ouverture, l'épingle repart du point enregistré.
   const [wasVisible, setWasVisible] = useState(visible);
   if (visible !== wasVisible) {
     setWasVisible(visible);
-    if (visible) setDraft(initial);
+    if (visible) {
+      setDraft(initial);
+      setEarly(false);
+    }
   }
 
-  const center = initial ?? around;
-  // Autour d'un point déjà choisi : vue de quartier ; autour d'un autre lieu du voyage : vue de ville.
-  const region = center ? regionForPoints([center], { minDelta: initial ? 0.012 : 0.08 }) : null;
+  const answer = address?.answer ?? null;
+  const found = typeof answer === 'object' && !early ? answer : null;
+  // L'adresse trouvée passe devant le point d'avant, jusqu'à ce qu'on touche la carte.
+  const moved = !samePoint(draft, initial);
+  const point = found && !moved ? found.point : draft;
+  const center = found?.point ?? initial ?? around;
+  // Autour d'un point précis : vue de quartier ; autour d'un autre lieu du voyage : vue de ville.
+  const region = center ? regionForPoints([center], { minDelta: found || initial ? 0.012 : 0.08 }) : null;
+  const place = placeText.trim();
+  const instructions =
+    answer === 'searching'
+      ? t('itinerary.picker.searching', { place: address?.sent ?? place })
+      : found && !moved
+        ? t(found.exact ? 'itinerary.picker.found' : 'itinerary.picker.foundStreet', { place: found.label })
+        : answer === 'none'
+          ? t('itinerary.picker.notFound', { place: address?.sent ?? place })
+          : answer === 'down'
+            ? t('itinerary.picker.searchDown')
+            : place
+              ? t('itinerary.picker.instructionsFor', { place })
+              : t('itinerary.picker.instructions');
 
   return (
     <Sheet
@@ -75,9 +102,9 @@ export function PointPickerSheet({
             title={t('itinerary.picker.confirm')}
             icon="checkmark"
             onPress={() => {
-              if (draft) onConfirm(draft);
+              if (point) onConfirm(point, point === found?.point ? 'address' : 'map');
             }}
-            disabled={!draft}
+            disabled={!point}
             fullWidth
             size="lg"
             testID="point-picker-confirm"
@@ -124,15 +151,32 @@ export function PointPickerSheet({
           </View>
         ) : null}
         {POINT_PICKER_MAP ? (
-          <Text variant="footnote" tone="secondary" testID="point-picker-instructions">
-            {placeText.trim() ? t('itinerary.picker.instructionsFor', { place: placeText.trim() }) : t('itinerary.picker.instructions')}
+          <Text variant="footnote" tone="secondary" accessibilityLiveRegion="polite" testID="point-picker-instructions">
+            {instructions}
           </Text>
         ) : null}
+        {address && answer === null ? (
+          <View style={{ gap: spacing.xs, alignItems: 'flex-start' }}>
+            <Button title={t('itinerary.point.searchAddress')} icon="search-outline" variant="tonal" size="sm" onPress={address.onSearch} testID="point-picker-search" />
+            <Text variant="caption" tone="tertiary">
+              {t('itinerary.point.toState')}
+            </Text>
+          </View>
+        ) : null}
         {/* Hors ligne, la carte rétrécit pour laisser la place à la note et aux deux autres moyens. */}
-        <PointPickerMap value={draft} onChange={setDraft} initialRegion={region} height={offlineMap ? 220 : 320} />
+        <PointPickerMap
+          value={point}
+          onChange={(next) => {
+            if (answer === 'searching') setEarly(true);
+            setDraft(next);
+          }}
+          initialRegion={region}
+          about={found?.label}
+          height={offlineMap ? 220 : 320}
+        />
         {POINT_PICKER_MAP ? (
-          <Text variant="subhead" tone={draft ? 'default' : 'secondary'} testID="point-picker-value">
-            {t(draft ? 'itinerary.picker.chosen' : 'itinerary.picker.none')}
+          <Text variant="subhead" tone={point ? 'default' : 'secondary'} testID="point-picker-value">
+            {t(point ? 'itinerary.picker.chosen' : 'itinerary.picker.none')}
           </Text>
         ) : null}
         {MAP_FIRST && !offlineMap ? (
@@ -144,7 +188,7 @@ export function PointPickerSheet({
           </View>
         ) : null}
         <Text variant="caption" tone="tertiary">
-          {t('itinerary.picker.privacy')}
+          {t(answer === null ? 'itinerary.picker.privacy' : 'itinerary.picker.privacySent')}
         </Text>
       </View>
     </Sheet>

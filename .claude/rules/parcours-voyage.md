@@ -87,11 +87,12 @@ paths:
   TITRE, aucune colonne en base). Chez soi ou des proches : l'ADRESSE, « Enregistrer », AUCUN rappel (le « check-in » ne vaut que pour une location). Ni heure ni rappel à l'écran (`isHomeStay` : logement sans rappel ni billet) : « Tout le séjour », ou ses JOURS s'il ne vaut que pour une partie du voyage (`coversTrip`), et on n'y est pas envoyé après « Enregistrer ». Location : « Ajouter ma réservation »
   (capture, PDF, mail : le même import que les billets, `ImportBookingSheet`), ou l'adresse à la main. Voyage à UN endroit : AUCUNE
   date demandée (tout le séjour), SAUF quand un autre toit est déjà réservé pour une partie des nuits ; road trip : arrivée et départ.
-  Les dates sont alors remplies d'avance avec les premières nuits sans toit (`firstGap`). Étape privée. Le point GPS n'est plus demandé nulle part pour un
-  logement (ni ici, ni dans le fil, ni sur sa fiche) ; sur le téléphone, l'adresse est cherchée
-  ensuite sans attendre (`placeImportedEvent`) ; sur le site, pas de recherche d'adresse : sans point, « Sur place » part du centre. Ce logement sert ensuite à « Sur place » (15 km), aux transports et à
-  « Je suis arrivé ». L'adresse exacte ne part jamais : dans un navigateur, on place le point sur la carte (pas de
-  recherche d'adresse en ligne tant que la propriétaire n'a pas choisi un service).
+  Les dates sont alors remplies d'avance avec les premières nuits sans toit (`firstGap`). Étape privée. Le point GPS n'est RÉCLAMÉ nulle part pour un
+  logement (ni ici, ni dans le fil) ; sur le téléphone, l'adresse est cherchée
+  ensuite sans attendre (`placeImportedEvent`) ; sur le site, un bouton le PROPOSE à qui a créé l'étape : « Placer sur la carte » sous l'adresse
+  de la fiche (`PlaceStepButton`), « Placer mon logement » dans « Sur place » (`StayHomeCard`) ; en France l'adresse est alors cherchée
+  (fiche `terre-3d.md`). Sans point, « Sur place » part du centre. Ce logement sert ensuite à « Sur place » (15 km), aux transports et à
+  « Je suis arrivé » ; pour eux, seul un point ARRONDI part.
 
 - Personnes prévues (`Trip.plannedGuests`, `src/domain/plannedGuests.ts`, `setPlannedGuests`, `PlannedGuestsCard`,
   écran Inviter et « Modifier le voyage ») : prénoms ou surnoms donnés par le CRÉATEUR seul (`forbidden` sinon ; en base,
@@ -101,7 +102,7 @@ paths:
   voyage = `useParty` / `partyOf` : le plus grand des participants + personnes prévues (`tripHeadcount`) et de ce qui est
   dit dans « Qui vient ? », jamais la somme (personne compté deux fois) ; valise et budget du groupe (sans les bébés).
   Budget estimé du voyage (`teamEstimate`, `TeamEstimateCard`, Dépenses › « Voyage » et « Mes goûts ») : budgets
-  PARTAGÉS (plus le sien, même privé, vu par soi seul) ; les autres comptent à la moyenne ; sur place, hors trajet, « ≈ ».
+  MONTRÉS au gang (plus le sien, même privé, vu par soi seul) ; les autres comptent à la moyenne ; sur place, hors trajet, « ≈ ».
 
 - **Quitter un voyage** (`leaveTrip`, `onlineTrips.ts`) : voyage rejoint et en ligne seulement ; « − » de l'accueil ou bas de
   « Modifier le voyage ». Refusé si l'on est cité dans une dépense du groupe ; sans réseau, rien ne change. Le créateur supprime.

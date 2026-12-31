@@ -408,6 +408,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
             location={place}
             endLocation=""
             around={null}
+            day={day && toISODate(day)}
           />
           <TimeZoneField
             label={t('planning.form.startZoneLabel')}

@@ -9,6 +9,7 @@ import {
   parseISODate,
   pickerDateToUtc,
   pickerDateToUtcKeeping,
+  toISODate,
   utcToPickerDate,
   timeZoneLabel,
   zonedDayOf,
@@ -367,6 +368,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
       location={location}
       endLocation={endLocation}
       around={null}
+      day={start && toISODate(start)}
     />
   );
 

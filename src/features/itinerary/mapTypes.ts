@@ -40,5 +40,7 @@ export interface PointPickerMapProps {
   onChange: (point: GeoPoint) => void;
   /** Zone affichée à l'ouverture. `null` : l'Europe. */
   initialRegion: MapRegion | null;
+  /** Ce que montre la zone (l'adresse trouvée). Quand il change, la carte y va, même si on l'avait bougée. */
+  about?: string;
   height: number;
 }

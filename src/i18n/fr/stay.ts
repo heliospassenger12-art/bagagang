@@ -8,6 +8,8 @@ export const stay = {
     title: 'Où dormez-vous ?',
     hint: 'Chez vous, des proches ou une location.',
     a11y: 'Où dormez-vous ? Ajouter l’adresse de votre logement, même sans réservation',
+    placeTitle: 'Placer mon logement',
+    placeHint: 'Pour voir ce qu’il y a tout autour.',
     presetTitle: 'Chez des proches',
   },
   /** L'écran « Où dormez-vous ? ». */
@@ -35,7 +37,7 @@ export const stay = {
     datesWrong: 'Le départ doit venir après l’arrivée.',
     addressLabel: 'Adresse',
     addressPlaceholder: 'Rue, ville',
-    addressHelper: 'Privée. Elle sert à trouver les commerces autour.',
+    addressHelper: 'Pour y aller, et voir les commerces autour.',
     import: 'Ajouter ma réservation',
     importHint: 'Capture d’écran, PDF ou mail : l’app y lit l’adresse et les dates, sur votre téléphone.',
     noDocument: 'Pas de document ? Écrire l’adresse',

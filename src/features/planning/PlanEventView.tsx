@@ -19,6 +19,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
 import { NextMealCard } from '@/features/discover/NextMealCard';
 import { PlacePreview } from '@/features/itinerary/PlacePreview';
+import { PlaceStepButton } from '@/features/itinerary/PlaceStepButton';
 import { OwnJourneyCard } from '@/features/journey/OwnJourneyCard';
 import { t, tn } from '@/i18n';
 import { NO_REMINDERS_HERE } from '@/services/calendar';
@@ -225,8 +226,9 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
               <DetailRow
                 icon="location-outline"
                 label={transport ? t('planning.detail.from') : t('planning.detail.location')}
-                value={event.location}
-              />
+                value={event.location}>
+                {stay && mine && typeof event.latitude !== 'number' ? <PlaceStepButton event={event} actorId={me.id} testID="stay-place" /> : null}
+              </DetailRow>
             </>
           ) : null}
           {event.endLocation ? (
@@ -300,7 +302,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
         <ArrivalCard key={me.id} tripId={tripId} event={event} />
 
         {/* --- Point GPS : aperçu, coordonnées, « Y aller » ---------------- */}
-        {/* Un logement sans point : on ne réclame pas de point GPS (l'adresse suffit, 24/12). */}
+        {/* Un logement sans point : on n'en réclame pas (l'adresse suffit, 24/12) ; « Placer sur la carte » est proposé sous l'adresse. */}
         {stay && typeof event.latitude !== 'number' ? null : <PlacePreview ctx={ctx} event={event} mine={mine} ownerName={ownerName} />}
 
         {/* --- Où manger ensuite ? (activité placée sur la carte) ---------------- */}

@@ -83,7 +83,7 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
         <StopSwitcher trip={ctx.trip} />
         <CatalogStatus stay={stay} when="pending" />
-        <StayHomeCard ctx={ctx} />
+        <StayHomeCard ctx={ctx} place={city} located={lodging} />
         {!daily ? (
           <EmptyState icon="basket-outline" title={t('stay.daily.empty')} message={t('stay.daily.emptyHint')} testID="daily-empty" />
         ) : (

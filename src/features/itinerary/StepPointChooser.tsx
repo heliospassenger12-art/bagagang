@@ -1,3 +1,4 @@
+import { zonedDayOf } from '@/domain/dates';
 import { isTransport, type GeoPoint } from '@/domain/itinerary';
 import type { ID, PlanEvent } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -17,13 +18,15 @@ export interface StepPointChooserProps {
   /** Identité qui agit : le service revérifie qu'elle est bien propriétaire de l'étape. */
   actorId: ID;
   around: GeoPoint | null;
+  /** L'écran montre `AddressNote` à côté de son bouton (voir `PointChooser`). */
+  noted?: boolean;
 }
 
 /**
  * « Placer sur la carte » pour une étape DÉJÀ enregistrée (itinéraire, fiche d'événement) :
  * le point choisi est écrit tout de suite par le service du planning.
  */
-export function StepPointChooser({ event, which, visible, onClose, actorId, around }: StepPointChooserProps) {
+export function StepPointChooser({ event, which, visible, onClose, actorId, around, noted }: StepPointChooserProps) {
   const toast = useToast();
   const transport = event ? isTransport(event.type) : false;
   const current: GeoPoint | null = !event
@@ -72,6 +75,8 @@ export function StepPointChooser({ event, which, visible, onClose, actorId, arou
       value={current}
       placeText={event ? (which === 'end' ? event.endLocation : event.location) : ''}
       around={around}
+      day={event ? zonedDayOf(event.startsAt, event.startTimezone) : null}
+      noted={noted}
       onChange={(point) => void save(point)}
     />
   );

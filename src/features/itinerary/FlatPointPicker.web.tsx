@@ -25,10 +25,15 @@ const EUROPE: MapView = { center: { latitude: 48, longitude: 8 }, zoom: MIN_MAP_
  * jamais l'adresse, jamais le point. `referrerPolicy` : OpenStreetMap refuse une demande sans site d'origine ;
  * on donne l'adresse du SITE, jamais celle de la page (même règle qu'Overpass).
  */
-export function FlatPointPicker({ value, onChange, initialRegion, height }: PointPickerMapProps) {
+export function FlatPointPicker({ value, onChange, initialRegion, about, height }: PointPickerMapProps) {
   const { colors, dark, radius, spacing } = useTheme();
   const [width, setWidth] = useState(0);
   const [moved, setMoved] = useState<MapView | null>(null);
+  const [shown, setShown] = useState(about);
+  if (about !== shown) {
+    setShown(about);
+    setMoved(null);
+  }
   const [attempt, setAttempt] = useState(0);
   const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading');
   const pointers = useRef(new Map<number, { x: number; y: number }>());

@@ -17,6 +17,7 @@ import { t } from '@/i18n';
 import { useIsOffline } from '@/services/network';
 import { Button, Card, Divider, Icon, Text, useTheme } from '@/ui';
 
+import { AddressNote } from './AddressNote';
 import { GoThereSheet } from './GoThereSheet';
 import { goTargetsOf } from './goTargets';
 import { ItineraryMap } from './ItineraryMap';
@@ -158,6 +159,11 @@ export function PlacePreview({ ctx, event, mine, ownerName }: PlacePreviewProps)
             testID="plan-event-itinerary"
           />
         </View>
+        {mine && (missing.start || missing.end) ? (
+          <View style={{ marginTop: spacing.sm }}>
+            <AddressNote texts={[missing.start ? event.location : '', missing.end ? event.endLocation : '']} day={day} />
+          </View>
+        ) : null}
       </Card>
 
       <GoThereSheet visible={goOpen} onClose={() => setGoOpen(false)} targets={goTargetsOf(event)} />
@@ -168,6 +174,7 @@ export function PlacePreview({ ctx, event, mine, ownerName }: PlacePreviewProps)
         onClose={() => setPlaceMenu(false)}
         actorId={me.id}
         around={start ?? end}
+        noted
       />
     </View>
   );

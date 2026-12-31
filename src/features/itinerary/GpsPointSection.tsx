@@ -2,10 +2,12 @@ import { useMemo } from 'react';
 import { View } from 'react-native';
 
 import { haversineMeters, regionForPoints, type GeoPoint } from '@/domain/itinerary';
+import type { ISODate } from '@/domain/types';
 import { t } from '@/i18n';
 import { useIsOffline } from '@/services/network';
 import { Card, Divider, Text, useTheme } from '@/ui';
 
+import { AddressNote } from './AddressNote';
 import { GpsPointField } from './GpsPointField';
 import { ItineraryMap } from './ItineraryMap';
 import type { PointSource } from './PointChooser';
@@ -25,6 +27,8 @@ export interface GpsPointSectionProps {
   endLocation: string;
   /** Un autre lieu du voyage, pour ouvrir la carte au bon endroit. */
   around: GeoPoint | null;
+  /** Le jour choisi : dans un road trip, il dit la ville. */
+  day: ISODate | null;
 }
 
 /**
@@ -42,6 +46,7 @@ export function GpsPointSection({
   location,
   endLocation,
   around,
+  day,
 }: GpsPointSectionProps) {
   const { spacing } = useTheme();
   const offline = useIsOffline();
@@ -90,6 +95,7 @@ export function GpsPointSection({
           onChange={onStartChange}
           placeText={location}
           around={start ?? shownEnd ?? around}
+          day={day}
           testID="plan-form-gps-start"
         />
         {transport ? (
@@ -101,6 +107,7 @@ export function GpsPointSection({
               onChange={onEndChange}
               placeText={endLocation}
               around={end ?? start ?? around}
+              day={day}
               testID="plan-form-gps-end"
             />
           </>
@@ -124,6 +131,7 @@ export function GpsPointSection({
       <Text variant="footnote" tone="secondary">
         {transport ? t('planning.gps.hintTransport') : stay ? t('planning.gps.hintStay') : t('planning.gps.hint')}
       </Text>
+      <AddressNote texts={[start ? '' : location, !transport || end ? '' : endLocation]} day={day} />
     </View>
   );
 }
