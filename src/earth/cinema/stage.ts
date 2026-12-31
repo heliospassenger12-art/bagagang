@@ -304,11 +304,13 @@ export class Stage {
     gl.depthMask(true);
     gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    this.sky.drawBack(shot);
+    gl.disable(gl.BLEND);
+    gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
     this.land?.draw(shot, ride);
     ride.draw(shot);
     this.sea?.draw(shot);
+    this.sky.drawBack(shot);
     if (scene.vehicle === 'plane') this.sky.drawFront(shot);
     this.breath(shot);
     ride.shine(shot, this.puffs);

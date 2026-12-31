@@ -1,3 +1,4 @@
+import { boxInFrame } from '../frame';
 import type { TileRef } from './build';
 
 /** Hauteur du sol sous un morceau, en mètres : la plus basse et la plus haute. */
@@ -28,4 +29,15 @@ export function sightOf(main: ArrayLike<number>, { z, x, y }: TileRef, [low, hig
   const px = Math.min((x + 1) / n, Math.max(x / n, wx));
   const py = Math.min((y + 1) / n, Math.max(y / n, wy));
   return main[3] * px + main[7] * py + main[11] * ((low + high) / 2) * metre + main[15];
+}
+
+/**
+ * Une case d'immeubles touche-t-elle l'image ? `box` : voir `BOX` ; `matrix` : du morceau (unités, mètres) vers l'écran ;
+ * `cast` : l'ombre portée par un mètre de haut, qui peut entrer dans l'image alors que l'immeuble est dehors.
+ */
+export function boxSeen(matrix: ArrayLike<number>, box: ArrayLike<number>, at: number, [low, high]: Ground, cast: readonly [number, number] = [0, 0]): boolean {
+  const [left, top, right, bottom, peak] = [box[at], box[at + 1], box[at + 2], box[at + 3], box[at + 4] / 10];
+  if (left > right) return false;
+  const [x, y] = [cast[0] * peak, cast[1] * peak];
+  return boxInFrame(matrix, left + Math.min(0, x), top + Math.min(0, y), low, right + Math.max(0, x), bottom + Math.max(0, y), high + peak + 1);
 }

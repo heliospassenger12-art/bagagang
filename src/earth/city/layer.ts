@@ -8,10 +8,10 @@ import { earthColors } from '@/ui/earthColors';
 
 import type { EarthTheme } from '../protocol';
 import { unitsPerMetre, type TileRef } from './build';
-import { STRIDE, UNITS } from './mesh';
+import { BOX, SIDES, STRIDE, UNITS } from './mesh';
 import { cityPalette, rgb } from './palette';
 import { BUILDING_FRAGMENT, BUILDING_VERTEX, SHADOW_FRAGMENT, SHADOW_VERTEX, TREE_FRAGMENT, TREE_VERTEX } from './shaders';
-import { sightOf, type Ground } from './sight';
+import { boxSeen, sightOf, type Ground } from './sight';
 import { TREE_STRIDE } from './trees';
 import type { CityOrder, CityReply } from './worker';
 
@@ -37,9 +37,10 @@ interface Piece {
   born: number;
   tries: number;
   retryAt: number;
-  mesh?: { vao: WebGLVertexArrayObject; shadow: WebGLVertexArrayObject; vertices: WebGLBuffer; indices: WebGLBuffer; cells: Uint32Array };
+  mesh?: { vao: WebGLVertexArrayObject; shadow: WebGLVertexArrayObject; vertices: WebGLBuffer; indices: WebGLBuffer; cells: Uint32Array; boxes: Int32Array };
   trees?: { vao: WebGLVertexArrayObject; buffer: WebGLBuffer; count: number };
-  ground?: { texture: WebGLTexture; stamp: number };
+  /** Le sol posé sous ce morceau, son point le plus bas et le plus haut. */
+  ground?: { texture: WebGLTexture; stamp: number; range: Ground };
 }
 
 interface Wanted {
@@ -329,7 +330,7 @@ export class CityLayer implements CustomLayerInterface {
       const shadow = gl.createVertexArray();
       attributes(vao, true);
       attributes(shadow, false);
-      piece.mesh = { vao, shadow, vertices, indices, cells: reply.cells! };
+      piece.mesh = { vao, shadow, vertices, indices, cells: reply.cells!, boxes: reply.boxes! };
     }
     if (reply.trees?.length && this.treeShape) {
       const buffer = gl.createBuffer();
@@ -363,12 +364,15 @@ export class CityLayer implements CustomLayerInterface {
     const n = 2 ** z;
     const values = new Float32Array(GRID * GRID);
     let found = false;
+    let [low, high] = [Infinity, -Infinity];
     for (let row = 0; row < GRID; row++) {
       const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + row / (GRID - 1))) / n))) * 180) / Math.PI;
       for (let column = 0; column < GRID; column++) {
         const height = map.queryTerrainElevation([((x + column / (GRID - 1)) / n) * 360 - 180, lat]);
         if (height) found = true;
         values[row * GRID + column] = height ?? 0;
+        low = Math.min(low, height ?? 0);
+        high = Math.max(high, height ?? 0);
       }
     }
     const texture = piece.ground?.texture ?? gl.createTexture();
@@ -379,7 +383,7 @@ export class CityLayer implements CustomLayerInterface {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, GRID, GRID, 0, gl.RED, gl.FLOAT, values);
     for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, name, gl.NEAREST);
     for (const name of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, name, gl.CLAMP_TO_EDGE);
-    piece.ground = { texture, stamp: found ? this.groundStamp : 0 };
+    piece.ground = { texture, stamp: found ? this.groundStamp : 0, range: [low, high] };
     return true;
   }
 
@@ -483,6 +487,29 @@ export class CityLayer implements CustomLayerInterface {
       gl.uniform1f(program.at('u_groundOn'), job.hasGround ? 1 : 0);
       if (job.hasGround) gl.bindTexture(gl.TEXTURE_2D, job.piece.ground!.texture);
     };
+    /** Dessine les cases visibles d'un morceau, d'un seul trait quand elles se suivent. */
+    const drawCells = ({ piece, matrix, grow, hasGround }: (typeof jobs)[number], cast?: readonly [number, number]) => {
+      const { mesh, level, tile } = piece;
+      const { cells, boxes } = mesh!;
+      const ground = hasGround ? piece.ground!.range : SEA;
+      const side = SIDES[level];
+      // Une tuile de détail (zoom 15) couvre plusieurs cases d'un morceau vu de loin.
+      const fine = 2 ** (15 - tile.z);
+      const detail = (place: number) => Math.floor((place * fine) / side);
+      let from = -1;
+      for (let i = 0; i < cells.length; i++) {
+        const shown =
+          i < cells.length - 1 &&
+          !(level === 'far' && covered.has(`${tile.x * fine + detail(i % side)}/${tile.y * fine + detail(Math.floor(i / side))}`)) &&
+          // Un immeuble qui sort de terre dépasse un instant sa hauteur : on attend qu'il soit posé.
+          (grow < 1 || boxSeen(matrix, boxes, i * BOX, ground, cast));
+        if (shown && from < 0) from = cells[i];
+        if (!shown && from >= 0) {
+          if (cells[i] > from) gl.drawElements(gl.TRIANGLES, cells[i] - from, gl.UNSIGNED_INT, from * 4);
+          from = -1;
+        }
+      }
+    };
     const daylight = (program: Program) => {
       gl.uniform3fv(program.at('u_palette[0]'), this.palette);
       gl.uniform3f(program.at('u_sun'), SUN[0], SUN[1], SUN[2]);
@@ -516,9 +543,10 @@ export class CityLayer implements CustomLayerInterface {
         if (!mesh || level !== 'near') continue;
         place(program, job);
         const scale = unitsPerMetre(tile);
-        gl.uniform2f(program.at('u_cast'), (-SUN[0] / SUN[2]) * scale, (-SUN[1] / SUN[2]) * scale);
+        const cast = [(-SUN[0] / SUN[2]) * scale, (-SUN[1] / SUN[2]) * scale] as const;
+        gl.uniform2f(program.at('u_cast'), cast[0], cast[1]);
         gl.bindVertexArray(mesh.shadow);
-        gl.drawElements(gl.TRIANGLES, mesh.cells[mesh.cells.length - 1], gl.UNSIGNED_INT, 0);
+        drawCells(job, cast);
       }
       gl.disable(gl.STENCIL_TEST);
       gl.depthMask(true);
@@ -530,25 +558,11 @@ export class CityLayer implements CustomLayerInterface {
     const bearing = (map.getBearing() * Math.PI) / 180;
     gl.uniform3f(building.at('u_view'), Math.sin(bearing), -Math.cos(bearing), 0);
     for (const job of jobs) {
-      const { mesh, level, tile } = job.piece;
+      const { mesh } = job.piece;
       if (!mesh) continue;
       place(building, job);
       gl.bindVertexArray(mesh.vao);
-      if (level === 'near') {
-        gl.drawElements(gl.TRIANGLES, mesh.cells[mesh.cells.length - 1], gl.UNSIGNED_INT, 0);
-        continue;
-      }
-      const side = 2 ** (15 - tile.z);
-      let from = -1;
-      for (let i = 0; i <= side * side; i++) {
-        const hidden = i === side * side || covered.has(`${tile.x * side + (i % side)}/${tile.y * side + Math.floor(i / side)}`);
-        if (!hidden && from < 0) from = mesh.cells[i];
-        if (hidden && from >= 0) {
-          const count = mesh.cells[i] - from;
-          if (count) gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, from * 4);
-          from = -1;
-        }
-      }
+      drawCells(job);
     }
     if (this.quality.trees && this.treeShape) {
       const program = begin(programs.tree);

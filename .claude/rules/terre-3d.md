@@ -27,7 +27,8 @@ paths:
   regardé (`useEarthLife`). MapLibre ne redemande jamais une tuile perdue : `holes.ts` s'en charge (métro, tunnel), de moins en moins souvent. Petite carte dans une page qui défile : `gestures="shared"` ; une carte fixe (`interactive` faux) laisse passer tous les doigts (classe `bge-live` réservée aux cartes que l'on manipule). Sources, licences et ce qui est dessiné (arbres, toits,
   clochers) : `docs/globe/terre/README.md` ; crédits toujours visibles. Nouvel hôte : `scripts/web-security.mjs` ET `scripts/earth/page.html`
   (des images : `img-src` aussi) ET la page confidentialité. Vie privée : tuiles plafonnées (≈ 800 m de côté) sauf photos du ciel, réservées au globe ;
-  jamais une épingle, une adresse ni un nom envoyés. Photos du ciel EOX : 2016 seulement (les suivantes interdisent l'usage commercial).
+  jamais une épingle, une adresse ni un nom envoyés. Fluidité (31/12, chiffres dans `docs/globe/terre/README.md`) : immeubles rangés par cases, une case hors de l'image n'est pas
+  dessinée (`boxSeen`, son ombre comptée) ; relief en 64 mailles (`GROUND_MESH`) ; tout changement se MESURE avant et après, image comparée, sinon on l'annule. Photos du ciel EOX : 2016 seulement (les suivantes interdisent l'usage commercial).
 - **Mettre une carte dans un écran** (26/12) : toujours `EarthCard` (`src/features/earth/`), jamais une autre carte. Une petite carte dans son
   cadre, « Carte en grand » (même endroit gardé), boutons `MapButtons`, bulle du bas `MapCallout`, cadrages `frames.ts` (de près, la ville est vue de
   biais ; `flat` = du dessus), épingle d'un lieu `placePin` (mêmes icônes et couleurs que le globe). Une NOUVELLE `frame` recadre, la même ne bouge

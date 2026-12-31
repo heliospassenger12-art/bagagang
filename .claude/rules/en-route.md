@@ -38,7 +38,8 @@ paths:
   carte » ; la carte dort pendant ce temps (`resting`). Avion : mer de nuages ; bateau : océan ; train, car, voiture : route ou voie, montagnes, forêts.
   Trajet EN COURS seulement (`canBoard`). Dans un vrai trajet, heure, soleil, lune et météo ne se choisissent JAMAIS (`sceneOf`), et une météo non reçue donne un ciel
   dégagé sans rien affirmer ; l'EXEMPLE laisse seulement changer de véhicule (`AboardChooser`), jamais le ciel non plus. Le paysage est DESSINÉ, écrit derrière le « i » : ne jamais laisser croire que
-  c'est la vraie route. Fluidité : quatre niveaux (`levels.ts`), l'image s'allège seule (`CinemaGovernor`) et ne remonte pas ; rien ne tourne écran
+  c'est la vraie route. Fluidité : quatre niveaux (`levels.ts`), l'image s'allège seule (`CinemaGovernor`) et ne remonte pas ; ce qui est hors de l'image n'est pas
+  envoyé (`boxInFrame`, `src/earth/frame.ts`) et le ciel se peint EN DERNIER, derrière tout (31/12) ; rien ne tourne écran
   caché ; « Réduire les animations » : image posée, le doigt tourne encore. Orage : lueurs douces, jamais de flash. App iPhone : `assets/earth/cinema.html`
   (WebView, aucun hôte réseau, messages lus par `readCinemaNews`) ; site : `public/earth/cinema.js`, chargé au premier « À bord ». Repli : `SkyScene`.
   Couleurs : `src/ui/cinemaColors.ts` seul. Essais : `cinema.test.ts`, `aboard.test.ts`.

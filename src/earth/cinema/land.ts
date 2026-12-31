@@ -1,6 +1,7 @@
 /** Le paysage du train, du car et de la voiture : la voie, les prés et les forêts, le lac, les montagnes. */
 import { cinemaColors } from '@/ui/cinemaColors';
 
+import { boxInFrame } from '../frame';
 import { smooth } from '../gl';
 import type { VehicleKind } from '../travellers/models';
 import { Canvas, Pass, Shape, type Depths, type GL, type Layout, type Values } from './gfx';
@@ -38,14 +39,26 @@ const SEEN: Record<ThingKind, { far: number; fine: number; sway: number }> = {
   sleeper: { far: 0.8, fine: 9, sway: 0 },
 };
 
+/** Place d'un groupe de triangles : le plus petit x, y, z, puis le plus grand. */
+type Room = readonly [number, number, number, number, number, number];
+/** Un groupe : début, nombre, et sa place. */
+type Lot = { from: number; count: number; room: Room };
+
 interface Crowd {
   shapes: { shape: Shape; count: number }[];
   buffer: WebGLBuffer;
-  /** Début et nombre d'exemplaires, par morceau. */
-  parts: [number, number][];
+  /** Les exemplaires de chaque morceau, par groupes voisins. */
+  parts: Lot[][];
 }
 
+/** Les plus nombreux sont rangés en quatre par morceau (devant, derrière, à gauche, à droite) : on ne dessine que ceux que l'on voit. */
+const SPLIT: ReadonlySet<ThingKind> = new Set(['fir', 'round', 'bush']);
+/** Une forme peut pencher sous le vent : un peu de marge autour, en mètres. */
+const SWAY = 2;
+
 const EACH = 24;
+
+const inFrame = (look: Mat4, [x0, y0, z0, x1, y1, z1]: Room, x: number, y = 0, z = 0) => boxInFrame(look, x0 + x, y0 + y, z0 + z, x1 + x, y1 + y, z1 + z);
 
 export class Land {
   /** Où regarder : un peu derrière la tête du train, au milieu des autres. */
@@ -57,10 +70,10 @@ export class Land {
   private readonly way: Pass;
   private readonly rails: boolean;
   private readonly lane: number;
-  private readonly soil: { shape: Shape; each: number };
-  private readonly road: { shape: Shape; each: number };
-  private readonly range: { shape: Shape; each: number };
-  private readonly ring: { shape: Shape; count: number };
+  private readonly soil: { shape: Shape; lots: Lot[] };
+  private readonly road: { shape: Shape; lots: Lot[] };
+  private readonly range: { shape: Shape; lots: Lot[] };
+  private readonly ring: { shape: Shape; lots: Lot[] };
   private readonly crowds = new Map<ThingKind, Crowd>();
   private glass: Canvas | null = null;
   private reflected = false;
@@ -96,20 +109,44 @@ export class Land {
 
   // --- Les formes -----------------------------------------------------------------
 
-  private strip(points: Float32Array, stride: number, layout: readonly Layout[], along: number, across: number, faces: (i: number, j: number) => boolean = () => true) {
+  /** `block` : longueur d'un groupe de triangles ; `halves` : ce qui est à gauche et à droite de la voie est rangé à part. */
+  private strip(points: Float32Array, stride: number, layout: readonly Layout[], along: number, across: number, block: number, halves = false, faces: (j: number) => boolean = () => true) {
     const order: number[] = [];
-    for (let i = 0; i < along; i++) {
-      for (let j = 0; j < across; j++) {
-        if (!faces(i, j)) continue;
-        const a = i * (across + 1) + j;
-        const b = a + across + 1;
-        order.push(a, a + 1, b, b, a + 1, b + 1);
+    const starts: number[] = [];
+    const cuts = halves ? [0, across / 2, across] : [0, across];
+    for (let first = 0; first < along; first += block) {
+      for (let half = 1; half < cuts.length; half++) {
+        starts.push(order.length);
+        for (let i = first; i < Math.min(along, first + block); i++) {
+          for (let j = cuts[half - 1]; j < cuts[half]; j++) {
+            if (!faces(j)) continue;
+            const a = i * (across + 1) + j;
+            const b = a + across + 1;
+            order.push(a, a + 1, b, b, a + 1, b + 1);
+          }
+        }
       }
     }
+    return this.shaped(points, stride, layout, order, starts);
+  }
+
+  private shaped(points: Float32Array, stride: number, layout: readonly Layout[], order: number[], starts: number[]) {
     const shape = new Shape(this.gl);
     shape.points(points, stride, layout);
     shape.order(Uint32Array.from(order));
-    return { shape, count: order.length };
+    const lots = starts.map((from, n): Lot => {
+      const room: [number, number, number, number, number, number] = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+      const end = starts[n + 1] ?? order.length;
+      for (let i = from; i < end; i++) {
+        for (let axis = 0; axis < 3; axis++) {
+          const value = points[(order[i] * stride) / 4 + axis];
+          room[axis] = Math.min(room[axis], value);
+          room[axis + 3] = Math.max(room[axis + 3], value);
+        }
+      }
+      return { from, count: end - from, room };
+    });
+    return { shape, lots };
   }
 
   private buildGround() {
@@ -137,8 +174,7 @@ export class Land {
       });
     }
     const F = gl.FLOAT;
-    const { shape } = this.strip(points, 32, [{ at: 0, count: 3, type: F, offset: 0 }, { at: 1, count: 4, type: F, offset: 12 }, { at: 2, count: 1, type: F, offset: 28 }], along, across - 1);
-    return { shape, each: (CHUNK / STEP) * (across - 1) * 6 };
+    return this.strip(points, 32, [{ at: 0, count: 3, type: F, offset: 0 }, { at: 1, count: 4, type: F, offset: 12 }, { at: 2, count: 1, type: F, offset: 28 }], along, across - 1, CHUNK / STEP, true);
   }
 
   /** Des bandes le long de la voie. Chaque trait : distance au milieu, hauteur, matière, penchant ; `null` les sépare. */
@@ -156,9 +192,7 @@ export class Land {
     }
     const F = gl.FLOAT;
     const solid = (j: number) => profile[j] !== null && profile[j + 1] !== null;
-    const faces = profile.slice(1).filter((_, j) => solid(j)).length;
-    const { shape } = this.strip(points, 24, [{ at: 0, count: 3, type: F, offset: 0 }, { at: 1, count: 3, type: F, offset: 12 }], along, across - 1, (_, j) => solid(j));
-    return { shape, each: (CHUNK / WAY_STEP) * faces * 6 };
+    return this.strip(points, 24, [{ at: 0, count: 3, type: F, offset: 0 }, { at: 1, count: 3, type: F, offset: 12 }], along, across - 1, CHUNK / WAY_STEP, false, solid);
   }
 
   private buildRoad() {
@@ -189,6 +223,7 @@ export class Land {
     const row = (j: number) => PEAK.near * Math.pow(PEAK.far / PEAK.near, j / (PEAK.rows - 1));
     const points = new Float32Array(2 * (along + 1) * PEAK.rows * 7);
     const order: number[] = [];
+    const starts: number[] = [];
     const parts = Math.floor(along / PEAK.parts);
     [-1, 1].forEach((side, s) => {
       const grid = new Float32Array(along * (PEAK.rows + 2));
@@ -199,6 +234,7 @@ export class Land {
         for (let j = 0; j < PEAK.rows; j++) this.peakPoint(points, base + i * PEAK.rows + j, [i * step, heights(i, j), side * row(j)], heights, i, j, (k) => side * row(k), step);
       }
       for (let part = 0; part < PEAK.parts; part++) {
+        starts.push(order.length);
         for (let i = part * parts; i < (part + 1) * parts; i++) {
           // Le dernier morceau reprend le reste : chacun garde ainsi le même nombre de faces.
           const [p, q] = [Math.round((i * along) / (parts * PEAK.parts)), Math.round(((i + 1) * along) / (parts * PEAK.parts))];
@@ -209,10 +245,7 @@ export class Land {
         }
       }
     });
-    const shape = new Shape(gl);
-    shape.points(points, 28, [{ at: 0, count: 3, type: gl.FLOAT, offset: 0 }, { at: 1, count: 4, type: gl.FLOAT, offset: 12 }]);
-    shape.order(Uint32Array.from(order));
-    return { shape, each: parts * (PEAK.rows - 1) * 6 };
+    return this.shaped(points, 28, [{ at: 0, count: 3, type: gl.FLOAT, offset: 0 }, { at: 1, count: 4, type: gl.FLOAT, offset: 12 }], order, starts);
   }
 
   /** Tout au fond, une couronne de sommets si lointains qu'ils ne bougent pas : la vallée se referme sur eux. */
@@ -236,7 +269,7 @@ export class Land {
         points.set([-s * tangent + c * out, up, c * tangent + s * out], n * 7 + 3);
       }
     }
-    return this.strip(points, 28, [{ at: 0, count: 3, type: gl.FLOAT, offset: 0 }, { at: 1, count: 4, type: gl.FLOAT, offset: 12 }], turns, rows - 1);
+    return this.strip(points, 28, [{ at: 0, count: 3, type: gl.FLOAT, offset: 0 }, { at: 1, count: 4, type: gl.FLOAT, offset: 12 }], turns, rows - 1, turns / 14);
   }
 
   private buildCrowds() {
@@ -249,12 +282,28 @@ export class Land {
       const total = list.reduce((all, part) => all + part.length, 0);
       if (total === 0) continue;
       const data = new Float32Array(total * 6);
-      const parts: [number, number][] = [];
-      let n = 0;
-      for (const part of list) {
-        parts.push([n, part.length]);
-        for (const { x, y, z, size, turn, tint } of part) data.set([x, y, z, size, turn, tint], n++ * 6);
+      const { points: form } = forms[kind][0];
+      let [wide, high] = [0, 0];
+      for (let i = 0; i < form.length; i += PROP_NUMBERS) {
+        wide = Math.max(wide, Math.hypot(form[i], form[i + 2]));
+        high = Math.max(high, form[i + 1]);
       }
+      let n = 0;
+      const parts = list.map((part, chunk) => {
+        const groups: (typeof part)[] = SPLIT.has(kind) ? [[], [], [], []] : [[]];
+        for (const thing of part) groups[SPLIT.has(kind) ? (thing.x < (chunk + 0.5) * CHUNK ? 0 : 1) + (thing.z < bendAt(thing.x) ? 0 : 2) : 0].push(thing);
+        return groups.filter((group) => group.length > 0).map((group): Lot => {
+          const room: [number, number, number, number, number, number] = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+          const from = n;
+          for (const { x, y, z, size, turn, tint } of group) {
+            data.set([x, y, z, size, turn, tint], n++ * 6);
+            const away = wide * size + SWAY;
+            [x - away, y - 3, z - away].forEach((value, axis) => (room[axis] = Math.min(room[axis], value)));
+            [x + away, y + high * size + 1, z + away].forEach((value, axis) => (room[axis + 3] = Math.max(room[axis + 3], value)));
+          }
+          return { from, count: group.length, room };
+        });
+      });
       const buffer = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
@@ -335,7 +384,7 @@ export class Land {
     this.glass = new Canvas(this.gl, depths, Math.ceil(width / 2), Math.ceil(height / 2), { depth: true });
   }
 
-  /** Les morceaux que l'œil peut voir : ni derrière lui, ni trop loin. */
+  /** Les morceaux proches de l'œil ; `inFrame` écarte ensuite ceux qui sont hors de l'image. */
   private *seen(eye: Shot['eye'], reach: number): Generator<{ part: number; move: number; far: number }> {
     const first = Math.floor(eye.at[0] / CHUNK);
     for (let k = -Math.ceil(reach); k <= Math.ceil(reach); k++) {
@@ -346,15 +395,6 @@ export class Land {
       const turn = Math.floor(index / CHUNKS);
       yield { part: index - turn * CHUNKS, move: turn * ROUND, far };
     }
-  }
-
-  /** Devant l'œil, au large : un morceau entier derrière lui n'est pas dessiné. */
-  private hidden(eye: Shot['eye'], x: number, half: number, wide: number): boolean {
-    const [ax, ay, az] = eye.ahead;
-    const flat = Math.hypot(ax, az);
-    if (flat < 0.75) return false;
-    // Le coin le plus en avant du morceau, dans la direction du regard.
-    return (x - eye.at[0]) * ax + half * Math.abs(ax) + wide * Math.abs(az) + Math.abs(ay) * 60 < 0;
   }
 
   /** La chaussée sous le véhicule, là où les gouttes éclatent. */
@@ -400,21 +440,24 @@ export class Land {
     this.reflected = true;
   }
 
-  private things(pass: Pass, shot: Pick<Shot, 'eye' | 'level'>, dark: boolean) {
+  /** `look` : ce que l'on dessine, l'image ou la carte des ombres. Hors de là, rien n'est envoyé. */
+  private things(pass: Pass, eye: Shot['eye'], look: Mat4, level: Shot['level'], dark: boolean) {
     const { gl } = this;
     for (const [kind, { shapes, buffer, parts }] of this.crowds) {
       const { far: reach, fine, sway } = SEEN[kind];
       if (dark && (kind === 'tuft' || kind === 'sleeper')) continue;
       pass.set({ u_sway: sway, u_grass: kind === 'tuft' ? 1 : 0 });
-      for (const { part, move, far } of this.seen(shot.eye, dark ? 0.6 : reach * (0.4 + 0.6 * shot.level.crowd))) {
-        const [from, all] = parts[part];
-        const count = kind === 'sleeper' || kind === 'house' || kind === 'post' ? all : Math.ceil(all * (0.35 + 0.65 * shot.level.crowd));
-        if (count === 0 || (!dark && this.hidden(shot.eye, move + (part + 0.5) * CHUNK, CHUNK / 2, 360))) continue;
+      const share = kind === 'sleeper' || kind === 'house' || kind === 'post' ? 1 : 0.35 + 0.65 * level.crowd;
+      for (const { part, move, far } of this.seen(eye, dark ? 0.6 : reach * (0.4 + 0.6 * level.crowd))) {
         const { shape, count: faces } = shapes[far < fine && !dark ? 0 : 1];
+        const lots = parts[part].filter(({ room }) => inFrame(look, room, move));
+        if (!lots.length) continue;
         pass.set({ u_move: move });
         gl.bindVertexArray(shape.vao);
-        shape.link(buffer, EACH, [{ at: 3, count: 4, type: gl.FLOAT, offset: 0, each: true }, { at: 4, count: 2, type: gl.FLOAT, offset: 16, each: true }], from * EACH);
-        gl.drawElementsInstanced(gl.TRIANGLES, faces, gl.UNSIGNED_SHORT, 0, count);
+        for (const { from, count } of lots) {
+          shape.link(buffer, EACH, [{ at: 3, count: 4, type: gl.FLOAT, offset: 0, each: true }, { at: 4, count: 2, type: gl.FLOAT, offset: 16, each: true }], from * EACH);
+          gl.drawElementsInstanced(gl.TRIANGLES, faces, gl.UNSIGNED_SHORT, 0, Math.ceil(count * share));
+        }
       }
     }
     gl.bindVertexArray(null);
@@ -428,32 +471,35 @@ export class Land {
 
   drawShadow(look: Mat4, eye: Shot['eye'], at: Vec3, size: number, time: number, level: Shot['level']) {
     this.darkProps.use({ u_look: look, u_eye: eye.at, u_time: time, u_clearWay: this.clearWay(eye.at, at, size) });
-    this.things(this.darkProps, { eye: { ...eye, at }, level }, true);
+    this.things(this.darkProps, { ...eye, at }, look, level, true);
   }
 
   draw(shot: Shot, ride: Ride) {
     const { gl } = this;
     const { eye, common, mood } = shot;
     const values = this.light(shot, ride);
-    const strips = (pass: Pass, { shape, each }: { shape: Shape; each: number }, reach: number, wide: number) => {
+    const pieces = (lots: readonly Lot[], from: number, to: number, x: number, y = 0, z = 0) => {
+      for (let i = from; i < to; i++) if (inFrame(shot.look, lots[i].room, x, y, z)) gl.drawElements(gl.TRIANGLES, lots[i].count, gl.UNSIGNED_INT, lots[i].from * 4);
+    };
+    const strips = (pass: Pass, { shape, lots }: { shape: Shape; lots: Lot[] }, reach: number) => {
+      const each = lots.length / CHUNKS;
       gl.bindVertexArray(shape.vao);
       for (const { part, move } of this.seen(eye, reach)) {
-        if (this.hidden(eye, move + (part + 0.5) * CHUNK, CHUNK / 2, wide)) continue;
         pass.set({ u_move: move });
-        gl.drawElements(gl.TRIANGLES, each, gl.UNSIGNED_INT, part * each * 4);
+        pieces(lots, part * each, (part + 1) * each, move);
       }
       gl.bindVertexArray(null);
     };
     // Du plus près au plus loin : ce qui est caché n'est pas calculé.
     const { trees } = cinemaColors;
     this.props.use(common, values, { u_clearWay: this.clearWay(eye.at, shot.at, shot.size), u_home: mood.lit[0], u_leaf: lin(trees.leaf), u_leafLight: lin(trees.leafLight), u_mark: lin(cinemaColors.flowers[0]) });
-    this.things(this.props, shot, false);
+    this.things(this.props, eye, shot.look, shot.level, false);
     const glass = this.glass!;
     this.way.use(common, values, { u_mirror: glass.picture, u_mirrored: this.reflected ? glass.width / shot.width : 0 });
-    strips(this.way, this.road, 5, 20);
+    strips(this.way, this.road, 5);
     this.reflected = false;
     this.ground.use(common, values);
-    strips(this.ground, this.soil, REACH, 1300);
+    strips(this.ground, this.soil, REACH);
 
     this.peaks.use(common, values);
     const far = shot.way - shot.at[0];
@@ -464,17 +510,14 @@ export class Land {
       const index = Math.floor(own / part) + k;
       const turn = Math.floor(index / PEAK.parts);
       const x = eye.at[0] - own + turn * FAR_ROUND;
-      if (this.hidden(eye, x + (index - turn * PEAK.parts + 0.5) * part, part / 2, PEAK.far)) continue;
       this.peaks.set({ u_slide: [x, 0, 0] });
-      for (const side of [0, 1]) {
-        // Le côté de la vallée qui est dans notre dos.
-        if ((side === 0 ? 1 : -1) * eye.ahead[2] > 0.8) continue;
-        gl.drawElements(gl.TRIANGLES, this.range.each, gl.UNSIGNED_INT, (side * PEAK.parts + index - turn * PEAK.parts) * this.range.each * 4);
-      }
+      // Un côté de la vallée, puis l'autre.
+      const here = index - turn * PEAK.parts;
+      for (const lot of [here, PEAK.parts + here]) pieces(this.range.lots, lot, lot + 1, x);
     }
     this.peaks.set({ u_slide: [eye.at[0], 0, eye.at[2]] });
     gl.bindVertexArray(this.ring.shape.vao);
-    gl.drawElements(gl.TRIANGLES, this.ring.count, gl.UNSIGNED_INT, 0);
+    pieces(this.ring.lots, 0, this.ring.lots.length, eye.at[0], 0, eye.at[2]);
     gl.bindVertexArray(null);
   }
 

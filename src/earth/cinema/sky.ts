@@ -124,18 +124,17 @@ export class Sky {
     this.oldDrift = [...drift];
   }
 
-  /** Le fond, puis `between` (de lointains sommets), puis les nuages. */
-  drawBack(shot: Shot, between?: () => void) {
+  /** Le ciel et ses nuages, au plus loin : APRÈS le paysage et le véhicule, pour ne peindre que ce qu'ils laissent voir. */
+  drawBack(shot: Shot) {
     const { gl } = this;
-    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
     gl.depthMask(false);
     gl.disable(gl.BLEND);
     this.back.use(shot.common, { u_detail: this.textures.detail, u_deep: 1 });
     this.draw();
-    between?.();
     this.layClouds(shot, 0);
     gl.depthMask(true);
-    gl.enable(gl.DEPTH_TEST);
   }
 
   /** Les nuages entre l'œil et le véhicule : seulement là où il est dessiné. */

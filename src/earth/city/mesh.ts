@@ -34,9 +34,16 @@ export type Surface = (typeof SURFACE)[keyof typeof SURFACE];
 export interface MeshData {
   vertices: ArrayBuffer;
   indices: Uint32Array<ArrayBuffer>;
-  /** Début des triangles de chaque case (une case = une tuile de détail). Dernier nombre : la fin. */
+  /** Début des triangles de chaque case (voir `SIDES`). Dernier nombre : la fin. */
   cells: Uint32Array<ArrayBuffer>;
+  /** La place exacte de chaque case, immeubles qui débordent compris : `BOX` nombres par case. */
+  boxes: Int32Array<ArrayBuffer>;
 }
+
+/** Un morceau est rangé en cases (tant par côté) : hors de l'image, elles ne sont pas dessinées. Vu de près, une dernière case tient les clochers. */
+export const SIDES = { near: 6, far: 6 } as const;
+/** Une case : x et y les plus petits, puis les plus grands (unités de tuile), et le point le plus haut (décimètres). */
+export const BOX = 5;
 
 /** Ce qui ne change pas d'un sommet à l'autre dans un même immeuble. */
 export interface Brush {
@@ -118,11 +125,23 @@ export class MeshWriter {
     this.triangle(a, c, d);
   }
 
-  finish(cells: readonly number[]): MeshData {
-    return {
-      vertices: this.buffer.slice(0, this.count * STRIDE),
-      indices: this.indices.slice(0, this.indexCount),
-      cells: Uint32Array.from([...cells, this.indexCount]),
-    };
+  finish(starts: readonly number[]): MeshData {
+    const cells = Uint32Array.from([...starts, this.indexCount]);
+    const boxes = new Int32Array(starts.length * BOX);
+    for (let cell = 0; cell < starts.length; cell++) {
+      let [left, top, right, bottom, peak] = [32767, 32767, -32768, -32768, 0];
+      for (let i = cells[cell]; i < cells[cell + 1]; i++) {
+        const h = (this.indices[i] * STRIDE) >> 1;
+        const x = this.i16[h];
+        const y = this.i16[h + 1];
+        if (x < left) left = x;
+        if (x > right) right = x;
+        if (y < top) top = y;
+        if (y > bottom) bottom = y;
+        if (this.u16[h + 2] > peak) peak = this.u16[h + 2];
+      }
+      boxes.set([left, top, right, bottom, peak], cell * BOX);
+    }
+    return { vertices: this.buffer.slice(0, this.count * STRIDE), indices: this.indices.slice(0, this.indexCount), cells, boxes };
   }
 }

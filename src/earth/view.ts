@@ -35,6 +35,8 @@ declare const BENCH: boolean;
 
 const EARTH_KM = 40075.017;
 const MAX_PITCH = 76;
+/** Finesse du relief, par tuile. MapLibre prend 128 et le dessine trois fois par image : quatre fois plus de points, sans différence visible (31/12). */
+const GROUND_MESH = 64;
 /** La carte naît à plat et ne devient un globe qu'avec son style : d'ici là, pas de limite de recul (celle du globe suit la latitude). */
 const NO_MIN_ZOOM = -2;
 /** Sans une seule tuile après ces secondes, on considère qu'il n'y a pas de réseau. */
@@ -852,6 +854,7 @@ export class EarthView {
     const wanted = LEVELS[this.governor.level].terrain && this.options.relief && map.getZoom() > (on ? 7.6 : 8.4) && map.getPitch() > (on ? 12 : 20);
     if (wanted === on) return;
     map.setTerrain(wanted ? { source: 'slopes', exaggeration: 1.2 } : null);
+    if (map.terrain) map.terrain.meshSize = GROUND_MESH;
     this.groundChanged();
   }
 

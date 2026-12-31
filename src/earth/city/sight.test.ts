@@ -1,4 +1,4 @@
-import { sightOf } from './sight';
+import { boxSeen, sightOf } from './sight';
 
 const EARTH = 40075016.686;
 const METRE = 1 / EARTH;
@@ -30,6 +30,18 @@ describe('ce que la caméra voit de la ville', () => {
     const up = above(wx, wy, 1900).map((value, i) => ([10, 11, 14, 15].includes(i) ? -value : value));
     expect(sightOf(up, tile, [2050, 2150], wx, wy, METRE)).not.toBeNull();
     expect(sightOf(up, tile, [0, 0], wx, wy, METRE)).toBeNull();
+  });
+
+  it('une case hors de l’image n’est pas dessinée, sauf si son ombre y entre', () => {
+    const camera = above(0, 0, 100);
+    // Ici, les mesures de la case sont déjà celles de la carte, en mètres.
+    const metres = camera.map((value, i) => (i < 12 ? value * METRE : value));
+    const tower = [80, -5, 90, 5, 500];
+    expect(boxSeen(metres, [-5, -5, 5, 5, 300], 0, [0, 0])).toBe(true);
+    expect(boxSeen(metres, tower, 0, [0, 0])).toBe(false);
+    expect(boxSeen(metres, tower, 0, [0, 0], [-1, 0])).toBe(true);
+    // Une case vide.
+    expect(boxSeen(metres, [32767, 32767, -32768, -32768, 0], 0, [0, 0])).toBe(false);
   });
 
   it('ne change rien à plat, et écarte ce qui est loin sur le côté', () => {

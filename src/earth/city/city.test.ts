@@ -3,7 +3,7 @@ import { bounce, placeName } from '../letters/layer';
 import { GLYPHS } from '../letters/glyphs';
 import { buildCity, heightGuesser, unitsPerMetre, type Footprint, type TileRef } from './build';
 import { inFrance } from './france';
-import { STRIDE, UNITS } from './mesh';
+import { BOX, SIDES, STRIDE, UNITS } from './mesh';
 import { regionStyle } from './region';
 import { area2, clip, contains, inset, ownership, reversed, tangled, tidy, type Ring } from './shapes';
 import { Mask, plantTrees, GREEN, TREE_STRIDE } from './trees';
@@ -64,6 +64,23 @@ describe('ville', () => {
   it('de loin, le même quartier est plus léger', () => {
     const many = Array.from({ length: 60 }, (_, i) => house(400 + (i % 8) * 900, 400 + Math.floor(i / 8) * 900, 14));
     expect(piece(many, 'far').indices.length).toBeLessThan(piece(many).indices.length * 0.6);
+  });
+
+  it.each(['near', 'far'] as const)('range les immeubles par cases, chacune avec sa vraie place (%s)', (level) => {
+    const many = Array.from({ length: 60 }, (_, i) => house(300 + (i % 8) * 1000, 300 + Math.floor(i / 8) * 1000, 24));
+    const { cells, boxes, indices, vertices } = piece(many, level);
+    // Vu de près, une case de plus : les clochers.
+    expect(boxes).toHaveLength((SIDES[level] ** 2 + (level === 'near' ? 1 : 0)) * BOX);
+    expect(cells[0]).toBe(0);
+    expect(cells[cells.length - 1]).toBe(indices.length);
+    const view = new DataView(vertices);
+    for (let cell = 0; cell < cells.length - 1; cell++) {
+      for (let i = cells[cell]; i < cells[cell + 1]; i++) {
+        const [x, y, z] = [view.getInt16(indices[i] * STRIDE, true), view.getInt16(indices[i] * STRIDE + 2, true), view.getUint16(indices[i] * STRIDE + 4, true)];
+        const [left, top, right, bottom, peak] = boxes.subarray(cell * BOX);
+        if (x < left || x > right || y < top || y > bottom || z > peak) throw new Error(`immeuble hors de sa case ${cell}`);
+      }
+    }
   });
 
   it('une église : la nef garde une taille de nef, le clocher monte jusqu’à la hauteur mesurée', () => {

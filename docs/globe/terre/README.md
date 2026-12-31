@@ -22,6 +22,28 @@ Une hauteur d'immeuble absente d'OpenStreetMap est estimée d'après les voisins
 Un trajet ou une ligne de tram ne doit jamais disparaître derrière un immeuble : `src/earth/trace.ts` le redessine, léger, par-dessus
 la ville (à moins de 7 km de l'endroit regardé, posé sur le relief).
 
+## Fluidité : ce qui a été mesuré (31/12/2026)
+
+Navigateur Chrome sans carte graphique, processeur ralenti quatre fois, médiane de trois passages, temps de dessin de plusieurs images.
+Ce n'est PAS un iPhone : les pourcentages comparent deux versions entre elles, ils ne disent pas combien d'images par seconde voit un vrai téléphone.
+
+| Vue | Points envoyés par série | Temps de dessin |
+|---|---|---|
+| Ville, au niveau des rues | 4,4 millions → 1,5 | − 27 % |
+| Ville, vue de plus haut | 2,9 → 1,1 | − 25 % |
+| Montagne | 1,5 → 0,4 | − 35 % |
+| Carte avec épingles | 1,6 → 0,6 | − 21 % |
+| À bord : train | 2,0 → 1,0 | − 7 % |
+| À bord : autocar | 1,9 → 0,9 | − 12 % |
+| À bord : voiture | 1,9 → 0,9 | − 3 % |
+| À bord : train sous la neige | 2,0 → 1,0 | − 11 % |
+| À bord : bateau | inchangé | − 15 % (− 3 % à une première mesure) |
+| À bord : avion, globe, vue d'un pays | inchangé | pas de différence sûre |
+
+Gardé : immeubles et paysage hors de l'image jamais envoyés ; ciel peint en dernier, seulement là où il se voit ; relief en 64 mailles au lieu de 128.
+Image : identique au point près « À bord » (quatre angles) ; sur les cartes, le relief déplace environ 1 à 2 % des points, sans différence visible à l'œil.
+Regardé et laissé : le reste du temps de calcul des cartes est celui de MapLibre ; notre code en fait environ 8 %.
+
 ## Fichiers fabriqués (ne pas les modifier à la main)
 
 - `src/earth/city/france.ts` : contour de la France pour savoir où l'IGN répond (`france.py`).

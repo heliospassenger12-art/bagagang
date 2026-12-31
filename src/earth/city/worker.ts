@@ -26,6 +26,7 @@ export interface CityReply {
   vertices?: ArrayBuffer;
   indices?: Uint32Array<ArrayBuffer>;
   cells?: Uint32Array<ArrayBuffer>;
+  boxes?: Int32Array<ArrayBuffer>;
   trees?: Uint8Array<ArrayBuffer>;
   buildings?: number;
   source?: 'ign' | 'osm';
@@ -81,7 +82,7 @@ async function build(order: CityOrder): Promise<CityReply> {
   const mask = level === 'near' && osm ? greenMask(osm, osmWindow, ign ? { tile: ign, window: ignWindow } : null, footprints, scale) : null;
   const piece = buildCity({ tile, level, footprints, steeples: useIgn ? fromIgn.steeples : [], margins: useIgn ? ignWindow.margins : osmWindow.margins, mask });
   if (!piece.indices.length && !piece.trees.length) return { id, empty: true };
-  return { id, vertices: piece.vertices, indices: piece.indices, cells: piece.cells, trees: piece.trees, buildings: piece.buildings, source: useIgn ? 'ign' : 'osm' };
+  return { id, vertices: piece.vertices, indices: piece.indices, cells: piece.cells, boxes: piece.boxes, trees: piece.trees, buildings: piece.buildings, source: useIgn ? 'ign' : 'osm' };
 }
 
 self.onmessage = (event: MessageEvent<CityOrder | { cancel: string }>) => {
@@ -97,7 +98,7 @@ self.onmessage = (event: MessageEvent<CityOrder | { cancel: string }>) => {
     .then((reply) => {
       running.delete(data.id);
       if (control.signal.aborted) return;
-      const moved = [reply.vertices, reply.indices?.buffer, reply.cells?.buffer, reply.trees?.buffer].filter((part): part is ArrayBuffer => !!part);
+      const moved = [reply.vertices, reply.indices?.buffer, reply.cells?.buffer, reply.boxes?.buffer, reply.trees?.buffer].filter((part): part is ArrayBuffer => !!part);
       (self as unknown as Worker).postMessage(reply, moved);
     });
 };

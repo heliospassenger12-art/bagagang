@@ -11,7 +11,7 @@
 import { classifyRings, type VectorTile, type VectorTileFeature, type VectorTileLayer } from '@mapbox/vector-tile';
 
 import { addBlock, addBuilding, addSteeple, chance, chooseStyle, type BuildingKind } from './buildings';
-import { MeshWriter, UNITS, type MeshData } from './mesh';
+import { MeshWriter, SIDES, UNITS, type MeshData } from './mesh';
 import { slot } from './palette';
 import { regionStyle } from './region';
 import { area2, clip, contains, ownership, reversed, tidy, type Ring } from './shapes';
@@ -204,8 +204,8 @@ export function buildCity({ tile, level, footprints, steeples, margins, mask }: 
   const region = regionStyle(lon, lat);
   const guess = heightGuesser(footprints, scale);
   const writer = new MeshWriter();
-  // Vue de loin : les immeubles sont rangés par case, pour cacher celles déjà dessinées en détail.
-  const side = near ? 1 : 2 ** (15 - tile.z);
+  // Rangés par case : on ne dessine que celles que l'on voit, et de loin, pas celles déjà dessinées en détail.
+  const side = SIDES[level];
   const groups: { rings: Ring[]; ax: number; ay: number; cut: boolean; footprint: Footprint }[][] = Array.from({ length: side * side }, () => []);
   for (const footprint of footprints) {
     let rings = footprint.rings;
@@ -289,6 +289,7 @@ export function buildCity({ tile, level, footprints, steeples, margins, mask }: 
     }
   }
   if (near) {
+    cells.push(writer.indexCount);
     for (const [x, y] of steeples) {
       if (x < 0 || y < 0 || x >= UNITS || y >= UNITS) continue;
       const church = churches.find((c) => contains(c.rings[0], (x - c.ax) / scale, (y - c.ay) / scale)) ?? churches.find((c) => Math.hypot(x - c.ax, y - c.ay) / scale < 45);
