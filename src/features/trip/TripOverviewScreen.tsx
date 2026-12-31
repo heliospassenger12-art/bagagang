@@ -23,6 +23,7 @@ import {
   IconButton,
   InfoButton,
   Text,
+  useReveal,
   useSafeInsets,
   useTheme,
   VISIBILITY_ORDER,
@@ -62,6 +63,7 @@ export function TripOverviewScreen() {
   const context = useTripContext();
   const deviceUserId = useSession((state) => state.deviceUserId);
   const { colors, spacing } = theme;
+  const { scroller, frame, onScroll, reveal } = useReveal(spacing.lg);
   if (!context) return <TripUnavailable edges={['top']} />;
   const { trip, tripId, me, members } = context;
 
@@ -79,8 +81,11 @@ export function TripOverviewScreen() {
   ];
 
   return (
-    <View style={[styles.flex, { backgroundColor: colors.background }]} testID="trip-overview">
+    <View ref={frame} style={[styles.flex, { backgroundColor: colors.background }]} testID="trip-overview">
       <ScrollView
+        ref={scroller}
+        onScroll={onScroll}
+        scrollEventThrottle={32}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: spacing.xxl }}
         // La couverture monte sous l'heure et la batterie : pas de marge automatique en haut.
@@ -150,7 +155,7 @@ export function TripOverviewScreen() {
           {/* --- Pendant le voyage : ce qui se passe maintenant, et ensuite -- */}
           {status === 'ongoing' ? <TodayCard key={`today-${me.id}`} ctx={context} /> : null}
           {/* --- Avant le départ : le fil « Préparer le voyage ». Ensuite : les nouvelles, sinon UNE suggestion -- */}
-          {status === 'upcoming' ? <PrepCard key={`prep-${me.id}`} ctx={context} /> : null}
+          {status === 'upcoming' ? <PrepCard key={`prep-${me.id}`} ctx={context} onReveal={reveal} /> : null}
           <ArrivalsCard tripId={tripId} />
           <NewsCard key={`news-${me.id}`} ctx={context} fallback={<NextStepCard key={me.id} ctx={context} />} />
         </View>
