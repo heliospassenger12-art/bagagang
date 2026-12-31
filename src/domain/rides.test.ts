@@ -1,4 +1,5 @@
-import { mergeRides, packRides, readRides, rideFinder, ridesFromOverpass, ridesNear, spotRidesQuery, type RideNetwork } from './rides';
+import type { Access } from './access';
+import { legAccess, mergeRides, packRides, readRides, rideFinder, ridesFromOverpass, ridesNear, spotRidesQuery, type RideNetwork } from './rides';
 
 /** Kilomètres vers l'est depuis un point d'essai. */
 const at = (east: number, north = 0) => ({ latitude: 45.9 + north / 111, longitude: 6.13 + east / 77.3 });
@@ -39,6 +40,20 @@ describe('aller d’un endroit à un autre', () => {
     expect(signs(find(at(0.6), at(1.9)))).toEqual(['walk']);
   });
 
+  it('mobilité réduite : jamais un arrêt qui se dit inaccessible ; ceux dont on ne sait rien restent', () => {
+    const closed: RideNetwork = { ...NETWORK, stops: NETWORK.stops.map((stop) => (stop.name === 'Lac' ? { ...stop, wheelchair: 'no' } : stop)) };
+    expect(signs(rideFinder(closed)(at(0.1), at(5.1)))).toEqual(['metro 1 Gare→Lac (2)']);
+    expect(signs(rideFinder(closed, true)(at(0.1), at(5.1)))).toEqual(['car']);
+    expect(signs(rideFinder(NETWORK, true)(at(0.1), at(5.1)))).toEqual(['metro 1 Gare→Lac (2)']);
+    const change: RideNetwork = { ...NETWORK, stops: NETWORK.stops.map((stop) => (stop.name.startsWith('Milieu') ? { ...stop, wheelchair: 'no' } : stop)) };
+    expect(signs(rideFinder(change, true)(at(0), at(2.5, 4)))).toEqual(['car']);
+  });
+
+  it('ce qu’on sait des deux arrêts d’un trajet', () => {
+    const leg = (from?: Access, to?: Access) => ({ line: NETWORK.lines[0], count: 1, from: { ...NETWORK.stops[0], wheelchair: from }, to: { ...NETWORK.stops[1], wheelchair: to } });
+    expect([legAccess(leg('yes', 'yes')), legAccess(leg('yes', 'limited')), legAccess(leg('yes')), legAccess(leg('no', 'yes'))]).toEqual(['yes', 'limited', 'unknown', 'no']);
+  });
+
   it('sans aucune ligne : la marche si elle est raisonnable, sinon la voiture', () => {
     const none = rideFinder({ stops: [], lines: [] });
     expect(signs(none(at(0), at(1.5)))).toEqual(['walk']);
@@ -54,6 +69,13 @@ describe('lire un réseau', () => {
     expect(readRides({ version: 1, stops: [['x', 'y', 0]], lines: [] })).toBeNull();
     expect(readRides({ version: 1, stops: [['x', 0, 0]], lines: [[0, '1', '', 'x', [0, 7]]] })?.lines).toEqual([]);
     expect(readRides(null)).toBeNull();
+  });
+
+  it('l’accès d’un arrêt voyage dans le fichier et se lit d’OpenStreetMap', () => {
+    const pack = packRides({ ...NETWORK, stops: NETWORK.stops.map((stop, index) => (index === 0 ? { ...stop, wheelchair: 'yes' as const } : stop)) });
+    const back = readRides(JSON.parse(JSON.stringify(pack)));
+    expect(back?.stops.map(({ wheelchair }) => wheelchair)).toEqual(['yes', undefined, undefined, undefined, undefined]);
+    expect(back?.stops[1]).not.toHaveProperty('wheelchair');
   });
 
   it('deux réseaux réunis : une ligne commune n’est écrite qu’une fois, les arrêts restent les bons', () => {

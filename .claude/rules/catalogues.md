@@ -199,3 +199,5 @@ paths:
   `main` pose les sites, menus et tables reconnues de `docs/liens/main.json` (tenu à la main, une source par ligne). `tidyAddress` met le numéro devant
   une rue française ou anglaise ; `placePhones` écrit le numéro d'un lieu comme on le compose. Une ligne qui change partout → avancer `SITE_SINCE`.
 - `fermes.json` écarte aussi les saunas de rencontre réservés aux adultes, que la carte range parmi les spas.
+- **Accès en fauteuil** : après `france.mjs`, `monde.mjs`, `preparer.mjs`, `stations.mjs`, `trajets.mjs` ou `docs/villes/ranger.py`, relancer `ACCES=<dossier> node scripts/stay/acces.mjs`
+  (`docs/acces/README.md`), sinon l'accès disparaît des fichiers refaits. `src/data/catalog/placeAccess.ts` est GÉNÉRÉ.

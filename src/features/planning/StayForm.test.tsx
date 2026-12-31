@@ -12,6 +12,7 @@ const mockSave = jest.fn(async (..._args: unknown[]) => undefined);
 let mockSaved: SavedStay[] = [];
 let mockProgram: object[] = [];
 let mockRoad = false;
+let mockNeedsAccess = false;
 
 jest.mock('expo-router', () => ({ router: { replace: jest.fn() }, useLocalSearchParams: () => ({}) }));
 jest.mock('@/ui/brand', () => jest.requireActual('@/ui/brand'));
@@ -58,6 +59,7 @@ jest.mock('@/features/common/SaveFor', () => {
 });
 jest.mock('@/features/common/useUnsavedGuard', () => ({ leaveUnsaved: jest.fn(), useUnsavedGuard: () => ({ saving: false, setSaving: jest.fn() }) }));
 jest.mock('@/services/bookingImport', () => ({ placeImportedEvent: jest.fn() }));
+jest.mock('@/services/companions', () => ({ useNeedsAccess: () => mockNeedsAccess }));
 jest.mock('@/services/haptics', () => ({ haptics: { success: jest.fn() } }));
 jest.mock('@/services/planning', () => ({ createPlanEvent: (...args: unknown[]) => mockCreate(...args) }));
 jest.mock('@/services/savedStays', () => ({ removeStay: jest.fn(), saveStay: (...args: unknown[]) => mockSave(...args), useSavedStays: () => mockSaved }));
@@ -98,6 +100,15 @@ it('« Chercher une location » : seulement quand « Location » est choisi ; l�
   expect(find('import')).toBeDefined();
   await act(async () => find('who')!.onChange('own'));
   expect(find('search')).toBeUndefined();
+});
+
+it('en location avec une personne à mobilité réduite : quoi demander avant de réserver', async () => {
+  mockNeedsAccess = true;
+  await open();
+  expect(find('stay-access-hint')).toBeUndefined();
+  await act(async () => find('who')!.onChange('rental'));
+  expect(find('stay-access-hint')).toBeDefined();
+  mockNeedsAccess = false;
 });
 
 it('le bouton jaune ouvre l’import', async () => {

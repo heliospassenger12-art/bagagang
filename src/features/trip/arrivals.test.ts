@@ -117,6 +117,16 @@ describe('les dessins', () => {
     }
   });
 
+  it('chacun a son dessin en fauteuil (un bébé, sa poussette adaptée), moins haut que debout sauf la poussette', () => {
+    for (const kind of ['adult', 'teen', 'child', 'baby'] as const) {
+      for (let rank = 0; rank < 7; rank++) {
+        const art: GangPicture = GANG_PICTURES[pictureOf(kind, rank)!];
+        expect(art.sit).toBeDefined();
+        if (kind !== 'baby') expect(art.sit!.tall).toBeLessThan(art.tall);
+      }
+    }
+  });
+
   it('un animal inconnu reste une patte : on ne devine pas', () => {
     expect(pictureOf('other', 0)).toBeNull();
     expect(pictureOf('other', 0, 'Furet')).toBeNull();

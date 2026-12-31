@@ -23,6 +23,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { useForecast, WeatherPill } from '@/features/weather';
 import { haptics } from '@/services/haptics';
 import { orientation } from '@/services/orientation';
+import { useNeedsAccess } from '@/services/companions';
 import { useRides } from '@/services/rides';
 import { requestNotificationPermission } from '@/services/notifications';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
@@ -116,8 +117,9 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
       ]),
     );
   }, [shown, trip.timezone, today]);
-  const { find: findRide } = useRides(tripId, useMemo(() => legPoints([legs]), [legs]));
-  const rideSheet = useRideSheet();
+  const needsAccess = useNeedsAccess(tripId, me.id);
+  const { find: findRide } = useRides(tripId, useMemo(() => legPoints([legs]), [legs]), needsAccess);
+  const rideSheet = useRideSheet(needsAccess);
 
   const enableReminders = async () => {
     if (asking) return;

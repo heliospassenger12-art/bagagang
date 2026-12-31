@@ -194,3 +194,6 @@ paths:
   « Matchs ». Les sorties suivent le lieu et la saison (`excursionKindsFor` : neige en hiver dans le Grand Nord ou à moins de
   25 km d'une station, safari en Afrique (en tête) et en Asie du Sud seulement ; 31/12 : Lyon proposait des chiens de traîneau).
   Import : genre `excursion` dans `bookingImport.ts`, seulement ce qui est écrit.
+- **Accès en fauteuil** (31/12, `src/domain/access.ts`, `docs/acces/README.md`) : quand `useNeedsAccess`, les lieux accessibles passent d'abord, chaque carte dit
+  l'accès (`AccessLine`), et « Ça vous tente ? » ne propose pas ce qui se dit inaccessible (il reste dans les listes). Seul ce qui est ÉCRIT compte ; sinon
+  « à vérifier ». Jamais présumer qu'une activité est impossible pour quelqu'un. Sans personne cochée : rien ne change nulle part.

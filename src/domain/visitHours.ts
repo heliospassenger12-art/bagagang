@@ -94,6 +94,8 @@ const USUAL: Readonly<Record<PlaceKind, readonly StartRange[]>> = {
   pharmacy: SHOP,
   vet: SHOP,
   petShop: SHOP,
+  adaptedToilets: SHOP,
+  medicalShop: SHOP,
   guide: SHOP,
   travelAgency: SHOP,
   localShop: SHOP,

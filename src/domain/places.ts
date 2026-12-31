@@ -12,6 +12,7 @@
  * goûts du groupe (`rankPlaces`), équilibrer les envies de chacun (`balancedPicks`), proposer où manger
  * après une activité (`mealSuggestions`) et lire une réponse d'OpenStreetMap (`placesFromOverpass`).
  */
+import { accessOf, type Access } from './access';
 import { tidyAddress } from './addressText';
 import { saysClosed } from './closedPlaces';
 import { foodOf, type Cuisine, type Diet } from './foodTags';
@@ -94,6 +95,8 @@ export type PlaceKind =
   | 'pharmacy'
   | 'vet'
   | 'petShop'
+  | 'adaptedToilets'
+  | 'medicalShop'
   | 'guide'
   | 'travelAgency'
   // Station de ski (`trades.ts`) : boutiques et services du village, activités que les autres genres ne disent pas.
@@ -161,6 +164,9 @@ export interface Place extends GeoPoint {
   changingTable?: boolean;
   /** Chiens, d'après l'étiquette `dog` d'OpenStreetMap (acceptés, interdits, en laisse). Absent : on ne sait pas. */
   dogs?: DogRule;
+  /** Accès en fauteuil roulant, écrit dans OpenStreetMap ou Acceslibre (`access.ts`). Absent : on ne sait pas. */
+  wheelchair?: Access;
+  adaptedToilets?: boolean;
   /** Resto, café, bar : cuisines et régimes écrits dans OpenStreetMap (`foodTags.ts`). Absent : on ne sait pas. */
   cuisines?: Cuisine[];
   diets?: Diet[];
@@ -710,9 +716,11 @@ const THEMED_BRANDS_QUERY =
  * `pets` (vétérinaires, animaleries) est téléchargé avec le reste, mais l'écran ne le montre qu'à qui a dit
  * voyager avec un animal (`dailyGroupsFor`).
  */
-export const DAILY_GROUPS = ['groceries', 'bakery', 'pharmacy', 'pets'] as const;
+export const DAILY_GROUPS = ['groceries', 'bakery', 'pharmacy', 'toilets', 'medical', 'pets'] as const;
 export type DailyGroup = (typeof DAILY_GROUPS)[number];
-export const DAILY_KINDS = ['supermarket', 'grocery', 'bakery', 'pharmacy', 'vet', 'petShop'] as const satisfies readonly PlaceKind[];
+/** Toilettes adaptées et matériel médical : seulement pour qui a coché « Mobilité réduite » dans « Qui vient ? ». */
+export const ACCESS_GROUPS: readonly DailyGroup[] = ['toilets', 'medical'];
+export const DAILY_KINDS = ['supermarket', 'grocery', 'bakery', 'pharmacy', 'vet', 'petShop', 'adaptedToilets', 'medicalShop'] as const satisfies readonly PlaceKind[];
 export type DailyKind = (typeof DAILY_KINDS)[number];
 const DAILY_GROUP_OF: Readonly<Record<DailyKind, DailyGroup>> = {
   supermarket: 'groceries',
@@ -721,18 +729,22 @@ const DAILY_GROUP_OF: Readonly<Record<DailyKind, DailyGroup>> = {
   pharmacy: 'pharmacy',
   vet: 'pets',
   petShop: 'pets',
+  adaptedToilets: 'toilets',
+  medicalShop: 'medical',
 };
 /** Étiquettes d'OpenStreetMap de chaque famille (`shop=chemist` est une parapharmacie : pas une pharmacie). */
 export const DAILY_FILTERS: Readonly<Record<DailyGroup, readonly string[]>> = {
   groceries: ['["shop"~"^(supermarket|convenience)$"]'],
   bakery: ['["shop"="bakery"]'],
   pharmacy: ['["amenity"="pharmacy"]'],
+  toilets: ['["amenity"="toilets"]["wheelchair"~"^(yes|designated)$"]'],
+  medical: ['["shop"="medical_supply"]'],
   pets: ['["amenity"="veterinary"]', '["shop"="pet"]'],
 };
 
-/** Familles à MONTRER dans « Sur place » : les animaux seulement pour qui voyage avec un animal. */
-export function dailyGroupsFor(withPet: boolean): DailyGroup[] {
-  return DAILY_GROUPS.filter((group) => group !== 'pets' || withPet);
+/** Familles à MONTRER dans « Sur place » : les animaux pour qui voyage avec un animal, toilettes adaptées et matériel médical avec une personne à mobilité réduite. */
+export function dailyGroupsFor(withPet: boolean, needsAccess = false): DailyGroup[] {
+  return DAILY_GROUPS.filter((group) => (group !== 'pets' || withPet) && (!ACCESS_GROUPS.includes(group) || needsAccess));
 }
 /** On cherche jusqu'à 15 km du lieu où l'on dort. */
 export const DAILY_RADIUS_KM = 15;
@@ -753,6 +765,8 @@ function dailyKind(tags: Record<string, string>): DailyKind | null {
   if (tags.amenity === 'pharmacy') return 'pharmacy';
   if (tags.amenity === 'veterinary') return 'vet';
   if (tags.shop === 'pet') return 'petShop';
+  if (tags.amenity === 'toilets') return ['yes', 'designated'].includes(tags.wheelchair ?? '') && !['private', 'no', 'customers'].includes(tags.access ?? '') ? 'adaptedToilets' : null;
+  if (tags.shop === 'medical_supply') return 'medicalShop';
   return null;
 }
 
@@ -1150,6 +1164,8 @@ export const DEFAULT_DURATION_BY_KIND: Record<PlaceKind, number> = {
   pharmacy: 15,
   vet: 30,
   petShop: 20,
+  adaptedToilets: 10,
+  medicalShop: 20,
   guide: 30,
   travelAgency: 30,
   localShop: 20,
@@ -1350,6 +1366,7 @@ export function placesFromOverpass(json: unknown, mode: OsmMode = 'places'): Pla
       // Faits écrits sur la carte, rien de plus : absent = on ne sait pas.
       ...(tags.changing_table === 'yes' ? { changingTable: true } : {}),
       ...(dogs ? { dogs } : {}),
+      ...accessOf(tags),
       ...(EATING_KINDS.includes(kind.kind) ? foodOf(tags) : {}),
     });
   }

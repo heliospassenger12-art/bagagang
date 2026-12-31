@@ -6,7 +6,8 @@ import type { ID, User } from '@/domain/types';
 import { t } from '@/i18n';
 import { AvatarStack, Card, Icon, RemoteImage, Text, useTheme } from '@/ui';
 
-import { placeLine, reasonOf, themeLabel, type AwayFrom } from './discoverDisplay';
+import { AccessLine } from './AccessLine';
+import { accessLabel, placeLine, reasonOf, themeLabel, type AwayFrom } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { PlaceThumb } from './PlaceThumb';
 import { usePlacePhoto } from './usePlacePhoto';
@@ -25,6 +26,8 @@ export interface PlaceCardProps {
   from?: AwayFrom;
   /** « Fermé le lundi » (`closedLabel`), pour le jour dont on parle. */
   closed?: string | null;
+  /** Quelqu'un du gang est à mobilité réduite : l'accès en fauteuil se lit sur la carte. */
+  access?: boolean;
   onPress: () => void;
   testID?: string;
 }
@@ -34,7 +37,7 @@ export interface PlaceCardProps {
  * Avec une photo (Wikimedia Commons, crédit sur la fiche du lieu), elle s'affiche EN GRAND en tête
  * de carte : c'est elle qui donne envie. Sans photo, ou en version `compact`, une petite vignette.
  */
-export function PlaceCard({ ranked, usersById, meId, gangSize, eyebrow, compact = false, from, closed, onPress, testID }: PlaceCardProps) {
+export function PlaceCard({ ranked, usersById, meId, gangSize, eyebrow, compact = false, from, closed, access = false, onPress, testID }: PlaceCardProps) {
   const { colors, spacing, radius } = useTheme();
   const photo = usePlacePhoto(ranked.place);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
@@ -46,7 +49,7 @@ export function PlaceCard({ ranked, usersById, meId, gangSize, eyebrow, compact 
   const reason = reasonOf(ranked, { meId, usersById, gangSize });
 
   return (
-    <Card onPress={onPress} accessibilityLabel={[place.name, facts.join(', '), closed, reason].filter(Boolean).join('. ')} testID={testID}>
+    <Card onPress={onPress} accessibilityLabel={[place.name, facts.join(', '), access ? accessLabel(place) : null, closed, reason].filter(Boolean).join('. ')} testID={testID}>
       {bigPhoto ? (
         <View style={[styles.photo, { borderRadius: radius.md, backgroundColor: colors.surfaceAlt, marginBottom: spacing.md }]} testID="place-card-photo">
           <RemoteImage
@@ -83,6 +86,7 @@ export function PlaceCard({ ranked, usersById, meId, gangSize, eyebrow, compact 
           <Text variant="footnote" tone="secondary" numberOfLines={2}>
             {facts.join(' · ')}
           </Text>
+          {access ? <AccessLine place={place} /> : null}
           {closed ? (
             <Text variant="footnote" weight="semibold" tone="danger" testID="place-card-closed">
               {closed}

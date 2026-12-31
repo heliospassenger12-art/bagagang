@@ -1,12 +1,14 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { KID_MAX_AGE, KIDS, MAX_PET_NAME, maxOf, PETS, type Companion } from '@/domain/companions';
+import { useTripMembers } from '@/data/hooks';
+import { gangPeople, KID_MAX_AGE, KIDS, looseReduced, MAX_PET_NAME, maxOf, PETS, type Companion, type GangPerson } from '@/domain/companions';
+import { plannedGuestsOf } from '@/domain/plannedGuests';
 import type { ID, Trip } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { setCompanionCount, setOtherPetName, useCompanions, useParty } from '@/services/companions';
-import { a11yState, Card, Divider, Icon, IconButton, IconTile, PressableScale, Text, TextField, useTheme, useToast, type IconName } from '@/ui';
+import { setCompanionCount, setOtherPetName, setReducedMobility, useCompanions, useParty } from '@/services/companions';
+import { a11yState, Card, Chip, Divider, Icon, IconButton, IconTile, PressableScale, Text, TextField, useTheme, useToast, type IconName } from '@/ui';
 
 type Section = 'kids' | 'pets';
 const SECTIONS: Record<Section, { icon: IconName; parts: readonly Companion[] }> = {
@@ -19,7 +21,8 @@ const isKid = (companion: Companion): companion is (typeof KIDS)[number] => (KID
 /**
  * « Adultes », « Enfants », « Animaux » : trois lignes toujours visibles. Les adultes se comptent tout de suite ; le
  * « + » des enfants et des animaux déplie leurs catégories. Les nombres restent sur le téléphone de la personne : ils
- * comptent le gang, règlent les valises, les idées d'Explorer et « Sur place ».
+ * comptent le gang, règlent les valises, les idées d'Explorer et « Sur place ». Dessous, « Mobilité réduite (PMR) » : on coche
+ * qui est concerné, adulte, ado, enfant ou bébé (demande du propriétaire, 31/12).
  */
 export function CompanionCounters({ trip, meId, titled = false, testID = 'companions' }: { trip: Trip; meId: ID; titled?: boolean; testID?: string }) {
   const { spacing } = useTheme();
@@ -28,6 +31,9 @@ export function CompanionCounters({ trip, meId, titled = false, testID = 'compan
   const party = useParty(trip, meId);
   // Ancien « animal » sans dire lequel : la liste s'ouvre d'elle-même, on ne devine pas.
   const [open, setOpen] = useState<Record<Section, boolean>>({ kids: false, pets: counts.unknownPet === true });
+  const members = useTripMembers(trip.id);
+  const people = gangPeople([...members, ...plannedGuestsOf(trip)], counts, party);
+  const [who, setWho] = useState(false);
   // Ce qu'on tape ; enregistré au fur et à mesure, sans que le nettoyage (espaces) gêne la saisie.
   const [name, setName] = useState(counts.otherName ?? '');
 
@@ -77,6 +83,16 @@ export function CompanionCounters({ trip, meId, titled = false, testID = 'compan
       </>
     );
   };
+
+  /** « Vous », « Léa », « Adulte 3 », « Enfant » (seul de sa sorte) ou « Enfant 2 ». */
+  const callOf = ({ key, kind, rank, name: given }: GangPerson) => {
+    if (key === meId) return t('trip.companions.you');
+    if (given) return given;
+    const one = t(`trip.companions.one.${kind}`);
+    return kind === 'adult' || counts[kind] > 1 ? `${one} ${rank + 1}` : one;
+  };
+  const choices = [...people.map((one) => ({ key: one.key, label: callOf(one) })), ...looseReduced(counts, people).map((key) => ({ key, label: t('trip.companions.someone') }))];
+  const reduced = choices.filter(({ key }) => counts.reduced?.includes(key));
 
   const section = (key: Section) => {
     const { icon, parts } = SECTIONS[key];
@@ -174,6 +190,56 @@ export function CompanionCounters({ trip, meId, titled = false, testID = 'compan
         {section('kids')}
         <Divider inset={spacing.lg} />
         {section('pets')}
+        <Divider inset={spacing.lg} />
+        <PressableScale
+          onPress={() => setWho((state) => !state)}
+          scaleTo={0.99}
+          accessibilityRole="button"
+          accessibilityLabel={[t('trip.companions.reduced'), ...reduced.map(({ label }) => label)].join(', ')}
+          {...a11yState({ expanded: who })}
+          style={[styles.row, { gap: spacing.md, paddingHorizontal: spacing.lg }]}
+          testID={`${testID}-reduced`}>
+          <IconTile icon="accessibility-outline" />
+          <View style={styles.flex}>
+            <Text variant="callout" weight="semibold">
+              {t('trip.companions.reduced')}
+            </Text>
+            {reduced.length > 0 && !who ? (
+              <Text variant="footnote" tone="secondary" numberOfLines={2}>
+                {reduced.map(({ label }) => label).join(', ')}
+              </Text>
+            ) : null}
+          </View>
+          {reduced.length > 0 ? (
+            <Text variant="headline" tone="primary" testID={`${testID}-reduced-count`}>
+              {reduced.length}
+            </Text>
+          ) : null}
+          <Icon name={who ? 'chevron-up' : 'add'} size={24} tone="primary" />
+        </PressableScale>
+        {who ? (
+          <View style={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.lg, gap: spacing.sm }} testID={`${testID}-reduced-open`}>
+            <Text variant="footnote" tone="secondary">
+              {t('trip.companions.reducedWho')}
+            </Text>
+            <View style={[styles.chips, { gap: spacing.sm }]}>
+              {choices.map(({ key, label }) => {
+                const on = counts.reduced?.includes(key) === true;
+                return (
+                  <Chip
+                    key={key}
+                    label={label}
+                    icon={on ? 'checkmark-circle' : 'ellipse-outline'}
+                    selected={on}
+                    onPress={() => void run(() => setReducedMobility(trip.id, key, !on, meId))}
+                    accessibilityLabel={t('trip.companions.reducedA11y', { who: label })}
+                    testID={`${testID}-reduced-${key}`}
+                  />
+                );
+              })}
+            </View>
+          </View>
+        ) : null}
       </Card>
       <Text variant="footnote" tone="secondary">
         {t('trip.companions.hint')}
@@ -203,4 +269,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 56 },
   flex: { flex: 1 },
   count: { minWidth: 24 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap' },
 });

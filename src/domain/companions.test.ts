@@ -2,10 +2,13 @@ import {
   COMPANION_KINDS,
   companionFilters,
   companionsKey,
+  gangPeople,
   hasPet,
   isCompanionOnly,
+  looseReduced,
   matchesCompanion,
   MAX_COMPANIONS,
+  needsAccess,
   NO_COMPANIONS,
   normalizeCompanions,
   partyOf,
@@ -13,8 +16,54 @@ import {
   hasGuestsToInvite,
   MAX_ADULTS,
   withoutDog,
+  withReduced,
   withCompanionCount,
 } from './companions';
+
+describe('mobilité réduite : une coche par personne', () => {
+  const lea = { id: 'lea', name: 'Léa' };
+
+  it('tout le gang se coche : adulte, ado, enfant, bébé ; pas les animaux', () => {
+    const counts = { ...NO_COMPANIONS, adult: 3, baby: 1, child: 2, teen: 1, dog: 1 };
+    expect(gangPeople([lea], counts, partyOf(counts, 1)).map(({ key }) => key)).toEqual(['lea', 'adult-0', 'adult-1', 'baby-0', 'child-0', 'child-1', 'teen-0']);
+    // Un ado qui a rejoint est nommé : pas deux fois.
+    const joined = { ...NO_COMPANIONS, adult: 2, teen: 1 };
+    expect(gangPeople([lea, { id: 'b', name: 'B' }, { id: 'c', name: 'C' }], joined, partyOf(joined, 3))).toHaveLength(3);
+  });
+
+  it('se coche, se décoche, et part avec la personne', () => {
+    const two = withReduced(withReduced({ ...NO_COMPANIONS, child: 2 }, 'child-1', true), 'lea', true);
+    expect(two.reduced).toEqual(['child-1', 'lea']);
+    expect(withReduced(two, 'lea', true).reduced).toEqual(['child-1', 'lea']);
+    expect(needsAccess(two)).toBe(true);
+    expect(companionFilters(two)).toEqual(['access', 'child']);
+    // Un enfant de moins : sa coche s'en va, celle de Léa reste.
+    expect(withCompanionCount(two, 'child', 1).reduced).toEqual(['lea']);
+    const none = withReduced(withReduced(two, 'lea', false), 'child-1', false);
+    expect(none.reduced).toBeUndefined();
+    expect(needsAccess(none)).toBe(false);
+  });
+
+  it('un adulte sans nom qui a rejoint : la coche reste, sans deviner de qui il s’agit', () => {
+    const counts = withReduced({ ...NO_COMPANIONS, adult: 2 }, 'adult-0', true);
+    const people = gangPeople([lea, { id: 'malik', name: 'Malik' }], counts, partyOf(counts, 2));
+    expect(looseReduced(counts, people)).toEqual(['adult-0']);
+    expect(needsAccess(counts)).toBe(true);
+    // Moins d'adultes : elle part.
+    expect(withCompanionCount(counts, 'adult', 1).reduced).toBeUndefined();
+  });
+
+  it('ce qui est enregistré est remis en forme', () => {
+    expect(normalizeCompanions({ child: 1, reduced: ['child-0', 'child-0', 'child-7', 4, '', 'x'.repeat(80)] })).toEqual({ ...NO_COMPANIONS, child: 1, reduced: ['child-0'] });
+    expect(normalizeCompanions({ reduced: 'oui' })).toEqual(NO_COMPANIONS);
+  });
+
+  it('« Accessible en fauteuil » : seulement si c’est écrit', () => {
+    expect(matchesCompanion({ kind: 'museum', wheelchair: 'yes' }, 'access')).toBe(true);
+    for (const wheelchair of ['limited', 'no', undefined] as const) expect(matchesCompanion({ kind: 'museum', wheelchair }, 'access')).toBe(false);
+    expect(placeFacts({ wheelchair: 'limited', adaptedToilets: true })).toEqual(['accessLimited', 'adaptedToilets']);
+  });
+});
 
 describe('« Qui vient ? » : adultes, enfants, animaux', () => {
   it('combien on est : on prend le plus grand nombre, jamais la somme des deux', () => {

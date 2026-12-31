@@ -4,6 +4,7 @@ import { Animated, Image, PanResponder, StyleSheet, useWindowDimensions, View } 
 
 import { useSession } from '@/data/session';
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { rankedByAccess } from '@/domain/access';
 import { wishCountOf } from '@/domain/interests';
 import { photoCredit } from '@/domain/placePhotos';
 import type { GeoPoint } from '@/domain/itinerary';
@@ -17,7 +18,7 @@ import { ideaKey } from '@/domain/wishes';
 import { excursionsPath } from '@/features/planning/excursionDisplay';
 import { PrepNextButton, TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
-import { useGangSize } from '@/services/companions';
+import { useGangSize, useNeedsAccess } from '@/services/companions';
 import { addMaybe, addWish, joinIdea, removeIdea, removeMaybe, removeWish, skipPlace, unskipPlace } from '@/services/discover';
 import { useEventTastes } from '@/services/eventTastes';
 import { addPolarPhotos } from '@/services/aroundPlaces';
@@ -26,6 +27,7 @@ import { knownPlacePhoto, loadPlacePhoto } from '@/services/placePhotos';
 import { Button, Card, EmptyState, Icon, PressableScale, RemoteImage, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 import { brand } from '@/ui/brand';
 
+import { AccessLine } from './AccessLine';
 import { joinNames, placeLine, placePath, programPath, reasonOf, themeLabel, themesPath } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { EventTastesCard } from './EventTastesCard';
@@ -67,6 +69,8 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const mustLeft = mustsLeft(data.myRow?.wishes ?? [], tripDays);
   const gangSize = useGangSize(trip, me.id);
   const keep = useWishShare(ctx);
+  const needsAccess = useNeedsAccess(tripId, me.id);
+  const byAccess = (list: RankedPlace[]) => (needsAccess ? rankedByAccess(list) : list);
   const skipped = useSession((state) => state.skippedPlacesByKey?.[swipeKey(tripId, me.id)]);
 
   // Le paquet est tiré UNE fois à l'ouverture (et quand on demande à revoir les idées passées) :
@@ -99,9 +103,9 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const full = !wild && !datesOnly;
   /** Les lieux où tirer les cartes : ceux de mes thèmes, ou tous. */
   const poolOf = (all: boolean) =>
-    swipePool(candidates, { themes, kinds, profiles: data.profiles, center, wide: all, reachKm: data.reachKm, closeKm });
+    byAccess(swipePool(candidates, { themes, kinds, profiles: data.profiles, center, wide: all, reachKm: data.reachKm, closeKm }));
   /** Toutes les idées, mais jamais au-delà des 15 km annoncés : plus loin, c'est la personne qui le demande. */
-  const poolAround = () => swipePool(candidates, { themes: [], profiles: data.profiles, center, reachKm: data.reachKm, closeKm });
+  const poolAround = () => byAccess(swipePool(candidates, { themes: [], profiles: data.profiles, center, reachKm: data.reachKm, closeKm }));
   // Grand Nord : ce qu'on vient y faire (traîneau, rennes, aurores…) passe en premier, si ça va avec les thèmes.
   const themeKey = themes.join();
   const polar = useMemo(
@@ -464,6 +468,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
           <Text variant="subhead" numberOfLines={2} style={{ color: colors.onMedia }}>
             {facts.join(' · ')}
           </Text>
+          {needsAccess ? <AccessLine place={place} color={colors.onMedia} /> : null}
           <View style={[styles.row, styles.between, { marginTop: spacing.xs }]}>
             {idea ? <View /> : <EscaleStars place={place} onMedia />}
             <PressableScale

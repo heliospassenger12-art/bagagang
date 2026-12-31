@@ -3,7 +3,8 @@ import { useMemo } from 'react';
 import type { TripContext } from '@/data/hooks';
 import { FAR_PARKS } from '@/data/catalog';
 import { applyBudget } from '@/domain/budget';
-import { companionFilters, isCompanionFilter, isCompanionOnly, matchesCompanion, withoutDog } from '@/domain/companions';
+import { rankedByAccess } from '@/domain/access';
+import { companionFilters, isCompanionFilter, isCompanionOnly, matchesCompanion, needsAccess as someoneNeedsAccess, withoutDog } from '@/domain/companions';
 import { formatTime } from '@/domain/dates';
 import { startTimeKnown } from '@/domain/eventTime';
 import { familiesOf, isColdThere, isFamily, placesInFamily, snowyFor, type ExploreKey } from '@/domain/families';
@@ -54,6 +55,7 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
   const style = tripStyle(ctx.trip);
   const counts = useCompanions(ctx.tripId, ctx.me.id);
   const noDog = withoutDog(counts);
+  const needsAccess = someoneNeedsAccess(counts);
   const myPosition = useMyPosition(ctx.me.id);
   const gangPlace = useGangPlace(ctx, around);
 
@@ -109,7 +111,11 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
     [candidates, style, profiles, anchor, reachKm, budget.levels, allPrices],
   );
   // Autour de moi et en station de ski, le plus près d'abord. Aires de jeux et parcs à chiens : seulement sous « Avec un enfant » ou « Avec un animal » (ils noieraient les autres idées).
-  const found = useMemo(() => (nearMe || resort ? [...everything.list].sort((a, b) => (a.distanceMeters ?? 0) - (b.distanceMeters ?? 0)) : everything.list), [everything.list, nearMe, resort]);
+  // Quelqu'un à mobilité réduite (coché dans « Qui vient ? ») : les lieux accessibles devant, ceux qui se disent inaccessibles en dernier.
+  const found = useMemo(() => {
+    const list = nearMe || resort ? [...everything.list].sort((a, b) => (a.distanceMeters ?? 0) - (b.distanceMeters ?? 0)) : everything.list;
+    return needsAccess ? rankedByAccess(list) : list;
+  }, [everything.list, nearMe, resort, needsAccess]);
   const ranked = useMemo(() => found.filter(({ place }) => !isCompanionOnly(place.kind)), [found]);
 
   const groupThemes = useMemo(
@@ -145,7 +151,7 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
     /** Les rayons proposés : ceux d'un lieu et, depuis la ville, toute la ville et ses environs. */
     radiusChoices: anchor?.key !== 'city' ? RADIUS_CHOICES_KM : resort ? [...RADIUS_CHOICES_KM, SIGHT_KM] : [...RADIUS_CHOICES_KM, cityKm],
     usualKm, searchKm,
-    data, style, anchors, anchor, reachKm, candidates, ranked, tiles, families, placesOf, stayCatalog, peopleWithThemes, noDog,
+    data, style, anchors, anchor, reachKm, candidates, ranked, tiles, families, placesOf, stayCatalog, peopleWithThemes, noDog, needsAccess,
     hidden: everything.hidden,
     budgetLevels: budget.levels.max,
     farParks: useMemo(() => (resort ? [] : farParksNear(FAR_PARKS, anchor, candidates)), [anchor, candidates, resort]),

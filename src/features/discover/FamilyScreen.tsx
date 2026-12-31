@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { PLACE_PARTNERSHIPS } from '@/data/partners';
+import { isCompanionFilter } from '@/domain/companions';
 import { todayISO, tripStatus } from '@/domain/dates';
 import { isExploreKey, kindsIn, type ExploreKey } from '@/domain/families';
 import { servesAll } from '@/domain/foodTags';
@@ -40,13 +41,13 @@ import { useExplorer } from './useExplorer';
 const PAGE = 15;
 /** En station de ski on reste tout près ; « Voir plus loin » ouvre la vallée. */
 const FARTHER_KM = RESORT_RINGS_KM[RESORT_RINGS_KM.length - 1];
-const HINTS = { baby: 'discover.screen.withBabyHint', child: 'discover.screen.withChildHint', pet: 'discover.screen.withPetHint' } as const;
+const HINTS = { access: 'discover.screen.accessHint', baby: 'discover.screen.withBabyHint', child: 'discover.screen.withChildHint', pet: 'discover.screen.withPetHint' } as const;
 const labelOf = (place: Place) => kindLabel(place.kind, place.topKind, place.name);
 
 /** L'autocollant du bandeau de chaque famille. */
 const STICKERS: Readonly<Record<ExploreKey, PictureStickerId>> = {
   see: 'worldGlobe', eat: 'pizza', nature: 'campfire', fun: 'hotAir', out: 'cones', relax: 'parasol', shop: 'trunk', events: 'clapper',
-  snow: 'chalet', gang: 'crew', all: 'beacon', baby: 'parasol', child: 'cones', pet: 'campfire',
+  snow: 'chalet', gang: 'crew', all: 'beacon', access: 'crew', baby: 'parasol', child: 'cones', pet: 'campfire',
 };
 
 /** Une grande image d'Explorer, ouverte : ses lieux, du plus au moins fait pour le gang. `?f=see&around=<lieu>`. */
@@ -70,7 +71,7 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
   const [radius, setRadius] = useState<number | null>(null);
   const [dieting, setDieting] = useState(false);
   const explorer = useExplorer(ctx, { around, allPrices, radius });
-  const { anchor, anchors, from, reachKm, usualKm, searchKm, placesOf, peopleWithThemes, gangSize, stayCatalog, candidates, noDog } = explorer;
+  const { anchor, anchors, from, reachKm, usualKm, searchKm, placesOf, peopleWithThemes, gangSize, stayCatalog, candidates, noDog, needsAccess } = explorer;
   const { resort, stay, placeName, at, profiles, wide } = explorer.data;
   const nearMe = anchor?.key === 'me';
   const position = useAroundMe(me.id);
@@ -100,13 +101,13 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
   const legend = starsLegend(list.slice(0, limit).map((entry) => entry.place));
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const card = (entry: RankedPlace, eyebrow?: string, testID?: string) => (
-    <PlaceCard key={testID ?? entry.place.id} ranked={entry} usersById={usersById} meId={me.id} gangSize={gangSize} eyebrow={eyebrow} from={from} closed={closedLabel(entry.place, day)} onPress={() => open(entry.place.id)} testID={testID ?? `discover-place-${entry.place.id}`} />
+    <PlaceCard key={testID ?? entry.place.id} ranked={entry} usersById={usersById} meId={me.id} gangSize={gangSize} eyebrow={eyebrow} from={from} closed={closedLabel(entry.place, day)} access={needsAccess} onPress={() => open(entry.place.id)} testID={testID ?? `discover-place-${entry.place.id}`} />
   );
 
   const places = (
     <>
       {family === 'snow' && resort ? <SkiResortCard resort={resort} stayStart={stay?.start ?? null} /> : null}
-      {family === 'baby' || family === 'child' || family === 'pet' ? (
+      {isCompanionFilter(family) ? (
         <Text variant="footnote" tone="secondary" testID="discover-filter-hint">
           {t(family === 'pet' && noDog ? 'discover.screen.withoutDogHint' : HINTS[family])}
         </Text>

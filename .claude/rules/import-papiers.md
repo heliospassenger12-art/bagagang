@@ -77,3 +77,5 @@ paths:
   `relinkMyTickets` répare une fois par ouverture les liens des anciens imports (mes lignes seulement). Nom d'un logement lu dans le document : `lodgingName`.
 - **Fichiers importés piégés** : lecteur PDF borné (`MAX_TOTAL_DECODED`, `MAX_SCANNED`, `MAX_FORMS`), carte Wallet
   limitée à 2 Mo décompressés par texte (`readEntry`), mail collé tronqué (`MAX_IMPORT_TEXT`). Garder ces bornes.
+- **Assistance** (31/12, `src/domain/assistance.ts`, `AssistanceCard`) : pour un billet de transport, si `useNeedsAccess` : quand la demander, d'après la page de l'Union européenne.
+  « C'est demandé » reste sur ce téléphone (`session.assistanceAskedByKey`). Ce n'est PAS une notification : ne jamais le promettre.

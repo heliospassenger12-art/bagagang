@@ -1,6 +1,6 @@
-"""Découpe les cinq planches des personnages de « Qui vient ? » en images détourées.
+"""Découpe les sept planches des personnages de « Qui vient ? » en images détourées.
 
-    python3 -I docs/gang/decouper.py <debout.png> <petits.png> <saut.png> <appui.png> <betes.png>      (demande numpy, scipy et Pillow)
+    python3 -I docs/gang/decouper.py <debout.png> <petits.png> <saut.png> <appui.png> <betes.png> <assis.png> <bebes.png>      (demande numpy, scipy et Pillow)
 
 Écrit `assets/images/gang/<nom>.webp` et `src/ui/gangPictures.ts`. Consignes des planches : `docs/gang/README.md`.
 """
@@ -23,6 +23,9 @@ TALL = {'babySun': 0.44, 'babyLagoon': 0.44, 'dog': 0.5, 'cat': 0.42, 'rabbit': 
 MOVES = [['dog', 'cat', 'rabbit', 'rodent'], ['bird', 'birdAgain', 'turtle', 'parachute']]
 # En pleine course, un animal est plus long que haut ; `birdAgain`, le même oiseau redessiné, ne sert pas.
 MOVE_TALL = {'dog': 0.44, 'cat': 0.42, 'rabbit': 0.38, 'rodent': 0.33, 'bird': 0.36, 'turtle': 0.27}
+# En fauteuil (planche « assis ») on est moins haut que debout ; la poussette adaptée d'un bébé arrive à la taille d'un adulte.
+SEATED = 0.82
+STROLLER = 0.66
 ADULT = 440  # pixels
 
 
@@ -63,11 +66,11 @@ def axis(art):
     return float((band * np.arange(art.width)).sum() / band.sum() - art.width / 2)
 
 
-def grey(sheet):
+def grey(sheet, least=22):
     """Sur fond uni : tout ce qui n'est pas le fond touchant les bords."""
     ink = np.asarray(sheet, float)
     far = np.abs(ink - np.median(ink[:30].reshape(-1, 3), 0)).max(2)
-    zones, _ = ndimage.label(far < 22)
+    zones, _ = ndimage.label(far < least)
     edge = np.unique(np.concatenate([zones[0], zones[-1], zones[:, 0], zones[:, -1]]))
     return ~np.isin(zones, edge[edge > 0])
 
@@ -89,7 +92,14 @@ def save(name, art, height):
     return round(width / height, 3)
 
 
-def main(people, small, jumps, lands, moves):
+def plain(path):
+    """Une planche sur fond presque blanc : ramenée à la taille des autres, son grain effacé pour trouver le contour."""
+    sheet = Image.open(path).convert('RGB')
+    sheet = sheet.resize((2720, round(2720 * sheet.height / sheet.width)), Image.LANCZOS)
+    return sheet, grey(sheet.filter(ImageFilter.MedianFilter(5)), 9)
+
+
+def main(people, small, jumps, lands, moves, seated, strollers):
     os.makedirs(OUT, exist_ok=True)
     sheet = Image.open(people).convert('RGBA')
     arts = dict(cut(sheet, np.asarray(sheet.getchannel('A')) > 128, PEOPLE, 9))
@@ -110,11 +120,16 @@ def main(people, small, jumps, lands, moves):
         elif name in MOVE_TALL:
             art = ImageOps.mirror(art) if name == 'turtle' else art
             rows[name]['jump'] = (art, MOVE_TALL[name], 0)
+    # En fauteuil : les mêmes personnes, le même ordre.
+    for name, art in cut(*plain(seated), PEOPLE, 7):
+        rows[name]['sit'] = (art, rows[name]['tall'] * SEATED, 0)
+    for name, art in cut(*plain(strollers), [['babySun', 'babyLagoon']], 7):
+        rows[name]['sit'] = (art, STROLLER, 0)
     size = lambda tall: round(ADULT * max(tall, 0.44))
     lines = []
     for name, row in rows.items():
         line = f"source: require('@/assets/images/gang/{name}.webp'), ratio: {save(name, row['art'], size(row['tall']))}, tall: {round(row['tall'], 3)}"
-        for pose in ('jump', 'land'):
+        for pose in ('jump', 'land', 'sit'):
             if pose in row:
                 art, tall, shift = row[pose]
                 file = name + pose.capitalize()
@@ -123,7 +138,7 @@ def main(people, small, jumps, lands, moves):
     with open(CODE, 'w') as f:
         f.write("import type { ImageSourcePropType } from 'react-native';\n\n/** GÉNÉRÉ par `docs/gang/decouper.py` : ne pas modifier à la main. */\n\n")
         f.write('export interface GangPose {\n  source: ImageSourcePropType;\n  /** Largeur divisée par hauteur. */\n  ratio: number;\n  /** Hauteur, celle du plus grand adulte valant 1. */\n  tall: number;\n  /** Écart du corps, de côté, avec la pose debout (même unité). */\n  shift?: number;\n}\n\n')
-        f.write('export interface GangPicture extends GangPose {\n  /** En l’air (ou en pleine course, pour un animal). */\n  jump?: GangPose;\n  /** Genoux pliés, bras écartés : il vient de toucher le sol. */\n  land?: GangPose;\n}\n\n')
+        f.write('export interface GangPicture extends GangPose {\n  /** En l’air (ou en pleine course, pour un animal). */\n  jump?: GangPose;\n  /** Genoux pliés, bras écartés : il vient de toucher le sol. */\n  land?: GangPose;\n  /** À mobilité réduite : en fauteuil roulant ; un bébé, dans sa poussette adaptée. */\n  sit?: GangPose;\n}\n\n')
         f.write('/** Des voyageurs illustrés, dans le style des pochettes : « Qui vient ? » et l’ouverture dessinée. */\nexport const GANG_PICTURES = {\n')
         f.writelines(lines)
         f.write('} as const satisfies Record<string, GangPicture>;\n\nexport type GangPictureId = keyof typeof GANG_PICTURES;\n\n')
@@ -131,4 +146,4 @@ def main(people, small, jumps, lands, moves):
     print('\n'.join(l.strip()[:170] for l in lines), extra)
 
 
-main(*sys.argv[1:6])
+main(*sys.argv[1:8])

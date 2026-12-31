@@ -56,6 +56,8 @@ export interface GangFigureProps {
   flip: boolean;
   /** L'avatar que cette personne s'est fait, et ses entrées à lui. */
   avatar: { recipe: string; as: 'avatar' | 'wheelchair' } | null;
+  /** Son voyageur illustré est en fauteuil : il roule jusqu'à sa place, sans se pencher. */
+  seated: boolean;
   /** Un animal : il regarde là où il va. */
   runs: boolean;
   drawing: ReactNode;
@@ -68,11 +70,11 @@ export interface GangFigureProps {
 }
 
 /** Quelqu'un du gang, à sa place, et sa façon d'arriver : un mouvement calculé par un moteur physique, rejoué ici. */
-export function GangFigure({ width, height, slot, cell, tall, stage, arrival, bump, onLand, art, avatar, flip, runs, drawing, unit, children, accessible, label, testID }: GangFigureProps) {
+export function GangFigure({ width, height, slot, cell, tall, stage, arrival, bump, onLand, art, avatar, seated, flip, runs, drawing, unit, children, accessible, label, testID }: GangFigureProps) {
   // La façon d'arriver se décide une fois, à la première image : une place qui change ensuite ne relance rien.
   const [entry] = useState(() => {
     if (!arrival || arrival === 'fade') return { track: null, way: STILL, fade: arrival === 'fade' };
-    return { track: ARRIVAL_TRACKS[arrival] as ArrivalTrack, way: entranceOf(arrival, { width, height, middle: slot.x + cell / 2, stage, below: slot.y }, avatar?.as), fade: false };
+    return { track: ARRIVAL_TRACKS[arrival] as ArrivalTrack, way: entranceOf(arrival, { width, height, middle: slot.x + cell / 2, stage, below: slot.y }, seated ? 'wheelchair' : avatar?.as), fade: false };
   });
   const { track, way, fade } = entry;
   // Les images de l'entrée d'abord, le mouvement ensuite ; une fois en place, il ne reste que la pose debout.
@@ -283,7 +285,7 @@ interface PosesProps {
 function Poses({ art, poses, clock, tall, width, height, moving, onLoad }: PosesProps) {
   const { stand, jump, land } = POSE;
   const both = poses !== null && moving;
-  const seen = both ? { clock, poses: art.land ? poses : poses.map((pose) => (pose === land ? stand : pose)) } : null;
+  const seen = both ? { clock, poses: poses.map((pose) => ((pose === land && !art.land) || (pose === jump && !art.jump) ? stand : pose)) } : null;
   return (
     <>
       <Pose art={{ ...art, shift: 0 }} pose={stand} {...{ seen, tall, width, height, onLoad }} />

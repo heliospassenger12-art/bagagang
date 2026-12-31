@@ -5,7 +5,7 @@ import { useReducedMotion, useSharedValue, withSequence, withTiming } from 'reac
 
 import type { TripContext } from '@/data/hooks';
 import { readAvatar } from '@/domain/avatar';
-import { isPet, KIDS, PETS, type Companion } from '@/domain/companions';
+import { gangPeople, isPet, PETS, type Companion } from '@/domain/companions';
 import { plannedGuestsOf } from '@/domain/plannedGuests';
 import { t } from '@/i18n';
 import { useCompanions, useParty } from '@/services/companions';
@@ -35,6 +35,8 @@ interface Figure {
   /** Le combientième de sa sorte, pour que deux voisins ne se ressemblent pas. */
   rank: number;
   name: string;
+  /** À mobilité réduite : son dessin est en fauteuil, ou dans une poussette adaptée. */
+  seated?: boolean;
   /** L'avatar que cette personne s'est fait. */
   avatar?: string | null;
 }
@@ -52,14 +54,12 @@ export function TravelersStage({ ctx }: { ctx: TripContext }) {
   const counts = useCompanions(tripId, me.id);
   const party = useParty(trip, me.id);
 
-  const people = [...members.map(({ id, name, avatar }) => ({ key: id, name, avatar })), ...plannedGuestsOf(trip).map(({ id, name }) => ({ key: id, name, avatar: null }))];
-  const named = people.map((one, rank): Figure => ({ ...one, kind: 'adult', rank }));
-  const more = (kind: Companion, count: number, from = 0): Figure[] =>
-    Array.from({ length: count }, (_, index) => ({ key: `${kind}-${index}`, kind, rank: from + index, name: (kind === 'other' && counts.otherName) || t(`trip.companions.one.${kind}`) }));
-  const adults = more('adult', Math.max(0, party.adults - named.length), named.length);
-  // Un ado qui a déjà rejoint est nommé : il n'est pas dessiné deux fois.
-  const kids = KIDS.flatMap((kid) => more(kid, counts[kid])).slice(0, party.total - named.length - adults.length);
-  const everyone = [...named, ...adults, ...kids, ...PETS.flatMap((pet) => more(pet, counts[pet]))];
+  const people = gangPeople([...members, ...plannedGuestsOf(trip)], counts, party).map(
+    (one): Figure => ({ ...one, name: one.name || t(`trip.companions.one.${one.kind}`), avatar: members.find(({ id }) => id === one.key)?.avatar, seated: counts.reduced?.includes(one.key) }),
+  );
+  const more = (kind: Companion, count: number): Figure[] =>
+    Array.from({ length: count }, (_, index) => ({ key: `${kind}-${index}`, kind, rank: index, name: (kind === 'other' && counts.otherName) || t(`trip.companions.one.${kind}`) }));
+  const everyone = [...people, ...PETS.flatMap((pet) => more(pet, counts[pet]))];
   const shown = everyone.length > MAX_FIGURES ? everyone.slice(0, MAX_FIGURES - 1) : everyone;
   const hidden = everyone.length - shown.length;
 
@@ -85,8 +85,8 @@ export function TravelersStage({ ctx }: { ctx: TripContext }) {
     <View style={[styles.stage, shadow.sm, { width, height }]} testID="trip-start-people">
       {shown.map((one, index) => (
         <Someone
-          // Un avatar changé fait son entrée à son tour.
-          key={`${one.key} ${one.avatar ?? ''}`}
+          // Un avatar changé fait son entrée à son tour ; quelqu'un que l'on vient de cocher revient en fauteuil.
+          key={`${one.key} ${one.avatar ?? ''} ${one.seated && !one.avatar ? 'assis' : ''}`}
           figure={one}
           mine={one.key === me.id}
           slot={slots[index] ?? { x: 0, y: 0 }}
@@ -120,10 +120,10 @@ interface SomeoneProps extends Pick<Parameters<typeof GangFigure>[0], 'slot' | '
   turn: number | null;
 }
 
-function Someone({ figure: { key, kind, rank, name, avatar }, mine, arrive, mark, turn, cell, tall, ...stage }: SomeoneProps) {
+function Someone({ figure: { key, kind, rank, name, avatar, seated }, mine, arrive, mark, turn, cell, tall, ...stage }: SomeoneProps) {
   const drawing = figureOf(avatar);
   const as = !drawing ? null : readAvatar(avatar)?.stance === 'wheelchair' ? ('wheelchair' as const) : ('avatar' as const);
-  const [arrival] = useState(() => (as && entered.has(mark) ? null : (arrive?.(as ?? kind) ?? null)));
+  const [arrival] = useState(() => (as && entered.has(mark) ? null : (arrive?.(as ?? (seated && kind !== 'baby' ? 'seated' : kind)) ?? null)));
   const [here, setHere] = useState(as === null || arrival === null);
   useEffect(() => {
     if (here || turn === null) return undefined;
@@ -134,7 +134,8 @@ function Someone({ figure: { key, kind, rank, name, avatar }, mine, arrive, mark
     return () => clearTimeout(timer);
   }, [here, mark, turn]);
   const id = drawing ? null : pictureOf(kind, rank, name);
-  const art: GangPicture | null = id ? GANG_PICTURES[id] : null;
+  const own: GangPicture | null = id ? GANG_PICTURES[id] : null;
+  const art = seated && own?.sit ? own.sit : own;
   const share = drawing ? 1 : (art?.tall ?? PAW_TALL);
   const height = Math.max(LEAST_HEIGHT, tall * share);
   const width = height * (drawing ? drawing.view[2] / drawing.view[3] : (art?.ratio ?? 1));
@@ -146,11 +147,12 @@ function Someone({ figure: { key, kind, rank, name, avatar }, mine, arrive, mark
     </Text>
   );
   if (!here) return null;
+  const called = seated ? t('trip.companions.seated', { name }) : name;
   return (
-    <GangFigure {...stage} width={width} height={height} cell={cell} tall={tall} arrival={arrival} art={art} avatar={as && avatar ? { recipe: avatar, as } : null} flip={kind === 'adult' && rank % 14 > 6} runs={isPet(kind)} drawing={drawn} unit={height / share} accessible={!mine} label={name} testID={`stage-${key}`}>
+    <GangFigure {...stage} width={width} height={height} cell={cell} tall={tall} arrival={arrival} art={art} avatar={as && avatar ? { recipe: avatar, as } : null} seated={seated === true && !drawing} flip={kind === 'adult' && rank % 14 > 6} runs={isPet(kind)} drawing={drawn} unit={height / share} accessible={!mine} label={called} testID={`stage-${key}`}>
       {mine ? (
         // Mon personnage se touche : c'est là qu'on le crée ou qu'on le change.
-        <PressableScale onPress={() => router.push('/avatar')} accessibilityRole="button" accessibilityLabel={`${name}. ${t(avatar ? 'avatar.changeMine' : 'avatar.createMine')}`} style={styles.touch} testID="stage-me">
+        <PressableScale onPress={() => router.push('/avatar')} accessibilityRole="button" accessibilityLabel={`${called}. ${t(avatar ? 'avatar.changeMine' : 'avatar.createMine')}`} style={styles.touch} testID="stage-me">
           <View style={[styles.brush, { top: tall - 26, left: cell / 2 + tall * 0.12 }]}>
             <Icon name="color-palette" size={14} color={brand.colors.nuit} />
           </View>

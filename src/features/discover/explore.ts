@@ -23,6 +23,7 @@ export const FAMILY_LOOKS: Readonly<Record<ExploreKey, { icon: IconName; tone: T
   snow: { icon: 'snow', tone: 'primary', art: ['skiSchool', 0] },
   gang: { icon: 'people', tone: 'accent', art: ['experience', 0] },
   all: { icon: 'apps', tone: 'primary', art: ['viewpoint', 0] },
+  access: { icon: 'accessibility', tone: 'primary', art: ['accessibleTrip', 0] },
   baby: { icon: 'footsteps', tone: 'primary', art: ['indoorPlay', 0] },
   child: { icon: 'rocket', tone: 'success', art: ['playground', 0] },
   pet: { icon: 'paw', tone: 'accent', art: ['dogPark', 0] },

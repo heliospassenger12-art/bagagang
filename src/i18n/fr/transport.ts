@@ -121,6 +121,25 @@ export const transport = {
     a11yLeg: 'Comment se rendre à l’étape suivante, à {distance}',
   },
 
+  /** « En fauteuil » : services lus sur leur page officielle (`src/data/transport/adapted.ts`). */
+  adapted: {
+    title: 'En fauteuil',
+    services: {
+      mobistras: 'Transport à la demande, de 5 h à minuit. Ouvert aux visiteurs avec une carte d’invalidité ou CMI : envoyez-en la copie avec vos dates avant le séjour.',
+      optibus: 'Transport à la demande, sur dossier d’inscription. À prévoir longtemps avant : appelez pour un court séjour.',
+      sibra: 'Transport à la demande, après une inscription et un entretien. Les bus de la ville ont un plancher bas, une rampe et une place pour un fauteuil.',
+    },
+    call: 'Téléphone : {phone}',
+    site: 'Voir le service',
+    search: 'Chercher un transport adapté',
+    query: 'transport adapté fauteuil roulant {city} site officiel',
+    parking: 'Se garer avec la carte',
+    parking1: 'La carte mobilité inclusion « stationnement » permet de se garer gratuitement sur les places ouvertes au public, en France et dans l’Union européenne.',
+    parking2: 'Une ville peut limiter la durée (jamais moins de 12 h en France). Les parkings à barrière peuvent rester payants.',
+    parking3: 'Hors de l’Union européenne, renseignez-vous avant de partir.',
+    parkingSite: 'Voir la page officielle',
+  },
+
   own: {
     title: 'Votre propre véhicule',
     body: 'Aucun autre transport n’est proposé.',

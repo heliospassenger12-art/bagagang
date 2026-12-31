@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { appleMapsRouteUrl, googleMapsRouteUrl, haversineMeters, type GeoPoint } from '@/domain/itinerary';
 import { lookOf, readable, type LineLook } from '@/domain/liveTransit';
-import type { RideLeg, RideOption } from '@/domain/rides';
+import { legAccess, type RideLeg, type RideOption } from '@/domain/rides';
 import { MapAppButtons } from '@/features/itinerary/MapAppButtons';
 import { LineBadge } from '@/features/live/LineBadge';
 import { t, tn } from '@/i18n';
@@ -86,7 +86,7 @@ function Legs({ legs }: { legs: readonly RideLeg[] }) {
 }
 
 /** Le détail : où monter, dans quelle direction, où descendre. Aucun horaire : on ne les connaît pas. */
-function RideSheet({ step, onClose }: { step: RideStep | null; onClose: () => void }) {
+function RideSheet({ step, needsAccess, onClose }: { step: RideStep | null; needsAccess: boolean; onClose: () => void }) {
   const { spacing } = useTheme();
   // Garde le dernier trajet le temps que la feuille se ferme.
   const [last, setLast] = useState(step);
@@ -107,7 +107,7 @@ function RideSheet({ step, onClose }: { step: RideStep | null; onClose: () => vo
             {km < 1 ? t('rides.meters', { count: Math.max(10, Math.round(km * 100) * 10) }) : t('rides.km', { count: km.toFixed(1).replace('.', ',') })}
           </Text>
         </View>
-        {answer.options.map((option) => <Way key={optionText(option)} option={option} to={to.name} />)}
+        {answer.options.map((option) => <Way key={optionText(option)} option={option} to={to.name} needsAccess={needsAccess} />)}
         {answer.known ? null : <Text variant="footnote" tone="secondary" testID="ride-unknown">{t('rides.unknown')}</Text>}
         <MapAppButtons appleUrl={appleMapsRouteUrl(path, mode)} googleUrl={googleMapsRouteUrl(path, mode)} onOpened={onClose} testID="ride-open" />
         <Text variant="caption" tone="secondary">{t(transit ? 'rides.noteTransit' : 'rides.note')}</Text>
@@ -116,7 +116,7 @@ function RideSheet({ step, onClose }: { step: RideStep | null; onClose: () => vo
   );
 }
 
-function Way({ option, to }: { option: RideOption; to: string }) {
+function Way({ option, to, needsAccess }: { option: RideOption; to: string; needsAccess: boolean }) {
   const { colors, radius, spacing } = useTheme();
   const box = [{ gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.surfaceAlt }];
   if (option.kind !== 'transit') {
@@ -140,6 +140,7 @@ function Way({ option, to }: { option: RideOption; to: string }) {
             </View>
           </View>
           <Step icon="flag-outline">{tn('rides.getOff', leg.count, { stop: leg.to.name })}</Step>
+          {needsAccess ? <Step icon="accessibility">{t(`rides.stops.${legAccess(leg)}`)}</Step> : null}
         </View>
       ))}
       <Step icon="walk">{t('rides.toPlace', { count: option.after, place: to })}</Step>
@@ -147,7 +148,7 @@ function Way({ option, to }: { option: RideOption; to: string }) {
   );
 }
 
-function Step({ icon, children }: { icon: 'walk' | 'flag-outline'; children: string }) {
+function Step({ icon, children }: { icon: 'walk' | 'flag-outline' | 'accessibility'; children: string }) {
   const { spacing } = useTheme();
   return (
     <View style={[styles.row, { gap: spacing.sm }]}>
@@ -157,15 +158,15 @@ function Step({ icon, children }: { icon: 'walk' | 'flag-outline'; children: str
   );
 }
 
-/** Ouvre une feuille à la fois, avec sa petite vibration. */
-export function useRideSheet() {
+/** Ouvre une feuille à la fois, avec sa petite vibration. `needsAccess` : elle dit aussi l'accès en fauteuil des arrêts. */
+export function useRideSheet(needsAccess = false) {
   const [step, setStep] = useState<RideStep | null>(null);
   return {
     open: (next: RideStep) => {
       haptics.selection();
       setStep(next);
     },
-    sheet: <RideSheet step={step} onClose={() => setStep(null)} />,
+    sheet: <RideSheet step={step} needsAccess={needsAccess} onClose={() => setStep(null)} />,
   };
 }
 

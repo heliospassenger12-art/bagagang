@@ -63,6 +63,20 @@ describe('la recherche d’Explorer', () => {
     expect(found('pain')).toEqual(['Le Fournil', 'Boulangerie Rouge']);
   });
 
+  it('« fauteuil » : ce qui se dit accessible, avec sa phrase ; « toilettes » et « louer un fauteuil roulant » : les adresses utiles', () => {
+    const list = ranked([
+      place('Chez Ada', 'restaurant', { wheelchair: 'yes' }), place('La Cave', 'restaurant', { wheelchair: 'no' }), place('Le Quai', 'restaurant'),
+      place('WC du port', 'adaptedToilets', { wheelchair: 'yes' }), place('Santé Plus', 'medicalShop'),
+    ]);
+    const wheelchair = ask('fauteuil roulant', list);
+    expect(wheelchair.note).toBe('access');
+    expect(names(wheelchair.found)).toContain('Chez Ada');
+    expect(names(wheelchair.found)).not.toContain('La Cave');
+    expect(names(wheelchair.found)).not.toContain('Le Quai');
+    expect(names(ask('toilettes adaptées', list).found)).toEqual(['WC du port']);
+    expect(names(ask('louer un fauteuil roulant', list).found)).toEqual(['Santé Plus']);
+  });
+
   it('« fondue », « raclette » : l’étiquette ou le nom, puis « dans le même esprit » la cuisine du coin', () => {
     const fondue = ask('fondue');
     expect(names(fondue.found)).toEqual(['La Piste Verte', 'Aux Mille Fondues']);

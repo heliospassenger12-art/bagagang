@@ -45,6 +45,8 @@ export function searchLine({ ignored, note }: SearchAnswer, noDog: boolean): str
       return t('discover.diets.note');
     case 'allergy':
       return `${t('discover.diets.allergy')} ${t('discover.diets.note')}`;
+    case 'access':
+      return t('discover.screen.accessHint');
     case 'baby':
       return t('discover.screen.withBabyHint');
     case 'child':

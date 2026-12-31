@@ -19,6 +19,7 @@ export const familyColors: Readonly<Record<ExploreKey, { fill: string; ink: stri
   snow: { fill: '#6CC3F0', ink: DARK },
   gang: { fill: '#D9481F', ink: LIGHT },
   all: { fill: '#0A7E8C', ink: LIGHT },
+  access: { fill: '#3D4FB0', ink: LIGHT },
   baby: { fill: '#FFD27A', ink: DARK },
   child: { fill: '#9ADB57', ink: DARK },
   pet: { fill: '#A8642F', ink: LIGHT },

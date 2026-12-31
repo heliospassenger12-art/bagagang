@@ -12,6 +12,7 @@
  * « Idées avec un bébé », pas « adapté aux bébés »). Les seuls FAITS affichés sont ceux qu'OpenStreetMap
  * écrit : table à langer (`changing_table=yes`) et chiens (`dog=yes|no|leashed`).
  */
+import { isAccess, type Access } from './access';
 import type { DogRule, Place, PlaceKind } from './places';
 import type { ID } from './types';
 
@@ -32,6 +33,7 @@ export type Companion = (typeof COMPANIONS)[number];
 export const MAX_COMPANIONS = 9;
 export const MAX_ADULTS = 50;
 export const MAX_PET_NAME = 24;
+const MAX_REDUCED = MAX_ADULTS + 3 * MAX_COMPANIONS;
 
 export function maxOf(companion: Companion): number {
   return companion === 'adult' ? MAX_ADULTS : MAX_COMPANIONS;
@@ -39,10 +41,12 @@ export function maxOf(companion: Companion): number {
 
 /**
  * Combien de chacun ; 0 = pas concerné. `adult` compte la personne elle-même ; 0 = pas encore dit (voir `partyOf`).
+ * `reduced` : les personnes à mobilité réduite (PMR), par leur place dans « Qui vient ? » (`gangPeople`). Une donnée de SANTÉ :
+ * cochée à la main, jamais devinée d'un avatar en fauteuil, jamais envoyée, ni au gang ni à la base.
  * `otherName` : l'animal « autre », tel qu'écrit. `unknownPet` : « Animal » coché dans une ancienne version, qui ne
  * demandait pas lequel : on ne devine pas, choisir un animal l'efface.
  */
-export type CompanionCounts = Record<Companion, number> & { unknownPet?: true; otherName?: string };
+export type CompanionCounts = Record<Companion, number> & { unknownPet?: true; otherName?: string; reduced?: readonly string[] };
 
 export const NO_COMPANIONS: CompanionCounts = { adult: 0, baby: 0, child: 0, teen: 0, dog: 0, cat: 0, rabbit: 0, rodent: 0, bird: 0, other: 0 };
 
@@ -76,14 +80,67 @@ export function normalizeCompanions(value: unknown): CompanionCounts {
     if (name && counts.other > 0) counts.otherName = name;
   }
   if (petCount(counts) > 0) delete counts.unknownPet;
+  const reduced = (value as { reduced?: unknown } | null | undefined)?.reduced;
+  if (Array.isArray(reduced)) {
+    const kept = [...new Set(reduced.filter((one): one is string => typeof one === 'string' && one.length > 0 && one.length <= 64))].slice(0, MAX_REDUCED);
+    if (kept.length > 0) counts.reduced = kept.filter((key) => stillHere(key, counts));
+    if (counts.reduced?.length === 0) delete counts.reduced;
+  }
   return counts;
 }
+
+/** « child-1 » s'en va avec le deuxième enfant. Une personne nommée garde sa coche ; un adulte sans nom aussi, tant qu'on ne compte pas moins d'adultes. */
+function stillHere(key: string, counts: CompanionCounts): boolean {
+  const [, kind, index] = /^(adult|baby|child|teen)-(\d+)$/.exec(key) ?? [];
+  if (!kind) return true;
+  if (kind === 'adult') return counts.adult === 0 || Number(index) < counts.adult - 1;
+  return Number(index) < counts[kind as Kid];
+}
+
+/** Quelqu'un du gang, à sa place : une personne nommée (son identifiant), ou « le deuxième enfant » (`child-1`). */
+export interface GangPerson {
+  key: string;
+  kind: 'adult' | Kid;
+  /** Le combientième de sa sorte, à partir de 0. */
+  rank: number;
+  /** Vide : personne sans nom. */
+  name: string;
+}
+
+/** Tout le gang, sans les animaux : les personnes nommées, les autres adultes, les enfants. */
+export function gangPeople(named: readonly { id: ID; name: string }[], counts: CompanionCounts, party: Party): GangPerson[] {
+  const more = (kind: GangPerson['kind'], count: number, from = 0): GangPerson[] =>
+    Array.from({ length: Math.max(0, count) }, (_, index) => ({ key: `${kind}-${index}`, kind, rank: from + index, name: '' }));
+  const adults = more('adult', party.adults - named.length, named.length);
+  // Un ado qui a déjà rejoint est nommé : il n'est pas compté deux fois.
+  const kids = KIDS.flatMap((kid) => more(kid, counts[kid])).slice(0, Math.max(0, party.total - named.length - adults.length));
+  return [...named.map(({ id, name }, rank): GangPerson => ({ key: id, kind: 'adult', rank, name })), ...adults, ...kids];
+}
+
+/** Coche ou décoche « mobilité réduite » pour une personne. */
+export function withReduced(current: CompanionCounts, key: string, on: boolean): CompanionCounts {
+  const others = (current.reduced ?? []).filter((one) => one !== key);
+  return normalizeCompanions({ ...current, reduced: on ? [...others, key] : others });
+}
+
+/**
+ * Les coches que l'on ne sait plus rattacher : l'adulte sans nom qui a rejoint depuis, sous son prénom. On ne devine pas de qui il
+ * s'agit : la coche reste, seule, jusqu'à ce qu'on l'enlève.
+ */
+export function looseReduced(counts: CompanionCounts, people: readonly GangPerson[]): string[] {
+  return (counts.reduced ?? []).filter((key) => !people.some((one) => one.key === key));
+}
+
+/** Quelqu'un du gang est à mobilité réduite : les lieux accessibles passent devant. */
+export const needsAccess = (counts: CompanionCounts): boolean => (counts.reduced?.length ?? 0) > 0;
 
 /** Règle un nombre. Toucher à un animal répond à la question de l'ancien « animal » ; plus d'« autre » : son nom s'efface. */
 export function withCompanionCount(current: CompanionCounts, companion: Companion, count: number): CompanionCounts {
   const next: CompanionCounts = { ...current, [companion]: cleanCount(companion, count) };
   if (isPet(companion)) delete next.unknownPet;
   if (next.other === 0) delete next.otherName;
+  if (next.reduced) next.reduced = next.reduced.filter((key) => stillHere(key, next));
+  if (next.reduced?.length === 0) delete next.reduced;
   return next;
 }
 
@@ -93,7 +150,7 @@ export function hasPet(counts: CompanionCounts): boolean {
 
 /** Quelque chose à garder ? (sinon la clé disparaît du téléphone). */
 export function hasCompanions(counts: CompanionCounts): boolean {
-  return counts.adult + kidCount(counts) > 0 || hasPet(counts);
+  return counts.adult + kidCount(counts) > 0 || hasPet(counts) || needsAccess(counts);
 }
 
 export interface Party {
@@ -126,8 +183,8 @@ export function hasGuestsToInvite(party: Party, joined: number): boolean {
   return party.total > 1 && joined < party.adults;
 }
 
-/** Filtres d'Explorer « Avec un bébé / un enfant / un animal ». */
-export const COMPANION_FILTERS = ['baby', 'child', 'pet'] as const;
+/** Filtres d'Explorer « Avec un bébé / un enfant / un animal », et « Accessible en fauteuil ». */
+export const COMPANION_FILTERS = ['access', 'baby', 'child', 'pet'] as const;
 export type CompanionFilter = (typeof COMPANION_FILTERS)[number];
 
 export function isCompanionFilter(value: unknown): value is CompanionFilter {
@@ -135,7 +192,7 @@ export function isCompanionFilter(value: unknown): value is CompanionFilter {
 }
 
 export function companionFilters(counts: CompanionCounts): CompanionFilter[] {
-  return COMPANION_FILTERS.filter((filter) => (filter === 'pet' ? hasPet(counts) : counts[filter] > 0));
+  return COMPANION_FILTERS.filter((filter) => (filter === 'access' ? needsAccess(counts) : filter === 'pet' ? hasPet(counts) : counts[filter] > 0));
 }
 
 /** Un animal, mais pas de chien : les parcs à chiens n'ont rien à faire là. */
@@ -155,14 +212,15 @@ const CHILD_KINDS: readonly PlaceKind[] = [...BABY_KINDS, 'themePark', 'waterPar
 /** Avec un animal : les parcs à chiens. S'y ajoutent les lieux où la carte écrit que les chiens sont acceptés. */
 const PET_KINDS: readonly PlaceKind[] = ['dogPark'];
 
-export const COMPANION_KINDS: Readonly<Record<CompanionFilter, readonly PlaceKind[]>> = {
+export const COMPANION_KINDS: Readonly<Record<Exclude<CompanionFilter, 'access'>, readonly PlaceKind[]>> = {
   baby: BABY_KINDS,
   child: CHILD_KINDS,
   pet: PET_KINDS,
 };
 
-/** Le lieu entre-t-il dans les « Idées avec… » ? Jamais un lieu où la carte écrit que les chiens sont interdits. */
-export function matchesCompanion(place: Pick<Place, 'kind' | 'dogs'>, companion: CompanionFilter, options: { withoutDog?: boolean } = {}): boolean {
+/** Le lieu entre-t-il dans les « Idées avec… » ? Jamais un lieu où la carte écrit que les chiens sont interdits ; « Accessible en fauteuil » : seulement si c'est écrit. */
+export function matchesCompanion(place: Pick<Place, 'kind' | 'dogs' | 'wheelchair'>, companion: CompanionFilter, options: { withoutDog?: boolean } = {}): boolean {
+  if (companion === 'access') return place.wheelchair === 'yes';
   if (companion !== 'pet') return COMPANION_KINDS[companion].includes(place.kind);
   if (place.dogs === 'no' || (options.withoutDog && place.kind === 'dogPark')) return false;
   return PET_KINDS.includes(place.kind) || place.dogs === 'yes' || place.dogs === 'leashed';
@@ -179,12 +237,16 @@ export function isCompanionOnly(kind: PlaceKind): boolean {
 }
 
 /** Faits écrits dans OpenStreetMap, à afficher tels quels (jamais une déduction). */
-export type PlaceFact = 'changingTable' | 'dogsYes' | 'dogsNo' | 'dogsLeashed';
+export type PlaceFact = 'accessYes' | 'accessLimited' | 'accessNo' | 'adaptedToilets' | 'changingTable' | 'dogsYes' | 'dogsNo' | 'dogsLeashed';
 
 const DOG_FACT: Readonly<Record<DogRule, PlaceFact>> = { yes: 'dogsYes', no: 'dogsNo', leashed: 'dogsLeashed' };
 
-export function placeFacts(place: Pick<Place, 'changingTable' | 'dogs'>): PlaceFact[] {
+const ACCESS_FACT: Readonly<Record<Access, PlaceFact>> = { yes: 'accessYes', limited: 'accessLimited', no: 'accessNo' };
+
+export function placeFacts(place: Pick<Place, 'changingTable' | 'dogs' | 'wheelchair' | 'adaptedToilets'>): PlaceFact[] {
   const facts: PlaceFact[] = [];
+  if (isAccess(place.wheelchair)) facts.push(ACCESS_FACT[place.wheelchair]);
+  if (place.adaptedToilets === true) facts.push('adaptedToilets');
   if (place.changingTable === true) facts.push('changingTable');
   if (place.dogs && Object.prototype.hasOwnProperty.call(DOG_FACT, place.dogs)) facts.push(DOG_FACT[place.dogs]);
   return facts;

@@ -31,6 +31,7 @@ import { PlanCard } from '@/features/live/PlanCard';
 import { useTransportCenters } from '@/features/roadtrip/routePoints';
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
+import { useNeedsAccess } from '@/services/companions';
 import { haptics } from '@/services/haptics';
 import { useIsOffline } from '@/services/network';
 import { openTransportOption } from '@/services/transport';
@@ -39,6 +40,7 @@ import { Button, Card, CategoryTiles, Chip, Icon, IconTile, PressableScale, Scre
 import { CityBanner } from './CityBanner';
 import { OwnVehicleNotice } from './OwnVehicleNotice';
 import { CATEGORY_ICONS, CATEGORY_TONES, KIND_ICONS } from './transportDisplay';
+import { WheelchairCard } from './WheelchairCard';
 import { TransitLinesCard } from './TransitLinesCard';
 import { TransportOptionList } from './TransportOptionRow';
 import { TransportSectionTitle as SectionTitle } from './TransportSectionTitle';
@@ -93,6 +95,7 @@ export default function TransportScreen() {
   );
   const arrivals = useMemo(() => tripArrivals(visible, cities), [visible, cities]);
   const centers = useTransportCenters(cities);
+  const needsAccess = useNeedsAccess(trip?.id ?? '', ctx?.me.id ?? '');
 
   if (!ctx || !trip) return <TripUnavailable />;
 
@@ -103,6 +106,7 @@ export default function TransportScreen() {
     return (
       <Screen header={header} scroll testID="transport-screen">
         <OwnVehicleNotice trip={trip} me={ctx.me} creatorName={ctx.usersById[trip.createdBy]?.name ?? '?'} />
+        {needsAccess ? <WheelchairCard city={null} /> : null}
       </Screen>
     );
   }
@@ -200,6 +204,7 @@ export default function TransportScreen() {
   const place = (
     <>
       {!network ? banner : isLive(network) ? <LiveCard network={network} onPress={seeNetwork} /> : <PlanCard key={network.id} network={network} fallback={banner} onPress={seeNetwork} />}
+      {needsAccess ? <WheelchairCard city={city} /> : null}
       {generic}
       {works.length > 0 ? (
         <Card testID="transport-works" style={{ backgroundColor: colors.warningSoft }} elevated={false}>

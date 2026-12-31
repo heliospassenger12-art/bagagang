@@ -15,6 +15,7 @@ import { SearchSites } from '@/features/partners';
 import { ImportBookingSheet, ImportCall, saveImport, useNextPrepStep, usePrepReturn } from '@/features/trip';
 import { t } from '@/i18n';
 import { placeImportedEvent } from '@/services/bookingImport';
+import { useNeedsAccess } from '@/services/companions';
 import { haptics } from '@/services/haptics';
 import { createPlanEvent } from '@/services/planning';
 import { removeStay, saveStay, useSavedStays } from '@/services/savedStays';
@@ -45,6 +46,7 @@ function dayAt(day: string | null | undefined, hour: number): Date | null {
  */
 export function StayForm({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me } = ctx;
+  const needsAccess = useNeedsAccess(tripId, me.id);
   const { spacing } = useTheme();
   const { width, fontScale } = useWindowDimensions();
   const toast = useToast();
@@ -217,6 +219,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
         <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg }}>
           <StayWhoTiles value={who} onChange={chooseWho} />
           {who === 'rental' ? <SearchSites step="lodging" destination={trip.destination} rental /> : null}
+          {who === 'rental' && needsAccess ? <Text variant="footnote" tone="secondary" testID="stay-access-hint">{t('stay.where.accessHint')}</Text> : null}
         </View>
 
         <StayKindTiles key={who} kinds={STAY_KINDS[who]} value={kind} onChange={chooseKind} />

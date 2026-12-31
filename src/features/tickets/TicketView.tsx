@@ -18,6 +18,7 @@ import { DetailRow } from '@/features/planning/DetailRow';
 import { goBackOr, planEventPath, ticketsPath } from '@/features/planning/planDisplay';
 import { dayWithTime } from '@/features/planning/planModel';
 import { t, tn } from '@/i18n';
+import { useNeedsAccess } from '@/services/companions';
 import { haptics } from '@/services/haptics';
 import { addTicketToPlanning, deleteTicket, setTicketShare } from '@/services/tickets';
 import {
@@ -35,6 +36,7 @@ import {
   VisibilityControl,
 } from '@/ui';
 
+import { AssistanceCard } from './AssistanceCard';
 import { BarcodeCard } from './BarcodeCard';
 import { FILE_KIND_ICONS, fileKindLabel, TICKET_TYPE_ICONS, ticketTypeLabel } from './ticketDisplay';
 import { TicketFile } from './TicketFile';
@@ -64,6 +66,7 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
   const steps = eventsOfTicket(ticket, linkedEvents).filter((event) => canView(event, me.id, trip));
   const [working, setWorking] = useState(false);
 
+  const needsAccess = useNeedsAccess(tripId, me.id);
   const mine = canManage(ticket, me.id);
   const ownerName = usersById[ticket.ownerId]?.name ?? '?';
   const kind = fileKindOf(ticket);
@@ -225,6 +228,8 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
             ))}
           </Card>
         ) : null}
+
+        {needsAccess ? <AssistanceCard ticket={ticket} actorId={me.id} timezone={ticket.timezone ?? trip.timezone} /> : null}
 
         {/* --- Mon trajet : le montrer au gang, si je veux ------------------- */}
         {mine && isTransportTicket(ticket) ? (

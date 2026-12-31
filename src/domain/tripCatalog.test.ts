@@ -1,4 +1,4 @@
-import type { Place, PlaceKind } from './places';
+import { DAILY_GROUPS, type Place, type PlaceKind } from './places';
 import {
   nearbyFromCatalog,
   areaPlaces,
@@ -126,7 +126,7 @@ describe('catalogue du séjour : ce qu’on demande', () => {
 
   it('commerces utiles : 2 km, puis 5 km, puis 15 km, seulement pour les familles qui manquent', () => {
     const first = catalogBlocks('daily', 0, []);
-    expect(first?.map((block) => block.radiusKm)).toEqual([2, 2, 2, 2]);
+    expect(first?.map((block) => block.radiusKm)).toEqual(DAILY_GROUPS.map(() => 2));
     expect(first?.every((block) => block.unnamed === true)).toBe(true);
 
     // Trois boulangeries et trois supermarchés à pied : on ne cherche plus loin que la pharmacie.

@@ -94,6 +94,8 @@ export interface SessionState {
    * toujours lu par `normalizeCompanions` (les anciennes versions y rangeaient une liste de cases cochées).
    */
   companionsByKey: Record<string, CompanionCounts>;
+  /** Billets dont l'assistance (mobilité réduite) est demandée : par clé `voyage:personne`. Sur ce téléphone seulement. Écrit par `src/services/assistance.ts`. */
+  assistanceAskedByKey: Record<string, string[]>;
   /**
    * Thèmes, catégorie « Événements » (match, concert, festival…) : par clé `voyage:personne`. Sur ce téléphone
    * seulement, jamais synchronisé. Écrit par `src/services/eventTastes.ts`.
@@ -145,6 +147,7 @@ const initialState: SessionState = {
   newsSeenByKey: {},
   routeStopByTrip: {},
   companionsByKey: {},
+  assistanceAskedByKey: {},
   eventTastesByKey: {},
   prepByKey: {},
   inspirationLikedByUser: {},

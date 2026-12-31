@@ -12,6 +12,8 @@ export const DAILY_LOOK: Record<DailyGroup, { icon: IconName; color: string }> =
   groceries: { icon: 'cart', color: globeColors.pins.water },
   bakery: { icon: 'storefront', color: globeColors.pins.fun },
   pharmacy: { icon: 'medkit', color: globeColors.pins.nature },
+  toilets: { icon: 'accessibility', color: globeColors.pins.step },
+  medical: { icon: 'bandage', color: globeColors.pins.nature },
   pets: { icon: 'paw', color: globeColors.pins.museums },
 };
 /** Épingles par famille : les plus proches. */

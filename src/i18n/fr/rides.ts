@@ -18,6 +18,13 @@ export const rides = {
   direction: 'Direction {to}',
   getOff: { one: 'Descendez à « {stop} », l’arrêt suivant', other: 'Descendez à « {stop} », {count} arrêts plus loin' },
   toPlace: '{count} min à pied jusqu’à {place}',
+  /** Accès en fauteuil des arrêts d'un trajet. */
+  stops: {
+    yes: 'Arrêts accessibles en fauteuil',
+    limited: 'Arrêts accessibles en partie',
+    no: 'Un arrêt n’est pas accessible',
+    unknown: 'Accès des arrêts à vérifier',
+  },
   unknown: 'Les lignes de bus et de métro n’ont pas pu être lues ici. Plans vous les donnera.',
   note: 'Temps de marche estimé.',
   noteTransit: 'Marche estimée. Pas d’horaires ici : vérifiez le prochain passage dans Plans. Lignes : © contributeurs OpenStreetMap.',

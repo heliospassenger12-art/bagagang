@@ -6,7 +6,7 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { templatesFor } from '@/domain/checklistTemplates';
 import { activitiesUsedBy, adaptTemplateItems, type PackingContext } from '@/domain/packingPlan';
 import type { ChecklistTemplate, TemplateCompanion } from '@/domain/checklistTemplates';
-import { KIDS, PETS, type CompanionCounts } from '@/domain/companions';
+import { KIDS, needsAccess, PETS, type CompanionCounts } from '@/domain/companions';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ChecklistKind } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -89,10 +89,13 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   // Enfants et animaux (dits sur ce téléphone) : leurs valises s'ajoutent aux modèles proposés.
   const counts = useCompanions(tripId, me.id);
   const companions = useMemo<TemplateCompanion[]>(
-    () => [...[...KIDS, ...PETS].filter((one) => counts[one] > 0), ...(counts.unknownPet ? (['pet'] as const) : [])],
+    () => [...(needsAccess(counts) ? (['reduced'] as const) : []), ...[...KIDS, ...PETS].filter((one) => counts[one] > 0), ...(counts.unknownPet ? (['pet'] as const) : [])],
     [counts],
   );
-  const countOf = (template: ChecklistTemplate | undefined) => (template?.companion && template.companion !== 'pet' ? Math.max(1, counts[template.companion]) : 1);
+  const countOf = (template: ChecklistTemplate | undefined) => {
+    if (!template?.companion || template.companion === 'pet') return 1;
+    return Math.max(1, template.companion === 'reduced' ? (counts.reduced?.length ?? 0) : counts[template.companion]);
+  };
   const templates = useMemo(() => templatesFor(kind, trip.type, companions), [kind, trip.type, companions]);
   // Le premier modèle est celui qui correspond au type de voyage : on le propose d'office.
   const [pickedKey, setTemplateKey] = useState<TemplateChoice>(() => templatesFor('packing', trip.type)[0]?.key ?? null);

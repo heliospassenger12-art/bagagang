@@ -132,6 +132,17 @@ describe('valise sur mesure', () => {
   });
 });
 
+describe('mobilité réduite', () => {
+  it('sa valise porte la carte (CMI), et n’est proposée qu’à qui l’a cochée', () => {
+    const model = getTemplate('packing-reduced')!;
+    const items = adaptPackingItems(model.items, ctx({}));
+    expect(items.some((item) => /CMI/.test(item.label))).toBe(true);
+    expect(model.companion).toBe('reduced');
+    expect(templatesFor('packing', null).some((one) => one.companion === 'reduced')).toBe(false);
+    expect(templatesFor('packing', null, ['reduced']).some((one) => one.companion === 'reduced')).toBe(true);
+  });
+});
+
 describe('road trip', () => {
   it('ajoute de quoi rouler, seulement pour un voyage à plusieurs étapes', () => {
     const base = { startDate: '2027-07-10', endDate: '2027-07-19' } as const;

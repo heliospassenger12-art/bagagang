@@ -23,7 +23,7 @@ interface Rule {
 }
 
 /** La phrase qui accompagne la réponse (`discover.search.notes`). */
-export type SearchNote = 'diet' | 'allergy' | 'indoor' | 'baby' | 'child' | 'pet' | 'price' | 'hours';
+export type SearchNote = 'diet' | 'allergy' | 'indoor' | 'access' | 'baby' | 'child' | 'pet' | 'price' | 'hours';
 
 interface Idea extends Rule {
   /** Ce que les gens tapent, séparé par des virgules. Accents, pluriels et petits mots (« à l’ », « de ») sont retirés tout seuls. */
@@ -208,8 +208,11 @@ const IDEAS: readonly Idea[] = [
   { words: 'supermarché, hypermarché, supérette, épicerie, courses, faire les courses', kinds: ['supermarket', 'grocery'], tops: ['supermarket', 'grocery'] },
   { words: 'vétérinaire, véto', kinds: ['vet'], tops: ['veterinary'] },
   { words: 'animalerie, croquettes', kinds: ['petShop'] },
+  { words: 'toilettes, toilettes adaptées, toilettes handicapées, toilettes PMR, WC', kinds: ['adaptedToilets'] },
+  { words: 'matériel médical, location de fauteuil roulant, louer un fauteuil roulant, réparer un fauteuil roulant, béquilles, déambulateur, orthopédie', kinds: ['medicalShop'] },
 
   // --- Avec qui, quel temps, quel prix ----------------------------------------------------
+  { words: 'fauteuil, fauteuil roulant, pmr, handicap, handicapé, mobilité réduite, accessible, accès handicapé, sans marche, rampe', also: (place) => matchesCompanion(place, 'access'), note: 'access', wide: true },
   { words: 'enfant, famille, en famille', also: (place) => matchesCompanion(place, 'child'), note: 'child', wide: true },
   { words: 'bébé, poussette, table à langer', also: (place) => place.changingTable === true || matchesCompanion(place, 'baby'), note: 'baby', wide: true },
   { words: 'chien, animal de compagnie', also: (place) => matchesCompanion(place, 'pet'), note: 'pet', wide: true },

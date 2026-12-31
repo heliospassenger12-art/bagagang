@@ -6,7 +6,7 @@ et un bébé qui apparaît seulement en fondu.
 
 ## Les dessins
 
-Cinq planches Higgsfield (Nano Banana 3, 16:9), dans le style des pochettes (`assets/images/start`), données en référence :
+Sept planches Higgsfield (Nano Banana 3, 16:9), dans le style des pochettes (`assets/images/start`), données en référence :
 
 1. **debout** : 7 adultes puis 4 enfants et 3 adolescents, de face, entiers, contour blanc d'autocollant ;
 2. **petits** : 2 bébés assis, chien, chat, lapin, hamster, oiseau, tortue ;
@@ -14,10 +14,15 @@ Cinq planches Higgsfield (Nano Banana 3, 16:9), dans le style des pochettes (`as
 4. **appui** : la même, « ils viennent d'atterrir, genoux pliés, bras écartés » ;
 5. **bêtes** : les animaux de la planche 2 en pleine course, l'oiseau en vol, et un parachute.
 
+6. **assis** : la planche 1 en référence, « mêmes personnages, même ordre, assis dans un fauteuil roulant actif aux couleurs vives, souriants » ;
+7. **bébés** : les deux bébés dans une poussette adaptée.
+
+Les dessins assis (`…Sit.webp`) sont ceux d'une personne cochée « mobilité réduite » : le même voyageur, jamais un autre, jamais triste ni soigné.
+
 Visages : ceux des personnages d'origine (petits yeux foncés, nez d'un trait, sourire simple), comme pour « Mon avatar ». Aucune
 personne réelle. Puis :
 
-    python3 -I docs/gang/decouper.py <debout.png> <petits.png> <saut.png> <appui.png> <betes.png>
+    python3 -I docs/gang/decouper.py <debout.png> <petits.png> <saut.png> <appui.png> <betes.png> <assis.png> <bebes.png>
 
 écrit `assets/images/gang/*.webp` et `src/ui/gangPictures.ts` (jamais à la main). Une planche dont le nombre de dessins ne tombe pas juste
 est refusée. L'ordre des noms est en haut du script.

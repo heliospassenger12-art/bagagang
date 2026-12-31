@@ -1,5 +1,6 @@
 /** Libellés, icônes et adresses de « Découvrir » (le domaine reste sans texte d'interface). */
 import { catalogPlace } from '@/data/catalog';
+import { accessNote } from '@/domain/access';
 import type { Cuisine, Diet } from '@/domain/foodTags';
 import { formatDistance } from '@/domain/itinerary';
 import { atTown, placeFrom } from '@/domain/placeNames';
@@ -140,6 +141,8 @@ export const KIND_ICONS: Record<PlaceKind, IconName> = {
   pharmacy: 'medkit-outline',
   vet: 'medkit-outline',
   petShop: 'paw-outline',
+  adaptedToilets: 'accessibility-outline',
+  medicalShop: 'bandage-outline',
   guide: 'compass-outline',
   travelAgency: 'briefcase-outline',
   localShop: 'storefront-outline',
@@ -290,6 +293,9 @@ export function placeLine(entry: Pick<RankedPlace, 'place' | 'distanceMeters'>, 
 }
 
 /** « Léa », « Léa et Malik », « Léa, Malik et Chloé ». */
+/** Accès en fauteuil : ce que la carte écrit, ou « à vérifier ». Jamais une supposition. */
+export const accessLabel = (place: Pick<Place, 'wheelchair'>): string => t(`discover.place.access.${accessNote(place)}`);
+
 export function joinNames(names: readonly string[]): string {
   if (names.length <= 1) return names[0] ?? '';
   return `${names.slice(0, -1).join(', ')} ${t('discover.and')} ${names[names.length - 1]}`;

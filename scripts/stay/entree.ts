@@ -21,3 +21,5 @@ export { safeWebsite } from '@/domain/places';
 export { brandKeyOf, LINK_FILES, linkFileOf, socialPageOf } from '@/domain/placeLinks';
 export { tidyAddress } from '@/domain/addressText';
 export { decodeCatalogPlace } from '@/domain/tripCatalog';
+export { accessOf, encodeAccess } from '@/domain/access';
+export { ALL_CATALOG_PLACES, FAR_PARKS } from '@/data/catalog';

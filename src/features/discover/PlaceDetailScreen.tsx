@@ -22,7 +22,7 @@ import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { openBookingLink } from '@/services/booking';
 import { sendPlaceToChat } from '@/services/chatShare';
-import { useGangSize } from '@/services/companions';
+import { useGangSize, useNeedsAccess } from '@/services/companions';
 import { addWish, removeWish } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { openMapLink } from '@/services/places';
@@ -53,6 +53,7 @@ import {
   findPlace,
   placeIcon,
   kindLabel,
+  accessLabel,
   placePath,
   priceLabel,
   reasonOf,
@@ -108,6 +109,7 @@ function PlaceLookup({ ctx, placeId, from }: { ctx: TripContext; placeId: string
 function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; from?: string }) {
   const { tripId, trip, me, members, usersById } = ctx;
   const { colors, spacing } = useTheme();
+  const needsAccess = useNeedsAccess(tripId, me.id);
   const toast = useToast();
   const data = useDiscoverData(ctx);
   const [adding, setAdding] = useState(false);
@@ -241,10 +243,11 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
         <View style={[styles.wrap, { gap: spacing.sm }]}>
           {place.bookingAdvised ? <Badge text={t('discover.place.booking')} tone="warning" /> : null}
           {inProgram ? <Badge text={t('discover.place.inProgram')} tone="success" /> : null}
-          {/* Faits écrits dans OpenStreetMap (table à langer, chiens) : affichés tels quels, rien de déduit. */}
+          {/* Faits écrits dans OpenStreetMap ou Acceslibre (accès en fauteuil, table à langer, chiens) : affichés tels quels, rien de déduit. */}
           {placeFacts(place).map((fact) => (
-            <Badge key={fact} text={t(`discover.place.facts.${fact}`)} tone="neutral" />
+            <Badge key={fact} text={t(`discover.place.facts.${fact}`)} tone={fact === 'accessYes' ? 'success' : 'neutral'} />
           ))}
+          {needsAccess && !place.wheelchair ? <Badge text={accessLabel(place)} tone="neutral" /> : null}
         </View>
         {needsOnSiteCheck(place.kind) ? (
           <Text variant="footnote" tone="secondary" testID="place-thrill-note">

@@ -319,4 +319,7 @@ export const KIND_ART: Readonly<Partial<Record<string, readonly KindDrawing[]>>>
   sportDarts: [
     { full: require('@/assets/images/activites/sportDarts.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/sportDarts-mini.webp') as ImageSourcePropType },
   ],
+  accessibleTrip: [
+    { full: require('@/assets/images/activites/accessibleTrip.webp') as ImageSourcePropType, mini: require('@/assets/images/activites/accessibleTrip-mini.webp') as ImageSourcePropType },
+  ],
 };

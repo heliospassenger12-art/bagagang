@@ -68,3 +68,6 @@ paths:
   Les lignes restent visibles derrière les immeubles (`src/earth/trace.ts`, toutes les cartes à trajets).
 - **Guides de Lyon et Strasbourg** (31/12, `src/data/transport/lyonStrasbourg.ts`, sources dans `docs/transports/lyon-strasbourg.md`). `works` : des travaux
   annoncés, avec leurs dates, montrés seulement si le voyage tombe dedans (`worksDuring`) ; deux sources au moins, jamais une rumeur de grève.
+- **En fauteuil** (31/12, seulement si `useNeedsAccess`) : carte `WheelchairCard` (service adapté lu sur sa page officielle, `src/data/transport/adapted.ts` tenu à la main ;
+  sinon une recherche web) ; « Sur place » ajoute toilettes adaptées et matériel médical ; `rideFinder(network, true)` n'utilise jamais un arrêt qui se dit
+  inaccessible, et la feuille du trajet dit ce qu'on sait des deux arrêts. Un arrêt inconnu reste proposé, « à vérifier ».

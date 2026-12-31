@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 
 import type { TripContext } from '@/data/hooks';
+import { canPropose } from '@/domain/access';
 import { isCompanionOnly } from '@/domain/companions';
 import { familiesOf, snowyFor, type FamilyKey } from '@/domain/families';
 import { isEatingPlace, isShopKind, normalizeSearch, rankPlaces, type Place, type RankedPlace } from '@/domain/places';
@@ -10,6 +11,7 @@ import { SIGHT_KM } from '@/domain/sights';
 import { kindFits, tripStyle } from '@/domain/themeGroups';
 import { areaPlaces } from '@/domain/tripCatalog';
 import { useStayCatalog } from '@/features/stay/useStayCatalog';
+import { useNeedsAccess } from '@/services/companions';
 import { knownPlacePhoto } from '@/services/placePhotos';
 
 import type { DiscoverData } from './useDiscoverData';
@@ -39,10 +41,11 @@ export function stayReachKm(data: Pick<DiscoverData, 'resort' | 'center' | 'reac
 function useRanked(ctx: TripContext, data: DiscoverData): RankedPlace[] {
   const stay = useStayCatalog(ctx, { auto: false });
   const style = tripStyle(ctx.trip);
+  const needsAccess = useNeedsAccess(ctx.tripId, ctx.me.id);
   return useMemo(() => {
-    const pool = withStayPlaces(data.places, areaPlaces(stay.area)).filter((place) => !isCompanionOnly(place.kind) && kindFits(place.kind, style) && fitsStay(place, data.resort));
+    const pool = withStayPlaces(data.places, areaPlaces(stay.area)).filter((place) => (!needsAccess || canPropose(place)) && !isCompanionOnly(place.kind) && kindFits(place.kind, style) && fitsStay(place, data.resort));
     return rankPlaces(pool, { profiles: data.profiles, anchor: data.center, radiusKm: stayReachKm(data, pool) });
-  }, [data, stay.area, style]);
+  }, [data, stay.area, style, needsAccess]);
 }
 
 /** Les rayons du voyage, pour sa page (« À ne pas manquer »). */

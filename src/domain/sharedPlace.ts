@@ -5,6 +5,7 @@
  *
  * Fichier PUR (aucun import React ni Expo).
  */
+import { isAccess } from './access';
 import { CUISINES, DIETS } from './foodTags';
 import { normalizeThemes } from './interests';
 import { isValidLatitude, isValidLongitude, roundCoordinate } from './itinerary';
@@ -75,6 +76,8 @@ export function readPlace(value: unknown): Place | null {
   if (typeof raw.odd === 'string') place.odd = words(raw.odd, 300);
   if (raw.changingTable === true) place.changingTable = true;
   if (DOG_RULES.includes(raw.dogs as DogRule)) place.dogs = raw.dogs as DogRule;
+  if (isAccess(raw.wheelchair)) place.wheelchair = raw.wheelchair;
+  if (raw.adaptedToilets === true) place.adaptedToilets = true;
   return place;
 }
 

@@ -19,6 +19,7 @@ const framboise: Fill = stayColors.hotel;
 const BY_ICON: Readonly<Record<string, Fill>> = {
   // Les gens, la discussion
   person: lagon, people: violet, 'person-circle': lagon, 'person-add': vert, happy: soleil, 'chatbubble-ellipses': framboise, chatbubbles: framboise, chatbubble: framboise, 'chatbox-ellipses': framboise, call: vert, videocam: corail,
+  accessibility: bleu, bandage: corail,
   // Les moyens de transport
   airplane: bleu, train: corail, subway: violet, bus: soleil, car: corail, 'car-sport': corail, boat: bleu, bicycle: vert, walk: vert, navigate: bleu, map: vert, key: violet, bed: violet, home: corail,
   // L'argent, les papiers

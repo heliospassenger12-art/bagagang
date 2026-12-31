@@ -68,6 +68,7 @@ export const checklists = {
     },
     dayTrip: 'Une journée',
     companions: {
+      reduced: { one: '{count} personne', other: '{count} personnes' },
       baby: { one: '{count} bébé', other: '{count} bébés' },
       child: { one: '{count} enfant', other: '{count} enfants' },
       dog: { one: '{count} chien', other: '{count} chiens' },

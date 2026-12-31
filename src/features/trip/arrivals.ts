@@ -8,7 +8,7 @@ import { ARRIVAL_TRACKS, type ArrivalTrackId } from './arrivalTracks';
 export type Arrival = ArrivalTrackId | 'fade';
 
 /** Un avatar : la personne s'est dessinée elle-même. En fauteuil roulant, elle a ses propres entrées. */
-export type Arriving = Companion | 'avatar' | 'wheelchair';
+export type Arriving = Companion | 'avatar' | 'wheelchair' | 'seated';
 
 /** Les entrées de chacun, dans l'ordre. Les animaux arrivent sur leurs pattes ou dans la valise, l'oiseau en volant. */
 const WAYS: Readonly<Record<Arriving, readonly Arrival[]>> = {
@@ -16,6 +16,8 @@ const WAYS: Readonly<Record<Arriving, readonly Arrival[]>> = {
   avatar: ['sky', 'stroll', 'slide', 'parachute', 'hops', 'trunk', 'plane', 'toss'],
   // Il roule jusqu'à sa place, descend en parachute ou de l'avion ; ni galipette, ni valise.
   wheelchair: ['slide', 'parachute', 'plane'],
+  // Un voyageur illustré que l'on vient de cocher « mobilité réduite » : il revient en roulant, simplement.
+  seated: ['slide'],
   adult: ['sky', 'parachute', 'toss', 'trunk', 'plane', 'slide'],
   teen: ['slide', 'toss', 'plane', 'sky', 'trunk'],
   child: ['trunk', 'parachute', 'plane', 'slide'],

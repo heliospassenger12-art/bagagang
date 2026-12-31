@@ -5,13 +5,15 @@ import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { atPlace, knownDestination, townOfZone } from '@/data/destinations';
 import { webSearchUrl } from '@/data/transport/build';
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { hasPet } from '@/domain/companions';
+import { hasPet, needsAccess as someoneNeedsAccess } from '@/domain/companions';
+import { canPropose } from '@/domain/access';
 import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl } from '@/domain/itinerary';
 import { shortPlaceName } from '@/domain/placeNames';
 import { normalizePhone, placePhones } from '@/domain/phone';
 import { dailyGroupsFor, type DailyGroup } from '@/domain/places';
 import { dailyPlaces, type DailyPlace } from '@/domain/tripCatalog';
-import { fromTown, kindLabel, placePath } from '@/features/discover/discoverDisplay';
+import { AccessLine } from '@/features/discover/AccessLine';
+import { accessLabel, fromTown, kindLabel, placePath } from '@/features/discover/discoverDisplay';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
@@ -49,12 +51,18 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
   // Distances depuis le point EXACT (logement ou centre), qui ne quitte pas le téléphone.
   const origin = focus?.spot?.exact ?? null;
   // Vétérinaires et animaleries : seulement pour qui a dit voyager avec un animal.
-  const withPet = hasPet(useCompanions(ctx.tripId, ctx.me.id));
+  const counts = useCompanions(ctx.tripId, ctx.me.id);
+  const withPet = hasPet(counts);
+  // Toilettes adaptées, matériel médical et accès de chaque adresse : seulement avec une personne à mobilité réduite.
+  const needsAccess = someoneNeedsAccess(counts);
   // `?first=pharmacy` (« Je suis arrivé ») : ce qu'on cherche vient en tête.
   const { first } = useLocalSearchParams<{ first?: string }>();
   const groups = useMemo(
-    () => [...dailyGroupsFor(withPet)].sort((a, b) => Number(b === first) - Number(a === first)).map((group) => ({ group, items: dailyPlaces(daily, group, origin) })),
-    [daily, origin, withPet, first],
+    () => [...dailyGroupsFor(withPet, needsAccess)].sort((a, b) => Number(b === first) - Number(a === first)).map((group) => {
+      const items = dailyPlaces(daily, group, origin);
+      return { group, items: needsAccess ? [...items.filter(({ place }) => canPropose(place)), ...items.filter(({ place }) => !canPropose(place))] : items };
+    }),
+    [daily, origin, withPet, needsAccess, first],
   );
   const lodging = !!focus?.spot?.lodging;
   const city = focus?.name ?? '';
@@ -126,7 +134,7 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
                                 style={[styles.flex, { gap: 2 }]}
                                 onPress={() => router.push(placePath(ctx.tripId, item.place.id) as Href)}
                                 accessibilityRole="button"
-                                accessibilityLabel={`${t('stay.daily.sheetA11y', { name })}. ${facts}`}
+                                accessibilityLabel={[t('stay.daily.sheetA11y', { name }), facts, needsAccess && group !== 'toilets' ? accessLabel(item.place) : null].filter(Boolean).join('. ')}
                                 testID={`daily-open-${item.place.id}`}>
                                 <Text variant="body" weight="semibold" numberOfLines={2}>
                                   {name}
@@ -134,6 +142,7 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
                                 <Text variant="footnote" tone="secondary">
                                   {facts}
                                 </Text>
+                                {needsAccess && group !== 'toilets' ? <AccessLine place={item.place} /> : null}
                                 {hours ? (
                                   <Text variant="footnote" tone="secondary">
                                     {hours}

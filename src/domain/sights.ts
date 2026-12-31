@@ -2,6 +2,7 @@
  * Lieux connus autour de n'importe quelle ville, avec une photo créditée : une case d'un degré par fichier (docs/villes/ranger.py).
  * Logique PURE. Jamais de prix, d'horaires ni d'adresse ; « connu » = nombre d'articles, pas un avis.
  */
+import { decodeAccess } from './access';
 import { AROUND_ID, starsOf, TOP_AS_PLACE } from './aroundPlaces';
 import { haversineMeters, isValidLatitude, isValidLongitude, type GeoPoint } from './itinerary';
 import type { CommonsPhoto } from './placePhotos';
@@ -61,10 +62,10 @@ export function tilesAround({ latitude, longitude }: GeoPoint, km = SIGHT_KM): s
 const isPhoto = (value: unknown): value is CommonsPhoto =>
   Array.isArray(value) && value.length === 6 && value.slice(0, 4).every((part) => typeof part === 'string') && value.slice(4).every((part) => typeof part === 'number');
 
-/** Relit une ligne ; `null` si elle est abîmée ou d'un genre inconnu. `odd` : la petite phrase d'un lieu insolite. */
+/** Relit une ligne ; `null` si elle est abîmée ou d'un genre inconnu. `odd` : la petite phrase d'un lieu insolite, parfois vide (0 : pas insolite). `access` : `encodeAccess`. */
 export function readSight(row: unknown): Sight | null {
   if (!Array.isArray(row)) return null;
-  const [code, id, name, latitude, longitude, fame, photo, odd] = row as unknown[];
+  const [code, id, name, latitude, longitude, fame, photo, odd, access] = row as unknown[];
   if (typeof code !== 'string' || typeof id !== 'string' || !/^Q\d+$/.test(id) || typeof name !== 'string' || typeof fame !== 'number') return null;
   if (!isValidLatitude(latitude) || !isValidLongitude(longitude) || !isPhoto(photo)) return null;
   const topKind = preciseKind(code);
@@ -91,6 +92,7 @@ export function readSight(row: unknown): Sight | null {
     latitude,
     longitude,
     ...(typeof odd === 'string' ? { odd } : null),
+    ...(typeof access === 'string' ? decodeAccess(access) : null),
   };
   return { place, photo };
 }

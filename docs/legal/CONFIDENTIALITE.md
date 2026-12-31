@@ -52,6 +52,7 @@ d'envoi, la devise et le type de déplacement du voyage, la taille des fichiers.
 | Prénom, participants d'un voyage | Organiser le voyage à plusieurs | Sur votre téléphone. Si vous créez un compte et partagez un voyage : aussi sur notre serveur, visible des seuls participants |
 | Listes, dépenses, programme, messages, billets | Les fonctions de l'app | Idem, selon ce que vous partagez (un élément privé n'est lu que par vous) |
 | Cartes postales, montages | Les fonctions de l'app | Sur votre téléphone ; ceux d'un voyage partagé aussi sur le serveur, chiffrés, selon ce que vous partagez |
+| « Qui vient ? » : combien d'adultes, d'enfants, d'animaux, et qui est à mobilité réduite (facultatif) | Montrer d'abord ce qui convient à tout le monde : lieux accessibles, valise, assistance à demander | Sur votre appareil seulement, chiffré. Ni les autres participants, ni nous, ne le voyons ; vous le décochez quand vous voulez. Une recherche web ou un service que vous ouvrez vous-même voit seulement ce que vous y écrivez |
 | Papiers et documents personnels (« Mes papiers ») | Les avoir sous la main | Sur votre téléphone seulement, chiffrés |
 | Logements que vous choisissez d'enregistrer (sorte, nom, adresse ; facultatif) | Les remettre d'un toucher dans un autre voyage | Sur votre appareil seulement, chiffrés ; retirables à tout moment |
 | Appareils connectés à votre compte (type d'appareil, dates de connexion) | Vous prévenir d'un nouvel appareil et vous permettre de le déconnecter | Chez notre hébergeur ; visible de vous seul |

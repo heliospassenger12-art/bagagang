@@ -149,9 +149,9 @@ export interface RideAnswer {
 }
 
 /** Répond pour ce voyage ; chaque trajet n'est cherché qu'une fois. */
-function finderOf(entry: RideEntry | undefined): (from: RidePoint, to: RidePoint) => RideAnswer {
+function finderOf(entry: RideEntry | undefined, needsAccess: boolean): (from: RidePoint, to: RidePoint) => RideAnswer {
   const network = entry ? readRides(entry.file) : null;
-  const search = network ? rideFinder(network) : null;
+  const search = network ? rideFinder(network, needsAccess) : null;
   const spots = new Set(entry?.spots ?? []);
   const seen = new Map<string, RideAnswer>();
   return (from, to) => {
@@ -165,8 +165,8 @@ function finderOf(entry: RideEntry | undefined): (from: RidePoint, to: RidePoint
   };
 }
 
-/** Comment aller d'un endroit du séjour à un autre. Lit les lignes manquantes tout seul, une demande à la fois. */
-export function useRides(tripId: string, points: readonly RidePoint[]): { find: (from: RidePoint, to: RidePoint) => RideAnswer; loading: boolean } {
+/** Comment aller d'un endroit du séjour à un autre (`needsAccess` : sans les arrêts inaccessibles en fauteuil). Lit les lignes manquantes tout seul, une demande à la fois. */
+export function useRides(tripId: string, points: readonly RidePoint[], needsAccess = false): { find: (from: RidePoint, to: RidePoint) => RideAnswer; loading: boolean } {
   const [loading, setLoading] = useState(false);
   const wanted = points.map(roundRidePoint).sort().join('|');
   useEffect(() => {
@@ -188,6 +188,6 @@ export function useRides(tripId: string, points: readonly RidePoint[]): { find: 
   }, [tripId, wanted]);
 
   const entry = useRideStore((state) => state.trips[tripId]);
-  const find = useMemo(() => finderOf(entry), [entry]);
+  const find = useMemo(() => finderOf(entry, needsAccess), [entry, needsAccess]);
   return { find, loading };
 }

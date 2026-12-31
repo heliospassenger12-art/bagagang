@@ -75,6 +75,7 @@ import { LocalEventsSection } from './LocalEventsSection';
 import { knownStopPoint } from '@/features/roadtrip/routePoints';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 import { dayLegs, legPoints, plannedPoints, RideLine, rideText, stayBases, useRideSheet, withAnswer } from '@/features/rides';
+import { useNeedsAccess } from '@/services/companions';
 import { useRides } from '@/services/rides';
 
 const slotKey = (slot: DraftSlot) => (slot.kind === 'wish' ? slot.wish.key : slot.kind === 'event' ? slot.event.key : slot.meal);
@@ -372,8 +373,9 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
       ),
     [draft, unchecked, taken, trip.timezone],
   );
-  const { find: findRide } = useRides(tripId, useMemo(() => legPoints([...legs.values()]), [legs]));
-  const rideSheet = useRideSheet();
+  const needsAccess = useNeedsAccess(tripId, me.id);
+  const { find: findRide } = useRides(tripId, useMemo(() => legPoints([...legs.values()]), [legs]), needsAccess);
+  const rideSheet = useRideSheet(needsAccess);
 
   const toggle = (slot: DraftSlot, next: boolean) => {
     if (isEmptyMeal(slot)) {

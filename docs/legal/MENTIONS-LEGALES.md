@@ -36,7 +36,8 @@ Le nom BagaGang, le logo, les illustrations et les textes de l'application [À C
 exploités sous licence par », selon le contrat entre l'auteur et la société] [À COMPLÉTER — nom de la société].
 [À COMPLÉTER une fois la marque déposée : « marque déposée à l'INPI sous le n° … »]. Les musiques ont été créées
 pour l'application. Les données cartographiques des lieux hors sélection viennent d'OpenStreetMap
-(© les contributeurs d'OpenStreetMap, licence ODbL). Les cartes en 3D réunissent : OpenFreeMap © OpenMapTiles, données
+(© les contributeurs d'OpenStreetMap, licence ODbL). Accès en fauteuil roulant : OpenStreetMap, Acceslibre (Licence
+Ouverte 2.0, décembre 2026) et Wikidata, rapprochés par nos soins. Les cartes en 3D réunissent : OpenFreeMap © OpenMapTiles, données
 d'OpenStreetMap ; © IGN (Licence Ouverte) ; relief © Mapterhorn ; photos de la Terre et de ses lumières : NASA ; photos du
 ciel : EOxCloudless (https://cloudless.eox.at), EOX IT Services GmbH, données Copernicus Sentinel 2016 modifiées,
 CC BY 4.0 ; contours et fonds marins : Natural Earth (domaine public). « En direct » : lignes, arrêts, horaires et

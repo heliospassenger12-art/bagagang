@@ -29,7 +29,7 @@ export function SearchResults({ ctx, explorer, query, answer }: { ctx: TripConte
   const { spacing } = useTheme();
   const toast = useToast();
   const countries = useTripCountries(trip.destination);
-  const { data, from, noDog, gangSize, tiles } = explorer;
+  const { data, from, noDog, needsAccess, gangSize, tiles } = explorer;
   const { found, near, outside } = answer;
   const words = query.trim();
   const city = data.placeName ?? '';
@@ -50,6 +50,7 @@ export function SearchResults({ ctx, explorer, query, answer }: { ctx: TripConte
       meId={me.id}
       gangSize={gangSize}
       compact
+      access={needsAccess}
       from={from}
       onPress={() => router.push(placePath(tripId, entry.place.id, 'city'))}
       testID={`discover-place-${entry.place.id}`}

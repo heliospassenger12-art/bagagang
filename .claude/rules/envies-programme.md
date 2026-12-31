@@ -141,3 +141,4 @@ paths:
 - Un texte écrit en arabe ou en hébreu reste rangé à gauche (`Text` de `@/ui`).
 - **Photos du Programme** (`placeOfEvent`, `src/domain/eventPlace.ts`) : une étape montre la photo d'un lieu du catalogue
   seulement si le NOM et le POINT concordent. Transports : la ville sur son illustration (`CityBanner`), sinon son nom seul.
+- **Mobilité réduite** (31/12) : valise `packing-reduced` (papiers, matériel, traitements), proposée seulement si quelqu'un est coché dans « Qui vient ? ».

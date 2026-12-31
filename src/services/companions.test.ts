@@ -9,7 +9,7 @@ import type { ID, User } from '@/domain/types';
 
 import { NO_COMPANIONS } from '@/domain/companions';
 
-import { companionsOf, setCompanionCount, setOtherPetName } from './companions';
+import { companionsOf, setCompanionCount, setOtherPetName, setReducedMobility } from './companions';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -27,6 +27,23 @@ beforeEach(() => {
   session.set({ companionsByKey: {} });
   for (const id of ['essai-lea', 'essai-malik', 'essai-inconnu']) db.insert('users', user(id));
   db.insert('trips', makeTrip({ id: TRIP, memberIds: ['essai-lea', 'essai-malik'] }));
+});
+
+describe('« Mobilité réduite »', () => {
+  it('reste sur ce téléphone, pour soi seul : rien dans la base, donc rien d’envoyé au gang', async () => {
+    const before = JSON.stringify(db.list('trips')) + JSON.stringify(db.list('users'));
+    expect((await setReducedMobility(TRIP, 'essai-malik', true, 'essai-lea')).reduced).toEqual(['essai-malik']);
+    expect(companionsOf(TRIP, 'essai-malik').reduced).toBeUndefined();
+    expect(JSON.stringify(db.list('trips')) + JSON.stringify(db.list('users'))).toBe(before);
+    expect(await setReducedMobility(TRIP, 'essai-malik', false, 'essai-lea')).toEqual(NO_COMPANIONS);
+    // Plus rien à retenir : la ligne disparaît du téléphone.
+    expect(session.get().companionsByKey).toEqual({});
+  });
+
+  it('seulement pour un voyage dont on fait partie', async () => {
+    await expect(setReducedMobility(TRIP, 'essai-lea', true, 'essai-inconnu')).rejects.toMatchObject({ code: 'forbidden' });
+    await expect(setReducedMobility(TRIP, '', true, 'essai-lea')).rejects.toMatchObject({ code: 'invalid' });
+  });
 });
 
 describe('« On voyage avec… »', () => {

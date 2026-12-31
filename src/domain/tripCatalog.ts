@@ -8,6 +8,7 @@
  * Certaines parties élargissent leur cercle tant qu'elles n'ont pas trouvé assez : OpenStreetMap ne
  * sait pas trier par distance, c'est la seule façon d'avoir d'abord le plus proche.
  */
+import { decodeAccess, encodeAccess } from './access';
 import { tidyAddress } from './addressText';
 import { decodeFood, encodeFood } from './foodTags';
 import { saysClosed } from './closedPlaces';
@@ -15,6 +16,7 @@ import { haversineMeters, isValidLatitude, isValidLongitude, type GeoPoint } fro
 import {
   CATALOG_FILTERS,
   DAILY_FILTERS,
+  ACCESS_GROUPS,
   DAILY_GROUPS,
   DAILY_RADIUS_KM,
   DEFAULT_DURATION_BY_KIND,
@@ -144,9 +146,9 @@ export function catalogBlocks(job: CatalogJob, round: number, found: readonly Pl
   }
 }
 
-/** Familles de commerces utiles pour lesquelles on a moins de trois adresses. */
+/** Familles de commerces utiles pour lesquelles on a moins de trois adresses (toilettes adaptées et matériel médical ne font pas chercher plus loin). */
 export function lackingDailyGroups(found: readonly Pick<Place, 'kind'>[]): DailyGroup[] {
-  return DAILY_GROUPS.filter((group) => found.filter((place) => dailyGroupOf(place.kind) === group).length < DAILY_ENOUGH);
+  return DAILY_GROUPS.filter((group) => !ACCESS_GROUPS.includes(group) && found.filter((place) => dailyGroupOf(place.kind) === group).length < DAILY_ENOUGH);
 }
 
 // ---------------------------------------------------------------------------
@@ -263,7 +265,7 @@ const ID_PREFIXES: readonly (readonly [short: string, long: string])[] = [
  * Un lieu d'OpenStreetMap en une ligne courte (des milliers tiennent sur le téléphone) :
  * identifiant, nom, genre, latitude, longitude, goûts (minuscules) puis cuisines et régimes (`foodTags.ts`), horaires, adresse, enseigne, fiche Wikidata,
  * (« ~ » devant une adresse : la plus proche, pas la sienne) photo Commons, téléphone, site, sports, places, faits (« c » table à langer ; chiens : « y » acceptés,
- * « n » interdits, « l » en laisse ; table reconnue : « b », « w »), métier d'une boutique ou d'une activité de station (`trades.ts`), page du menu.
+ * « n » interdits, « l » en laisse ; table reconnue : « b », « w » ; accès en fauteuil : « A », « P », « N », toilettes adaptées « T », `access.ts`), métier d'une boutique ou d'une activité de station (`trades.ts`), page du menu.
  * Les champs vides de la fin sont omis.
  */
 export type CatalogRow = readonly (string | number)[];
@@ -286,7 +288,7 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
     place.website ?? '',
     (place.sports ?? []).join(';'),
     place.capacity ?? 0,
-    `${place.changingTable ? 'c' : ''}${place.dogs ? DOG_CODES[place.dogs] : ''}${place.label ? LABEL_CODES[place.label] : ''}`,
+    `${place.changingTable ? 'c' : ''}${place.dogs ? DOG_CODES[place.dogs] : ''}${place.label ? LABEL_CODES[place.label] : ''}${encodeAccess(place)}`,
     isTrade(place.topKind) ? place.topKind : '',
     place.menu ?? '',
   ];
@@ -297,9 +299,10 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
 /**
  * Les fichiers du site ont gagné quelque chose ce jour-là : une liste gardée avant est RELUE sur le site (sans rien demander à
  * OpenStreetMap). Stades de Wikidata ; cuisine et régimes des restos ; puis,
- * partout, l'adresse la plus proche, des sites, des menus et des tables reconnues (`scripts/stay/adresses.mjs`).
+ * partout, l'adresse la plus proche, des sites, des menus et des tables reconnues (`scripts/stay/adresses.mjs`) ; l'accès en fauteuil,
+ * les toilettes adaptées et le matériel médical (`scripts/stay/acces.mjs`).
  */
-const SITE_SINCE = Date.parse('2026-12-31T14:00:00Z');
+const SITE_SINCE = Date.parse('2026-12-31T20:00:00Z');
 /** Relevé d'avant ce jour : la partie est datée du jour où on l'a lue. Sans cela, elle serait relue à chaque ouverture. */
 export const datedWhenRead = (at: string): boolean => Date.parse(at) < SITE_SINCE;
 const isOld = (entry: { at: string } | undefined): boolean => !!entry && datedWhenRead(entry.at);
@@ -329,7 +332,7 @@ export function decodeCatalogPlace(row: unknown): Place | null {
   const sports = normalizeSports(text(row[13], 200).split(';'));
   const capacity = typeof row[14] === 'number' && row[14] > 0 ? row[14] : null;
   const placeKind = kind as PlaceKind;
-  const facts = text(row[15], 4);
+  const facts = text(row[15], 8);
   const dogs = (Object.keys(DOG_CODES) as DogRule[]).find((rule) => facts.includes(DOG_CODES[rule]));
   const label = (Object.keys(LABEL_CODES) as TableLabel[]).find((one) => facts.includes(LABEL_CODES[one]));
   const written = text(row[7], 120);
@@ -363,6 +366,7 @@ export function decodeCatalogPlace(row: unknown): Place | null {
     commonsFile: text(row[10], 200) || null,
     ...(facts.includes('c') ? { changingTable: true } : {}),
     ...(dogs ? { dogs } : {}),
+    ...decodeAccess(facts),
     ...decodeFood(codes),
   };
 }

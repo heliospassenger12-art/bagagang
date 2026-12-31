@@ -16,6 +16,8 @@ export interface TicketCardProps {
   tripTimezone: TimeZone;
   /** Nom du propriétaire quand ce n'est pas l'identité affichée (« Billet de Léa »). */
   ownerName?: string;
+  /** Mobilité réduite dans le gang, et l'assistance de ce départ n'est pas encore demandée. */
+  askAssistance?: boolean;
   onPress: () => void;
 }
 
@@ -24,7 +26,7 @@ export interface TicketCardProps {
  * état privé / partagé, puis des pastilles qui disent ce que contient le
  * billet (PDF, image, carte Wallet, QR code, lien avec le planning).
  */
-export function TicketCard({ ticket, deviceTz, tripTimezone, ownerName, onPress }: TicketCardProps) {
+export function TicketCard({ ticket, deviceTz, tripTimezone, ownerName, askAssistance = false, onPress }: TicketCardProps) {
   const { spacing } = useTheme();
   const when = ticket.startsAt
     ? dayWithTime(ticket.startsAt, ticket.timezone ?? tripTimezone, deviceTz)
@@ -34,7 +36,7 @@ export function TicketCard({ ticket, deviceTz, tripTimezone, ownerName, onPress 
   return (
     <Card
       onPress={onPress}
-      accessibilityLabel={t('tickets.list.cardLabel', { type: ticketTypeLabel(ticket.type), title: ticket.title, when })}
+      accessibilityLabel={[t('tickets.list.cardLabel', { type: ticketTypeLabel(ticket.type), title: ticket.title, when }), ...(askAssistance ? [t('tickets.assistance.toAsk')] : [])].join('. ')}
       testID={`ticket-card-${ticket.id}`}>
       <View style={[styles.row, { gap: spacing.md }]}>
         <IconTile icon={TICKET_TYPE_ICONS[ticket.type]} size={44} />
@@ -64,6 +66,7 @@ export function TicketCard({ ticket, deviceTz, tripTimezone, ownerName, onPress 
                 tone="neutral"
               />
             ) : null}
+            {askAssistance ? <Chip label={t('tickets.assistance.toAsk')} icon="accessibility" tone="warning" /> : null}
             {ticket.planEventId ? (
               <Icon name="calendar-outline" size={16} tone="secondary" accessibilityLabel={t('tickets.list.inPlanning')} />
             ) : null}

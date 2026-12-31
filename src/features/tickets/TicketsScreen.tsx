@@ -1,10 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { session, useSession } from '@/data/session';
+import { assistanceFor } from '@/domain/assistance';
+import { companionsKey } from '@/domain/companions';
 import { deviceTimeZone } from '@/domain/dates';
 import { canView } from '@/domain/permissions';
 import { prepKey } from '@/domain/prepThread';
@@ -16,6 +18,7 @@ import { JourneyEntry } from '@/features/journey/JourneyEntry';
 import { JourneyOfferSheet } from '@/features/journey/JourneyOfferSheet';
 import { CurrentUserChip, OwnWayPicker, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
+import { useNeedsAccess } from '@/services/companions';
 import { haptics } from '@/services/haptics';
 import { Button, Card, IconTile, Screen, ScreenHeader, SectionHeader, Text, useTheme } from '@/ui';
 
@@ -46,6 +49,10 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
     [tickets, me.id, trip],
   );
 
+  const needsAccess = useNeedsAccess(tripId, me.id);
+  const askedFor = useSession((state) => state.assistanceAskedByKey?.[companionsKey(tripId, me.id)]) ?? [];
+  const [now] = useState(() => new Date());
+
   const openNew = () => router.push(`${ticketsPath(tripId)}/new`);
 
   const card = (ticket: Ticket) => (
@@ -55,6 +62,7 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
       deviceTz={deviceTz}
       tripTimezone={trip.timezone}
       ownerName={ticket.ownerId === me.id ? undefined : usersById[ticket.ownerId]?.name}
+      askAssistance={needsAccess && !askedFor.includes(ticket.id) && assistanceFor(ticket, now) !== null}
       onPress={() => router.push(ticketPath(tripId, ticket.id))}
     />
   );

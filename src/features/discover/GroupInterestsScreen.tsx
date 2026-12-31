@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { canPropose, rankedByAccess } from '@/domain/access';
 import { normalizeThemes } from '@/domain/interests';
 import { canView } from '@/domain/permissions';
 import { balancedPicks, rankPlaces } from '@/domain/places';
@@ -10,7 +11,7 @@ import { kindFits, tripStyle } from '@/domain/themeGroups';
 import type { User } from '@/domain/types';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
-import { useGangSize } from '@/services/companions';
+import { useGangSize, useNeedsAccess } from '@/services/companions';
 import {
   Avatar,
   AvatarStack,
@@ -57,11 +58,12 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
   // Proposition équilibrée calculée sur les seuls goûts PARTAGÉS (comme l'accord).
   const sharedProfiles = useMemo(() => profiles.filter((profile) => profile.shared), [profiles]);
   const style = tripStyle(trip);
+  const needsAccess = useNeedsAccess(tripId, me.id);
   const picks = useMemo(() => {
     if (sharedProfiles.filter((profile) => profile.themes.length > 0).length < 2) return [];
-    const ranked = rankPlaces(places.filter((place) => kindFits(place.kind, style)), { profiles: sharedProfiles, anchor: center, radiusKm: Math.max(radiusKm, reachKm ?? 5) });
-    return balancedPicks(ranked, sharedProfiles, 4);
-  }, [places, sharedProfiles, center, radiusKm, reachKm, style]);
+    const ranked = rankPlaces(places.filter((place) => kindFits(place.kind, style) && (!needsAccess || canPropose(place))), { profiles: sharedProfiles, anchor: center, radiusKm: Math.max(radiusKm, reachKm ?? 5) });
+    return balancedPicks(needsAccess ? rankedByAccess(ranked) : ranked, sharedProfiles, 4);
+  }, [needsAccess, places, sharedProfiles, center, radiusKm, reachKm, style]);
 
   return (
     <Screen scroll header={<ScreenHeader look="gang" sticker="crew" title={t('discover.group.title')} back />} testID="group-interests-screen">
@@ -164,6 +166,7 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
                 meId={me.id}
                 gangSize={gangSize}
                 eyebrow={t('discover.screen.balancedFor', { name: nameOf(pick.userId) })}
+                access={needsAccess}
                 onPress={() => router.push(placePath(tripId, pick.ranked.place.id))}
               />
             ))}

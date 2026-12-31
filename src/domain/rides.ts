@@ -6,12 +6,15 @@
  * demandés autour des seuls endroits du séjour). Ni horaires ni prix : on ne dit JAMAIS à quelle heure passe un bus.
  * Les durées calculées ici servent à trier ; seule la marche est montrée, avec « ≈ ».
  */
+import { accessOf, decodeAccess, encodeAccess, type Access } from './access';
 import { haversineMeters, isValidLatitude, isValidLongitude, type GeoPoint } from './itinerary';
 import type { LiveKind } from './liveTransit';
 import { walkingMinutes } from './transport';
 
 export interface RideStop extends GeoPoint {
   name: string;
+  /** Accès en fauteuil roulant, tel qu'OpenStreetMap l'écrit. Absent : on ne sait pas. */
+  wheelchair?: Access;
 }
 
 /** Une ligne dans UN sens : ses arrêts dans l'ordre (places dans `RideNetwork.stops`). */
@@ -91,14 +94,19 @@ const hex = (value: unknown) => {
   return /^#[0-9a-f]{6}$/i.test(raw) ? raw.toUpperCase() : null;
 };
 
-/** Le fichier d'une ville : arrêts `[nom, lat, lon]` et lignes `[genre, numéro, couleur, direction, arrêts]`. */
+/** Le fichier d'une ville : arrêts `[nom, lat, lon, accès]` (« A », « P », « N », `access.ts` ; absent : on ne sait pas) et lignes `[genre, numéro, couleur, direction, arrêts]`. */
 export function packRides(network: RideNetwork): unknown {
   return {
     version: 1,
-    stops: network.stops.map((stop) => [stop.name, Math.round(stop.latitude * 1e5), Math.round(stop.longitude * 1e5)]),
+    stops: network.stops.map((stop) => [stop.name, Math.round(stop.latitude * 1e5), Math.round(stop.longitude * 1e5), ...(stop.wheelchair ? [encodeAccess({ wheelchair: stop.wheelchair })] : [])]),
     lines: network.lines.map((line) => [KINDS.indexOf(line.kind), line.name, line.color ?? '', line.to, line.stops]),
   };
 }
+
+const stopAccess = (code: string): Pick<RideStop, 'wheelchair'> => {
+  const { wheelchair } = decodeAccess(code);
+  return wheelchair ? { wheelchair } : {};
+};
 
 /** Relit ce fichier ; `null` s'il n'a pas la forme prévue. Une ligne abîmée est laissée de côté. */
 export function readRides(file: unknown): RideNetwork | null {
@@ -107,7 +115,7 @@ export function readRides(file: unknown): RideNetwork | null {
   const stops: RideStop[] = [];
   for (const row of raw.stops as unknown[]) {
     if (!Array.isArray(row)) return null;
-    const stop = { name: text(row[0], 60), latitude: Number(row[1]) / 1e5, longitude: Number(row[2]) / 1e5 };
+    const stop = { name: text(row[0], 60), latitude: Number(row[1]) / 1e5, longitude: Number(row[2]) / 1e5, ...stopAccess(text(row[3], 2)) };
     if (!isValidLatitude(stop.latitude) || !isValidLongitude(stop.longitude)) return null;
     stops.push(stop);
   }
@@ -174,7 +182,8 @@ export function ridesFromOverpass(json: unknown): RideNetwork {
     const node = element as { type?: unknown; id?: unknown; lat?: unknown; lon?: unknown; tags?: Record<string, unknown> } | null;
     if (node?.type !== 'node' || typeof node.id !== 'number' || !isValidLatitude(node.lat as number) || !isValidLongitude(node.lon as number)) continue;
     const name = text(node.tags?.name, 60);
-    if (name) nodes.set(node.id, { name, latitude: node.lat as number, longitude: node.lon as number });
+    const { wheelchair } = accessOf({ wheelchair: text(node.tags?.wheelchair, 12) });
+    if (name) nodes.set(node.id, { name, latitude: node.lat as number, longitude: node.lon as number, ...(wheelchair ? { wheelchair } : {}) });
   }
   const places = new Map<number, number>();
   const stops: RideStop[] = [];
@@ -288,10 +297,14 @@ interface Ride {
 
 const walk = (meters: number) => (meters * 1.25) / 80;
 
-/** Un réseau prêt à répondre. Fabriqué une fois, interrogé pour chaque trajet du séjour. */
-export function rideFinder(network: RideNetwork): (from: GeoPoint, to: GeoPoint) => RideOption[] {
+/**
+ * Un réseau prêt à répondre. Fabriqué une fois, interrogé pour chaque trajet du séjour. `needsAccess` : quelqu'un est à mobilité
+ * réduite ; on ne monte, ne descend ni ne change jamais à un arrêt qui se dit inaccessible en fauteuil.
+ */
+export function rideFinder(network: RideNetwork, needsAccess = false): (from: GeoPoint, to: GeoPoint) => RideOption[] {
   const { stops, lines } = network;
-  const near = new Nearby(stops, lines.flatMap((line) => line.stops));
+  const usable = (at: number) => !needsAccess || stops[at].wheelchair !== 'no';
+  const near = new Nearby(stops, lines.flatMap((line) => line.stops).filter(usable));
   // Distance parcourue depuis le premier arrêt de chaque ligne.
   const along = lines.map(({ stops: calls }) => {
     const out = [0];
@@ -354,7 +367,7 @@ export function rideFinder(network: RideNetwork): (from: GeoPoint, to: GeoPoint)
         if (on >= 0) {
           const cost = start + ride(line, on, i);
           const known = reached.get(calls[i]);
-          if (!known || cost < known.cost) reached.set(calls[i], { line, on, off: i, cost });
+          if (usable(calls[i]) && (!known || cost < known.cost)) reached.set(calls[i], { line, on, off: i, cost });
         }
         const before = ons.get(i);
         if (before !== undefined && (on < 0 || before + WAIT[lines[line].kind] < start + ride(line, on, i))) {
@@ -371,6 +384,7 @@ export function rideFinder(network: RideNetwork): (from: GeoPoint, to: GeoPoint)
         const last = Math.max(...offs.keys());
         let best: { rides: Ride[]; score: number } | null = null;
         for (let on = 0; on < last; on += 1) {
+          if (!usable(calls[on])) continue;
           let end: { off: number; cost: number } | null = null;
           for (const [off, after] of offs) {
             if (off <= on) continue;
@@ -412,6 +426,12 @@ export function rideFinder(network: RideNetwork): (from: GeoPoint, to: GeoPoint)
     const all = minutes <= 25 ? [...onFoot, ...kept] : [...kept, ...onFoot];
     return kept.length === 0 && minutes > 30 ? [...all, { kind: 'car' }] : all;
   };
+}
+
+/** Ce qu'on sait des arrêts où l'on monte et descend : tous accessibles, l'un d'eux en partie, ou on ne sait pas pour au moins un. */
+export function legAccess({ from, to }: RideLeg): Access | 'unknown' {
+  const known = [from.wheelchair, to.wheelchair];
+  return known.includes('no') ? 'no' : known.includes(undefined) ? 'unknown' : known.includes('limited') ? 'limited' : 'yes';
 }
 
 export const NO_RIDES: RideNetwork = { stops: [], lines: [] };

@@ -542,6 +542,23 @@ describe('OpenStreetMap', () => {
     expect(DAILY_FILTERS.pets.join('')).toContain('"shop"="pet"');
     expect(dailyGroupsFor(false)).toEqual(['groceries', 'bakery', 'pharmacy']);
     expect(dailyGroupsFor(true)).toEqual(['groceries', 'bakery', 'pharmacy', 'pets']);
+    expect(dailyGroupsFor(false, true)).toEqual(['groceries', 'bakery', 'pharmacy', 'toilets', 'medical']);
+  });
+
+  it('mobilité réduite : toilettes adaptées et ouvertes à tous, magasins de matériel médical', () => {
+    const at = { lat: 45.9, lon: 6.12 };
+    const found = placesFromOverpass(
+      {
+        elements: [
+          { type: 'node', id: 1, ...at, tags: { amenity: 'toilets', wheelchair: 'yes' } },
+          { type: 'node', id: 2, ...at, tags: { amenity: 'toilets' } },
+          { type: 'node', id: 3, ...at, tags: { amenity: 'toilets', wheelchair: 'yes', access: 'customers' } },
+          { type: 'node', id: 4, ...at, tags: { shop: 'medical_supply', name: 'Santé Plus' } },
+        ],
+      },
+      'daily',
+    );
+    expect(found.map((place) => [place.id, place.kind])).toEqual([['osm:node/1', 'adaptedToilets'], ['osm:node/4', 'medicalShop']]);
   });
 
   it('la vie d’une petite commune : piscine, bibliothèque, chevaux, vigne, ferme, moulin ; jamais le bassin d’un hôtel', () => {
@@ -692,7 +709,7 @@ describe('OpenStreetMap : commerces utiles, stades, plusieurs familles dans une 
     // Plusieurs numéros : le premier, tel qu'il est écrit.
     expect(places[4].phone).toBe('04 50 11 22 33');
     expect(places.every((place) => place.themes.length === 0 && isDailyKind(place.kind))).toBe(true);
-    expect(DAILY_GROUPS.map((group) => places.filter((place) => dailyGroupOf(place.kind) === group).length)).toEqual([3, 2, 1, 0]);
+    expect(DAILY_GROUPS.map((group) => places.filter((place) => dailyGroupOf(place.kind) === group).length)).toEqual([3, 2, 1, 0, 0, 0]);
     // La même réponse lue comme des idées de sortie : aucun commerce utile n'y entre.
     expect(placesFromOverpass(json).map((place) => place.name)).toEqual(['Chez Lise']);
     expect(dailyGroupOf('museum')).toBeNull();

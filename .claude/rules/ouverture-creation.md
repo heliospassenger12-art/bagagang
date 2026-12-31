@@ -101,3 +101,6 @@ paths:
   est tracée sur la Terre en 3D (`EarthCard`, étapes numérotées ; toucher une étape y vole). Valise : activité `roadTrip` (papiers,
   chargeur… ; les règles d'un pays ne sont jamais affirmées, ce sont des vérifications à faire). Plusieurs idées
   cochées dans « Mes idées » donnent un road trip.
+- **Mobilité réduite (PMR)** (demande du 31/12) : « Qui vient ? » a une ligne « Mobilité réduite » qui se déplie : une case par personne (soi, adulte,
+  ado, enfant, bébé). La personne cochée arrive assise, avec le MÊME dessin (`…Sit.webp`). C'est une donnée de santé : elle reste sur ce téléphone
+  (`session.companionsByKey`), jamais envoyée ni montrée au gang, jamais déduite d'un avatar en fauteuil. Les écrans la lisent par `useNeedsAccess`.

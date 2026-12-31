@@ -324,6 +324,13 @@ export const trip = {
     upTo: 'Jusqu’à {age} ans',
     rodentHint: 'Hamster, cochon d’Inde…',
     hint: 'Pour vos valises et vos idées. Reste sur ce téléphone.',
+    you: 'Vous',
+    someone: 'Une autre personne',
+    /** Donnée de santé : gardée sur ce téléphone, jamais montrée au gang. */
+    reduced: 'Mobilité réduite (PMR)',
+    reducedWho: 'Qui est concerné ? Les lieux accessibles passeront devant. Le gang ne le voit pas.',
+    reducedA11y: '{who} : à mobilité réduite',
+    seated: '{name}, à mobilité réduite',
     many: {
       adult: 'Adultes',
       baby: 'Bébé',

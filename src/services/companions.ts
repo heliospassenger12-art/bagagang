@@ -11,9 +11,11 @@ import {
   companionsKey,
   hasCompanions,
   isCompanion,
+  needsAccess,
   normalizeCompanions,
   partyOf,
   withCompanionCount,
+  withReduced,
   type Companion,
   type CompanionCounts,
   type Party,
@@ -49,6 +51,18 @@ export async function setCompanionCount(tripId: ID, companion: Companion, count:
 export async function setOtherPetName(tripId: ID, name: string, actorId: ID): Promise<CompanionCounts> {
   requireTripMember(tripId, actorId);
   return save(tripId, actorId, normalizeCompanions({ ...companionsOf(tripId, actorId), otherName: cleanPetName(name) }));
+}
+
+/** Coche ou décoche « mobilité réduite » pour quelqu'un du gang. Reste sur ce téléphone, comme les nombres. */
+export async function setReducedMobility(tripId: ID, personKey: string, on: boolean, actorId: ID): Promise<CompanionCounts> {
+  if (typeof personKey !== 'string' || !personKey || personKey.length > 64) throw new ServiceError('invalid', 'person');
+  requireTripMember(tripId, actorId);
+  return save(tripId, actorId, withReduced(companionsOf(tripId, actorId), personKey, on));
+}
+
+/** Quelqu'un du gang est à mobilité réduite (coché par cette personne, dans ce voyage). */
+export function useNeedsAccess(tripId: ID, userId: ID): boolean {
+  return needsAccess(useCompanions(tripId, userId));
 }
 
 /** Lecture pour un écran : même objet tant que rien ne change (les `useMemo` des écrans s'y fient). */

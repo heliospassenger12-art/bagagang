@@ -25,8 +25,8 @@ export interface TemplateItem {
   when?: readonly PackingNeed[];
 }
 
-/** `pet` : « Animal » coché dans une ancienne version, sans dire lequel (voir `CompanionCounts.unknownPet`). */
-export type TemplateCompanion = Kid | Pet | 'pet';
+/** `reduced` : personne à mobilité réduite (PMR), de tout âge. `pet` : « Animal » coché dans une ancienne version, sans dire lequel (voir `CompanionCounts.unknownPet`). */
+export type TemplateCompanion = Kid | Pet | 'pet' | 'reduced';
 
 export interface ChecklistTemplate {
   key: string;
@@ -388,6 +388,24 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
       ...each(of('electronics', ['Téléphone et chargeur', 'Écouteurs'])),
       ...each(of('gear', ['Gourde'])),
       ...of('misc', ['Livre ou jeu pour le trajet', 'Encas']),
+    ],
+  },
+  {
+    key: 'packing-reduced',
+    kind: 'packing',
+    tripType: null,
+    companion: 'reduced',
+    title: 'Mobilité : matériel et papiers',
+    description: 'Aides, papiers, traitements, assistance.',
+    items: [
+      ...each(of('documents', ['Carte mobilité inclusion (CMI) ou carte équivalente'])),
+      ...of('documents', ['Ordonnances en cours']),
+      ...when('tickets', of('documents', ['Confirmation de l’assistance réservée (gare, aéroport, port)', 'Fiche du fauteuil : dimensions, poids, type de batterie'])),
+      ...of('health', ['Traitements habituels, gardés avec soi']),
+      ...each(of('gear', ['Aide habituelle : fauteuil, canne, béquilles ou déambulateur', 'Coussin ou protections habituels'])),
+      ...of('gear', ['De quoi réparer le fauteuil : outils, pompe, chambre à air', 'Étiquette avec votre numéro sur chaque matériel']),
+      ...of('electronics', ['Chargeur du fauteuil ou du scooter (si électrique)']),
+      ...each(of('misc', ['Protection contre la pluie'])),
     ],
   },
   {

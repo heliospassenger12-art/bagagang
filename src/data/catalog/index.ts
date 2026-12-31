@@ -4,6 +4,7 @@
  * docs/destinations/). Une ville peut avoir les deux : les lieux écrits à la main passent d'abord.
  * Pour toute autre ville, l'écran « Découvrir » complète avec OpenStreetMap (src/services/discoverOsm.ts).
  */
+import { decodeAccess } from '@/domain/access';
 import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
 import { matchCity, type CatalogCity, type Place } from '@/domain/places';
 import { mainDestination } from '@/domain/roadTrip';
@@ -23,8 +24,9 @@ import {
   PARIS_CITY,
   PARIS_PLACES,
 } from './cities';
-import { FAR_PARKS } from './farParks';
+import { FAR_PARKS as KNOWN_FAR_PARKS } from './farParks';
 import { GENERATED_CITIES } from './generated';
+import { PLACE_ACCESS } from './placeAccess';
 import { ROME_CITY, ROME_PLACES } from './rome';
 
 const HAND_WRITTEN_CITIES: readonly CatalogCity[] = [
@@ -53,10 +55,13 @@ export const CATALOG_CITIES: readonly CatalogCity[] = [
   ...GENERATED_CITIES.map((entry) => entry.city).filter((city) => !(city.key in HAND_WRITTEN_PLACES)),
 ];
 
+/** Avec ce qu'on sait de son accès en fauteuil (`placeAccess.ts`, fabriqué par scripts/stay/acces.mjs). */
+const withAccess = (place: Place): Place => (PLACE_ACCESS[place.id] ? { ...place, ...decodeAccess(PLACE_ACCESS[place.id]) } : place);
+
 const PLACES_BY_CITY: Record<string, readonly Place[]> = Object.fromEntries(
   CATALOG_CITIES.map((city) => [
     city.key,
-    [...(HAND_WRITTEN_PLACES[city.key] ?? []), ...(GENERATED_CITIES.find((entry) => entry.city.key === city.key)?.places ?? [])],
+    [...(HAND_WRITTEN_PLACES[city.key] ?? []), ...(GENERATED_CITIES.find((entry) => entry.city.key === city.key)?.places ?? [])].map(withAccess),
   ]),
 );
 
@@ -99,4 +104,5 @@ export function catalogPlace(id: string): Place | undefined {
   return ALL_CATALOG_PLACES.find((place) => place.id === id) ?? FAR_PARKS.find((place) => place.id === id);
 }
 
-export { FAR_PARKS } from './farParks';
+/** Les grands parcs « à une journée ». */
+export const FAR_PARKS: readonly Place[] = KNOWN_FAR_PARKS.map(withAccess);
