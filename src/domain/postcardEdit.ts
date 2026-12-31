@@ -8,13 +8,13 @@
 import { BACK_PAPER_STYLES, luminanceOf } from './postcardPalette';
 import { layoutSlotCount, type PhotoCrop } from './postcardLayouts';
 import { STICKER_META } from './postcardStickers';
+import { fitTextLayerSize, spreadTexts } from './postcardTexts';
 import {
   POSTCARD_LIMITS,
   clampNumber,
   defaultStickerLayer,
   defaultTextLayer,
   emptyPhotoSlot,
-  fitTextLayerSize,
   normalizeBack,
   normalizeBackground,
   normalizeLayer,
@@ -51,11 +51,13 @@ function withFront(design: PostcardDesign, front: Partial<PostcardFrontDesign>):
 export function setOrientation(design: PostcardDesign, orientation: PostcardOrientation): PostcardDesign {
   if (design.orientation === orientation) return design;
   // La carte change de largeur : un titre qui ne tiendrait plus sur sa ligne est réduit juste ce qu'il faut.
-  const layers = design.front.layers.map((layer) => {
+  const fitted = design.front.layers.map((layer) => {
     if (layer.kind !== 'text') return layer;
     const size = fitTextLayerSize(layer, orientation);
     return size === layer.size ? layer : { ...layer, size };
   });
+  // Elle change aussi de hauteur : deux textes l'un sous l'autre ne se retrouvent pas l'un sur l'autre.
+  const layers = spreadTexts(fitted, orientation, { layers: design.front.layers, orientation: design.orientation });
   const changed = layers.some((layer, index) => layer !== design.front.layers[index]);
   return changed ? { ...design, orientation, front: { ...design.front, layers } } : { ...design, orientation };
 }

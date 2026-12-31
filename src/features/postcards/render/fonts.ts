@@ -20,11 +20,12 @@ import type { TextStyle } from 'react-native';
 
 import { backZones } from '@/domain/postcardBack';
 import { cardSize, type PostcardDesign, type PostcardFontId } from '@/domain/postcards';
+import { POSTCARD_LINE_HEIGHT } from '@/domain/postcardTexts';
 
 interface FontSpec {
   /** Nom sous lequel la police est enregistrée (`null` : police du téléphone). */
   family: string | null;
-  /** Hauteur de ligne, en multiple de la taille : assez grande pour ne couper ni accents ni jambages. */
+  /** Hauteur de ligne, en multiple de la taille. */
   lineHeight: number;
   /** Largeur moyenne d'une lettre, en multiple de la taille (sert à faire tenir un texte sur une ligne). */
   glyph: number;
@@ -33,15 +34,15 @@ interface FontSpec {
 }
 
 export const POSTCARD_FONTS: Record<PostcardFontId, FontSpec> = {
-  system: { family: null, lineHeight: 1.22, glyph: 0.58, letters: [0.54, 0.72] },
-  caveat: { family: 'EscaleCaveat', lineHeight: 1.18, glyph: 0.44, letters: [0.35, 0.52] },
-  pacifico: { family: 'EscalePacifico', lineHeight: 1.62, glyph: 0.52, letters: [0.43, 0.82] },
-  playfair: { family: 'EscalePlayfair', lineHeight: 1.26, glyph: 0.6, letters: [0.49, 0.7] },
-  bebas: { family: 'EscaleBebas', lineHeight: 1.12, glyph: 0.44, letters: [0.37, 0.4] },
-  elite: { family: 'EscaleElite', lineHeight: 1.24, glyph: 0.58, letters: [0.56, 0.61] },
-  marker: { family: 'EscaleMarker', lineHeight: 1.36, glyph: 0.66, letters: [0.55, 0.71] },
-  dancing: { family: 'EscaleDancing', lineHeight: 1.3, glyph: 0.46, letters: [0.37, 0.64] },
-  fredoka: { family: 'EscaleFredoka', lineHeight: 1.22, glyph: 0.58, letters: [0.49, 0.65] },
+  system: { family: null, lineHeight: POSTCARD_LINE_HEIGHT.system, glyph: 0.58, letters: [0.54, 0.72] },
+  caveat: { family: 'EscaleCaveat', lineHeight: POSTCARD_LINE_HEIGHT.caveat, glyph: 0.44, letters: [0.35, 0.52] },
+  pacifico: { family: 'EscalePacifico', lineHeight: POSTCARD_LINE_HEIGHT.pacifico, glyph: 0.52, letters: [0.43, 0.82] },
+  playfair: { family: 'EscalePlayfair', lineHeight: POSTCARD_LINE_HEIGHT.playfair, glyph: 0.6, letters: [0.49, 0.7] },
+  bebas: { family: 'EscaleBebas', lineHeight: POSTCARD_LINE_HEIGHT.bebas, glyph: 0.44, letters: [0.37, 0.4] },
+  elite: { family: 'EscaleElite', lineHeight: POSTCARD_LINE_HEIGHT.elite, glyph: 0.58, letters: [0.56, 0.61] },
+  marker: { family: 'EscaleMarker', lineHeight: POSTCARD_LINE_HEIGHT.marker, glyph: 0.66, letters: [0.55, 0.71] },
+  dancing: { family: 'EscaleDancing', lineHeight: POSTCARD_LINE_HEIGHT.dancing, glyph: 0.46, letters: [0.37, 0.64] },
+  fredoka: { family: 'EscaleFredoka', lineHeight: POSTCARD_LINE_HEIGHT.fredoka, glyph: 0.58, letters: [0.49, 0.65] },
 };
 
 const FONT_FILES: Record<string, number> = {

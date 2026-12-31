@@ -4,6 +4,7 @@ import Svg, { Polygon } from 'react-native-svg';
 
 import { CARD_MATERIALS, shadeOf } from '@/domain/postcardPalette';
 import type { CardSize, PostcardTextLayer } from '@/domain/postcards';
+import { POSTCARD_PLATE_PADDING } from '@/domain/postcardTexts';
 
 import { postcardFontStyle } from './fonts';
 
@@ -47,25 +48,22 @@ export const TextLayerView = memo(function TextLayerView({ layer, card, fontsRea
       : {};
   const thickness = Math.max(0.6, size * 0.055);
 
+  const [sides, ends] = POSTCARD_PLATE_PADDING[layer.plate];
   let plate: ViewStyle = {};
   if (layer.plate === 'pill') {
-    plate = { backgroundColor: layer.plateColor, borderRadius: size * 2, paddingHorizontal: size * 0.55, paddingVertical: size * 0.16 };
+    plate = { backgroundColor: layer.plateColor, borderRadius: size * 2 };
   } else if (layer.plate === 'label') {
     plate = {
       backgroundColor: layer.plateColor,
       borderRadius: size * 0.12,
-      paddingHorizontal: size * 0.42,
-      paddingVertical: size * 0.14,
       borderWidth: Math.max(0.5, size * 0.02),
       borderColor: shadeOf(layer.plateColor, 0.14),
       boxShadow: `0px ${size * 0.05}px ${size * 0.12}px ${CARD_MATERIALS.shadow}`,
     };
-  } else if (layer.plate === 'ribbon') {
-    plate = { paddingHorizontal: size * 0.85, paddingVertical: size * 0.16 };
   }
 
   return (
-    <View style={[{ alignSelf: ALIGN_SELF[layer.align], maxWidth: '100%' }, plate]}>
+    <View style={[{ alignSelf: ALIGN_SELF[layer.align], maxWidth: '100%', paddingHorizontal: size * sides, paddingVertical: size * ends }, plate]}>
       {layer.plate === 'ribbon' ? (
         // Ruban aux bouts fendus : un polygone étiré à la taille du bloc, sans avoir à le mesurer.
         <Svg style={[StyleSheet.absoluteFill, styles.inert]} width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">

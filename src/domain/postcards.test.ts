@@ -49,7 +49,6 @@ import {
   POSTCARD_STICKER_IDS,
   cardSize,
   createBlankDesign,
-  fitTextLayerSize,
   isHexColor,
   normalizeDesign,
   normalizeRotation,
@@ -59,6 +58,7 @@ import {
   sameDesign,
   type PostcardDesign,
 } from './postcards';
+import { fitTextLayerSize } from './postcardTexts';
 
 const CTX: TemplateContext = {
   destination: 'Rome',

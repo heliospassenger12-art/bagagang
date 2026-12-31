@@ -24,6 +24,7 @@ import {
   type PostcardTextLayer,
 } from '@/domain/postcards';
 import { STICKER_META, stickerTextFont } from '@/domain/postcardStickers';
+import { POSTCARD_PLATE_PADDING } from '@/domain/postcardTexts';
 import { t } from '@/i18n';
 import { layColumn, layText, writeText, type LaidText, type Writing } from '@/services/canvasText';
 import { loadImage } from '@/services/canvasTools';
@@ -312,8 +313,8 @@ function drawTextLayer(pen: Pen, layer: PostcardTextLayer, card: CardSize): void
   const writing = writingOf(layer.font, size, { align: layer.align, spacing: layer.spacing * size });
   const content = layer.uppercase ? layer.text.toUpperCase() : layer.text;
   const line = layer.plate === 'label' ? Math.max(0.5, size * 0.02) : 0;
-  const sides = { none: [0, 0], pill: [0.55, 0.16], label: [0.42, 0.14], ribbon: [0.85, 0.16] }[layer.plate];
-  const [padX, padY] = [(sides[0] ?? 0) * size + line, (sides[1] ?? 0) * size + line];
+  const [sides, ends] = POSTCARD_PLATE_PADDING[layer.plate];
+  const [padX, padY] = [sides * size + line, ends * size + line];
   const room = layer.width * card.width;
   const laid = layText(content, writing, Math.max(1, room - padX * 2));
   const [w, h] = [laid.width + padX * 2, laid.height + padY * 2];

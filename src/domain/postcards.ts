@@ -372,49 +372,6 @@ export function defaultTextLayer(id: string): PostcardTextLayer {
   };
 }
 
-/**
- * Largeur moyenne d'une lettre, en fraction de la taille de police : [majuscules, minuscules].
- * Valeurs approximatives, mesurées à l'œil : elles servent seulement à deviner si un titre tient sur sa ligne.
- */
-const GLYPH_WIDTH: Record<PostcardFontId, readonly [number, number]> = {
-  system: [0.7, 0.55],
-  caveat: [0.52, 0.42],
-  pacifico: [0.74, 0.58],
-  playfair: [0.78, 0.56],
-  bebas: [0.44, 0.44],
-  elite: [0.62, 0.62],
-  marker: [0.7, 0.6],
-  dancing: [0.64, 0.44],
-  fredoka: [0.7, 0.58],
-};
-
-/** Marge prise par la plaque derrière le texte (les deux côtés), en fraction de la taille de police. */
-const PLATE_PADDING: Record<PostcardTextPlate, number> = { none: 0, pill: 1.1, label: 0.84, ribbon: 1.7 };
-
-/** Au-delà, ce n'est plus un titre : le texte est fait pour passer à la ligne. */
-const TITLE_MAX_LENGTH = 28;
-
-/**
- * Taille à donner à un TITRE (texte court, sur une seule ligne) pour qu'il tienne dans sa largeur
- * sans passer à la ligne. Ne grossit jamais le texte ; ne touche pas aux textes longs.
- * Utile en format portrait, où la carte est plus étroite.
- */
-export function fitTextLayerSize(layer: PostcardTextLayer, orientation: PostcardOrientation): number {
-  const content = layer.text.trim();
-  const length = Array.from(content).length;
-  if (length === 0 || length > TITLE_MAX_LENGTH || content.includes('\n')) return layer.size;
-  const shape = cardSize(orientation, 1);
-  // Tout en « petits côtés » de carte : la largeur disponible et la largeur estimée du texte.
-  const available = (layer.width * shape.width) / shape.unit;
-  const [upper, lower] = GLYPH_WIDTH[layer.font];
-  const perLetter = (layer.uppercase ? upper : lower) + layer.spacing;
-  const needed = (length * perLetter + PLATE_PADDING[layer.plate]) * layer.size;
-  // Petite tolérance : un texte déjà ajusté ne doit pas être réduit une seconde fois à cause des arrondis.
-  if (needed <= available + 1e-9) return layer.size;
-  const fitted = Math.floor(((layer.size * available) / needed) * 1000) / 1000;
-  return Math.max(POSTCARD_LIMITS.textSizeMin, fitted);
-}
-
 export function defaultStickerLayer(id: string): PostcardStickerLayer {
   return {
     id,

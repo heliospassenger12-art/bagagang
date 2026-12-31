@@ -13,7 +13,6 @@ import {
   createBlankDesign,
   defaultStickerLayer,
   defaultTextLayer,
-  fitTextLayerSize,
   normalizeDesign,
   type PostcardBackPaperId,
   type PostcardBackground,
@@ -28,6 +27,7 @@ import {
   type PostcardStickerLayer,
   type PostcardTextLayer,
 } from './postcards';
+import { fitTemplateTitle, spreadTexts } from './postcardTexts';
 import { isRoadTrip, routeSummary } from './roadTrip';
 
 /** Ce que l'on sait du voyage pour pré-remplir une carte. Tous les textes viennent de l'écran (traductions). */
@@ -337,7 +337,7 @@ const TEMPLATES: Record<PostcardTemplateId, (ctx: TemplateContext) => TemplateSp
         rotation: -2,
         width: 0.7,
         x: 0.55,
-        y: 0.89,
+        y: 0.87,
         portrait: { x: 0.7, y: 0.91, width: 0.54, size: fitTitleSize(ctx.destination, 0.13, 6) },
       },
     ],
@@ -724,14 +724,14 @@ function buildLayers(specs: LayerSpec[], orientation: PostcardOrientation): Post
     // Un texte vide (voyage sans destination) n'a rien à montrer : on ne crée pas le calque.
     if (placed.kind === 'text') {
       if (placed.text.trim() === '') return;
-      const layer = { ...defaultTextLayer(id), ...placed, id };
       // Un titre trop large pour ce format est réduit pour rester sur une ligne.
-      layers.push({ ...layer, size: fitTextLayerSize(layer, orientation) });
+      layers.push(fitTemplateTitle({ ...defaultTextLayer(id), ...placed, id }, orientation));
     } else {
       layers.push({ ...defaultStickerLayer(id), ...placed, id });
     }
   });
-  return layers;
+  // Un nom court s'écrit en grand : il ne recouvre pas la date posée dessous.
+  return spreadTexts(layers, orientation);
 }
 
 /** Le lieu du timbre et du cachet, écrit tout petit : un nom entier, ou le début et la fin d'un road trip. Jamais « SAGRES FA ». */

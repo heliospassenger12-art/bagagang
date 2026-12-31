@@ -55,13 +55,13 @@ import {
 import {
   POSTCARD_LIMITS,
   createBlankDesign,
-  fitTextLayerSize,
   normalizeDesign,
   postcardDesignFiles,
   sameDesign,
   type PostcardDesign,
   type PostcardTextLayer,
 } from './postcards';
+import { fitTextLayerSize } from './postcardTexts';
 
 const PHOTO_A = { file: 'postcards/a.jpg', width: 1600, height: 1200 };
 const PHOTO_B = { file: 'postcards/b.jpg', width: 900, height: 1200 };
