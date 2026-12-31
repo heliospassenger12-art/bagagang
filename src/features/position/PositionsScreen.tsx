@@ -19,7 +19,7 @@ import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { useMyPosition } from '@/services/livePositions';
-import { Button, elevation, IconButton, InfoButton, initialsOf, Text, useSafeInsets, useTheme } from '@/ui';
+import { Button, elevation, IconButton, InfoButton, initialsOf, Text, useBackCloses, useSafeInsets, useTheme } from '@/ui';
 
 import { examplePeople } from './example';
 import { PeopleCard } from './PeopleCard';
@@ -56,6 +56,7 @@ function Positions({ ctx }: { ctx: TripContext }) {
   );
   const own: MapPerson | null = mine.length > 0 && myFix ? { id: ME, name: t('position.you'), color: me.color, avatar: me.avatar, fix: myFix, at: myFix.at } : null;
   const back = () => goBackOr(`/trip/${tripId}`);
+  useBackCloses(!!example, () => setExample(null));
 
   if (example) return <ExampleStage people={example} destination={trip.destination} onBack={() => setExample(null)} />;
   const caption = offline

@@ -17,7 +17,7 @@ import { MapButtons, type MapButton } from '@/features/earth/MapButtons';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { openMapLink } from '@/services/places';
-import { Button, elevation, IconButton, Text, useSafeInsets, useTheme, useToast } from '@/ui';
+import { Button, elevation, IconButton, Text, useBackCloses, useSafeInsets, useTheme, useToast } from '@/ui';
 
 import { canBoard } from './aboard';
 import { AboardView } from './AboardView';
@@ -187,6 +187,7 @@ export function RideStage({ kind, rides, skies, realNow, opens, filmFor, onBack,
     setAboard(false);
     recenter();
   };
+  useBackCloses(aboard && moment !== null, leaveBoard);
   const replay = () => {
     recenter();
     play(filmFor(selected));

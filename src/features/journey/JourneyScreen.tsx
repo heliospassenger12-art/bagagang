@@ -10,7 +10,7 @@ import { useNow, useWatching } from '@/features/live/useLiveTransit';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { Button, InfoButton, Screen, ScreenHeader, SectionHeader, Sheet, Text, useTheme } from '@/ui';
+import { Button, InfoButton, Screen, ScreenHeader, SectionHeader, Sheet, Text, useBackCloses, useTheme } from '@/ui';
 
 import { exampleOf, type Example } from './example';
 import { filmOf } from './film';
@@ -37,6 +37,7 @@ function Rides({ ctx }: { ctx: TripContext }) {
   const [mine] = useState(() => (preview === '1' ? readPreview() : null));
   const [example, setExample] = useState<Example | null>(null);
   const live = useJourneys(ctx);
+  useBackCloses(!!example, () => setExample(null));
   if (mine) return <PreviewRide ctx={ctx} journey={mine} />;
   if (example) return <ExampleRides example={example} onBack={() => setExample(null)} />;
   if (live.rides.length === 0) return <NobodyYet ctx={ctx} now={live.now} onExample={() => setExample(exampleOf(Date.now(), ctx.members.map(({ name }) => name)))} />;
