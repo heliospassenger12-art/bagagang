@@ -22,7 +22,6 @@ import { t } from '@/i18n';
 import { openBookingLink } from '@/services/booking';
 import { sendPlaceToChat } from '@/services/chatShare';
 import { useGangSize } from '@/services/companions';
-import { openOfficialLink } from '@/services/officialLinks';
 import { addWish, removeWish } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { openMapLink } from '@/services/places';
@@ -50,7 +49,7 @@ import {
   dietLabel,
   durationLabel,
   findPlace,
-  KIND_ICONS,
+  placeIcon,
   kindLabel,
   placePath,
   priceLabel,
@@ -62,10 +61,12 @@ import { EscaleStars, fameOf } from './EscaleStars';
 import { familyPath } from './explore';
 import { MealRow } from './MealRow';
 import { useMyPosition } from './phoneMemory';
+import { PlaceLinkButtons } from './PlaceLinkButtons';
 import { PlaceMap } from './PlaceMap';
 import { PlacePhotoHeader } from './PlacePhotoHeader';
 import { clearSlotTarget, slotTargetLabel, useSlotTarget } from './slotTarget';
 import { useDiscoverData } from './useDiscoverData';
+import { useFullPlace } from './useFullPlace';
 import { useGangPlace } from './useGangPlace';
 import { useWishShare } from './useWishShare';
 
@@ -83,7 +84,9 @@ export function PlaceDetailScreen() {
 function PlaceLookup({ ctx, placeId, from }: { ctx: TripContext; placeId: string; from?: string }) {
   const { places } = useDiscoverData(ctx);
   const gangPlace = useGangPlace(ctx, placeId);
-  const place = findPlace(placeId) ?? places.find((item) => item.id === placeId) ?? gangPlace;
+  const known = findPlace(placeId) ?? places.find((item) => item.id === placeId);
+  const shared = useFullPlace(known ? undefined : gangPlace);
+  const place = known ?? shared;
   if (!place) {
     return (
       <Screen header={<ScreenHeader title={t('discover.title')} back />} testID="place-unavailable">
@@ -183,12 +186,6 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
     if (!(await openMapLink(url))) toast.show(t('discover.place.directionsFailed'), { tone: 'danger' });
   };
 
-  // Site officiel : seulement celui qu'OpenStreetMap écrit (https), jamais deviné.
-  const website = place.website ?? null;
-  const openWebsite = async () => {
-    if (!website || !(await openOfficialLink(website))) toast.show(t('wishes.events.cannotOpen'), { tone: 'danger' });
-  };
-
   // « Réserver » : lien d'un partenaire signé, sinon recherche neutre ; rien pour un lieu gratuit en plein air.
   const booking = placeBookingLink(place, data.city?.name ?? data.placeName, PARTNER_PROGRAMS, {
     activities: t('partners.book.searchActivities'),
@@ -196,6 +193,8 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
   });
   const forTable = bookingCategoryFor(place) === 'restaurants';
   const bookingTitle = forTable ? t('partners.book.restaurants') : t('partners.book.activities');
+  // Le menu et le site : sous « Réserver une table » pour un restaurant, au-dessus de la billetterie pour le reste.
+  const links = <PlaceLinkButtons place={place} city={data.city?.name ?? data.placeName} resort={data.resort} />;
   const book = async () => {
     if (!booking) return;
     haptics.selection();
@@ -228,7 +227,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
         {/* --- En-tête ----------------------------------------------------------------- */}
         <View style={[styles.row, { gap: spacing.md }]}>
           <View style={[styles.hero, { backgroundColor: colors.primarySoft, borderRadius: radius.lg }]}>
-            <Icon name={KIND_ICONS[place.kind]} size={30} tone="primary" />
+            <Icon name={placeIcon(place)} size={30} tone="primary" />
           </View>
           <View style={[styles.flex, { gap: spacing.xs }]}>
             <Text variant="title" accessibilityRole="header" testID="place-name">
@@ -317,17 +316,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
               testID="place-chat"
             />
           ) : null}
-          {website ? (
-            <Button
-              title={t('discover.place.website')}
-              icon="globe-outline"
-              variant="secondary"
-              onPress={() => void openWebsite()}
-              fullWidth
-              accessibilityLabel={t('discover.place.websiteA11y', { name: place.name })}
-              testID="place-website"
-            />
-          ) : null}
+          {forTable && booking ? null : links}
           {booking ? (
             <View style={{ gap: spacing.sm }} testID="place-booking">
               <Button
@@ -346,6 +335,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
                   {t('partners.book.neutralHint')}
                 </Text>
               )}
+              {forTable ? links : null}
             </View>
           ) : null}
         </View>

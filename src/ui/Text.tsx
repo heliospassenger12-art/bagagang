@@ -55,7 +55,8 @@ function PlainText({ variant = 'body', tone = 'default', weight, align, strike, 
         theme.typography[variant],
         { color: textToneColor(theme, tone) },
         weight ? { fontWeight: WEIGHTS[weight] } : null,
-        align ? { textAlign: align } : null,
+        // Un nom écrit en arabe ou en hébreu garde son sens de lecture, mais reste rangé à gauche comme le reste de la page.
+        { textAlign: align ?? 'left' },
         strike ? { textDecorationLine: 'line-through' } : null,
         style,
       ]}>

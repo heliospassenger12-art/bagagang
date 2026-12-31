@@ -1,7 +1,8 @@
 /**
  * Le catalogue du séjour livré avec le site : la France (`public/france/`), sinon le reste du monde (`public/monde/`). Quelques cases
- * lues autour d'un point, rien n'est demandé à un tiers.
+ * lues autour d'un point, rien n'est demandé à un tiers. Au ski, le fichier de la station (`public/neige/`) s'y ajoute.
  */
+import { skiResorts } from '@/data/ski';
 import {
   siteEnough,
   sitePlaces,
@@ -17,7 +18,8 @@ import {
 } from '@/domain/siteCatalog';
 import type { GeoPoint } from '@/domain/itinerary';
 import { mergePlaces, type Place } from '@/domain/places';
-import type { CatalogJob } from '@/domain/tripCatalog';
+import { resortAt } from '@/domain/resortStay';
+import { decodeCatalogPlace, type CatalogJob } from '@/domain/tripCatalog';
 
 import { readOpen, siteFile } from './openFiles';
 
@@ -38,9 +40,10 @@ const FRANCE_BOXES: readonly (readonly [number, number, number, number])[] = [
 const indexes = new Map<Region, Promise<SiteIndex | null>>();
 const tiles = new Map<string, Promise<SiteTile | null>>();
 
-function read<T>(path: string, take: (json: unknown) => T | null): Promise<T | null> {
+/** `absent` : ce que veut dire un fichier qui n'existe pas (par défaut : pas de réponse). */
+function read<T>(path: string, take: (json: unknown) => T | null, absent: T | null = null): Promise<T | null> {
   const url = siteFile(`${path}.json`);
-  return url ? readOpen(url, WAIT_MS, 'default', async (answer) => take(await answer.json())) : Promise.resolve(null);
+  return url ? readOpen(url, WAIT_MS, 'default', async (answer) => take(await answer.json()), undefined, absent) : Promise.resolve(null);
 }
 
 async function siteIndex(region: Region): Promise<SiteIndex | null> {
@@ -77,11 +80,32 @@ async function catalogOf(point: GeoPoint): Promise<{ region: Region; index: Site
   return index && { region: 'monde', index };
 }
 
+let village: { id: string; job: Promise<Place[] | null> } | null = null;
+/** Boutiques et activités au pied de la station (`scripts/stay/stations.mjs`), les plus proches d'abord. `[]` : pas de station ici ; `null` : pas de réponse. */
+async function resortVillage(point: GeoPoint): Promise<Place[] | null> {
+  const resort = resortAt(point, skiResorts());
+  if (!resort) return [];
+  if (village?.id !== resort.id)
+    village = {
+      id: resort.id,
+      job: read(`neige/${resort.id}`, (json) => {
+        const rows = (json as { rows?: unknown } | null)?.rows;
+        return Array.isArray(rows) ? rows.map(decodeCatalogPlace).filter((place): place is Place => place !== null) : null;
+        // Station pas encore relevée : les loisirs des cases suffisent.
+      }, []),
+    };
+  const found = await village.job;
+  if (!found) village = null;
+  return found;
+}
+
 /** Les lieux de cette partie du catalogue autour d'un point. `null` : une case n'est pas arrivée. */
 export async function sitePart(job: CatalogJob, point: GeoPoint, snow = false): Promise<{ places: Place[]; at: string } | null> {
   const known = await catalogOf(point);
   if (!known) return null;
   const { region, index } = known;
+  const beside = snow && job === 'fun' ? await resortVillage(point) : [];
+  if (!beside) return null;
   let places: Place[] = [];
   for (const km of siteRounds(job)) {
     const read = await Promise.all(siteTiles(index, layerOf(job), point, km).map((name) => tile(region, layerOf(job), name)));
@@ -89,11 +113,11 @@ export async function sitePart(job: CatalogJob, point: GeoPoint, snow = false): 
     places = sitePlaces(read as SiteTile[], job, point, km, snow);
     if (siteEnough(job, places, point, km)) break;
   }
-  return { places, at: index.at };
+  return { places: mergePlaces(beside, places), at: index.at };
 }
 
-/** Ce qu'il y a à faire et où manger autour d'une ville, avant même d'avoir un voyage. Vide sans réseau. */
-export async function siteAround(point: GeoPoint): Promise<Place[]> {
-  const parts = await Promise.all((['visit', 'fun', 'extra', 'eat'] as const).map((job) => sitePart(job, point)));
+/** Ce qu'il y a à faire et où manger autour d'une ville, avant même d'avoir un voyage. `snow` : une station de ski. Vide sans réseau. */
+export async function siteAround(point: GeoPoint, snow = false): Promise<Place[]> {
+  const parts = await Promise.all((['visit', 'fun', 'extra', 'eat'] as const).map((job) => sitePart(job, point, snow)));
   return parts.reduce<Place[]>((all, part) => mergePlaces(all, part?.places ?? []), []);
 }

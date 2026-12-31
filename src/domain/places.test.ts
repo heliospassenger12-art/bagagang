@@ -617,6 +617,17 @@ describe('OpenStreetMap', () => {
     ]);
   });
 
+  it('un parc animalier dessiné et son entrée, à 150 m : un seul lieu ; deux cafés, non', () => {
+    const at = (id: number, tags: Record<string, string>, lon: number) => ({ type: 'node', id, lat: 44.6853, lon, tags });
+    const zoo = { name: 'Parc Exemple', tourism: 'zoo' };
+    const cafe = { name: 'Café Exemple', amenity: 'cafe' };
+    expect(placesFromOverpass({ elements: [at(1, zoo, 6.319), at(2, zoo, 6.317), at(3, cafe, 6.319), at(4, cafe, 6.315)] }).map((place) => place.id)).toEqual([
+      'osm:node/1',
+      'osm:node/3',
+      'osm:node/4',
+    ]);
+  });
+
   it('réponse illisible : aucun lieu', () => {
     expect(placesFromOverpass(null)).toEqual([]);
     expect(placesFromOverpass({ elements: 'x' })).toEqual([]);

@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { catalogCityFor, catalogPlacesOf } from '@/data/catalog';
 import { atPlace, knownDestination, placeLabel, townOfZone } from '@/data/destinations';
 import { SEASONAL_EVENTS } from '@/data/catalog/seasonalEvents';
-import { skiResortFor } from '@/data/ski';
+import { skiResortFor, skiResorts } from '@/data/ski';
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
@@ -14,6 +14,7 @@ import { sortByStart, startPointOf, type GeoPoint } from '@/domain/itinerary';
 import { canView } from '@/domain/permissions';
 import { withProfileThemes } from '@/domain/profile';
 import { centerOf, normalizeRadiusKm } from '@/domain/places';
+import { resortAt, withoutResorts } from '@/domain/resortStay';
 import { stayAt } from '@/domain/roadTrip';
 import { splitByStay } from '@/domain/seasonalEvents';
 import { swipeKey } from '@/domain/swipe';
@@ -56,7 +57,7 @@ export function useDiscoverData(ctx: TripContext) {
     const city = catalogCityFor(focus);
     // Hors catalogue (Laponie, Islande…) : les lieux les plus connus de la région, jamais un écran vide.
     // Une ville du catalogue qui a peu de lieux est complétée par ceux des environs.
-    const places = city ? withStayPlaces(catalogPlacesOf(city.key), around?.places ?? []) : (around?.places ?? []);
+    const near = city ? withStayPlaces(catalogPlacesOf(city.key), around?.places ?? []) : (around?.places ?? []);
     const reachKm = city ? null : (around?.reachKm ?? null);
     const agreement = groupAgreement(rows, trip, me.id);
     const myRow = interestsOf(rows, tripId, me.id);
@@ -64,11 +65,13 @@ export function useDiscoverData(ctx: TripContext) {
     const steps: PlacedStep[] = sortByStart(events.filter((event) => canView(event, me.id, trip)))
       .map((event) => ({ event, point: startPointOf(event) }))
       .filter((step): step is PlacedStep => step.point !== null && step.event.type !== 'flight');
-    // Station de ski (hors catalogue) : son point sert de centre, et l'écran lui ajoute sa carte.
-    const resort = city ? null : skiResortFor(focus);
     // Sans ville du catalogue : un lieu que l'app sait placer (station, idée de « Où partir ? »), sinon le milieu des étapes.
     const known = city ? null : knownStopPoint(focus);
     const center = city?.center ?? known ?? around?.center ?? centerOf(steps.map((step) => step.point));
+    // Un voyage « Ski » dans le village d'en bas compte aussi : c'est la station au-dessus qui intéresse.
+    const resort = city ? null : (skiResortFor(focus) ?? (trip.type === 'ski' && center ? resortAt(center, skiResorts()) : null));
+    // On reste dans SA station : aucune autre n'est proposée, et la sienne a déjà sa carte.
+    const places = resort ? withoutResorts(near, skiResorts()) : near;
     // Road trip : les jours de l'étape regardée quand ils sont connus, sinon tout le voyage.
     const stay = stayAt(trip.destination, trip.startDate, trip.endDate, focus);
     const seasonal = splitByStay(SEASONAL_EVENTS, city?.key, stay, todayISO(new Date(), trip.timezone));

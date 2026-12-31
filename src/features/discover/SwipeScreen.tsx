@@ -10,6 +10,7 @@ import type { GeoPoint } from '@/domain/itinerary';
 import { POLAR_IDEAS, polarCard, polarKeyOf, polarKeysFor } from '@/domain/polarIdeas';
 import { scorePlace, type RankedPlace } from '@/domain/places';
 import { tripDurationDays } from '@/domain/dates';
+import { resortReachKm } from '@/domain/resortStay';
 import { SWIPE_DECK_SIZE, SWIPE_RADIUS_KM, mustQuota, mustsLeft, swipeCenter, fullSwipeDeck, swipeKey, swipePool, themesWithoutIdeas, type SwipeAction } from '@/domain/swipe';
 import { eventPlaceKinds, featuredThemes, FEW_IDEAS, fittingEvents, fittingThemes, isWildStyle, tripStyle } from '@/domain/themeGroups';
 import { ideaKey } from '@/domain/wishes';
@@ -87,7 +88,9 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
     () => swipeCenter(data.steps.filter((step) => step.event.type === 'lodging').map((step) => ({ ownerId: step.event.ownerId, point: step.point })), data.city?.center ?? data.center, me.id, data.reachKm),
     [data.steps, data.city, data.center, data.reachKm, me.id],
   );
-  const candidates = useSwipeCandidates(ctx, data.places);
+  const candidates = useSwipeCandidates(ctx, data.places, data.resort);
+  // En station de ski, on reste tout près : le cercle grandit seulement s'il n'y a pas de quoi remplir le paquet.
+  const closeKm = data.resort && center ? resortReachKm(candidates, center.point, [SWIPE_DECK_SIZE, SWIPE_DECK_SIZE]) : null;
   // Le catalogue du séjour peut arriver juste après l'ouverture : on le prend tant que rien n'est répondu.
   const [history, setHistory] = useState<{ placeId: string; action: Action }[]>([]);
   const [drawn, setDrawn] = useState(candidates.length);
@@ -96,9 +99,9 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const full = !wild && !datesOnly;
   /** Les lieux où tirer les cartes : ceux de mes thèmes, ou tous. */
   const poolOf = (all: boolean) =>
-    swipePool(candidates, { themes, kinds, profiles: data.profiles, center, wide: all, reachKm: data.reachKm });
+    swipePool(candidates, { themes, kinds, profiles: data.profiles, center, wide: all, reachKm: data.reachKm, closeKm });
   /** Toutes les idées, mais jamais au-delà des 15 km annoncés : plus loin, c'est la personne qui le demande. */
-  const poolAround = () => swipePool(candidates, { themes: [], profiles: data.profiles, center, reachKm: data.reachKm });
+  const poolAround = () => swipePool(candidates, { themes: [], profiles: data.profiles, center, reachKm: data.reachKm, closeKm });
   // Grand Nord : ce qu'on vient y faire (traîneau, rennes, aurores…) passe en premier, si ça va avec les thèmes.
   const themeKey = themes.join();
   const polar = useMemo(

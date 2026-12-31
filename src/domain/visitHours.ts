@@ -6,8 +6,8 @@
  */
 import type { StartRange } from './freeSlot';
 import { openingOn } from './osmHours';
-import type { Place, PlaceKind } from './places';
-import type { OddKind, TopKind } from './tops';
+import type { Place, PlaceKind, PreciseKind } from './places';
+import { OUTDOOR_TRADES } from './trades';
 import type { ISODate } from './types';
 
 const between = (from: number, to: number): StartRange => ({ from: from * 60, to: to * 60 });
@@ -96,10 +96,13 @@ const USUAL: Readonly<Record<PlaceKind, readonly StartRange[]>> = {
   petShop: SHOP,
   guide: SHOP,
   travelAgency: SHOP,
+  localShop: SHOP,
+  resortFun: PLAY,
 };
 
 /** Un sommet, un glacier, un parc national : rangés avec les points de vue, mais c'est une sortie de la journée. */
-const BIG_OUTDOORS: readonly (TopKind | OddKind)[] = ['mountain', 'nationalpark', 'volcano', 'canyon', 'glacier', 'hike', 'ski'];
+const BIG_OUTDOORS: readonly PreciseKind[] = ['mountain', 'nationalpark', 'volcano', 'canyon', 'glacier', 'hike', 'ski', ...OUTDOOR_TRADES];
+const AT_NIGHT: readonly PreciseKind[] = ['nightclub', 'casino'];
 
 /** Rien ne se propose après 23 h 30. */
 const LATEST = 23 * 60 + 30;
@@ -109,7 +112,7 @@ const LATEST = 23 * 60 + 30;
  * on arrive une heure avant la fermeture au plus tard (ou le temps de la visite, si elle est plus courte).
  */
 export function visitStarts(place: Pick<Place, 'kind' | 'hours' | 'topKind'>, day: ISODate, durationMin: number): readonly StartRange[] {
-  const usual = place.topKind && BIG_OUTDOORS.includes(place.topKind) ? OUTDOORS : USUAL[place.kind];
+  const usual = place.topKind && BIG_OUTDOORS.includes(place.topKind) ? OUTDOORS : place.topKind && AT_NIGHT.includes(place.topKind) ? [between(21, 23)] : USUAL[place.kind];
   const open = openingOn(place.hours, day);
   if (!open) return usual;
   const stay = Math.min(durationMin, 60);

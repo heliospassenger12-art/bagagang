@@ -22,6 +22,7 @@ import { haversineMeters, isValidLatitude, isValidLongitude, type GeoPoint } fro
 import type { ID, ISODate, ISODateTime, InterestTheme, PlanEvent, TimeZone } from './types';
 import { mainDestination } from './roadTrip';
 import { capacityFromOsm, sportsFromOsm, type SpectatorSport } from './sports';
+import { FUN_TRADE_THEMES, isShopTrade, tradeOf, type Trade } from './trades';
 
 export type PlaceKind =
   | 'monument'
@@ -93,7 +94,13 @@ export type PlaceKind =
   | 'vet'
   | 'petShop'
   | 'guide'
-  | 'travelAgency';
+  | 'travelAgency'
+  // Station de ski (`trades.ts`) : boutiques et services du village, activités que les autres genres ne disent pas.
+  | 'localShop'
+  | 'resortFun';
+
+/** Genre plus précis que `PlaceKind` : « Cascade » (tops), « Rocher » (insolites), « Fromagerie » (métiers d'une station). */
+export type PreciseKind = TopKind | OddKind | Trade;
 
 /** 0 = gratuit, 1 = € (petit prix), 2 = €€, 3 = €€€. */
 export type PriceLevel = 0 | 1 | 2 | 3;
@@ -122,6 +129,8 @@ export interface Place extends GeoPoint {
   phone?: string | null;
   /** Site web écrit dans OpenStreetMap (toujours en https), sinon rien. */
   website?: string | null;
+  /** Page du menu écrite dans OpenStreetMap (toujours en https), sinon rien. */
+  menu?: string | null;
   /** Stade ou salle : sports qu'on y joue, d'après l'étiquette `sport` d'OpenStreetMap. */
   sports?: SpectatorSport[];
   /** Stade ou salle : nombre de places écrit dans OpenStreetMap. */
@@ -139,8 +148,8 @@ export interface Place extends GeoPoint {
   commonsFile?: string | null;
   /** Article Wikipédia (fr) d'où vient la description (CC BY-SA 4.0) : crédité sur la fiche du lieu. */
   wikipedia?: string | null;
-  /** Lieu venu des relevés des « tops » (destination hors catalogue) : son genre précis (« Cascade », « Lac »). */
-  topKind?: TopKind | OddKind;
+  /** Son genre précis (« Cascade », « Lac », « Magasin de sport »), quand on le connaît. */
+  topKind?: PreciseKind;
   /** Lieu insolite : sa petite phrase (Wikidata), '' si elle n'existe pas en français. Absent : lieu ordinaire. */
   odd?: string;
   /** Table à langer : seulement si OpenStreetMap l'écrit (`changing_table=yes`). Absent : on ne sait pas. */
@@ -899,6 +908,8 @@ export const EXTRA_KINDS: readonly PlaceKind[] = [...THRILL_KINDS, 'playground',
 const SAME_PLACE_METERS = 150;
 /** Une via ferrata, une tyrolienne ou une piste est dessinée en plusieurs tronçons du même nom : un seul lieu à moins de 2 km. */
 const SAME_LINE_METERS = 2000;
+/** Un zoo ou un parc est vaste : son entrée et son dessin sont parfois à 200 m l'un de l'autre. */
+const SAME_PARK_METERS = 600;
 const LINE_KINDS: readonly PlaceKind[] = ['viaFerrata', 'zipLine', ...POLAR_KINDS];
 
 /**
@@ -914,7 +925,7 @@ function placeDeduper(): (place: Pick<Place, 'id' | 'name' | 'kind' | 'latitude'
     if (label) {
       const key = `${label}|${place.kind}`;
       const points = byName.get(key) ?? [];
-      const near = LINE_KINDS.includes(place.kind) ? SAME_LINE_METERS : SAME_PLACE_METERS;
+      const near = LINE_KINDS.includes(place.kind) ? SAME_LINE_METERS : FUN_PARK_KINDS.includes(place.kind) ? SAME_PARK_METERS : SAME_PLACE_METERS;
       if (points.some((point) => haversineMeters(point, place) < near)) return false;
       points.push({ latitude: place.latitude, longitude: place.longitude });
       byName.set(key, points);
@@ -1122,11 +1133,16 @@ export const DEFAULT_DURATION_BY_KIND: Record<PlaceKind, number> = {
   petShop: 20,
   guide: 30,
   travelAgency: 30,
+  localShop: 20,
+  resortFun: 90,
 };
 
 export function isPlaceKind(value: unknown): value is PlaceKind {
   return typeof value === 'string' && Object.keys(DEFAULT_DURATION_BY_KIND).includes(value);
 }
+
+/** Boutiques d'une station (et loueurs de skis) : on les cherche, on ne les propose pas comme une envie. */
+export const isShopKind = (kind: PlaceKind): boolean => kind === 'localShop' || kind === 'skiShop';
 
 /** Guides et agences (« Excursions ») : l'étiquette le dit (`office=guide`, `shop=travel_agency`), jamais le nom. */
 export const GUIDE_FILTERS = { guides: ['["office"="guide"]'], agencies: ['["shop"="travel_agency"]'] } as const;
@@ -1138,14 +1154,47 @@ function guideKind(tags: Record<string, string>): PlaceKind | null {
 
 /**
  * Façon de lire une réponse : `places` (lieux à visiter, restaurants, loisirs), `daily` (commerces
- * utiles : supermarché, épicerie, boulangerie, pharmacie), `venues` (stades et salles de match) ou
- * `guides` (guides et agences de voyages : aucun goût, jamais mélangés aux idées de sortie).
+ * utiles : supermarché, épicerie, boulangerie, pharmacie), `venues` (stades et salles de match),
+ * `guides` (guides et agences de voyages : aucun goût, jamais mélangés aux idées de sortie) ou `resort` (tout ce
+ * qu'il y a au pied d'une station de ski, sauf les tables : boutiques, services, activités).
  * Le même élément n'a pas le même rôle selon la demande : une boulangerie-café est un café dans les
  * idées de sortie, une boulangerie dans « Sur place ».
  */
-export type OsmMode = 'places' | 'daily' | 'venues' | 'guides';
+export type OsmMode = 'places' | 'daily' | 'venues' | 'guides' | 'resort';
 
-function kindFor(tags: Record<string, string>, mode: OsmMode): { kind: PlaceKind; themes: InterestTheme[] } | null {
+interface ReadKind {
+  kind: PlaceKind;
+  themes: InterestTheme[];
+  topKind?: Trade;
+}
+
+/** Une boutique qui garde son genre à elle, même en station : un loueur de skis se cherche parmi la neige. */
+const OWN_SHOPS: readonly PlaceKind[] = ['skiShop', 'themedShop', 'farmShop'];
+/** Activités gardées même sans nom sur la carte : une patinoire reste une patinoire. L'app écrit alors leur genre. */
+const NAMELESS: readonly (PlaceKind | Trade)[] = [
+  'iceRink', 'iceSkating', 'bowling', 'miniGolf', 'arcade', 'escapeGame', 'cinema', 'sledRun', 'sleighRide', 'snowPark', 'zipLine', 'viaFerrata', 'adventurePark', 'paragliding', 'karting', 'pool',
+  'horseRiding', 'golf', 'skiSchool', 'skiShop', 'playground', 'indoorPlay', 'library',
+  'sledcoaster', 'dogsled', 'snowmobile', 'bobsleigh', 'curling', 'ride', 'racket', 'archery', 'skatepark', 'bikepark', 'fishing',
+  'bakery', 'supermarket', 'grocery', 'pharmacy', 'laundry', 'passes', 'touristoffice', 'postoffice', 'lockers', 'press', 'tobacco',
+];
+const CLOSED_TO_ALL = ['private', 'no', 'customers', 'members', 'permit'];
+
+function resortKind(tags: Record<string, string>): ReadKind | null {
+  const guide = guideKind(tags);
+  if (guide) return { kind: guide, themes: [] };
+  const known = osmKind(tags);
+  const trade = tradeOf(tags);
+  const precise = (): ReadKind | null =>
+    trade === null ? null : isShopTrade(trade) ? { kind: 'localShop', themes: [], topKind: trade } : { kind: 'resortFun', themes: [...FUN_TRADE_THEMES[trade]], topKind: trade };
+  if (tags.shop) return known && OWN_SHOPS.includes(known.kind) ? known : precise();
+  // Une luge sur rails est aussi une « attraction » : le métier dit mieux.
+  if (trade && (tags.attraction || !known)) return precise();
+  // Les tables sont déjà dans les cases du séjour, avec leur cuisine.
+  return known && !EATING_KINDS.includes(known.kind) ? known : null;
+}
+
+function kindFor(tags: Record<string, string>, mode: OsmMode): ReadKind | null {
+  if (mode === 'resort') return resortKind(tags);
   if (mode === 'daily') {
     const kind = dailyKind(tags);
     return kind ? { kind, themes: [] } : null;
@@ -1187,6 +1236,20 @@ export function safeWebsite(value: unknown): string | null {
   return url.toString();
 }
 
+/** Le site écrit sur la carte, quelle que soit l'étiquette qui le porte ; la première adresse sûre gagne. */
+export function websiteOf(tags: Readonly<Record<string, string>>): string | null {
+  for (const key of ['website', 'contact:website', 'url', 'contact:url', 'website:fr']) {
+    const site = safeWebsite(tags[key]);
+    if (site) return site;
+  }
+  return null;
+}
+
+/** La page du menu, quand la carte la donne. */
+export function menuOf(tags: Readonly<Record<string, string>>): string | null {
+  return safeWebsite(tags['website:menu']) ?? safeWebsite(tags['menu:url']) ?? safeWebsite(tags['contact:menu']);
+}
+
 /** Chiens : seulement les trois valeurs claires de l'étiquette `dog` ; toute autre valeur est ignorée. */
 function dogRuleOf(tags: Record<string, string>): DogRule | null {
   const value = tags.dog;
@@ -1222,23 +1285,26 @@ export function placesFromOverpass(json: unknown, mode: OsmMode = 'places'): Pla
   for (const raw of elements as OverpassElement[]) {
     const tags = raw?.tags ?? {};
     const brand = brandOf(tags);
-    const name = (tags['name:fr'] || readableName(tags) || (mode === 'daily' ? (brand ?? '') : '')).trim().slice(0, 80);
+    const name = (tags['name:fr'] || readableName(tags) || (mode === 'daily' || mode === 'resort' ? (brand ?? '') : '')).trim().slice(0, 80);
     const latitude = raw?.lat ?? raw?.center?.lat;
     const longitude = raw?.lon ?? raw?.center?.lon;
-    if ((!name && mode !== 'daily') || !isValidLatitude(latitude) || !isValidLongitude(longitude)) continue;
+    if ((!name && mode !== 'daily' && mode !== 'resort') || !isValidLatitude(latitude) || !isValidLongitude(longitude)) continue;
     const kind = kindFor(tags, mode);
+    if (!name && mode === 'resort' && (!kind || !NAMELESS.includes(kind.topKind ?? kind.kind) || CLOSED_TO_ALL.includes(tags.access ?? ''))) continue;
     if (!kind || saysClosed(name, tags.opening_hours ?? '', kind.kind)) continue;
     const id = `osm:${raw.type}/${raw.id}`;
     // Un même lieu nommé deux fois (nœud et bâtiment) : on garde le premier.
     if (!fresh({ id, name, kind: kind.kind, latitude, longitude })) continue;
     const phone = phoneOf(tags);
-    const website = safeWebsite(tags.website ?? tags['contact:website']);
+    const website = websiteOf(tags);
+    const menu = EATING_KINDS.includes(kind.kind) ? menuOf(tags) : null;
     const dogs = dogRuleOf(tags);
     places.push({
       id,
       city: null,
       name,
       kind: kind.kind,
+      ...(kind.topKind ? { topKind: kind.topKind } : {}),
       themes: kind.themes,
       latitude,
       longitude,
@@ -1251,6 +1317,7 @@ export function placesFromOverpass(json: unknown, mode: OsmMode = 'places'): Pla
       brand,
       ...(phone ? { phone } : {}),
       ...(website ? { website } : {}),
+      ...(menu ? { menu } : {}),
       ...(mode === 'venues' ? { sports: sportsFromOsm(tags.sport), capacity: capacityFromOsm(tags.capacity) } : {}),
       escaleStars: null,
       bookingAdvised: false,

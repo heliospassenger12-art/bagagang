@@ -5,7 +5,7 @@ import type { Place, PlaceKind } from '@/domain/places';
 import { Icon } from '@/ui';
 import { brand } from '@/ui/brand';
 
-import { KIND_ICONS } from './discoverDisplay';
+import { placeIcon } from './discoverDisplay';
 import { kindDrawing } from './kindArt';
 
 const { lagon, corail, soleil, sable, nuit } = brand.colors;
@@ -48,7 +48,7 @@ export function PlainCard({ place }: { place: Pick<Place, 'id' | 'kind' | 'topKi
           <View style={[styles.halo, { borderColor: look.disc }]} />
           <View style={[styles.halo, styles.wide, { borderColor: look.disc }]} />
           <View style={[styles.disc, { backgroundColor: look.disc }]}>
-            <Icon name={KIND_ICONS[place.kind]} size={84} color={look.ink} />
+            <Icon name={placeIcon(place)} size={84} color={look.ink} />
           </View>
         </>
       )}

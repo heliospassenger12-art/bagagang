@@ -5,6 +5,7 @@
 import { isCompanionFilter, type CompanionFilter } from './companions';
 import { SNOW_KINDS, type Place, type PlaceKind, type RankedPlace } from './places';
 import { fitsShelf, type ShelfKey } from './shelves';
+import type { FunTrade } from './trades';
 import type { TripStyle } from './themeGroups';
 
 export const FAMILIES = ['see', 'eat', 'nature', 'fun', 'out', 'relax', 'shop'] as const;
@@ -30,7 +31,15 @@ const ALSO: Readonly<Partial<Record<FamilyKey, readonly PlaceKind[]>>> = {
   nature: ['park', 'viewpoint', 'beach', 'harbor', 'horseRiding', 'nordicSki', 'snowshoe', 'skiTour'],
   fun: ['escapeGame', 'arcade', 'guide', 'travelAgency'],
   relax: ['gym', 'library'],
-  shop: ['skiShop'],
+  shop: ['skiShop', 'localShop'],
+};
+
+/** Où va chaque activité de station ; sans précision, avec « S'amuser ». */
+const TRADES_IN: Readonly<Partial<Record<FamilyKey, readonly FunTrade[]>>> = {
+  fun: ['sledcoaster', 'dogsled', 'snowmobile', 'bobsleigh', 'curling', 'ride', 'sportscentre', 'racket', 'archery', 'skatepark', 'bikepark', 'fishing', 'casino'],
+  snow: ['dogsled', 'snowmobile', 'bobsleigh', 'sledcoaster'],
+  out: ['nightclub', 'casino'],
+  nature: ['refuge', 'fishing', 'bikepark'],
 };
 
 /** Un genre que son rayon prend mais que la famille laisse à une autre : on ne s'amuse pas chez un loueur de skis. */
@@ -38,6 +47,7 @@ const NOT: Readonly<Partial<Record<FamilyKey, readonly PlaceKind[]>>> = { see: [
 
 export function inFamily(key: FamilyKey, place: Place): boolean {
   if (NOT[key]?.includes(place.kind)) return false;
+  if (place.kind === 'resortFun') return place.topKind ? (TRADES_IN[key]?.some((trade) => trade === place.topKind) ?? false) : key === 'fun';
   return SHELVES_OF[key].some((shelf) => fitsShelf(shelf, place)) || (ALSO[key]?.includes(place.kind) ?? false);
 }
 

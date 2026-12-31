@@ -1,6 +1,6 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { atPlace, knownDestination, townOfZone } from '@/data/destinations';
 import { webSearchUrl } from '@/data/transport/build';
@@ -10,7 +10,7 @@ import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl } from 
 import { shortPlaceName } from '@/domain/placeNames';
 import { dailyGroupsFor, type DailyGroup } from '@/domain/places';
 import { dailyPlaces, type DailyPlace } from '@/domain/tripCatalog';
-import { fromTown, kindLabel } from '@/features/discover/discoverDisplay';
+import { fromTown, kindLabel, placePath } from '@/features/discover/discoverDisplay';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
@@ -121,7 +121,12 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
                           <View key={item.place.id}>
                             {index > 0 ? <Divider inset={spacing.md} /> : null}
                             <View style={[styles.row, { gap: spacing.sm, padding: spacing.md }]} testID={`daily-place-${item.place.id}`}>
-                              <View style={[styles.flex, { gap: 2 }]}>
+                              <Pressable
+                                style={[styles.flex, { gap: 2 }]}
+                                onPress={() => router.push(placePath(ctx.tripId, item.place.id) as Href)}
+                                accessibilityRole="button"
+                                accessibilityLabel={`${t('stay.daily.sheetA11y', { name })}. ${facts}`}
+                                testID={`daily-open-${item.place.id}`}>
                                 <Text variant="body" weight="semibold" numberOfLines={2}>
                                   {name}
                                 </Text>
@@ -143,7 +148,7 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
                                     {item.place.phone}
                                   </Text>
                                 ) : null}
-                              </View>
+                              </Pressable>
                               {item.place.phone && Platform.OS !== 'web' ? (
                                 <IconButton
                                   icon="call-outline"

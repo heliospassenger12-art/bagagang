@@ -6,7 +6,7 @@ import type { Place } from '@/domain/places';
 import { t } from '@/i18n';
 import { Icon, RemoteImage, Text, useTheme } from '@/ui';
 
-import { KIND_ICONS, kindLabel } from './discoverDisplay';
+import { placeIcon, kindLabel } from './discoverDisplay';
 import { kindDrawing } from './kindArt';
 import { usePlacePhoto } from './usePlacePhoto';
 
@@ -26,7 +26,7 @@ export function PlaceThumb({ place, size = 48 }: { place: Place; size?: number }
     <View
       style={[styles.box, { width: size, height: size, backgroundColor: colors.primarySoft, borderRadius: radius.md }]}
       testID={showPhoto ? 'place-thumb-photo' : drawing ? 'place-thumb-drawing' : 'place-thumb-icon'}>
-      <Icon name={KIND_ICONS[place.kind]} size={Math.round(size / 2)} tone="primary" />
+      <Icon name={placeIcon(place)} size={Math.round(size / 2)} tone="primary" />
       {showPhoto ? (
         <RemoteImage
           source={{ uri: size > 100 ? photo.url : thumbUrl(photo) }}

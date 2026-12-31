@@ -3,12 +3,11 @@
  * (l'écran écrit toujours « Illustration »). Logique pure.
  */
 import { polarKeyOf } from './polarIdeas';
-import type { Place, PlaceKind } from './places';
-import type { OddKind, TopKind } from './tops';
+import type { Place, PreciseKind } from './places';
 import { worshipKindOf } from './worship';
 
-/** Genres précis des « tops » : le dessin qui leur va ; les autres (cascade, volcan…) gardent leur icône. */
-const FOR_TOP: Readonly<Partial<Record<TopKind | OddKind, PlaceKind>>> = {
+/** Genres précis (« tops », métiers d'une station) : le dessin qui leur va ; les autres (cascade, volcan…) gardent leur icône. */
+const FOR_TOP: Readonly<Partial<Record<PreciseKind, string>>> = {
   garden: 'park',
   beach: 'beach',
   park: 'themePark',
@@ -22,6 +21,20 @@ const FOR_TOP: Readonly<Partial<Record<TopKind | OddKind, PlaceKind>>> = {
   ski: 'skiSchool',
   spa: 'spa',
   theatre: 'theatre',
+  // Station de ski
+  greengrocer: 'market',
+  cheese: 'farmShop',
+  deli: 'farmShop',
+  winestore: 'winery',
+  gifts: 'shopping',
+  clothes: 'shopping',
+  sportshop: 'skiShop',
+  books: 'library',
+  gallery: 'museum',
+  dogsled: 'sledDogs',
+  snowmobile: 'snowmobile',
+  racket: 'sportTennis',
+  sportscentre: 'gym',
 };
 
 /** Clé du dessin, ou `null` si aucun ne dirait juste. */

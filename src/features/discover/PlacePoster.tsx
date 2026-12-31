@@ -7,7 +7,7 @@ import type { RankedPlace } from '@/domain/places';
 import { t } from '@/i18n';
 import { elevation, Icon, PressableScale, RemoteImage, Text, useTheme } from '@/ui';
 
-import { awayOf, KIND_ICONS, kindLabel, type AwayFrom } from './discoverDisplay';
+import { awayOf, placeIcon, kindLabel, type AwayFrom } from './discoverDisplay';
 import { kindDrawing } from './kindArt';
 import { usePlacePhoto } from './usePlacePhoto';
 
@@ -32,7 +32,7 @@ export function PlacePoster({ entry, width, height, selected = false, from, onPr
       style={[elevation(theme, 'md'), { width, height, borderRadius: radius.xl, backgroundColor: colors.surfaceAlt }]}
       testID={testID}>
       <View style={[StyleSheet.absoluteFill, styles.clip, { borderRadius: radius.xl, borderWidth: selected ? 4 : 3, borderColor: selected ? colors.accent : colors.surface }]}>
-        <Icon name={KIND_ICONS[place.kind]} size={40} tone="primary" />
+        <Icon name={placeIcon(place)} size={40} tone="primary" />
         {shown ? (
           <RemoteImage source={{ uri: thumbUrl(shown, 500) }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => setFailedUrl(shown.url)} accessibilityIgnoresInvertColors />
         ) : drawing ? (

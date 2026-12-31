@@ -9,6 +9,7 @@ import { isExploreKey, kindsIn, type ExploreKey } from '@/domain/families';
 import { servesAll } from '@/domain/foodTags';
 import { featuredPartnerPlace } from '@/domain/partners';
 import { balancedPicks, brandsOf, hasBrand, type Place, type RankedPlace } from '@/domain/places';
+import { RESORT_RINGS_KM } from '@/domain/resortStay';
 import { PartnerMention } from '@/features/partners';
 import { CatalogStatus } from '@/features/stay/CatalogStatus';
 import { closedLabel } from '@/features/stay/stayDisplay';
@@ -36,6 +37,8 @@ import { useAroundMe } from './useAroundMe';
 import { useExplorer } from './useExplorer';
 
 const PAGE = 15;
+/** En station de ski on reste tout près ; « Voir plus loin » ouvre la vallée. */
+const FARTHER_KM = RESORT_RINGS_KM[RESORT_RINGS_KM.length - 1];
 const HINTS = { baby: 'discover.screen.withBabyHint', child: 'discover.screen.withChildHint', pet: 'discover.screen.withPetHint' } as const;
 const labelOf = (place: Place) => kindLabel(place.kind, place.topKind, place.name);
 
@@ -182,6 +185,18 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
         list.slice(0, limit).map((entry) => card(entry))
       )}
       {list.length > limit ? <Button title={tn('discover.screen.moreCount', list.length - limit)} variant="ghost" icon="chevron-down" onPress={() => setLimit(limit + PAGE)} testID="discover-more" /> : null}
+      {resort && anchor?.key === 'city' && list.length <= limit && reachKm < FARTHER_KM ? (
+        <Button
+          title={t('discover.screen.farther')}
+          variant="ghost"
+          icon="expand-outline"
+          onPress={() => {
+            setRadius(FARTHER_KM);
+            setLimit(Math.max(limit, list.length + PAGE));
+          }}
+          testID="discover-farther"
+        />
+      ) : null}
       <CatalogStatus stay={stayCatalog} when="pending" compact />
       {/* Jamais autour de moi : la recherche enverrait ma position à OpenStreetMap. */}
       {anchor && !nearMe ? <OsmCard center={anchor} radiusKm={searchKm} snow={resort !== null || ctx.trip.type === 'ski' || family === 'snow'} /> : null}

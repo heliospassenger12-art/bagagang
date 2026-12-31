@@ -3,7 +3,7 @@ import { FlatList, View } from 'react-native';
 
 import type { Idea, IdeaCity } from '@/domain/ideas';
 import { regionBeside } from '@/domain/towns';
-import { KIND_ICONS } from '@/features/discover/discoverDisplay';
+import { placeIcon } from '@/features/discover/discoverDisplay';
 import { t } from '@/i18n';
 import { townArt } from '@/services/townArt';
 import { EmptyState, useTheme } from '@/ui';
@@ -33,7 +33,7 @@ export function IdeaList({ ideas, onOpen, inCountry = false, ranked = false }: I
           subtitle={[placeKind(item.place), ideaWhere(item, inCountry)].filter(Boolean).join(' · ')}
           note={item.place.odd || undefined}
           source={photoSource(item.photo, 250)}
-          icon={KIND_ICONS[item.place.kind]}
+          icon={placeIcon(item.place)}
           rank={ranked ? index + 1 : undefined}
           onPress={() => onOpen(item)}
           testID={`idea-${index}`}

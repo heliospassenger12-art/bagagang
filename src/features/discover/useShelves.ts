@@ -3,8 +3,9 @@ import { useMemo } from 'react';
 import type { TripContext } from '@/data/hooks';
 import { isCompanionOnly } from '@/domain/companions';
 import { familiesOf, snowyFor, type FamilyKey } from '@/domain/families';
-import { normalizeSearch, rankPlaces, type Place, type RankedPlace } from '@/domain/places';
+import { isEatingPlace, isShopKind, normalizeSearch, rankPlaces, type Place, type RankedPlace } from '@/domain/places';
 import { shelvesOf, type Shelf } from '@/domain/shelves';
+import { resortReachKm } from '@/domain/resortStay';
 import { SIGHT_KM } from '@/domain/sights';
 import { kindFits, tripStyle } from '@/domain/themeGroups';
 import { areaPlaces } from '@/domain/tripCatalog';
@@ -26,13 +27,22 @@ export function withStayPlaces(places: readonly Place[], more: readonly Place[])
   return [...places, ...extra];
 }
 
+/** Boutiques du village et petites activités (`public/neige/`) : seulement quand on séjourne dans la station, pas dans la grande ville d'en dessous. */
+export const fitsStay = (place: Pick<Place, 'kind'>, resort: DiscoverData['resort']): boolean => resort !== null || (place.kind !== 'localShop' && place.kind !== 'resortFun');
+
+/** Jusqu'où l'on regarde d'office depuis le centre : en station, tout près ; ailleurs, la ville et ses environs. */
+export function stayReachKm(data: Pick<DiscoverData, 'resort' | 'center' | 'reachKm'>, places: readonly Place[]): number {
+  if (data.resort && data.center) return resortReachKm(places.filter((place) => !isShopKind(place.kind) && !isEatingPlace(place)), data.center);
+  return Math.max(SIGHT_KM, data.reachKm ?? 0);
+}
+
 function useRanked(ctx: TripContext, data: DiscoverData): RankedPlace[] {
   const stay = useStayCatalog(ctx, { auto: false });
   const style = tripStyle(ctx.trip);
   return useMemo(() => {
-    const pool = withStayPlaces(data.places, areaPlaces(stay.area)).filter((place) => !isCompanionOnly(place.kind) && kindFits(place.kind, style));
-    return rankPlaces(pool, { profiles: data.profiles, anchor: data.center, radiusKm: Math.max(SIGHT_KM, data.reachKm ?? 0) });
-  }, [data.places, data.profiles, data.center, data.reachKm, stay.area, style]);
+    const pool = withStayPlaces(data.places, areaPlaces(stay.area)).filter((place) => !isCompanionOnly(place.kind) && kindFits(place.kind, style) && fitsStay(place, data.resort));
+    return rankPlaces(pool, { profiles: data.profiles, anchor: data.center, radiusKm: stayReachKm(data, pool) });
+  }, [data, stay.area, style]);
 }
 
 /** Les rayons du voyage, pour sa page (« À ne pas manquer »). */

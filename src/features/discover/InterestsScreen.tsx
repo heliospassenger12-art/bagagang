@@ -5,7 +5,8 @@ import { StyleSheet, View } from 'react-native';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { searchPlaces } from '@/domain/places';
 import { eventPlaceKinds, FEW_IDEAS, featuredThemes, fittingEvents, fittingThemes, isWildStyle, tripStyle, trustsNearby, type Nearby } from '@/domain/themeGroups';
-import { swipeCenter, swipePool } from '@/domain/swipe';
+import { resortReachKm } from '@/domain/resortStay';
+import { SWIPE_DECK_SIZE, swipeCenter, swipePool } from '@/domain/swipe';
 import { isFromProfile } from '@/domain/profile';
 import type { InterestTheme } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -81,14 +82,14 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
   const nearby = settled ? settled.nearby : nearbyNow;
   const settle = () => setSettled((value) => value ?? { nearby: nearbyNow });
   // Combien d'idées « Ça vous tente ? » aurait à montrer (mêmes règles) : s'il y en a peu, on le dit AVANT.
-  const candidates = useSwipeCandidates(ctx, places);
+  const candidates = useSwipeCandidates(ctx, places, data.resort);
   const known = useMemo(() => {
     const lodgings = data.steps.filter((step) => step.event.type === 'lodging').map((step) => ({ ownerId: step.event.ownerId, point: step.point }));
     const center = swipeCenter(lodgings, data.city?.center ?? data.center, me.id, data.reachKm);
     // Des envies à dates (concert, festival) ont leur suite, même sans lieu connu.
     if (eventTastes.some((taste) => eventPlaceKinds([taste]).length === 0)) return FEW_IDEAS;
     const wanted = themes.length + eventTastes.length > 0 ? themes : featuredThemes(style);
-    return swipePool(candidates, { themes: wanted, kinds: eventPlaceKinds(eventTastes), profiles: data.profiles, center, reachKm: data.reachKm }).length;
+    return swipePool(candidates, { themes: wanted, kinds: eventPlaceKinds(eventTastes), profiles: data.profiles, center, reachKm: data.reachKm, closeKm: data.resort && center ? resortReachKm(candidates, center.point, [SWIPE_DECK_SIZE, SWIPE_DECK_SIZE]) : null }).length;
   }, [candidates, data, eventTastes, me.id, themes, style]);
   const wild = isWildStyle(style);
   const wishes = useMemo(() => myRow?.wishes ?? [], [myRow]);

@@ -6,7 +6,7 @@ import type { Place, RankedPlace } from '@/domain/places';
 import { t } from '@/i18n';
 import { Icon, PressableScale, RemoteImage, Text, elevation, useTheme } from '@/ui';
 
-import { awayOf, KIND_ICONS, kindLabel, type AwayFrom } from './discoverDisplay';
+import { awayOf, placeIcon, kindLabel, type AwayFrom } from './discoverDisplay';
 import { kindDrawing } from './kindArt';
 import { usePlacePhoto } from './usePlacePhoto';
 
@@ -100,7 +100,7 @@ function ShelfPhoto({ place }: { place: Place }) {
   const drawing = shown ? null : kindDrawing(place);
   return (
     <View style={[styles.photo, { backgroundColor: colors.primarySoft, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg }]}>
-      <Icon name={KIND_ICONS[place.kind]} size={40} tone="primary" />
+      <Icon name={placeIcon(place)} size={40} tone="primary" />
       {shown ? (
         <RemoteImage source={{ uri: thumbUrl(shown, 500) }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => setFailedUrl(shown.url)} accessibilityIgnoresInvertColors />
       ) : drawing ? (

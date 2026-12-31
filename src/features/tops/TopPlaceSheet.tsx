@@ -4,6 +4,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { appleMapsPlaceUrl, googleMapsPlaceUrl } from '@/domain/itinerary';
 import { photoCredit } from '@/domain/placePhotos';
 import { WORLD_SCOPE, type TopPlace } from '@/domain/tops';
+import { PlaceLinkButtons } from '@/features/discover/PlaceLinkButtons';
 import { t } from '@/i18n';
 import { openOfficialLink } from '@/services/officialLinks';
 import { openMapLink } from '@/services/places';
@@ -59,6 +60,7 @@ export function TopPlaceSheet({ place, warning, visible, onClose, onClosed, onCr
             </View>
           ) : null}
           <Button title={t('tops.createTrip')} icon="airplane-outline" onPress={() => onCreateTrip(place)} fullWidth testID="top-create-trip" />
+          <PlaceLinkButtons place={{ id: place.id, name: place.name, address: '' }} city={place.town ?? ''} />
           {place.point ? (
             <Button title={t('tops.map')} icon="map-outline" variant="secondary" onPress={() => void openMap()} fullWidth testID="top-map" />
           ) : null}
