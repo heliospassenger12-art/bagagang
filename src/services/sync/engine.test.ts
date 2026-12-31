@@ -13,11 +13,13 @@ import { computeBalances } from '@/domain/balances';
 import { makeAlbum, makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from '@/domain/testing';
 import { readExcursion, writeExcursionNotes } from '@/domain/excursion';
 import { DEFAULT_MONTAGE_EDIT } from '@/domain/montageEdit';
+import type { Place } from '@/domain/places';
 import { createBlankDesign } from '@/domain/postcards';
 import { UNNAMED } from '@/domain/users';
 import type { Checklist, Expense, ID, MediaItem, Montage, Postcard, Ticket, User, UserProfile } from '@/domain/types';
 import { completeLinkSignIn, forgetAccountLocally, linkAccount } from '@/services/account';
 import { sendTextMessage, toggleMessageReaction } from '@/services/chat';
+import { sendPlaceToChat } from '@/services/chatShare';
 import { ServiceError } from '@/services/errors';
 import { addIdeas, joinIdea, setMyInterestsShare } from '@/services/discover';
 import { createInvite, inviteLink, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
@@ -654,6 +656,28 @@ describe('deux téléphones', () => {
     } finally {
       mockIds.distinct = false;
     }
+  });
+
+  it('un lieu envoyé dans la discussion arrive avec sa fiche, qui s’ouvre sans rien avoir chargé', async () => {
+    const cafe: Place = {
+      id: 'osm:node/42', city: 'Lisbonne', name: 'Café du Chiado', kind: 'cafe', themes: [], latitude: 38.7107, longitude: -9.1421,
+      durationMin: 45, price: null, priceNote: '', hours: '', description: '', address: 'Rua Garrett 120', escaleStars: null, bookingAdvised: false,
+      source: 'osm', website: 'https://exemple.pt/', phone: '+351 000 000 000',
+    };
+    await aliceSharesTrip();
+    const { id } = await sendPlaceToChat(TRIP, cafe, ALICE);
+    await settle();
+    expect(syncState.get().rejectedCount).toBe(0);
+    const link = inviteLink(await createInvite(TRIP, ALICE), TRIP);
+    // La base en ligne n'a rien lu de lisible, en voyage chiffré.
+    if (SEALED) expect(JSON.stringify(server.tables.messages.get(id))).not.toContain('Chiado');
+
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    await joinTripWithCode(link, BRUNO);
+    const { website: _website, phone: _phone, ...sheet } = cafe;
+    expect(db.get('messages', id)).toMatchObject({ kind: 'attachment', attachment: { type: 'place', refId: 'osm:node/42', place: sheet } });
+    expect(JSON.stringify(db.get('messages', id))).not.toMatch(/exemple\.pt|\+351/);
   });
 
   it('sans réseau, les changements attendent puis partent au retour du réseau', async () => {

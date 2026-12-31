@@ -180,6 +180,18 @@ describe('ouvrir la discussion', () => {
     expect(one.view.pill).toBeNull();
   });
 
+  it('remonté aux messages survolés, le bouton les fait lire à la suite au lieu de retourner en bas sans les montrer', () => {
+    const one = phone([...said(30, true), ...said(30, false)]);
+    one.press();
+    expect(one.view.pill).toEqual({ count: 14, side: 'above' });
+    one.press();
+    expect(one.view.pill).toEqual({ count: 6, side: 'below' });
+    one.press();
+    expect(one.onScreen()).toEqual(expect.arrayContaining(['neuf17', 'neuf22']));
+    expect(one.unseen()).toEqual([]);
+    expect(one.view.pill).toBeNull();
+  });
+
   it('faire défiler du doigt : tout ce qui passe à l’écran est lu', () => {
     const one = phone([...said(30, true), ...said(20, false)]);
     one.drag(0);

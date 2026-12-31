@@ -45,6 +45,7 @@ describe('une étape envoyée dans la discussion dit quand elle a lieu', () => {
   it('son jour et son heure, à l’heure du lieu', () => {
     expect(stepWhen(dinner, 'Europe/Lisbon', trip)).toBe('sam. 15 mai · 20:00');
     expect(stepWhen(dinner, 'Europe/Paris', trip)).toBe('sam. 15 mai · 20:00 · Lisbonne (UTC+1)');
+    expect(stepWhen(dinner, 'Europe/London', trip)).toBe('sam. 15 mai · 20:00');
   });
 
   it('« Heure à préciser » quand on ne sait que le jour, jamais « 00:00 »', () => {

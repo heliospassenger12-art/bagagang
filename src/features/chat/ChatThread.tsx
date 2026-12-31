@@ -424,7 +424,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
               windowSize={11}
               testID="chat-list"
             />
-            {pill ? <UnseenPill pill={pill} onPress={press} /> : null}
+            {pill ? <UnseenPill key={pill.side} pill={pill} onPress={press} /> : null}
           </View>
         )}
 

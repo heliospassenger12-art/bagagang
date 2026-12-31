@@ -87,7 +87,7 @@ function StepTimeForm({ event, meId, onDone }: { event: PlanEvent; meId: ID; onD
       const startsAt = pickerDateToUtcKeeping(start, tz, { iso: event.startsAt, tz });
       await movePlanEvent(event.id, startsAt, meId);
       haptics.success();
-      onDone(startsAt !== event.startsAt);
+      onDone(Date.parse(startsAt) !== Date.parse(event.startsAt));
     } catch (error) {
       setSaving(false);
       toast.show(errorMessage(error), { tone: 'danger' });

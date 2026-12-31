@@ -6,7 +6,10 @@ import { elevation, Icon, motion, PressableScale, Text, useTheme } from '@/ui';
 
 import type { ReaderPill } from './chatReader';
 
-/** Petit bouton posé au-dessus de la barre de saisie : « 2 nouveaux », ou une simple flèche quand on relit loin en arrière. */
+/**
+ * Petit bouton posé sur la liste : « 2 nouveaux », ou une simple flèche quand on relit loin en arrière. Il se tient du côté où il
+ * mène : en haut, il ne cache pas le dernier message, que l'on vient de rejoindre.
+ */
 export function UnseenPill({ pill: { count, side }, onPress }: { pill: ReaderPill; onPress: () => void }) {
   const theme = useTheme();
   const { colors, spacing } = theme;
@@ -15,7 +18,7 @@ export function UnseenPill({ pill: { count, side }, onPress }: { pill: ReaderPil
     <Animated.View
       entering={FadeIn.duration(motion.base)}
       exiting={FadeOut.duration(motion.fast)}
-      style={[styles.place, { right: spacing.md, bottom: spacing.sm }]}>
+      style={[styles.place, { right: spacing.md }, side === 'above' ? { top: spacing.sm } : { bottom: spacing.sm }]}>
       <PressableScale
         onPress={onPress}
         haptic="selection"

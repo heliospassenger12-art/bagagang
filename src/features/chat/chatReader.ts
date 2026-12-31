@@ -221,11 +221,16 @@ export function createChatReader(show: (pill: ReaderPill | null) => void) {
       wake();
     },
 
-    /** Le bouton : au premier message pas encore vu ; si on y est déjà, ou s'il n'y en a pas, tout en bas. */
+    /**
+     * Le bouton : au premier message pas encore vu. Tout en bas s'il n'y en a pas, ou s'ils suivent juste ce qu'on lit et vont
+     * jusqu'au dernier : on voit alors les plus récents (sinon, en bas, on n'en verrait aucun).
+     */
     press(): void {
-      const first = oldest(missed());
-      if (first && !isNext(first)) goTo(first, true);
-      else goDown();
+      const ids = missed();
+      const first = oldest(ids);
+      const last = state.rows.find((row) => row.type === 'message');
+      if (!first || (isNext(first) && ids[0] === last?.key)) goDown();
+      else goTo(first, true);
     },
 
     /** Après un envoi : on descend voir son message, sans faire passer pour lus ceux qu'on survole. */

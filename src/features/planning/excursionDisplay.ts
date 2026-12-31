@@ -1,5 +1,5 @@
 /** Icônes et libellés des excursions guidées, et des événements en général (une excursion est rangée comme une activité). */
-import { formatDayShort, zonedDayOf } from '@/domain/dates';
+import { formatDayShort, formatTzOffset, zonedDayOf } from '@/domain/dates';
 import { eventDay, isHomeStay, startTimeKnown } from '@/domain/eventTime';
 import { readExcursion, type ExcursionKind } from '@/domain/excursion';
 import type { ID, PlanEvent, TimeZone, Trip } from '@/domain/types';
@@ -66,6 +66,9 @@ export function planEventWhen(event: PlanEvent, time: string, trip: TripDates | 
 export function stepWhen(event: PlanEvent, deviceTz: TimeZone, trip: TripDates | undefined): string {
   if (isHomeStay(event)) return planEventWhen(event, '', trip);
   const known = startTimeKnown(event);
-  const when = dayWithTime(event.startsAt, event.startTimezone, deviceTz, known);
+  const { startsAt, startTimezone } = event;
+  // Même heure ici et là-bas (Paris, Rome) : nommer la ville n'apprend rien, et la carte est étroite.
+  const sameClock = formatTzOffset(startsAt, startTimezone) === formatTzOffset(startsAt, deviceTz);
+  const when = dayWithTime(startsAt, startTimezone, sameClock ? startTimezone : deviceTz, known);
   return known ? when : `${when} · ${t('planning.timeMissing')}`;
 }

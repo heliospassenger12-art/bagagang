@@ -493,7 +493,7 @@ export const trip = {
     expense: { one: '{name} a noté une dépense', other: '{name} a noté {count} dépenses' },
     edit: { one: '{name} a modifié une dépense', other: '{name} a modifié {count} dépenses' },
     repayment: { one: '{name} a noté un remboursement', other: '{name} a noté {count} remboursements' },
-    move: { one: '{name} a déplacé « {title} »', other: '{name} a déplacé {count} étapes' },
+    move: { one: '{name} a déplacé « {title} »', other: '{name} a déplacé {count} étapes' },
     photo: { one: '{name} a ajouté une photo', other: '{name} a ajouté {count} photos' },
     ticket: { one: '{name} a ajouté un billet', other: '{name} a ajouté {count} billets' },
   },
