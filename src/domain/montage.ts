@@ -93,7 +93,7 @@ export function titleCardText(montage: Pick<Montage, 'title' | 'intro'>): string
 }
 
 /**
- * Nom de l'album créé dans l'app Photos : « Escale – <titre> ». Les caractères gênants pour un nom
+ * Nom de l'album créé dans l'app Photos : « BagaGang – <titre> ». Les caractères gênants pour un nom
  * d'album (retours à la ligne, « / ») sont remplacés.
  */
 export function photosAlbumName(title: string): string {
@@ -101,7 +101,7 @@ export function photosAlbumName(title: string): string {
     .replace(/[\\/\u0000-\u001f]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return `Escale – ${clean || 'Montage'}`.slice(0, 80);
+  return `BagaGang – ${clean || 'Montage'}`.slice(0, 80);
 }
 
 // ---------------------------------------------------------------------------

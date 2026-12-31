@@ -131,10 +131,10 @@ describe('textes par défaut', () => {
     expect(titleCardText({ title: 'Souvenirs de Rome', intro: '   ' })).toBe('Souvenirs de Rome');
   });
 
-  it('nomme l’album Photos « Escale – titre » sans caractère gênant', () => {
-    expect(photosAlbumName('Souvenirs de Rome')).toBe('Escale – Souvenirs de Rome');
-    expect(photosAlbumName('  Jour 1 / plage\nsoir ')).toBe('Escale – Jour 1 plage soir');
-    expect(photosAlbumName('   ')).toBe('Escale – Montage');
+  it('nomme l’album Photos « BagaGang – titre » sans caractère gênant', () => {
+    expect(photosAlbumName('Souvenirs de Rome')).toBe('BagaGang – Souvenirs de Rome');
+    expect(photosAlbumName('  Jour 1 / plage\nsoir ')).toBe('BagaGang – Jour 1 plage soir');
+    expect(photosAlbumName('   ')).toBe('BagaGang – Montage');
     expect(photosAlbumName('x'.repeat(200)).length).toBe(80);
   });
 });

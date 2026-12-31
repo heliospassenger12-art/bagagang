@@ -341,9 +341,9 @@ describe('modifier un montage', () => {
 
   it('un montage envoyé vers Photos redevient brouillon si la sélection change', async () => {
     const created = await montages.createMontage(TRIP, { title: 'Film', mediaIds: ['mine-1', 'mine-2'] }, 'me');
-    await montages.markExported(created.id, 'me', { albumName: 'Escale – Film' });
+    await montages.markExported(created.id, 'me', { albumName: 'BagaGang – Film' });
     const same = await montages.setMontageMedia(created.id, ['mine-1', 'mine-2'], 'me');
-    expect(same).toMatchObject({ status: 'exported', exportAlbumName: 'Escale – Film' });
+    expect(same).toMatchObject({ status: 'exported', exportAlbumName: 'BagaGang – Film' });
     expect(same.exportedAt).not.toBeNull();
     const changed = await montages.setMontageMedia(created.id, ['mine-2', 'mine-1'], 'me');
     expect(changed).toMatchObject({ status: 'draft', exportedAt: null, exportAlbumName: null });
@@ -460,8 +460,8 @@ describe('vidéo terminée', () => {
   it('note l’envoi vers Photos (auteur seulement) sans faire reculer un montage terminé', async () => {
     const created = await montages.createMontage(TRIP, { title: 'Film', share: GROUP }, 'me');
     await expectError(montages.markExported(created.id, 'lea'), 'forbidden');
-    const exported = await montages.markExported(created.id, 'me', { albumName: 'Escale – Film' });
-    expect(exported).toMatchObject({ status: 'exported', exportAlbumName: 'Escale – Film' });
+    const exported = await montages.markExported(created.id, 'me', { albumName: 'BagaGang – Film' });
+    expect(exported).toMatchObject({ status: 'exported', exportAlbumName: 'BagaGang – Film' });
     expect(exported.exportedAt).not.toBeNull();
     await montages.attachResult(created.id, { file: 'montages/v.mp4' }, 'me');
     const again = await montages.markExported(created.id, 'me');
@@ -577,15 +577,15 @@ describe('envoyer la sélection dans Photos', () => {
     expect(saveMock).not.toHaveBeenCalled();
   });
 
-  it('crée l’album « Escale – titre » et y ajoute les médias dans l’ordre du montage', async () => {
+  it('crée l’album « BagaGang – titre » et y ajoute les médias dans l’ordre du montage', async () => {
     const created = await ready();
     const progress: [number, number][] = [];
     const outcome = await montages.sendMontageToPhotos(created.id, 'me', (done, total) => progress.push([done, total]));
-    expect(outcome).toEqual({ status: 'album', albumName: 'Escale – Souvenirs de Rome', saved: 3, failed: 0, skipped: 0 });
+    expect(outcome).toEqual({ status: 'album', albumName: 'BagaGang – Souvenirs de Rome', saved: 3, failed: 0, skipped: 0 });
     // Accès complet demandé (lecture + écriture) : indispensable pour créer un album.
     expect(mockRequestPermissions).toHaveBeenCalledWith(false);
     expect(mockAlbumCreate).toHaveBeenCalledTimes(1);
-    expect(mockAlbumCreate).toHaveBeenCalledWith('Escale – Souvenirs de Rome', ['file:///app/media/mine-2.mp4'], false);
+    expect(mockAlbumCreate).toHaveBeenCalledWith('BagaGang – Souvenirs de Rome', ['file:///app/media/mine-2.mp4'], false);
     expect(mockAssetCreate.mock.calls).toEqual([
       ['file:///app/media/mine-1.jpg', { id: 'album-photos' }],
       ['file:///app/media/group-lea.jpg', { id: 'album-photos' }],
@@ -595,7 +595,7 @@ describe('envoyer la sélection dans Photos', () => {
       [2, 3],
       [3, 3],
     ]);
-    expect(row(created.id)).toMatchObject({ status: 'exported', exportAlbumName: 'Escale – Souvenirs de Rome' });
+    expect(row(created.id)).toMatchObject({ status: 'exported', exportAlbumName: 'BagaGang – Souvenirs de Rome' });
     expect(saveMock).not.toHaveBeenCalled();
   });
 
@@ -653,7 +653,7 @@ describe('envoyer la sélection dans Photos', () => {
     db.update('albums', 'a-group', { visibility: 'private' }); // Léa reprend son album
     db.remove('media', 'mine-2');
     const outcome = await montages.sendMontageToPhotos(created.id, 'me');
-    expect(outcome).toEqual({ status: 'album', albumName: 'Escale – Souvenirs de Rome', saved: 1, failed: 0, skipped: 2 });
+    expect(outcome).toEqual({ status: 'album', albumName: 'BagaGang – Souvenirs de Rome', saved: 1, failed: 0, skipped: 2 });
     const sent = [...mockAlbumCreate.mock.calls.map(([, uris]) => uris[0]), ...mockAssetCreate.mock.calls.map(([uri]) => uri)];
     expect(sent).toEqual(['file:///app/media/mine-1.jpg']);
   });

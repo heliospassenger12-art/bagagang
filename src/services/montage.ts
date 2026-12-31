@@ -3,7 +3,7 @@
  *
  * CapCut n'offre aucun moyen à une autre app de lui envoyer des fichiers ou de créer un projet.
  * Le seul chemin honnête passe par la photothèque :
- *   1. Escale range la sélection dans un album de l'app Photos (« Escale – <titre> ») ;
+ *   1. BagaGang range la sélection dans un album de l'app Photos (« BagaGang – <titre> ») ;
  *   2. on ouvre CapCut et on choisit cet album ;
  *   3. une fois la vidéo exportée par CapCut, on la rapporte ici.
  *
@@ -213,7 +213,7 @@ export async function setMontageMedia(
 }
 
 /**
- * Enregistre les réglages du montage joué dans Escale (style, musique, transitions, effets,
+ * Enregistre les réglages du montage joué dans BagaGang (style, musique, transitions, effets,
  * textes, réglages par média). Réservé à l'auteur. La valeur est toujours remise d'aplomb
  * (`normalizeMontageEdit`, qui ne garde que les médias du montage : ce champ est lu par tous ceux
  * qui voient le montage). La sélection pour CapCut n'est pas ici (`sendMontageToPhotos`).
@@ -231,7 +231,7 @@ export async function setMontageShare(montageId: ID, share: ShareSettings, actor
 
 /**
  * Note que la sélection a été envoyée dans l'app Photos. Réservé à l'auteur.
- * `albumName` : l'album créé (« Escale – … »), ou `null` si les médias ont été enregistrés sans album.
+ * `albumName` : l'album créé (« BagaGang – … »), ou `null` si les médias ont été enregistrés sans album.
  * Un montage déjà terminé le reste.
  */
 export async function markExported(

@@ -3,7 +3,7 @@
  *
  * Déroulé prévu côté écran :
  * 1. `prepareForShare` fabrique un fichier propre dans le cache (recadré au
- *    format choisi pour les photos, nom lisible `escale-1.jpg`) ;
+ *    format choisi pour les photos, nom lisible `bagagang-1.jpg`) ;
  * 2. `copyCaption` copie la légende dans le presse-papiers : la plupart des
  *    réseaux IGNORENT le texte envoyé avec un fichier ;
  * 3. `shareFile` ouvre la feuille de partage du système, UN fichier par appel
@@ -54,7 +54,7 @@ export interface PreparedShare {
   kind: MediaKind;
   /** `true` si la photo a été recadrée au format demandé. */
   cropped: boolean;
-  /** Nom lisible, ex. `escale-1.jpg`. */
+  /** Nom lisible, ex. `bagagang-1.jpg`. */
   fileName: string;
 }
 
@@ -75,7 +75,7 @@ const webObjectUrls = new Set<string>();
 
 /**
  * Chaque fichier préparé reçoit son propre sous-dossier : le nom reste propre
- * (`escale-1.jpg`) et l'adresse est unique, donc aucun aperçu périmé n'est
+ * (`bagagang-1.jpg`) et l'adresse est unique, donc aucun aperçu périmé n'est
  * affiché quand on prépare deux fois le même numéro.
  */
 function newSlot(): Directory {
@@ -188,7 +188,7 @@ async function copyOriginal(
  * - Format `original` : copie fidèle du fichier → `cropped: false`.
  * - Vidéo : jamais ré-encodée ni recadrée, simple copie → `cropped: false`.
  *
- * `index` commence à 0 et numérote le fichier : 0 → `escale-1.jpg`.
+ * `index` commence à 0 et numérote le fichier : 0 → `bagagang-1.jpg`.
  * Si le recadrage échoue, on revient à la copie d'origine (`cropped: false`).
  * Seul cas d'erreur levée : le fichier du média est introuvable.
  */

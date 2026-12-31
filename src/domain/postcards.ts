@@ -285,7 +285,7 @@ export interface PostcardStamp {
   /** Emplacement du recto dont la photo sert de timbre (mode `photo`). */
   photoSlot: number;
   color: string;
-  /** Mention en bas du timbre (« ROMA », « ESCALE »). */
+  /** Mention en bas du timbre (« ROMA », « BAGAGANG »). */
   label: string;
   /** Valeur faciale (« 1,39 € », « Lettre verte »). */
   value: string;

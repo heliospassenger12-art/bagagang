@@ -540,7 +540,7 @@ export async function createDemoTrip(ownerId: ID): Promise<Trip> {
     file: null,
     fileKind: null,
     fileName: '',
-    barcode: { format: 'qr', value: 'ESCALE-DEMO-LEONARDO-EXPRESS-48213' },
+    barcode: { format: 'qr', value: 'BAGAGANG-DEMO-LEONARDO-EXPRESS-48213' },
     startsAt: instant(friday, 10, 8, ROME),
     timezone: ROME,
     location: 'Gare de Fiumicino Aeroporto',

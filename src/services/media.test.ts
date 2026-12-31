@@ -457,7 +457,7 @@ describe('enregistrement dans Photos', () => {
 
   it('renvoie « denied » sans rien enregistrer si la permission est refusée', async () => {
     mockRequestSavePermission.mockResolvedValue({ granted: false, canAskAgain: false });
-    const result = await saveUrisToPhotoLibrary(['file:///cache/escale-1.jpg']);
+    const result = await saveUrisToPhotoLibrary(['file:///cache/bagagang-1.jpg']);
     expect(result).toEqual({ status: 'denied', saved: 0, failed: 1 });
     expect(mockCreateAsset).not.toHaveBeenCalled();
   });

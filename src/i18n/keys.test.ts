@@ -38,6 +38,15 @@ describe('dictionnaire français', () => {
     }));
   });
 
+  it('l’utilisateur ne lit jamais l’ancien nom de l’app', () => {
+    // « Escale » seul, avec sa majuscule : « 9 escales » reste un mot français.
+    const old = files.filter((file) =>
+      fs.readFileSync(file, 'utf8').split('\n').some((line) => !/^\s*(\/\/|\/?\*)/.test(line) && /(['"`>])(?:(?!\1).)*\b(Escale|ESCALE)\b/.test(line.replace(/\s\/\/.*$/, ''))),
+    );
+    expect(old.map((file) => path.relative(SRC, file))).toEqual([]);
+    expect(JSON.stringify(fr)).not.toMatch(/\bEscale\b/);
+  });
+
   it('trouve des clés à vérifier', () => {
     expect(usages.length).toBeGreaterThan(500);
   });

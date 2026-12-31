@@ -21,8 +21,8 @@ export const THUMBNAIL_MAX_EDGE = 640;
 export const THUMBNAIL_JPEG_QUALITY = 0.7;
 /** Qualité JPEG des photos recadrées pour les réseaux sociaux. */
 export const SHARE_JPEG_QUALITY = 0.9;
-/** Préfixe des fichiers préparés pour le partage : `escale-1.jpg`. */
-export const SHARE_FILE_PREFIX = 'escale';
+/** Préfixe des fichiers préparés pour le partage : `bagagang-1.jpg`. */
+export const SHARE_FILE_PREFIX = 'bagagang';
 
 export interface Size {
   width: number;
@@ -313,7 +313,7 @@ export function thumbnailTimeSeconds(durationMs: number | null | undefined): num
 
 /**
  * Nom lisible d'un fichier préparé pour le partage.
- * `index` commence à 0 : `shareFileName(0, 'jpg')` → `escale-1.jpg`.
+ * `index` commence à 0 : `shareFileName(0, 'jpg')` → `bagagang-1.jpg`.
  */
 export function shareFileName(
   index: number,
@@ -367,7 +367,7 @@ export interface NativeShareOptions {
 /**
  * Options passées à expo-sharing.
  * Sur iOS, déclarer un type MIME fait AJOUTER l'extension « officielle » au nom
- * du fichier (`escale-1.jpg` deviendrait `escale-1.jpg.jpeg`) : on ne le
+ * du fichier (`bagagang-1.jpg` deviendrait `bagagang-1.jpg.jpeg`) : on ne le
  * déclare donc que si l'extension du fichier n'est pas reconnue. Sur Android,
  * le type MIME est toujours utile (il choisit les apps proposées).
  */

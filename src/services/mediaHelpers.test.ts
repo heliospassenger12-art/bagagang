@@ -308,20 +308,20 @@ describe('durée et miniature des vidéos', () => {
 
 describe('shareFileName', () => {
   it('numérote à partir de 1', () => {
-    expect(shareFileName(0, 'jpg')).toBe('escale-1.jpg');
-    expect(shareFileName(9, 'mp4')).toBe('escale-10.mp4');
+    expect(shareFileName(0, 'jpg')).toBe('bagagang-1.jpg');
+    expect(shareFileName(9, 'mp4')).toBe('bagagang-10.mp4');
   });
 
   it('nettoie l’extension', () => {
-    expect(shareFileName(1, '.JPEG')).toBe('escale-2.jpg');
-    expect(shareFileName(0, 'MOV')).toBe('escale-1.mov');
-    expect(shareFileName(0, '')).toBe('escale-1.jpg');
+    expect(shareFileName(1, '.JPEG')).toBe('bagagang-2.jpg');
+    expect(shareFileName(0, 'MOV')).toBe('bagagang-1.mov');
+    expect(shareFileName(0, '')).toBe('bagagang-1.jpg');
   });
 
   it('tolère un numéro invalide et accepte un autre préfixe', () => {
-    expect(shareFileName(-3, 'png')).toBe('escale-1.png');
-    expect(shareFileName(Number.NaN, 'png')).toBe('escale-1.png');
-    expect(shareFileName(2.7, 'png')).toBe('escale-3.png');
+    expect(shareFileName(-3, 'png')).toBe('bagagang-1.png');
+    expect(shareFileName(Number.NaN, 'png')).toBe('bagagang-1.png');
+    expect(shareFileName(2.7, 'png')).toBe('bagagang-3.png');
     expect(shareFileName(0, 'jpg', 'rome')).toBe('rome-1.jpg');
   });
 });
@@ -441,8 +441,8 @@ describe('planShareCrop (recadrage + taille du format)', () => {
 
 describe('sharingOptionsFor', () => {
   it('sur iOS, ne déclare pas le type si l’extension suffit (sinon « .jpg.jpeg »)', () => {
-    expect(sharingOptionsFor('ios', 'file:///cache/escale-share/a/escale-1.jpg', 'image/jpeg')).toEqual({});
-    expect(sharingOptionsFor('ios', 'file:///cache/escale-1.mp4', 'video/mp4', 'Partager')).toEqual({
+    expect(sharingOptionsFor('ios', 'file:///cache/escale-share/a/bagagang-1.jpg', 'image/jpeg')).toEqual({});
+    expect(sharingOptionsFor('ios', 'file:///cache/bagagang-1.mp4', 'video/mp4', 'Partager')).toEqual({
       dialogTitle: 'Partager',
     });
   });
@@ -454,7 +454,7 @@ describe('sharingOptionsFor', () => {
   });
 
   it('sur Android, déclare toujours le type', () => {
-    expect(sharingOptionsFor('android', 'file:///cache/escale-1.jpg', 'image/jpeg', 'Partager')).toEqual({
+    expect(sharingOptionsFor('android', 'file:///cache/bagagang-1.jpg', 'image/jpeg', 'Partager')).toEqual({
       mimeType: 'image/jpeg',
       dialogTitle: 'Partager',
     });

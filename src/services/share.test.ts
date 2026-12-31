@@ -127,14 +127,14 @@ describe('prepareForShare', () => {
     expect(mockResize).toHaveBeenCalledWith({ width: 1080, height: 1350 });
     expect(mockSaveAsync).toHaveBeenCalledWith({ format: 'jpeg', compress: 0.9 });
     expect(prepared).toEqual({
-      uri: expect.stringMatching(new RegExp(`^${SLOT}/escale-3\\.jpg$`)),
+      uri: expect.stringMatching(new RegExp(`^${SLOT}/bagagang-3\\.jpg$`)),
       mimeType: 'image/jpeg',
       kind: 'photo',
       cropped: true,
-      fileName: 'escale-3.jpg',
+      fileName: 'bagagang-3.jpg',
     });
     expect(mockFsLog).toContainEqual(
-      expect.stringMatching(/^move file:\/\/\/cache\/ImageManipulator\/out\.jpg -> .*\/escale-3\.jpg$/),
+      expect.stringMatching(/^move file:\/\/\/cache\/ImageManipulator\/out\.jpg -> .*\/bagagang-3\.jpg$/),
     );
   });
 
@@ -156,8 +156,8 @@ describe('prepareForShare', () => {
   it('donne une adresse différente à chaque préparation', async () => {
     const first = await prepareForShare(photo, '1:1', 0);
     const second = await prepareForShare(photo, '4:5', 0);
-    expect(first.fileName).toBe('escale-1.jpg');
-    expect(second.fileName).toBe('escale-1.jpg');
+    expect(first.fileName).toBe('bagagang-1.jpg');
+    expect(second.fileName).toBe('bagagang-1.jpg');
     expect(first.uri).not.toBe(second.uri);
   });
 
@@ -165,14 +165,14 @@ describe('prepareForShare', () => {
     const prepared = await prepareForShare({ ...photo, file: 'media/abc.png' }, 'original');
     expect(mockManipulate).not.toHaveBeenCalled();
     expect(prepared).toEqual({
-      uri: expect.stringMatching(new RegExp(`^${SLOT}/escale-1\\.png$`)),
+      uri: expect.stringMatching(new RegExp(`^${SLOT}/bagagang-1\\.png$`)),
       mimeType: 'image/png',
       kind: 'photo',
       cropped: false,
-      fileName: 'escale-1.png',
+      fileName: 'bagagang-1.png',
     });
     expect(mockFsLog).toContainEqual(
-      expect.stringMatching(/^copy file:\/\/\/documents\/escale\/media\/abc\.png -> .*\/escale-1\.png$/),
+      expect.stringMatching(/^copy file:\/\/\/documents\/escale\/media\/abc\.png -> .*\/bagagang-1\.png$/),
     );
   });
 
@@ -187,16 +187,16 @@ describe('prepareForShare', () => {
       mimeType: 'video/quicktime',
       kind: 'video',
       cropped: false,
-      fileName: 'escale-2.mov',
+      fileName: 'bagagang-2.mov',
     });
-    expect(prepared.uri).toMatch(/\/escale-2\.mov$/);
+    expect(prepared.uri).toMatch(/\/bagagang-2\.mov$/);
   });
 
   it('revient à la copie d’origine si le recadrage échoue', async () => {
     mockSaveAsync.mockRejectedValue(new Error('mémoire insuffisante'));
     const prepared = await prepareForShare(photo, '1:1');
-    expect(prepared).toMatchObject({ cropped: false, fileName: 'escale-1.jpg', mimeType: 'image/jpeg' });
-    expect(prepared.uri).toMatch(/\/escale-1\.jpg$/);
+    expect(prepared).toMatchObject({ cropped: false, fileName: 'bagagang-1.jpg', mimeType: 'image/jpeg' });
+    expect(prepared.uri).toMatch(/\/bagagang-1\.jpg$/);
   });
 
   it('partage directement le fichier de l’app si la copie échoue', async () => {
@@ -224,7 +224,7 @@ describe('prepareForShare', () => {
         mimeType: 'image/jpeg',
         kind: 'photo',
         cropped: false,
-        fileName: 'escale-1.jpg',
+        fileName: 'bagagang-1.jpg',
       });
 
       mockSaveAsync.mockResolvedValue({ uri: 'blob:http://localhost:8081/crop', width: 600, height: 600 });
@@ -243,10 +243,10 @@ describe('prepareForShare', () => {
 describe('shareFile', () => {
   it('ouvre la feuille de partage sans déclarer de type MIME sur iOS', async () => {
     const outcome = await shareFile(
-      { uri: 'file:///cache/escale-partage/reseaux/a/escale-1.jpg', mimeType: 'image/jpeg' },
+      { uri: 'file:///cache/escale-partage/reseaux/a/bagagang-1.jpg', mimeType: 'image/jpeg' },
       { dialogTitle: 'Partager' },
     );
-    expect(shareAsync).toHaveBeenCalledWith('file:///cache/escale-partage/reseaux/a/escale-1.jpg', {
+    expect(shareAsync).toHaveBeenCalledWith('file:///cache/escale-partage/reseaux/a/bagagang-1.jpg', {
       dialogTitle: 'Partager',
     });
     expect(outcome).toEqual({ status: 'shared' });
@@ -255,8 +255,8 @@ describe('shareFile', () => {
   it('déclare le type MIME sur Android', async () => {
     const platform = jest.replaceProperty(Platform, 'OS', 'android');
     try {
-      await shareFile({ uri: 'file:///cache/escale-1.mp4', mimeType: 'video/mp4' });
-      expect(shareAsync).toHaveBeenCalledWith('file:///cache/escale-1.mp4', { mimeType: 'video/mp4' });
+      await shareFile({ uri: 'file:///cache/bagagang-1.mp4', mimeType: 'video/mp4' });
+      expect(shareAsync).toHaveBeenCalledWith('file:///cache/bagagang-1.mp4', { mimeType: 'video/mp4' });
     } finally {
       platform.restore();
     }

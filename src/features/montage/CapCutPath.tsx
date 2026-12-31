@@ -4,13 +4,13 @@ import { t } from '@/i18n';
 import { Icon, Text, useTheme } from '@/ui';
 
 export interface CapCutPathProps {
-  /** Album créé dans l'app Photos (« Escale – … »), ou `null` si les médias sont dans « Récents ». */
+  /** Album créé dans l'app Photos (« BagaGang – … »), ou `null` si les médias sont dans « Récents ». */
   albumName: string | null;
 }
 
 /**
  * Le chemin à suivre dans CapCut, écrit comme une suite de boutons :
- * « Nouveau projet › Albums › Escale – titre › Tout sélectionner › Ajouter ».
+ * « Nouveau projet › Albums › BagaGang – titre › Tout sélectionner › Ajouter ».
  */
 export function CapCutPath({ albumName }: CapCutPathProps) {
   const { colors, spacing, radius } = useTheme();
