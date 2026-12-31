@@ -38,6 +38,11 @@ export function isPlainSafari(): boolean {
   return /Safari\//.test(agent) && !/Chrome|CriOS|FxiOS|EdgiOS|OPT\/|OPiOS|DuckDuckGo|GSA\/|Android/.test(agent);
 }
 
+/** Site ouvert sur un téléphone Android (Chrome, Samsung Internet…). */
+export function siteOnAndroid(): boolean {
+  return phone() === 'android';
+}
+
 /** Quel mode d'emploi montrer ; `null` si c'est déjà fait, sur un ordinateur ou dans l'app. */
 export function installGuide(): InstallGuide | null {
   return isInstalledSite() ? null : phone();

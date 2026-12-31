@@ -156,7 +156,7 @@ export const share = {
     storyWhy: 'Bientôt. En attendant : format 9:16, puis partage vers Instagram.',
     storyUseFormat: 'Choisir le format 9:16',
     souvenirTitle: 'Film souvenir en fichier vidéo',
-    souvenirWhy: 'Le film se fait dans « Montage ». Le fichier vidéo arrive avec la version installable.',
+    souvenirWhy: 'Le film se crée et se regarde dans « Films ». Pour un fichier vidéo dès maintenant : son export vers CapCut.',
   },
 
   empty: {

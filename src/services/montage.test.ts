@@ -19,8 +19,10 @@ import { ServiceError } from './errors';
 import { copyToCache, deleteFile, importFile } from './files';
 import { saveToPhotoLibrary } from './media';
 import * as montages from './montage';
+import { canUseSheet, openPhotosSheet, readForSheet } from './photosSheet';
 import { shareFile } from './share';
 import { removeMember } from './trips';
+import * as webApp from './webApp';
 
 const mockRequestPermissions = jest.fn();
 const mockAlbumGet = jest.fn();
@@ -42,6 +44,7 @@ jest.mock('./files', () => {
       return `${folder}/copie-${counter}.${options?.extension ?? 'bin'}`;
     }),
     uriFor: jest.fn((path: string | null | undefined) => (path ? `file:///app/${path}` : null)),
+    isFleeting: (path: string) => path.startsWith('blob:'),
     copyToCache: jest.fn(async (_path: string, name: string) => `file:///cache/${name}`),
     extensionOf: (name: string, fallback: string) => {
       const match = /\.([a-z0-9]{1,8})$/i.exec(name.split(/[?#]/)[0]);
@@ -54,6 +57,11 @@ jest.mock('./media', () => ({
 }));
 jest.mock('./share', () => ({
   shareFile: jest.fn(async () => ({ status: 'shared' })),
+}));
+jest.mock('./photosSheet', () => ({
+  canUseSheet: jest.fn(() => true),
+  readForSheet: jest.fn(async (paths: string[]) => paths.map((path) => (path.includes('illisible') ? null : { name: path }))),
+  openPhotosSheet: jest.fn(async () => 'shared'),
 }));
 // Retirer un participant reprogramme les rappels : pas de vraies notifications dans les tests.
 jest.mock('./notifications', () => ({
@@ -112,6 +120,9 @@ const importFileMock = importFile as jest.MockedFunction<typeof importFile>;
 const copyToCacheMock = copyToCache as jest.MockedFunction<typeof copyToCache>;
 const saveMock = saveToPhotoLibrary as jest.MockedFunction<typeof saveToPhotoLibrary>;
 const shareFileMock = shareFile as jest.MockedFunction<typeof shareFile>;
+const canUseSheetMock = canUseSheet as jest.MockedFunction<typeof canUseSheet>;
+const openSheetMock = openPhotosSheet as jest.MockedFunction<typeof openPhotosSheet>;
+const readForSheetMock = readForSheet as jest.MockedFunction<typeof readForSheet>;
 const launchLibrary = ImagePicker.launchImageLibraryAsync as jest.Mock;
 const openURL = Linking.openURL as jest.Mock;
 const canOpenURL = Linking.canOpenURL as jest.Mock;
@@ -675,16 +686,86 @@ describe('envoyer la sélection dans Photos', () => {
     expect(row(created.id).status).toBe('draft');
   });
 
-  it('dans un navigateur : indisponible, sans toucher à la photothèque', async () => {
-    const created = await ready(['mine-1']);
-    const platform = jest.replaceProperty(Platform, 'OS', 'web');
-    try {
-      await expect(montages.sendMontageToPhotos(created.id, 'me')).resolves.toEqual({ status: 'unavailable' });
-    } finally {
-      platform.restore();
-    }
+});
+
+// ---------------------------------------------------------------------------
+describe('depuis le site : la feuille de partage du téléphone', () => {
+  beforeEach(() => {
+    jest.replaceProperty(Platform, 'OS', 'web');
+  });
+  afterEach(() => jest.restoreAllMocks());
+  const film = (mediaIds: ID[]) => montages.createMontage(TRIP, { title: 'Rome', mediaIds, authorConsent: true, share: GROUP }, 'me');
+  const names = () => openSheetMock.mock.calls[0][0].map((file) => file.name);
+  async function prepared(montageId: ID, options?: montages.SendToPhotosOptions): Promise<montages.ReadyForPhotos> {
+    const outcome = await montages.sendMontageToPhotos(montageId, 'me', undefined, options);
+    if (outcome.status !== 'ready') throw new Error(outcome.status);
+    return outcome;
+  }
+
+  it('sans feuille de partage (ordinateur) : indisponible, rien n’est lu', async () => {
+    const created = await film(['mine-1']);
+    canUseSheetMock.mockReturnValueOnce(false);
+    await expect(montages.sendMontageToPhotos(created.id, 'me')).resolves.toEqual({ status: 'unavailable' });
+    expect(readForSheetMock).not.toHaveBeenCalled();
     expect(mockRequestPermissions).not.toHaveBeenCalled();
     expect(row(created.id).status).toBe('draft');
+  });
+
+  it('prépare sans rien sortir ; au second toucher, les médias partent dans l’ordre et le montage le retient', async () => {
+    const created = await film(['mine-2', 'mine-1', 'group-lea']);
+    const ready = await prepared(created.id);
+    expect(ready).toMatchObject({ failed: 0, skipped: 0 });
+    expect(openSheetMock).not.toHaveBeenCalled();
+    expect(row(created.id).status).toBe('draft');
+    await expect(montages.savePreparedMedia(created.id, 'me', ready)).resolves.toEqual({ status: 'sheet', saved: 3, failed: 0, skipped: 0 });
+    expect(names()).toEqual(['media/mine-2.mp4', 'media/mine-1.jpg', 'media/group-lea.jpg']);
+    expect(row(created.id)).toMatchObject({ status: 'exported', exportAlbumName: null });
+  });
+
+  it('demande l’accord pour la photo d’un autre, et n’ouvre la feuille qu’à l’auteur du montage', async () => {
+    const created = await film(['mine-1']);
+    await expectError(montages.sendMontageToPhotos(created.id, 'me', undefined, { mediaIds: ['group-lea'] }), 'needs-author');
+    await expectError(montages.sendMontageToPhotos(created.id, 'me', undefined, { mediaIds: ['lea-private'], authorConsent: true }), 'forbidden');
+    const ready = await prepared(created.id, { mediaIds: ['group-lea'], authorConsent: true });
+    await expectError(montages.savePreparedMedia(created.id, 'lea', ready), 'forbidden');
+    expect(openSheetMock).not.toHaveBeenCalled();
+  });
+
+  it('une photo reprise par son auteur entre les deux touchers ne sort pas', async () => {
+    const created = await film(['mine-1', 'group-lea']);
+    const ready = await prepared(created.id);
+    db.update('albums', 'a-group', { visibility: 'private' });
+    await expect(montages.savePreparedMedia(created.id, 'me', ready)).resolves.toEqual({ status: 'sheet', saved: 1, failed: 0, skipped: 1 });
+    expect(names()).toEqual(['media/mine-1.jpg']);
+    const only = await prepared((await film(['mine-1'])).id);
+    db.remove('media', 'mine-1');
+    openSheetMock.mockClear();
+    await expect(montages.savePreparedMedia(created.id, 'me', only)).resolves.toEqual({ status: 'empty', skipped: 1 });
+    expect(openSheetMock).not.toHaveBeenCalled();
+  });
+
+  it('feuille refermée : tout reste prêt ; refusée : on le dit, le montage reste un brouillon', async () => {
+    db.insert('media', media('illisible', 'a-mine', 'me'));
+    const created = await film(['mine-1', 'illisible']);
+    const ready = await prepared(created.id);
+    expect(ready).toMatchObject({ failed: 1, files: [{ mediaId: 'mine-1' }] });
+    openSheetMock.mockResolvedValueOnce('dismissed');
+    await expect(montages.savePreparedMedia(created.id, 'me', ready)).resolves.toEqual(ready);
+    openSheetMock.mockResolvedValueOnce('error');
+    await expect(montages.savePreparedMedia(created.id, 'me', ready)).resolves.toEqual({ status: 'failed', skipped: 0 });
+    expect(row(created.id).status).toBe('draft');
+    await expect(montages.sendMontageToPhotos((await film(['illisible'])).id, 'me')).resolves.toEqual({ status: 'failed', skipped: 0 });
+  });
+
+  it('une vidéo que le navigateur ne peut pas garder n’est pas rangée, et l’ancienne reste', async () => {
+    const created = await film(['mine-1']);
+    await montages.attachResult(created.id, { file: 'montages/avant.mp4' }, 'me');
+    deleteFileMock.mockClear();
+    launchLibrary.mockResolvedValueOnce({ canceled: false, assets: [{ uri: 'blob:https://site/abc', type: 'video', fileName: 'film.mp4' }] });
+    importFileMock.mockResolvedValueOnce('blob:https://site/abc');
+    await expect(montages.importResultVideo(created.id, 'me')).resolves.toEqual({ status: 'not-kept' });
+    expect(row(created.id).resultFile).toBe('montages/avant.mp4');
+    expect(deletedFiles()).toEqual([]);
   });
 });
 
@@ -714,6 +795,13 @@ describe('ouvrir CapCut', () => {
   it('ouvre la page de téléchargement de l’App Store sur iPhone', async () => {
     await expect(montages.openCapCutStore()).resolves.toBe(true);
     expect(openURL).toHaveBeenCalledWith('https://apps.apple.com/app/id1500855883');
+  });
+
+  it('depuis le site, sur Android : la page web de Google Play', async () => {
+    const android = jest.spyOn(webApp, 'siteOnAndroid').mockReturnValue(true);
+    await expect(montages.openCapCutStore()).resolves.toBe(true);
+    expect(openURL).toHaveBeenCalledWith(expect.stringMatching(/^https:\/\/play\.google\.com\//));
+    android.mockRestore();
   });
 
   it('sur Android : Google Play, puis sa page web si l’app Play ne répond pas', async () => {

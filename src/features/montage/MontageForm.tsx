@@ -49,6 +49,7 @@ import { MontageMediaPicker } from './MontageMediaPicker';
 import { montagePath } from './montagePaths';
 import { defaultMontageTitle, kindsSummary, selectionSummary } from './montageText';
 import { useMontageCandidates, useMontageMedia, useTripMediaRows } from './useMontageData';
+import { useMontageShareHint } from './useMontageShareHint';
 
 export interface MontageFormProps {
   ctx: TripContext;
@@ -192,6 +193,11 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
     }
   };
 
+  const hints = {
+    private: useMontageShareHint(tripId, 'private'),
+    group: useMontageShareHint(tripId, 'group'),
+    custom: useMontageShareHint(tripId, 'custom'),
+  };
   const kinds = kindsSummary(items);
 
   return (
@@ -385,7 +391,7 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
             onChange={setShare}
             members={members}
             ownerId={me.id}
-            hints={{ private: t('montage.form.privateHint'), group: t('montage.form.groupHint'), custom: t('montage.form.customHint') }}
+            hints={hints}
             changeLabel={t('montage.form.changeVisibility')}
             testID="montage-form"
           />

@@ -484,18 +484,18 @@ export function capcutSelection(montage: Pick<Montage, 'mediaIds'>, saved?: read
   return saved ? cleanMediaIds(saved).slice(0, MAX_CAPCUT_MEDIA) : cleanMediaIds(montage.mediaIds);
 }
 
-/** Tous les identifiants d'une liste de groupes (« tout sélectionner »). */
-export function allIdsOf(groups: readonly { items: readonly Pick<MediaItem, 'id'>[] }[]): ID[] {
-  return cleanMediaIds(groups.flatMap((group) => group.items.map((item) => item.id))).slice(0, MAX_CAPCUT_MEDIA);
+/** Tous les identifiants d'une liste de groupes (« tout sélectionner »). `max` : ce que cet appareil envoie d'un coup. */
+export function allIdsOf(groups: readonly { items: readonly Pick<MediaItem, 'id'>[] }[], max = MAX_CAPCUT_MEDIA): ID[] {
+  return cleanMediaIds(groups.flatMap((group) => group.items.map((item) => item.id))).slice(0, max);
 }
 
 /** Coche ou décoche tous les médias d'un album, sans dépasser la limite de l'export. */
-export function toggleGroup(selected: readonly ID[], groupIds: readonly ID[], add: boolean): ID[] {
+export function toggleGroup(selected: readonly ID[], groupIds: readonly ID[], add: boolean, max = MAX_CAPCUT_MEDIA): ID[] {
   if (!add) {
     const remove = new Set(groupIds);
     return selected.filter((id) => !remove.has(id));
   }
-  return cleanMediaIds([...selected, ...groupIds]).slice(0, MAX_CAPCUT_MEDIA);
+  return cleanMediaIds([...selected, ...groupIds]).slice(0, max);
 }
 
 /** Durée du film joué (titre, médias avec leurs réglages, générique), pour les résumés. */

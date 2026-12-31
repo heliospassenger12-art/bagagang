@@ -9,7 +9,6 @@ import { buildPlayback } from '@/domain/montageEdit';
 import type { Montage } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { goBackOr } from '@/features/planning/planDisplay';
-import { Notice } from '@/features/share/Notice';
 import { CurrentUserChip } from '@/features/trip';
 import { t } from '@/i18n';
 import { setMontageShare } from '@/services/montage';
@@ -25,6 +24,7 @@ import { FORMAT_ICONS, formatLabel } from './montageText';
 import { MontageThumbnail } from './MontageThumbnail';
 import { useMontageActions } from './useMontageActions';
 import { useMontageCandidates, useMontageMedia, useTripMediaRows } from './useMontageData';
+import { useMontageShareHint } from './useMontageShareHint';
 
 export interface MontageDetailProps {
   ctx: TripContext;
@@ -37,7 +37,7 @@ const HERO_EDGE = 92;
 
 /**
  * Fiche d'un montage.
- * - Son auteur : le film joué dans Escale et ses réglages, vidéo terminée, sélection, export
+ * - Son auteur : le film joué dans BagaGang et ses réglages, vidéo terminée, sélection, export
  *   (facultatif) vers CapCut, partage du montage, modification et suppression.
  * - Les autres personnes qui le voient : titre, état, vidéo terminée, et de la sélection
  *   uniquement les médias des albums partagés avec elles.
@@ -67,12 +67,7 @@ export function MontageDetail({ ctx, montage }: MontageDetailProps) {
   const hero = fitFrame(montage.format, { width: HERO_EDGE, height: HERO_EDGE });
   const cardText = titleCardText(montage);
   const openEdit = () => router.push(editMontagePath(tripId, montage.id));
-  const shareHint =
-    montage.visibility === 'private'
-      ? t('montage.form.privateHint')
-      : montage.visibility === 'group'
-        ? t('montage.form.groupHint')
-        : t('montage.form.customHint');
+  const shareHint = useMontageShareHint(tripId, montage.visibility);
 
   return (
     <Screen
@@ -150,22 +145,16 @@ export function MontageDetail({ ctx, montage }: MontageDetailProps) {
         {montage.resultFile ? (
           <MontageResultCard
             montage={montage}
+            ownerName={mine ? undefined : ownerName}
             busy={actions.busy !== null}
             sharing={actions.busy === 'share'}
             saving={actions.busy === 'save'}
             onShare={actions.shareVideo}
             onSave={actions.saveVideo}
           />
-        ) : mine ? null : (
-          <Notice
-            icon="hourglass-outline"
-            title={t('montage.detail.waitingTitle')}
-            lines={[t('montage.detail.waitingMessage', { name: ownerName })]}
-            testID="montage-waiting"
-          />
-        )}
+        ) : null}
 
-        {/* --- Le film, joué dans Escale ------------------------------------------------- */}
+        {/* --- Le film, joué dans BagaGang ----------------------------------------------- */}
         <MontageFilmCard
           cover={selection.items[0]}
           edit={playback.edit}

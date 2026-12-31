@@ -6,9 +6,10 @@ import { clockDuration } from '@/domain/montage';
 import type { MontageEdit, MediaItem } from '@/domain/types';
 import { previewFile } from '@/features/albums/albumModel';
 import { useFilesArrival } from '@/features/common/useLocalFileUri';
+import { SoonRow } from '@/features/share/SoonRow';
 import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
-import { Button, Card, Chip, Icon, PressableScale, Text, useTheme } from '@/ui';
+import { Button, Card, Chip, Divider, Icon, PressableScale, Text, useTheme } from '@/ui';
 
 import { musicName, STYLE_ICONS, styleName, transitionName, TRANSITION_ICONS } from './studio/studioText';
 
@@ -27,8 +28,10 @@ export interface MontageFilmCardProps {
 const COVER_HEIGHT = 196;
 
 /**
- * « Votre film » : le montage se joue DANS Escale. Grande image avec bouton lecture, rappel du
- * style, de la musique et de la transition ; l'auteur peut tout régler.
+ * « Votre film » : le montage se joue DANS BagaGang. Grande image avec bouton lecture, rappel du
+ * style, de la musique et de la transition ; l'auteur peut tout régler. L'enregistrer en vidéo n'est
+ * pas possible aujourd'hui (Safari ne sait pas le faire sans défaut, voir la fiche `cartes-films`) :
+ * « Bientôt », sans date, et le chemin qui marche déjà.
  */
 export function MontageFilmCard({ cover, edit, durationMs, empty, isOwner, onPlay, onStudio }: MontageFilmCardProps) {
   useFilesArrival();
@@ -86,6 +89,17 @@ export function MontageFilmCard({ cover, edit, durationMs, empty, isOwner, onPla
           />
         ) : null}
       </View>
+      {isOwner && !empty ? (
+        <>
+          <Divider />
+          <SoonRow
+            icon="download-outline"
+            title={t('montage.detail.saveSoon')}
+            description={t('montage.detail.saveSoonWhy')}
+            testID="montage-save-soon"
+          />
+        </>
+      ) : null}
     </Card>
   );
 }

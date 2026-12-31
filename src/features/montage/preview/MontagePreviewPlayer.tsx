@@ -330,9 +330,6 @@ export function MontagePreviewPlayer({ playback, format, title, onClose }: Monta
           />
           <View style={styles.spacer} />
         </View>
-        <Text variant="footnote" align="center" style={{ color: darkColors.textSecondary }} testID="montage-preview-note">
-          {t('montage.preview.note')}
-        </Text>
       </View>
     </View>
   );

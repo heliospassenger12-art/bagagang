@@ -287,6 +287,8 @@ describe('export vers CapCut', () => {
     expect(toggleGroup(['a', 'b', 'c'], ['a', 'b'], false)).toEqual(['c']);
     const big = Array.from({ length: MAX_CAPCUT_MEDIA + 10 }, (_, i) => `m${i}`);
     expect(toggleGroup([], big, true)).toHaveLength(MAX_CAPCUT_MEDIA);
+    expect(toggleGroup(['a'], ['b', 'c'], true, 2)).toEqual(['a', 'b']);
+    expect(allIdsOf(groups, 2)).toEqual(['a', 'b']);
   });
 });
 

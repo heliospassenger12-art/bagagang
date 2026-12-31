@@ -19,8 +19,6 @@ export interface MontageSelectionCardProps {
   montage?: Pick<Montage, 'title' | 'intro' | 'mediaIds' | 'edit'>;
   /** L'identité affichée est l'auteur du montage. */
   isOwner: boolean;
-  /** Bouton « Lancer le film » dans la carte (facultatif : la fiche a sa propre carte du film). */
-  onPreview?: () => void;
   /** Ouvre le formulaire (auteur seulement). */
   onEdit: () => void;
 }
@@ -28,11 +26,11 @@ export interface MontageSelectionCardProps {
 const THUMB = 64;
 
 /**
- * « La sélection » sur la fiche d'un montage : résumé, bande de vignettes dans l'ordre du film et
- * bouton « Aperçu animé ». Pour un montage partagé, chacun n'y voit que les médias des albums
- * partagés avec lui ; rien n'est dit des autres.
+ * « La sélection » sur la fiche d'un montage : résumé et bande de vignettes dans l'ordre du film.
+ * Pour un montage partagé, chacun n'y voit que les médias des albums partagés avec lui ; rien
+ * n'est dit des autres.
  */
-export function MontageSelectionCard({ selection, montage, isOwner, onPreview, onEdit }: MontageSelectionCardProps) {
+export function MontageSelectionCard({ selection, montage, isOwner, onEdit }: MontageSelectionCardProps) {
   useFilesArrival();
   const { colors, spacing, radius } = useTheme();
   const { items, unavailable } = selection;
@@ -101,22 +99,6 @@ export function MontageSelectionCard({ selection, montage, isOwner, onPreview, o
             lines={[tn('montage.count.unavailable', unavailable)]}
             testID="montage-selection-unavailable"
           />
-        ) : null}
-
-        {items.length > 0 && onPreview ? (
-          <View style={{ gap: spacing.xs + 2 }}>
-            <Button
-              title={t('montage.detail.preview')}
-              icon="play-circle-outline"
-              variant={isOwner ? 'tonal' : 'primary'}
-              onPress={onPreview}
-              fullWidth
-              testID="montage-preview-open"
-            />
-            <Text variant="footnote" tone="secondary">
-              {t('montage.detail.previewNote')}
-            </Text>
-          </View>
         ) : null}
 
         {isOwner ? (

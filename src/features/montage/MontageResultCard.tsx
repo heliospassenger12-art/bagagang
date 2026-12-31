@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { Platform, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { clockDuration, fitFrame } from '@/domain/montage';
 import type { Montage } from '@/domain/types';
 import { useFilesArrival } from '@/features/common/useLocalFileUri';
+import { missingFileText, useMissingFile } from '@/features/common/useSharedFiles';
 import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { Button, Card, darkColors, Icon, Text, useTheme } from '@/ui';
@@ -12,6 +13,8 @@ import { MontageResultPlayer } from './MontageResultPlayer';
 
 export interface MontageResultCardProps {
   montage: Montage;
+  /** Prénom de l'auteur ; absent, c'est moi. */
+  ownerName?: string;
   /** Une action est en cours : les boutons sont bloqués. */
   busy: boolean;
   /** Le partage est en cours de préparation (copie du fichier) : roue d'attente sur son bouton. */
@@ -25,10 +28,15 @@ export interface MontageResultCardProps {
 /** Hauteur maximale du lecteur : une vidéo verticale ne doit pas pousser les boutons hors de l'écran. */
 const MAX_PLAYER_HEIGHT = 420;
 
-/** La vidéo terminée (rapportée de CapCut) : lecture, partage, enregistrement dans Photos. */
-export function MontageResultCard({ montage, busy, sharing, saving, onShare, onSave }: MontageResultCardProps) {
+/**
+ * La vidéo terminée (rapportée de CapCut) : lecture, partage, enregistrement dans Photos. Tant qu'elle n'est pas sur cet
+ * appareil, on dit où elle est, sans bouton. Un navigateur n'écrit pas dans Photos : la feuille de partage s'en charge.
+ */
+export function MontageResultCard({ montage, ownerName, busy, sharing, saving, onShare, onSave }: MontageResultCardProps) {
   useFilesArrival();
   const { spacing, radius } = useTheme();
+  const missing = useMissingFile(montage.tripId, montage.resultFile);
+  const site = Platform.OS === 'web';
   const [width, setWidth] = useState(0);
   const uri = uriFor(montage.resultFile);
   const duration = clockDuration(montage.resultDurationMs);
@@ -67,33 +75,46 @@ export function MontageResultCard({ montage, busy, sharing, saving, onShare, onS
             <View style={[styles.missing, { gap: spacing.sm, padding: spacing.lg }]} testID="montage-result-missing">
               <Icon name="videocam-off-outline" size={32} color={darkColors.textSecondary} />
               <Text variant="footnote" align="center" style={{ color: darkColors.textSecondary }}>
-                {t('montage.detail.videoMissing')}
+                {missingFileText(missing, ownerName)}
               </Text>
             </View>
           ) : null}
         </View>
 
-        <View style={{ gap: spacing.sm }}>
-          <Button
-            title={t('montage.detail.share')}
-            icon="share-outline"
-            onPress={onShare}
-            loading={sharing}
-            disabled={(busy && !sharing) || !uri}
-            fullWidth
-            testID="montage-share-video"
-          />
-          <Button
-            title={t('montage.detail.saveToPhotos')}
-            icon="download-outline"
-            variant="tonal"
-            onPress={onSave}
-            loading={saving}
-            disabled={(busy && !saving) || !uri}
-            fullWidth
-            testID="montage-save-video"
-          />
-        </View>
+        {uri ? (
+          <View style={{ gap: spacing.sm }}>
+            <Button
+              title={t('montage.detail.share')}
+              icon="share-outline"
+              onPress={onShare}
+              loading={sharing}
+              disabled={busy && !sharing}
+              fullWidth
+              testID="montage-share-video"
+            />
+            {site ? (
+              <Text variant="footnote" tone="secondary" testID="montage-keep-hint">
+                {t('montage.detail.keepHint')}
+              </Text>
+            ) : (
+              <Button
+                title={t('montage.detail.saveToPhotos')}
+                icon="download-outline"
+                variant="tonal"
+                onPress={onSave}
+                loading={saving}
+                disabled={busy && !saving}
+                fullWidth
+                testID="montage-save-video"
+              />
+            )}
+            {site && !ownerName && montage.visibility !== 'private' ? (
+              <Text variant="footnote" tone="secondary" testID="montage-result-stays">
+                {t('montage.detail.videoStays')}
+              </Text>
+            ) : null}
+          </View>
+        ) : null}
       </View>
     </Card>
   );

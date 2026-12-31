@@ -47,7 +47,7 @@ import { PRIVATE, canBroadcastMedia, normalizeShare, type ShareSettings } from '
 import type { ID, Montage, MontageFormat, Trip } from '@/domain/types';
 
 import { ServiceError } from './errors';
-import { copyToCache, deleteFile, extensionOf, importFile, uriFor, type FileFolder } from './files';
+import { copyToCache, deleteFile, extensionOf, importFile, isFleeting, uriFor, type FileFolder } from './files';
 import { applyShare, requireCanManage, requireCanView, requireRow, requireText, requireTripMember } from './guards';
 import { saveToPhotoLibrary, type SaveResult } from './media';
 import {
@@ -61,7 +61,9 @@ import {
   resolveExtension,
   thumbnailTimeSeconds,
 } from './mediaHelpers';
+import { canUseSheet, openPhotosSheet, readForSheet } from './photosSheet';
 import { shareFile, type ShareOutcome } from './share';
+import { siteOnAndroid } from './webApp';
 
 const FOLDER: FileFolder = 'montages';
 
@@ -332,14 +334,27 @@ function loadMediaLibrary(): MediaLibraryModule | null {
   }
 }
 
+/** Site : médias lus, prêts pour la feuille de partage. */
+export interface ReadyForPhotos {
+  status: 'ready';
+  files: readonly { mediaId: ID; file: File }[];
+  /** Illisibles, ou en trop pour un seul envoi. */
+  failed: number;
+  skipped: number;
+}
+
 export type SendToPhotosOutcome =
   /** Les médias sont dans l'album `albumName` de l'app Photos, dans l'ordre du montage. */
   | { status: 'album'; albumName: string; saved: number; failed: number; skipped: number }
   /** Album impossible (accès limité, refus…) : les médias sont dans Photos, sans album dédié. */
   | { status: 'library'; saved: number; failed: number; skipped: number }
+  /** Site : la feuille de partage s'ouvre au toucher suivant (`savePreparedMedia`). */
+  | ReadyForPhotos
+  /** Site : la feuille s'est refermée après un choix. */
+  | { status: 'sheet'; saved: number; failed: number; skipped: number }
   /** Accès à Photos refusé : rien n'a été envoyé. */
   | { status: 'denied' }
-  /** Navigateur, ou photothèque inaccessible sur cet appareil. */
+  /** Navigateur sans feuille de partage, ou photothèque inaccessible sur cet appareil. */
   | { status: 'unavailable' }
   /** Aucun média disponible dans la sélection. */
   | { status: 'empty'; skipped: number }
@@ -414,13 +429,26 @@ export interface SendToPhotosOptions {
   authorConsent?: boolean;
 }
 
+/** Ce que l'auteur voit ET peut diffuser, relu juste avant que les médias ne sortent de l'app. */
+function exportable(montage: Montage, mediaIds: readonly ID[], actorId: ID) {
+  const trip = requireRow('trips', montage.tripId);
+  return exportableMontageMedia({
+    mediaIds,
+    media: db.list('media', (row) => row.tripId === trip.id),
+    albums: db.list('albums', (row) => row.tripId === trip.id),
+    userId: actorId,
+    trip,
+  });
+}
+
 /**
  * Envoie la sélection du montage dans l'app Photos pour pouvoir la choisir dans CapCut.
  * Réservé à l'auteur. Seuls les médias qu'il voit ET peut diffuser partent ; les autres sont
  * comptés dans `skipped`. Si l'envoi réussit, le montage passe à « envoyé vers Photos ».
  *
  * L'album dédié demande l'accès COMPLET à la photothèque. S'il est refusé ou limité, on se rabat
- * sur un simple enregistrement dans Photos (statut `library`).
+ * sur un simple enregistrement dans Photos (statut `library`). Sur le site, les médias sont
+ * seulement préparés (`ready`) : `savePreparedMedia` ouvre la feuille de partage au toucher suivant.
  */
 export async function sendMontageToPhotos(
   montageId: ID,
@@ -441,18 +469,17 @@ export async function sendMontageToPhotos(
     });
     session.setCapcutSelection(montageId, mediaIds);
   }
-  const selection = exportableMontageMedia({
-    mediaIds,
-    media: db.list('media', (row) => row.tripId === trip.id),
-    albums: db.list('albums', (row) => row.tripId === trip.id),
-    userId: actorId,
-    trip,
-  });
+  const selection = exportable(montage, mediaIds, actorId);
   const skipped = selection.unavailable;
   if (selection.items.length === 0) return { status: 'empty', skipped };
-  if (Platform.OS === 'web') return { status: 'unavailable' };
 
   const paths = selection.items.map((item) => item.file);
+  if (Platform.OS === 'web') {
+    if (!canUseSheet()) return { status: 'unavailable' };
+    const read = await readForSheet(paths, (done, total) => report(onProgress, done, total));
+    const files = selection.items.flatMap(({ id }, index) => (read[index] ? [{ mediaId: id, file: read[index] }] : []));
+    return files.length > 0 ? { status: 'ready', files, failed: paths.length - files.length, skipped } : { status: 'failed', skipped };
+  }
   const albumName = photosAlbumName(montage.title);
   const library = loadMediaLibrary();
 
@@ -487,6 +514,24 @@ export async function sendMontageToPhotos(
   return { status: 'library', saved: result.saved, failed: result.failed, skipped };
 }
 
+/**
+ * Site, second toucher : ouvre la feuille de partage avec les médias préparés, sans rien attendre avant (Safari la refuserait).
+ * Refermée sans choix : les médias restent prêts. Une photo reprise par son auteur entre les deux touchers ne sort pas.
+ */
+export async function savePreparedMedia(montageId: ID, actorId: ID, ready: ReadyForPhotos): Promise<SendToPhotosOutcome> {
+  const montage = requireRow('montages', montageId);
+  requireCanManage(montage, actorId);
+  const allowed = new Set(exportable(montage, ready.files.map((one) => one.mediaId), actorId).items.map((item) => item.id));
+  const files = ready.files.filter((one) => allowed.has(one.mediaId));
+  const skipped = ready.skipped + ready.files.length - files.length;
+  if (files.length === 0) return { status: 'empty', skipped };
+  const result = await openPhotosSheet(files.map((one) => one.file));
+  if (result === 'dismissed') return { ...ready, files, skipped };
+  if (result === 'error') return { status: 'failed', skipped };
+  await markExported(montageId, actorId, { albumName: null });
+  return { status: 'sheet', saved: files.length, failed: ready.failed, skipped };
+}
+
 // ---------------------------------------------------------------------------
 // Étape b : ouvrir CapCut
 // ---------------------------------------------------------------------------
@@ -510,7 +555,9 @@ export async function openCapCut(): Promise<boolean> {
 export async function openCapCutStore(): Promise<boolean> {
   const webPlayStore = `https://play.google.com/store/apps/details?id=${CAPCUT_ANDROID_PACKAGE}`;
   const candidates =
-    Platform.OS === 'android' ? [`market://details?id=${CAPCUT_ANDROID_PACKAGE}`, webPlayStore] : [CAPCUT_APP_STORE];
+    Platform.OS === 'android'
+      ? [`market://details?id=${CAPCUT_ANDROID_PACKAGE}`, webPlayStore]
+      : [siteOnAndroid() ? webPlayStore : CAPCUT_APP_STORE];
   for (const url of candidates) {
     try {
       await Linking.openURL(url);
@@ -624,6 +671,8 @@ export type ImportResultOutcome =
   | { status: 'cancelled' }
   /** Le fichier choisi n'est pas une vidéo. */
   | { status: 'not-video' }
+  /** Site : le navigateur n'a pas pu la garder (trop lourde, plus de place). Rien n'est changé. */
+  | { status: 'not-kept' }
   /** `message` est technique (journal), jamais à afficher tel quel. */
   | { status: 'error'; message: string };
 
@@ -655,6 +704,8 @@ export async function importResultVideo(montageId: ID, actorId: ID): Promise<Imp
     if (assetKind(asset) !== 'video') return { status: 'not-video' };
 
     file = await importFile(asset.uri, FOLDER, { extension: resolveExtension(asset, 'video') });
+    // Elle ne vivrait que le temps de la page : mieux vaut le dire que ranger une vidéo qui disparaît.
+    if (isFleeting(file)) return { status: 'not-kept' };
     const durationMs = normalizeDurationMs(asset.duration, Platform.OS === 'web');
     thumbnailFile = await createResultThumbnail(uriFor(file) ?? asset.uri, durationMs);
     const updated = await attachResult(montageId, { file, thumbnailFile, durationMs }, actorId);

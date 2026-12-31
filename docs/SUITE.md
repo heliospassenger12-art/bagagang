@@ -89,6 +89,9 @@ Android : le code est commun. À chaque étape, prévoir un passage de vérifica
 Depuis la version 0.2, le film se règle et se joue **dans Escale** (styles, transitions, effets, légendes, musiques).
 Il ne devient pas un fichier vidéo dans Expo Go, faute d'encodeur vidéo : il faudra un « development build » pour
 l'enregistrer dans Photos. CapCut reste l'option pour obtenir un fichier ou aller plus loin.
+Sur le **site**, c'est « Bientôt » aussi : enregistrer l'écran du film avec `MediaRecorder` perd des images ou du son
+dans Safari ; la piste sérieuse est WebCodecs (image depuis Safari 16.4, son depuis Safari 26), en redessinant le film
+image par image, à essayer sur un vrai iPhone avant de l'annoncer.
 
 Les musiques du film sont libres de droits. Les morceaux définitifs sont générés avec **ACE-Step 1.5** (modèle
 ouvert, licence MIT), sur l'ordinateur de développement ; aucun service payant ni compte n'est utilisé. Pour changer
@@ -96,7 +99,8 @@ une musique, il suffit de déposer un fichier `.m4a` du même nom dans `assets/m
 
 CapCut ne propose ni interface de programmation ni moyen officiel de recevoir des fichiers d'une autre app. Le pont
 actuel passe donc par l'app Photos : Escale y crée un album « Escale – titre du montage » avec les médias dans l'ordre
-(si vous lui donnez l'accès complet à Photos ; sinon ils sont simplement ajoutés à Photos), puis ouvre CapCut. Une fois
+(si vous lui donnez l'accès complet à Photos ; sinon ils sont simplement ajoutés à Photos), puis ouvre CapCut. Depuis le
+site, les médias passent par la feuille de partage du téléphone (« Enregistrer les images »). Une fois
 le film exporté, vous le rapportez dans Escale en le choisissant dans votre photothèque. Exporter le film d'Escale en fichier est marqué « Bientôt » dans l'app ; la piste Higgsfield ci-dessous reste possible.
 
 ## 4. Vidéo souvenir avec Higgsfield (plus tard)

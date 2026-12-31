@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Platform } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { titleCardText } from '@/domain/montage';
@@ -14,12 +13,14 @@ import {
   openCapCut,
   openCapCutStore,
   saveMontageVideoToPhotos,
+  savePreparedMedia,
   sendMontageToPhotos,
   shareMontageVideo,
   type SendToPhotosOptions,
   type SendToPhotosOutcome,
 } from '@/services/montage';
 import { copyCaption } from '@/services/share';
+import { MAX_KEPT_BYTES } from '@/services/webFiles';
 import { confirm, useToast } from '@/ui';
 
 import { montagesPath } from './montagePaths';
@@ -28,8 +29,8 @@ import { dePrefix } from './montageText';
 /** Ce qui est en cours sur la fiche : une seule action à la fois. */
 export type MontageBusy = 'send' | 'import' | 'share' | 'save' | null;
 
-/** Pourquoi CapCut ne s'est pas ouvert : app absente (ou refus du téléphone), ou navigateur. */
-export type CapCutIssue = 'none' | 'not-opened' | 'browser';
+/** Pourquoi CapCut ne s'est pas ouvert : app absente, ou refus du téléphone. */
+export type CapCutIssue = 'none' | 'not-opened';
 
 export interface MontageActions {
   busy: MontageBusy;
@@ -38,8 +39,10 @@ export interface MontageActions {
   /** Résultat du dernier envoi fait depuis cet écran (pour l'expliquer sous le bouton). */
   sendOutcome: SendToPhotosOutcome | null;
   capcutIssue: CapCutIssue;
-  /** Étape a : range la sélection dans l'app Photos. */
+  /** Étape a : range la sélection dans l'app Photos (sur le site : prépare les médias, `sendOutcome` passe à « ready »). */
   sendToPhotos: (options?: SendToPhotosOptions) => void;
+  /** Site : ouvre la feuille de partage avec les médias préparés. */
+  openSheet: () => void;
   /** Étape b : tente d'ouvrir CapCut. */
   openCapCutApp: () => void;
   openStore: () => void;
@@ -81,7 +84,7 @@ export function useMontageActions(ctx: TripContext, montage: Montage): MontageAc
       } else if (outcome.status === 'library') {
         haptics.success();
         toast.show(t('montage.guide.send.doneLibrary'), { tone: 'success' });
-      } else {
+      } else if (outcome.status !== 'ready') {
         // Le détail est écrit sous le bouton (refus, navigateur, rien à envoyer…).
         haptics.warning();
       }
@@ -99,11 +102,20 @@ export function useMontageActions(ctx: TripContext, montage: Montage): MontageAc
     }
   };
 
-  const openCapCutApp = async () => {
-    if (Platform.OS === 'web') {
-      setCapcutIssue('browser');
-      return;
+  const openSheet = async () => {
+    if (busy || sendOutcome?.status !== 'ready') return;
+    try {
+      // Aucun `await` avant cet appel : Safari n'ouvre la feuille que juste après un toucher. Pas d'attente à l'écran non plus :
+      // d'anciens iPhone ne disent jamais que la feuille s'est refermée.
+      const outcome = await savePreparedMedia(montage.id, me.id, sendOutcome);
+      setSendOutcome(outcome);
+      if (outcome.status === 'sheet') haptics.success();
+    } catch (error) {
+      toast.show(errorMessage(error, forbidden), { tone: 'danger' });
     }
+  };
+
+  const openCapCutApp = async () => {
     const opened = await openCapCut();
     setCapcutIssue(opened ? 'none' : 'not-opened');
     if (!opened) haptics.warning();
@@ -134,6 +146,8 @@ export function useMontageActions(ctx: TripContext, montage: Montage): MontageAc
         toast.show(t('montage.guide.result.done'), { tone: 'success', icon: 'film-outline' });
       } else if (outcome.status === 'not-video') {
         toast.show(t('montage.guide.result.notVideo'), { tone: 'danger' });
+      } else if (outcome.status === 'not-kept') {
+        toast.show(t('montage.guide.result.notKept', { max: Math.round(MAX_KEPT_BYTES / 1024 / 1024) }), { tone: 'danger' });
       } else if (outcome.status === 'error') {
         toast.show(t('montage.guide.result.failed'), { tone: 'danger' });
       }
@@ -188,9 +202,7 @@ export function useMontageActions(ctx: TripContext, montage: Montage): MontageAc
       } else if (result.status === 'denied') {
         toast.show(t('montage.detail.saveDenied'), { tone: 'danger' });
       } else if (result.status === 'unavailable') {
-        toast.show(
-          Platform.OS === 'web' ? t('montage.guide.send.unavailable') : t('montage.guide.send.unavailableDevice'),
-        );
+        toast.show(t('montage.guide.send.unavailableDevice'));
       } else {
         toast.show(t('montage.detail.saveFailed'), { tone: 'danger' });
       }
@@ -226,7 +238,8 @@ export function useMontageActions(ctx: TripContext, montage: Montage): MontageAc
     progress,
     sendOutcome,
     capcutIssue,
-    sendToPhotos: () => void sendToPhotos(),
+    sendToPhotos: (options) => void sendToPhotos(options),
+    openSheet: () => void openSheet(),
     openCapCutApp: () => void openCapCutApp(),
     openStore: () => void openStore(),
     copyTitleText: () => void copyTitleText(),

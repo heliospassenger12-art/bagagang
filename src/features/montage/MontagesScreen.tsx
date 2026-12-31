@@ -3,7 +3,6 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
 import type { Montage } from '@/domain/types';
-import { SoonRow } from '@/features/share/SoonRow';
 import { MemoriesTop, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { BrandTitle, Card, EmptyState, Fab, Icon, roundColor, Screen, Text, useTheme, type IconName } from '@/ui';
@@ -45,7 +44,7 @@ function MontagesContent({ ctx }: { ctx: TripContext }) {
     </View>
   );
 
-  // Sous la liste : le principe en quatre temps, puis ce qui n'est pas encore possible.
+  // Sous la liste : le principe en quatre temps.
   const footer = (
     <View style={{ gap: spacing.md, marginTop: spacing.md, paddingHorizontal: spacing.lg }}>
       <Card elevated={false} padding="md" testID="montage-how">
@@ -64,14 +63,6 @@ function MontagesContent({ ctx }: { ctx: TripContext }) {
             </View>
           ))}
         </View>
-      </Card>
-      <Card elevated={false} padding="none">
-        <SoonRow
-          icon="sparkles-outline"
-          title={t('montage.list.soonTitle')}
-          description={t('montage.list.soonWhy')}
-          testID="montage-soon-auto"
-        />
       </Card>
     </View>
   );

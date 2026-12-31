@@ -3,7 +3,7 @@ import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { MontageCandidateGroup } from '@/domain/montage';
-import { allIdsOf, MAX_CAPCUT_MEDIA, toggleGroup } from '@/domain/montageEdit';
+import { allIdsOf, toggleGroup } from '@/domain/montageEdit';
 import type { ID, MediaItem, User } from '@/domain/types';
 import { previewFile } from '@/features/albums/albumModel';
 import { useFilesArrival } from '@/features/common/useLocalFileUri';
@@ -21,6 +21,9 @@ export interface CapCutPickerSheetProps {
   groups: readonly MontageCandidateGroup[];
   selected: readonly ID[];
   onChange: (ids: ID[]) => void;
+  /** Ce que cet appareil envoie d'un coup. */
+  max: number;
+  sendLabel: string;
   /** Médias déjà dans le film (leur accord a déjà été donné). */
   montageIds: readonly ID[];
   meId: ID;
@@ -99,6 +102,8 @@ export function CapCutPickerSheet({
   groups,
   selected,
   onChange,
+  max,
+  sendLabel,
   montageIds,
   meId,
   usersById,
@@ -111,7 +116,7 @@ export function CapCutPickerSheet({
   const { width } = useWindowDimensions();
   const size = Math.floor((Math.min(width, 640) - spacing.lg * 2 - GAP * (COLUMNS - 1)) / COLUMNS);
   const orderOf = useMemo(() => new Map(selected.map((id, index) => [id, index + 1])), [selected]);
-  const all = useMemo(() => allIdsOf(groups), [groups]);
+  const all = useMemo(() => allIdsOf(groups, max), [groups, max]);
   const authorOf = useMemo(() => {
     const map = new Map<ID, ID>();
     for (const group of groups) for (const item of group.items) map.set(item.id, item.authorId);
@@ -122,7 +127,7 @@ export function CapCutPickerSheet({
 
   const toggle = (id: ID) => {
     haptics.selection();
-    onChange(orderOf.has(id) ? selected.filter((other) => other !== id) : toggleGroup(selected, [id], true));
+    onChange(orderOf.has(id) ? selected.filter((other) => other !== id) : toggleGroup(selected, [id], true, max));
   };
 
   return (
@@ -143,7 +148,7 @@ export function CapCutPickerSheet({
             />
           ) : null}
           <Button
-            title={`${t('montage.capcut.send')} (${selected.length})`}
+            title={`${sendLabel} (${selected.length})`}
             icon="images-outline"
             onPress={onSend}
             disabled={selected.length === 0 || (needsConsent && !consent)}
@@ -176,9 +181,9 @@ export function CapCutPickerSheet({
         <Text variant="subhead" weight="semibold" testID="montage-capcut-count">
           {tn('montage.capcut.chosen', selected.length)} · {t('montage.capcut.count', { count: selected.length, total: all.length })}
         </Text>
-        {selected.length >= MAX_CAPCUT_MEDIA ? (
+        {selected.length >= max ? (
           <Text variant="footnote" tone="warning">
-            {t('montage.capcut.limit', { max: MAX_CAPCUT_MEDIA })}
+            {t('montage.capcut.limit', { max })}
           </Text>
         ) : null}
         {groups.map((group) => {
@@ -205,7 +210,7 @@ export function CapCutPickerSheet({
                   title={full ? t('montage.capcut.albumNone') : t('montage.capcut.albumAll')}
                   variant={full ? 'ghost' : 'tonal'}
                   size="sm"
-                  onPress={() => onChange(toggleGroup(selected, ids, !full))}
+                  onPress={() => onChange(toggleGroup(selected, ids, !full, max))}
                   testID={`montage-capcut-album-toggle-${group.album.id}`}
                 />
               </View>
