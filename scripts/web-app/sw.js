@@ -11,27 +11,65 @@ const PAGE = `${BASE}/index.html`;
 const FILES = 'bagagang-fichiers';
 const KNOWN = new Set([...CORE, ...MORE, ...ASSETS]);
 
-/** Ajoute ce qui manque, quelques fichiers à la fois. `strict` : un raté arrête tout. */
-async function keep(paths, strict) {
+/** Le premier écran : tout, ou rien. */
+async function keepCore() {
   const cache = await caches.open(FILES);
   const todo = [];
-  for (const path of paths) if (!(await cache.match(path))) todo.push(path);
+  for (const path of CORE) if (!(await cache.match(path))) todo.push(path);
   const work = async () => {
-    for (let path = todo.pop(); path; path = todo.pop()) {
-      try {
-        await cache.add(path);
-      } catch (error) {
-        if (strict) throw error;
-      }
-    }
+    for (let path = todo.pop(); path; path = todo.pop()) await cache.add(path);
   };
   await Promise.all([work(), work(), work(), work()]);
+}
+
+// Les autres écrans, rangés en arrière-plan : UNE seule file (chaque page ouverte la redemande), deux fichiers à la fois,
+// et jamais devant ce que la page attend. Sinon, à la première visite, ses images arrivent après des centaines de fichiers.
+const queue = new Set();
+let storing = null;
+let asked = 0;
+
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Laisse passer la page, dix secondes au plus : une demande bloquée n'arrête pas tout. */
+async function afterPage() {
+  for (let turn = 0; asked > 0 && turn < 100; turn += 1) await pause(100);
+}
+
+async function store() {
+  const cache = await caches.open(FILES);
+  const work = async () => {
+    for (const path of queue) {
+      queue.delete(path);
+      if (await cache.match(path)) continue;
+      await afterPage();
+      await cache.add(new Request(path, { priority: 'low' })).catch(() => undefined);
+    }
+  };
+  await Promise.all([work(), work()]);
+}
+
+function keepLater(paths) {
+  for (const path of paths) queue.add(path);
+  storing ??= store().finally(() => {
+    storing = null;
+  });
+  return storing;
+}
+
+/** Une demande de la page elle-même : elle passe devant la file. */
+async function first(request) {
+  asked += 1;
+  try {
+    return await fetch(request);
+  } finally {
+    asked -= 1;
+  }
 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
-      await keep(CORE, true);
+      await keepCore();
       // La page en dernier : la copie n'est jamais plus récente que ses fichiers.
       const page = await fetch(PAGE, { cache: 'no-cache' });
       if (!page.ok) throw new Error(String(page.status));
@@ -58,11 +96,11 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('message', (event) => {
   // `seen` : les dessins déjà affichés avant que ce fichier prenne la main.
   const seen = Array.isArray(event.data?.seen) ? event.data.seen.filter((path) => KNOWN.has(path)) : null;
-  if (seen) event.waitUntil(keep([...MORE, ...seen], false));
+  if (seen) event.waitUntil(keepLater([...MORE, ...seen]));
 });
 
 async function page(request) {
-  const online = fetch(request);
+  const online = first(request);
   const late = new Promise((resolve) => setTimeout(resolve, 5000));
   const answer = await Promise.race([online.catch(() => undefined), late]);
   return answer ?? (await caches.match(PAGE)) ?? online;
@@ -72,7 +110,7 @@ async function file(request, path) {
   const cache = await caches.open(FILES);
   const kept = await cache.match(path);
   if (kept) return kept;
-  const response = await fetch(request);
+  const response = await first(request);
   if (response.status === 200) await cache.put(path, response.clone()).catch(() => undefined);
   return response;
 }

@@ -50,6 +50,8 @@ paths:
 - **Site sans réseau** (27/12) : `scripts/web-app/sw.js` (posé à la racine par `web-app.mjs`, inscrit par `public/app/hors-ligne.js`) garde les fichiers
   de l'app, jamais les données. La page vient toujours du réseau d'abord : ne pas inverser, sinon d'anciennes versions restent sur les téléphones.
   Les lecteurs lourds (`public/pdf/`, `ocr/`, `codes/`) ne sont gardés qu'une fois servis : un billet PDF se rouvre alors dans le train, sans réseau.
+  Les autres écrans se rangent en arrière-plan par UNE file (`keepLater`), derrière ce que la page demande (`first`) : lancée en double, elle retardait de plusieurs
+  secondes les images de la première visite (31/12).
   Pour tout arrêter : publier un `sw.js` qui vide `caches` et appelle `self.registration.unregister()` (le supprimer ne suffit pas).
 - **Aperçu du lien** (29/12) : reçu par WhatsApp, Messages ou un réseau, le lien montre `public/app/partage.jpg` (fabriquée par
   `docs/logo/partage.py`) et « Tout le voyage du gang, au même endroit. Gratuit. » ; balises posées par `web-app.mjs`, adresse lue dans
