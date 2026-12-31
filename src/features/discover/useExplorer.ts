@@ -6,7 +6,7 @@ import { applyBudget } from '@/domain/budget';
 import { companionFilters, isCompanionFilter, isCompanionOnly, matchesCompanion, withoutDog } from '@/domain/companions';
 import { formatTime } from '@/domain/dates';
 import { startTimeKnown } from '@/domain/eventTime';
-import { familiesOf, isFamily, placesInFamily, snowyFor, type ExploreKey } from '@/domain/families';
+import { familiesOf, isColdThere, isFamily, placesInFamily, snowyFor, type ExploreKey } from '@/domain/families';
 import { farParksNear } from '@/domain/farParks';
 import { INTEREST_THEMES, wishCountOf } from '@/domain/interests';
 import { osmCacheKey, RADIUS_CHOICES_KM, rankPlaces, type Place, type RankedPlace } from '@/domain/places';
@@ -128,9 +128,10 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
     return [...families, ...(hasEvents ? (['events'] as const) : []), ...(peopleWithThemes >= 2 && groupThemes.length > 0 ? (['gang'] as const) : []), ...withUs];
   }, [families, hasEvents, peopleWithThemes, groupThemes, counts, found, noDog]);
 
+  const cold = isColdThere(data.center, ctx.trip.startDate);
   /** Les lieux d'une grande image, déjà rangés. */
   const placesOf = (key: ExploreKey): RankedPlace[] => {
-    if (isFamily(key)) return placesInFamily(key, ranked);
+    if (isFamily(key)) return placesInFamily(key, ranked, cold);
     if (isCompanionFilter(key)) return found.filter(({ place }) => matchesCompanion(place, key, { withoutDog: noDog }));
     if (key === 'gang') return ranked.filter(({ place }) => place.themes.some((theme) => groupThemes.includes(theme)));
     return key === 'all' ? ranked : [];

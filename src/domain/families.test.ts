@@ -1,4 +1,4 @@
-import { familiesOf, inFamily, FAMILIES, isExploreKey, kindsIn, placesInFamily, snowyFor } from './families';
+import { familiesOf, inFamily, FAMILIES, isColdThere, isExploreKey, kindsIn, placesInFamily, snowyFor } from './families';
 import { isCompanionOnly } from './companions';
 import { DAILY_KINDS, rankPlaces, type Place, type PlaceKind } from './places';
 
@@ -50,6 +50,15 @@ describe('familles d’Explorer', () => {
       placesInFamily('relax', rankPlaces(list, { profiles: [{ userId: 'u1', themes, wishes: [], shared: true }], anchor: near, radiusKm: 30 })).map((entry) => entry.place.name);
     expect(names([])).toEqual(['Hammam', 'Salle', 'Bibliothèque']);
     expect(names(['fitness'])).toEqual(['Salle', 'Hammam', 'Bibliothèque']);
+  });
+
+  it('l’hiver, l’eau du dehors passe derrière ; une AMAP n’est pas une boutique de visiteur', () => {
+    const list = ranked([place('Aviron', 'waterSport'), place('Bowling', 'bowling')]);
+    const names = (cold: boolean) => placesInFamily('fun', list, cold).map((entry) => entry.place.name);
+    expect(names(false)).toEqual(['Aviron', 'Bowling']);
+    expect(names(true)).toEqual(['Bowling', 'Aviron']);
+    expect([isColdThere({ latitude: 45.7 }, '2027-01-15'), isColdThere({ latitude: 45.7 }, '2027-07-15'), isColdThere({ latitude: 14.6 }, '2027-01-15'), isColdThere(null, '2027-01-15')]).toEqual([true, false, false, false]);
+    expect(placesInFamily('shop', ranked([place('AMAP du Tonkin', 'farmShop'), place('Ferme des Lys', 'farmShop')])).map((entry) => entry.place.name)).toEqual(['Ferme des Lys']);
   });
 
   it('ne reconnaît que ses adresses', () => {

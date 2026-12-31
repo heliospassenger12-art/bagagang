@@ -396,6 +396,13 @@ export const discover = {
     known: 'Connu',
     explain: '« Connu », « Très connu » : beaucoup de langues en parlent sur Wikipédia. Ce n’est pas une note.',
   },
+  /** Table reconnue par un label ou un guide (`docs/liens/main.json`), pas une note. */
+  labels: {
+    bouchon: 'Dans la liste du label « Les Bouchons Lyonnais »',
+    winstub: 'Cuisine alsacienne, citée par l’office de tourisme ou un guide',
+  },
+  /** Dans une liste, à la place de la cuisine. */
+  labelsShort: { bouchon: 'Bouchon lyonnais', winstub: 'Cuisine alsacienne' },
   /** D'où part la distance écrite sous un lieu. */
   away: {
     close: 'tout près',
@@ -489,7 +496,6 @@ export const discover = {
     nothingNearMe: 'Les idées de ce voyage sont {at}. Élargissez le rayon, ou repartez de là-bas.',
     backToCity: 'Revenir {at}',
     withinMe: '{km} km autour de vous',
-    withinCity: '{place} · {km} km autour du centre',
     withinTown: '{place} · {km} km autour {from}',
     within: '{place} · {km} km autour',
     radius: 'Rayon',
@@ -683,7 +689,7 @@ export const discover = {
     offline: 'Pas de réseau : la recherche OpenStreetMap n’a pas pu se faire. Réessayez une fois connecté.',
     error: 'OpenStreetMap ne répond pas pour le moment. Réessayez dans quelques minutes.',
     noRating: 'OpenStreetMap ne donne pas d’avis : ces lieux n’ont pas de note.',
-    credit: 'Données © les contributeurs d’OpenStreetMap',
+    credit: 'Données © les contributeurs d’OpenStreetMap. « Près du… » : Base Adresse Nationale.',
   },
 
   /** Aller sur le site d'un lieu (`PlaceLinkButtons`). */
@@ -715,6 +721,8 @@ export const discover = {
     hours: 'Horaires indicatifs',
     price: 'Prix indicatif',
     address: 'Adresse',
+    near: 'Près du {address}',
+    label: 'Reconnu',
     phone: 'Téléphone',
     sports: 'Sports',
     capacity: 'Capacité',

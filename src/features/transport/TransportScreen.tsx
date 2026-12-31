@@ -21,6 +21,7 @@ import {
   tripArrivals,
   tripTransportCities,
   walkingMinutes,
+  worksDuring,
   wantsTransportIdeas,
   type TransportCategory,
   type TransportOption,
@@ -33,7 +34,7 @@ import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { useIsOffline } from '@/services/network';
 import { openTransportOption } from '@/services/transport';
-import { Card, CategoryTiles, Chip, Icon, IconTile, PressableScale, Screen, ScreenHeader, SubTabs, Text, tonePalette, useTheme, useToast, type SubTabOption } from '@/ui';
+import { Button, Card, CategoryTiles, Chip, Icon, IconTile, PressableScale, Screen, ScreenHeader, SubTabs, Text, tonePalette, useTheme, useToast, type SubTabOption } from '@/ui';
 
 import { CityBanner } from './CityBanner';
 import { OwnVehicleNotice } from './OwnVehicleNotice';
@@ -136,7 +137,7 @@ export default function TransportScreen() {
     );
   }
 
-  const open = async (option: TransportOption) => {
+  const open = async (option: Pick<TransportOption, 'url' | 'appUrl'>) => {
     haptics.selection();
     const opened = await openTransportOption(option);
     if (!opened) toast.show(t('transport.openFailed'), { tone: 'danger' });
@@ -193,11 +194,29 @@ export default function TransportScreen() {
   // La ville sur la carte en 3D, à la place de son illustration : ses bus en direct si son réseau les donne, sinon ses lignes.
   const network = cityNetworkFor(city.place ?? city.name);
   const banner = <CityBanner name={city.name} place={city.place} />;
+  // Travaux annoncés : seulement ceux qui tombent pendant ce voyage.
+  const works = worksDuring(city, trip.startDate, trip.endDate);
   const seeNetwork = () => network && router.push(`/trip/${tripId}/live?network=${network.id}`);
   const place = (
     <>
       {!network ? banner : isLive(network) ? <LiveCard network={network} onPress={seeNetwork} /> : <PlanCard key={network.id} network={network} fallback={banner} onPress={seeNetwork} />}
       {generic}
+      {works.length > 0 ? (
+        <Card testID="transport-works" style={{ backgroundColor: colors.warningSoft }} elevated={false}>
+          <SectionTitle icon="construct-outline" title={t('transport.works')} tone="warning" />
+          {works.map((one) => (
+            <View key={one.id} style={{ marginTop: spacing.sm }}>
+              <Text variant="subhead" weight="semibold">
+                {one.title}
+              </Text>
+              <Text variant="footnote" tone="secondary">
+                {one.text}
+              </Text>
+            </View>
+          ))}
+          <Button title={t('transport.worksSite')} variant="ghost" size="sm" onPress={() => void open(works[0])} style={{ marginTop: spacing.sm }} testID="transport-works-site" />
+        </Card>
+      ) : null}
       {/* Un menu : une ligne par famille, repliée. On touche pour dérouler ses options (une seule à la fois). */}
       <View style={{ gap: spacing.sm }} accessibilityLabel={t('transport.filters')}>
         {sections.map((section) => {

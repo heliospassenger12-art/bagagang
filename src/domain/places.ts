@@ -12,6 +12,7 @@
  * goûts du groupe (`rankPlaces`), équilibrer les envies de chacun (`balancedPicks`), proposer où manger
  * après une activité (`mealSuggestions`) et lire une réponse d'OpenStreetMap (`placesFromOverpass`).
  */
+import { tidyAddress } from './addressText';
 import { saysClosed } from './closedPlaces';
 import { foodOf, type Cuisine, type Diet } from './foodTags';
 import type { OddKind, TopKind } from './tops';
@@ -123,6 +124,10 @@ export interface Place extends GeoPoint {
   hours: string;
   description: string;
   address: string;
+  /** Le numéro de rue le plus proche (Base Adresse Nationale), quand l'adresse du lieu n'est pas connue : jamais présenté comme la sienne. */
+  near?: string;
+  /** Table reconnue par un label ou un guide sérieux (`docs/liens/main.json`), avec sa source : jamais une note, jamais un partenariat. */
+  label?: TableLabel;
   /** Enseigne (« Basic-Fit »), telle qu'OpenStreetMap la donne (étiquette `brand`) ; rien si inconnue. */
   brand?: string | null;
   /** Téléphone écrit dans OpenStreetMap, sinon rien. Jamais inventé ni complété. */
@@ -161,6 +166,9 @@ export interface Place extends GeoPoint {
   diets?: Diet[];
 }
 
+/** « Bouchon lyonnais » (label), « Cuisine alsacienne » (office de tourisme, Michelin, Gault&Millau). */
+export type TableLabel = 'bouchon' | 'winstub';
+
 /** Ce qu'OpenStreetMap écrit sur les chiens (`dog=yes|no|leashed`). Rien d'autre n'en est déduit. */
 export type DogRule = 'yes' | 'no' | 'leashed';
 
@@ -171,6 +179,8 @@ export interface CatalogCity {
   /** Noms possibles dans la destination d'un voyage (« Roma », « Rome »), sans accents, en minuscules. */
   aliases: string[];
   center: GeoPoint;
+  /** Le cœur de la ville, quand le point de Wikipédia tombe à côté : distances et classement partent d'ici (les fichiers prêts gardent `center`). */
+  heart?: GeoPoint;
   timezone: TimeZone;
 }
 
@@ -260,6 +270,15 @@ export interface RankedPlace {
 }
 
 /** Note d'adéquation d'un lieu (0 à 100) : goûts du groupe, coup de cœur Escale, proximité, envies. */
+/**
+ * Un restaurant n'a pas de renommée relevée : ce que l'on sait de lui l'aide à passer devant le café le plus proche, jamais une note. Plats
+ * d'ici, label officiel, un site, un menu, des horaires ; une chaîne n'y gagne rien.
+ */
+function tablePart(place: Place): number {
+  if (!EATING_KINDS.includes(place.kind) || place.brand) return 0;
+  return (place.label ? 0.35 : 0) + (place.themes.includes('localFood') ? 0.2 : 0) + (place.website ? 0.08 : 0) + (place.menu ? 0.05 : 0) + (place.hours ? 0.04 : 0);
+}
+
 export function scorePlace(
   place: Place,
   profiles: readonly InterestProfile[],
@@ -287,7 +306,7 @@ export function scorePlace(
   // Un lieu d'OpenStreetMap n'a pas de note : il passe APRÈS tout lieu noté à distance comparable (une statue sans nom
   // au pied du centre ne doit pas devancer un lieu célèbre à dix minutes). 5 étoiles = 1 ; 1 étoile = 0,35 ; sans note = 0,15.
   // Notoriété relevée : plus fine que les étoiles (le château d'une petite ville a peu d'articles, mais plus que ses voisins).
-  const starPart = place.fame !== undefined ? 0.35 + 0.65 * Math.min(1, Math.log2(1 + place.fame) / 6.5) : place.escaleStars ? 0.35 + (0.65 * (place.escaleStars - 1)) / 4 : 0.15;
+  const starPart = place.fame !== undefined ? 0.35 + 0.65 * Math.min(1, Math.log2(1 + place.fame) / 6.5) : place.escaleStars ? 0.35 + (0.65 * (place.escaleStars - 1)) / 4 : 0.15 + tablePart(place);
   const distancePart = distanceMeters === null ? 0.5 : Math.max(0, 1 - distanceMeters / (radiusKm * 1000));
   const score = Math.round(55 * matchPart + 25 * starPart + 10 * distancePart + (wishedBy.length > 0 ? 10 : 0) + (mustBy.length > 0 ? 5 : 0));
   return { score: Math.min(100, Math.max(0, score)), likedBy, matchedThemes, wishedBy, mustBy, maybeBy };
@@ -1260,11 +1279,11 @@ function dogRuleOf(tags: Record<string, string>): DogRule | null {
   return value === 'yes' || value === 'no' || value === 'leashed' ? value : null;
 }
 
-/** « Rue du Lac 12, Annecy » : ce qu'OpenStreetMap donne de l'adresse, sans rien compléter. */
+/** « 12 rue du Lac, Annecy » : ce qu'OpenStreetMap donne de l'adresse, sans rien compléter. */
 function addressOf(tags: Record<string, string>): string {
   const street = [tags['addr:street'], tags['addr:housenumber']].filter(Boolean).join(' ');
   const city = (tags['addr:city'] ?? '').trim();
-  return [street, city].filter(Boolean).join(', ').slice(0, 120);
+  return tidyAddress([street, city].filter(Boolean).join(', ')).slice(0, 120);
 }
 
 const LATIN = /[A-Za-z\u00c0-\u024f\u1e00-\u1eff]/;

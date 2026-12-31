@@ -273,7 +273,7 @@ export async function downloadTripCatalog(targets: readonly CatalogTarget[], opt
       // site en connaît plus (Wikidata).
       const ready = task.refresh && !task.reread && !siteKnowsBest(task.job, task.snow) ? null : await fromSite(task);
       if (ready) {
-        save(task, ready.places, false, keysOf(current.targets), datedWhenRead(task.job, task.snow) ? new Date(now()).toISOString() : ready.at);
+        save(task, ready.places, false, keysOf(current.targets), datedWhenRead(ready.at) ? new Date(now()).toISOString() : ready.at);
         continue;
       }
       if (asked) await sleep(pauseMs);

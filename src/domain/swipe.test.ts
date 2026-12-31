@@ -1,5 +1,5 @@
 import type { Place, PlaceKind, RankedPlace } from './places';
-import { swipeCenter, fullSwipeDeck, swipeDeck, swipeKey, swipePool, themesWithoutIdeas, withoutFoodChains } from './swipe';
+import { isEverydayPlace, swipeCenter, fullSwipeDeck, swipeDeck, swipeKey, swipePool, themesWithoutIdeas, withoutFoodChains } from './swipe';
 
 const entry = (id: string, themes: string[] = [], kind = 'monument'): RankedPlace =>
   ({ place: { id, name: id, themes, kind }, distanceMeters: null, score: 50, likedBy: [], matchedThemes: [], wishedBy: [] }) as unknown as RankedPlace;
@@ -108,6 +108,13 @@ it('« Ça vous tente ? » laisse de côté les restos de chaîne, pas les autre
     osm('4', 'Bad Bowl', 'bowling', 'Bad Bowl'),
   ]);
   expect(kept.map((place) => place.id)).toEqual(['3', '4']);
+});
+
+it('une AMAP ou la bibliothèque du quartier n’est pas une idée de voyage ; une grande bibliothèque, si', () => {
+  expect(isEverydayPlace({ kind: 'farmShop', wikidata: 'Q1' })).toBe(true);
+  expect(isEverydayPlace({ kind: 'library', wikidata: null })).toBe(true);
+  expect(isEverydayPlace({ kind: 'library', wikidata: 'Q630461' })).toBe(false);
+  expect(isEverydayPlace({ kind: 'market', wikidata: null })).toBe(false);
 });
 
 it('à chaque tour, un thème qui a de vraies photos passe avant un thème qui n’en a pas', () => {

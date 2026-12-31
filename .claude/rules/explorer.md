@@ -34,6 +34,7 @@ paths:
   l'onglet : la ville en 3D, une famille à la fois, une carte par épingle en bas ; le lieu regardé est corail des deux côtés, bord de sa carte et épingle, demande du 28/12 : faire défiler la bande
   allume l'épingle et y amène la ville, toucher l'épingle amène sa carte ; la carte ne se recadre JAMAIS toute seule une fois déplacée au doigt, `useHeldFrame`) et le CŒUR (`/wishes`, avec l'accord du gang). `useExplorer` donne les lieux aux trois.
   « Se détendre » : salles de sport et bibliothèques en dernier (`LAST`, `placesInFamily`), sauf pour qui les aime.
+  De novembre à mars (`isColdThere`), ce qui se fait dans l'eau dehors et dans les arbres passe derrière. Une AMAP n'est jamais proposée.
   Tout nouveau genre de lieu doit avoir sa famille (test). « Sur place » est dans le menu du voyage, les transports aussi.
 
 - **Séjour dans une station de ski** (31/12, demande du propriétaire : « on reste très proche de la station ») : `useDiscoverData().resort` est rempli par le nom de la
@@ -81,7 +82,7 @@ paths:
   jamais synchronisé : personne ne voit ce qu'un autre a refusé. Toujours deux boutons en plus du geste (web,
   accessibilité) et « Revenir ». Crédit de la photo affiché sur la carte. Le paquet sert CHAQUE thème choisi à son
   tour (`swipeDeck`), le genre le moins vu d'abord ; un thème sans photo (bars…) montre l'icône du lieu (`iconOnly`), un thème sans aucun
-  lieu est dit à la fin (`themesWithoutIdeas`). Jamais un resto de chaîne (`withoutFoodChains`). On y revient par « Continuer les idées » (Envies). Grand Nord : `polarIdeas.ts` (activités,
+  lieu est dit à la fin (`themesWithoutIdeas`). Jamais un resto de chaîne (`withoutFoodChains`), une AMAP, une épicerie de producteurs ni une bibliothèque de quartier (`isEverydayPlace`). On y revient par « Continuer les idées » (Envies). Grand Nord : `polarIdeas.ts` (activités,
   jamais un lieu ni une agence), photos `polarPhotos.ts` marquées « Illustration ». Hors catalogue (Laponie, Islande…) : lieux de
   `catalog/tops/around/`, GÉNÉRÉ par `docs/tops/autour.py`. « Mes envies » liste aussi ses lieux.
   Rien au-dessus de la carte (ni familles, ni thèmes, ni phrase : retirés le 29/12, « aucun intérêt ») ; « Changer mes thèmes » est à la fin du paquet. Carte un peu penchée sur une carte jaune.
@@ -113,6 +114,10 @@ paths:
   univers connu (`THEMED_BRANDS`, mots entiers) : la liste ne fait que TRIER ce qu'OpenStreetMap contient.
   Aucune enseigne ne paie pour apparaître (dit dans `/suggestions`).
 
+- **Tables** (31/12) : à goût égal, `tablePart` met devant un resto indépendant reconnu (`label`), typique, avec site, menu, horaires. `label` (« bouchon »,
+  « winstub ») vient SEULEMENT de `docs/liens/main.json`, avec sa source : dit en une ligne sur la fiche, jamais une note ni un partenariat. C'est la seule
+  exception à la règle suivante. Le cœur d'une ville (`heart` dans `generated.ts`, liste `HEARTS` de `gen.py`) sert quand le point de Wikipédia tombe à côté : il ne fait
+  que MESURER les distances ; le point demandé (`knownStopPoint`, `center`) ne bouge jamais, sinon les fichiers préparés de `public/stay/` ne sont plus trouvés.
 - **« Plats typiques »** (24/12) : un restaurant d'OpenStreetMap n'a le goût `localFood` que si son étiquette `cuisine` dit
   la cuisine du coin (`isRegionalCuisine`, `REGIONAL_CUISINES` : regional, local, une région nommée ; « french » ou « italian »
   ne suffisent pas ; jamais d'après le nom). Les autres restaurants n'ont aucun goût et restent sous « Tous ». Le catalogue du
@@ -186,5 +191,6 @@ paths:
   neutres, et `office=guide` / `shop=travel_agency` d'OpenStreetMap (part `guide` du catalogue du séjour), jamais déduit d'un nom.
   **« Ça se passe » et « Excursions » ont l'allure d'Explorer** (demande du 28/12, « autant que « envies » ») : `PicturePage` (haut en couleur, grand titre), `PictureGrid`
   et `PictureTile` (dessin, nom sur une couleur franche de `outingColors`, petite flèche = page web). Jamais revenir aux listes de pastilles grises, ni montrer deux fois
-  « Matchs ». Les sorties suivent le lieu et la saison (`excursionKindsFor` : neige en hiver, safari en tête en Afrique).
+  « Matchs ». Les sorties suivent le lieu et la saison (`excursionKindsFor` : neige en hiver dans le Grand Nord ou à moins de
+  25 km d'une station, safari en Afrique (en tête) et en Asie du Sud seulement ; 31/12 : Lyon proposait des chiens de traîneau).
   Import : genre `excursion` dans `bookingImport.ts`, seulement ce qui est écrit.

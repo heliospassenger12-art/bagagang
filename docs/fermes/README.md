@@ -4,6 +4,7 @@
 
 - `fermes` : une fiche Wikidata (`Q1898465`) ou une ligne d'OpenStreetMap (`w24014232`) → `[nom, raison, date à revoir, source]`.
   La date (« 2027-06 ») n'est là que pour un lieu qui doit rouvrir ; vide sinon.
+  Y vont aussi les rares lieux ouverts mais réservés aux adultes, que la carte range parmi les spas : la raison le dit.
 - `gardes` : relus et **gardés** (une ruine, un château vide, une gare devenue musée se visitent), pour ne pas les rejuger à chaque relevé.
   Avec une date : ouvert aujourd'hui, mais des travaux sont annoncés.
 

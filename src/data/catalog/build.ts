@@ -70,6 +70,7 @@ export function wikiPlaceFactory(city: string) {
     description: string,
     commonsFile: string | null,
     wikipedia: string | null,
+    fame = 0,
   ): Place => ({
     id: `${city}-${wikidata.toLowerCase()}`,
     city,
@@ -90,5 +91,6 @@ export function wikiPlaceFactory(city: string) {
     wikidata,
     commonsFile,
     wikipedia,
+    fame,
   });
 }

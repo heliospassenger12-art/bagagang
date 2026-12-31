@@ -8,6 +8,7 @@ import {
   isInternationalPhone,
   isStoredPhone,
   normalizePhone,
+  placePhones,
   smsUrl,
   telUrl,
   whatsAppUrl,
@@ -170,5 +171,17 @@ describe('qui voit un numéro', () => {
     expect(canSeePhone('malik', 'me', trips)).toBe(false);
     expect(canSeePhone('me', 'intrus', trips)).toBe(false);
     expect(canSeePhone('me', null, trips)).toBe(false);
+  });
+});
+
+describe('placePhones', () => {
+  it('un lieu de France comme on le compose, l’étranger avec son indicatif', () => {
+    expect(placePhones('+33 4 78 38 30 15').replace(/\u00A0/g, ' ')).toBe('04 78 38 30 15');
+    expect(placePhones('+33478383015;+33 4 78 38 30 15').replace(/\u00A0/g, ' ')).toBe('04 78 38 30 15');
+    expect(placePhones('+39 06 1234 5678')).toMatch(/^\+39/);
+  });
+  it('ne montre pas un second numéro coupé, laisse ce qu’il ne comprend pas', () => {
+    expect(placePhones('+33 3 88 32 84 15;+33 3 88 32 8').replace(/\u00A0/g, ' ')).toBe('03 88 32 84 15');
+    expect(placePhones('sur place')).toBe('sur place');
   });
 });

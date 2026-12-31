@@ -10,8 +10,10 @@ import { catalogKey, catalogPoint } from '@/domain/tripCatalog';
 import { sanitizeTransitLines, transitKey } from '@/domain/transitLines';
 import { knownStopPoint } from '@/features/roadtrip/routePoints';
 
+import { CATALOG_CITIES, catalogCityFor } from './catalog';
 import { STAY_PACKS } from './stayPacks';
 import { TRANSIT_PACKS } from './transitPacks';
+import { TRANSPORT_CITIES } from './transport';
 
 const DIR = join(__dirname, '..', '..', 'public', 'stay');
 const json = (path: string) => JSON.parse(readFileSync(join(DIR, path), 'utf8')) as { lines?: unknown[]; daily?: [id: string, name: string, kind: PlaceKind, latitude: number, longitude: number, themes?: string, hours?: string][] };
@@ -54,4 +56,13 @@ it('la Laponie est préparée ; la France n’en a pas besoin, elle est déjà l
   for (const [folder, one] of [['france', index], ['monde', world]] as const)
     for (const layer of ['sorties', 'table'] as const) expect(readdirSync(join(DIR, '..', folder, layer)).length).toBe(one.tiles[layer].length);
   for (const name of ['Lyon', 'Strasbourg']) expect(TRANSIT_PACKS).toContain(transitKey(knownStopPoint(name)!));
+});
+
+it('une place centrale (`heart`) ou un guide des transports ne décroche jamais une ville de ses lignes préparées', () => {
+  const guided = TRANSPORT_CITIES.filter((city) => !city.generic && catalogCityFor(city.name));
+  expect(guided.map((city) => city.name)).toEqual(expect.arrayContaining(['Lyon', 'Strasbourg']));
+  const lost = guided.filter((city) => TRANSIT_PACKS.includes(transitKey(knownStopPoint(city.name)!)!) && !TRANSIT_PACKS.includes(transitKey(city.center)!));
+  expect(lost.map((city) => city.name)).toEqual([]);
+  const moved = CATALOG_CITIES.filter((city) => city.heart && !TRANSIT_PACKS.includes(transitKey(knownStopPoint(city.name)!)!));
+  expect(moved.map((city) => city.name)).toEqual([]);
 });

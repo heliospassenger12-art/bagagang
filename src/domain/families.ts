@@ -46,7 +46,8 @@ const TRADES_IN: Readonly<Partial<Record<FamilyKey, readonly FunTrade[]>>> = {
 const NOT: Readonly<Partial<Record<FamilyKey, readonly PlaceKind[]>>> = { see: ['library'], fun: ['skiShop'] };
 
 export function inFamily(key: FamilyKey, place: Place): boolean {
-  if (NOT[key]?.includes(place.kind)) return false;
+  // Une AMAP livre ses abonnés du quartier : rien à y acheter en passant.
+  if (NOT[key]?.includes(place.kind) || (place.kind === 'farmShop' && /^AMAP\b/i.test(place.name))) return false;
   if (place.kind === 'resortFun') return place.topKind ? (TRADES_IN[key]?.some((trade) => trade === place.topKind) ?? false) : key === 'fun';
   return SHELVES_OF[key].some((shelf) => fitsShelf(shelf, place)) || (ALSO[key]?.includes(place.kind) ?? false);
 }
@@ -54,10 +55,20 @@ export function inFamily(key: FamilyKey, place: Place): boolean {
 /** Genres rangés là faute de mieux : on ne part pas en voyage pour une salle de sport ou une bibliothèque universitaire. */
 const LAST: Readonly<Partial<Record<FamilyKey, readonly PlaceKind[]>>> = { relax: ['gym', 'library'] };
 
-/** Les lieux d'une famille, dans l'ordre reçu ; un genre de `LAST` passe derrière, sauf si quelqu'un du gang l'aime ou l'a choisi. */
-export function placesInFamily(key: FamilyKey, ranked: readonly RankedPlace[]): RankedPlace[] {
+/** Dehors et dans l'eau, ou dans les arbres : l'hiver, ce n'est pas ce qu'on propose d'abord. */
+const COLD_LAST: readonly PlaceKind[] = ['waterSport', 'swimming', 'beach', 'adventurePark'];
+
+/** De novembre à mars, au nord des tropiques (l'inverse au sud). Lieu ou date inconnus : non. */
+export function isColdThere(center: { latitude: number } | null | undefined, startDate: string | null): boolean {
+  if (!center || !startDate || Math.abs(center.latitude) < 38) return false;
+  const month = Number(startDate.slice(5, 7));
+  return center.latitude > 0 ? month >= 11 || month <= 3 : month >= 5 && month <= 9;
+}
+
+/** Les lieux d'une famille, dans l'ordre reçu ; `cold` : ceux de l'été derrière ; un genre de `LAST` passe derrière, sauf si quelqu'un du gang l'aime ou l'a choisi. */
+export function placesInFamily(key: FamilyKey, ranked: readonly RankedPlace[], cold = false): RankedPlace[] {
   const list = ranked.filter(({ place }) => inFamily(key, place));
-  const isLast = (entry: RankedPlace) => (LAST[key]?.includes(entry.place.kind) ?? false) && entry.likedBy.length + entry.wishedBy.length === 0;
+  const isLast = (entry: RankedPlace) => ((LAST[key]?.includes(entry.place.kind) ?? false) || (cold && COLD_LAST.includes(entry.place.kind))) && entry.likedBy.length + entry.wishedBy.length === 0;
   return [...list.filter((entry) => !isLast(entry)), ...list.filter(isLast)];
 }
 

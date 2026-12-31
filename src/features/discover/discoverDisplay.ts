@@ -246,13 +246,13 @@ export interface Reach {
   usualKm: number;
 }
 
-/** En tête d'une liste : « Lyon · 30 km autour du centre ». Une région entière : son nom suffit, puis « Bretagne · 3 km autour de Brest ». */
+/** En tête d'une liste : « Lyon · 30 km autour ». Une région entière : son nom suffit, puis « Bretagne · 3 km autour de Brest ». */
 export function reachLabel({ anchor, from, placeName: place, wide, reachKm: km, usualKm }: Reach): string | undefined {
   if (!anchor) return place || undefined;
   if (anchor.key === 'me') return t('discover.screen.withinMe', { km });
   if (wide && anchor.key === 'city' && km === usualKm) return place;
   if (typeof from === 'object') return t('discover.screen.withinTown', { place, km, from: fromTown(from.town) });
-  return from === 'center' ? t('discover.screen.withinCity', { place, km }) : t('discover.screen.within', { place: anchor.label, km });
+  return t('discover.screen.within', { place: from === 'center' ? place : anchor.label, km });
 }
 
 /** La distance d'un lieu, si elle apprend quelque chose : Brest n'est pas « à Brest ». */
@@ -283,7 +283,7 @@ export function placeLine(entry: Pick<RankedPlace, 'place' | 'distanceMeters'>, 
     kindLabel(place.kind, place.topKind, place.name),
     brand,
     awayOf(entry, from),
-    cuisineNames((place.cuisines ?? []).filter((one) => !SAID_BY_KIND[place.kind]?.includes(one)), 2),
+    place.label ? t(`discover.labelsShort.${place.label}`) : cuisineNames((place.cuisines ?? []).filter((one) => !SAID_BY_KIND[place.kind]?.includes(one)), 2),
     staying ? t('discover.place.staying', { duration: staying }) : null,
     place.price !== null ? priceLabel(place.price) : null,
   ].filter((part): part is string => !!part);

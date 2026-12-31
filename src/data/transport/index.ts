@@ -1,5 +1,5 @@
 /**
- * Catalogue des transports : Rome (très complet), Paris, Barcelone, Lisbonne, Londres,
+ * Catalogue des transports : Rome (très complet), Paris, Lyon, Strasbourg, Barcelone, Lisbonne, Londres,
  * Amsterdam, New York, et des options génériques pour toute autre ville.
  */
 import { DESTINATIONS, knownDestination } from '@/data/destinations';
@@ -16,11 +16,14 @@ import {
 } from './cities';
 import { CITY_TRANSIT } from './cityTransit';
 import { cityTransitFor, genericTransportCity } from './generic';
+import { LYON_TRANSPORT, STRASBOURG_TRANSPORT } from './lyonStrasbourg';
 import { ROME_TRANSPORT } from './rome';
 
 export const TRANSPORT_CITIES: readonly TransportCity[] = [
   ROME_TRANSPORT,
   PARIS_TRANSPORT,
+  LYON_TRANSPORT,
+  STRASBOURG_TRANSPORT,
   BARCELONA_TRANSPORT,
   LISBON_TRANSPORT,
   LONDON_TRANSPORT,

@@ -85,7 +85,7 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
   const candidates = useSwipeCandidates(ctx, places, data.resort);
   const known = useMemo(() => {
     const lodgings = data.steps.filter((step) => step.event.type === 'lodging').map((step) => ({ ownerId: step.event.ownerId, point: step.point }));
-    const center = swipeCenter(lodgings, data.city?.center ?? data.center, me.id, data.reachKm);
+    const center = swipeCenter(lodgings, data.center, me.id, data.reachKm);
     // Des envies à dates (concert, festival) ont leur suite, même sans lieu connu.
     if (eventTastes.some((taste) => eventPlaceKinds([taste]).length === 0)) return FEW_IDEAS;
     const wanted = themes.length + eventTastes.length > 0 ? themes : featuredThemes(style);

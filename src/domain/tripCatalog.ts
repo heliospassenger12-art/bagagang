@@ -8,6 +8,7 @@
  * Certaines parties élargissent leur cercle tant qu'elles n'ont pas trouvé assez : OpenStreetMap ne
  * sait pas trier par distance, c'est la seule façon d'avoir d'abord le plus proche.
  */
+import { tidyAddress } from './addressText';
 import { decodeFood, encodeFood } from './foodTags';
 import { saysClosed } from './closedPlaces';
 import { haversineMeters, isValidLatitude, isValidLongitude, type GeoPoint } from './itinerary';
@@ -29,6 +30,7 @@ import {
   type OverpassBlock,
   type Place,
   type PlaceKind,
+  type TableLabel,
 } from './places';
 import { normalizeSports } from './sports';
 import { isTrade } from './trades';
@@ -184,8 +186,10 @@ export interface DailySpot {
 /**
  * Le lieu où l'on dort à cette étape : le premier logement PLACÉ sur la carte à moins de 40 km du
  * centre, parmi les événements que la personne VOIT (à filtrer avant). Sans logement placé : le centre.
+ * `heart` : la place centrale quand le point de la ville est à côté (Strasbourg). Elle ne sert QU'À MESURER : le point demandé reste
+ * celui de la ville, dont dépendent les fichiers déjà préparés (`stayPacks.ts`, `transitPacks.ts`, `ridePacks.ts`).
  */
-export function dailySpotFor(center: GeoPoint, visibleEvents: readonly LodgingEvent[]): DailySpot {
+export function dailySpotFor(center: GeoPoint, visibleEvents: readonly LodgingEvent[], heart: GeoPoint | null = null): DailySpot {
   const lodging = visibleEvents
     .filter((event) => event.type === 'lodging' && isValidLatitude(event.latitude) && isValidLongitude(event.longitude))
     .map((event) => ({ startsAt: event.startsAt, point: { latitude: event.latitude as number, longitude: event.longitude as number } }))
@@ -193,7 +197,7 @@ export function dailySpotFor(center: GeoPoint, visibleEvents: readonly LodgingEv
     .sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0];
   return lodging
     ? { exact: lodging.point, search: dailySearchPoint(lodging.point), lodging: true }
-    : { exact: center, search: catalogPoint(center), lodging: false };
+    : { exact: heart ?? center, search: catalogPoint(center), lodging: false };
 }
 
 /**
@@ -242,6 +246,11 @@ const THEME_OF_CODE = new Map(Object.entries(THEME_CODES).map(([theme, code]) =>
 
 const DOG_CODES: Readonly<Record<DogRule, string>> = { yes: 'y', no: 'n', leashed: 'l' };
 
+/** Table reconnue (`docs/liens/main.json`) : « b » bouchon lyonnais, « w » cuisine alsacienne. */
+const LABEL_CODES: Readonly<Record<TableLabel, string>> = { bouchon: 'b', winstub: 'w' };
+/** Devant une adresse : ce n'est que le numéro de rue le plus proche. */
+const NEAR = '~';
+
 const ID_PREFIXES: readonly (readonly [short: string, long: string])[] = [
   ['n', 'osm:node/'],
   ['w', 'osm:way/'],
@@ -253,8 +262,8 @@ const ID_PREFIXES: readonly (readonly [short: string, long: string])[] = [
 /**
  * Un lieu d'OpenStreetMap en une ligne courte (des milliers tiennent sur le téléphone) :
  * identifiant, nom, genre, latitude, longitude, goûts (minuscules) puis cuisines et régimes (`foodTags.ts`), horaires, adresse, enseigne, fiche Wikidata,
- * photo Commons, téléphone, site, sports, places, faits (« c » table à langer ; chiens : « y » acceptés,
- * « n » interdits, « l » en laisse), métier d'une boutique ou d'une activité de station (`trades.ts`), page du menu.
+ * (« ~ » devant une adresse : la plus proche, pas la sienne) photo Commons, téléphone, site, sports, places, faits (« c » table à langer ; chiens : « y » acceptés,
+ * « n » interdits, « l » en laisse ; table reconnue : « b », « w »), métier d'une boutique ou d'une activité de station (`trades.ts`), page du menu.
  * Les champs vides de la fin sont omis.
  */
 export type CatalogRow = readonly (string | number)[];
@@ -269,7 +278,7 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
     Number(place.longitude.toFixed(5)),
     `${place.themes.map((theme) => THEME_CODES[theme] ?? '').join('')}${encodeFood(place)}`,
     place.hours,
-    place.address,
+    place.address || (place.near ? `${NEAR}${place.near}` : ''),
     place.brand ?? '',
     place.wikidata ?? '',
     place.commonsFile ?? '',
@@ -277,7 +286,7 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
     place.website ?? '',
     (place.sports ?? []).join(';'),
     place.capacity ?? 0,
-    `${place.changingTable ? 'c' : ''}${place.dogs ? DOG_CODES[place.dogs] : ''}`,
+    `${place.changingTable ? 'c' : ''}${place.dogs ? DOG_CODES[place.dogs] : ''}${place.label ? LABEL_CODES[place.label] : ''}`,
     isTrade(place.topKind) ? place.topKind : '',
     place.menu ?? '',
   ];
@@ -287,14 +296,13 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
 
 /**
  * Les fichiers du site ont gagné quelque chose ce jour-là : une liste gardée avant est RELUE sur le site (sans rien demander à
- * OpenStreetMap). Stades de Wikidata ; cuisine et régimes des restos.
+ * OpenStreetMap). Stades de Wikidata ; cuisine et régimes des restos ; puis,
+ * partout, l'adresse la plus proche, des sites, des menus et des tables reconnues (`scripts/stay/adresses.mjs`).
  */
-const SITE_SINCE: Readonly<Partial<Record<CatalogJob, number>>> = { sport: Date.parse('2026-12-28T19:00:00Z'), eat: Date.parse('2026-12-30T21:00:00Z') };
-/** Au ski, les loisirs ont gagné les boutiques et les activités du village (`public/neige/`). */
-const SNOW_SINCE = Date.parse('2026-12-31T10:00:00Z');
-const sinceOf = (job: CatalogJob, snow: boolean): number => Math.max(SITE_SINCE[job] ?? 0, snow && job === 'fun' ? SNOW_SINCE : 0);
-/** Partie datée du jour où on l'a lue, et non du jour du relevé : sans cela, elle serait relue à chaque ouverture. */
-export const datedWhenRead = (job: CatalogJob, snow = false): boolean => sinceOf(job, snow) > 0;
+const SITE_SINCE = Date.parse('2026-12-31T14:00:00Z');
+/** Relevé d'avant ce jour : la partie est datée du jour où on l'a lue. Sans cela, elle serait relue à chaque ouverture. */
+export const datedWhenRead = (at: string): boolean => Date.parse(at) < SITE_SINCE;
+const isOld = (entry: { at: string } | undefined): boolean => !!entry && datedWhenRead(entry.at);
 /** Le fichier du site en sait plus qu'OpenStreetMap demandé d'ici : stades de Wikidata, village d'une station. Une mise à jour le relit. */
 export const siteKnowsBest = (job: CatalogJob, snow = false): boolean => job === 'sport' || (job === 'fun' && snow);
 
@@ -323,6 +331,9 @@ export function decodeCatalogPlace(row: unknown): Place | null {
   const placeKind = kind as PlaceKind;
   const facts = text(row[15], 4);
   const dogs = (Object.keys(DOG_CODES) as DogRule[]).find((rule) => facts.includes(DOG_CODES[rule]));
+  const label = (Object.keys(LABEL_CODES) as TableLabel[]).find((one) => facts.includes(LABEL_CODES[one]));
+  const written = text(row[7], 120);
+  const near = written.startsWith(NEAR) ? tidyAddress(written.slice(NEAR.length)) : '';
   return {
     id,
     city: null,
@@ -337,7 +348,9 @@ export function decodeCatalogPlace(row: unknown): Place | null {
     priceNote: '',
     hours: text(row[6], 120),
     description: '',
-    address: text(row[7], 120),
+    address: near ? '' : tidyAddress(written),
+    ...(near ? { near } : {}),
+    ...(label ? { label } : {}),
     brand: text(row[8], 40) || null,
     ...(phone ? { phone } : {}),
     ...(website ? { website } : {}),
@@ -444,12 +457,12 @@ export function catalogTasks(state: CatalogState, targets: readonly CatalogTarge
     for (const job of CATALOG_PARTS) {
       const entry = area?.parts[job];
       // Les loisirs demandés sans la neige ne suffisent plus si le voyage est devenu un séjour au ski.
-      push({ job, key, point: target.center, snow: target.snow }, entry, (job === 'fun' && target.snow && !entry?.snow) || (!!entry && Date.parse(entry.at) < sinceOf(job, target.snow)));
+      push({ job, key, point: target.center, snow: target.snow }, entry, (job === 'fun' && target.snow && !entry?.snow) || isOld(entry));
     }
   }
   for (const target of targets) {
     const key = catalogKey(target.daily);
-    push({ job: 'daily', key, point: target.daily, snow: false }, state.daily[key], !!state.daily[key] && !state.daily[key].pets);
+    push({ job: 'daily', key, point: target.daily, snow: false }, state.daily[key], (!!state.daily[key] && !state.daily[key].pets) || isOld(state.daily[key]));
   }
   return [...missing, ...stale];
 }

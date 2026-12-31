@@ -175,6 +175,21 @@ export function storeLinkFor(stores: AppStoreLinks | undefined, os: string): str
   return stores.ios ?? stores.android ?? null;
 }
 
+/** Des travaux annoncés, avec leurs dates : rien ne s'affiche hors de ces jours. */
+export interface TransportWorks {
+  id: string;
+  from: string;
+  until: string;
+  title: string;
+  text: string;
+  url: string;
+}
+
+/** Les travaux qui touchent ce voyage (dates « AAAA-MM-JJ », bornes comprises). */
+export function worksDuring(city: Pick<TransportCity, 'works'>, start: string, end: string): TransportWorks[] {
+  return (city.works ?? []).filter((one) => one.from <= end && one.until >= start);
+}
+
 /** Une ville du catalogue des transports. */
 export interface TransportCity {
   key: string;
@@ -184,6 +199,8 @@ export interface TransportCity {
   center: TransportPoint;
   hubs: TransportHub[];
   options: TransportOption[];
+  /** Travaux annoncés, datés. */
+  works?: readonly TransportWorks[];
   /** Vrai pour une ville hors catalogue : options génériques (recherche de l'opérateur local). */
   generic?: boolean;
   /** Ce qu'écrit la destination (« Lagos, Portugal ») : sert à retrouver la bonne ville, jamais à la nommer. */

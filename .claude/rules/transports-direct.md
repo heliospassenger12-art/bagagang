@@ -65,3 +65,5 @@ paths:
   donnent le direct d'une ville, sinon son plan. Toucher une ligne, encore pour la suivante au même endroit (`touchedLine`) ; `LiveScreen` et
   `PlanScreen` partagent `TransitFrame` et `useTransitStage`. Carte d'accès `PlanCard` : le vrai réseau dessiné (`networkArt.ts`), pas une photo.
   Les lignes restent visibles derrière les immeubles (`src/earth/trace.ts`, toutes les cartes à trajets).
+- **Guides de Lyon et Strasbourg** (31/12, `src/data/transport/lyonStrasbourg.ts`, sources dans `docs/transports/lyon-strasbourg.md`). `works` : des travaux
+  annoncés, avec leurs dates, montrés seulement si le voyage tombe dedans (`worksDuring`) ; deux sources au moins, jamais une rumeur de grève.

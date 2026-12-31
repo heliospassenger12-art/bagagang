@@ -205,7 +205,7 @@ describe('« Je cherche des idées »', () => {
     await act(async () => shelf.props.onOpen('osm:way/1'));
     expect(find('place-drawing')).toBeTruthy();
     const words = root.container.queryAll((node) => typeof node.props.children === 'string').map((node) => node.props.children as string);
-    expect(words).toEqual(expect.arrayContaining(['1 rue de l’Essai', 'Données © les contributeurs d’OpenStreetMap']));
+    expect(words).toEqual(expect.arrayContaining(['1 rue de l’Essai', 'Données © les contributeurs d’OpenStreetMap. « Près du… » : Base Adresse Nationale.']));
   });
 
   it('liste entière : numérotée par renommée, jamais pour l’insolite', async () => {

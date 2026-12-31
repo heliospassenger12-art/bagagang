@@ -59,6 +59,9 @@ export function readPlace(value: unknown): Place | null {
   const [capacity, fame] = [whole(raw.capacity, 1, 1_000_000), whole(raw.fame, 0, 1000)];
   const sports = Array.isArray(raw.sports) ? [...new Set(raw.sports.filter(isSpectatorSport))] : [];
   const [cuisines, diets] = [known(CUISINES, raw.cuisines), known(DIETS, raw.diets)];
+  const near = words(raw.near, 160);
+  if (near && !place.address) place.near = near;
+  if (raw.label === 'bouchon' || raw.label === 'winstub') place.label = raw.label;
   if (brand) place.brand = brand;
   if (wikipedia) place.wikipedia = wikipedia;
   if (wikidata) place.wikidata = wikidata;

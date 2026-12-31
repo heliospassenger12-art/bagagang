@@ -32,6 +32,8 @@ export const transport = {
     info: 'Numéro, terminus, couleur et arrêts des lignes (un sens), lus dans OpenStreetMap (© contributeurs OpenStreetMap). Ni horaires, ni prix, ni perturbations : voyez le site officiel du réseau. Seul le centre de la ville est envoyé pour la recherche.',
     mode: { subway: 'Métro', light_rail: 'Train léger', tram: 'Tram', funicular: 'Funiculaire', monorail: 'Monorail', trolleybus: 'Trolleybus', bus: 'Bus', ferry: 'Bateau' },
   },
+  works: 'Travaux pendant votre séjour',
+  worksSite: 'Voir le site du réseau',
   genericNote: 'Pas encore de guide ici : les solutions courantes.',
   offline: 'Hors ligne : les liens s’ouvriront au retour du réseau.',
   openFailed: 'Lien impossible à ouvrir. Vérifiez la connexion.',

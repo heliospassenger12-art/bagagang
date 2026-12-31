@@ -3,6 +3,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 
 import type { Idea } from '@/domain/ideas';
 import { appleMapsPlaceUrl, googleMapsPlaceUrl } from '@/domain/itinerary';
+import { placePhones } from '@/domain/phone';
 import { photoCredit } from '@/domain/placePhotos';
 import { t } from '@/i18n';
 import { PlaceDrawing } from '@/features/discover/PlacePhotoHeader';
@@ -68,9 +69,9 @@ export function IdeaSheet({ idea, visible, onClose, onClosed, onCreateTrip }: Id
           ) : (
             <PlaceDrawing place={place} />
           )}
-          {place.address ? <DetailRow icon="location-outline" label={t('discover.place.address')} value={place.address} /> : null}
+          {place.address ? <DetailRow icon="location-outline" label={t('discover.place.address')} value={place.address} /> : place.near ? <DetailRow icon="location-outline" label={t('discover.place.address')} value={t('discover.place.near', { address: place.near })} /> : null}
           {place.hours ? <DetailRow icon="time-outline" label={t('discover.place.hours')} value={hoursLabel(place) ?? place.hours} /> : null}
-          {place.phone ? <DetailRow icon="call-outline" label={t('discover.place.phone')} value={place.phone} /> : null}
+          {place.phone ? <DetailRow icon="call-outline" label={t('discover.place.phone')} value={placePhones(place.phone)} /> : null}
           {place.odd ? <Text>{`${place.odd.charAt(0).toUpperCase()}${place.odd.slice(1)}.`}</Text> : null}
           <Button title={t('ideas.createHere')} icon="airplane-outline" onPress={onCreateTrip} fullWidth testID="idea-create-trip" />
           {idea.town ? (

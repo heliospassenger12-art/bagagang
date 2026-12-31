@@ -38,7 +38,7 @@ it('en tête d’une liste : une région entière dit son nom, un rayon choisi d
   const city = { key: 'city', label: 'Lyon, centre' };
   const reach = (extra: Partial<Reach>) => reachLabel({ anchor: city, from: 'center', placeName: 'Lyon', wide: false, reachKm: 30, usualKm: 30, ...extra });
   const bretagne: Partial<Reach> = { anchor: { key: 'city', label: 'Bretagne' }, from: { town: 'Brest' }, placeName: 'Bretagne', wide: true, reachKm: 249, usualKm: 249 };
-  expect(reach({})).toBe('Lyon · 30 km autour du centre');
+  expect(reach({})).toBe('Lyon · 30 km autour');
   expect(reach(bretagne)).toBe('Bretagne');
   expect(reach({ ...bretagne, reachKm: 3 })).toBe('Bretagne · 3 km autour de Brest');
   // Un parc sans ville de repère, une étape, ma position, aucun point.
@@ -53,6 +53,7 @@ it('le temps se lit « sur place », et ne se dit pas pour un repas', () => {
   // Jamais « 1 » en bout de ligne et « h 30 » à la suivante.
   expect(durationLabel(90)).toBe('1\u00a0h\u00a030');
   expect(line({ kind: 'restaurant', durationMin: 75, cuisines: ['french', 'fondue', 'grill'] }, 170, 'center')).toBe('Restaurant · 170 m du centre · Français, fondue, fromage');
+  expect(line({ kind: 'restaurant', cuisines: ['burger'], label: 'winstub' }, null)).toBe('Restaurant · Cuisine alsacienne');
   expect(line({ kind: 'pizzeria', cuisines: ['pizza', 'italian'] }, null)).toBe('Pizzeria · Italien');
   expect(cuisineNames([], 2)).toBe('');
 });
@@ -61,6 +62,8 @@ it('« Très connu » vient de Wikidata, les étoiles de la rédaction : jamais 
   const known = (escaleStars: Place['escaleStars'], wikidata?: string) => place({ escaleStars, wikidata, source: 'catalog' });
   expect([5, 4, 3, 2].map((stars) => fameOf(known(stars as Place['escaleStars'], 'Q1')))).toEqual(['very', 'very', 'known', null]);
   expect(fameOf(known(5))).toBeNull();
+  // Une ville sans étoiles à trois : le nombre d'articles tranche.
+  expect([48, 25, 8].map((fame) => fameOf({ ...known(2, 'Q1'), fame }))).toEqual(['very', 'known', null]);
   expect(starsLegend([known(2, 'Q1'), place({})])).toBeNull();
   expect(starsLegend([known(5, 'Q1')])).toMatch(/^« Connu », « Très connu »/);
   expect(starsLegend([known(4)])).toMatch(/^Les étoiles/);

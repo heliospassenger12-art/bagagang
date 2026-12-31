@@ -14,7 +14,7 @@ jest.mock('./openFiles', () => ({ siteFile: (path: string) => `https://site.test
 
 const CENTER = { latitude: 45.899, longitude: 6.129 };
 const TARGET: CatalogTarget = { center: CENTER, daily: CENTER, snow: false };
-const FILE = { v: 1, at: '2026-12-27T14:00:00.000Z', parts: Object.fromEntries(CATALOG_PARTS.map((job) => [job, [['n1', 'Essai', 'museum', 45.9, 6.13]]])), daily: [['n2', 'Essai', 'bakery', 45.9, 6.13]] };
+const FILE = { v: 1, at: '2027-01-02T14:00:00.000Z', parts: Object.fromEntries(CATALOG_PARTS.map((job) => [job, [['n1', 'Essai', 'museum', 45.9, 6.13]]])), daily: [['n2', 'Essai', 'bakery', 45.9, 6.13]] };
 const read = jest.mocked(readOpen);
 const answer = (json: unknown) => read.mockImplementation(async (_url, _ms, _cache, take) => take({ json: async () => json, arrayBuffer: async () => new ArrayBuffer(0) }, 0));
 const osm = jest.fn(async () => ({ ok: true, status: 200, json: async () => ({ elements: [] }) }));
@@ -37,6 +37,14 @@ it('un seul fichier lu, les sept parties sont là, avec la date des données', a
   expect(state().daily['45.899,6.129'].at).toBe(FILE.at);
 });
 
+it('un relevé d’avant les dernières nouveautés est daté du jour où on l’a lu : il n’est pas relu à chaque ouverture', async () => {
+  answer({ ...FILE, at: '2026-12-27T14:00:00.000Z' });
+  await run();
+  expect(state().daily['45.899,6.129'].at).toBe('2027-01-05T10:00:00.000Z');
+  await run();
+  expect(read).toHaveBeenCalledTimes(1);
+});
+
 it('fichier absent ou abîmé : comme avant, à OpenStreetMap', async () => {
   answer({ v: 9 });
   expect(await run()).toBe('idle');
@@ -49,7 +57,7 @@ it('fichier absent ou abîmé : comme avant, à OpenStreetMap', async () => {
 });
 
 it('« Mettre à jour » demande à OpenStreetMap, sauf les stades : le fichier du site en connaît plus', async () => {
-  answer({ ...FILE, parts: { ...FILE.parts, sport: [['q428115', 'Parc des Sports', 'stadium', 45.917, 6.12, 't', '', '', '', 'Q428115', '', '', '', 'athletics', 15660]] } });
+  answer({ ...FILE, at: '2026-12-28T08:00:00.000Z', parts: { ...FILE.parts, sport: [['q428115', 'Parc des Sports', 'stadium', 45.917, 6.12, 't', '', '', '', 'Q428115', '', '', '', 'athletics', 15660]] } });
   await run();
   await run({ force: true });
   expect(read).toHaveBeenCalledTimes(2);
@@ -81,7 +89,7 @@ it('des restos gardés avant l’arrivée des cuisines et des régimes : relus s
   // Comme sur un téléphone d'avant : les restos ont la date du relevé.
   const area = state().areas['45.899,6.129'];
   useTripCatalogStore.setState({ catalog: { ...state(), areas: { '45.899,6.129': { ...area, parts: { ...area.parts, eat: { ...area.parts.eat!, at: '2026-12-28T08:00:00.000Z' } } } } } });
-  answer({ ...FILE, parts: { ...FILE.parts, eat: [['n9', 'Essai', 'restaurant', 45.9, 6.13, 'fY+']] } });
+  answer({ ...FILE, at: '2026-12-28T08:00:00.000Z', parts: { ...FILE.parts, eat: [['n9', 'Essai', 'restaurant', 45.9, 6.13, 'fY+']] } });
   await run();
   expect(osm).not.toHaveBeenCalled();
   expect(state().areas['45.899,6.129'].parts.eat).toMatchObject({ at: '2027-01-05T10:00:00.000Z', rows: [['n9', 'Essai', 'restaurant', 45.9, 6.13, 'fY+']] });

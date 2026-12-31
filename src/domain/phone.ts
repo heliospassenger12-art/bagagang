@@ -134,6 +134,21 @@ export function formatPhone(phone: string | null | undefined): string {
   return [`+${digits.slice(0, codeLength)}`, ...groupDigits(digits.slice(codeLength), 3)].join(NBSP);
 }
 
+/**
+ * Le ou les numéros d'un LIEU, tels que la carte les donne (« +33478383015;+33 4 78… »), écrits comme on les compose : « 04 78 38 30 15 » en
+ * France, avec l'indicatif ailleurs. Un second numéro coupé en fin de ligne n'est pas montré ; ce qui n'est pas un numéro reste tel quel.
+ */
+export function placePhones(raw: string): string {
+  const parts = raw.split(/[;,/]/).map((part) => part.trim()).filter(Boolean);
+  const kept = parts.length > 1 && raw.length >= 30 ? parts.slice(0, -1) : parts;
+  const shown = kept.flatMap((part) => {
+    const phone = /[A-Za-z]/.test(part) ? null : normalizePhone(part);
+    if (!phone) return [];
+    return [/^\+33[1-9]\d{8}$/.test(phone) ? groupDigits(`0${phone.slice(3)}`, 2).join(NBSP) : formatPhone(phone)];
+  });
+  return shown.length > 0 ? [...new Set(shown)].join(' · ') : raw;
+}
+
 // ---------------------------------------------------------------------------
 // Liens (ouverts par src/services/calls.ts)
 // ---------------------------------------------------------------------------

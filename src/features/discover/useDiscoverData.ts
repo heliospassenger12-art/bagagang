@@ -67,7 +67,7 @@ export function useDiscoverData(ctx: TripContext) {
       .filter((step): step is PlacedStep => step.point !== null && step.event.type !== 'flight');
     // Sans ville du catalogue : un lieu que l'app sait placer (station, idée de « Où partir ? »), sinon le milieu des étapes.
     const known = city ? null : knownStopPoint(focus);
-    const center = city?.center ?? known ?? around?.center ?? centerOf(steps.map((step) => step.point));
+    const center = city?.heart ?? city?.center ?? known ?? around?.center ?? centerOf(steps.map((step) => step.point));
     // Un voyage « Ski » dans le village d'en bas compte aussi : c'est la station au-dessus qui intéresse.
     const resort = city ? null : (skiResortFor(focus) ?? (trip.type === 'ski' && center ? resortAt(center, skiResorts()) : null));
     // On reste dans SA station : aucune autre n'est proposée, et la sienne a déjà sa carte.

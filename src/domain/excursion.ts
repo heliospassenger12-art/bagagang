@@ -26,18 +26,21 @@ export type ExcursionKind = (typeof EXCURSION_KINDS)[number];
 const SNOW_KINDS: readonly ExcursionKind[] = ['sledDogs', 'snowmobile', 'sleigh'];
 
 /**
- * Les sorties à proposer ici, à cette date, les plus parlantes d'abord : la neige seulement en hiver et loin des tropiques (en tête dans le
- * Grand Nord), le safari en tête en Afrique et en fin de liste ailleurs. Lieu ou dates inconnus : tout. « Autre » reste toujours, à la fin.
+ * Les sorties à proposer ici, à cette date, les plus parlantes d'abord : la neige seulement en hiver, dans le Grand Nord (en tête) ou près
+ * d'une station de ski (`snowNear`) ; le safari en tête en Afrique, à la fin en Asie du Sud, et nulle part ailleurs. Lieu ou dates inconnus :
+ * tout. « Autre » reste toujours, à la fin.
  */
-export function excursionKindsFor(center: { latitude: number; longitude: number } | null, start: string | null): ExcursionKind[] {
+export function excursionKindsFor(center: { latitude: number; longitude: number } | null, start: string | null, snowNear = false): ExcursionKind[] {
   if (!center) return [...EXCURSION_KINDS];
   const { latitude, longitude } = center;
   const month = start ? Number(start.slice(5, 7)) : null;
   const winter = month === null || (latitude >= 0 ? month === 12 || month <= 4 : month >= 6 && month <= 10);
-  const snow = winter && Math.abs(latitude) >= 35 ? SNOW_KINDS : [];
+  const north = Math.abs(latitude) >= 60;
+  const snow = winter && (north || snowNear) ? SNOW_KINDS : [];
   const africa = latitude >= -36 && latitude <= 16 && longitude >= -18 && longitude <= 52;
+  const southAsia = latitude >= 5 && latitude <= 31 && longitude >= 68 && longitude <= 97;
   const usual: ExcursionKind[] = ['boat', 'hike', 'dayTrip'];
-  return [...(africa ? (['safari'] as const) : []), ...(Math.abs(latitude) >= 60 ? [...snow, ...usual] : [...usual, ...snow]), ...(africa ? [] : (['safari'] as const)), 'other'];
+  return [...(africa ? (['safari'] as const) : []), ...(north ? [...snow, ...usual] : [...usual, ...snow]), ...(southAsia ? (['safari'] as const) : []), 'other'];
 }
 
 /** Mots ENREGISTRÉS dans les notes : ne pas les changer, d'anciennes excursions les contiennent. */

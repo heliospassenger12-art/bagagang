@@ -19,3 +19,5 @@ export { isTrade } from '@/domain/trades';
 export { discover as DISCOVER_TEXTS } from '@/i18n/fr/discover';
 export { safeWebsite } from '@/domain/places';
 export { brandKeyOf, LINK_FILES, linkFileOf, socialPageOf } from '@/domain/placeLinks';
+export { tidyAddress } from '@/domain/addressText';
+export { decodeCatalogPlace } from '@/domain/tripCatalog';

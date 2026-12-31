@@ -85,8 +85,8 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   // Seulement des envies à dates (concert, festival) : pas de cartes, on va droit à « Vos événements ».
   const datesOnly = mine.length === 0 && eventTastes.length > 0 && kinds.length === 0;
   const center = useMemo(
-    () => swipeCenter(data.steps.filter((step) => step.event.type === 'lodging').map((step) => ({ ownerId: step.event.ownerId, point: step.point })), data.city?.center ?? data.center, me.id, data.reachKm),
-    [data.steps, data.city, data.center, data.reachKm, me.id],
+    () => swipeCenter(data.steps.filter((step) => step.event.type === 'lodging').map((step) => ({ ownerId: step.event.ownerId, point: step.point })), data.center, me.id, data.reachKm),
+    [data.steps, data.center, data.reachKm, me.id],
   );
   const candidates = useSwipeCandidates(ctx, data.places, data.resort);
   // En station de ski, on reste tout près : le cercle grandit seulement s'il n'y a pas de quoi remplir le paquet.

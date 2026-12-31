@@ -193,3 +193,9 @@ paths:
   « Mes idées de voyage » reste sur le téléphone (`session.inspirationLikedByUser`, jamais synchronisé) :
   UN seul bouton « Créer un voyage » en bas, on COCHE les idées à y mettre (`toggleTripIdea`, 5 au plus,
   une seule idée = cochée d'office) ; il ouvre `/trip/new?destination=…` (noms cochés, modifiables).
+- **Adresses** (31/12) : `node scripts/stay/adresses.mjs rues` puis `main`, à relancer après `france.mjs ranger` (et `stades.mjs`). `rues` ajoute la commune
+  qui manque et, pour un lieu sans adresse, le numéro le plus proche à moins de 50 m (Base Adresse Nationale), écrit avec un « ~ » devant dans la
+  ligne → `near`, montré « Près du 12 rue X » : JAMAIS dit être la sienne, jamais mis dans un événement. Pas pour un parc, une plage, un belvédère.
+  `main` pose les sites, menus et tables reconnues de `docs/liens/main.json` (tenu à la main, une source par ligne). `tidyAddress` met le numéro devant
+  une rue française ou anglaise ; `placePhones` écrit le numéro d'un lieu comme on le compose. Une ligne qui change partout → avancer `SITE_SINCE`.
+- `fermes.json` écarte aussi les saunas de rencontre réservés aux adultes, que la carte range parmi les spas.

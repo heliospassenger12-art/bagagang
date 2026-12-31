@@ -8,6 +8,7 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { hasPet } from '@/domain/companions';
 import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl } from '@/domain/itinerary';
 import { shortPlaceName } from '@/domain/placeNames';
+import { normalizePhone, placePhones } from '@/domain/phone';
 import { dailyGroupsFor, type DailyGroup } from '@/domain/places';
 import { dailyPlaces, type DailyPlace } from '@/domain/tripCatalog';
 import { fromTown, kindLabel, placePath } from '@/features/discover/discoverDisplay';
@@ -67,7 +68,7 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
     if (!(await openMapLink(url))) fail();
   };
   const call = async (phone: string) => {
-    if ((await startPhoneCall(phone)) !== 'opened') fail();
+    if ((await startPhoneCall(normalizePhone(phone.split(/[;,/]/)[0]) ?? phone)) !== 'opened') fail();
   };
   const onCall = async () => {
     if (!focus || !(await openEventLink(webSearchUrl(onCallSearchQuery(focus.name))))) fail();
@@ -142,10 +143,14 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
                                   <Text variant="caption" tone="tertiary" numberOfLines={2}>
                                     {item.place.address}
                                   </Text>
+                                ) : item.place.near ? (
+                                  <Text variant="caption" tone="tertiary" numberOfLines={2}>
+                                    {t('discover.place.near', { address: item.place.near })}
+                                  </Text>
                                 ) : null}
                                 {item.place.phone ? (
                                   <Text variant="caption" tone="tertiary" selectable>
-                                    {item.place.phone}
+                                    {placePhones(item.place.phone)}
                                   </Text>
                                 ) : null}
                               </Pressable>

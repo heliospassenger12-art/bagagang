@@ -1296,40 +1296,6 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
-    "key": "lyon",
-    "city": "Lyon",
-    "aliases": [
-      "lyon"
-    ],
-    "networks": [
-      {
-        "name": "TCL",
-        "operator": "SYTRAL Mobilités",
-        "modes": [
-          "metro",
-          "tram",
-          "bus",
-          "funicular"
-        ],
-        "url": "https://www.tcl.fr/lignes",
-        "summary": "Le réseau TCL de Lyon : 4 lignes de métro (A à D), 2 funiculaires (F1, F2), des lignes de tramway, de trambus et de bus.",
-        "apps": [
-          {
-            "name": "TCL",
-            "role": "both",
-            "ios": "https://apps.apple.com/us/app/tcl/id579379606",
-            "android": "https://play.google.com/store/apps/details?id=com.micropole.android.tcl_mobile"
-          },
-          {
-            "name": "TCL E-Ticket",
-            "role": "tickets",
-            "android": "https://play.google.com/store/apps/details?id=com.tcl.eticket"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "key": "madrid",
     "city": "Madrid",
     "aliases": [
@@ -2130,34 +2096,6 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/se/app/sl-reseplanerare-och-biljetter/id918418291",
             "android": "https://play.google.com/store/apps/details?id=com.sl.SLBiljetter"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "key": "strasbourg",
-    "city": "Strasbourg",
-    "aliases": [
-      "strasbourg",
-      "strassburg"
-    ],
-    "networks": [
-      {
-        "name": "CTS",
-        "operator": "Compagnie des Transports Strasbourgeois",
-        "modes": [
-          "tram",
-          "bus"
-        ],
-        "url": "https://www.cts-strasbourg.eu/en/home/index.html",
-        "summary": "Le réseau CTS de l'Eurométropole de Strasbourg : 6 lignes de tram, 2 lignes de BHNS et 35 lignes de bus.",
-        "apps": [
-          {
-            "name": "CTS Transports Strasbourg",
-            "role": "both",
-            "ios": "https://apps.apple.com/fr/app/cts-transports-strasbourg/id1241895758",
-            "android": "https://play.google.com/store/apps/details?id=fr.cts.strasbourg.ugo"
           }
         ]
       }

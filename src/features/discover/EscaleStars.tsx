@@ -5,7 +5,7 @@ import { t } from '@/i18n';
 import { Icon, Text, useTheme } from '@/ui';
 
 export interface EscaleStarsProps {
-  place: Pick<Place, 'escaleStars' | 'source' | 'wikidata'>;
+  place: Pick<Place, 'escaleStars' | 'source' | 'wikidata' | 'fame'>;
   /** Affiche aussi le libellé « Coup de cœur BagaGang ». */
   long?: boolean;
   /** Posé sur une photo : la couleur des textes sur photo, lisible dans les deux thèmes. */
@@ -13,8 +13,12 @@ export interface EscaleStarsProps {
 }
 
 /** Renommée relevée sur Wikidata : deux mots, JAMAIS des étoiles (tout le monde les lit « bien noté ») ; peu connu : rien. */
-export const fameOf = ({ wikidata, escaleStars }: EscaleStarsProps['place']): 'very' | 'known' | null =>
-  !wikidata || !escaleStars || escaleStars < 3 ? null : escaleStars > 3 ? 'very' : 'known';
+export const fameOf = ({ wikidata, escaleStars, fame = 0 }: EscaleStarsProps['place']): 'very' | 'known' | null => {
+  if (!wikidata || !escaleStars) return null;
+  // Le nombre d'articles dit plus que les étoiles : la cathédrale de Strasbourg (48) est « Très connue ».
+  if (escaleStars > 3 || fame >= 45) return 'very';
+  return escaleStars === 3 || fame >= 20 ? 'known' : null;
+};
 
 /**
  * Ce qu'on peut dire d'un lieu : « Coup de cœur BagaGang » (1 à 5 étoiles, sélection de la rédaction), ou « Très connu » (renommée). Un lieu

@@ -22,3 +22,9 @@ node scripts/stay/liens.mjs ranger                                # public/liens
 
 Une station isolée se relève aussi seule : `node scripts/stay/stations.mjs relever Q…` (serveur public, une demande à la fois). Ne pas relever
 toutes les stations ainsi : le serveur finit par tout refuser (31/12).
+
+## `main.json`, tenu à la main
+
+`{ "n1425745045": { "nom", "site", "menu", "table", "source", "vu" } }` : le site, la page du menu ou la reconnaissance (« bouchon » : liste du label Les
+Bouchons Lyonnais ; « winstub » : office de tourisme, Michelin, Gault&Millau) d'un lieu d'OpenStreetMap, avec la page qui le dit. Jamais deviné d'après
+le nom. Les sites ont été relevés dans des résultats de recherche (31/12/2026), sans pouvoir les ouvrir d'ici. Puis `node scripts/stay/adresses.mjs main`.

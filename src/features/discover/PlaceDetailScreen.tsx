@@ -10,6 +10,7 @@ import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl, havers
 import { canView } from '@/domain/permissions';
 import { bookingCategoryFor, placeBookingLink } from '@/domain/partners';
 import { placeFacts } from '@/domain/companions';
+import { placePhones } from '@/domain/phone';
 import { mealSuggestions, needsOnSiteCheck, scorePlace, slotInstant, type Place } from '@/domain/places';
 import { momentStartMinutes } from '@/domain/programDraft';
 import type { User } from '@/domain/types';
@@ -209,15 +210,16 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
     capacityLabel(place) ? { icon: 'people-outline' as const, label: t('discover.place.capacity'), value: capacityLabel(place) ?? '' } : null,
     // Cuisine et régimes : seulement ce qu'OpenStreetMap écrit.
     place.cuisines?.length ? { icon: 'restaurant-outline' as const, label: t('discover.diets.cuisine'), value: cuisineNames(place.cuisines, 4) } : null,
+    place.label ? { icon: 'ribbon-outline' as const, label: t('discover.place.label'), value: t(`discover.labels.${place.label}`) } : null,
     place.diets?.length ? { icon: 'leaf-outline' as const, label: t('discover.diets.fact'), value: `${place.diets.map(dietLabel).join(', ')}. ${t('discover.diets.note')}` } : null,
     place.durationMin ? { icon: 'hourglass-outline' as const, label: t('discover.place.duration'), value: durationLabel(place.durationMin) } : null,
     place.hours ? { icon: 'time-outline' as const, label: t('discover.place.hours'), value: hoursLabel(place) ?? place.hours } : null,
     place.price !== null
       ? { icon: 'pricetag-outline' as const, label: t('discover.place.price'), value: place.priceNote ? `${priceLabel(place.price)} · ${place.priceNote}` : priceLabel(place.price) }
       : null,
-    place.address ? { icon: 'location-outline' as const, label: t('discover.place.address'), value: place.address } : null,
+    place.address ? { icon: 'location-outline' as const, label: t('discover.place.address'), value: place.address } : place.near ? { icon: 'location-outline' as const, label: t('discover.place.address'), value: t('discover.place.near', { address: place.near }) } : null,
     // Téléphone : seulement celui qu'OpenStreetMap écrit.
-    place.phone ? { icon: 'call-outline' as const, label: t('discover.place.phone'), value: place.phone } : null,
+    place.phone ? { icon: 'call-outline' as const, label: t('discover.place.phone'), value: placePhones(place.phone) } : null,
     distance ? { icon: 'navigate-outline' as const, label: t('discover.place.distanceFrom'), value: distance } : null,
   ].filter((row): row is { icon: 'time-outline'; label: string; value: string } => row !== null);
 

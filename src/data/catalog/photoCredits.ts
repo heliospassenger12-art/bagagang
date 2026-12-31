@@ -1008,7 +1008,6 @@ export const CATALOG_PHOTOS: Readonly<Record<string, CommonsPhoto>> = {
   "lyon-q511": ["MBA Lyon facade jour.jpg","30","Musée des Beaux-Arts de Lyon - Photo Corentin Mossière","CC BY-SA 3.0",960,640],
   "lyon-q51359714": ["Chapelle de la Croix 01.JPG","4f","Nouill","CC BY-SA 3.0",960,720],
   "lyon-q516": ["01 Hôtel de ville de Lyon - Façade ouest-Edit.jpg","ad","Kent Wang","CC BY 4.0",960,720],
-  "lyon-q5270": ["Tour Part-Dieu (2022).jpg","2d","Matgrt","CC BY-SA 4.0",960,720],
   "lyon-q5273": ["Vue Salle3000 Lyon Helicoptere.jpg","e3","Rgaudin","Public domain",500,375],
   "lyon-q614": ["Place Bellecour (Lyon, 2024, version recentrée 2).jpg","99","Corentin Eustacchi","CC BY-SA 4.0",960,720],
   "lyon-q625": ["Tour métallique (Lyon, 2026, 2).jpg","bb","Corentin Eustacchi","CC BY-SA 4.0",960,1280],

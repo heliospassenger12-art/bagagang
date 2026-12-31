@@ -27,6 +27,7 @@ import {
   tripArrivals,
   tripTransportCities,
   walkingMinutes,
+  worksDuring,
   wantsTransportIdeas,
   type TransportCity,
 } from './transport';
@@ -86,7 +87,8 @@ describe('textes et villes', () => {
   it('trouve la ville la plus proche d’un point (40 km au plus)', () => {
     expect(cityNearPoint({ latitude: 41.89, longitude: 12.49 }, TRANSPORT_CITIES)?.key).toBe('rome');
     expect(cityNearPoint({ latitude: 41.8003, longitude: 12.2389 }, TRANSPORT_CITIES)?.key).toBe('rome');
-    expect(cityNearPoint({ latitude: 45.76, longitude: 4.84 }, TRANSPORT_CITIES)).toBeNull(); // Lyon
+    expect(cityNearPoint({ latitude: 45.76, longitude: 4.84 }, TRANSPORT_CITIES)?.key).toBe('lyon');
+    expect(cityNearPoint({ latitude: 43.6, longitude: 1.44 }, TRANSPORT_CITIES)).toBeNull(); // Toulouse
   });
 
   it('extrait le nom de ville d’une destination', () => {
@@ -337,5 +339,19 @@ describe('catalogue', () => {
       expect(kinds.has('taxi')).toBe(true);
       expect(kinds.has('walk')).toBe(true);
     }
+  });
+});
+
+describe('travaux annoncés', () => {
+  const lyon = TRANSPORT_CITIES.find((city) => city.key === 'lyon') as TransportCity;
+  const ids = (start: string, end: string) => worksDuring(lyon, start, end).map((one) => one.id);
+  it('seulement ceux qui tombent pendant le voyage', () => {
+    expect(ids('2027-01-15', '2027-01-18')).toEqual(['lyon-metro-c', 'lyon-f1', 'lyon-metro-d-hiver']);
+    expect(ids('2027-03-31', '2027-04-02')).toEqual(['lyon-metro-c', 'lyon-metro-d-printemps']);
+    expect(ids('2027-06-10', '2027-06-12')).toEqual([]);
+    expect(worksDuring(ROME, '2027-01-15', '2027-01-18')).toEqual([]);
+  });
+  it('des dates dans l’ordre, un lien en https', () => {
+    for (const one of TRANSPORT_CITIES.flatMap((city) => city.works ?? [])) expect([one.id, one.from <= one.until, one.url.startsWith('https://')]).toEqual([one.id, true, true]);
   });
 });

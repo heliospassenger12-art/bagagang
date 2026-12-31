@@ -44,7 +44,7 @@ export function useAround(destination: string): Around | null {
   const [found] = useRoutePoints(names);
   const city = catalogCityFor(destination);
   const full = city !== null && catalogPlacesOf(city.key).length >= THIN;
-  const point = city ? city.center : found && found !== 'searching' ? found : null;
+  const point = city ? (city.heart ?? city.center) : found && found !== 'searching' ? found : null;
   const area = useMemo(() => (city ? null : areaFor(destination)), [city, destination]);
   const wide = !city && isWide(destination);
   const countries = useMemo(() => (city ? [] : area ? [area.country] : point ? countriesAround(point) : []), [city, area, point]);

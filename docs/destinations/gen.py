@@ -87,7 +87,14 @@ SUBS = {'stade': ['stade', 'stadium'], 'cimetière': ['cimetière', 'cemetery'],
 FERMES = {q: f'fermé : {entry[1]}' for q, entry in json.loads((ROOT / 'docs' / 'fermes' / 'fermes.json').read_text(encoding='utf-8'))['fermes'].items()}
 
 # Relu à la main : trouvé par le programme, mais ce n'est pas un lieu que l'on visite (ou plus du tout un lieu).
+# Le point que Wikipédia donne à ces villes tombe à côté (à Strasbourg, à 930 m de la cathédrale) : leur cœur est un lieu relevé, par sa fiche.
+HEARTS = {
+    'strasbourg': 'Q745460', 'madrid': 'Q427163', 'bucharest': 'Q1827587', 'bergen': 'Q153430', 'warsaw': 'Q1139084', 'siena': 'Q1061229',
+    'verona': 'Q2717102', 'vilnius': 'Q1281237', 'turin': 'Q19826', 'antalya': 'Q1283114', 'athens': 'Q1235440', 'copenhagen': 'Q2178686',
+}
+
 REJECTED_NAMES = {
+    'Q5270': 'tour de bureaux, on n’y monte pas (Lyon)',
     'Q115864966': 'détruit : jubé de la cathédrale (Strasbourg)',
     'Q27703150': 'villa privée : Villa Knopf (Strasbourg)',
     'Q14627754': 'villa privée : Villa Stempel (Strasbourg)',
@@ -995,6 +1002,9 @@ def write_ts(cities):
         lines.append(f"        name: {ts_string(city['name'])},")
         lines.append(f"        aliases: [{', '.join(ts_string(a) for a in city['aliases'])}],")
         lines.append(f"        center: {{ latitude: {city['center'][0]}, longitude: {city['center'][1]} }},")
+        if city['key'] in HEARTS:
+            heart = next(row for row in city['places'] if row['qid'] == HEARTS[city['key']])
+            lines.append(f"        heart: {{ latitude: {heart['lat']}, longitude: {heart['lon']} }},")
         lines.append(f"        timezone: {ts_string(city['tz'])},")
         lines.append('      },')
         lines.append('      places: [')
@@ -1010,7 +1020,7 @@ def write_ts(cities):
                 f"        p({ts_string(row['qid'])}, {ts_string(row['name'])}, {ts_string(kind)}, [{themes}], {row['lat']}, {row['lon']}, "
                 f"{row['stars']}, {ts_string(row['description'])}, "
                 f"{ts_string(row['image']) if row['image'] else 'null'}, "
-                f"{ts_string(row['frwiki']) if row['textFrom'] == 'wikipedia' else 'null'}),")
+                f"{ts_string(row['frwiki']) if row['textFrom'] == 'wikipedia' else 'null'}, {row['langs']}),")
         lines.append('      ],')
         lines.append('    };')
         lines.append('  })(),')

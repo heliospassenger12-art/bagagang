@@ -48,6 +48,14 @@ export function swipePool(
 }
 
 /**
+ * Utiles aux habitants, pas des idées de voyage : l'épicerie de producteurs, l'AMAP, la bibliothèque de quartier. Une grande
+ * bibliothèque (elle a sa fiche Wikidata) reste. Dans Explorer, tous restent, sauf l'AMAP.
+ */
+export function isEverydayPlace(place: Pick<Place, 'kind' | 'wikidata'>): boolean {
+  return place.kind === 'farmShop' || (place.kind === 'library' && !place.wikidata);
+}
+
+/**
  * Restos, cafés et bars de chaîne (enseigne écrite par OpenStreetMap) : on les trouve partout, ce ne sont pas des idées de
  * voyage. À Lyon, le McDonald's arrivait en deuxième carte. Ils restent dans Explorer. Même nom sans enseigne écrite : pareil.
  */

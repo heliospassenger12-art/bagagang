@@ -163,6 +163,9 @@ describe('catalogue du séjour : où chercher', () => {
     const paris = { type: 'lodging' as const, latitude: 48.85, longitude: 2.35, startsAt: '2027-02-08T15:00:00.000Z' };
 
     expect(dailySpotFor(ANNECY, [])).toEqual({ exact: ANNECY, search: ANNECY, lodging: false });
+    // La place centrale mesure les distances ; le point demandé ne bouge pas, sinon les fichiers préparés ne seraient plus trouvés.
+    const heart = { latitude: 45.9, longitude: 6.12 };
+    expect(dailySpotFor(ANNECY, [], heart)).toEqual({ exact: heart, search: ANNECY, lodging: false });
     expect(dailySpotFor(ANNECY, [museum, unplaced]).lodging).toBe(false);
     // Le premier logement de l'étape : son point exact reste sur le téléphone, seul le quartier (~1 km) part.
     expect(dailySpotFor(ANNECY, [later, museum, lodging, unplaced])).toEqual({
@@ -203,7 +206,7 @@ describe('catalogue du séjour : ce qui est gardé', () => {
       kind: 'stadium',
       themes: ['sport'],
       hours: 'Mo-Su 09:00-18:00',
-      address: 'Rue du Stade 1, Annecy',
+      address: '1 rue du Stade, Annecy',
       wikidata: 'Q123',
       commonsFile: 'Stade.jpg',
       phone: '+33 4 50 00 00 00',
@@ -226,6 +229,10 @@ describe('catalogue du séjour : ce qui est gardé', () => {
     expect(decodeCatalogPlace(encodeCatalogPlace(place(10, 'Essai Tyrolienne', 'zipLine', 0, { themes: ['thrills', 'nature'] })))?.themes).toEqual(['thrills', 'nature']);
 
     // Boulangerie sans nom : cinq champs suffisent.
+    // L'adresse la plus proche n'est jamais donnée pour la sienne ; une table reconnue garde sa source.
+    const bouchon = encodeCatalogPlace(place(11, 'Essai Bouchon', 'restaurant', 0, { near: '12 rue Mercière, Lyon', address: '', label: 'bouchon' }));
+    expect(bouchon[7]).toBe('~12 rue Mercière, Lyon');
+    expect(decodeCatalogPlace(bouchon)).toMatchObject({ address: '', near: '12 rue Mercière, Lyon', label: 'bouchon' });
     const bakery = encodeCatalogPlace(place(7, '', 'bakery'));
     expect(bakery).toEqual(['n7', '', 'bakery', 45.899, 6.129]);
     expect(decodeCatalogPlace(bakery)?.kind).toBe('bakery');

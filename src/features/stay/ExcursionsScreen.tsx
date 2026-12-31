@@ -3,9 +3,10 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { skiResorts } from '@/data/ski';
 import { webSearchUrl } from '@/data/transport/build';
 import { excursionKindsFor, excursionSearchQuery, type ExcursionKind } from '@/domain/excursion';
-import { formatDistance } from '@/domain/itinerary';
+import { formatDistance, haversineMeters } from '@/domain/itinerary';
 import { areaGuides, type Venue } from '@/domain/tripCatalog';
 import { kindLabel, placePath } from '@/features/discover/discoverDisplay';
 import { drawing } from '@/features/discover/explore';
@@ -40,6 +41,9 @@ const ART: Record<ExcursionKind, string> = {
   other: 'balloon',
 };
 
+/** Une station de ski à cette distance : on y va dans la journée depuis Annecy, pas depuis Lyon ni Strasbourg. */
+const SNOW_KM = 25;
+
 /**
  * « Excursions » : aucune source libre ne liste les excursions ni leurs prix, donc l'app n'en invente pas. Une image = une
  * recherche web neutre (type, ville, mois) ; les guides et agences viennent d'OpenStreetMap, d'après l'étiquette seulement.
@@ -59,7 +63,8 @@ function ExcursionsContent({ ctx }: { ctx: TripContext }) {
   const { placeName, at, stay: dates, center } = useDiscoverData(ctx);
   const guides = useMemo(() => areaGuides(stay.area), [stay.area]);
   const [all, setAll] = useState(false);
-  const kinds = useMemo(() => excursionKindsFor(center, dates?.start ?? null), [center, dates?.start]);
+  const snowNear = useMemo(() => center !== null && skiResorts().some((resort) => haversineMeters(center, resort) < SNOW_KM * 1000), [center]);
+  const kinds = useMemo(() => excursionKindsFor(center, dates?.start ?? null, snowNear), [center, dates?.start, snowNear]);
   const shown = all ? guides : guides.slice(0, FIRST);
   const when = dates ? stayMonthLabel(dates.start) : '';
 

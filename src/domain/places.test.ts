@@ -684,7 +684,7 @@ describe('OpenStreetMap : commerces utiles, stades, plusieurs familles dans une 
       ['Carrefour Market', 'supermarket'],
     ]);
     const market = places[0];
-    expect(market.address).toBe('Rue du Lac 12, Annecy');
+    expect(market.address).toBe('12 rue du Lac, Annecy');
     expect(market.hours).toBe('Mo-Sa 08:30-20:00');
     expect(market.phone).toBe('+33 4 50 00 00 00');
     // Un site en « http » est ouvert en https, jamais autrement.
