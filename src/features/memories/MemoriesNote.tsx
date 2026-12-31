@@ -11,7 +11,7 @@ import { Card, Icon, Text, useTheme } from '@/ui';
  */
 export function MemoriesNote() {
   const { colors, spacing } = useTheme();
-  /** Safari peut effacer un site resté sept jours sans visite, sauf s'il est posé sur l'écran d'accueil. */
+  /** Safari efface un site après sept jours de navigation sans y toucher, sauf s'il est posé sur l'écran d'accueil. */
   const [fragile] = useState(() => installGuide() === 'iphone');
   const caveat = fragile ? 'caveatSafari' : Platform.OS === 'web' ? 'caveatSite' : 'caveat';
   return (

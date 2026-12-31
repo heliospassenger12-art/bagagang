@@ -139,7 +139,7 @@ paths:
   dans IndexedDB (`bagagang-fichiers`), toujours chiffrés (clé des données) ; sans clé, le fichier ne vit que le temps de
   la page et l'écran le dit. « Mes papiers » n'y vont JAMAIS. Photos réduites et sans position (`photoShrink.web.ts`).
   Affichage : `useFilesArrival` dans tout composant qui appelle `uriFor` ; action : `await localUri(...)`. « Réinitialiser »
-  vide tout. Safari peut effacer un site non visité pendant 7 jours, sauf s'il est posé sur l'écran d'accueil ; à dire, avec
+  vide tout. Safari peut effacer un site après 7 jours de navigation sans y toucher, sauf s'il est posé sur l'écran d'accueil ; à dire, avec
   le changement d'adresse (rien ne suit vers `bagagang.com`).
 - **La valise, de Safari à l'icône** (30 décembre 2026) : `domain/luggage.ts` (pur) et `services/luggage.ts`. Les voyages passent par le presse-papiers du téléphone,
   chiffrés (XChaCha20) avec un code de 8 caractères tiré à chaque fois et étiré par PBKDF2 (2 000 000 de tours : ne pas baisser). N'y vont JAMAIS : la session

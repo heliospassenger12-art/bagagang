@@ -15,7 +15,7 @@ export const home = {
     title: 'Installer l’appli',
     hint: 'Sur l’écran d’accueil, en plein écran',
     hintBefore: 'À faire avant de créer un voyage',
-    safari: 'Dans Safari, un voyage peut s’effacer après 7 jours sans visite. Avec l’icône, il reste.',
+    safari: 'Safari peut effacer un site si vous naviguez 7 jours sans y toucher. Avec l’icône, cette limite disparaît.',
     iphone: {
       one: 'Touchez « Partager » (le carré avec une flèche), parfois rangé derrière « ••• ».',
       two: 'Choisissez « Sur l’écran d’accueil », puis « Ajouter ».',

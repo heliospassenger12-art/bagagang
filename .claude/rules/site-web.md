@@ -33,7 +33,9 @@ paths:
   (`supabase/emails/connexion.html` : le code seul, sans lien ; envoi par la boîte OVH `contact@bagagang.com` depuis le 27/12) et le lien d'invitation à coller dans « Rejoindre un voyage ».
   L'iPhone recharge souvent l'appli pendant qu'on lit l'e-mail : l'écran du code revient tout seul (`pendingLogin`, 10 min, `domain/loginCode.ts`) et
   l'accueil y ramène (`LoginCodeRow`).
-- **Ne pas perdre son voyage** (essai du 30/12) : Safari efface un site non visité pendant 7 jours ; l'icône de l'iPhone a sa propre mémoire. C'est dit
+- **Ne pas perdre son voyage** (essai du 30/12) : Safari efface un site après 7 jours où l'on se sert de Safari sans toucher à ce site (jours de navigation, pas
+  de calendrier). C'est SA règle, on ne peut pas l'allonger ; l'icône y échappe et a sa propre mémoire
+  ([WebKit](https://webkit.org/tracking-prevention/), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)). C'est dit
   UNE fois par voyage, en clair et avec un bouton (`KeepTripCard`, page du voyage), seulement là où c'est vrai : Safari d'un iPhone, voyage pas en ligne.
   `InstallSheet` commence alors par « Emporter mes voyages » (`PackTrips`) et l'icône propose « Reprendre mes voyages » (`useResumeTrips` : première
   ouverture, accueil sans voyage, Réglages › Données). Moteur : `services/luggage.ts` ; ce qui part ou non : `domain/luggage.ts` ; règles de sécurité dans
@@ -65,4 +67,5 @@ paths:
   (`AddToCalendar`, `services/calendar.ts`, fichier `.ics` écrit sur l'appareil par `domain/calendarFile.ts`) : l'agenda du téléphone sonne à sa place. Safari
   ouvre lui-même la fiche « Ajouter » ; depuis l'icône ou un autre navigateur de l'iPhone, on passe par la feuille de partage (ouvrir le fichier dans l'icône
   donnerait une page blanche sans retour). Jamais les notes ni le numéro de réservation : un agenda se partage. L'app iPhone garde ses notifications.
-- `keepSiteData` : dès le premier voyage, on demande au navigateur de garder les données même quand il manque de place (sans question à l'écran).
+- `keepSiteData` : dès le premier voyage, puis à chaque ouverture, on demande au navigateur de garder les données même quand il manque de place (sans question à
+  l'écran). WebKit l'accorde surtout à l'icône ([règle](https://webkit.org/blog/14403/updates-to-storage-policy/)) et ne dit nulle part que cela lève les 7 jours : ne jamais le promettre.
