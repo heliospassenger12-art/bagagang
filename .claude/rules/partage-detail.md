@@ -21,7 +21,7 @@ paths:
 
 # Privé / partagé cas par cas : médias, chat, départ d'un participant, itinéraire, sous-groupes, téléphone
 
-- Médias : **déplacer** = auteur seulement ; **copier** le média d'un autre n'est permis que vers un album vu par les mêmes
+- Médias : **déplacer** = auteur seulement (`canMoveMedia` : le bouton n'apparaît que là) ; **copier** le média d'un autre n'est permis que vers un album vu par les mêmes
   personnes ou moins (sinon `needs-author`). De même, **élargir le partage d'un album** qui contient des médias d'autres
   auteurs est refusé (`needs-author`) : seul l'auteur d'un média décide de le montrer à plus de monde. « Groupe » compte
   toujours comme plus large que « certains » (il s'ouvre aux futurs participants) ; rendre l'album à l'auteur lui-même

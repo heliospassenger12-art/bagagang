@@ -44,10 +44,19 @@ paths:
 
 - Montage : `Montage.edit` est lu par tous ceux qui voient le montage ; la dernière sélection CapCut reste sur le
   téléphone de l'auteur (`session.capcutSelectionByMontage`), et une légende n'est lue que pour les médias que l'on voit.
+- **Enregistrer le film en vidéo = « Bientôt »**, sur le site comme sur le téléphone (31 décembre 2026) : une seule ligne, dans « Votre
+  film », pour son auteur, avec le chemin qui marche déjà (CapCut). `MediaRecorder` perd des images ou du son dans Safari ; la piste est
+  WebCodecs (image depuis Safari 16.4, son depuis Safari 26), film redessiné image par image, à essayer sur un vrai iPhone AVANT de
+  l'annoncer. Ne jamais écrire « vidéo en préparation » : personne ne la prépare.
+- **Export vers CapCut depuis le site** (`SiteSend`, `src/services/photosSheet.ts`) : un navigateur n'écrit pas dans Photos, la feuille de
+  partage du téléphone le fait. Deux touchers (« Préparer », puis « Enregistrer dans Photos »), 30 médias et 200 Mo au plus (10 et 50 Mo sur
+  Android, limite de Chrome), position GPS effacée, droits revérifiés au second toucher ; sans feuille (ordinateur), on le dit, sans bouton.
+  La vidéo rapportée depuis le site n'est JAMAIS envoyée au gang : l'écran le dit (`useMontageShareHint`, `videoStays`).
 
 - Aspect (dans l'esprit d'Explorer) : `StickerTop` / `MemoriesTop` (couleur franche, titre Fredoka, autocollant) en haut
   des pages Photos (lagon), Films (corail), Cartes (soleil), Souvenirs (violet), Anciens voyages (bleu) :
-  `memoryColors`. Albums = polaroïds collés ; le badge privé / partagé reste toujours visible.
+  `memoryColors`. Albums = polaroïds collés ; le badge privé / partagé reste toujours visible. Album sans photo : le dessin de la ville
+  du voyage (`tripCover`), sinon un dessin sans lieu précis. L'image « ville » d'origine montre Rome : ne jamais la mettre telle quelle.
 - Autocollants illustrés : `docs/autocollants/CONSIGNE.md` puis `python3 -I docs/autocollants/decouper.py <planche.png>`
   (écrit les webp, `postcardPictures.ts` et `stickers.ts` ; ne pas les modifier à la main).
 - `samples` de `PostcardFront` = dessins d'exemple, sur l'écran de choix d'un modèle seulement : jamais enregistrés.
