@@ -37,22 +37,20 @@ export function groupMessagesByDay(
   );
 }
 
-/** Nombre de messages des autres que cet utilisateur n'a pas encore lus. */
-export function unreadCount(messages: readonly ChatMessage[], userId: ID): number {
-  return messages.filter(
-    (message) =>
-      message.senderId !== userId &&
-      message.kind !== 'system' &&
-      // Un message « en attente » n'est pas encore parti : il n'est pas « non lu » pour les autres.
-      message.status === 'sent' &&
-      !message.readBy.includes(userId),
-  ).length;
+/** Message d'un autre que cette personne n'a pas encore lu. */
+export function isUnread(message: ChatMessage, userId: ID): boolean {
+  return (
+    message.senderId !== userId &&
+    message.kind !== 'system' &&
+    // Un message « en attente » n'est pas encore parti : il n'est pas « non lu » pour les autres.
+    message.status === 'sent' &&
+    !message.readBy.includes(userId)
+  );
 }
 
-/** Modification à enregistrer pour marquer un message comme lu, ou `null` s'il l'est déjà. */
-export function markReadPatch(message: Pick<ChatMessage, 'readBy'>, userId: ID): Pick<ChatMessage, 'readBy'> | null {
-  if (message.readBy.includes(userId)) return null;
-  return { readBy: [...message.readBy, userId] };
+/** Nombre de messages des autres que cet utilisateur n'a pas encore lus. */
+export function unreadCount(messages: readonly ChatMessage[], userId: ID): number {
+  return messages.filter((message) => isUnread(message, userId)).length;
 }
 
 const ATTACHMENT_LABEL: Record<ItemAttachment['type'], string> = {

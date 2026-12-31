@@ -64,7 +64,7 @@ export interface Change<K extends TableName = TableName> {
   op: 'upsert' | 'delete';
   id: ID;
   row: Tables[K] | null;
-  /** Pour une suppression : la ligne telle qu'elle était (le moteur de synchro a besoin de son voyage). */
+  /** La ligne telle qu'elle était, pour une modification ou une suppression faite ici (rien à la création). */
   before?: Tables[K];
   at: ISODateTime;
   origin: 'local' | 'remote';
@@ -136,7 +136,7 @@ export const db = {
     if (!current) return undefined;
     const row = { ...current, ...patch, id: current.id, updatedAt: nowIso() } as Tables[K];
     writeRow(table, row);
-    emit({ table, op: 'upsert', id, row, at: row.updatedAt, origin: 'local' });
+    emit({ table, op: 'upsert', id, row, before: current, at: row.updatedAt, origin: 'local' });
     return row;
   },
 

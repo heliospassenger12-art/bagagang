@@ -80,7 +80,7 @@ export async function shareTripOnline(tripId: ID, actorId: ID): Promise<void> {
     db.list(table, (row) => row.tripId === tripId).forEach((row) => {
       const albumOwner = table === 'media' ? db.get('albums', (row as { albumId?: ID }).albumId)?.ownerId : null;
       if (canPushRow(table, row as unknown as Record<string, unknown>, me, albumOwner)) {
-        noteChange({ table, id: row.id, op: 'upsert' });
+        noteChange({ table, id: row.id, op: 'upsert', ...(table === 'messages' ? { fresh: true } : null) });
       }
     });
   });

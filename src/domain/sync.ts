@@ -334,16 +334,25 @@ export interface OutboxEntry {
   op: 'upsert' | 'delete' | 'mine';
   /** Numéro d'ordre : distingue deux modifications successives d'une même ligne. */
   seq?: number;
+  /** La ligne n'est encore JAMAIS partie d'ici : un message écrit sans réseau dit « en attente », pas « envoyé ». */
+  fresh?: boolean;
 }
 
 export function outboxKey(entry: Pick<OutboxEntry, 'table' | 'id'> & { op?: OutboxEntry['op'] }): string {
   return entry.op === 'mine' ? `${entry.table}:${entry.id}:mine` : `${entry.table}:${entry.id}`;
 }
 
-/** Ajoute un changement ; le dernier changement d'une même ligne remplace le précédent. */
+/** Ajoute un changement ; le dernier changement d'une même ligne remplace le précédent (sans le faire passer pour déjà parti). */
 export function enqueue(outbox: readonly OutboxEntry[], entry: OutboxEntry): OutboxEntry[] {
   const key = outboxKey(entry);
-  return [...outbox.filter((item) => outboxKey(item) !== key), entry];
+  const waiting = outbox.some((item) => outboxKey(item) === key && item.fresh);
+  return [...outbox.filter((item) => outboxKey(item) !== key), waiting && entry.op === 'upsert' ? { ...entry, fresh: true } : entry];
+}
+
+/** Ce changement est parti (ou refusé pour de bon). Une modification faite pendant son envoi reste, mais la ligne est déjà partie une fois. */
+export function dequeue(outbox: readonly OutboxEntry[], sent: OutboxEntry): OutboxEntry[] {
+  const key = outboxKey(sent);
+  return outbox.filter((item) => outboxKey(item) !== key || item.seq !== sent.seq).map((item) => (item.fresh && outboxKey(item) === key ? { ...item, fresh: false } : item));
 }
 
 /**

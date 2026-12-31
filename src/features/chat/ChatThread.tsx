@@ -6,7 +6,6 @@ import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useRows } from '@/data/db';
 import { displayName, type TripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
-import { unreadCount } from '@/domain/chat';
 import type { ChatMessage, ID } from '@/domain/types';
 import { TripCallButton } from '@/features/calls';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -15,7 +14,6 @@ import { t } from '@/i18n';
 import {
   deleteMessage,
   flushPendingMessages,
-  markTripRead,
   sendMediaMessage,
   sendTextMessage,
   toggleMessageReaction,
@@ -50,6 +48,9 @@ import { MediaViewer } from './MediaViewer';
 import { MessageActionsSheet } from './MessageActionsSheet';
 import { MessageBubble } from './MessageBubble';
 import { SystemMessage } from './SystemMessage';
+import { UnseenPill } from './UnseenPill';
+import { useReading } from './useReading';
+import { useWaitingMessages } from './useWaitingMessages';
 
 const RECEIPT_ICON: Record<ReceiptState, IconName> = {
   pending: 'time-outline',
@@ -73,7 +74,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
   const toast = useToast();
   const insets = useSafeInsets();
   const { width: windowWidth } = useWindowDimensions();
-  const offline = useSession((state) => __DEV__ && state.simulateOffline);
+  const { waiting, offline, stuck } = useWaitingMessages(tripId);
   // Personnes que l'identité affichée a bloquées : leurs messages sont masqués (sur ce téléphone).
   const blockedIds = useSession((state) => state.blockedByUser[me.id]);
   const blocked = useMemo(() => new Set(blockedIds ?? []), [blockedIds]);
@@ -87,7 +88,6 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
   );
   const byId = useMemo(() => new Map(messages.map((message) => [message.id, message])), [messages]);
   const rows = useMemo(() => buildChatRows(messages), [messages]);
-  const unread = useMemo(() => unreadCount(messages, me.id), [messages, me.id]);
 
   const [draft, setDraft] = useState('');
   const [replyToId, setReplyToId] = useState<ID | null>(null);
@@ -98,7 +98,6 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
   const [viewerId, setViewerId] = useState<ID | null>(null);
   const [reportId, setReportId] = useState<ID | null>(null);
 
-  const listRef = useRef<FlatList<ChatRow>>(null);
   const inputRef = useRef<TextFieldRef>(null);
 
   // Ces éléments sont relus à chaque affichage : si le message disparaît
@@ -106,19 +105,12 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
   const replyTo = replyToId ? (byId.get(replyToId) ?? null) : null;
   const actionsMessage = actionsId ? (byId.get(actionsId) ?? null) : null;
   const viewerMessage = viewerId ? (byId.get(viewerId) ?? null) : null;
+  // Un message n'est « lu » que s'il a été vu ici, à l'écran ; ceux qui arrivent plus bas se voient sur le bouton.
+  const { pill, attach, listProps, press, goDown } = useReading(tripId, me.id, rows, viewerMessage !== null);
 
   const nameOf = useCallback(
     (userId: ID) => displayName(usersById[userId], me.id, t('common.you')),
     [usersById, me.id],
-  );
-
-  // --- Accusés de lecture et envoi différé ---------------------------------
-
-  // À l'ouverture de l'onglet, puis à chaque nouveau message reçu pendant qu'il est affiché.
-  useFocusEffect(
-    useCallback(() => {
-      if (unread > 0) markTripRead(tripId, me.id).catch(() => undefined);
-    }, [tripId, me.id, unread]),
   );
 
   // À l'ouverture de l'onglet, on retente d'envoyer ce qui était resté en attente.
@@ -129,11 +121,6 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
   );
 
   // --- Actions --------------------------------------------------------------
-
-  const scrollToLatest = useCallback(() => {
-    // Liste inversée : la position 0 est le bas, là où arrivent les nouveaux messages.
-    listRef.current?.scrollToOffset({ offset: 0, animated: true });
-  }, []);
 
   const showError = useCallback(
     (error: unknown) => {
@@ -155,7 +142,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
     haptics.light();
     try {
       await sendTextMessage(tripId, me.id, text, { replyToId: replyId });
-      scrollToLatest();
+      goDown();
     } catch (error) {
       setDraft((current) => (current === '' ? text : current));
       showError(error);
@@ -212,7 +199,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
         if (caption) setDraft((current) => (current.trim() === caption ? '' : current));
         setReplyToId(null);
         haptics.light();
-        scrollToLatest();
+        goDown();
       }
     } catch {
       toast.show(t('chat.attach.failed'), { tone: 'danger' });
@@ -332,6 +319,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
         return <BlockedMessage message={message} senderName={nameOf(message.senderId)} onPress={(m) => void unblock(m)} />;
       }
       const quoted = message.replyToId ? (byId.get(message.replyToId) ?? null) : undefined;
+      const receipt = receiptState(message, trip.memberIds, waiting.has(message.id));
       return (
         <MessageBubble
           message={message}
@@ -339,7 +327,8 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
           grouped={item.grouped}
           sender={usersById[message.senderId]}
           senderName={nameOf(message.senderId)}
-          receipt={receiptState(message, trip.memberIds)}
+          receipt={receipt}
+          stuck={stuck && receipt === 'pending'}
           quoted={quoted}
           quotedAuthorName={quoted ? nameOf(quoted.senderId) : ''}
           quotedHidden={!!quoted && blocked.has(quoted.senderId)}
@@ -352,12 +341,12 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
         />
       );
     },
-    [byId, me.id, usersById, nameOf, trip, maxMediaWidth, openActions, toggleReaction, openMedia, blocked, unblock],
+    [byId, me.id, usersById, nameOf, trip, maxMediaWidth, openActions, toggleReaction, openMedia, blocked, unblock, waiting, stuck],
   );
 
   // Ligne « Lu par… » du menu d'un de mes messages.
   const actionsMine = actionsMessage?.senderId === me.id;
-  const actionsReceipt = actionsMessage ? receiptState(actionsMessage, trip.memberIds) : 'sent';
+  const actionsReceipt = actionsMessage ? receiptState(actionsMessage, trip.memberIds, waiting.has(actionsMessage.id)) : 'sent';
   let receiptLine: string | null = null;
   if (actionsMessage && actionsMine) {
     const readers = readersOf(actionsMessage, trip.memberIds).map((id) => usersById[id]?.name ?? '?');
@@ -418,21 +407,25 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
             }}
           />
         ) : (
-          <FlatList
-            ref={listRef}
-            data={rows}
-            inverted
-            keyExtractor={(row) => row.key}
-            renderItem={renderRow}
-            style={styles.flex}
-            contentContainerStyle={{ paddingVertical: spacing.sm }}
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode={KEYBOARD_DISMISS}
-            showsVerticalScrollIndicator={false}
-            initialNumToRender={20}
-            windowSize={11}
-            testID="chat-list"
-          />
+          <View style={styles.flex}>
+            <FlatList
+              ref={attach}
+              {...listProps}
+              data={rows}
+              inverted
+              keyExtractor={(row) => row.key}
+              renderItem={renderRow}
+              style={styles.flex}
+              contentContainerStyle={{ paddingVertical: spacing.sm }}
+              keyboardShouldPersistTaps="handled"
+              keyboardDismissMode={KEYBOARD_DISMISS}
+              showsVerticalScrollIndicator={false}
+              initialNumToRender={20}
+              windowSize={11}
+              testID="chat-list"
+            />
+            {pill ? <UnseenPill pill={pill} onPress={press} /> : null}
+          </View>
         )}
 
         <Composer

@@ -3,7 +3,7 @@
  * lignes, coches de lecture, taille des vignettes… Ils sont testés dans
  * `chatModel.test.ts`.
  */
-import { groupMessagesByDay, isGroupedWithPrevious, messagePreview, QUICK_REACTIONS } from '@/domain/chat';
+import { groupMessagesByDay, isGroupedWithPrevious, isUnread, messagePreview, QUICK_REACTIONS } from '@/domain/chat';
 import { deviceTimeZone } from '@/domain/dates';
 import type { ChatAttachment, ChatMessage, ID, ISODate, ItemAttachment, TimeZone } from '@/domain/types';
 
@@ -43,6 +43,11 @@ export function buildChatRows(messages: readonly ChatMessage[], tz: TimeZone = d
   return rows.reverse();
 }
 
+/** Messages des autres que cette personne n'a pas encore vus, du plus récent au plus ancien, comme les lignes. */
+export function unseenIds(rows: readonly ChatRow[], userId: ID): ID[] {
+  return rows.flatMap((row) => (row.type === 'message' && isUnread(row.message, userId) ? [row.message.id] : []));
+}
+
 // ---------------------------------------------------------------------------
 // Accusés de lecture
 // ---------------------------------------------------------------------------
@@ -55,11 +60,13 @@ export function readersOf(message: Pick<ChatMessage, 'senderId' | 'readBy'>, mem
   return memberIds.filter((id) => id !== message.senderId && message.readBy.includes(id));
 }
 
+/** `waiting` : le message attend encore le réseau sur ce téléphone, même s'il est déjà rangé comme « envoyé ». */
 export function receiptState(
   message: Pick<ChatMessage, 'senderId' | 'readBy' | 'status'>,
   memberIds: readonly ID[],
+  waiting = false,
 ): ReceiptState {
-  if (message.status !== 'sent') return 'pending';
+  if (waiting || message.status !== 'sent') return 'pending';
   const others = memberIds.filter((id) => id !== message.senderId);
   // Seul dans le voyage : personne ne peut « lire », on reste sur une coche.
   if (others.length === 0) return 'sent';

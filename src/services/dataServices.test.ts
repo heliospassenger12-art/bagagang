@@ -564,9 +564,16 @@ describe('chat', () => {
     expect(db.get('messages', message.id)?.reactions).toEqual({ '👍': ['malik'] });
     await expectError(chat.toggleMessageReaction(message.id, '👍', 'intrus'), 'forbidden');
 
-    expect(await chat.markTripRead(TRIP, 'me')).toBe(1);
-    expect(await chat.markTripRead(TRIP, 'me')).toBe(0);
+    // « Lu » ne vaut que pour ce qui a été vu : l'autre message, plus bas, reste à lire.
+    const below = await chat.sendTextMessage(TRIP, 'lea', 'Finalement 20 h');
+    expect(await chat.markMessagesRead(TRIP, [message.id, 'inconnu'], 'me')).toBe(1);
+    expect(await chat.markMessagesRead(TRIP, [message.id], 'me')).toBe(0);
     expect(db.get('messages', message.id)?.readBy).toEqual(['lea', 'me']);
+    expect(db.get('messages', below.id)?.readBy).toEqual(['lea']);
+    // Ni les siens, ni ceux d'un autre voyage.
+    expect(await chat.markMessagesRead(TRIP, [below.id], 'lea')).toBe(0);
+    db.insert('trips', makeTrip({ id: 'trip-2', memberIds: ['me', 'lea'] }));
+    expect(await chat.markMessagesRead('trip-2', [below.id], 'me')).toBe(0);
 
     await expectError(chat.deleteMessage(message.id, 'me'), 'forbidden');
     await chat.deleteMessage(message.id, 'lea');
@@ -649,7 +656,7 @@ describe('pièces jointes du chat', () => {
     await expectError(sendAttachmentToChat('trip-2', 'me', attachment(shared.id)), 'invalid');
     const message = await sendAttachmentToChat(TRIP, 'lea', attachment(shared.id), 'Regardez');
     expect(message).toMatchObject({ kind: 'attachment', senderId: 'lea', status: 'sent', text: 'Regardez' });
-    await expectError(chat.markTripRead(TRIP, 'intrus'), 'forbidden');
+    await expectError(chat.markMessagesRead(TRIP, [message.id], 'intrus'), 'forbidden');
   });
 });
 

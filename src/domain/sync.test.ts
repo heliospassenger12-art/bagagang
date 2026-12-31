@@ -9,6 +9,7 @@ import { join } from 'path';
 import {
   canPushRow,
   cursorWithMargin,
+  dequeue,
   enqueue,
   filesOf,
   formatInviteCode,
@@ -341,6 +342,20 @@ describe('file d’attente', () => {
     outbox = enqueue(outbox, entry('trips', 't1', 'upsert'));
     outbox = enqueue(outbox, entry('expenses', 'e1', 'delete'));
     expect(outbox).toEqual([entry('trips', 't1', 'upsert'), entry('expenses', 'e1', 'delete')]);
+  });
+
+  it('un message jamais parti le reste tant qu’il attend, même modifié entre-temps', () => {
+    let outbox = enqueue([], { ...entry('messages', 'm1', 'upsert'), seq: 1, fresh: true });
+    outbox = enqueue(outbox, { ...entry('messages', 'm1', 'upsert'), seq: 2 });
+    expect(outbox).toEqual([{ ...entry('messages', 'm1', 'upsert'), seq: 2, fresh: true }]);
+    // Modifié PENDANT son envoi : la suite attend encore, mais le message, lui, est parti.
+    const sent = outbox[0];
+    outbox = enqueue(outbox, { ...entry('messages', 'm1', 'upsert'), seq: 3 });
+    outbox = dequeue(outbox, sent);
+    expect(outbox).toEqual([{ ...entry('messages', 'm1', 'upsert'), seq: 3, fresh: false }]);
+    expect(dequeue(outbox, outbox[0])).toEqual([]);
+    // Supprimé avant de partir : plus rien n'attend.
+    expect(enqueue([{ ...entry('messages', 'm2', 'upsert'), fresh: true }], entry('messages', 'm2', 'delete'))).toEqual([entry('messages', 'm2', 'delete')]);
   });
 
   it('crée la personne, puis le voyage, puis la dépense ; supprime dans l’ordre inverse', () => {

@@ -14,7 +14,7 @@
 import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
-import { markReadPatch, pickSimulatedReply, toggleReaction } from '@/domain/chat';
+import { isUnread, pickSimulatedReply, toggleReaction } from '@/domain/chat';
 import type { ChatMessage, ID, MediaKind } from '@/domain/types';
 
 import { ServiceError } from './errors';
@@ -173,21 +173,15 @@ export async function toggleMessageReaction(messageId: ID, emoji: string, userId
   return db.update('messages', messageId, { reactions: toggleReaction(message.reactions, emoji, userId) }) ?? message;
 }
 
-/** Marque comme lus tous les messages du voyage (accusés de lecture). Renvoie le nombre de messages marqués. */
-export async function markTripRead(tripId: ID, userId: ID): Promise<number> {
+/** Marque comme lus les messages que cette personne vient de VOIR à l'écran, et eux seuls. Renvoie le nombre de messages marqués. */
+export async function markMessagesRead(tripId: ID, messageIds: readonly ID[], userId: ID): Promise<number> {
   requireTripMember(tripId, userId);
   let count = 0;
-  // Seuls les messages réellement partis comptent : un message « en attente » n'est pas encore reçu.
-  const received = db.list(
-    'messages',
-    (row) => row.tripId === tripId && row.senderId !== userId && row.status === 'sent',
-  );
-  for (const message of received) {
-    const patch = markReadPatch(message, userId);
-    if (patch) {
-      db.update('messages', message.id, patch);
-      count += 1;
-    }
+  for (const id of messageIds) {
+    const message = db.get('messages', id);
+    if (message?.tripId !== tripId || !isUnread(message, userId)) continue;
+    db.update('messages', id, { readBy: [...message.readBy, userId] });
+    count += 1;
   }
   return count;
 }

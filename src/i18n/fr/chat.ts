@@ -42,6 +42,7 @@ export const chat = {
   },
   bubble: {
     hint: 'Double tap pour un cœur, appui long pour réagir, répondre ou copier',
+    waiting: 'En attente',
     likeAction: 'Mettre un cœur',
     photo: 'Photo',
     video: 'Vidéo',
@@ -51,6 +52,11 @@ export const chat = {
     videoMine: 'Votre vidéo, toucher pour lire',
     deletedQuote: 'Message supprimé',
     mediaMissing: 'Média indisponible',
+  },
+  unseen: {
+    count: { one: '{count} nouveau', other: '{count} nouveaux' },
+    go: { one: 'Aller au message pas encore vu', other: 'Aller aux {count} messages pas encore vus' },
+    latest: 'Aller au dernier message',
   },
   status: {
     pending: 'En attente d’envoi',

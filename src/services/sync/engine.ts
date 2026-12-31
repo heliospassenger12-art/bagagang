@@ -33,6 +33,7 @@ import {
   mimeTypeOf,
   storagePathOf,
   cursorWithMargin,
+  dequeue,
   enqueue,
   fromRemoteRow,
   isSyncedTable,
@@ -52,7 +53,7 @@ import {
   TRIP_TABLES,
   withMontageClips,
 } from '@/domain/sync';
-import type { ID, Montage, PlanEvent, TableName, Tables, Trip, User, UserProfile } from '@/domain/types';
+import type { ChatMessage, ID, Montage, PlanEvent, TableName, Tables, Trip, User, UserProfile } from '@/domain/types';
 import { isUnnamed } from '@/domain/users';
 import { takeMyGuestPlaces } from '@/services/expenses';
 import { deleteFile } from '@/services/files';
@@ -131,7 +132,9 @@ function onLocalChange(change: Change): void {
     return;
   }
   if (shouldSend(change.table, row, change.id, me)) {
-    noteChange({ table: change.table, id: change.id, op: change.op });
+    // Un message tout neuf : « en attente » dans la discussion jusqu'à ce qu'il soit vraiment parti.
+    const fresh = change.table === 'messages' && change.op === 'upsert' && (change.before as ChatMessage | undefined)?.status !== 'sent';
+    noteChange({ table: change.table, id: change.id, op: change.op, ...(fresh ? { fresh } : null) });
     return;
   }
   // Favori, réaction ou « lu » posé sur la photo ou le message d'un autre.
@@ -397,12 +400,8 @@ async function push(remote: Remote): Promise<boolean> {
       console.warn('[sync] changement refusé', entry, error);
       syncState.set({ rejectedCount: syncState.get().rejectedCount + 1, lastError: describe(error) });
     }
-    const key = outboxKey(entry);
-    localFailures.delete(key);
-    // Retire l'entrée envoyée, sauf si une modification plus récente l'a remplacée pendant l'envoi.
-    syncState.set({
-      outbox: syncState.get().outbox.filter((item) => outboxKey(item) !== key || item.seq !== entry.seq),
-    });
+    localFailures.delete(outboxKey(entry));
+    syncState.set({ outbox: dequeue(syncState.get().outbox, entry) });
   }
   if (resend) schedule(PUSH_DELAY_MS);
   return true;

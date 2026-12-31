@@ -12,6 +12,7 @@ import {
   reactionEntries,
   readersOf,
   receiptState,
+  unseenIds,
 } from './chatModel';
 
 function message(patch: Partial<ChatMessage>): ChatMessage {
@@ -71,12 +72,27 @@ describe('buildChatRows', () => {
   });
 });
 
+describe('unseenIds', () => {
+  it('les messages des autres pas encore vus, du plus récent au plus ancien ; ni les siens, ni les annonces de l’app', () => {
+    const rows = buildChatRows([
+      message({ id: 'a', createdAt: '2026-12-12T09:00:00.000Z', senderId: 'lea', readBy: ['lea'] }),
+      message({ id: 'b', createdAt: '2026-12-13T09:00:00.000Z', senderId: 'lea', readBy: ['lea', 'camille'] }),
+      message({ id: 'c', createdAt: '2026-12-13T09:01:00.000Z' }),
+      message({ id: 'd', createdAt: '2026-12-13T09:02:00.000Z', senderId: 'lea', kind: 'system' }),
+      message({ id: 'e', createdAt: '2026-12-13T09:03:00.000Z', senderId: 'malik', readBy: ['malik'] }),
+    ]);
+    expect(unseenIds(rows, 'camille')).toEqual(['e', 'a']);
+  });
+});
+
 describe('receiptState / readersOf', () => {
   const members = ['camille', 'lea', 'malik'];
 
   it('reste en attente tant que le message n’est pas parti', () => {
     expect(receiptState(message({ status: 'pending' }), members)).toBe('pending');
     expect(receiptState(message({ status: 'failed' }), members)).toBe('pending');
+    // Rangé comme « envoyé », mais il attend encore le réseau sur ce téléphone.
+    expect(receiptState(message({}), members, true)).toBe('pending');
   });
 
   it('passe à « lu » seulement quand TOUS les autres participants ont lu', () => {

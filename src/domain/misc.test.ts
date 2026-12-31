@@ -3,7 +3,6 @@ import {
   QUICK_REACTIONS,
   groupMessagesByDay,
   isGroupedWithPrevious,
-  markReadPatch,
   messagePreview,
   pickSimulatedReply,
   toggleReaction,
@@ -297,11 +296,6 @@ describe('chat', () => {
     ];
     expect(unreadCount(messages, 'me')).toBe(2);
     expect(unreadCount(messages, 'lea')).toBe(2);
-  });
-
-  it('marque comme lu une seule fois', () => {
-    expect(markReadPatch({ readBy: ['lea'] }, 'me')).toEqual({ readBy: ['lea', 'me'] });
-    expect(markReadPatch({ readBy: ['lea', 'me'] }, 'me')).toBeNull();
   });
 
   it('regroupe les messages par jour dans le fuseau demandé', () => {

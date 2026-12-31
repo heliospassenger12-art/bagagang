@@ -17,6 +17,7 @@ import { createBlankDesign } from '@/domain/postcards';
 import { UNNAMED } from '@/domain/users';
 import type { Checklist, Expense, ID, MediaItem, Montage, Postcard, Ticket, User, UserProfile } from '@/domain/types';
 import { completeLinkSignIn, forgetAccountLocally, linkAccount } from '@/services/account';
+import { sendTextMessage, toggleMessageReaction } from '@/services/chat';
 import { ServiceError } from '@/services/errors';
 import { addIdeas, joinIdea, setMyInterestsShare } from '@/services/discover';
 import { createInvite, inviteLink, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
@@ -626,6 +627,33 @@ describe('deux téléphones', () => {
     expect(stored('trips', TRIP)?.name).toBe('Lisbonne 2027');
     expect(server.members.map((m) => m.user_id).sort()).toEqual([ALICE, BRUNO].sort());
     expect(db.get('trips', TRIP)?.memberIds).toEqual([ALICE, BRUNO]);
+  });
+
+  it('un message dit « en attente » jusqu’à ce qu’il soit vraiment parti ; une réaction ne l’y remet pas', async () => {
+    mockIds.distinct = true;
+    try {
+      await aliceSharesTrip();
+      const waiting = () => syncState.get().outbox.filter((entry) => entry.fresh).map((entry) => entry.id);
+      server.offline = true;
+      const message = await sendTextMessage(TRIP, ALICE, 'Rendez-vous à 8 h');
+      expect(message.status).toBe('sent');
+      expect(waiting()).toEqual([message.id]);
+      await toggleMessageReaction(message.id, '👍', ALICE);
+      await settle();
+      expect(waiting()).toEqual([message.id]);
+
+      server.offline = false;
+      await settle();
+      expect(server.tables.messages.has(message.id)).toBe(true);
+      expect(syncState.get().outbox).toEqual([]);
+
+      server.offline = true;
+      await toggleMessageReaction(message.id, '❤️', ALICE);
+      expect(syncState.get().outbox).toHaveLength(1);
+      expect(waiting()).toEqual([]);
+    } finally {
+      mockIds.distinct = false;
+    }
   });
 
   it('sans réseau, les changements attendent puis partent au retour du réseau', async () => {

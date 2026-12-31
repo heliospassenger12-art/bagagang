@@ -25,6 +25,8 @@ export interface MessageBubbleProps {
   senderName: string;
   /** État d'envoi / de lecture, affiché seulement sur mes messages. */
   receipt: ReceiptState;
+  /** L'envoi ne passe pas (hors réseau) : « En attente » s'écrit en toutes lettres. */
+  stuck: boolean;
   /** Message cité : `undefined` = pas de citation ; `null` = le message cité a été supprimé. */
   quoted: ChatMessage | null | undefined;
   quotedAuthorName: string;
@@ -60,6 +62,7 @@ function MessageBubbleBase({
   sender,
   senderName,
   receipt,
+  stuck,
   quoted,
   quotedAuthorName,
   quotedHidden = false,
@@ -78,6 +81,7 @@ function MessageBubbleBase({
   // Un trajet se montre par sa carte ; son texte n'est là que pour une ancienne version de l'app.
   const text = journey ? '' : message.text.trim();
   const time = formatTime(message.createdAt, deviceTimeZone());
+  const status = mine ? t(`chat.status.${receipt}`) : null;
   const reactions = reactionEntries(message.reactions, currentUserId);
   const longPress = () => onLongPress(message);
   // Double tap sur la bulle : un cœur (jamais retiré par un double tap, voir `shouldAddHeart`).
@@ -127,7 +131,7 @@ function MessageBubbleBase({
             if (event.nativeEvent.actionName === 'like') addHeart();
           }}
           accessibilityRole="button"
-          accessibilityLabel={`${messagePreview(message, senderName)}, ${time}`}
+          accessibilityLabel={[messagePreview(message, senderName), time, ...(status ? [status] : [])].join(', ')}
           accessibilityHint={t('chat.bubble.hint')}
           testID={mine ? 'chat-bubble-mine' : 'chat-bubble-other'}
           style={[
@@ -193,16 +197,11 @@ function MessageBubbleBase({
 
           <View style={[styles.meta, { gap: spacing.xs, marginHorizontal: framed ? spacing.sm : 0 }]}>
             <Text variant="caption" tone={mine ? 'onPrimary' : 'tertiary'} style={mine ? styles.metaMine : null}>
-              {time}
+              {stuck ? `${t('chat.bubble.waiting')} · ${time}` : time}
             </Text>
-            {mine ? (
+            {status ? (
               <View testID={`chat-status-${receipt}`}>
-                <Icon
-                  name={RECEIPT_ICON[receipt]}
-                  size={15}
-                  color={colors.onPrimary}
-                  accessibilityLabel={t(`chat.status.${receipt}`)}
-                />
+                <Icon name={RECEIPT_ICON[receipt]} size={15} color={colors.onPrimary} accessibilityLabel={status} />
               </View>
             ) : null}
           </View>
