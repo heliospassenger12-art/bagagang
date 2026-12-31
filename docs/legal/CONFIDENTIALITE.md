@@ -53,6 +53,7 @@ d'envoi, la devise et le type de déplacement du voyage, la taille des fichiers.
 | Listes, dépenses, programme, messages, billets | Les fonctions de l'app | Idem, selon ce que vous partagez (un élément privé n'est lu que par vous) |
 | Cartes postales, montages | Les fonctions de l'app | Sur votre téléphone ; ceux d'un voyage partagé aussi sur le serveur, chiffrés, selon ce que vous partagez |
 | Papiers et documents personnels (« Mes papiers ») | Les avoir sous la main | Sur votre téléphone seulement, chiffrés |
+| Logements que vous choisissez d'enregistrer (sorte, nom, adresse ; facultatif) | Les remettre d'un toucher dans un autre voyage | Sur votre appareil seulement, chiffrés ; retirables à tout moment |
 | Appareils connectés à votre compte (type d'appareil, dates de connexion) | Vous prévenir d'un nouvel appareil et vous permettre de le déconnecter | Chez notre hébergeur ; visible de vous seul |
 | Photos et vidéos que vous ajoutez | Albums, chat, cartes postales, films souvenirs | Sur votre téléphone ; celles d'un voyage partagé aussi sur le serveur, chiffrées, lisibles des seules personnes qui voient l'album ou le message. Depuis le site internet : jamais les vidéos ni les albums privés |
 | Numéro de téléphone (facultatif) | Appeler un participant ; être remboursé par Wero | Visible seulement des personnes qui partagent un voyage avec vous |
