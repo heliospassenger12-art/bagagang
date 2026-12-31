@@ -31,7 +31,7 @@ export function visibilityMeta(theme: Theme, visibility: Visibility): Visibility
     case 'group':
       return {
         icon: 'people',
-        color: colors.shared,
+        color: colors.successInk,
         soft: colors.sharedSoft,
         label: t('common.visibility.group'),
         shortLabel: t('common.visibility.groupShort'),
@@ -40,7 +40,7 @@ export function visibilityMeta(theme: Theme, visibility: Visibility): Visibility
     case 'custom':
       return {
         icon: 'person-add',
-        color: colors.custom,
+        color: colors.warningInk,
         soft: colors.customSoft,
         label: t('common.visibility.custom'),
         shortLabel: t('common.visibility.customShort'),
@@ -49,7 +49,7 @@ export function visibilityMeta(theme: Theme, visibility: Visibility): Visibility
     default:
       return {
         icon: 'lock-closed',
-        color: colors.private,
+        color: colors.privateInk,
         soft: colors.privateSoft,
         label: t('common.visibility.private'),
         shortLabel: t('common.visibility.private'),

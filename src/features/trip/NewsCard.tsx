@@ -73,7 +73,7 @@ export function NewsCard({ ctx, fallback = null }: { ctx: TripContext; /** Affic
             onPress={() => router.push(newsHref(line, tripId))}
             accessibilityRole="button"
             accessibilityLabel={line.detail ? `${text} : ${line.detail}` : text}
-            style={[styles.row, { gap: spacing.sm, paddingVertical: spacing.xs }]}
+            style={[styles.row, { gap: spacing.sm, paddingVertical: spacing.xs, minHeight: 44 }]}
             testID={`trip-news-${line.kind}`}>
             <Avatar name={author.name} color={author.color} avatar={author.avatar} size={28} />
             <View style={styles.flex}>

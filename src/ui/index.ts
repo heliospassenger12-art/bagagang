@@ -49,6 +49,7 @@ export { PressableScale, type PressableScaleProps } from './PressableScale';
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './Button';
 export { RoundIcon } from './RoundIcon';
 export { GlassButton, type GlassButtonProps } from './GlassButton';
+export { HitZone } from './HitZone';
 export { IconButton, type IconButtonProps, type IconButtonSize } from './IconButton';
 export { Fab, FAB_CLEARANCE, useFabAside, type FabProps } from './Fab';
 

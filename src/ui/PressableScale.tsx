@@ -10,6 +10,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } fr
 
 import { haptics, type HapticKind } from '@/services/haptics';
 
+import { HitZone } from './HitZone';
 import { motion } from './motion';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -58,14 +59,19 @@ export function PressableScale({
     onPress?.(event);
   };
 
+  // Dans un navigateur, un bouton n'est pas « sélectionné » mais « enfoncé » : VoiceOver ignorerait le premier mot.
+  const pressed = rest.accessibilityRole === 'button' && rest['aria-selected'] !== undefined ? { 'aria-selected': undefined, 'aria-pressed': rest['aria-selected'] } : null;
+
   return (
     <AnimatedPressable
       {...rest}
+      {...pressed}
       disabled={disabled}
       onPress={onPress ? handlePress : undefined}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
       style={[style, disabled ? { opacity: disabledOpacity } : null, animatedStyle]}>
+      <HitZone slop={rest.hitSlop} />
       {children}
     </AnimatedPressable>
   );

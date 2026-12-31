@@ -45,7 +45,7 @@ export function EscaleStars({ place, long = false, onMedia = false }: EscaleStar
   }
   const count = place.escaleStars;
   return (
-    <View style={[styles.row, { gap: spacing.xs }]} accessible accessibilityRole="text" accessibilityLabel={t('discover.stars.a11y', { count })}>
+    <View style={[styles.row, { gap: spacing.xs }]} accessible accessibilityRole="image" accessibilityLabel={t('discover.stars.a11y', { count })}>
       <View style={styles.row}>
         {[1, 2, 3, 4, 5].map((index) => (
           <Icon key={index} name={index <= count ? 'star' : 'star-outline'} size={13} tone="warning" color={onMedia ? colors.onMedia : undefined} />

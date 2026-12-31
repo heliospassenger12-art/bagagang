@@ -27,15 +27,15 @@ export function textToneColor(theme: Theme, tone: TextTone): string {
     case 'tertiary':
       return colors.textTertiary;
     case 'primary':
-      return colors.primary;
+      return colors.primaryInk;
     case 'accent':
-      return colors.accent;
+      return colors.accentInk;
     case 'danger':
-      return colors.danger;
+      return colors.dangerInk;
     case 'success':
-      return colors.success;
+      return colors.successInk;
     case 'warning':
-      return colors.warning;
+      return colors.warningInk;
     case 'onPrimary':
       return colors.onPrimary;
     case 'onAccent':
@@ -65,17 +65,17 @@ export function tonePalette(theme: Theme, tone: Tone): TonePalette {
   const { colors } = theme;
   switch (tone) {
     case 'primary':
-      return { fg: colors.primary, soft: colors.primarySoft, solid: colors.primary, onSolid: colors.onPrimary };
+      return { fg: colors.primaryInk, soft: colors.primarySoft, solid: colors.primary, onSolid: colors.onPrimary };
     case 'accent':
-      return { fg: colors.accent, soft: colors.accentSoft, solid: colors.accent, onSolid: colors.onAccent };
+      return { fg: colors.accentInk, soft: colors.accentSoft, solid: colors.accent, onSolid: colors.onAccent };
     case 'success':
-      return { fg: colors.success, soft: colors.successSoft, solid: colors.success, onSolid: colors.onSuccess };
+      return { fg: colors.successInk, soft: colors.successSoft, solid: colors.success, onSolid: colors.onSuccess };
     case 'warning':
-      return { fg: colors.warning, soft: colors.warningSoft, solid: colors.warning, onSolid: colors.onWarning };
+      return { fg: colors.warningInk, soft: colors.warningSoft, solid: colors.warning, onSolid: colors.onWarning };
     case 'danger':
-      return { fg: colors.danger, soft: colors.dangerSoft, solid: colors.danger, onSolid: colors.onDanger };
+      return { fg: colors.dangerInk, soft: colors.dangerSoft, solid: colors.danger, onSolid: colors.onDanger };
     case 'private':
-      return { fg: colors.private, soft: colors.privateSoft, solid: colors.private, onSolid: colors.onPrimary };
+      return { fg: colors.privateInk, soft: colors.privateSoft, solid: colors.private, onSolid: colors.onPrimary };
     default:
       return {
         fg: colors.textSecondary,

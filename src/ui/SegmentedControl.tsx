@@ -5,6 +5,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 import { haptics } from '@/services/haptics';
 
 import { a11yState } from './a11y';
+import { HitZone } from './HitZone';
 import { Icon, type IconName } from './Icon';
 import { motion } from './motion';
 import { Text } from './Text';
@@ -106,6 +107,7 @@ export function SegmentedControl<T extends string>({
             accessibilityLabel={option.label}
             {...a11yState({ checked: selected })}
             style={[styles.segment, { gap: spacing.xs + 2 }]}>
+            <HitZone slop={{ top: PADDING, bottom: PADDING }} />
             {option.icon ? <Icon name={option.icon} size={16} tone={selected ? 'default' : 'secondary'} /> : null}
             <Text
               variant="subhead"

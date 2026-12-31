@@ -1,7 +1,7 @@
 import { useIsFocused } from 'expo-router';
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { KeyboardAwareScrollView, type KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
 
 import { t } from '@/i18n';
 import { Icon, KEYBOARD_DISMISS, KineticTitle, PlaneTrail, PressableScale, Screen, Text, useBackCloses, useBarColor, useSafeInsets, useTheme } from '@/ui';
@@ -25,12 +25,13 @@ export interface StepScreenProps {
   /** Reste collé en haut quand le reste défile (la scène de « Qui vient ? »). */
   pinned?: ReactNode;
   footer: ReactNode;
+  scrollRef?: RefObject<KeyboardAwareScrollViewRef | null>;
   children: ReactNode;
   testID: string;
 }
 
 /** Une question de la création du voyage : bandeau Lagon, trois traits de progression, UN bouton en bas. */
-export function StepScreen({ step, title, caption, onBack, closing = false, onSkip, hero, pinned, footer, children, testID }: StepScreenProps) {
+export function StepScreen({ step, title, caption, onBack, closing = false, onSkip, hero, pinned, footer, scrollRef, children, testID }: StepScreenProps) {
   const { colors, spacing } = useTheme();
   const insets = useSafeInsets();
   useBarColor(useIsFocused() ? brand.colors.lagon : null);
@@ -43,6 +44,7 @@ export function StepScreen({ step, title, caption, onBack, closing = false, onSk
       {pinned ? <View style={[styles.time, { height: insets.top }]} /> : null}
       {/* Ce défilement remonte tout seul le champ en cours de saisie au-dessus du clavier. */}
       <KeyboardAwareScrollView
+        ref={scrollRef}
         bottomOffset={spacing.xl}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={KEYBOARD_DISMISS}

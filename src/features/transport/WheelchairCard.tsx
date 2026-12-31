@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { adaptedServiceOf, PARKING_CARD_URL } from '@/data/transport/adapted';
 import { webSearchUrl } from '@/data/transport/build';
 import { t } from '@/i18n';
+import { callPublicService } from '@/services/calls';
 import { haptics } from '@/services/haptics';
 import { openOfficialLink } from '@/services/officialLinks';
 import { Button, Card, InfoButton, Text, useTheme, useToast } from '@/ui';
@@ -26,6 +27,10 @@ export function WheelchairCard({ city }: WheelchairCardProps) {
     haptics.selection();
     if (!(await openOfficialLink(url))) toast.show(t('transport.openFailed'), { tone: 'danger' });
   };
+  const call = async (phone: string) => {
+    haptics.selection();
+    if ((await callPublicService(phone)) !== 'opened') toast.show(t('transport.adapted.callFailed', { phone }));
+  };
   return (
     <Card testID="transport-wheelchair">
       <TransportSectionTitle icon="accessibility" title={t('transport.adapted.title')} tone="primary" />
@@ -34,7 +39,14 @@ export function WheelchairCard({ city }: WheelchairCardProps) {
           <>
             <Text variant="callout" weight="semibold">{service.name}</Text>
             <Text variant="footnote" tone="secondary">{t(`transport.adapted.services.${service.key}`)}</Text>
-            <Text variant="footnote" tone="secondary">{t('transport.adapted.call', { phone: service.phone })}</Text>
+            <Button
+              title={t('transport.adapted.call', { phone: service.phone })}
+              icon="call-outline"
+              variant="secondary"
+              onPress={() => void call(service.phone)}
+              fullWidth
+              testID="transport-wheelchair-call"
+            />
           </>
         ) : null}
         {city ? (

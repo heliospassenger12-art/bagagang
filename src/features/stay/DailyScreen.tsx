@@ -131,7 +131,7 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
                             {index > 0 ? <Divider inset={spacing.md} /> : null}
                             <View style={[styles.row, { gap: spacing.sm, padding: spacing.md }]} testID={`daily-place-${item.place.id}`}>
                               <Pressable
-                                style={[styles.flex, { gap: 2 }]}
+                                style={[styles.flex, { gap: 2, minHeight: 44, justifyContent: 'center' }]}
                                 onPress={() => router.push(placePath(ctx.tripId, item.place.id) as Href)}
                                 accessibilityRole="button"
                                 accessibilityLabel={[t('stay.daily.sheetA11y', { name }), facts, needsAccess && group !== 'toilets' ? accessLabel(item.place) : null].filter(Boolean).join('. ')}

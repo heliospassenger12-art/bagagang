@@ -6,7 +6,8 @@ import { useColorScheme } from 'react-native';
 import { useSession } from '@/data/session';
 
 import { useBaseBarColor } from './barColor';
-import { darkTheme, lightTheme, type Theme } from './theme';
+import { useSystemContrast } from './moreContrast';
+import { contrastDarkTheme, contrastLightTheme, darkTheme, lightTheme, type Theme } from './theme';
 
 const ThemeContext = createContext<Theme>(lightTheme);
 
@@ -23,7 +24,9 @@ export function AppThemeProvider({ children }: AppThemeProviderProps) {
   const systemScheme = useColorScheme();
   const preference = useSession((state) => state.themePreference);
   const scheme = preference === 'system' ? (systemScheme === 'dark' ? 'dark' : 'light') : preference;
-  const theme = scheme === 'dark' ? darkTheme : lightTheme;
+  const systemContrast = useSystemContrast();
+  const more = useSession((state) => state.moreContrast === true) || systemContrast;
+  const theme = scheme === 'dark' ? (more ? contrastDarkTheme : darkTheme) : more ? contrastLightTheme : lightTheme;
   useBaseBarColor(theme.colors.background);
 
   return (

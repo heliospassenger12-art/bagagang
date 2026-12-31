@@ -80,8 +80,12 @@ describe('textes chiffrés', () => {
 describe('lignes', () => {
   it('rien du contenu ne reste en clair, et tout revient', () => {
     const sealed = sealRow('expenses', expense, KEY, random);
-    const visible = JSON.stringify(sealed);
-    for (const secret of ['Dîner', '4250', 'CHF', 'Paul', '2027-01-10"', 'b2222222', 'food']) expect(visible).not.toContain(secret);
+    // Le texte chiffré est aléatoire : trois lettres comme « CHF » peuvent y tomber par hasard. On le regarde à part, avec les mots longs.
+    const { sealed: cipher, ...clear } = sealed;
+    for (const secret of ['Dîner', '4250', 'CHF', 'Paul', '2027-01-10"', 'b2222222', 'food']) expect(JSON.stringify(clear)).not.toContain(secret);
+    expect(typeof cipher).toBe('string');
+    const written = Buffer.from(String(cipher), 'base64').toString('latin1') + String(cipher);
+    for (const secret of ['Dîner', 'amount_minor', 'b2222222', '2027-01-10"']) expect(written).not.toContain(secret);
     expect(openRow('expenses', sealed, KEY)).toEqual(expense);
   });
 

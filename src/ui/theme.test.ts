@@ -1,6 +1,6 @@
 import { a11yState } from './a11y';
 import { initialsOf } from './initials';
-import { darkColors, darkTheme, elevation, lightColors, lightTheme, readableOn, spacing, typography } from './theme';
+import { contrastDarkTheme, contrastLightTheme, darkColors, darkTheme, elevation, lightColors, lightTheme, readableOn, spacing, typography } from './theme';
 import { textToneColor, tonePalette } from './tones';
 
 describe('thème', () => {
@@ -42,10 +42,44 @@ describe('thème', () => {
 describe('tons', () => {
   it('traduit un ton en couleur du thème', () => {
     expect(textToneColor(lightTheme, 'default')).toBe(lightColors.text);
-    expect(textToneColor(darkTheme, 'danger')).toBe(darkColors.danger);
+    expect(textToneColor(darkTheme, 'danger')).toBe(darkColors.dangerInk);
     expect(textToneColor(darkTheme, 'inverse')).toBe(darkColors.onMedia);
-    expect(tonePalette(lightTheme, 'private')).toMatchObject({ fg: lightColors.private, soft: lightColors.privateSoft });
+    expect(tonePalette(lightTheme, 'private')).toMatchObject({ fg: lightColors.privateInk, soft: lightColors.privateSoft });
     expect(tonePalette(darkTheme, 'neutral').soft).toBe(darkColors.surfaceAlt);
+  });
+});
+
+describe('lisible par tout le monde', () => {
+  const light = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+  };
+  const ratio = (one: string, two: string) => {
+    const [high, low] = [light(one), light(two)].sort((x, y) => y - x);
+    return (high! + 0.05) / (low! + 0.05);
+  };
+  const TONES = ['neutral', 'primary', 'success', 'warning', 'danger', 'private'] as const;
+
+  it('un texte de couleur se lit sur une carte, sur la page et sur son fond doux (4,5 pour 1)', () => {
+    for (const theme of [lightTheme, darkTheme, contrastLightTheme, contrastDarkTheme]) {
+      const { surface, background, primarySoft, accentSoft, accentInk, textTertiary } = theme.colors;
+      expect(ratio(accentInk, accentSoft)).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(textTertiary, primarySoft)).toBeGreaterThanOrEqual(4.5);
+      for (const tone of ['default', 'secondary', 'tertiary', 'primary', 'accent', 'success', 'warning', 'danger'] as const)
+        for (const paper of [surface, background]) expect([theme.scheme, tone, ratio(textToneColor(theme, tone), paper) >= 4.5]).toEqual([theme.scheme, tone, true]);
+      for (const tone of TONES) {
+        const { fg, soft } = tonePalette(theme, tone);
+        expect([theme.scheme, tone, ratio(fg, soft) >= 4.5]).toEqual([theme.scheme, tone, true]);
+      }
+    }
+  });
+
+  it('« Plus de contraste » rend aussi les boutons pleins et les bords plus nets', () => {
+    for (const { colors } of [contrastLightTheme, contrastDarkTheme]) {
+      for (const [ink, paper] of [[colors.onAccent, colors.accent], [colors.onPrimary, colors.primary], [colors.onDanger, colors.danger]] as const) expect(ratio(ink, paper)).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(colors.textSecondary, colors.surface)).toBeGreaterThanOrEqual(7);
+      expect(ratio(colors.border, colors.surface)).toBeGreaterThanOrEqual(3);
+    }
   });
 });
 

@@ -1,5 +1,6 @@
-import { useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useState, type ReactNode, type RefObject } from 'react';
+import { StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 
 import { useTripMembers } from '@/data/hooks';
 import { gangPeople, KID_MAX_AGE, KIDS, looseReduced, MAX_PET_NAME, maxOf, PETS, type Companion, type GangPerson } from '@/domain/companions';
@@ -24,7 +25,14 @@ const isKid = (companion: Companion): companion is (typeof KIDS)[number] => (KID
  * comptent le gang, règlent les valises, les idées d'Explorer et « Sur place ». Dessous, « Mobilité réduite (PMR) » : on coche
  * qui est concerné, adulte, ado, enfant ou bébé (demande du propriétaire, 31/12).
  */
-export function CompanionCounters({ trip, meId, titled = false, testID = 'companions' }: { trip: Trip; meId: ID; titled?: boolean; testID?: string }) {
+export function CompanionCounters({ trip, meId, titled = false, scroller, testID = 'companions' }: {
+  trip: Trip;
+  meId: ID;
+  titled?: boolean;
+  /** Le défilement de l'écran, quand ce bloc est à la fin : ce qu'on déplie tout en bas se montre. */
+  scroller?: RefObject<Pick<ScrollViewInstance, 'scrollToEnd'> | null>;
+  testID?: string;
+}) {
   const { spacing } = useTheme();
   const toast = useToast();
   const counts = useCompanions(trip.id, meId);
@@ -34,6 +42,11 @@ export function CompanionCounters({ trip, meId, titled = false, testID = 'compan
   const members = useTripMembers(trip.id);
   const people = gangPeople([...members, ...plannedGuestsOf(trip)], counts, party);
   const [who, setWho] = useState(false);
+  const still = useReducedMotion();
+  const showWho = () => {
+    setWho(!who);
+    if (!who) setTimeout(() => scroller?.current?.scrollToEnd({ animated: !still }), 80);
+  };
   // Ce qu'on tape ; enregistré au fur et à mesure, sans que le nettoyage (espaces) gêne la saisie.
   const [name, setName] = useState(counts.otherName ?? '');
 
@@ -192,7 +205,7 @@ export function CompanionCounters({ trip, meId, titled = false, testID = 'compan
         {section('pets')}
         <Divider inset={spacing.lg} />
         <PressableScale
-          onPress={() => setWho((state) => !state)}
+          onPress={showWho}
           scaleTo={0.99}
           accessibilityRole="button"
           accessibilityLabel={[t('trip.companions.reduced'), ...reduced.map(({ label }) => label)].join(', ')}

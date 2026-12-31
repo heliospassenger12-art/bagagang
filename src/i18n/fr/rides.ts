@@ -12,6 +12,7 @@ export const rides = {
   meters: '{count} m à vol d’oiseau',
   km: '{count} km à vol d’oiseau',
   walkWhole: 'À pied, environ {count} min',
+  rollWhole: 'À pied ou en fauteuil, environ {count} min',
   carWhole: 'En voiture ou en taxi',
   toStop: '{count} min à pied jusqu’à « {stop} »',
   change: 'Changez à « {stop} »',
@@ -27,5 +28,6 @@ export const rides = {
   },
   unknown: 'Les lignes de bus et de métro n’ont pas pu être lues ici. Plans vous les donnera.',
   note: 'Temps de marche estimé.',
+  noteRoll: 'Temps estimé. Pentes, trottoirs et marches ne sont pas connus.',
   noteTransit: 'Marche estimée. Pas d’horaires ici : vérifiez le prochain passage dans Plans. Lignes : © contributeurs OpenStreetMap.',
 };

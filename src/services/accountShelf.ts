@@ -70,11 +70,11 @@ export async function shelveAccount(): Promise<boolean> {
   } catch (error) {
     console.warn('[account] rappels non annulés', error);
   }
-  const { themePreference, sounds, vibrations } = session.get();
+  const { themePreference, moreContrast, sounds, vibrations } = session.get();
   db.reset();
   syncState.reset();
   session.reset();
-  session.set({ themePreference, sounds, vibrations });
+  session.set({ themePreference, moreContrast, sounds, vibrations });
   await flushStorage();
   return true;
 }
@@ -115,7 +115,7 @@ export function mergeShelf(shelf: Shelf, visitor: Shelf, userId: ID): Shelf {
   if (papers.length > 0) {
     merged.papersByUser = { ...(merged.papersByUser as object), [userId]: [...(shelf.session.papersByUser?.[userId] ?? []), ...papers] };
   }
-  const { themePreference, sounds, vibrations } = visitor.session;
+  const { themePreference, moreContrast, sounds, vibrations } = visitor.session;
   const now = visitor.sync;
   return {
     tables,
@@ -125,6 +125,7 @@ export function mergeShelf(shelf: Shelf, visitor: Shelf, userId: ID): Shelf {
       currentUserId: userId,
       onboardingDone: true,
       themePreference,
+      moreContrast,
       sounds,
       vibrations,
       appLock: shelf.session.appLock || visitor.session.appLock,

@@ -78,6 +78,8 @@ export interface CardProps { children?: ReactNode; onPress?: () => void; padding
 export function Card(props: CardProps): JSX.Element;
 
 // ---------- buttons ----------
+// `hitSlop` ne fait rien dans un navigateur : PressableScale pose HitZone ; un Pressable nu la pose lui-même, en premier enfant.
+export function HitZone(props: { slop?: number | null | Insets }): JSX.Element | null;
 export interface PressableScaleProps extends Omit<PressableProps, 'style'|'children'> { children?: ReactNode; style?; scaleTo?: number /* 0.97 */; haptic?: HapticKind; disabledOpacity?: number /* 0.45 */ }
 export function PressableScale(props: PressableScaleProps): JSX.Element;
 export type ButtonVariant = 'primary'|'secondary'|'tonal'|'ghost'|'danger'; export type ButtonSize = 'sm'|'md'|'lg';

@@ -117,6 +117,13 @@ export async function callEmergency(number: EmergencyNumber): Promise<CallResult
   return open(link);
 }
 
+/** Un service public dont le numéro est écrit dans l'app (transport adapté) : part aussi du site, comme les urgences. */
+export async function callPublicService(phone: string): Promise<CallResult> {
+  const link = `tel:${phone.replace(/\s/g, '')}` as const;
+  if (Platform.OS === 'web') return dialFromSite(link) ? 'opened' : 'unavailable';
+  return open(link);
+}
+
 /** Ouvre un nouveau message (SMS ou iMessage) pour ce numéro. */
 export async function openTextMessage(phone: string): Promise<CallResult> {
   return open(smsUrl(phone));

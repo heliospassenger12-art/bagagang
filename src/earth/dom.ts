@@ -44,6 +44,7 @@ const RULES = `
 .bge-puffs img{position:absolute;left:50%;top:50%;width:640px;height:400px;margin:-200px 0 0 -320px;will-change:transform,opacity;opacity:0}
 .bge-puffs div{position:absolute;inset:0;opacity:0}
 .bge-credits{position:absolute;z-index:2;max-width:min(320px,72%);padding:2px 7px;border-radius:8px;font:500 9.5px/13px -apple-system,system-ui,sans-serif;text-align:left;border:0;cursor:pointer;-webkit-appearance:none;appearance:none;opacity:.86}
+.bge-credits:not(.bge-open)::after{content:'';position:absolute;inset:-14px -6px}
 .bge-credits a{color:inherit;text-decoration:underline}
 .bge-credits.bge-open{padding:8px 11px;font-size:11.5px;line-height:17px;opacity:1;box-shadow:0 3px 14px rgba(8,24,40,.28)}
 `;

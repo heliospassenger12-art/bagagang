@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
-import { Icon, Text, useTheme, type IconName } from '@/ui';
+import { HitZone, Icon, Text, useTheme, type IconName } from '@/ui';
 
 export interface MemorySubHeaderProps {
   icon: IconName;
@@ -35,6 +35,7 @@ export function MemorySubHeader({ icon, title, count, onSeeAll, testID }: Memory
           accessibilityLabel={t('memories.sections.seeAllA11y', { label: title })}
           testID={testID ? `${testID}-all` : undefined}
           style={({ pressed }) => (pressed ? styles.pressed : null)}>
+          <HitZone slop={12} />
           <Text variant="subhead" weight="semibold" tone="primary">
             {t('memories.sections.seeAll')}
           </Text>

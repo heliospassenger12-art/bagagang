@@ -35,7 +35,7 @@ const BY_ICON: Readonly<Record<string, Fill>> = {
   // Les souvenirs
   images: lagon, image: lagon, camera: lagon, film: corail, mail: soleil, 'color-palette': violet,
   // L'appli
-  settings: lagon, 'lock-closed': violet, 'shield-checkmark': vert, 'cloud-download': bleu, cloud: bleu, 'cloud-upload': bleu, 'cloud-done': vert, 'phone-portrait': lagon, 'volume-high': framboise, 'information-circle': bleu, create: lagon, share: bleu, 'share-social': bleu, checkbox: vert, briefcase: soleil, trash: corail, download: bleu, exit: corail, 'log-out': corail, 'log-in': vert,
+  settings: lagon, contrast: violet, 'lock-closed': violet, 'shield-checkmark': vert, 'cloud-download': bleu, cloud: bleu, 'cloud-upload': bleu, 'cloud-done': vert, 'phone-portrait': lagon, 'volume-high': framboise, 'information-circle': bleu, create: lagon, share: bleu, 'share-social': bleu, checkbox: vert, briefcase: soleil, trash: corail, download: bleu, exit: corail, 'log-out': corail, 'log-in': vert,
 };
 
 export function iconColors(name: string): Fill {

@@ -38,6 +38,8 @@ export interface SessionState {
   currentUserId: ID | null;
   onboardingDone: boolean;
   themePreference: ThemePreference;
+  /** « Plus de contraste » : textes et bords plus marqués. Le réglage du téléphone suffit aussi. */
+  moreContrast: boolean;
   /** Par liste : masquer les éléments effectués. */
   hideDoneByChecklist: Record<ID, boolean>;
   /** Atelier : les faux voyageurs répondent dans le chat. Ignoré hors développement (`services/chat.ts`). */
@@ -132,6 +134,7 @@ const initialState: SessionState = {
   currentUserId: null,
   onboardingDone: false,
   themePreference: 'system',
+  moreContrast: false,
   hideDoneByChecklist: {},
   simulateReplies: false,
   sounds: true,

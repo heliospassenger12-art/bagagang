@@ -76,7 +76,7 @@ export function VisibilityBadge({
 
   if (!onPress) {
     return (
-      <View accessible accessibilityRole="text" accessibilityLabel={spokenLabel} style={badgeStyle} testID={testID}>
+      <View accessible accessibilityRole={compact ? 'image' : 'text'} accessibilityLabel={spokenLabel} style={badgeStyle} testID={testID}>
         {content}
       </View>
     );

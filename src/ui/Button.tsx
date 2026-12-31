@@ -70,8 +70,8 @@ export function Button({
     accent: { background: colors.accent, foreground: colors.onAccent, border: colors.accent },
     private: { background: colors.private, foreground: colors.onPrimary, border: colors.private },
     secondary: { background: colors.surface, foreground: colors.text, border: colors.border },
-    tonal: { background: colors.primarySoft, foreground: colors.primary, border: colors.primarySoft },
-    ghost: { background: 'transparent', foreground: colors.primary, border: 'transparent' },
+    tonal: { background: colors.primarySoft, foreground: colors.primaryInk, border: colors.primarySoft },
+    ghost: { background: 'transparent', foreground: colors.primaryInk, border: 'transparent' },
     danger: { background: colors.danger, foreground: colors.onDanger, border: colors.danger },
   };
   const spec = sizes[size];

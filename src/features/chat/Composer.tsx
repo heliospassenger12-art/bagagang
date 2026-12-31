@@ -161,6 +161,7 @@ export function Composer({
           <PressableScale
             onPress={onSend}
             disabled={!canSend}
+            hitSlop={4}
             accessibilityRole="button"
             accessibilityLabel={t('chat.composer.send')}
             style={[styles.send, { backgroundColor: canSend ? colors.primary : colors.surfaceAlt }]}

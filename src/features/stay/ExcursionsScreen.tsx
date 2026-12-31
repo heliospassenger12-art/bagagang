@@ -169,7 +169,7 @@ function ExcursionsContent({ ctx }: { ctx: TripContext }) {
                     onPress={() => router.push(placePath(tripId, guide.place.id))}
                     accessibilityLabel={`${t('planning.excursion.find.openA11y', { name: guide.place.name })}. ${facts}`}
                     chevron={!guide.place.website}
-                    right={
+                    action={
                       guide.place.website ? (
                         <IconButton
                           icon="globe-outline"

@@ -16,8 +16,10 @@ export interface ListRowProps {
   kind?: string;
   /** Élément à gauche : icône, avatar, case à cocher… */
   left?: ReactNode;
-  /** Élément à droite : valeur, badge, bouton… */
+  /** Élément à droite : valeur, badge… Jamais un bouton si la ligne se touche : VoiceOver ne pourrait pas l'atteindre (voir `action`). */
   right?: ReactNode;
+  /** Bouton à droite, à côté de la ligne et pas dedans : deux gestes, deux cibles. */
+  action?: ReactNode;
   onPress?: () => void;
   onLongPress?: () => void;
   /** Petit chevron à droite, pour une ligne qui ouvre un autre écran. */
@@ -43,6 +45,7 @@ export function ListRow({
   kind,
   left,
   right,
+  action,
   onPress,
   onLongPress,
   chevron = false,
@@ -78,6 +81,7 @@ export function ListRow({
         ) : null}
       </View>
       {right}
+      {interactive ? null : action}
       {chevron ? <Icon name="chevron-forward" size={18} tone="tertiary" /> : null}
     </>
   );
@@ -95,7 +99,7 @@ export function ListRow({
       </View>
     );
   }
-  return (
+  const line = (
     <Pressable
       onPress={onPress}
       onLongPress={onLongPress}
@@ -104,14 +108,23 @@ export function ListRow({
       accessibilityLabel={accessibilityLabel ?? (subtitle ? `${title}, ${subtitle}` : title)}
       {...a11yState({ disabled })}
       testID={testID}
-      style={({ pressed }) => [rowStyle, pressed ? { backgroundColor: colors.pressed } : null, style]}>
+      style={({ pressed }) => [rowStyle, pressed ? { backgroundColor: colors.pressed } : null, action ? styles.beside : style]}>
       {content}
     </Pressable>
+  );
+  if (!action) return line;
+  return (
+    <View style={[styles.pair, { paddingRight: spacing.lg }, style]}>
+      {line}
+      {action}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 52 },
+  pair: { flexDirection: 'row', alignItems: 'center' },
+  beside: { flex: 1, paddingRight: 8 },
   texts: { flex: 1, gap: 2 },
   disabled: { opacity: 0.45 },
 });

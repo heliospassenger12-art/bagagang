@@ -102,7 +102,7 @@ const KEYED: Record<string, Check> = {
 const TRIP_LISTS = ['tripOrder', 'pinnedTripIds'] as const;
 /** Mes préférences : reprises seulement si personne n'a encore réglé cette app-ci. */
 const CHOICES: Record<string, Check> = {
-  themePreference: oneOf('system', 'light', 'dark'), sounds: flag, vibrations: flag, catalogAutoOff: flag,
+  themePreference: oneOf('system', 'light', 'dark'), moreContrast: flag, sounds: flag, vibrations: flag, catalogAutoOff: flag,
   organizeView: oneOf('agenda', 'list'), planningView: oneOf('agenda', 'list'),
   discoverRadiusKm: (value) => typeof value === 'number' && value >= 1 && value <= 100,
 };

@@ -1,10 +1,11 @@
-import { isValidElement, type ReactNode } from 'react';
+import { isValidElement, type ReactNode, type RefObject } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   StyleSheet,
   View,
+  type ScrollViewInstance,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
@@ -24,6 +25,8 @@ export interface ScreenProps {
   scroll?: boolean;
   /** Change avec le volet affiché : le défilement repart du haut (l'en-tête, lui, ne bouge pas). */
   scrollKey?: string;
+  /** Pour faire défiler depuis l'écran (montrer ce qu'on vient de déplier). */
+  scrollRef?: RefObject<ScrollViewInstance | null>;
   /** Marge gauche/droite de 16 pt autour du contenu (par défaut `true`). */
   padded?: boolean;
   /**
@@ -57,6 +60,7 @@ export function Screen({
   children,
   scroll = false,
   scrollKey,
+  scrollRef,
   padded = true,
   edges = ['top', 'bottom'],
   keyboardAvoiding = false,
@@ -96,6 +100,7 @@ export function Screen({
   const body = scroll ? (
     <ScrollView
       key={scrollKey}
+      ref={scrollRef}
       style={styles.flex}
       contentContainerStyle={[styles.scrollContent, contentPadding, contentContainerStyle]}
       keyboardShouldPersistTaps="handled"

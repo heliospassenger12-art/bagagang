@@ -270,7 +270,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
                     accessibilityLabel={`${t('wishes.votesA11y', { title: row.title, votes: subtitleOf(row) })}. ${row.isPlace ? t('discover.swipe.details') : t('discover.links.search')}`}
                     onPress={() => open(row)}
                     left={<Icon name={row.mustIds.length > 0 ? 'star' : row.userIds.length === 0 ? 'thumbs-up-outline' : row.isPlace ? 'location-outline' : 'bulb-outline'} tone={row.mustIds.length > 0 ? 'primary' : 'accent'} />}
-                    right={<RowActions row={row} tripId={tripId} me={me.id} run={run} onWished={keep.wished} />}
+                    action={<RowActions row={row} tripId={tripId} me={me.id} run={run} onWished={keep.wished} />}
                     testID={`wish-row-${row.key}`}
                   />
                 </View>

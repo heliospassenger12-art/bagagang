@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
-import { Icon, PressableScale, Text, useTheme, type IconName } from '@/ui';
+import { a11yState, Icon, PressableScale, Text, useTheme, type IconName } from '@/ui';
 import { brand } from '@/ui/brand';
 
 /** « Un endroit » ou « Road trip », en deux pastilles posées sur le fond lagon de « Nouveau voyage ». */
@@ -25,7 +25,7 @@ export function NewTripMode({ road, onChange }: { road: boolean; onChange: (road
             haptic="selection"
             accessibilityRole="radio"
             accessibilityLabel={option.label}
-            accessibilityState={{ checked: selected }}
+            {...a11yState({ checked: selected })}
             style={[styles.pill, { paddingHorizontal: spacing.lg, gap: spacing.xs + 2, backgroundColor: selected ? brand.colors.sable : brand.colors.lagonDeep }]}>
             <Icon name={option.icon} size={16} color={color} />
             <Text variant="subhead" weight="semibold" style={{ color }}>

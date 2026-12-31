@@ -45,6 +45,13 @@ export interface ThemeColors {
   /** Élément partagé avec certaines personnes (ambre). */
   custom: string;
   customSoft: string;
+  /** Les mêmes couleurs, un peu plus foncées en clair, pour un TEXTE ou une icône : lisibles par tout le monde (4,5 pour 1). */
+  primaryInk: string;
+  accentInk: string;
+  successInk: string;
+  warningInk: string;
+  dangerInk: string;
+  privateInk: string;
   /** Voile sombre derrière les feuilles et les fenêtres. */
   overlay: string;
   /** Voile posé sur une photo pour garder le texte lisible. */
@@ -65,7 +72,7 @@ export const lightColors: ThemeColors = {
   border: '#E4DDD2',
   text: '#12222B',
   textSecondary: '#5B6972',
-  textTertiary: '#8A969D',
+  textTertiary: '#5F6C75',
   primary: '#0A7E8C',
   onPrimary: '#FFFFFF',
   primarySoft: '#DFF1F3',
@@ -87,6 +94,12 @@ export const lightColors: ThemeColors = {
   sharedSoft: '#DDF3E9',
   custom: '#B87A00',
   customSoft: '#FBEFD2',
+  primaryInk: '#08717E',
+  accentInk: '#BC3919',
+  successInk: '#147A50',
+  warningInk: '#8F5E00',
+  dangerInk: '#B9302A',
+  privateInk: '#6251CB',
   overlay: 'rgba(0,0,0,0.45)',
   scrim: 'rgba(0,0,0,0.38)',
   onMedia: '#FFFFFF',
@@ -102,7 +115,7 @@ export const darkColors: ThemeColors = {
   border: '#2A3B44',
   text: '#F2F6F7',
   textSecondary: '#9FB0B8',
-  textTertiary: '#6F828B',
+  textTertiary: '#8BA0A9',
   primary: '#35B8C6',
   onPrimary: '#062A30',
   primarySoft: '#10343A',
@@ -124,6 +137,12 @@ export const darkColors: ThemeColors = {
   sharedSoft: '#123226',
   custom: '#F2B84B',
   customSoft: '#3A2D10',
+  primaryInk: '#35B8C6',
+  accentInk: '#FF8466',
+  successInk: '#4CC38A',
+  warningInk: '#F2B84B',
+  dangerInk: '#FF6F66',
+  privateInk: '#A99BFF',
   overlay: 'rgba(0,0,0,0.6)',
   scrim: 'rgba(0,0,0,0.45)',
   onMedia: '#FFFFFF',
@@ -224,6 +243,41 @@ export const darkTheme: Theme = {
   typography,
   shadow: darkShadows,
 };
+
+/**
+ * « Plus de contraste » : réglage de l'app, ou celui du téléphone. Mêmes teintes, plus foncées en clair, plus claires en sombre, et des bords
+ * bien visibles.
+ */
+const contrastLight: Partial<ThemeColors> = {
+  text: '#08141A',
+  textSecondary: '#3B474E',
+  textTertiary: '#465259',
+  border: '#857D70',
+  primary: '#07616C',
+  primaryInk: '#07616C',
+  accent: '#B93616',
+  accentInk: '#A93012',
+  success: '#0F6843',
+  successInk: '#0F6843',
+  warning: '#7A5000',
+  warningInk: '#7A5000',
+  danger: '#A82720',
+  dangerInk: '#A82720',
+  private: '#5140B8',
+  privateInk: '#5140B8',
+  shared: '#0F6843',
+  custom: '#7A5000',
+  scrim: 'rgba(0,0,0,0.6)',
+};
+const contrastDark: Partial<ThemeColors> = {
+  text: '#FFFFFF',
+  textSecondary: '#CBD6DB',
+  textTertiary: '#B4C2C8',
+  border: '#7D929C',
+  scrim: 'rgba(0,0,0,0.65)',
+};
+export const contrastLightTheme: Theme = { ...lightTheme, colors: { ...lightColors, ...contrastLight } };
+export const contrastDarkTheme: Theme = { ...darkTheme, colors: { ...darkColors, ...contrastDark } };
 
 /** Épaisseur d'un filet (le trait le plus fin que l'écran sait afficher). */
 export const hairline = StyleSheet.hairlineWidth;

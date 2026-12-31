@@ -50,6 +50,7 @@ export function SettingsScreen() {
   const theme = useTheme();
   const toast = useToast();
   const themePreference = useSession((state) => state.themePreference);
+  const moreContrast = useSession((state) => state.moreContrast === true);
   const soundsOn = useSession((state) => state.sounds !== false);
   const vibrationsOn = useSession((state) => state.vibrations !== false);
   const deviceUserId = useSession((state) => state.deviceUserId);
@@ -93,6 +94,15 @@ export function SettingsScreen() {
             {t('settings.theme.hint')}
           </Text>
         </View>
+        <SwitchRow
+          label={t('settings.contrast.label')}
+          description={t('settings.contrast.hint')}
+          value={moreContrast}
+          onValueChange={(value) => session.set({ moreContrast: value })}
+          icon="contrast-outline"
+          style={{ paddingHorizontal: 0, paddingBottom: 0 }}
+          testID="settings-contrast"
+        />
       </Card>
 
       <SectionHeader title={t('settings.feel.section')} />

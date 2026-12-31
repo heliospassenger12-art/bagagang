@@ -195,7 +195,7 @@ export function AgendaBoard({
               }}
               collapsable={false}
               style={[styles.dayTab, { borderColor: hoverDay === day ? colors.primary : 'transparent' }]}>
-              <Chip label={capitalize(formatDayShort(day))} selected={day === shown} onPress={() => setPicked(day)} accessibilityLabel={formatDayLong(day)} testID={`${testID}-tab-${day}`} />
+              <Chip label={capitalize(formatDayShort(day))} selected={day === shown} onPress={() => setPicked(day)} role="tab" accessibilityLabel={formatDayLong(day)} testID={`${testID}-tab-${day}`} />
             </View>
           ))}
         </ScrollView>

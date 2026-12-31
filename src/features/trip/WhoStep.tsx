@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { View } from 'react-native';
+import type { KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
 
 import type { TripContext } from '@/data/hooks';
 import { t } from '@/i18n';
@@ -24,6 +26,7 @@ export interface WhoStepProps {
  */
 export function WhoStep({ ctx, caption, onBack, onNext }: WhoStepProps) {
   const { spacing } = useTheme();
+  const scroller = useRef<KeyboardAwareScrollViewRef>(null);
   const alone = useParty(ctx.trip, ctx.me.id).total < 2;
   return (
     <StepScreen
@@ -32,11 +35,12 @@ export function WhoStep({ ctx, caption, onBack, onNext }: WhoStepProps) {
       caption={caption}
       onBack={onBack}
       onSkip={alone ? () => onNext(false) : undefined}
+      scrollRef={scroller}
       testID="trip-start-who"
       pinned={<TravelersStage ctx={ctx} />}
       footer={<Button title={t(alone ? 'trip.start.solo' : 'trip.start.next')} variant="accent" onPress={() => onNext(alone)} size="lg" fullWidth testID="trip-start-next" />}>
       <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.md }}>
-        <CompanionCounters trip={ctx.trip} meId={ctx.me.id} />
+        <CompanionCounters trip={ctx.trip} meId={ctx.me.id} scroller={scroller} />
       </View>
     </StepScreen>
   );

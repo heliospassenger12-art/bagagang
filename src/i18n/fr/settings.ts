@@ -10,6 +10,10 @@ export const settings = {
     dark: 'Sombre',
     hint: '« Système » suit le réglage clair ou sombre de votre téléphone.',
   },
+  contrast: {
+    label: 'Plus de contraste',
+    hint: 'Textes et bords plus marqués.',
+  },
   security: {
     section: 'Sécurité',
     appLock: 'Verrouiller l’app',

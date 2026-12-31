@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Switch, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet, Switch, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { haptics } from '@/services/haptics';
 
@@ -65,7 +65,7 @@ export function SwitchRow({
         ) : null}
       </View>
       {/* L'interrupteur ne capte pas le toucher : c'est la ligne entière qui bascule (une seule cible pour VoiceOver). */}
-      <View style={styles.switch} aria-hidden>
+      <View ref={inert} style={styles.switch} aria-hidden>
         <Switch
           value={value}
           onValueChange={onValueChange}
@@ -78,6 +78,11 @@ export function SwitchRow({
     </Pressable>
   );
 }
+
+/** Dans un navigateur, l'interrupteur resterait atteignable au clavier : une deuxième cible, sans nom. */
+const inert = (node: unknown) => {
+  if (Platform.OS === 'web') (node as HTMLElement | null)?.setAttribute('inert', '');
+};
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 56 },

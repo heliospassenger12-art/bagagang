@@ -220,11 +220,7 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
           const name = shortPlaceName(stop.name);
           return (
             <View key={`${index}-${stop.name}`}>
-              <PressableScale
-                onPress={() => showStop(index)}
-                haptic="selection"
-                accessibilityRole="button"
-                accessibilityLabel={t('roadtrip.stop', { n: index + 1 }) + ` : ${name}`}
+              <View
                 style={[
                   styles.stop,
                   {
@@ -234,47 +230,54 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
                     padding: spacing.md,
                     gap: spacing.md,
                   },
-                ]}
-                testID={`route-row-${index}`}>
-                <StopNumber n={index + 1} />
-                <View style={[styles.flex, { gap: 2 }]}>
-                  <Text variant="headline" numberOfLines={1}>
-                    {name}
-                  </Text>
-                  <Text variant="footnote" tone="secondary">
-                    {whenOf(stop)}
-                  </Text>
-                  {state === 'searching' ? (
+                ]}>
+                <PressableScale
+                  onPress={() => showStop(index)}
+                  haptic="selection"
+                  accessibilityRole="button"
+                  accessibilityLabel={t('roadtrip.stop', { n: index + 1 }) + ` : ${name}`}
+                  style={[styles.flex, styles.stop, { gap: spacing.md }]}
+                  testID={`route-row-${index}`}>
+                  <StopNumber n={index + 1} />
+                  <View style={[styles.flex, { gap: 2 }]}>
+                    <Text variant="headline" numberOfLines={1}>
+                      {name}
+                    </Text>
                     <Text variant="footnote" tone="secondary">
-                      {t('roadtrip.searching')}
+                      {whenOf(stop)}
                     </Text>
-                  ) : state === null ? (
-                    <Text variant="footnote" tone="danger" testID={`route-missing-${index}`}>
-                      {t('roadtrip.notFound')}
-                    </Text>
-                  ) : null}
-                  {here === index ? (
-                    <View style={[styles.inline, { gap: spacing.xs }]}>
-                      <Icon name="navigate" size={14} tone="primary" />
-                      <Text variant="footnote" tone="primary" weight="semibold">
-                        {t('roadtrip.today')}
+                    {state === 'searching' ? (
+                      <Text variant="footnote" tone="secondary">
+                        {t('roadtrip.searching')}
                       </Text>
-                    </View>
+                    ) : state === null ? (
+                      <Text variant="footnote" tone="danger" testID={`route-missing-${index}`}>
+                        {t('roadtrip.notFound')}
+                      </Text>
+                    ) : null}
+                    {here === index ? (
+                      <View style={[styles.inline, { gap: spacing.xs }]}>
+                        <Icon name="navigate" size={14} tone="primary" />
+                        <Text variant="footnote" tone="primary" weight="semibold">
+                          {t('roadtrip.today')}
+                        </Text>
+                      </View>
+                    ) : null}
+                  </View>
+                </PressableScale>
+                  {state && state !== 'searching' ? (
+                    <Chip
+                      label={t('roadtrip.activities')}
+                      icon="sparkles"
+                      onPress={() => {
+                        pickStop(tripId, stop.name);
+                        router.dismissTo(`/trip/${tripId}/discover`);
+                      }}
+                      accessibilityLabel={t('roadtrip.activitiesA11y', { name })}
+                      testID={`route-activities-${index}`}
+                    />
                   ) : null}
-                </View>
-                {state && state !== 'searching' ? (
-                  <Chip
-                    label={t('roadtrip.activities')}
-                    icon="sparkles"
-                    onPress={() => {
-                      pickStop(tripId, stop.name);
-                      router.dismissTo(`/trip/${tripId}/discover`);
-                    }}
-                    accessibilityLabel={t('roadtrip.activitiesA11y', { name })}
-                    testID={`route-activities-${index}`}
-                  />
-                ) : null}
-              </PressableScale>
+              </View>
               {leg ? (
                 <View style={[styles.leg, { gap: spacing.sm, paddingVertical: spacing.sm, paddingLeft: spacing.md + 12 }]}>
                   <View style={[styles.dots, { borderColor: colors.border }]} />

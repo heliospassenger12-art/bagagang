@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   interpolateColor,
   useAnimatedStyle,
@@ -12,6 +12,7 @@ import Animated, {
 import { haptics } from '@/services/haptics';
 
 import { a11yState } from './a11y';
+import { HitZone } from './HitZone';
 import { Icon } from './Icon';
 import { motion } from './motion';
 import { useTheme } from './ThemeProvider';
@@ -84,23 +85,33 @@ export function CheckCircle({
   };
 
   const slop = Math.max(0, (44 - size) / 2);
+  const circle = (
+    <Animated.View style={[styles.circle, { width: size, height: size, borderRadius: size / 2 }, circleStyle]}>
+      <Animated.View style={markStyle}>
+        <Icon name="checkmark" size={Math.round(size * 0.64)} color={colors.onSuccess} />
+      </Animated.View>
+    </Animated.View>
+  );
+  // Simple témoin : c'est la ligne autour qui se coche et qui le dit, une seule fois.
+  if (!onToggle)
+    return (
+      <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" testID={testID} style={[disabled ? styles.disabled : null, style]}>
+        {circle}
+      </View>
+    );
 
   return (
     <Pressable
       onPress={toggle}
-      disabled={disabled || !onToggle}
+      disabled={disabled}
       hitSlop={slop}
       accessibilityRole="checkbox"
       accessibilityLabel={accessibilityLabel}
-      {...a11yState({ checked, disabled: disabled || !onToggle })}
+      {...a11yState({ checked, disabled })}
       testID={testID}
       style={[disabled ? styles.disabled : null, style]}>
-      <Animated.View
-        style={[styles.circle, { width: size, height: size, borderRadius: size / 2 }, circleStyle]}>
-        <Animated.View style={markStyle}>
-          <Icon name="checkmark" size={Math.round(size * 0.64)} color={colors.onSuccess} />
-        </Animated.View>
-      </Animated.View>
+      <HitZone slop={slop} />
+      {circle}
     </Pressable>
   );
 }

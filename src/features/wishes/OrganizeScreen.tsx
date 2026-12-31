@@ -649,6 +649,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                 label={capitalize(formatDayShort(day))}
                 selected={day === shownDay.day}
                 onPress={() => setPickedDay(day)}
+                role="tab"
                 accessibilityLabel={formatDayLong(day)}
                 testID={`organize-tab-${day}`}
               />

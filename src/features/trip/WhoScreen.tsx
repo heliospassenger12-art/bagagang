@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { View } from 'react-native';
+import { useRef } from 'react';
+import { View, type ScrollViewInstance } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { session } from '@/data/session';
@@ -21,6 +22,7 @@ export function WhoScreen() {
 function WhoContent({ ctx }: { ctx: TripContext }) {
   const { trip, tripId, me } = ctx;
   const { spacing } = useTheme();
+  const scroller = useRef<ScrollViewInstance>(null);
   const alone = useParty(trip, me.id).total < 2;
   const done = () => {
     // « Je pars en solo » règle l'étape, comme à la création.
@@ -31,6 +33,7 @@ function WhoContent({ ctx }: { ctx: TripContext }) {
   return (
     <Screen
       scroll
+      scrollRef={scroller}
       keyboardAvoiding
       header={
         // La scène ne défile pas : on voit arriver chacun en touchant « + ».
@@ -42,7 +45,7 @@ function WhoContent({ ctx }: { ctx: TripContext }) {
       footer={<Button title={t(alone ? 'trip.start.solo' : 'common.done')} variant="accent" size="lg" fullWidth onPress={done} testID="who-done" />}
       testID="who-screen">
       <View style={{ paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
-        <CompanionCounters trip={trip} meId={me.id} />
+        <CompanionCounters trip={trip} meId={me.id} scroller={scroller} />
       </View>
     </Screen>
   );

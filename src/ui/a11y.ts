@@ -26,7 +26,8 @@ export interface A11yStateProps {
 export function a11yState(state: A11yStateInput): A11yStateProps {
   const props: A11yStateProps = { accessibilityState: state };
   if (state.checked !== undefined) props['aria-checked'] = state.checked;
-  if (state.selected !== undefined) props['aria-selected'] = state.selected;
+  // Une case ou un rond « coché » n'est pas en plus « sélectionné » : le navigateur refuse les deux ensemble.
+  if (state.selected !== undefined && state.checked === undefined) props['aria-selected'] = state.selected;
   if (state.disabled !== undefined) props['aria-disabled'] = state.disabled;
   if (state.busy !== undefined) props['aria-busy'] = state.busy;
   if (state.expanded !== undefined) props['aria-expanded'] = state.expanded;

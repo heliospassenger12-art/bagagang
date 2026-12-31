@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { BrandTitle } from './BrandText';
+import { HitZone } from './HitZone';
 import { Text } from './Text';
 import { useTheme } from './ThemeProvider';
 
@@ -30,6 +31,7 @@ export function SectionHeader({ title, actionLabel, onAction, style }: SectionHe
           accessibilityRole="button"
           accessibilityLabel={actionLabel}
           style={({ pressed }) => (pressed ? styles.pressed : null)}>
+          <HitZone slop={12} />
           <Text variant="subhead" weight="semibold" tone="primary">
             {actionLabel}
           </Text>

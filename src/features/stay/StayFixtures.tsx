@@ -71,7 +71,9 @@ export function StayFixtures({ center, start, end, timezone }: { center: GeoPoin
                 subtitleLines={3}
                 subtitle={`${when}\n${where}`}
                 left={
-                  <Image source={sportDrawing(match.sport) as number} style={[styles.art, { borderRadius: radius.md }]} contentFit="cover" accessible={false} />
+                  <View aria-hidden>
+                    <Image source={sportDrawing(match.sport) as number} style={[styles.art, { borderRadius: radius.md }]} contentFit="cover" accessible={false} />
+                  </View>
                 }
                 onPress={() => void open(match)}
                 accessibilityLabel={t('stay.matches.fixtureA11y', { title: match.title, sport: sportLabel(match.sport), when, where })}

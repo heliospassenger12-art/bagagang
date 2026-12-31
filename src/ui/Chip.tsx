@@ -18,6 +18,8 @@ export interface ChipProps {
   /** Couleur quand la pastille est choisie (par défaut `primary`). */
   tone?: Tone;
   disabled?: boolean;
+  /** `tab` : dans une rangée d'onglets (les jours d'un agenda). */
+  role?: 'button' | 'tab';
   /** Par défaut : le libellé. */
   accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;
@@ -32,6 +34,7 @@ export function Chip({
   icon,
   tone = 'primary',
   disabled = false,
+  role = 'button',
   accessibilityLabel,
   style,
   testID,
@@ -41,7 +44,7 @@ export function Chip({
   const palette = tonePalette(theme, tone);
   const foreground = selected ? palette.fg : colors.textSecondary;
   // Pas choisie : son icône garde sa couleur à elle, la rangée reste gaie.
-  const tint = icon && icon !== 'close' && icon !== 'add' ? iconColors(icon).fill : foreground;
+  const tint = icon && icon !== 'close' && icon !== 'add' && icon !== 'ellipse-outline' ? iconColors(icon).fill : foreground;
 
   const chipStyle: StyleProp<ViewStyle> = [
     styles.base,
@@ -83,7 +86,7 @@ export function Chip({
       haptic="selection"
       // La pastille fait 36 pt de haut : la zone tactile est étendue à 44 pt.
       hitSlop={4}
-      accessibilityRole="button"
+      accessibilityRole={role}
       accessibilityLabel={accessibilityLabel ?? label}
       {...a11yState({ selected, disabled })}
       testID={testID}

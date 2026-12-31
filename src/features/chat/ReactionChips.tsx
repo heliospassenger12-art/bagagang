@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
-import { a11yState, Text, useTheme } from '@/ui';
+import { HitZone, Text, useTheme } from '@/ui';
 
 import type { ReactionEntry } from './chatModel';
 
@@ -26,7 +26,8 @@ export function ReactionChips({ entries, alignEnd, onToggle }: ReactionChipsProp
           hitSlop={{ top: 8, bottom: 8, left: 2, right: 2 }}
           accessibilityRole="button"
           accessibilityLabel={t('chat.reaction.toggle', { emoji: entry.emoji, count: entry.count })}
-          {...a11yState({ selected: entry.mine })}
+          accessibilityState={{ selected: entry.mine }}
+          aria-pressed={entry.mine}
           testID={`chat-reaction-${entry.emoji}`}
           style={[
             styles.chip,
@@ -38,6 +39,7 @@ export function ReactionChips({ entries, alignEnd, onToggle }: ReactionChipsProp
               borderColor: entry.mine ? colors.primary : colors.border,
             },
           ]}>
+          <HitZone slop={{ top: 8, bottom: 8, left: 2, right: 2 }} />
           <Text variant="footnote">{entry.emoji}</Text>
           <Text variant="caption" weight="semibold" tone={entry.mine ? 'primary' : 'secondary'}>
             {entry.count}

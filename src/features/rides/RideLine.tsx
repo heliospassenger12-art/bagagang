@@ -110,7 +110,7 @@ function RideSheet({ step, needsAccess, onClose }: { step: RideStep | null; need
         {answer.options.map((option) => <Way key={optionText(option)} option={option} to={to.name} needsAccess={needsAccess} />)}
         {answer.known ? null : <Text variant="footnote" tone="secondary" testID="ride-unknown">{t('rides.unknown')}</Text>}
         <MapAppButtons appleUrl={appleMapsRouteUrl(path, mode)} googleUrl={googleMapsRouteUrl(path, mode)} onOpened={onClose} testID="ride-open" />
-        <Text variant="caption" tone="secondary">{t(transit ? 'rides.noteTransit' : 'rides.note')}</Text>
+        <Text variant="caption" tone="secondary">{t(transit ? 'rides.noteTransit' : needsAccess ? 'rides.noteRoll' : 'rides.note')}</Text>
       </View>
     </Sheet>
   );
@@ -123,7 +123,7 @@ function Way({ option, to, needsAccess }: { option: RideOption; to: string; need
     return (
       <View style={[box, styles.row]}>
         <Icon name={option.kind === 'walk' ? 'walk' : 'car-outline'} size={22} tone="primary" />
-        <Text variant="body" weight="semibold">{option.kind === 'walk' ? t('rides.walkWhole', { count: option.minutes }) : t('rides.carWhole')}</Text>
+        <Text variant="body" weight="semibold">{option.kind === 'walk' ? t(needsAccess ? 'rides.rollWhole' : 'rides.walkWhole', { count: option.minutes }) : t('rides.carWhole')}</Text>
       </View>
     );
   }

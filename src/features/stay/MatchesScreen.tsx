@@ -223,7 +223,7 @@ function MatchesContent({ ctx }: { ctx: TripContext }) {
                         onPress={() => router.push(placePath(tripId, venue.place.id))}
                         accessibilityLabel={`${t('stay.matches.openVenueA11y', { name: venue.place.name })}. ${facts}`}
                         chevron={!venue.place.website}
-                        right={
+                        action={
                           venue.place.website ? (
                             <IconButton
                               icon="globe-outline"

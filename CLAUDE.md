@@ -206,6 +206,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   ouvert d'office quand l'élément modifié en a de remplis ; un champ rangé en erreur rouvre le bloc.
 - Accessibilité : `accessibilityLabel` + `accessibilityRole` sur tout élément tactile, zone de toucher ≥ 44 pt.
   Une couleur n'est jamais annoncée par son code (« #F2603F ») : nom approché via `colorNameOf` (`src/domain/colorNames.ts`).
+  Audit du 31/12 (demande : « toute l'application aussi pour les PMR ») : `hitSlop` ne fait RIEN sur le site ; `PressableScale`, `Button`, `IconButton`
+  et `Chip` l'y remplacent par `HitZone`, à poser en premier enfant d'un `Pressable` nu. Un TEXTE de couleur prend l'encre `…Ink` du thème (4,5 pour 1,
+  vérifié par `theme.test.ts`), jamais la couleur de marque, réservée aux fonds. Jamais un bouton dans un bouton : `ListRow action`. Tout geste
+  (glisser, tirer) a son bouton. « Plus de contraste » (Réglages, ou réglage du téléphone) assombrit aussi les boutons et les bords.
 - API natives (haptique, notifications, caméra, partage…) : toujours via un service, avec `try/catch` et garde `Platform.OS === 'web'`
   pour que l'app démarre aussi dans un navigateur (utile pour les tests automatiques).
 - Fonction non disponible sans compte développeur (Wallet, Story Instagram directe…) : bouton présent mais marqué « Bientôt » (`SoonBadge`).

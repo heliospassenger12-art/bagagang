@@ -51,7 +51,7 @@ export function TutorialScreen() {
       }
       testID="tutorial">
       <View style={[styles.bar, { paddingTop: insets.top + spacing.sm, paddingHorizontal: spacing.lg }]}>
-        <View accessible accessibilityLabel={t('onboarding.tour.pageA11y', { page: page + 1, total: PAGES.length })} style={[styles.dots, { gap: spacing.xs }]} testID="tutorial-dots">
+        <View accessible accessibilityRole="image" accessibilityLabel={t('onboarding.tour.pageA11y', { page: page + 1, total: PAGES.length })} style={[styles.dots, { gap: spacing.xs }]} testID="tutorial-dots">
           {PAGES.map((art, index) => (
             <View key={art} style={{ width: index === page ? 22 : 8, height: 8, borderRadius: 4, backgroundColor: index === page ? colors.primary : colors.border }} />
           ))}

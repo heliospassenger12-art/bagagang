@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { StyleSheet, View, type AccessibilityActionEvent } from 'react-native';
+import { Platform, StyleSheet, View, type AccessibilityActionEvent } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 
 import { t } from '@/i18n';
@@ -94,20 +94,37 @@ export function RangeSlider({
   const usable = Math.max(0, width - THUMB);
   const xOf = (step: number) => (steps > 0 ? (step / steps) * usable : 0);
 
+  const nudge = (handle: Handle, delta: number) => {
+    if (handle === 'low') onChange(Math.min(high, Math.max(0, low + delta)), high);
+    else onChange(low, Math.max(low, Math.min(steps, high + delta)));
+  };
   const accessibilityFor = (handle: Handle) => ({
     accessible: true,
     accessibilityRole: 'adjustable' as const,
     accessibilityLabel: handle === 'low' ? lowLabel : highLabel,
-    accessibilityValue: { text: describe(handle === 'low' ? low : high) },
+    accessibilityValue: { min: 0, max: steps, now: handle === 'low' ? low : high, text: describe(handle === 'low' ? low : high) },
+    // Le navigateur ne lit que ces noms-là ; les flèches du clavier y règlent la poignée.
+    ...(Platform.OS === 'web'
+      ? {
+          'aria-valuemin': 0,
+          'aria-valuemax': steps,
+          'aria-valuenow': handle === 'low' ? low : high,
+          'aria-valuetext': describe(handle === 'low' ? low : high),
+          tabIndex: 0 as const,
+          onKeyDown: (event: object) => {
+            const { key, preventDefault } = event as unknown as KeyboardEvent;
+            const delta = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[key];
+            if (!delta) return;
+            preventDefault.call(event);
+            nudge(handle, delta);
+          },
+        }
+      : null),
     accessibilityActions: [
       { name: 'increment' as const, label: t('common.ui.increase') },
       { name: 'decrement' as const, label: t('common.ui.decrease') },
     ],
-    onAccessibilityAction: (event: AccessibilityActionEvent) => {
-      const delta = event.nativeEvent.actionName === 'increment' ? 1 : -1;
-      if (handle === 'low') onChange(Math.min(high, Math.max(0, low + delta)), high);
-      else onChange(low, Math.max(low, Math.min(steps, high + delta)));
-    },
+    onAccessibilityAction: (event: AccessibilityActionEvent) => nudge(handle, event.nativeEvent.actionName === 'increment' ? 1 : -1),
   });
 
   const slider = (

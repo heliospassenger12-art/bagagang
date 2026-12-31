@@ -245,7 +245,7 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
                       title={wish.name}
                       left={<Icon name="heart" tone="accent" />}
                       onPress={() => router.push(placePath(tripId, wish.placeId))}
-                      right={
+                      action={
                         <IconButton
                           icon="close-circle-outline"
                           onPress={() => void run(() => removeWish(tripId, wish.placeId, me.id))}
