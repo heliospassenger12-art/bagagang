@@ -3,15 +3,18 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 
-import { noteBrokenInvite, rememberInvite } from '@/features/account/rememberInvite';
+import { isBrokenInvite, joinHref, noteBrokenInvite, rememberInvite } from '@/features/account/rememberInvite';
 
 export default function InviteLink() {
   const { code, k, i } = useLocalSearchParams<{ code?: string; k?: string; i?: string }>();
   // Sur le site, clé et annonce sont après le « # » : elles ont été lues au chargement (`inviteKey.ts`).
   const tail = [typeof i === 'string' && `i=${i}`, typeof k === 'string' && `k=${k}`].filter(Boolean).join('&');
   const input = typeof code === 'string' ? `rejoindre/${code}${tail ? `?${tail}` : ''}` : '';
+  // Abîmé (code illisible, clé coupée) : c'est dit tout de suite, sans demander d'e-mail pour rien.
+  const broken = isBrokenInvite(input);
   useEffect(() => {
-    if (!rememberInvite(input) && typeof code === 'string') noteBrokenInvite(code);
-  }, [input, code]);
-  return <Redirect href={{ pathname: '/join', params: { code: typeof code === 'string' ? code : '' } }} />;
+    if (broken) noteBrokenInvite(true);
+    else rememberInvite(input);
+  }, [input, broken]);
+  return <Redirect href={joinHref(broken || typeof code !== 'string' ? null : code)} />;
 }

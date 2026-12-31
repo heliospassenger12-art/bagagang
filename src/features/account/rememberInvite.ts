@@ -1,12 +1,23 @@
+import type { Href } from 'expo-router';
+
 import { syncState } from '@/data/syncState';
 import { readInviteCard } from '@/domain/inviteCard';
-import { parseInviteLink } from '@/domain/sync';
-import { capturedInviteCard, capturedInviteKey } from '@/services/sync/inviteKey';
+import { isCutInvite, parseInviteLink } from '@/domain/sync';
+import { capturedCutInvite, capturedInviteCard, capturedInviteKey } from '@/services/sync/inviteKey';
 
-/** Garde le code, la clé et l'annonce d'un lien d'invitation, le temps de l'accueil et de la connexion. `false` : ce n'est pas un lien. */
+/** Vrai si ce lien n'ouvrira rien : son code est illisible, ou la clé est arrivée coupée et on ne l'a pas déjà reçue entière. */
+export function isBrokenInvite(link: string): boolean {
+  const found = parseInviteLink(link);
+  if (!found) return true;
+  if (!isCutInvite(link) && !(capturedCutInvite(found.code) && !found.key)) return false;
+  const { pendingInviteCode, pendingInviteKey } = syncState.get();
+  return !(pendingInviteCode === found.code && pendingInviteKey);
+}
+
+/** Garde le code, la clé et l'annonce d'un lien d'invitation, le temps de l'accueil et de la connexion. `false` : ce lien n'ouvrira rien. */
 export function rememberInvite(link: string): boolean {
   const found = parseInviteLink(link);
-  if (!found) return false;
+  if (!found || isBrokenInvite(link)) return false;
   const state = syncState.get();
   const known = state.pendingInviteCode === found.code ? state : null;
   syncState.set({
@@ -17,15 +28,20 @@ export function rememberInvite(link: string): boolean {
   return true;
 }
 
-let broken: string | null = null;
+let broken = false;
 
-/** Un lien coupé par une messagerie ou mal recopié : gardé le temps de l'accueil (en mémoire seulement), pour le DIRE au lieu de l'oublier. */
-export function noteBrokenInvite(code: string | null): void {
-  broken = code?.slice(0, 40) || null;
+/** Un lien coupé par une messagerie ou mal recopié : retenu le temps de l'accueil (en mémoire seulement), pour le DIRE au lieu de l'oublier. */
+export function noteBrokenInvite(yes: boolean): void {
+  broken = yes;
 }
 
-export function brokenInvite(): string | null {
+export function brokenInvite(): boolean {
   return broken;
+}
+
+/** « Rejoindre un voyage » ouvert par un lien : le code, ou le fait que le lien est abîmé. */
+export function joinHref(code: string | null): Href {
+  return { pathname: '/join', params: code ? { code } : { broken: '1' } };
 }
 
 /** Voyage rejoint, ou lien écarté : plus rien n'attend. */

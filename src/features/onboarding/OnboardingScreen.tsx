@@ -8,7 +8,7 @@ import { useSession } from '@/data/session';
 import { useSyncState } from '@/data/syncState';
 import { inviteDetails } from '@/domain/inviteCard';
 import { knownCurrency } from '@/domain/profile';
-import { brokenInvite, noteBrokenInvite } from '@/features/account/rememberInvite';
+import { brokenInvite, joinHref, noteBrokenInvite } from '@/features/account/rememberInvite';
 import { errorMessage } from '@/features/common/errorMessage';
 import { useResumeTrips } from '@/features/home/useResumeTrips';
 import { PackPreload } from '@/features/start/Pack';
@@ -66,10 +66,10 @@ export function OnboardingScreen() {
   // Un lien abîmé y mène aussi : la page dit ce qui ne va pas, au lieu de l'oublier.
   useEffect(() => {
     if (!onboardingDone || busy || resume.busy || choosing) return;
-    const code = toAccount ? null : (inviteCode ?? brokenInvite());
-    noteBrokenInvite(null);
-    leave(...(toAccount ? ['/account' as const] : code ? [{ pathname: '/join' as const, params: { code } }] : []));
-  }, [onboardingDone, busy, resume.busy, choosing, inviteCode, toAccount]);
+    const byLink = invited || brokenInvite();
+    noteBrokenInvite(false);
+    leave(...(toAccount ? ['/account' as const] : byLink ? [joinHref(inviteCode)] : []));
+  }, [onboardingDone, busy, resume.busy, choosing, invited, inviteCode, toAccount]);
 
   /** `member` : la personne a déjà un compte (nouveau téléphone, retour après déconnexion), on va droit à la connexion. */
   const submit = async (given: string | null, member = false) => {

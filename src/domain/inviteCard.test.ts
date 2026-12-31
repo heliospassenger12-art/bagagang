@@ -49,6 +49,16 @@ describe('l’annonce vient d’un lien que n’importe qui peut fabriquer', () 
     expect(`${card.from}${card.trip}`).not.toMatch(/[\n\r\u202E\u200B]/);
   });
 
+  it('elle ne parle jamais au nom de BagaGang, et n’envoie nulle part ailleurs', () => {
+    for (const from of ['BagaGang', 'Équipe Baga-Gang', 'bagagang.com', 'ＢａｇａＧａｎｇ', 'www.exemple.fr', 'moi@exemple.fr']) {
+      expect(readInviteCard(link(writeInviteCard(from, trip)))).toMatchObject({ from: '', trip: 'Week-end à Lyon' });
+    }
+    // Un voyage vraiment nommé ainsi s'annonce par son lieu.
+    expect(readInviteCard(link(writeInviteCard('Camille', { ...trip, name: 'Le BagaGang à Lyon' })))).toMatchObject({ from: 'Camille', trip: 'Lyon, France' });
+    expect(readInviteCard(link(writeInviteCard('Camille', { ...trip, name: 'Compte à vérifier : https://exemple.fr', destination: 'BagaGang' })))).toBeNull();
+    expect(readInviteCard(link(writeInviteCard('Anne-Lise', { ...trip, name: 'Le gang à Lyon' })))).toMatchObject({ from: 'Anne-Lise', trip: 'Le gang à Lyon' });
+  });
+
   it('abîmée, trop longue ou sans dates : pas d’annonce, et le lien marche quand même', () => {
     const good = writeInviteCard('Camille', trip);
     for (const card of ['', '%', 'AAAA', good.slice(0, 12), 'A'.repeat(5000)]) {

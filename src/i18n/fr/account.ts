@@ -89,7 +89,7 @@ export const account = {
     cancelMessage: 'Plus personne ne pourra entrer avec. Les participants restent.',
     cancelled: 'Lien annulé',
     sealedTitle: 'Voyage chiffré',
-    sealedHint: 'Le lien contient la clé du voyage. Envoyez-le seulement à vos amis.',
+    sealedHint: 'Le lien contient la clé, votre prénom, le voyage et ses dates. Envoyez-le seulement à vos amis.',
     shareLinkMessage: 'Rejoins notre voyage « {name} » sur BagaGang : {link}',
     shareMessage: 'Rejoins notre voyage « {name} » sur BagaGang : {link}\nOu tape le code {code} dans « Rejoindre un voyage ».',
     online: 'En ligne',

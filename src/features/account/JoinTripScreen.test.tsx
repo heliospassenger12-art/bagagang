@@ -12,7 +12,7 @@ import { ServiceError } from '@/services/errors';
 
 import { JoinTripScreen } from './JoinTripScreen';
 
-const mockParams = jest.fn((): { code?: string } => ({}));
+const mockParams = jest.fn((): { code?: string; broken?: string } => ({}));
 const mockReplace = jest.fn();
 const mockPreview = jest.fn();
 const mockJoin = jest.fn();
@@ -165,12 +165,19 @@ it('lien annulé : l’annonce s’en va, on peut en coller un autre', async () 
 });
 
 it('lien coupé en route : c’est dit avant de demander un e-mail, et un lien entier fait repartir', async () => {
-  mockParams.mockReturnValue({ code: 'ABCD23' });
+  mockParams.mockReturnValue({ broken: '1' });
   await show();
   expect(byId('sign-in')).toHaveLength(0);
   expect(prop('join-code', 'value')).toBe('');
   expect(prop('join-code', 'error')).toEqual(expect.stringContaining('incomplet'));
-  await act(async () => prop<(text: string) => void>('join-code', 'onChangeText')(LINK));
+  const type = (text: string) => act(async () => prop<(text: string) => void>('join-code', 'onChangeText')(text));
+  // Le même lien, collé : toujours coupé dans sa clé.
+  await type(LINK.slice(0, -4));
+  expect(prop('join-code', 'error')).toBeUndefined();
+  await press('join-check');
+  expect(prop('join-code', 'error')).toEqual(expect.stringContaining('incomplet'));
+  expect(byId('sign-in')).toHaveLength(0);
+  await type(LINK);
   await press('join-check');
   expect(prop('join-invited', 'card')).toMatchObject({ from: 'Camille' });
   expect(byId('sign-in')).toHaveLength(1);

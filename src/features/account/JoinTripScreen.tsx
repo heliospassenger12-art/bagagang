@@ -38,7 +38,7 @@ function explain(failure: unknown): string {
  * mon e-mail, qui je suis dans la liste, et c'est fait. Sans lien : un champ pour le coller ou taper le code.
  */
 export function JoinTripScreen() {
-  const params = useLocalSearchParams<{ code?: string }>();
+  const params = useLocalSearchParams<{ code?: string; broken?: string }>();
   const { spacing } = useTheme();
   const toast = useToast();
   const me = useCurrentUser();
@@ -51,7 +51,7 @@ export function JoinTripScreen() {
 
   // Un lien coupé ou mal recopié se dit tout de suite : pas d'e-mail à donner pour rien.
   const opened = typeof params.code === 'string' ? params.code : '';
-  const broken = opened !== '' && parseInviteCode(opened) === null;
+  const broken = params.broken === '1' || (opened !== '' && parseInviteCode(opened) === null);
   const first = broken ? '' : opened || (pendingCode ?? '');
   const [sought, setSought] = useState<Sought | null>(() => (first ? { link: first } : null));
   const [typed, setTyped] = useState(first);
@@ -95,7 +95,7 @@ export function JoinTripScreen() {
 
   const look = () => {
     if (!rememberInvite(typed)) {
-      setWrong('account.join.invalidCode');
+      setWrong(parseInviteCode(typed) ? 'account.join.brokenLink' : 'account.join.invalidCode');
       return;
     }
     setPicked(undefined);

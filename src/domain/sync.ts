@@ -449,6 +449,11 @@ export function parseInviteLink(input: string): { code: string; key: string | nu
   return { code, key: /[#?&]k=([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/.exec(input)?.[1] ?? null };
 }
 
+/** Un lien coupé en route (messagerie, copie partielle) : il a une fin, mais plus sa clé entière. Sans aucune fin, il est bon : voyage en clair. */
+export function isCutInvite(link: string): boolean {
+  return /[#?&][ik]=/.test(link) && !parseInviteLink(link)?.key;
+}
+
 /**
  * La fin d'un lien d'invitation : l'annonce du voyage (`inviteCard.ts`), puis sa clé. La clé en dernier : son dernier caractère est toujours une
  * lettre ou un chiffre, qu'aucune messagerie ne laisse tomber.

@@ -34,6 +34,18 @@ function oneLine(text: string, max: number): string {
   return Array.from(shown).slice(0, max).join('').trim();
 }
 
+/**
+ * Ce texte s'affiche sur la vraie page de BagaGang, juste au-dessus du champ de l'e-mail, et n'importe qui peut fabriquer un lien : il ne doit ni
+ * parler en notre nom (« BagaGang vous invite ! »), ni envoyer vers une autre adresse. Vide dans ces cas.
+ */
+function honest(text: string): string {
+  const letters = text
+    .normalize('NFKD')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '');
+  return letters.includes('bagagang') || /:\/\/|www\.|@/i.test(text) ? '' : text;
+}
+
 /** L'annonce du voyage, prête à entrer dans un lien (lettres, chiffres, « - » et « _ » seulement). */
 export function writeInviteCard(from: string, trip: Pick<Trip, 'name' | 'destination' | 'startDate' | 'endDate' | 'oneWay'>): string {
   const lines = [oneLine(from, MAX_FROM), oneLine(trip.name, MAX_TRIP), oneLine(trip.destination, MAX_PLACE), trip.startDate, trip.oneWay ? '' : trip.endDate];
@@ -50,9 +62,11 @@ export function readInviteCard(link: string): InviteCard | null {
   const bytes = base64ToBytes(text.replace(/-/g, '+').replace(/_/g, '/'));
   if (!bytes) return null;
   const [from = '', trip = '', place = '', start = '', end = ''] = utf8Decode(bytes).split('\n');
-  const card = { from: oneLine(from, MAX_FROM), trip: oneLine(trip, MAX_TRIP), place: oneLine(place, MAX_PLACE) };
-  if (!card.trip || !isValidISODate(start)) return null;
-  return { ...card, start, end: isValidISODate(end) && end >= start ? end : null };
+  const where = honest(oneLine(place, MAX_PLACE));
+  // Un voyage vraiment nommé « BagaGang à Lyon » s'annonce par son lieu : « Lyon ».
+  const name = honest(oneLine(trip, MAX_TRIP)) || where;
+  if (!name || !isValidISODate(start)) return null;
+  return { from: honest(oneLine(from, MAX_FROM)), trip: name, place: where, start, end: isValidISODate(end) && end >= start ? end : null };
 }
 
 /** « Lisbonne · 15–17 janv. 2027 » : où et quand (sans le lieu si le nom du voyage le dit déjà). */

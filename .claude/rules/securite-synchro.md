@@ -55,6 +55,9 @@ paths:
   `src/services/sync/stepCards.ts`, `src/domain/stepMarks.ts`) : une carte se lit par TOUS, une étape n'y est donc jamais nommée. Chaque
   marque est fermée avec une clé tirée de celle du voyage ET de l'identifiant de l'étape, taille fixe, fausses marques ajoutées, mélangées et
   refaites à chaque envoi ; 40 au plus. Une ancienne app l'ignore. Cartes relues seulement si une fiche ou une étape a bougé (`noteSeen`).
+  Une date de plus de 24 h dans le futur n'est pas crue (`believable`, `stepVoices.ts`) : sinon une montre fausse, ou une app trafiquée, fige l'heure
+  pour tout le gang. On compare ce que la carte REND vraiment (`carried`), pas ce qu'on voulait y mettre : sinon elle repart sans fin. Limite connue :
+  qui a eu une étape sous les yeux garde son identifiant ; retirée du partage ensuite, il peut encore lire ce qu'on en dit (pas l'étape, ni rien écrire).
   `db.putAside` range ce qui reste sur ce téléphone (`LOCAL_ONLY_FIELDS` : `voices`, `authored`, `heardAt`) sans renvoyer la ligne ;
   `movedBy`/`movedAt`/`movedFrom` d'une étape : chiffrés seulement (`SEALED_ONLY`). Tests : `stepCards.test.ts`.
   File d'envoi : `fresh` = la ligne n'est encore jamais partie d'ici (`enqueue`, `dequeue`).
@@ -73,11 +76,13 @@ paths:
   d'« Inviter » (`syncState.invites`, relu par `refreshInvite`, même créé par un ami) ; annulé ou trop vieux, jamais refait tout seul.
 - **Qui invite, avant toute connexion** (essai du 30/12) : le lien d'un voyage chiffré porte aussi une ANNONCE (`…/rejoindre/CODE#i=…&k=…`,
   `src/domain/inviteCard.ts` : prénom de qui invite, nom, lieu, dates), à côté de la clé et toujours AVANT elle : comme elle, jamais envoyée au
-  serveur, effacée de l'adresse. N'importe qui peut fabriquer un lien : l'annonce est du texte court et nettoyé, jamais une preuve ; le vrai voyage
-  la remplace dès la connexion. L'ordre de « Rejoindre » (`JoinTripScreen`) : qui m'invite et où, mon e-mail (`SignIn`, sur la même page), « C'est
+  serveur, effacée de l'adresse. N'importe qui peut fabriquer un lien : l'annonce est du texte court et nettoyé, jamais une preuve ; elle ne parle
+  jamais au nom de BagaGang et ne donne aucune adresse où aller (`honest`) ; le vrai voyage la remplace dès la connexion (le prénom, lui, reste celui
+  du lien : la base ne dit pas qui invite). L'ordre de « Rejoindre » (`JoinTripScreen`) : qui m'invite et où, mon e-mail (`SignIn`, sur la même page), « C'est
   vous ? » (mon prénom déjà choisi s'il est dans la liste, sinon RIEN de coché), et c'est fait.
-  Un lien coupé par une messagerie se DIT tout de suite (« Ce lien est incomplet »), avant de demander un e-mail pour rien : `noteBrokenInvite`
-  le retient en mémoire le temps de la première ouverture (`rememberInvite.ts`).
+  Un lien coupé par une messagerie, dans son code ou dans sa clé (`isCutInvite`), se DIT tout de suite (« Ce lien est incomplet »), avant de demander
+  un e-mail pour rien : `isBrokenInvite`, puis `/join?broken=1` (`joinHref`) ; `noteBrokenInvite` le retient en mémoire le temps de la première
+  ouverture (`rememberInvite.ts`). Même coupée, la clé quitte l'adresse. Un lien sans aucune fin reste bon : un voyage d'avant, en clair.
 - **« Vous connaissez cette personne ? »** (`ArrivalsCard`) : « Oui » / « Non ». « Non » : qui a créé le voyage la retire ici même
   (`removeMember`) ; les autres lisent à qui le dire.
 - **Fichiers en ligne** : chemin `^(media|thumbnails|tickets|chat|postcards|montages)/nom` seulement
@@ -105,7 +110,11 @@ paths:
   Code d'ouverture du SITE : `services/webLock.ts` + `WebLockGate` (dans un `Modal`, au-dessus des feuilles), réglé par `WebLockSetting`.
 
 - **Position cachée** des photos et vidéos : effacée avant tout envoi (`src/domain/hiddenLocation.ts`, appelée par
-  `outgoingCopyOf`, seul passage des fichiers vers le serveur). L'original du téléphone n'est pas touché.
+  `outgoingCopyOf`, seul passage des fichiers vers le serveur). L'original du téléphone n'est pas touché. Sur le site, une photo est redessinée
+  dès l'ajout (appareil et date disparaissent aussi) ; un billet en image part tel quel, sans sa position, pour que son code-barres reste lisible.
+- **Contenu piégé** : tout ce qui arrive (ligne, contenu déchiffré, valise) et dépasse `MOST_LEVELS` niveaux d'imbrication (`src/domain/depth.ts`)
+  est ignoré AVANT d'être parcouru : quelques milliers de tableaux l'un dans l'autre bloquaient l'app de tout le gang à chaque ouverture. Une nouvelle
+  lecture de JSON venu d'ailleurs passe par `tooDeep` ; un parcours récursif a une limite.
 
 - **Nouvelle clé au départ de quelqu'un** (`src/domain/keyBoxes.ts`, `services/sync/tripKeys.ts`) : seul le créateur la
   change. ÉCRIRE avec `vault.tripKey` (la dernière), LIRE avec `vault.readingKeys` (toutes). On ne change jamais la clé
@@ -137,7 +146,9 @@ paths:
   du compte, les clés des voyages, « Mes papiers », le code d'ouverture, un fichier. Le code de secours y est, chiffré avec le reste ; à l'arrivée il va dans
   `pendingRecoveryCode` (essayé une fois), jamais dans `recoveryCode`. Ce qui revient est relu ligne par ligne (`readLuggage`), comme une ligne du serveur. Le code de la
   valise passe par un cookie d'un jour (`leaveForIcon` : l'iPhone recopie les cookies en posant l'icône), le seul du site : inutile sans le texte copié, effacé dès la reprise ;
-  s'il n'arrive pas, on le tape. Ne rien y mettre d'autre : un cookie part aussi vers l'hébergeur du site.
+  s'il n'arrive pas, on le tape. Ne rien y mettre d'autre : un cookie part aussi vers l'hébergeur du site. Avec un code d'ouverture sur Safari, le code de
+  la valise n'y va pas : il se tape. Une valise est une VIEILLE copie : elle n'apporte rien à un voyage déjà en ligne ici (`withoutTrips`), sinon elle en
+  retirait les amis arrivés depuis ; l'écran dit lesquels n'ont pas changé.
 - **Voyage fermé** : le code de secours OU le lien d'invitation du gang le rouvre (`RecoveryRow`, `RecoverySheet` ; le lien porte la clé, prouvé par `sealedSync.test.ts`).
   Il n'existe pas d'accord donné depuis un autre appareil : ne pas le promettre.
 - **Photos et billets partagés DEPUIS LE SITE** (30 décembre 2026 : notre conseil, appliqué sans réponse du propriétaire, modifiable).
