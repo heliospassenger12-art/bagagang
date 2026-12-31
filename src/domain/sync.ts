@@ -189,7 +189,7 @@ const LOCAL_ONLY_FIELDS: Partial<Record<TableName, readonly string[]>> = {
   // `Trip.oneWay` s'écrit dans `end_date` (`OPEN_END`).
   trips: ['memberIds', 'oneWay'],
   // Ce que chacun dit d'une étape : chez lui, dans sa carte scellée (`stepMarks.ts`).
-  planEvents: ['voices', 'authored'],
+  planEvents: ['voices', 'authored', 'heardAt'],
 };
 
 /** Colonnes numériques que la base peut renvoyer en texte (grands entiers, décimaux). */

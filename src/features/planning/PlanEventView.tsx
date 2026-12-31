@@ -10,6 +10,7 @@ import { readExcursion } from '@/domain/excursion';
 import { sourceOfEvent } from '@/domain/myTransports';
 import { canManage, GROUP } from '@/domain/permissions';
 import { reminderFireDate } from '@/domain/reminders';
+import { canAnswer } from '@/domain/stepVoices';
 import { attendanceOf, hiddenAttendees, isAttending } from '@/domain/subgroups';
 import type { ISODateTime, PlanEvent, TimeZone } from '@/domain/types';
 import { AirportAccessCard } from '@/features/airport';
@@ -23,6 +24,7 @@ import { t, tn } from '@/i18n';
 import { NO_REMINDERS_HERE } from '@/services/calendar';
 import { haptics } from '@/services/haptics';
 import { deletePlanEvent, setPlanEventShare } from '@/services/planning';
+import { answerPlanEvent, carriesVoices } from '@/services/stepVoices';
 import { deleteTicket } from '@/services/tickets';
 import {
   Button,
@@ -34,6 +36,7 @@ import {
   InfoButton,
   Screen,
   ScreenHeader,
+  SegmentedControl,
   Text,
   useTheme,
   useToast,
@@ -49,6 +52,7 @@ import { ExcursionSummary } from './ExcursionSummary';
 import { goBackOr, planningPath } from './planDisplay';
 import { dayWithTime, isPastEvent, isTransport, reminderLine } from './planModel';
 import { StayDocuments } from './StayDocuments';
+import { StepTimeChange } from './StepTimeChange';
 import { joinNames, peopleNames, useSubgroups } from './subgroupDisplay';
 import { useEventTickets } from './useEventTickets';
 
@@ -89,6 +93,10 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
   const going = isAttending(event, me.id, trip, subgroups);
   // Personnes inscrites qui ne voient pas (plus) l'événement : seul l'auteur l'apprend.
   const hidden = mine ? hiddenAttendees(attendanceOf(event), event, trip, subgroups) : [];
+
+  const answer = (next: 'yes' | 'no') => {
+    answerPlanEvent(event.id, next === 'yes', me.id).catch((error: unknown) => toast.show(errorMessage(error), { tone: 'danger' }));
+  };
 
   /** Quand l'heure du lieu n'est pas celle du téléphone, on donne aussi l'équivalent « ici ». */
   const phoneHint = (iso: ISODateTime, tz: TimeZone): string | undefined =>
@@ -241,6 +249,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
           ) : null}
         </Card>
         )}
+        <StepTimeChange key={event.id} ctx={ctx} event={event} />
 
         {/* --- Logement : sa confirmation, ici même --------------------------- */}
         {stay && !homeStay ? <StayDocuments ctx={ctx} event={event} tickets={tickets} mine={mine} /> : null}
@@ -252,12 +261,25 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
             <Card elevated={false} padding="md">
               <View style={{ gap: spacing.sm }}>
                 <AttendeesLine event={event} trip={trip} subgroups={subgroups} usersById={usersById} meId={me.id} />
-                <View style={[styles.shareRow, { gap: spacing.xs }]}>
-                  <Icon name={going ? 'checkmark-circle' : 'remove-circle-outline'} size={18} tone={going ? 'success' : 'secondary'} />
-                  <Text variant="footnote" tone="secondary" testID={going ? 'plan-event-going' : 'plan-event-not-going'}>
-                    {going ? t('planning.attendees.youGo') : t('planning.attendees.youDontGo')}
-                  </Text>
-                </View>
+                {canAnswer(event, me.id, trip) && carriesVoices(tripId) ? (
+                  <SegmentedControl
+                    options={[
+                      { value: 'yes', label: t('planning.attendees.going') },
+                      { value: 'no', label: t('planning.attendees.notGoing') },
+                    ]}
+                    value={going ? 'yes' : 'no'}
+                    onChange={answer}
+                    accessibilityLabel={t('planning.attendees.section')}
+                    testID="plan-event-answer"
+                  />
+                ) : (
+                  <View style={[styles.shareRow, { gap: spacing.xs }]}>
+                    <Icon name={going ? 'checkmark-circle' : 'remove-circle-outline'} size={18} tone={going ? 'success' : 'secondary'} />
+                    <Text variant="footnote" tone="secondary" testID={going ? 'plan-event-going' : 'plan-event-not-going'}>
+                      {going ? t('planning.attendees.youGo') : t('planning.attendees.youDontGo')}
+                    </Text>
+                  </View>
+                )}
                 {hidden.length > 0 ? (
                   <Text variant="footnote" tone="warning" testID="plan-event-attendees-hidden">
                     {tn('planning.attendees.hiddenNote', hidden.length, { names: joinNames(peopleNames(hidden, usersById, me.id)) })}

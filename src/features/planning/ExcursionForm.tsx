@@ -19,6 +19,7 @@ import {
 import { meanwhile } from '@/domain/freeSlot';
 import { startPointOf, type GeoPoint } from '@/domain/itinerary';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
+import { withoutSameHours } from '@/domain/stepVoices';
 import { attendanceOf, namesOthers, newStepFor, type Attendance } from '@/domain/subgroups';
 import type { PlanEvent, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -87,6 +88,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
   const fromItinerary = origin === 'itinerary' && !editing;
   const mine = useMyTime(ctx);
   const together = useTogether(trip, me.id);
+  const [opened] = useState(event);
   const [stored] = useState(() => (event ? readExcursion(event) : null));
 
   const [kind, setKind] = useState<ExcursionKind>(stored?.kind ?? 'other');
@@ -201,7 +203,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
     };
     try {
       if (event) {
-        await updatePlanEvent(event.id, input, me.id);
+        await updatePlanEvent(event.id, withoutSameHours(input, opened ?? event), me.id);
         if (attendance && JSON.stringify(attendance) !== JSON.stringify(initialAttendance)) {
           await setPlanEventAttendance(event.id, attendance, me.id, { widenShare: true });
         }

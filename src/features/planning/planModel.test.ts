@@ -5,7 +5,9 @@ import {
   dateTimeWithZone,
   dayWithTime,
   eventTimeRange,
+  formerTime,
   isTransport,
+  moveLine,
   reminderLine,
   removeReminder,
   routeLabel,
@@ -97,6 +99,29 @@ describe('horaires avec fuseau', () => {
     expect(eventTimeRange(flat, PARIS, '2027-01-09')).toBe('Jusqu’au lun. 11 janv. · 11:00');
     expect(eventTimeRange(flat, PARIS, '2027-01-11')).toBe('Jusqu’à 11:00');
     expect(eventTimeRange({ ...flat, endsAt: '2027-01-10T23:00:00.000Z' }, PARIS, '2027-01-11')).toBe('Dernier jour');
+  });
+});
+
+describe('étape déplacée', () => {
+  // Samedi 9 janvier, 21 h à Paris.
+  const moved = event({ type: 'activity', startsAt: '2027-01-09T20:00:00.000Z' });
+
+  it('même jour : les deux heures ; un autre jour : les deux jours, et les heures si elles changent', () => {
+    expect(moveLine(moved, '2027-01-09T19:00:00.000Z')).toBe('sam. 9 janv., 20:00 → 21:00');
+    expect(moveLine(moved, '2027-01-08T20:00:00.000Z')).toBe('ven. 8 janv. → sam. 9 janv.');
+    expect(moveLine(moved, '2027-01-08T18:30:00.000Z')).toBe('ven. 8 janv., 19:30 → sam. 9 janv., 21:00');
+  });
+
+  it('une heure qu’on ne connaissait pas n’est jamais écrite « 00:00 »', () => {
+    const midnight = '2027-01-08T23:00:00.000Z';
+    expect(moveLine(moved, midnight)).toBe('sam. 9 janv., 21:00');
+    expect(moveLine(event({ startsAt: midnight }), '2027-01-09T19:00:00.000Z')).toBe('sam. 9 janv., heure à préciser');
+    expect(formerTime(moved, midnight)).toBe('heure à préciser');
+  });
+
+  it('sur la fiche, le jour d’avant n’est dit que s’il était un autre', () => {
+    expect(formerTime(moved, '2027-01-09T19:00:00.000Z')).toBe('20:00');
+    expect(formerTime(moved, '2027-01-08T19:00:00.000Z')).toBe('ven. 8 janv., 20:00');
   });
 });
 

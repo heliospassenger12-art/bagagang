@@ -169,6 +169,10 @@ it('Bruno décale le dîner : Chloé le voit même si le téléphone d’Alice d
   await on(phones.bruno, () => movePlanEvent(DINNER, at(21), BRUNO));
   await on(phones.chloe);
   expect(shown()).toMatchObject({ startsAt: at(21), endsAt: at(23), movedBy: BRUNO, movedFrom: at(20) });
+  // « Quoi de neuf » part du moment où CE téléphone l'apprend, pas de celui où Bruno l'a fait.
+  const heard = shown()?.heardAt;
+  expect(Date.parse(heard ?? '')).toBeGreaterThanOrEqual(Date.parse(shown()!.movedAt!));
+  const chloe = snapshot();
   expect(online()).toMatchObject({ starts_at: at(20) });
   await on(phones.alice);
   expect(shown()).toMatchObject({ startsAt: at(21), endsAt: at(23), movedBy: BRUNO, movedFrom: at(20) });
@@ -176,8 +180,8 @@ it('Bruno décale le dîner : Chloé le voit même si le téléphone d’Alice d
   expect(online()).toMatchObject({ starts_at: at(21), ends_at: at(23), moved_by: BRUNO });
   // Sous scellé seulement : ces colonnes n'existent pas dans la base.
   expect(Object.keys(server.tables.plan_events.get(DINNER)!)).not.toEqual(expect.arrayContaining(['moved_by']));
-  await on(phones.chloe);
-  expect(shown()).toMatchObject({ startsAt: at(21), movedBy: BRUNO, movedFrom: at(20) });
+  await on(chloe);
+  expect(shown()).toMatchObject({ startsAt: at(21), movedBy: BRUNO, movedFrom: at(20), heardAt: heard });
   expect(shown()?.authored).toBeUndefined();
 });
 

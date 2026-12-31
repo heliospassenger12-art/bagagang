@@ -1,5 +1,5 @@
-import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Linking, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { ALL_CATALOG_PLACES } from '@/data/catalog';
@@ -8,10 +8,10 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { session, useSession } from '@/data/session';
 import { addDays, deviceTimeZone, diffDays, formatRelativeDay, todayISO, zonedDayOf } from '@/domain/dates';
 import { eventDay, startTimeKnown } from '@/domain/eventTime';
-import { canManage, canView } from '@/domain/permissions';
-import { livesByItself } from '@/domain/ticketLinks';
+import { canView } from '@/domain/permissions';
 import { placeOfEvent } from '@/domain/eventPlace';
 import { draftDays } from '@/domain/programDraft';
+import { canReschedule } from '@/domain/stepVoices';
 import { filterProgram, PROGRAM_ALL, type ProgramFilter } from '@/domain/subgroups';
 import type { PlanEvent } from '@/domain/types';
 import { AgendaBoard, type AgendaEntry, type AgendaNote } from '@/features/common/AgendaBoard';
@@ -24,9 +24,9 @@ import { useForecast, WeatherPill } from '@/features/weather';
 import { haptics } from '@/services/haptics';
 import { orientation } from '@/services/orientation';
 import { useRides } from '@/services/rides';
-import { updatePlanEvent } from '@/services/planning';
 import { requestNotificationPermission } from '@/services/notifications';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
+import { carriesVoices, movePlanEvent } from '@/services/stepVoices';
 import { EmptyState, Fab, Icon, Screen, ScreenHeader, SegmentedControl, Text, useTheme, useToast } from '@/ui';
 
 import { AttendeesLine } from './AttendeesLine';
@@ -80,6 +80,18 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
   const over = !trip.oneWay && today > trip.endDate;
   const forecast = useForecast(trip, today);
   const rows = useMemo(() => timelineRows(timeline, pastOpen, during && !over && visible.length > 0), [timeline, pastOpen, during, over, visible.length]);
+
+  // Ouvert depuis « Quoi de neuf » (`?day=`) : la liste commence à ce jour-là, une seule fois.
+  const { day: askedDay } = useLocalSearchParams<{ day?: string }>();
+  const list = useRef<FlatList<TimelineRow>>(null);
+  const reached = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!askedDay || reached.current === askedDay) return;
+    const index = rows.findIndex((row) => row.kind === 'day' && row.day === askedDay);
+    if (index < 0) return;
+    reached.current = askedDay;
+    list.current?.scrollToIndex({ index, animated: false });
+  }, [askedDay, rows]);
 
   // Photo des lieux connus (visites) : le programme donne envie, sans rien demander de plus.
   const placeOf = useMemo(
@@ -223,7 +235,7 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
     );
   };
 
-  // --- Vue Agenda : les mêmes événements sur une grille, déplaçables par leur auteur ---------------------
+  // --- Vue Agenda : les mêmes événements sur une grille, déplaçables par tous ceux qui les voient ----------
   const view = useSession((state) => state.planningView ?? 'list');
   useFocusEffect(
     useCallback(() => {
@@ -248,8 +260,8 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
         .filter(startTimeKnown)
         .map((event): AgendaEntry => {
           const endsAt = event.endsAt ?? new Date(Date.parse(event.startsAt) + 3_600_000).toISOString();
-          // Se déplace : ce que j'ai créé, sauf ce qui vient d'un billet (son horaire est celui du billet). Une excursion a le sien.
-          const movable = canManage(event, me.id) && (!event.ticketId || livesByItself(event));
+          // Pas ce qui vient d'un billet : son horaire est celui du billet. Une excursion a le sien.
+          const movable = canReschedule(event, me.id, trip) && (event.ownerId === me.id || carriesVoices(tripId));
           return {
             key: event.id,
             startsAt: event.startsAt,
@@ -261,14 +273,14 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
             testID: `planning-agenda-event-${event.id}`,
             onMove: movable
               ? (span) => {
-                  updatePlanEvent(event.id, { startsAt: span.startsAt, endsAt: event.endsAt ? span.endsAt : null }, me.id)
+                  movePlanEvent(event.id, span.startsAt, me.id)
                     .then(() => toast.show(t('planning.list.moved'), { tone: 'success' }))
                     .catch((error: unknown) => toast.show(errorMessage(error), { tone: 'danger' }));
                 }
               : undefined,
           };
         }),
-    [onGrid, me.id, tripId, toast],
+    [onGrid, me.id, trip, tripId, toast],
   );
   const untimed = useMemo(
     () =>
@@ -342,10 +354,16 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
       {viewSwitch}
       {view === 'agenda' && visible.length > 0 ? (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: 96 }} testID="planning-agenda-scroll">
-          <AgendaBoard days={tripDays} today={today} timezone={trip.timezone} entries={entries} notes={untimed} initialDay={today} dayInfo={weatherOf} testID="planning-agenda" />
+          <AgendaBoard days={tripDays} today={today} timezone={trip.timezone} entries={entries} notes={untimed} key={askedDay} initialDay={askedDay ?? today} dayInfo={weatherOf} testID="planning-agenda" />
         </ScrollView>
       ) : (
       <FlatList
+        ref={list}
+        // Un jour lointain n'est pas encore dessiné : on s'en approche, puis on y va.
+        onScrollToIndexFailed={({ index, averageItemLength }) => {
+          list.current?.scrollToOffset({ offset: averageItemLength * index, animated: false });
+          setTimeout(() => list.current?.scrollToIndex({ index, animated: false }), 60);
+        }}
         data={rows}
         keyExtractor={(row) => row.key}
         renderItem={renderRow}

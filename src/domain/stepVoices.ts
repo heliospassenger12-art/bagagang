@@ -137,6 +137,14 @@ export function withMove(event: PlanEvent, userId: ID, startsAt: ISODateTime, no
   return { ...event.voices, [userId]: { ...event.voices?.[userId], move } };
 }
 
+/** Formulaire de l'auteur, ouvert avant que le gang ne change l'heure : s'il n'y a pas touché, il ne remet pas l'ancienne. */
+export function withoutSameHours<T extends Pick<StepTimes, 'startsAt' | 'endsAt'>>(input: T, opened: PlanEvent): T | Omit<T, 'startsAt' | 'endsAt'> {
+  const instant = (iso: ISODateTime | null) => (iso ? Date.parse(iso) : null);
+  if (instant(input.startsAt) !== instant(opened.startsAt) || instant(input.endsAt) !== instant(opened.endsAt)) return input;
+  const { startsAt: _startsAt, endsAt: _endsAt, ...rest } = input;
+  return rest;
+}
+
 /** Le dernier changement d'heure, quand il y a quelque chose à en dire : par quelqu'un d'autre que moi, et l'heure est bien une autre. */
 export function lastMove(event: PlanEvent, meId: ID): { by: ID; at: ISODateTime; from: ISODateTime } | null {
   const { movedBy, movedAt, movedFrom, startsAt } = event;

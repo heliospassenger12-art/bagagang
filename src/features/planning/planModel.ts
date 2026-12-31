@@ -61,6 +61,24 @@ export function dayWithTime(iso: ISODateTime, tz: TimeZone, deviceTz: TimeZone, 
   return known ? dateTimeWithZone(iso, tz, deviceTz) : formatDayShort(zonedDayOf(iso, tz));
 }
 
+/** Le début d'avant, à côté du nouveau : « 20:00 », ou « sam. 16 mai, 20:00 » s'il était un autre jour. */
+export function formerTime(event: PlanEvent, from: ISODateTime): string {
+  const tz = event.startTimezone;
+  const time = atMidnight(from, tz) ? t('planning.timeMissing').toLowerCase() : formatTime(from, tz);
+  const day = zonedDayOf(from, tz);
+  return day === eventDay(event) ? time : `${formatDayShort(day)}, ${time}`;
+}
+
+/** Ce qui a changé, en une ligne : « sam. 16 mai, 20:00 → 21:00 », « sam. 16 mai → dim. 17 mai ». */
+export function moveLine(event: PlanEvent, from: ISODateTime): string {
+  const tz = event.startTimezone;
+  const [before, after] = [from, event.startsAt].map((iso) => ({ day: formatDayShort(zonedDayOf(iso, tz)), time: atMidnight(iso, tz) ? '' : formatTime(iso, tz) }));
+  if (before.day === after.day) return `${after.day}, ${before.time && after.time ? `${before.time} → ${after.time}` : after.time || t('planning.timeMissing').toLowerCase()}`;
+  const sameTime = before.time === after.time;
+  const side = ({ day, time }: typeof before) => (sameTime || !time ? day : `${day}, ${time}`);
+  return `${side(before)} → ${side(after)}`;
+}
+
 /**
  * Horaires d'une carte du planning, toujours à l'heure du lieu :
  * « 07:10 », « 07:10 → 09:15 », « 15:00 → dim. 10 janv. · 11:00 » (fin un autre jour),

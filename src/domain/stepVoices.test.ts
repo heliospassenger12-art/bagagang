@@ -12,6 +12,7 @@ import {
   traceOf,
   withAnswer,
   withMove,
+  withoutSameHours,
   withVoices,
 } from './stepVoices';
 import { makeEvent, makeTrip } from './testing';
@@ -180,6 +181,13 @@ describe('ce qu’on en retient', () => {
     expect(traceOf(dinner(), 'lea', clock(1, 9, 5)).movedFrom).toBeNull();
     expect(traceOf(dinner(), 'lea', clock(10, 9))).toEqual({ movedBy: 'lea', movedAt: at(10, 9), movedFrom: at(15, 20) });
     expect(lastMove(dinner({ movedBy: 'lea', movedAt: at(10, 9), movedFrom: null }), 'bruno')).toBeNull();
+  });
+
+  it('un formulaire resté ouvert ne remet l’ancienne heure que si l’auteur y a touché', () => {
+    const [opened, input] = [dinner(), { title: 'Dîner au port', startsAt: at(15, 20), endsAt: at(15, 22) }];
+    expect(withoutSameHours(input, opened)).toEqual({ title: 'Dîner au port' });
+    expect(withoutSameHours({ ...input, endsAt: null }, opened)).toEqual({ ...input, endsAt: null });
+    expect(withoutSameHours({ ...input, startsAt: at(15, 19) }, opened)).toMatchObject({ startsAt: at(15, 19) });
   });
 
   it('pour chacun, le plus récent ; une vieille carte ne ramène pas en arrière', () => {

@@ -215,7 +215,7 @@ export async function updatePlanEvent(
     const mirror: Partial<Ticket> = {};
     // Le billet d'un autre voyageur pour le même train : il garde son nom et sa référence, et suit l'heure si c'était la même.
     if (main || ticket.startsAt === written.startsAt) {
-      if (patch.startsAt !== undefined) mirror.startsAt = updated.startsAt;
+      if (patch.startsAt !== undefined || event.authored) mirror.startsAt = updated.startsAt;
       if (patch.startTimezone !== undefined) mirror.timezone = updated.startTimezone;
     }
     if (main) {

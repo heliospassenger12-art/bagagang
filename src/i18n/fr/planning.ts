@@ -346,6 +346,18 @@ export const planning = {
     },
     youGo: 'Vous y allez',
     youDontGo: 'Vous n’y allez pas',
+    /** Chacun répond pour soi, d'un toucher. */
+    going: 'J’y vais',
+    notGoing: 'Je n’y vais pas',
+    nobody: 'Personne pour l’instant',
+  },
+  /** Le jour et l'heure d'une étape partagée : tout le gang peut les changer. */
+  moved: {
+    action: 'Changer l’heure',
+    field: 'Jour et heure',
+    help: 'Le gang verra la nouvelle heure.',
+    line: 'Décalé par {name} {when} (avant : {before})',
+    when: '{day} à {time}',
   },
   /** Sous-groupes d'un voyage. */
   subgroups: {

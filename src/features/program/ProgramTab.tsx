@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
 import ItineraryScreen from '@/features/itinerary/ItineraryScreen';
@@ -9,5 +10,12 @@ import PlanningScreen from '@/features/planning/PlanningScreen';
  */
 export default function ProgramTab() {
   const [view, setView] = useState<'days' | 'map'>('days');
+  // « Quoi de neuf » ouvre un jour précis (`?day=`) : c'est la liste qui le montre.
+  const { day } = useLocalSearchParams<{ day?: string }>();
+  const [asked, setAsked] = useState(day);
+  if (day !== asked) {
+    setAsked(day);
+    if (day) setView('days');
+  }
   return view === 'map' ? <ItineraryScreen onView={setView} /> : <PlanningScreen onView={setView} />;
 }

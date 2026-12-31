@@ -392,6 +392,11 @@ export interface PlanEvent extends BaseEntity, Shareable {
   voices?: Record<ID, StepVoice>;
   /** L'horaire écrit par l'auteur, quand celui qu'on montre vient d'un autre. Sur ce téléphone seulement. */
   authored?: StepTimes;
+  /**
+   * Quand ce téléphone a appris le dernier changement d'heure (fait sans réseau, il arrive parfois bien plus tard).
+   * `null` : l'étape est arrivée avec lui, personne ici ne l'avait vue à l'ancienne heure.
+   */
+  heardAt?: ISODateTime | null;
 }
 
 /** L'horaire d'une étape, et d'où il vient. */

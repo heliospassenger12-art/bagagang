@@ -4,25 +4,31 @@ import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { session } from '@/data/session';
-import type { NewsKind } from '@/domain/news';
+import type { NewsLine } from '@/domain/news';
+import { placePath } from '@/features/discover/discoverDisplay';
+import { planEventPath, planningPath, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
 import { t, tn } from '@/i18n';
 import { Avatar, Button, Card, Icon, PressableScale, Text, useTheme } from '@/ui';
 
 import { useTripNews } from './useTripNews';
 
-function newsHref(kind: NewsKind, tripId: string): string {
+/** La nouveauté elle-même quand il n'y en a qu'une ; sinon leur liste, au bon jour. */
+function newsHref({ kind, opens, day }: NewsLine, tripId: string): string {
   switch (kind) {
     case 'wish':
-      return `/trip/${tripId}/wishes`;
+      return opens ? placePath(tripId, opens) : `/trip/${tripId}/wishes`;
+    case 'move':
     case 'event':
-      return `/trip/${tripId}/planning`;
+      return opens ? planEventPath(tripId, opens) : `${planningPath(tripId)}${day ? `?day=${day}` : ''}`;
     case 'expense':
     case 'edit':
-      return `/trip/${tripId}/expenses`;
+      return opens ? `/trip/${tripId}/expense/${opens}` : `/trip/${tripId}/expenses`;
+    case 'repayment':
+      return `/trip/${tripId}/balances`;
     case 'photo':
-      return `/trip/${tripId}/albums`;
+      return opens ? `/trip/${tripId}/album/${opens}` : `/trip/${tripId}/albums`;
     case 'ticket':
-      return `/trip/${tripId}/tickets`;
+      return opens ? ticketPath(tripId, opens) : ticketsPath(tripId);
   }
 }
 
@@ -59,20 +65,27 @@ export function NewsCard({ ctx, fallback = null }: { ctx: TripContext; /** Affic
       {lines.map((line) => {
         const author = usersById.get(line.authorId);
         if (!author) return null;
-        const what = tn(`trip.news.${line.kind}`, line.count, { name: author.name });
-        const text = line.title ? `${what} : ${line.title}` : what;
+        const what = tn(`trip.news.${line.kind}`, line.count, { name: author.name, title: line.title ?? '' });
+        const text = line.title && line.kind !== 'move' ? `${what} : ${line.title}` : what;
         return (
           <PressableScale
             key={`${line.authorId}:${line.kind}`}
-            onPress={() => router.push(newsHref(line.kind, tripId))}
+            onPress={() => router.push(newsHref(line, tripId))}
             accessibilityRole="button"
-            accessibilityLabel={text}
+            accessibilityLabel={line.detail ? `${text} : ${line.detail}` : text}
             style={[styles.row, { gap: spacing.sm, paddingVertical: spacing.xs }]}
             testID={`trip-news-${line.kind}`}>
             <Avatar name={author.name} color={author.color} avatar={author.avatar} size={28} />
-            <Text variant="subhead" style={styles.flex} numberOfLines={2}>
-              {text}
-            </Text>
+            <View style={styles.flex}>
+              <Text variant="subhead" numberOfLines={2}>
+                {text}
+              </Text>
+              {line.detail ? (
+                <Text variant="subhead" weight="semibold">
+                  {line.detail}
+                </Text>
+              ) : null}
+            </View>
             <Icon name="chevron-forward" size={16} tone="tertiary" />
           </PressableScale>
         );

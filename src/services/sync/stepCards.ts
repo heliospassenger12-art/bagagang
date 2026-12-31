@@ -44,6 +44,13 @@ function readCard(card: RemoteRow, keys: { key: Uint8Array; steps: StepKeys }[],
   return null;
 }
 
+/** Date l'arrivée d'un changement d'heure sur ce téléphone, pour « Quoi de neuf » (`heardAt`). */
+function dated(next: PlanEvent, before: PlanEvent | undefined): PlanEvent {
+  if (!next.movedAt) return next;
+  if (!before) return { ...next, heardAt: null };
+  return { ...next, heardAt: before.movedAt === next.movedAt ? before.heardAt : new Date().toISOString() };
+}
+
 /** Range dans une étape ce qu'on vient d'apprendre. Vrai si l'étape montrée change. */
 function hear(event: PlanEvent, voices: Record<ID, StepVoice> | undefined): boolean {
   const trip = db.get('trips', event.tripId);
@@ -51,14 +58,15 @@ function hear(event: PlanEvent, voices: Record<ID, StepVoice> | undefined): bool
   const next = withVoices(event, mergeVoices(event.voices, voices), trip);
   const print = (row: PlanEvent) => JSON.stringify([row.startsAt, row.endsAt, row.movedBy ?? null, row.movedAt ?? null, row.voices ?? {}, row.authored ?? null]);
   if (print(next) === print(event)) return false;
-  db.applyRemote({ table: 'planEvents', op: 'upsert', id: event.id, row: next, at: event.updatedAt }, { serverWins: true });
+  db.applyRemote({ table: 'planEvents', op: 'upsert', id: event.id, row: dated(next, event), at: event.updatedAt }, { serverWins: true });
   return true;
 }
 
 /** Une étape vient d'être reçue : ce que chacun en avait dit reste. */
 export function keepVoices(event: PlanEvent): PlanEvent {
   const trip = db.get('trips', event.tripId);
-  return trip ? withVoices(event, db.get('planEvents', event.id)?.voices, trip) : event;
+  const before = db.get('planEvents', event.id);
+  return trip ? dated(withVoices(event, before?.voices, trip), before) : event;
 }
 
 /**

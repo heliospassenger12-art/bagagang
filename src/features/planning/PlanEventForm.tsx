@@ -18,6 +18,7 @@ import { meanwhile } from '@/domain/freeSlot';
 import { endPointOf, startPointOf, type GeoPoint } from '@/domain/itinerary';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import { defaultReminders } from '@/domain/reminders';
+import { withoutSameHours } from '@/domain/stepVoices';
 import { attendanceOf, namesOthers, newStepFor, type Attendance } from '@/domain/subgroups';
 import type { ISODate, PlanEvent, PlanEventType, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -100,6 +101,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   const phoneTz = useMemo(() => deviceTimeZone(), []);
   const initialType: PlanEventType = event?.type ?? preset?.type ?? 'flight';
 
+  const [opened] = useState(event);
   const [type, setType] = useState<PlanEventType>(initialType);
   const [title, setTitle] = useState(event?.title ?? preset?.title ?? '');
   const [titleError, setTitleError] = useState<string | undefined>(undefined);
@@ -267,7 +269,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
     };
     try {
       if (event) {
-        await updatePlanEvent(event.id, input, me.id);
+        await updatePlanEvent(event.id, withoutSameHours(input, opened ?? event), me.id);
         if (attendance && JSON.stringify(attendance) !== JSON.stringify(initialAttendance)) {
           // Le formulaire a prévenu si le partage devait être élargi pour les personnes choisies.
           await setPlanEventAttendance(event.id, attendance, me.id, { widenShare: true });

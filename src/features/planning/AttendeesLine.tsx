@@ -26,7 +26,7 @@ export interface AttendeesLineProps {
 export function AttendeesLine({ event, trip, subgroups, usersById, meId, hideWhenEveryone = false, testID }: AttendeesLineProps) {
   const { spacing } = useTheme();
   const goers = attendeesOf(event, trip, subgroups);
-  const names = joinNames(peopleNames(goers, usersById, meId));
+  const names = joinNames(peopleNames(goers, usersById, meId)) || t('planning.attendees.nobody');
   const label = t('planning.attendees.goersLabel', { names });
   const group = matchingSubgroup(event, trip, subgroups);
   if (group) {
@@ -36,7 +36,7 @@ export function AttendeesLine({ event, trip, subgroups, usersById, meId, hideWhe
   if (everyone && hideWhenEveryone) return null;
   return (
     <View style={[styles.row, { gap: spacing.xs + 2 }]} accessible accessibilityRole="text" accessibilityLabel={label} testID={testID}>
-      {everyone ? (
+      {everyone || goers.length === 0 ? (
         <Icon name="people-outline" size={16} tone="secondary" />
       ) : (
         <AvatarStack users={goers.map((id) => usersById[id]).filter((user): user is User => !!user)} size={20} max={3} />
