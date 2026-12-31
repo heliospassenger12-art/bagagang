@@ -1235,6 +1235,8 @@ export function safeWebsite(value: unknown): string | null {
     return null;
   }
   if (url.protocol !== 'https:' || url.username || url.password || !url.hostname.includes('.')) return null;
+  // « prenomhotmail.com » : la même adresse e-mail, écrite sans son arobase.
+  if (/[a-z0-9](g|hot)mail\.[a-z]{2,3}$/i.test(url.hostname)) return null;
   return url.toString();
 }
 

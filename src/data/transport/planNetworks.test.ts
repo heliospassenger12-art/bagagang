@@ -11,6 +11,9 @@ import { cityNetworkAt, cityNetworkById, cityNetworkOf, isLive, PLAN_NETWORKS, p
 const folder = join(__dirname, '../../../public/transit');
 const fileOf = (id: string) => join(folder, `${id}.json`);
 
+/** « Valence » écrit seul, c'est la Drôme. */
+const written = (city: string) => (city === 'Valence' ? 'Valence, Espagne' : city);
+
 describe('plans des lignes', () => {
   it('l’index et les fichiers disent la même chose', () => {
     const listed = [...LINE_PLANS.map(({ id }) => id), ...LIVE_NETWORKS.map(({ id }) => id)];
@@ -44,7 +47,7 @@ describe('plans des lignes', () => {
         if (way.stops.length > 1) expect(trackOf(way).along.at(-1)).toBeGreaterThan(50);
       }
     }
-    if (cityKey) expect(knownDestination(city)?.key).toBe(cityKey);
+    if (cityKey) expect(knownDestination(written(city))?.key).toBe(cityKey);
   });
 
   it('une ville que l’on voit en direct n’a pas aussi un simple plan', () => {
@@ -54,7 +57,6 @@ describe('plans des lignes', () => {
 
 describe('la ville d’un voyage', () => {
   it('trouve chaque plan par son nom, avec ou sans pays', () => {
-    const written = (city: string) => (city === 'Valence' ? 'Valence, Espagne' : city);
     for (const network of PLAN_NETWORKS) expect([network.id, cityNetworkOf(written(network.city))?.id]).toEqual([network.id, network.id]);
     expect(planNetworkOfCity('Lyon, France')?.id).toBe('lyon');
     expect(planNetworkOfCity('grenoble')?.id).toBe('grenoble');
