@@ -2,6 +2,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { saysClosed } from '@/domain/closedPlaces';
+import type { PlaceKind } from '@/domain/places';
 import { inSiteCatalog, readSiteIndex, siteTiles } from '@/domain/siteCatalog';
 import { readStayPack } from '@/domain/stayPack';
 import { catalogKey, catalogPoint } from '@/domain/tripCatalog';
@@ -12,7 +14,7 @@ import { STAY_PACKS } from './stayPacks';
 import { TRANSIT_PACKS } from './transitPacks';
 
 const DIR = join(__dirname, '..', '..', 'public', 'stay');
-const json = (path: string) => JSON.parse(readFileSync(join(DIR, path), 'utf8')) as { lines?: unknown[]; daily?: unknown[] };
+const json = (path: string) => JSON.parse(readFileSync(join(DIR, path), 'utf8')) as { lines?: unknown[]; daily?: [id: string, name: string, kind: PlaceKind, latitude: number, longitude: number, themes?: string, hours?: string][] };
 const files = (path: string) => (existsSync(join(DIR, path)) ? readdirSync(join(DIR, path)).filter((name) => name.endsWith('.json')).map((name) => name.slice(0, -5)).sort() : []);
 
 it('chaque destination préparée a son fichier, lisible sans rien perdre', () => {
@@ -20,7 +22,8 @@ it('chaque destination préparée a son fichier, lisible sans rien perdre', () =
   for (const key of STAY_PACKS) {
     const raw = json(`${key}.json`);
     const pack = readStayPack(key, raw);
-    expect([key, pack?.daily.length]).toEqual([key, raw.daily?.length]);
+    // Une supérette « closed » dans sa propre fiche n'est pas montrée : c'est la seule chose que l'on saute.
+    expect([key, pack?.daily.length]).toEqual([key, raw.daily?.filter(([, name, kind, , , , hours]) => !saysClosed(name, hours ?? '', kind)).length]);
   }
 });
 

@@ -13,7 +13,7 @@ import { Buffer } from 'node:buffer';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { loadApp, ROOT } from './commun.mjs';
+import { isClosed, loadApp, ROOT } from './commun.mjs';
 import { relevees } from './france-cases.mjs';
 import { cut, readers } from './france-ranger.mjs';
 
@@ -119,6 +119,7 @@ async function work() {
         seen[job] = (seen[job] ?? 0) + found.length;
         for (const place of thin(found)) {
           const row = app.encodeCatalogPlace(light(place, job));
+          if (isClosed(row)) continue;
           const text = JSON.stringify(row);
           // Une adresse e-mail écrite par erreur dans une autre case de la fiche n'a rien à faire ici.
           if (/@|%40|(?:g|hot)mail/i.test(text)) continue;

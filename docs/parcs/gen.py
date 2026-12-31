@@ -25,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'destinations'))
 # Mêmes pauses, même cache (DEST_CACHE), même reprise sur 429, même nom d'outil générique que les autres relevés.
-from gen import THEMES, first_sentences, get, norm, stars_of, ts_string, wikidata  # noqa: E402
+from gen import FERMES, THEMES, first_sentences, get, norm, stars_of, ts_string, wikidata  # noqa: E402
 
 # Les deux autres programmes s'appellent gen.py : celui du ski est chargé sous un autre nom (il réutilise le premier).
 import importlib.util  # noqa: E402
@@ -81,6 +81,7 @@ TYPE_SKIP = ('chaîne', 'chain', 'franchise', 'série', 'series', 'jeu vidéo', 
 NOT_CLOSED = re.compile(r"plus anciens?|plus anciennes?|oldest|formerly|anciennement", re.IGNORECASE)
 # Écartés à la relecture de la liste finale (fiche Wikidata → raison) : jamais corrigé dans le fichier généré.
 REJECTED = {
+    **FERMES,
     'Q126877': "jardin public d'une ville plutôt que parc de loisirs (Parc Gorki)",
     'Q181016': "nom et état incertains (fiche « Mystery Park », article « Jungfrau Park »)",
     # Relecture de la liste du 23/12/2026 : ce que l'article Wikipédia fr dit lui-même.

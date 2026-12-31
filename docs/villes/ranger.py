@@ -59,7 +59,7 @@ def choose():
             continue
         cells = defaultdict(list)
         for q, p in json.loads(path.read_text(encoding='utf-8')).items():
-            if q not in chosen and p['n'] >= least:
+            if q not in chosen and q not in lieux.FERMES and p['n'] >= least:
                 cells[(int(p['lat'] * 4 // 1), int(p['lon'] * 4 // 1))].append((q, p))
         busy = {(int(p['lat'] * 4 // 1), int(p['lon'] * 4 // 1)) for p in chosen.values()}
         for cell, places in cells.items():
@@ -76,7 +76,8 @@ def choose():
     # Les lieux insolites entrent tous : ils ont leur rayon.
     odd = json.loads((CACHE / 'insolites.json').read_text(encoding='utf-8'))
     for q, p in odd.items():
-        chosen[q] = {**chosen.get(q, p), 'odd': p.get('d', '')}
+        if q not in lieux.FERMES:
+            chosen[q] = {**chosen.get(q, p), 'odd': p.get('d', '')}
     print(len(chosen), 'avec les insolites', flush=True)
     return chosen
 

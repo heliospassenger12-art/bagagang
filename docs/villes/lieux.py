@@ -33,6 +33,8 @@ DEHORS = 'Q39614 Q575759 Q486972 Q34442 Q5503 Q41176x Q3947'.replace('Q41176x ',
 BOITES = {'france': [(-6, 41, 10, 52)], 'europe': [(-25, 27, 45, 72)]}
 OUTRE_MER = [(-62, 14, -60, 17), (-64, 17, -62, 19), (-55, 2, -51, 6), (55, -22, 56, -20), (45, -14, 46, -12), (-57, 46, -56, 48), (-153, -19, -148, -15), (163, -23, 169, -20)]
 short = lambda u: u.rsplit('/', 1)[-1]
+# Fermés pour de bon ou pour longtemps, tenus à la main (docs/fermes/) : ranger.py, insolites.py et pays.py ne les montrent pas.
+FERMES = set(json.loads((Path(__file__).resolve().parent.parent / 'fermes' / 'fermes.json').read_text(encoding='utf-8'))['fermes'])
 
 
 def ask(query, tries=4, timeout=75):

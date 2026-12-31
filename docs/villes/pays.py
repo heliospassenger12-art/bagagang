@@ -137,13 +137,13 @@ def main(only_choose):
     all_places = {}
     for zone in ('france', 'europe', 'monde'):
         for q, p in json.loads((CACHE / f'lieux-{zone}.json').read_text(encoding='utf-8')).items():
-            if p['n'] >= 2 and q not in known:
+            if p['n'] >= 2 and q not in known and q not in lieux.FERMES:
                 all_places.setdefault(q, p)
     near = nearest(all_places)
     by = defaultdict(list)
     for q, p in all_places.items():
         by[near[q]].append(q)
-    odd = json.loads((CACHE / 'insolites.json').read_text(encoding='utf-8'))
+    odd = {q: p for q, p in json.loads((CACHE / 'insolites.json').read_text(encoding='utf-8')).items() if q not in lieux.FERMES}
     candidates = {q for ids in by.values() for q in sorted(ids, key=lambda q: (-all_places[q]['n'], q))[:110]}
     candidates |= {q for q in all_places if near[q] in TERRITORIES}
     lands = official(candidates)

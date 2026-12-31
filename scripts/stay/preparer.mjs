@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { ask, FRESH_MS, loadApp, ROOT } from './commun.mjs';
+import { ask, FRESH_MS, isClosed, loadApp, ROOT } from './commun.mjs';
 import { communes } from './france-cases.mjs';
 
 const OUT = path.join(ROOT, 'public', 'stay');
@@ -32,7 +32,7 @@ async function part(app, job, point, found = [], from = 0) {
 }
 
 async function pack(app, point) {
-  const rows = (places) => places.map(app.encodeCatalogPlace);
+  const rows = (places) => places.map(app.encodeCatalogPlace).filter((row) => !isClosed(row));
   const parts = {};
   for (const job of app.CATALOG_PARTS) parts[job] = rows(await part(app, job, point));
   // Commerces utiles : TOUS ceux du cercle, pour servir aussi un logement un peu plus loin sans redemander.

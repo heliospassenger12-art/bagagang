@@ -42,6 +42,8 @@ ECARTES = {
     'Q33329935': 'nom mal écrit sur la fiche',
     'Q318446': "atoll d'essais nucléaires, interdit (Moruroa)", 'Q506815': "atoll d'essais nucléaires, interdit (Fangataufa)",
     'Q1324444': 'en Algérie, noté en France (Thagaste)', 'Q3006369': 'Terres australes', 'Q4099144': 'volcan sous-marin',
+    # Fermés pour de bon ou pour longtemps, tenus à la main (docs/fermes/).
+    **{q: f'fermé : {entry[1]}' for q, entry in json.loads((DOCS / 'fermes' / 'fermes.json').read_text(encoding='utf-8'))['fermes'].items()},
 }
 # Mots qui ne distinguent pas une plage d'une autre.
 COMMON = {'plage', 'plages', 'de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'a', 'et', 'beach', 'anse', 'the', 'at', 'on', 'of'}

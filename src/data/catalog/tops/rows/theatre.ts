@@ -363,7 +363,6 @@ export const ROWS: readonly TopRow[] = [
   ["Q510498","Arènes de Palma de Majorque","Palma","ES:Îles Baléares",39.5836,2.6583,4,["Plaça de toros oder auch Colisseu Balear (Stierkampfarena von Palma) - panoramio.jpg","4f","Martin Furtschegger","CC BY 3.0",960,540],"fr:Arènes de Palma de Majorque",0],
   ["Q6743317","Teatre Principal de Maó","Maó","ES:Îles Baléares",39.8881,4.2633,3,["A night at the Opera IV.jpg","ab","Teatremao","CC BY-SA 4.0",960,633],"en:Teatre Principal de Maó",0],
   ["Q28964","Auditorium de Ténérife","Santa Cruz de Ténérife","ES:Îles Canaries",28.4561,-16.2513,49,["Auditorio de Tenerife 2015 (50MP).jpg","a2","Thomas Wolf , www.foto-tw.de","CC BY-SA 3.0 de",960,663],"fr:Auditorium de Tenerife",0],
-  ["Q6080352","Arènes de Santa Cruz de Tenerife","Santa Cruz de Ténérife","ES:Îles Canaries",28.47,-16.26,4,["Plaza de Toros 01.jpg","b5","Koppchen","CC BY 3.0",960,630],"fr:Arènes de Santa Cruz de Tenerife",0],
   ["Q4891034","Théâtre Guimerá","Santa Cruz de Ténérife","ES:Îles Canaries",28.4659,-16.2505,4,["Teatro Guimera.jpg","94","kallerna","Public domain",960,720],"fr:Théâtre Guimerá",0],
   ["Q206404","Théâtre Pérez Galdós","Las Palmas de Grande Canarie","ES:Îles Canaries",28.1036,-15.4141,4,["Teatro Pérez Galdós 2014.jpg","9e","Koppchen","CC BY 3.0",960,823],"fr:Théâtre Pérez Galdós",0],
   ["Q582193","Hager Fikir Theatre","","ET:Addis-Abeba",9.0377,38.7545,6,["HagerFikirTheatre.jpg","21","Steffen Wurzel","CC BY-SA 3.0",960,720],"en:Hager Fikir Theatre",0],

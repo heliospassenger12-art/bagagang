@@ -1,4 +1,4 @@
-import { closedOn, closedWeekdays, openingOn, readableOsmHours, type HoursWords } from './osmHours';
+import { closedByDate, closedOn, closedWeekdays, datedClosures, openingOn, readableOsmHours, type HoursWords } from './osmHours';
 
 const WORDS: HoursWords = {
   days: { Mo: 'lun', Tu: 'mar', We: 'mer', Th: 'jeu', Fr: 'ven', Sa: 'sam', Su: 'dim' },
@@ -82,6 +82,44 @@ describe('fermé toute la journée, chaque semaine : seulement si c’est écrit
   it('des heures seules valent pour tous les jours, un jour « off » ensuite l’emporte', () => {
     expect(closedWeekdays('10:00-18:00; Tu off')).toEqual(['Tu']);
     expect(closedWeekdays('Tu off; 10:00-18:00')).toEqual([]);
+  });
+});
+
+describe('fermé à une date', () => {
+  it('congés, travaux et jours de fête, sans perdre les jours de la semaine', () => {
+    const hours = 'Tu-Su 10:00-18:00; Jan 01,May 01,Dec 25 off';
+    expect(closedWeekdays(hours)).toEqual(['Mo']);
+    expect(['2026-12-25', '2027-01-01', '2027-05-01'].map((day) => closedByDate(hours, day))).toEqual([true, true, true]);
+    expect(closedByDate(hours, '2027-01-02')).toBe(false);
+    expect(openingOn(hours, '2027-01-01')).toEqual([]);
+    expect(openingOn(hours, '2027-01-02')).toEqual([{ start: 600, end: 1080 }]);
+    expect(closedOn('We-Su 12:00-20:00; 2026 Dec 27-2027 Jan 20 off', '2027-01-08')).toBe(true);
+    expect(closedOn('We-Su 12:00-20:00; 2026 Dec 27-2027 Jan 20 off', '2027-01-22')).toBe(false);
+  });
+
+  it('un hiver qui passe d’une année à l’autre, un seul mois, deux jours', () => {
+    expect(['2026-10-31', '2026-11-01', '2027-02-15', '2027-03-31', '2027-04-01'].map((day) => closedByDate('Apr-Oct: Mo-Su 09:00-18:00; Nov-Mar: closed', day))).toEqual([false, true, true, true, false]);
+    expect(['2027-07-31', '2027-08-01', '2027-08-31', '2027-09-01'].map((day) => closedByDate('Mo-Su 09:00-18:00; Aug off', day))).toEqual([false, true, true, false]);
+    expect(['2026-12-23', '2026-12-24', '2026-12-26', '2026-12-27'].map((day) => closedByDate('Mo-Su 09:00-18:00; Dec 24-26 off', day))).toEqual([false, true, true, false]);
+    // Les jours fériés de la même liste ne sont pas devinés, les dates oui.
+    expect(closedByDate('Tu-Su 10:00-18:00; PH,Dec 25 off', '2026-12-25')).toBe(true);
+  });
+
+  it('les fermetures écrites avec leur année', () => {
+    expect(datedClosures('Mo-Su 09:00-17:00,09:00-19:00; 2025 Sep 01-2027 Oct 01 off')).toEqual([{ from: '2025-09-01', to: '2027-10-01' }]);
+    expect(datedClosures('2026 Feb 09 - 2028 Dec 02 off "travaux"')).toEqual([{ from: '2026-02-09', to: '2028-12-02' }]);
+    expect(datedClosures('2025 Jan-Sep off')).toEqual([{ from: '2025-01-01', to: '2025-09-30' }]);
+    expect(datedClosures('2026 off')).toEqual([{ from: '2026-01-01', to: '2026-12-31' }]);
+    expect(datedClosures('Mo-Fr 09:00-18:00; 2026 Dec 24-Jan 02 off; Dec 25 off')).toEqual([{ from: '2026-12-24', to: '2027-01-02' }]);
+    // Coupé en route après une fermeture entière : elle reste lue.
+    expect(datedClosures('Mo-Su 07:00-19:00; 2027 Mar 07-14 off; 2027 Jun 20-2027 Jun 22 off; 2027 Oct 01-2027 Oct 10 off; 2027 Dec 24-2027 Dec 28 off'.slice(0, 120))).toHaveLength(3);
+  });
+
+  it('au moindre doute, rien', () => {
+    // Une règle qui ouvre ensuite l'emporte peut-être.
+    for (const hours of ['Dec 24-Jan 05 off; Dec 28 10:00-12:00', 'Jul 14 off; Tu-Su 09:00-18:00', 'week 1-10 off', 'easter off', 'Mo off', 'PH off', '25 off', '', null, undefined])
+      expect([hours, closedByDate(hours, '2026-12-28')]).toEqual([hours, false]);
+    expect(closedByDate('Dec 25 off', '')).toBe(false);
   });
 });
 

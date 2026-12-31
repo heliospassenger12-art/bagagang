@@ -12,6 +12,7 @@
  * goûts du groupe (`rankPlaces`), équilibrer les envies de chacun (`balancedPicks`), proposer où manger
  * après une activité (`mealSuggestions`) et lire une réponse d'OpenStreetMap (`placesFromOverpass`).
  */
+import { saysClosed } from './closedPlaces';
 import { foodOf, type Cuisine, type Diet } from './foodTags';
 import type { OddKind, TopKind } from './tops';
 import { commonsFileOf, wikidataIdOf } from './placePhotos';
@@ -1226,7 +1227,7 @@ export function placesFromOverpass(json: unknown, mode: OsmMode = 'places'): Pla
     const longitude = raw?.lon ?? raw?.center?.lon;
     if ((!name && mode !== 'daily') || !isValidLatitude(latitude) || !isValidLongitude(longitude)) continue;
     const kind = kindFor(tags, mode);
-    if (!kind) continue;
+    if (!kind || saysClosed(name, tags.opening_hours ?? '', kind.kind)) continue;
     const id = `osm:${raw.type}/${raw.id}`;
     // Un même lieu nommé deux fois (nœud et bâtiment) : on garde le premier.
     if (!fresh({ id, name, kind: kind.kind, latitude, longitude })) continue;

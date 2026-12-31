@@ -134,7 +134,9 @@ for start in range(0, len(threads), 3):
     for one in threads[start:start + 3]:
         one.join()
 
-gone = {q for q, row in read('etats') if STANDING.search(row['stLabel'])} | {q for q, _ in read('evenements')} | {q for q, _ in read('dates')} | vanished()
+# Relus à la main (docs/fermes/) : « q123 » est la ligne d'un stade ajouté ici.
+shut = {f'Q{key[1:]}' for key in json.loads((OUT.parent.parent / 'fermes' / 'fermes.json').read_text(encoding='utf-8'))['fermes'] if key[0] in 'Qq'}
+gone = {q for q, row in read('etats') if STANDING.search(row['stLabel'])} | {q for q, _ in read('evenements')} | {q for q, _ in read('dates')} | vanished() | shut
 kinds, sports, seats = {}, {}, {}
 for q, row in read('genres'):
     kinds.setdefault(q, []).append(row['kLabel'])

@@ -34,7 +34,6 @@ export const ROWS: readonly AroundRow[] = [
   ["city","Q182640","Taëf","","SA:La Mecque",21.2667,40.4167,74,["الطائف من جبل الهدى1.jpg","3d","عباد ديرانية","CC BY-SA 3.0",960,406],"fr:Taëf",0],
   ["tower","Q189476","Abraj Al Bait Towers","La Mecque","SA:La Mecque",21.4189,39.8264,57,["Abraj-al-Bait-Towers.JPG","f4","King Eliot","CC BY-SA 3.0",960,1280],"fr:Abraj Al Bait Towers",0],
   ["mountain","Q216894","Mont Arafat","","SA:La Mecque",21.3548,39.9839,57,["Hajj 1965 09.jpg","f1","Unknown author Unknown author","Public domain",500,422],"fr:Mont Arafat",0],
-  ["tower","Q737945","Tour de Djeddah","Djeddah","SA:La Mecque",21.734,39.0828,52,["Jeddah Tower August 2019 S.Nitzold.jpg","65","S.Nitzold","CC BY-SA 4.0",960,1280],"fr:Tour de Djeddah",0],
   ["cave","Q850602","Grotte de Hira","La Mecque","SA:La Mecque",21.4576,39.8594,45,["Cave Hira.jpg","2b","User Nazli","Public domain",960,1102],"fr:Grotte de Hira",0],
   ["mountain","Q1033157","Djébel el-Nour","","SA:La Mecque",21.4581,39.8614,33,["Jabal Nur.JPG","95","Adiput ( talk )","Public domain",960,720],"fr:Djébel el-Nour",0],
   ["lighthouse","Q1151131","Phare de Djeddah","Djeddah","SA:La Mecque",21.4687,39.1497,18,["Jeddah Light cropped.jpg","b4","File:Jeddah Light.jpg : Vadym Gavrykov derivative work: Muh…","CC BY-SA 3.0",500,914],"fr:Phare de Djeddah",0],

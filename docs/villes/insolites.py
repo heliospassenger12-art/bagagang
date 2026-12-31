@@ -69,7 +69,7 @@ def main():
         if kinds:
             kept[q] = {**p, 'k': min(kinds, key=rank.get), 'cc': sorted(lands[q])}
     # Une œuvre rangée dans une collection se voit dans son musée, qui a sa propre fiche ; le géant de Cerne Abbas n'est pas pour tous les âges.
-    for q in [q for q in kept if q in COLLECTION or q == 'Q1055469']:
+    for q in [q for q in kept if q in COLLECTION or q in lieux.FERMES or q == 'Q1055469']:
         del kept[q]
     ids = sorted(kept)
     for start in range(0, len(ids), 400):

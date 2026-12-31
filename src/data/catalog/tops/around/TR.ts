@@ -107,7 +107,6 @@ export const ROWS: readonly AroundRow[] = [
   ["garden","Q5626511","Göksu Park","","TR:Ankara",39.9902,32.6482,4,["Ankara by night 2013.jpg","19","OscarKosy","CC BY-SA 3.0",960,625],"en:Göksu Park",0],
   ["theatre","Q1110361","Opera Stage","Ankara","TR:Ankara",39.9352,32.8535,4,["AnkaraStateOpera2.JPG","7f","Şevki Balmumcu as an exhibition house in 1933, Paul Bonatz…","CC BY-SA 3.0",960,466],"en:Ankara Opera House",0],
   ["park","Q20477030","Wonderland Eurasia","","TR:Ankara",39.9431,32.7836,3,0,"fr:Wonderland Eurasia",0],
-  ["park","Q19610585","Ankara Hayvanat Bahçesi","Ankara","TR:Ankara",39.9465,32.7918,1,0,"",0],
   ["park","Q20470439","Aqua Vega","Mamak","TR:Ankara",39.8883,32.9349,1,0,"",0],
   ["park","Q137767184","Sincan Zoo","Sincan","TR:Ankara",39.9741,32.5874,1,0,"",0],
   ["city","Q202188","Ardahan","","TR:Ardahan",41.1167,42.7,65,["Ardahan - panoramio - Gürsoy Tokgöz (1).jpg","a0","Gürsoy Tokgöz","CC BY 3.0",500,377],"fr:Ardahan",0],

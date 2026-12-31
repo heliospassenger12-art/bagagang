@@ -8,6 +8,7 @@ paths:
   - "docs/couvertures/**"
   - "docs/envies/**"
   - "docs/activites/**"
+  - "docs/fermes/**"
   - "scripts/stay/**"
   - "public/france/**"
   - "public/monde/**"
@@ -29,6 +30,8 @@ paths:
   - "src/domain/places.ts"
   - "src/domain/placePhotos.ts"
   - "src/domain/tripCatalog.ts"
+  - "src/domain/closedPlaces.ts"
+  - "src/domain/osmHours.ts"
   - "src/domain/stayPack.ts"
   - "src/domain/siteCatalog.ts"
   - "src/domain/towns.ts"
@@ -145,6 +148,15 @@ paths:
 - **Stades** (28/12, `docs/stades/`) : OpenStreetMap range souvent un vrai stade parmi les « centres sportifs ». Ceux de Wikidata d'au moins 1 000 places
   (ni démolis, ni en projet, ni corrida) sont AJOUTÉS à la partie « stades » de `public/france/`, `monde/` et `stay/` par `node scripts/stay/stades.mjs`,
   à relancer après toute réfection de ces dossiers. Identifiant `wikidata:Q…`. Une mise à jour des stades relit le site, jamais OpenStreetMap seul.
+- **Lieux fermés** (31/12, défaut 15 de l'essai : Marineland, La Sambuy, un téléphérique arrêté en 1969) : deux protections.
+  1. `docs/fermes/fermes.json`, tenu À LA MAIN : ce que l'on ne peut plus visiter (fermé pour de bon ou pour des années, détruit, pas encore construit),
+  avec sa raison, une date « à revoir » s'il doit rouvrir, et sa source ; `gardes` = relus et gardés. Tous les générateurs la lisent, et
+  `python3 -I docs/fermes/fermes.py` retire ces lieux des fichiers déjà fabriqués (`src/data/closedPlaces.test.ts` vérifie qu'aucun ne reste).
+  Au moindre doute on GARDE : une ruine, un château vide, une gare devenue musée se visitent. Une ligne d'OpenStreetMap se retire par SON
+  identifiant, jamais par sa fiche Wikidata (le nouveau musée porte parfois celle de l'ancien). À refaire de temps en temps : `fermes.py relever`.
+  2. `src/domain/closedPlaces.ts` (`saysClosed`) : un lieu dont le nom ou les horaires disent « fermé », « closed », « geschlossen »… dans sa fiche
+  OpenStreetMap n'est jamais montré, à la lecture de la carte comme des fichiers. Une phrase ne compte que si TOUS ses mots sont connus.
+  Horaires : `osmHours.ts` comprend aussi les dates (« Jan 01 off » → « Fermé le 1er janvier »), pas seulement les jours de la semaine.
 - **La vie d'une petite commune** (`EVERYDAY_THEMES`) : piscine, bibliothèque, centre culturel, centre équestre, domaine viticole, vente à la ferme ;
   un bassin privé n'est jamais proposé (`leisure=swimming_pool` seulement si la carte le dit ouvert à tous).
 

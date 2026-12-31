@@ -3970,7 +3970,6 @@ export const ROWS: readonly TopRow[] = [
   ["Q11940493","Patraeus","","RU:Région de Krasnodar",45.3149,36.8378,5,0,"en:Patraeus (city)",0],
   ["Q18399201","Yana","raïon d'Oust-Yansky","RU:République de Sakha",70.7236,135.4297,9,0,"fr:Yana (site préhistorique)",0],
   ["Q3273537","Tombes de Pazyryk","","RU:République de l'Altaï",49.579,88.153,15,["Pazyryk burial from Baga Turgen Gol site, Bayan-Ölgiy province, Western Mongolia.jpg","35","Mercedes González-Ruiz,Cristina Santos,Xavier Jordana,Marc…","CC BY-SA 4.0",960,874],"fr:Tombes de Pazyryk",0],
-  ["Q2584013","Saint Andrew's Cathedral","Kronstadt","RU:Saint-Pétersbourg",59.9954,29.7659,4,0,"en:Saint Andrew's Cathedral, Kronstadt",0],
   ["Q2486263","Gorodichtché de Bolgar","Bolğar","RU:Tatarstan",54.9774,49.0543,41,["Булгарское городище 9.JPG","a0","Indeikin","CC BY-SA 3.0",960,720],"fr:Gorodichtché de Bolgar",0],
   ["Q2603563","Bilär","Bilär","RU:Tatarstan",54.972,50.4035,23,["Bilyar gorodizshe - panorama.jpg","e1","Грызунов Андрей Евгеньевич","CC BY 3.0",960,214],"fr:Bilär",0],
   ["Q2464375","Suar","raïon de Spassky","RU:Tatarstan",54.7035,49.5691,15,0,"en:Suar, Volga Bulgaria",0],

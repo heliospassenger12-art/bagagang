@@ -83,6 +83,9 @@ SUBCAPS = {'stade': 1, 'cimetière': 1, 'phare': 2}
 STADIUM_MIN_LANGS = 40  # un stade n'est une visite que s'il est mondialement connu
 SUBS = {'stade': ['stade', 'stadium'], 'cimetière': ['cimetière', 'cemetery'], 'phare': ['phare', 'lighthouse']}
 
+# Fermés pour de bon ou pour longtemps, tenus à la main (docs/fermes/) ; docs/ski/gen.py et docs/parcs/gen.py lisent la même liste.
+FERMES = {q: f'fermé : {entry[1]}' for q, entry in json.loads((ROOT / 'docs' / 'fermes' / 'fermes.json').read_text(encoding='utf-8'))['fermes'].items()}
+
 # Relu à la main : trouvé par le programme, mais ce n'est pas un lieu que l'on visite (ou plus du tout un lieu).
 REJECTED_NAMES = {
     'Q115864966': 'détruit : jubé de la cathédrale (Strasbourg)',
@@ -228,7 +231,7 @@ REJECTED_NAMES = {
 
 def rejected_by_hand(row):
     """Raison du rejet à la main, par nom ou par fiche Wikidata (pour un nom que d'autres villes portent), sinon None."""
-    return REJECTED_NAMES.get(row['name']) or REJECTED_NAMES.get(row.get('qid') or '')
+    return REJECTED_NAMES.get(row['name']) or REJECTED_NAMES.get(row.get('qid') or '') or FERMES.get(row.get('qid') or '')
 
 THEMES = {
     'museum': ['museums', 'history'], 'church': ['monuments', 'history'], 'park': ['nature', 'family'],

@@ -176,7 +176,6 @@ export const ROWS: readonly AroundRow[] = [
   ["garden","Q10914190","Jardin botanique de Taipei","district de Zhongzheng","TW:Taipei",25.0323,121.51,7,["Taipei Botanical Garden Greenhouse.jpg","a7","Meiguoren","CC0",960,640],"fr:Jardin botanique de Taipei",0],
   ["tower","Q21449366","Cathay Landmark","Zone planifiée de Xinyi","TW:Taipei",25.0405,121.567,6,["Cathay Landmark 20230705.jpg","ad","Yu tptw","CC BY-SA 4.0",960,1172],"fr:Cathay Landmark",0],
   ["tower","Q47528623","Taipei Sky Tower","","TW:Taipei",25.0365,121.5661,5,["Walsin Lihwa Building and The Sky Taipei 20240113.jpg","80","Heeheemalu","CC BY-SA 4.0",960,1280],"fr:Taipei Sky Tower",0],
-  ["park","Q5100431","Chinese Culture and Movie Center","district de Shilin","TW:Taipei",25.097,121.5453,3,["Chinese Culture and Movie Center Taipei4.jpg","3a","Peter Bronski","Public domain",960,720],"en:Chinese Culture and Movie Center",0],
   ["hotspring","Q10928336","Beitou Hell Valley","district de Beitou","TW:Taipei",25.1379,121.5119,2,["Beitou Thermal Valley warning sign 20050814.jpg","95","Deadkid dk","CC BY-SA 3.0",960,720],"en:Thermal Valley",0],
   ["garden","Q11106375","Linsen Park","district de Zhongshan","TW:Taipei",25.0525,121.5261,2,["Lin Sen Park title.jpg","25","Solomon203","CC BY-SA 3.0",960,720],"",0],
   ["garden","Q18128503","Nanxing Park","","TW:Taipei",25.0541,121.607,2,["Nanxing Park Birdview 20110226.jpg","6f","玄史生","CC BY-SA 3.0",960,714],"en:Nanxing Park",0],

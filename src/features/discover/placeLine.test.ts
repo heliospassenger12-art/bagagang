@@ -48,6 +48,13 @@ it('« Fermé le lundi » : pour ce jour-là, et seulement d’après les horair
   expect(closedLabel(place({ id: 'rome-colosseum', hours: 'Tu-Su 12:00-14:00' }), '2027-01-04')).toBeNull();
 });
 
+it('« Fermé le 1er janvier » : une date écrite dans ses horaires', () => {
+  const hours = 'Tu-Su 10:00-18:00; Jan 01,May 01,Dec 25 off';
+  expect(closedLabel(place({ hours }), '2027-01-01')).toBe('Fermé le 1er janvier');
+  expect(closedLabel(place({ hours }), '2027-01-02')).toBeNull();
+  expect(closedLabel(place({ hours }), '2027-01-04')).toBe('Fermé le lundi');
+});
+
 describe('ce qui fait proposer un lieu', () => {
   const usersById = { camille: { name: 'Camille' }, ines: { name: 'Inès' }, moi: { name: 'Moi' } };
   const why = (found: Partial<Parameters<typeof reasonOf>[0]>, gangSize = 4) => reasonOf({ likedBy: [], wishedBy: [], mustBy: [], ...found }, { meId: 'moi', usersById, gangSize });

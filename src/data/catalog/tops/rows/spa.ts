@@ -33,7 +33,6 @@ export const ROWS: readonly TopRow[] = [
   ["Q384544","Carlsbad","","CZ:Karlovy Vary",50.2306,12.8725,78,["Karlovy Vary - 2021 2.jpg","9b","rboed*","CC BY 2.0",960,641],"fr:Karlovy Vary",0],
   ["Q523469","Marienbad","","CZ:Karlovy Vary",49.9647,12.7012,45,["Kolonáda M.Gorkého.JPG","bb","LenkaSvasek","CC BY-SA 4.0",960,640],"fr:Marienbad",0],
   ["Q756581","Františkovy Lázně","","CZ:Karlovy Vary",50.1205,12.3518,38,["Františkovy Lázně centrum 2.jpg","c8","VitVit","CC BY-SA 4.0",960,424],"fr:Franzensbad",0],
-  ["Q12027525","Jánské Koupele","Staré Těchanovice","CZ:Moravie-Silésie",49.8353,17.7053,2,["Pramen v Jánských.jpg","94","Jan Valach","CC BY-SA 3.0",960,640],"",0],
   ["Q3490322","Lázně Jeseník","Jeseník","CZ:Olomouc",50.24,17.1861,6,["Lázně Jeseník (Bad Gräfenberg) - Hotel Priessnitz.jpg","c3","Pudelek (Marcin Szala)","CC BY-SA 3.0",960,603],"en:Lázně Jeseník",0],
   ["Q2833","Fribourg-en-Brisgau","","DE:Bade-Wurtemberg",47.995,7.85,109,["Schlossbergblick Freiburg i. B. 14.jpg","b9","H.Helmlechner","CC BY-SA 4.0",960,540],"fr:Fribourg-en-Brisgau",0],
   ["Q4100","Baden-Baden","Karlsruhe","DE:Bade-Wurtemberg",48.7619,8.2408,91,["Baden-Baden 10-2015 img24 Stiftskirche.jpg","1c","A.Savin","CC BY-SA 3.0",960,720],"fr:Baden-Baden",0],

@@ -566,8 +566,8 @@ export const ROWS: readonly AroundRow[] = [
   ["garden","Q209626","Bois de Boulogne","16e arrondissement de Paris","FR:Île-de-France",48.8647,2.2508,47,["La Défense and Bois de Boulogne from the Eiffel Tower, 11 June 2017 001.jpg","56","Guilhem Vellut from Paris, France","CC BY 2.0",960,540],"fr:Bois de Boulogne",0],
   ["castle","Q329948","Palais-Royal","Palais-Royal","FR:Île-de-France",48.8633,2.3369,46,["Conseil d'Etat Paris WA.jpg","85","Marie-Lan Nguyen","Public domain",960,331],"fr:Palais-Royal",0],
   ["park","Q206521","Disneyland Paris","","FR:Île-de-France",48.8687,2.7818,45,["Disneyland Park 05, Paris 22 August 2013.jpg","f1","flightlog","CC BY 2.0",960,643],"fr:Disneyland Paris",0],
-  ["tower","Q323767","Tour Montparnasse","","FR:Île-de-France",48.8421,2.322,45,["Remote view of the Tour Montparnasse & Eiffel Tower in 2005.jpg","7a","User:Thbz","CC BY-SA 3.0",960,510],"fr:Tour Montparnasse",0],
   ["garden","Q818517","Jardin des Tuileries","1er arrondissement de Paris","FR:Île-de-France",48.8639,2.3261,44,["Grande Roue de Paris - Louvre et Jardins des Tuileries.jpg","fc","Tangopaso","Public domain",960,640],"fr:Jardin des Tuileries",0],
   ["garden","Q271639","Bois de Vincennes","12e arrondissement de Paris","FR:Île-de-France",48.8281,2.4331,43,["Bois de Vincennes 20060816 16.jpg","d2","Georges Seguin ( Okki )","CC BY-SA 3.0",960,640],"fr:Bois de Vincennes",0],
   ["theatre","Q810700","Bataclan","11e arrondissement de Paris","FR:Île-de-France",48.8631,2.3708,40,["Bataclan - Paris (3448973995).jpg","50","Céline Harrand from Dublin, Ireland","Public domain",960,638],"fr:Bataclan",0],
+  ["castle","Q936633","Palais Bourbon","7e arrondissement de Paris","FR:Île-de-France",48.8621,2.3187,40,["Façade Palais Bourbon 3.jpg","39","ZeusUpsistos","CC BY-SA 4.0",960,640],"fr:Palais Bourbon",0],
 ];

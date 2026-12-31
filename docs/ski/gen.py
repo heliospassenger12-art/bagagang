@@ -29,7 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'destinations'))
-from gen import get, norm, wikidata  # noqa: E402  (mêmes pauses, même cache, même nom d'outil générique)
+from gen import FERMES, get, norm, wikidata  # noqa: E402  (mêmes pauses, même cache, même nom d'outil générique)
 
 ROOT = HERE.parent.parent
 OUT = ROOT / 'src' / 'data' / 'ski' / 'resorts.ts'
@@ -100,6 +100,7 @@ CLOSED_WORDS = ('fermé', 'abandonn', 'désaffect', 'démoli', 'détruit', 'hors
 METRE = 'http://www.wikidata.org/entity/Q11573'
 # Écartés à la relecture (fiche Wikidata → raison) : jamais corrigé dans le fichier généré.
 REJECTED = {
+    **FERMES,
     # Lu dans le relevé du 22/12/2026 : pays « Espagne » pour un point GPS situé en Andorre. On n'affirme
     # pas un pays à la place de Wikidata : la fiche est écartée (la station revient par son article Wikipédia).
     'Q137039362': 'pays incohérent sur Wikidata (Pas de la Casa : écrit Espagne, point en Andorre)',

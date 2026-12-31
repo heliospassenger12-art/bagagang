@@ -443,7 +443,6 @@ export const ROWS: readonly TopRow[] = [
   ["Q3355386","Orcières Merlette 1850","Orcières","FR:Provence-Alpes-Côte d'Azur",44.6968,6.3219,5,["Orcières Merlette 1850 - 271213 - Guillaume La Sala (cropped).jpg","a2","Guillaume La Sala","CC BY-SA 4.0",960,639],"fr:Orcières Merlette 1850",0],
   ["Q3504072","Superdévoluy","Dévoluy","FR:Provence-Alpes-Côte d'Azur",44.6763,5.9272,3,["SuperDevoluy - Vue depuis le Pelourenq 2.jpg","5f","Gonioul","CC BY-SA 3.0",960,720],"fr:Superdévoluy",0],
   ["Q2507894","Valberg","","FR:Provence-Alpes-Côte d'Azur",44.0947,6.9306,3,["Valberg panorama.jpg","3b","Ameilland","CC BY-SA 3.0",960,303],"fr:Valberg",0],
-  ["Q16964615","Céüze 2000","","FR:Provence-Alpes-Côte d'Azur",44.5182,5.9367,2,["Le plateau bosselé de Ceüse (Hautes-Alpes, France) DSC01306.jpg","c8","Pline","CC BY-SA 4.0",960,640],"fr:Céüze 2000",0],
   ["Q137052884","Chaillol 1600","Saint-Michel-de-Chaillol","FR:Provence-Alpes-Côte d'Azur",44.6877,6.1668,1,["Chaillol 1600.jpg","a9","Rémih","CC BY-SA 4.0",960,720],"fr:Chaillol 1600",0],
   ["Q3118616","Gréolières 1400","Gréolières","FR:Provence-Alpes-Côte d'Azur",43.8333,6.9656,1,["Greolieres les Neiges.jpg","aa","Patrick Rouzet","CC BY-SA 3.0",960,720],"fr:Gréolières 1400",0],
   ["Q3209895","La Joue du Loup","Dévoluy","FR:Provence-Alpes-Côte d'Azur",44.6876,5.8922,1,["La Joue du Loup - Fontettes 3.jpg","15","Gonioul","CC BY-SA 3.0",960,1280],"fr:La Joue du Loup",0],

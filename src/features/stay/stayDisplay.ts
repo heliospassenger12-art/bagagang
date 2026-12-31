@@ -1,5 +1,5 @@
 import { formatDayLong, monthName } from '@/domain/dates';
-import { closedOn, readableOsmHours, type HoursWords } from '@/domain/osmHours';
+import { closedByDate, closedOn, readableOsmHours, type HoursWords } from '@/domain/osmHours';
 import type { Place } from '@/domain/places';
 import type { SpectatorSport } from '@/domain/sports';
 import type { ID, ISODate } from '@/domain/types';
@@ -49,9 +49,11 @@ export function hoursLabel(place: Pick<Place, 'id' | 'hours'>): string | null {
   return place.id.startsWith('osm:') ? readableOsmHours(place.hours, hoursWords()) : place.hours;
 }
 
-/** « Fermé le lundi » : seulement quand ses horaires d'OpenStreetMap le disent sans ambiguïté ; sinon `null`. */
+/** « Fermé le lundi » (chaque semaine) ou « Fermé le 1er janvier » (à cette date) : seulement quand ses horaires d'OpenStreetMap le disent sans ambiguïté ; sinon `null`. */
 export function closedLabel(place: Pick<Place, 'id' | 'hours'>, day: ISODate | null): string | null {
-  return day && place.id.startsWith('osm:') && closedOn(place.hours, day) ? t('discover.place.closedOn', { day: formatDayLong(day).split(' ')[0] ?? '' }) : null;
+  if (!day || !place.id.startsWith('osm:') || !closedOn(place.hours, day)) return null;
+  const [weekday = '', ...date] = formatDayLong(day).split(' ');
+  return t('discover.place.closedOn', { day: closedByDate(place.hours, day) ? date.join(' ') : weekday });
 }
 
 /** Nom à afficher : celui du lieu, sinon son genre (« Boulangerie ») quand OpenStreetMap ne le nomme pas. */

@@ -11,6 +11,10 @@ const PAUSE_MS = 1000;
 /** Un fichier plus récent que cela n'est pas refait. */
 export const FRESH_MS = 25 * 24 * 3_600_000;
 
+/** Lignes d'OpenStreetMap (« w24014232 ») de lieux fermés, tenues à la main dans `docs/fermes/` : jamais rangées avec le site. */
+const CLOSED = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'fermes', 'fermes.json'), 'utf8')).fermes));
+export const isClosed = (row) => CLOSED.has(row[0]);
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function loadApp() {

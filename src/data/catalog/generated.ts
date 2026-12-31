@@ -36,7 +36,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q188190', 'Palais de l\'Élysée', 'monument', ['monuments', 'history', 'photo'], 48.87028, 2.31639, 4, 'Le palais de l\'Élysée, dit l\'Élysée et anciennement l\'Élysée-Bourbon, est un ancien hôtel particulier parisien, situé au no 55 de la rue du Faubourg-Saint-Honoré, dans le 8e arrondissement de Paris.', 'Secretary Pompeo Arrives to Meet with French Foreign Minister Le Drian in Paris (50610423656) (cropped).jpg', 'Palais de l\'Élysée'),
         // prettier-ignore
-        p('Q178065', 'Centre national d\'art et de culture Georges-Pompidou', 'monument', ['monuments', 'history', 'photo'], 48.86064, 2.35224, 4, 'Le centre national d\'art et de culture Georges-Pompidou (CNAC) — communément appelé « centre Pompidou », ou plus familièrement « Beaubourg » — est une institution parisienne qui regroupe le même bâtiment futuriste de huit étages, en lieu et place de…', 'Paris Montmartre Blick aufs Centre Georges-Pompidou.jpg', 'Centre national d\'art et de culture Georges-Pompidou'),
         // prettier-ignore
         p('Q188856', 'Panthéon', 'monument', ['monuments', 'history', 'photo'], 48.8462, 2.34611, 4, 'Le Panthéon de Paris est un monument situé dans le 5e arrondissement, servant de nécropole nationale où sont inhumées des personnalités ayant marqué l’histoire de la France.', 'Panthéon, Paris 25 March 2012.jpg', 'Panthéon (Paris)'),
         // prettier-ignore
@@ -56,7 +55,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q820892', 'Petit Palais', 'museum', ['museums', 'art'], 48.86603, 2.31456, 3, 'Le Petit Palais, construit à l\'occasion de l\'Exposition universelle de 1900 par l\'architecte Charles Girault, abrite le musée des Beaux-Arts de la ville de Paris.', 'Petit Palais Paris 2.jpg', 'Petit Palais'),
         // prettier-ignore
-        p('Q323767', 'Tour Montparnasse', 'monument', ['monuments', 'history', 'photo'], 48.84211, 2.32198, 3, 'La tour Montparnasse est le plus haut gratte-ciel de Paris intra-muros, situé dans le quartier Necker (15e arrondissement).', 'Remote view of the Tour Montparnasse & Eiffel Tower in 2005.jpg', 'Tour Montparnasse'),
         // prettier-ignore
         p('Q271639', 'Bois de Vincennes', 'park', ['nature', 'family'], 48.82806, 2.43306, 3, 'Le bois de Vincennes est un bois situé dans le 12e arrondissement de Paris. Avec une superficie de 995 hectares, dont plus de la moitié boisée, c\'est le premier espace vert parisien, devant le bois de Boulogne à l\'ouest de la capitale.', 'Bois de Vincennes DSC03761.JPG', 'Bois de Vincennes'),
         // prettier-ignore
@@ -228,7 +226,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1971299', 'Palais Colonna', 'museum', ['museums', 'art'], 41.89764, 12.48421, 2, 'Le palais Colonna est la demeure historique de la famille Colonna. Le palais est proche de la piazza Venezia à Rome, il abrite notamment la galerie Colonna, la salle de l\'apothéose de Martin V et les appartements Isabella.', 'Trevi - palazzo colonna e basilica santi apostoli 01.JPG', 'Palais Colonna (Rome)'),
         // prettier-ignore
-        p('Q1275123', 'Musée de la Civilisation romaine', 'museum', ['museums', 'history'], 41.83152, 12.47774, 2, 'Le musée de la Civilisation romaine (italien : Museo della civiltà romana) est situé à Rome, dans le quartier de l\'EUR.', 'Roma EUR Colonnato MCR BW.jpg', 'Musée de la Civilisation romaine'),
         // prettier-ignore
         p('Q2669644', 'Musée d\'Art contemporain de Rome', 'museum', ['museums', 'art'], 41.91282, 12.50222, 2, 'Le musée d\'Art contemporain de Rome, ou MACRo (Museo di Arte contemporanea di Roma), est un musée municipal d\'art contemporain situé près de porta Pia dans le quartier Salario à Rome.', 'Macro Rome2.jpg', 'Musée d\'Art contemporain de Rome'),
         // prettier-ignore
@@ -602,7 +599,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q151897', 'Palais du Reichstag', 'monument', ['monuments', 'history', 'photo'], 52.51861, 13.37611, 4, 'Le palais du Reichstag est un bâtiment de Berlin en Allemagne, construit pour abriter le Reichstag (Diète du Reich) à partir de 1894 et jusqu\'à son incendie dans la nuit du 27 au 28 février 1933.', 'Reichstagsgebäude von Westen.jpg', 'Palais du Reichstag'),
         // prettier-ignore
-        p('Q157298', 'Musée de Pergame', 'museum', ['museums', 'art'], 52.521, 13.396, 4, 'Le musée de Pergame (ou Pergamonmuseum en allemand) est un musée archéologique de Berlin, situé sur l’île aux Musées. Le musée propose une collection d‘antiquités, un département du Proche-Orient et un musée de l’Art islamique.', 'Pergamonmuseum Front.jpg', 'Musée de Pergame'),
         // prettier-ignore
         p('Q151356', 'Fernsehturm de Berlin', 'viewpoint', ['viewpoints', 'photo'], 52.52083, 13.40944, 4, 'La Fernsehturm de Berlin (en allemand : Berliner Fernsehturm [beːɐˈliːnɐ ˈfɛrnzeːˌtʊrm] ) est un émetteur de télévision situé au centre-ville de Berlin en Allemagne. Actuellement, elle héberge des émetteurs FM, DAB+ et TV-TNT.', 'Tv-turm - panoramio.jpg', 'Fernsehturm de Berlin'),
         // prettier-ignore
@@ -848,7 +844,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1954384', 'Musée national d\'Archéologie de Lisbonne', 'museum', ['museums', 'history'], 38.69728, -9.20706, 2, 'Le musée national d\'Archéologie de Lisbonne (en portugais : Museu Nacional de Arqueologia do Dr. Leite de Vasconcelos) a été fondé à Lisbonne en 1893, à l\'initiative de José Leite de Vasconcelos, sous le nom de Museu Etnográfico Português.', 'Museo Nacional de Arqueología. Lisboa.jpg', 'Musée national d\'Archéologie de Lisbonne'),
         // prettier-ignore
-        p('Q2313815', 'Musée national de l\'Azulejo', 'museum', ['museums', 'history'], 38.7244, -9.11389, 2, 'Le musée national de l\'Azulejo (Museu Nacional do Azulejo en portugais) est un musée situé à Lisbonne, qui présente une importante collection de carrelage en céramique le plus souvent, décoré et vitrifié d\'un côté, dénommé « azulejo ».', 'Convento da Madre de Deus - Lisboa - Portugal (46913633574).jpg', 'Musée national de l\'Azulejo'),
         // prettier-ignore
         p('Q1262183', 'Musée de l\'Électricité', 'museum', ['museums', 'history'], 38.69556, -9.19611, 2, 'Le musée de l\'Électricité est un musée créé en 1990 par la compagnie d\'électricité portugaise Energias de Portugal (EDP). Entièrement consacré à l\'électricité, il est situé à Lisbonne dans une ancienne centrale thermique Central Tejo.', 'Exterior of Museu da Electricidade 16.jpg', 'Musée de l\'Électricité (Lisbonne)'),
         // prettier-ignore
@@ -2030,7 +2025,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q3151766', 'Institut Lumière', 'museum', ['museums', 'history'], 45.74521, 4.87041, 2, 'L\'Institut Lumière, dont le siège se situe à la villa Lumière à Lyon, est une association loi 1901 créée à Lyon en 1982. Il consacre son activité à la diffusion et à la conservation du patrimoine cinématographique.', 'Institut Lumière Lyon.jpg', 'Institut Lumière'),
         // prettier-ignore
-        p('Q9494', 'Musée africain de Lyon', 'museum', ['museums', 'history'], 45.7498, 4.8579, 2, 'Le musée africain de Lyon, officiellement le musée africain des cultures de l\'Afrique de l\'Ouest, est doté de l\'une des plus importantes collections consacrées aux arts et cultures d\'Afrique de l\'Ouest.', 'Musée africain de Lyon - entrée.JPG', 'Musée africain de Lyon'),
         // prettier-ignore
         p('Q8330', 'Musée d\'Art contemporain de Lyon', 'museum', ['museums', 'art'], 45.7842, 4.8524, 2, 'Le musée d\'art contemporain de Lyon (couramment dénommé « macLYON » par les Lyonnais) est un musée lyonnais dont le bâtiment, partie de l\'ancien palais de la foire de Lyon fut réalisé par l\'architecte Charles Meysson avant d\'être modifié par Renzo Piano.', 'Façade du macLYON.jpg', 'Musée d\'Art contemporain de Lyon'),
         // prettier-ignore
@@ -2062,7 +2056,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q8030', 'La Confluence', 'neighborhood', ['photo', 'shopping'], 45.74101, 4.81845, 2, 'La Confluence ou simplement Confluence est le nouveau secteur-sud du 2e arrondissement de Lyon, située à l\'extrémité sud de la presqu\'île de Lyon, proche de la confluence du Rhône et de la Saône.', 'BassinNautique Confluence Lyon.jpg', 'La Confluence'),
         // prettier-ignore
-        p('Q3330146', 'Musée des Tissus', 'museum', ['museums', 'art'], 45.75321, 4.83184, 2, 'Le musée des Tissus est situé dans le 2e arrondissement de Lyon, au no 34 rue de la Charité, avec le musée des Arts décoratifs. Il possède notamment l\'une des plus importantes collections mondiales de tissus et de textiles, la plus riche de ce type en France.', 'Lyon muséetissus.jpg', 'Musée des Tissus'),
         // prettier-ignore
         p('Q8426', 'Palais de justice historique de Lyon', 'monument', ['monuments', 'history', 'photo'], 45.76194, 4.82806, 2, 'Le palais de justice historique de Lyon, situé quai Romain-Rolland (rive droite de la Saône), dans le 5e arrondissement de Lyon, en plein cœur du Vieux-Lyon, a son décor intérieur classé monument historique.', '20151107 lyon005.jpg', 'Palais de justice historique de Lyon'),
         // prettier-ignore
@@ -2132,7 +2125,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q8584', 'Montée du Gourguillon', 'neighborhood', ['photo', 'shopping'], 45.75871, 4.8246, 2, 'La montée du Gourguillon est une voie publique des pentes de la colline de Fourvière dans le 5e arrondissement de Lyon, en France.', 'Montée du Gourguillon -1.JPG', 'Montée du Gourguillon'),
         // prettier-ignore
-        p('Q8323', 'Musée de l\'Imprimerie et de la Communication graphique', 'museum', ['museums', 'history'], 45.76434, 4.83477, 2, 'Le musée de l\'Imprimerie et de la Communication graphique est un des musées de Lyon dont les missions principales sont d\'enrichir, de conserver, de documenter et de valoriser auprès de divers publics le patrimoine livresque et graphique.', 'Musee Imprimerie Lyon2 fr facade.JPG', 'Musée de l\'Imprimerie et de la Communication graphique'),
         // prettier-ignore
         p('Q3364131', 'Parc Henry-Chabert', 'park', ['nature', 'family'], 45.72263, 4.82353, 2, 'Le parc de Gerland Henry-Chabert, anciennement parc de Gerland aussi appelé parc du Confluent, est un espace vert de Lyon, en France.', 'Parc gerland megaphorbiaie.jpg', 'Parc Henry-Chabert'),
         // prettier-ignore
@@ -2506,7 +2498,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q3364247', 'Parc des Bastions', 'park', ['nature', 'family'], 46.2, 6.145, 2, 'Le parc des Bastions est un espace public situé au centre de Genève.', 'Parc des Bastions 2007-09-06.jpg', 'Parc des Bastions'),
         // prettier-ignore
-        p('Q18752218', 'Petit Palais', 'museum', ['museums', 'history'], 46.19773, 6.1509, 2, 'Le Petit Palais de Genève, fondé en 1968 et fermé depuis 1998, est un musée privé abritant une collection d\'œuvres d\'art.', 'Caillebotte-PontdeL\'Europe-Geneva.jpg', 'Petit Palais (Genève)'),
       ],
     };
   })(),
@@ -2534,7 +2525,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q941250', 'Musée du Fram', 'museum', ['museums', 'history'], 59.90333, 10.69944, 2, 'Le musée du Fram (norvégien : Frammuseet) est un musée ayant pour sujet les expéditions norvégiennes d\'exploration polaire.', 'Fram Museum in Oslo.JPG', 'Musée du Fram'),
         // prettier-ignore
-        p('Q961220', 'Musée des navires vikings d\'Oslo', 'museum', ['museums', 'history'], 59.90476, 10.68446, 2, 'Le Musée des navires vikings (en norvégien Vikingskipshuset - La maison du navire viking) se trouve à Bygdøy, une péninsule à l\'ouest de la ville d\'Oslo en Norvège.', 'Vikingskipshuset november 2016.jpg', 'Musée des navires vikings d\'Oslo'),
         // prettier-ignore
         p('Q1415972', 'Musée du Kon-Tiki', 'museum', ['museums', 'history'], 59.9035, 10.698, 2, 'Le musée du Kon-Tiki (norvégien : Kon-Tiki Museet) est un musée établi à Bygdøy, dans les environs d\'Oslo en Norvège, au sein d\'une zone abritant également d\'autres musées comme le musée du Fram, le musée folklorique norvégien, le musée des navires vikings…', 'The Kon-Tiki Museum, Oslo.jpg', 'Musée du Kon-Tiki'),
         // prettier-ignore
@@ -3124,7 +3114,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1535963', 'Musée des Beaux-Arts de Strasbourg', 'museum', ['museums', 'art'], 48.58111, 7.75222, 2, 'Le musée des Beaux-Arts de Strasbourg se trouve dans le palais Rohan situé à côté de la cathédrale.', 'Le Palais des Rohans.jpg', 'Musée des Beaux-Arts de Strasbourg'),
         // prettier-ignore
-        p('Q565125', 'Musée alsacien', 'museum', ['museums', 'history'], 48.57913, 7.75056, 2, 'Le Musée alsacien de la ville de Strasbourg est un musée d’arts et traditions populaires, présentant les témoignages de la vie alsacienne traditionnelle du XVIIIe au XXe siècle.', 'Strasbourg 23 et 24 quai saint Nicolas Musée alsacien.jpg', 'Musée alsacien'),
         // prettier-ignore
         p('Q1785858', 'Église Saint-Thomas de Strasbourg', 'church', ['monuments', 'history'], 48.57971, 7.74528, 2, 'L’église Saint-Thomas de Strasbourg (aussi appelée Thomaskirche en allemand) est située place Saint-Thomas dans le centre historique de la ville à proximité du quartier de la Petite France.', 'Strasbourg Église St Thomas janvier 2015.jpg', 'Église Saint-Thomas de Strasbourg'),
         // prettier-ignore
@@ -3198,7 +3187,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q2743795', 'Jardin botanique de l\'université de Strasbourg', 'park', ['nature', 'family'], 48.58294, 7.76806, 2, 'Le jardin botanique de l\'université de Strasbourg est un jardin botanique fondé en 1619 au sein de l\'ancienne Académie protestante de la ville, devenu deux ans plus tard université de Strasbourg.', 'Observatoire-Strasbourg.JPG', 'Jardin botanique de l\'université de Strasbourg'),
         // prettier-ignore
-        p('Q24342866', 'Mosquée Eyyûb Sultan de Strasbourg', 'church', ['monuments', 'history'], 48.56224, 7.7449, 2, 'La mosquée Eyyûb Sultan de Strasbourg est un lieu de culte musulman géré par la Confédération islamique du Millî Görüş. La mosquée, en construction, est située à Strasbourg, dans le quartier de la Meinau.', 'La mosquée Eyyûb Sultan de Strasbourg.jpg', 'Mosquée Eyyûb Sultan de Strasbourg'),
         // prettier-ignore
         p('Q15952911', 'Palais des Fêtes de Strasbourg', 'monument', ['monuments', 'history', 'photo'], 48.5909, 7.74935, 2, 'Le palais des Fêtes, à l\'origine Sängerhaus en allemand aussi appelé Gsangverein par métonymie en alsacien, est une salle de spectacle strasbourgeoise de 1 200 places située dans le quartier de la Neustadt.', 'Strasbourg PalaisFêtes 01.jpg', 'Palais des Fêtes de Strasbourg'),
         // prettier-ignore
@@ -4054,7 +4042,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q703640', 'Musée Ludwig', 'museum', ['museums', 'history'], 50.94083, 6.96028, 2, 'Le musée Ludwig (Museum Ludwig) est l\'un des plus importants musées de Cologne, en Allemagne. Il contient une grande variété d\'œuvres du XXe siècle, concernant le Pop art, la photographie à l\'art abstrait ou au surréalisme.', 'Logo Museum Ludwig.svg', 'Musée Ludwig'),
         // prettier-ignore
-        p('Q707955', 'Musée romain-germanique', 'museum', ['museums', 'history'], 50.94054, 6.95893, 2, 'Le musée romain-germanique (ou RGM, en allemand : Römisch-Germanisches Museum) est un important musée archéologique situé à Cologne, en Allemagne.', 'Römisch-Germanisches Museum Köln (2514-16).jpg', 'Musée romain-germanique'),
         // prettier-ignore
         p('Q544285', 'Synagogue de la Roonstrasse', 'church', ['monuments', 'history'], 50.93212, 6.93668, 2, 'La synagogue de la Roonstrasse est un lieu de culte juif de la ville allemande de Cologne.', 'Köln synagoge pano.jpg', 'Synagogue de la Roonstrasse (1899-1938)'),
         // prettier-ignore
@@ -4242,7 +4229,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q917183', 'Église Notre-Dame de Bruges', 'church', ['monuments', 'history'], 51.20472, 3.22444, 2, 'L\'église Notre-Dame de Bruges est un édifice religieux catholique de style gothique sis à Bruges en Belgique.', 'Church Of Our Lady Bruges.jpg', 'Église Notre-Dame de Bruges'),
         // prettier-ignore
-        p('Q1948674', 'Musée Groeninge', 'museum', ['museums', 'art'], 51.2053, 3.22639, 2, 'Le musée Groeninge (en néerlandais : Groeningemuseum) est un musée abritant une importante collection de primitifs flamands situé à Bruges en Belgique.', 'Ingang Groeninge Dijver.jpg', 'Musée Groeninge'),
         // prettier-ignore
         p('Q2441211', 'Beffroi de Bruges', 'monument', ['monuments', 'history', 'photo'], 51.20833, 3.22464, 2, 'Le beffroi de Bruges (en néerlandais : Belfort van Brugge ou Halletoren) est une haute tour médiévale surmontant la Halle aux draps sur la Grand-Place de la ville de Bruges, dans la province de Flandre-Occidentale en Belgique.', 'Brugge Belfort HDR.jpg', 'Beffroi de Bruges'),
         // prettier-ignore
@@ -4656,7 +4642,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q914562', 'Kiek in de Kök', 'monument', ['monuments', 'history', 'photo'], 59.43475, 24.74125, 2, 'Kiek in de Kök (allemand : Jette un coup d\'œil dans la cuisine) est une tour d\'artillerie située dans l\'Arrondissement de Kesklinn à Tallinn en Estonie. Elle fait partie des remparts de Tallinn .', 'Kiek in de Kök2.jpg', 'Kiek in de Kök (Tallinn)'),
         // prettier-ignore
-        p('Q1810907', 'Linnahall', 'monument', ['localCulture', 'monuments'], 59.44667, 24.7528, 2, 'Linnahall est une salle de concert et de sports située à Tallinn, en Estonie. Elle se trouve sur les quais à côté du port, au-delà des murs de la vieille ville.', 'Linnahall Tallinn 2018.jpg', 'Linnahall'),
         // prettier-ignore
         p('Q223373', 'Musée maritime estonien', 'museum', ['museums', 'history'], 59.44259, 24.74964, 2, 'Le musée maritime estonien (estonien : Eesti Meremuuseum) est un musée situé à Tallinn en Estonie.', 'Estonian Maritime Museum logo.svg', 'Musée maritime estonien'),
         // prettier-ignore
@@ -4958,7 +4943,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q2905032', 'Kungsportsavenyn', 'neighborhood', ['photo', 'shopping'], 57.6975, 11.97917, 2, 'Kungsportsavenyn (avenue de la Porte royale) est la rue principale de la ville de Göteborg, plus couramment appelée Avenyn (l\'Avenue).', 'Götaplatsen 01.JPG', 'Kungsportsavenyn'),
         // prettier-ignore
-        p('Q3329393', 'Musée Volvo', 'museum', ['museums', 'history'], 57.69556, 11.81972, 2, 'Le musée Volvo (en suédois : Volvomuseum) est un musée à Göteborg (Suède). Il retrace l\'histoire du principal constructeur automobile suédois, Volvo.', 'Volvo Museum TB.jpg', 'Musée Volvo'),
         // prettier-ignore
         p('Q1538271', 'Haga', 'neighborhood', ['photo', 'shopping'], 57.69853, 11.95634, 2, 'Haga est un quartier de la ville de Göteborg, connu pour ses maisons pittoresques en bois, son atmosphère du XIXe siècle, et ses cafés.', 'Haga Nygata, Göteborg.jpg', 'Haga (Göteborg)'),
         // prettier-ignore

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 
+import { isClosed } from './commun.mjs';
 import { anyOf } from './filtres.mjs';
 import { relevees } from './france-cases.mjs';
 
@@ -77,6 +78,7 @@ export function writeTiles(app, cache, root) {
           // Le centre d'un grand lieu peut tomber dans la case d'à côté.
           const cell = app.siteCell(place.latitude, place.longitude, app.FRANCE_CELL);
           const row = app.encodeCatalogPlace(place);
+          if (isClosed(row)) continue;
           // Une adresse e-mail écrite par erreur dans une autre case de la fiche n'a rien à faire ici.
           const text = JSON.stringify(row);
           if (/@|%40|(?:g|hot)mail(?:\.|com|fr)/i.test(text)) continue;

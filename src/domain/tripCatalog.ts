@@ -9,6 +9,7 @@
  * sait pas trier par distance, c'est la seule façon d'avoir d'abord le plus proche.
  */
 import { decodeFood, encodeFood } from './foodTags';
+import { saysClosed } from './closedPlaces';
 import { haversineMeters, isValidLatitude, isValidLongitude, type GeoPoint } from './itinerary';
 import {
   CATALOG_FILTERS,
@@ -290,13 +291,15 @@ export const datedWhenRead = (job: CatalogJob): boolean => SITE_SINCE[job] !== u
 
 const text = (value: unknown, max: number): string => (typeof value === 'string' ? value.slice(0, max) : '');
 
-/** Relit une ligne gardée sur le téléphone. `null` si elle est abîmée : on ne montre jamais un lieu à moitié lu. */
+/** Relit une ligne gardée sur le téléphone. `null` si elle est abîmée (on ne montre jamais un lieu à moitié lu) ou si le lieu se dit fermé. */
 export function decodeCatalogPlace(row: unknown): Place | null {
   if (!Array.isArray(row) || row.length < 5) return null;
   const [rawId, name, kind, latitude, longitude] = row as unknown[];
   if (typeof rawId !== 'string' || typeof name !== 'string' || typeof kind !== 'string') return null;
   if (!Object.prototype.hasOwnProperty.call(DEFAULT_DURATION_BY_KIND, kind)) return null;
   if (!isValidLatitude(latitude) || !isValidLongitude(longitude)) return null;
+  // Fermé d'après sa propre fiche : les listes gardées avant ce contrôle en sont débarrassées aussi.
+  if (saysClosed(name, text(row[6], 120), kind as PlaceKind)) return null;
   const prefix = ID_PREFIXES.find(([short]) => rawId.startsWith(short) && /^\d+$/.test(rawId.slice(short.length)));
   const id = prefix ? `${prefix[1]}${rawId.slice(prefix[0].length)}` : rawId;
   const fromWikidata = id.startsWith('wikidata:');
