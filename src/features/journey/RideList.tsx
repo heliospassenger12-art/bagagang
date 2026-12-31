@@ -5,7 +5,7 @@ import { Divider, elevation, Icon, PressableScale, Text, useTheme } from '@/ui';
 
 import { rideLabel, rideTitle, rideWhen } from './journeyDisplay';
 import type { StageRide } from './stageRide';
-import { VehiclePortrait } from './VehiclePortrait';
+import { VehicleIcon } from './VehiclePortrait';
 
 const ROW = 78;
 /** Trois lignes et demie : on voit qu'il y en a d'autres. */
@@ -30,7 +30,7 @@ export function RideList({ rides, now, onPick }: { rides: readonly StageRide[]; 
               style={[styles.row, { gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }]}
               testID={`journey-row-${id}`}>
               <View style={[styles.portrait, { backgroundColor: colors.surfaceAlt, borderRadius: radius.md, borderColor: color }]}>
-                <VehiclePortrait vehicle={journey.vehicle} width={50} />
+                <VehicleIcon vehicle={journey.vehicle} width={50} />
               </View>
               <View style={styles.flex}>
                 <Text variant="subhead" weight="semibold" numberOfLines={1}>

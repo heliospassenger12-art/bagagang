@@ -36,9 +36,9 @@ export const LAMPS: Record<VehicleKind, readonly { at: Vec3; color: keyof typeof
     { at: [0.16, 0.25, 0.21], color: 'right', size: 0.11 },
   ],
 };
-/** Un train : motrice, voiture, motrice retournée. `back` : distance entre les milieux et la tête. */
+/** Un train : motrice, voiture, motrice retournée. `back` : distance entre les milieux et la tête ; `half` : de son milieu à son attelage. */
 export const TRAIN = [
-  { part: 'body', back: 0, turned: false },
-  { part: 'wagon', back: 0.896, turned: false },
-  { part: 'body', back: 1.792, turned: true },
+  { part: 'body', back: 0, half: 0.505, turned: false },
+  { part: 'wagon', back: 0.896, half: 0.391, turned: false },
+  { part: 'body', back: 1.792, half: 0.505, turned: true },
 ] as const;

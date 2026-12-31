@@ -20,7 +20,8 @@ const TYPES = { '.webp': 'image/webp', '.bin': 'application/octet-stream', '.ttf
 /** Vu de quel côté (avant, droite, haut), quelle largeur du dessin il occupe, et de combien il se cabre. */
 const VIEWS = {
   plane: { eye: [0.42, 1, 0.3], fill: 0.96, nose: 0.11, roll: -0.05 },
-  train: { eye: [0.62, 1, 0.17], fill: 0.93 },
+  // De profil : les roues tombent toutes sur la même ligne, celle du rail. Vu de loin, sans fuite.
+  train: { eye: [0, 1, 0], fill: 0.98, away: 40, day: '#4a5058', night: '#252c44' },
   coach: { eye: [0.5, 1, 0.28], fill: 0.78 },
   car: { eye: [0.55, 1, 0.3], fill: 0.62 },
   boat: { eye: [0.42, 1, 0.26], fill: 0.66 },
@@ -54,7 +55,7 @@ window.portrait = async (kind, view, night) => {
   gl.attachShader(program, shader(gl.VERTEX_SHADER, RIDE_VERTEX)); gl.attachShader(program, shader(gl.FRAGMENT_SHADER, RIDE_FRAGMENT)); gl.linkProgram(program);
   const stamps = gl.createBuffer();
   const model = await loadModel(gl, '/vehicles', kind, stamps);
-  const eye = unit(flip(view.eye)), away = 6;
+  const eye = unit(flip(view.eye)), away = view.away || 6;
   const ahead = eye.map((v) => -v), right = unit(cross(ahead, [0, 0, 1])), up = cross(right, ahead);
   const cars = kind === 'train' ? TRAIN.slice(0, 2) : [{ part: 'body', back: 0, turned: false }];
   const [n, q] = [view.nose || 0, view.roll || 0];
@@ -109,6 +110,13 @@ window.portrait = async (kind, view, night) => {
   // Les feux de nuit, par-dessus.
   const flat = document.createElement('canvas'); flat.width = canvas.width; flat.height = canvas.height;
   const pen = flat.getContext('2d'); pen.drawImage(canvas, 0, 0);
+  // Le soufflet entre deux voitures : elles se tiennent, le ciel ne passe pas entre elles.
+  pen.globalCompositeOperation = 'destination-over'; pen.fillStyle = night ? view.night : view.day;
+  for (const car of cars.slice(1)) {
+    const [x, y] = place(seen([car.half, 0, 0.02], car.back)), [, top] = place(seen([0, 0, 0.235]));
+    pen.fillRect((x - 5) * S, top * S, 10 * S, (y - top) * S);
+  }
+  pen.globalCompositeOperation = 'source-over';
   if (night) for (const { at: spot, color, size: wide, blink, low } of LAMPS[kind]) {
     if (blink || low) continue;
     const normal = add([0, 0, 0], axes.f, Math.sign(spot[0]) * (Math.abs(spot[0]) > 0.4 ? 1 : 0));

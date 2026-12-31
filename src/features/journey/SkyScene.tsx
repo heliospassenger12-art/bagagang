@@ -9,11 +9,12 @@ import type { JourneySky } from '@/domain/journeySky';
 import { globeColors } from '@/ui';
 import { sceneColors } from '@/ui/sceneColors';
 
+import { floorOf, portraitTop, portraitWidth } from './sceneBox';
 import { sceneLook, type SceneLook } from './sceneLook';
 import { PORTRAIT, VehiclePortrait } from './VehiclePortrait';
 
-/** Largeur du véhicule, en part de la scène. */
-const SIZE: Record<JourneyVehicle, number> = { plane: 0.62, train: 0.68, coach: 0.52, car: 0.46, boat: 0.5 };
+/** Le rail et ses traverses (points) ; derrière le train passent les poteaux qui portent le fil, plus hauts que lui. */
+const RAIL = { high: 3, sleeper: 6, pole: 1.42 };
 
 /** Tout tient dans une seule horloge : chaque couche passe en boucle, d'une durée qui divise celle-ci. */
 const LOOP = 36_000;
@@ -136,6 +137,7 @@ function Ground({ vehicle, look, clock, width, height, rolling, floor }: Stage &
     );
   }
   const hills = low + 52;
+  const pole = Math.round(portraitWidth('train', width, height) * PORTRAIT.train * RAIL.pole);
   return (
     <>
       <Drift clock={clock} period={pace(36_000)} width={width} height={hills} bottom={0}>
@@ -153,12 +155,15 @@ function Ground({ vehicle, look, clock, width, height, rolling, floor }: Stage &
       {vehicle === 'train' ? (
         <>
           <View style={[styles.floor, { height: low, backgroundColor: land.near }]} />
-          <Drift clock={clock} period={pace(3_000)} width={width} height={9} top={floor}>
+          <Drift clock={clock} period={pace(3_000)} width={width} height={pole + RAIL.high + RAIL.sleeper} top={floor - pole}>
+            <Path d={`M${width * 0.5} ${pole}V1M${width * 0.5 - 16} 8h22`} stroke={land.rail} strokeWidth={2.5} strokeLinejoin="round" fill="none" />
             {Array.from({ length: 16 }, (_, i) => (
-              <Rect key={i} x={((i + 0.3) * width) / 16} y={3} width={width / 40} height={6} fill={land.rail} />
+              <Rect key={i} x={((i + 0.3) * width) / 16} y={pole + RAIL.high} width={width / 40} height={RAIL.sleeper} fill={land.rail} />
             ))}
-            <Rect x={0} y={0} width={width} height={3} fill={land.mark} />
           </Drift>
+          {/* Le fil et le rail sont les mêmes partout : posés d'un seul trait, sans raccord. */}
+          <View style={[styles.line, { top: floor - pole + 9, height: 1, backgroundColor: land.rail }]} />
+          <View style={[styles.line, { top: floor, height: RAIL.high, backgroundColor: land.mark }]} />
         </>
       ) : (
         <>
@@ -175,17 +180,18 @@ function Ground({ vehicle, look, clock, width, height, rolling, floor }: Stage &
 }
 
 function Portrait({ vehicle, look, clock, width, height, rolling, floor }: Stage & { vehicle: JourneyVehicle; floor: number }) {
-  const wide = Math.min(width * SIZE[vehicle], (height * 0.86) / PORTRAIT.ratio);
+  const wide = portraitWidth(vehicle, width, height);
   const tall = wide * PORTRAIT.ratio;
   const flying = vehicle === 'plane' && rolling;
-  const swing = flying ? 4 : vehicle === 'boat' ? 2.4 : rolling ? 0.7 : 0;
+  // Un train ne sautille pas : ses roues restent sur le rail, c'est le décor qui file.
+  const swing = flying ? 4 : vehicle === 'boat' ? 2.4 : rolling && vehicle !== 'train' ? 0.7 : 0;
   const lean = vehicle === 'boat' ? 1.3 : flying ? 0.8 : 0;
   const period = flying || vehicle === 'boat' ? 6_000 : 750;
   const style = useAnimatedStyle(() => {
     const turn = ((clock.get() % period) / period) * Math.PI * 2;
     return { transform: [{ translateY: Math.sin(turn) * swing }, { rotate: `${Math.sin(turn + 0.9) * lean}deg` }] };
   });
-  const top = flying ? height * 0.42 - tall * 0.52 : floor + (vehicle === 'boat' ? 6 : 4) - tall * PORTRAIT.floor;
+  const top = flying ? height * 0.42 - tall * 0.52 : portraitTop(vehicle, floor, wide);
   return (
     <Animated.View style={[styles.layer, { left: (width - wide) / 2, top, width: wide, height: tall }, style]}>
       <VehiclePortrait vehicle={vehicle} night={look.lit} width={wide} />
@@ -249,7 +255,7 @@ export const SkyScene = memo(function SkyScene({ vehicle, sun, sky = null, rolli
   // Le soleil bouge lentement : au degré près, rien n'est redessiné pour rien.
   const degrees = Math.round(sun);
   const look = useMemo(() => sceneLook(degrees, sky), [degrees, sky]);
-  const floor = Math.round(height * (vehicle === 'boat' ? 0.76 : 0.84));
+  const floor = floorOf(vehicle, height);
   const stage: Stage = { look, clock, width, height, rolling };
   const above = vehicle === 'plane' && rolling;
 
@@ -296,4 +302,5 @@ const styles = StyleSheet.create({
   scene: { overflow: 'hidden' },
   layer: { position: 'absolute', left: 0 },
   floor: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  line: { position: 'absolute', left: 0, right: 0 },
 });
