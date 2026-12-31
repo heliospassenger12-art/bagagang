@@ -12,7 +12,7 @@ import { parseInviteCode } from '@/domain/sync';
 import type { ISODate } from '@/domain/types';
 import { sameName } from '@/domain/users';
 import { errorMessage } from '@/features/common/errorMessage';
-import { t } from '@/i18n';
+import { t, type TKey } from '@/i18n';
 import { isAccountAvailable } from '@/services/account';
 import { joinTripWithCode, previewInvite } from '@/services/onlineTrips';
 import type { InvitePreview } from '@/services/sync/remote';
@@ -49,10 +49,13 @@ export function JoinTripScreen() {
   const pendingCard = useSyncState((state) => state.pendingInviteCard);
   const stranded = useSyncState((state) => state.strandedTripIds);
 
+  // Un lien coupé ou mal recopié se dit tout de suite : pas d'e-mail à donner pour rien.
   const opened = typeof params.code === 'string' ? params.code : '';
-  const [sought, setSought] = useState<Sought | null>(() => (opened || pendingCode ? { link: opened || (pendingCode ?? '') } : null));
-  const [typed, setTyped] = useState(opened || (pendingCode ?? ''));
-  const [wrong, setWrong] = useState(false);
+  const broken = opened !== '' && parseInviteCode(opened) === null;
+  const first = broken ? '' : opened || (pendingCode ?? '');
+  const [sought, setSought] = useState<Sought | null>(() => (first ? { link: first } : null));
+  const [typed, setTyped] = useState(first);
+  const [wrong, setWrong] = useState<TKey | null>(broken ? 'account.join.brokenLink' : null);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [joining, setJoining] = useState(false);
   // « C'est moi » parmi les personnes prévues : rien tant qu'on n'a pas répondu, `null` = pas dans la liste.
@@ -92,7 +95,7 @@ export function JoinTripScreen() {
 
   const look = () => {
     if (!rememberInvite(typed)) {
-      setWrong(true);
+      setWrong('account.join.invalidCode');
       return;
     }
     setPicked(undefined);
@@ -162,10 +165,10 @@ export function JoinTripScreen() {
               value={typed}
               onChangeText={(text) => {
                 setTyped(text);
-                setWrong(false);
+                setWrong(null);
               }}
               placeholder={t('account.join.codePlaceholder')}
-              error={wrong ? t('account.join.invalidCode') : current?.error}
+              error={wrong ? t(wrong) : current?.error}
               autoCapitalize="characters"
               autoCorrect={false}
               returnKeyType="search"

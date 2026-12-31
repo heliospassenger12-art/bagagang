@@ -123,6 +123,7 @@ export const account = {
     open: 'Ouvrir le voyage',
     notFound: 'Ce lien ne marche plus, ou le code est mal écrit. Un lien dure 7 jours au plus : demandez-en un nouveau.',
     invalidCode: 'Le code a 8 lettres et chiffres.',
+    brokenLink: 'Ce lien est incomplet. Demandez à votre ami de le renvoyer.',
     needsLink: 'Ce voyage est chiffré. Ouvrez ou collez le lien complet reçu.',
   },
 

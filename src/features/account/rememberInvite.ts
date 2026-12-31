@@ -17,6 +17,17 @@ export function rememberInvite(link: string): boolean {
   return true;
 }
 
+let broken: string | null = null;
+
+/** Un lien coupé par une messagerie ou mal recopié : gardé le temps de l'accueil (en mémoire seulement), pour le DIRE au lieu de l'oublier. */
+export function noteBrokenInvite(code: string | null): void {
+  broken = code?.slice(0, 40) || null;
+}
+
+export function brokenInvite(): string | null {
+  return broken;
+}
+
 /** Voyage rejoint, ou lien écarté : plus rien n'attend. */
 export function forgetInvite(): void {
   syncState.set({ pendingInviteCode: null, pendingInviteKey: null, pendingInviteCard: null });

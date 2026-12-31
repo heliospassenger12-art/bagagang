@@ -164,6 +164,18 @@ it('lien annulé : l’annonce s’en va, on peut en coller un autre', async () 
   expect(byId('join-who')).toHaveLength(1);
 });
 
+it('lien coupé en route : c’est dit avant de demander un e-mail, et un lien entier fait repartir', async () => {
+  mockParams.mockReturnValue({ code: 'ABCD23' });
+  await show();
+  expect(byId('sign-in')).toHaveLength(0);
+  expect(prop('join-code', 'value')).toBe('');
+  expect(prop('join-code', 'error')).toEqual(expect.stringContaining('incomplet'));
+  await act(async () => prop<(text: string) => void>('join-code', 'onChangeText')(LINK));
+  await press('join-check');
+  expect(prop('join-invited', 'card')).toMatchObject({ from: 'Camille' });
+  expect(byId('sign-in')).toHaveLength(1);
+});
+
 it('déjà dans le voyage : on l’ouvre', async () => {
   signIn('Thomas');
   db.insert('trips', makeTrip({ id: 'lyon', memberIds: ['camille', 'moi'] }));

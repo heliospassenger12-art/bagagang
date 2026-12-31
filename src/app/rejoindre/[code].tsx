@@ -3,7 +3,7 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 
-import { rememberInvite } from '@/features/account/rememberInvite';
+import { noteBrokenInvite, rememberInvite } from '@/features/account/rememberInvite';
 
 export default function InviteLink() {
   const { code, k, i } = useLocalSearchParams<{ code?: string; k?: string; i?: string }>();
@@ -11,7 +11,7 @@ export default function InviteLink() {
   const tail = [typeof i === 'string' && `i=${i}`, typeof k === 'string' && `k=${k}`].filter(Boolean).join('&');
   const input = typeof code === 'string' ? `rejoindre/${code}${tail ? `?${tail}` : ''}` : '';
   useEffect(() => {
-    rememberInvite(input);
-  }, [input]);
+    if (!rememberInvite(input) && typeof code === 'string') noteBrokenInvite(code);
+  }, [input, code]);
   return <Redirect href={{ pathname: '/join', params: { code: typeof code === 'string' ? code : '' } }} />;
 }

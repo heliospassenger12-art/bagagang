@@ -8,6 +8,7 @@ import { useSession } from '@/data/session';
 import { useSyncState } from '@/data/syncState';
 import { inviteDetails } from '@/domain/inviteCard';
 import { knownCurrency } from '@/domain/profile';
+import { brokenInvite, noteBrokenInvite } from '@/features/account/rememberInvite';
 import { errorMessage } from '@/features/common/errorMessage';
 import { useResumeTrips } from '@/features/home/useResumeTrips';
 import { PackPreload } from '@/features/start/Pack';
@@ -62,8 +63,12 @@ export function OnboardingScreen() {
 
   // Accueil déjà fait (utilisateur existant, adresse rouverte) : on n'y repasse pas. Arrivé par un lien
   // d'invitation : pas de choix à faire, le voyage de l'ami s'ouvre. Voyages repris de Safari : les autres reviennent avec le compte.
+  // Un lien abîmé y mène aussi : la page dit ce qui ne va pas, au lieu de l'oublier.
   useEffect(() => {
-    if (onboardingDone && !busy && !resume.busy && !choosing) leave(...(toAccount ? ['/account' as const] : inviteCode ? [{ pathname: '/join' as const, params: { code: inviteCode } }] : []));
+    if (!onboardingDone || busy || resume.busy || choosing) return;
+    const code = toAccount ? null : (inviteCode ?? brokenInvite());
+    noteBrokenInvite(null);
+    leave(...(toAccount ? ['/account' as const] : code ? [{ pathname: '/join' as const, params: { code } }] : []));
   }, [onboardingDone, busy, resume.busy, choosing, inviteCode, toAccount]);
 
   /** `member` : la personne a déjà un compte (nouveau téléphone, retour après déconnexion), on va droit à la connexion. */
@@ -76,7 +81,7 @@ export function OnboardingScreen() {
       await setHomeCurrency(user.id, knownCurrency(deviceCurrency()), user.id);
       haptics.success();
       if (member) leave('/account');
-      else if (!invited) setChoosing(true);
+      else if (!invited && !brokenInvite()) setChoosing(true);
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     } finally {
