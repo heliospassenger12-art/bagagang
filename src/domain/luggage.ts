@@ -183,6 +183,24 @@ export function readLuggage(value: unknown): Luggage | null {
   };
 }
 
+/**
+ * Le bagage sans ces voyages-là : ceux qui sont EN LIGNE ici. Une vieille copie ne connaît pas les amis arrivés depuis ; mise à la place du
+ * voyage, la synchro croirait qu'on les retire.
+ */
+export function withoutTrips(luggage: Luggage, left: ReadonlySet<ID>): Luggage {
+  const { me } = luggage;
+  const trips = luggage.rows.trips.filter((trip) => !left.has(trip.id));
+  const people = new Set([me, ...trips.flatMap((trip) => trip.memberIds)]);
+  const rows = {
+    ...luggage.rows,
+    trips,
+    users: luggage.rows.users.filter((user) => people.has(user.id)),
+    profiles: luggage.rows.profiles.map((profile) => forTrips(profile, trips)),
+  };
+  for (const table of TRIP_ROWS) (rows as Record<string, unknown>)[table] = rows[table].filter((row) => !left.has(row.tripId));
+  return { ...luggage, rows, settings: checkedSettings(luggage.settings, me, new Set(trips.map((trip) => trip.id)), new Set(rows.checklists.map((list) => list.id))) };
+}
+
 /** Complète une fiche sans jamais remplacer ce qui y est écrit. */
 function completed<T extends object>(mine: T, other: T | undefined): T {
   const blank = (value: unknown) => value === null || value === undefined || value === '' || (Array.isArray(value) && value.length === 0);
@@ -193,7 +211,8 @@ function completed<T extends object>(mine: T, other: T | undefined): T {
 /**
  * Réunit le bagage et ce qui est déjà là. `me` : qui utilise cette app-ci (`null` : première ouverture, `freshId` devient mon identifiant).
  * `signedIn` : connecté ici, ma fiche en ligne fait foi ; la copie n'y ajoute que mes budgets de ces voyages, qu'elle ne peut pas connaître.
- * Le même voyage des deux côtés (repris une deuxième fois) : pour chaque élément, le plus récent reste.
+ * Le même voyage des deux côtés (repris une deuxième fois) : pour chaque élément, le plus récent reste. Un voyage en ligne ici n'entre
+ * jamais dans ce mélange (`withoutTrips`).
  */
 export function joinLuggage(
   here: { tables: LuggageTables; session: Row; me: ID | null; signedIn?: boolean },
@@ -205,7 +224,11 @@ export function joinLuggage(
   const tables = { ...here.tables };
   for (const table of ['trips', ...TRIP_ROWS] as const) {
     const joined = { ...(tables[table] as Record<ID, Trip>) };
-    for (const row of rows[table] as Trip[]) if (!joined[row.id] || joined[row.id].updatedAt < row.updatedAt) joined[row.id] = row;
+    for (const row of rows[table] as (Trip & { tripId?: ID })[]) {
+      const before = joined[row.id] as (typeof row) | undefined;
+      // Un élément d'ici ne passe jamais dans un autre voyage : ce serait un texte fabriqué.
+      if (!before || (before.tripId === row.tripId && before.updatedAt < row.updatedAt)) joined[row.id] = row;
+    }
     (tables as Record<string, unknown>)[table] = joined;
   }
 

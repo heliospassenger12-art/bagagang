@@ -32,7 +32,8 @@ export function useResumeTrips(after: (account: boolean) => void = toAccount) {
     });
     if (result.status !== 'done') return setNeed(result.status);
     haptics.success();
-    if (result.trips > 0) toast.show(tn('home.resume.done', result.trips), { tone: 'success' });
+    const said = [result.trips > 0 && tn('home.resume.done', result.trips), result.kept > 0 && tn('home.resume.kept', result.kept)].filter(Boolean);
+    if (said.length > 0) toast.show(said.join('. '), { tone: result.trips > 0 ? 'success' : 'default' });
     setNeed(null);
     after(result.account);
   };

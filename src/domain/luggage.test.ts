@@ -1,4 +1,4 @@
-import { joinLuggage, packLuggage, readLuggage, type Luggage, type LuggageTables } from './luggage';
+import { joinLuggage, packLuggage, readLuggage, withoutTrips, type Luggage, type LuggageTables } from './luggage';
 import { makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from './testing';
 import type { Checklist, ID, Ticket, User, UserProfile } from './types';
 
@@ -117,6 +117,28 @@ describe('la défaire', () => {
     expect(Object.values(next.tables.planEvents).map((one) => one.title)).toEqual(['Vol déplacé']);
     expect(Object.values(next.tables.profiles)).toHaveLength(1);
     expect(next.session).toMatchObject({ themePreference: 'light', tripOrder: [ROME] });
+  });
+
+  it('un voyage en ligne ici : tout ce qui le concerne reste dehors, le reste entre', () => {
+    const nice = makeTrip({ id: ONLINE, memberIds: [ME], createdBy: ME });
+    const { rows, settings: kept } = withoutTrips(paste(packLuggage(safari(), settings, ME, [rome, nice], null)) as Luggage, new Set([ROME]));
+    expect(rows.trips.map((trip) => trip.id)).toEqual([ONLINE]);
+    expect(rows.users.map((user) => user.name)).toEqual(['Zoé']);
+    expect(rows.checklists.map((one) => one.tripId)).toEqual([ONLINE]);
+    for (const table of ['checklistItems', 'expenses', 'tickets', 'planEvents', 'messages'] as const) expect(rows[table]).toEqual([]);
+    expect(kept).toMatchObject({ tripOrder: [ONLINE], pinnedTripIds: [], dismissedStepsByTrip: { [ONLINE]: ['x'] } });
+    expect(JSON.stringify({ rows, kept })).not.toContain(ROME);
+  });
+
+  it('un texte fabriqué ne déplace pas une étape d’un autre voyage', () => {
+    const there = joinLuggage(firstOpening, paste(pack()) as Luggage, NEW_ME);
+    const step = Object.values(there.tables.planEvents)[0];
+    const forged = safari();
+    forged.trips = byId(makeTrip({ id: ONLINE, memberIds: [ME], createdBy: ME }));
+    forged.planEvents = byId({ ...step, tripId: ONLINE, ownerId: ME, title: 'Ailleurs', updatedAt: LATER });
+    const next = joinLuggage(there, paste(packLuggage(forged, settings, ME, Object.values(forged.trips), null)) as Luggage, uuid('bbbb', 9));
+    expect(Object.keys(next.tables.trips).sort()).toEqual([ROME, ONLINE].sort());
+    expect(next.tables.planEvents[step.id]).toEqual(step);
   });
 
   it('déjà quelqu’un dans l’icône : sa fiche se complète, sans rien remplacer', () => {

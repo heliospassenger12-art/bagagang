@@ -15,7 +15,7 @@ import { session, type SessionState } from '@/data/session';
 import { isStored } from '@/data/storage';
 import { syncState } from '@/data/syncState';
 import { base64ToBytes, utf8Encode } from '@/domain/bytes';
-import { joinLuggage, packLuggage, readLuggage } from '@/domain/luggage';
+import { joinLuggage, packLuggage, readLuggage, withoutTrips } from '@/domain/luggage';
 import { drawBytes, KEY_BYTES, keyToText, openJson, sealJson } from '@/domain/sealing';
 import { makeInviteCode, parseInviteCode } from '@/domain/sync';
 import type { Trip } from '@/domain/types';
@@ -73,7 +73,8 @@ export async function prepareLuggage(note: string): Promise<PackedLuggage | null
 
 /** À appeler DANS le toucher, avec une valise déjà prête : après une attente, Safari refuse de copier. */
 export async function copyLuggage({ text, code }: PackedLuggage): Promise<boolean> {
-  leaveForIcon(code);
+  // Un code d'ouverture protège BagaGang ici : la valise ne s'ouvre alors qu'avec le sien, tapé à la main.
+  leaveForIcon(session.get().webLock ? null : code);
   try {
     return await Clipboard.setStringAsync(text);
   } catch {
@@ -90,8 +91,11 @@ export async function readCopied(): Promise<string | null> {
   }
 }
 
-/** `account` : la personne avait un compte ; ses voyages en ligne reviennent en se connectant, sans code de secours à taper. */
-export type Resumed = { status: 'done'; trips: number; account: boolean } | { status: 'nothing' | 'needs-code' | 'wrong-code' | 'no-room' };
+/**
+ * `kept` : voyages de la valise déjà en ligne ici, laissés comme ils sont. `account` : la personne avait un compte ; ses voyages en ligne
+ * reviennent en se connectant, sans code de secours à taper.
+ */
+export type Resumed = { status: 'done'; trips: number; kept: number; account: boolean } | { status: 'nothing' | 'needs-code' | 'wrong-code' | 'no-room' };
 
 async function isSaved(): Promise<boolean> {
   const stored = (key: string, state: unknown) => isStored(key, JSON.stringify({ state, version: 1 }));
@@ -106,10 +110,11 @@ export async function unpackLuggage(text: string, typed?: string): Promise<Resum
   const code = typed === undefined ? leftForIcon() : parseInviteCode(typed);
   const content = code && openJson(sealed, await keyOf(code, salt), CONTEXT);
   if (!content) return { status: typed === undefined ? 'needs-code' : 'wrong-code' };
-  const luggage = readLuggage(content);
-  if (!luggage) return { status: 'nothing' };
+  const whole = readLuggage(content);
+  if (!whole) return { status: 'nothing' };
 
   const before = { tables: pickTables(), session: session.get(), sync: syncState.get() };
+  const luggage = withoutTrips(whole, new Set(before.sync.onlineTripIds));
   const { deviceUserId } = before.session;
   const signedIn = before.sync.accountUserId !== null;
   const me = deviceUserId && before.tables.users[deviceUserId] ? deviceUserId : null;
@@ -130,5 +135,8 @@ export async function unpackLuggage(text: string, typed?: string): Promise<Resum
     if (signedIn) void syncNow();
   }
   leaveForIcon(null);
-  return { status: 'done', trips: luggage.rows.trips.length, account: luggage.recoveryCode !== null };
+  // Au mieux : hors d'un toucher, un iPhone peut refuser. Le texte qui resterait est illisible sans son code.
+  await Clipboard.setStringAsync('').catch(() => false);
+  const trips = luggage.rows.trips.length;
+  return { status: 'done', trips, kept: whole.rows.trips.length - trips, account: luggage.recoveryCode !== null };
 }

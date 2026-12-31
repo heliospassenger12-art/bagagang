@@ -39,6 +39,7 @@ export const home = {
     shared: 'Les voyages partagés en ligne reviennent d’eux-mêmes quand vous vous connectez avec la même adresse.',
     sealed: 'Ce qui est copié est illisible sans son code, et ne passe pas par Internet.',
     after: 'Ensuite, ouvrez toujours BagaGang par son icône : ce que vous changez dans Safari n’y arrive plus.',
+    lock: 'Votre code d’ouverture ne suit pas non plus : remettez-le dans l’appli, dans Réglages › Sécurité.',
   },
   resume: {
     title: 'Reprendre mes voyages',
@@ -53,6 +54,11 @@ export const home = {
     done: {
       one: '{count} voyage repris',
       other: '{count} voyages repris',
+    },
+    /** Déjà partagés en ligne depuis cette appli : la copie de Safari, plus vieille, ne les remplace pas. */
+    kept: {
+      one: '{count} voyage déjà en ligne ici : il n’a pas changé',
+      other: '{count} voyages déjà en ligne ici : ils n’ont pas changé',
     },
   },
   memoriesHint: 'Photos, films et cartes postales',

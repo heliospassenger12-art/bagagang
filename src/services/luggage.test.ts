@@ -103,13 +103,15 @@ it('emporter puis reprendre : le voyage est là, sans rien à taper', async () =
   expect(leftForIcon()).toBe(packed.code);
 
   await icon();
-  expect(await unpackLuggage(packed.text)).toEqual({ status: 'done', trips: 1, account: false });
+  jest.mocked(Clipboard.setStringAsync).mockClear();
+  expect(await unpackLuggage(packed.text)).toEqual({ status: 'done', trips: 1, kept: 0, account: false });
   const [me] = db.list('users');
   expect(me.name).toBe('Zoé');
   expect(db.list('trips')).toEqual([expect.objectContaining({ name: 'Brest', memberIds: [me.id] })]);
   expect(session.get()).toMatchObject({ deviceUserId: me.id, currentUserId: me.id, onboardingDone: true, themePreference: 'dark' });
-  // Le code ne traîne pas.
+  // Ni le code ni le texte copié ne traînent.
   expect(leftForIcon()).toBeNull();
+  expect(jest.mocked(Clipboard.setStringAsync).mock.calls).toEqual([['']]);
   expect(JSON.stringify(await AsyncStorage.multiGet(await AsyncStorage.getAllKeys()))).not.toContain('Brest');
 });
 
@@ -124,6 +126,40 @@ it('le code n’a pas suivi : on le tape', async () => {
   expect(await unpackLuggage(` ${text}\n`, formatInviteCode(code).toLowerCase())).toMatchObject({ status: 'done', trips: 1 });
 });
 
+it('un code d’ouverture protège Safari : celui de la valise se tape, il ne passe pas dans l’icône tout seul', async () => {
+  safari();
+  session.set({ webLock: { salt: 's', print: 'p' } as never });
+  const packed = (await prepareLuggage(NOTE)) as PackedLuggage;
+  expect(await copyLuggage(packed)).toBe(true);
+  expect(leftForIcon()).toBeNull();
+  await icon();
+  expect(await unpackLuggage(packed.text)).toEqual({ status: 'needs-code' });
+});
+
+it('repris une deuxième fois, alors que le voyage est en ligne ici depuis : rien n’y change, ses amis restent', async () => {
+  safari();
+  const [{ id: brest }] = db.list('trips');
+  const first = (await prepareLuggage(NOTE)) as PackedLuggage;
+  // Safari garde sa vieille copie, où l'on est encore seul ; elle est renommée APRÈS, et un deuxième voyage y est né.
+  db.update('trips', brest, { name: 'Brest en mai' });
+  const [{ id: zoe }] = db.list('users');
+  db.insert('trips', makeTrip({ id: newId(), name: 'Nantes', memberIds: [zoe], createdBy: zoe }));
+  const second = (await prepareLuggage(NOTE)) as PackedLuggage;
+
+  await icon();
+  await unpackLuggage(first.text, first.code);
+  const [me] = db.list('users');
+  const bruno = { ...me, id: newId(), name: 'Bruno' };
+  db.insert('users', bruno);
+  db.update('trips', brest, { memberIds: [me.id, bruno.id] });
+  syncState.set({ accountUserId: me.id, onlineTripIds: [brest] });
+  const online = db.get('trips', brest);
+
+  expect(await unpackLuggage(second.text, second.code)).toMatchObject({ status: 'done', trips: 1, kept: 1 });
+  expect(db.get('trips', brest)).toEqual(online);
+  expect(db.list('trips').map((trip) => trip.name).sort()).toEqual(['Brest', 'Nantes']);
+});
+
 it('autre chose dans le presse-papiers', async () => {
   for (const text of ['', 'https://exemple.com', 'bagagang-valise.v1.court.bg2:AAAA']) expect(await unpackLuggage(text)).toEqual({ status: 'nothing' });
 });
@@ -136,7 +172,7 @@ it('avec un compte : son code de secours suit, à essayer seulement ; ses voyage
   expect(tripsOnlyHere()).toEqual([]);
   const packed = (await prepareLuggage(NOTE)) as PackedLuggage;
   await icon();
-  expect(await unpackLuggage(packed.text, packed.code)).toEqual({ status: 'done', trips: 0, account: true });
+  expect(await unpackLuggage(packed.text, packed.code)).toEqual({ status: 'done', trips: 0, kept: 0, account: true });
   expect(db.list('trips')).toEqual([]);
   expect(syncState.get()).toMatchObject({ accountUserId: null, recoveryCode: null, pendingRecoveryCode: recoveryCode });
 });
