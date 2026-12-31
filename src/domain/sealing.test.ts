@@ -15,6 +15,7 @@ import {
   newKey,
   newRecoveryCode,
   openCard,
+  openJson,
   openKeyring,
   openRow,
   openText,
@@ -22,6 +23,7 @@ import {
   pickCard,
   readOwnCard,
   sealCard,
+  sealJson,
   sealKeyring,
   sealRow,
   sealText,
@@ -61,6 +63,12 @@ describe('textes chiffrés', () => {
   it('deux textes courts ont la même taille, et le même texte donne deux résultats différents', () => {
     expect(sealText('oui', KEY, 'x', random)).toHaveLength(sealText('non merci', KEY, 'x', random).length);
     expect(sealText('oui', KEY, 'x', random)).not.toBe(sealText('oui', KEY, 'x', random));
+  });
+
+  it('un contenu imbriqué à l’excès est illisible, comme un contenu abîmé', () => {
+    const deep = '['.repeat(8000) + ']'.repeat(8000);
+    expect(openJson(sealText(`{"a":${deep}}`, KEY, 'x', random), KEY, 'x')).toBeNull();
+    expect(openJson(sealJson({ a: [{ b: { c: [1] } }] }, KEY, 'x', random), KEY, 'x')).toEqual({ a: [{ b: { c: [1] } }] });
   });
 
   it('refuse un tirage au sort en panne', () => {

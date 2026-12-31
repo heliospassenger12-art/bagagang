@@ -20,6 +20,7 @@ import { sha256 } from '@noble/hashes/sha2.js';
 
 import { cleanAvatar } from './avatar/options';
 import { base64ToBytes, bytesToBase64, utf8Decode, utf8Encode } from './bytes';
+import { tooDeep } from './depth';
 import { checkedCard, checkedSecret } from './sealedShape';
 
 type Row = Record<string, unknown>;
@@ -77,13 +78,13 @@ export function sealJson(value: unknown, key: Uint8Array, context: string, rando
   return sealText(JSON.stringify(value), key, context, random);
 }
 
-/** L'objet chiffré, ou `null`. */
+/** L'objet chiffré, ou `null` (contenu imbriqué à l'excès compris : `depth.ts`). */
 export function openJson(sealed: unknown, key: Uint8Array, context: string): Row | null {
   const text = openText(sealed, key, context);
   if (text === null) return null;
   try {
     const value: unknown = JSON.parse(text);
-    return typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Row) : null;
+    return typeof value === 'object' && value !== null && !Array.isArray(value) && !tooDeep(value) ? (value as Row) : null;
   } catch {
     return null;
   }

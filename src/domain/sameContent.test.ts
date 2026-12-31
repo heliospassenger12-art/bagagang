@@ -38,6 +38,11 @@ describe('sameContent', () => {
     expect(sameContent(same, same)).toBe(true);
   });
 
+  it('un contenu imbriqué à l’excès est « différent », sans planter', () => {
+    const deep = (): unknown => JSON.parse('['.repeat(20_000) + ']'.repeat(20_000));
+    expect(sameContent(deep(), deep())).toBe(false);
+  });
+
   it('une ligne de la base et sa copie relue en ligne', () => {
     const album = makeAlbum({ id: 'a1', ownerId: 'u1' });
     const { coverMediaId, ...rest } = album;

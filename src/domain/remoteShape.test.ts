@@ -133,6 +133,14 @@ describe('ligne reçue du serveur', () => {
     expect(fromRemoteRow('profiles', { id: 'p' })).not.toHaveProperty('tripBudgets');
   });
 
+  it('vide un champ imbriqué à l’excès, qui bloquerait l’enregistrement du téléphone', () => {
+    const deep = (): unknown => JSON.parse('['.repeat(8000) + ']'.repeat(8000));
+    const row = { id: 'x', title: 'Film', edit: { a: deep() }, design: { front: deep() }, inconnu: deep() };
+    expect(sanitizeRemoteRow('montages', row)).toEqual({ id: 'x', title: 'Film', edit: {}, design: null, inconnu: null });
+    expect(sanitizeRemoteRow('postcards', { id: 'x', design: { front: deep() }, sends: [{ id: deep() }] })).toEqual({ id: 'x', design: {}, sends: [] });
+    expect(sanitizeRemoteRow('tickets', { id: 'x', barcode: { format: deep() } })).toEqual({ id: 'x', barcode: null });
+  });
+
   it('ne crée pas de champ absent', () => {
     expect(sanitizeRemoteRow('messages', { id: 'x' })).toEqual({ id: 'x' });
     expect(sanitizeRemoteRow('checklists', { id: 'c', sharedWith: ['u1', 3] })).toEqual({ id: 'c', sharedWith: ['u1'] });

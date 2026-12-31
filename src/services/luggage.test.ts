@@ -10,10 +10,12 @@ import { newId } from '@/data/ids';
 import { session } from '@/data/session';
 import { flushStorage } from '@/data/storage';
 import { syncState } from '@/data/syncState';
+import { MOST_LEVELS, tooDeep } from '@/domain/depth';
 import { formatInviteCode } from '@/domain/sync';
 import { makeTrip } from '@/domain/testing';
 import type { TableName } from '@/domain/types';
 
+import { pickTables } from './accountShelf';
 import { createDemoTrip } from './demo';
 import { copyLuggage, prepareLuggage, tripsOnlyHere, unpackLuggage, type PackedLuggage } from './luggage';
 import { leftForIcon } from './webApp';
@@ -203,6 +205,8 @@ it('l’exemple reste ; un vrai voyage aussi rempli que lui arrive en entier', a
   const before = tables.map((table) => [table, count(table)]);
   expect(Math.min(...before.map(([, rows]) => rows as number))).toBeGreaterThan(0);
   const packed = (await prepareLuggage(NOTE)) as PackedLuggage;
+  // Loin de la limite au-delà de laquelle un contenu est refusé (`depth.ts`).
+  expect(tooDeep({ me: '', rows: pickTables() }, MOST_LEVELS / 2)).toBe(false);
   await icon();
   expect(await unpackLuggage(packed.text, packed.code)).toMatchObject({ status: 'done', trips: 2 });
   expect(tables.map((table) => [table, count(table)])).toEqual(before);

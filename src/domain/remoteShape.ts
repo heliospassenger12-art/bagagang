@@ -6,6 +6,7 @@
  *
  * Fichier PUR (aucun import React/Expo).
  */
+import { tooDeep } from './depth';
 import { readJourney, readSource } from './journey';
 import { isPlaceKind } from './places';
 import { readPlace } from './sharedPlace';
@@ -179,7 +180,7 @@ const JSON_COLUMNS: Record<string, Record<string, (value: unknown) => unknown>> 
  * champs présents : une colonne absente reste absente.
  */
 export function sanitizeRemoteRow(table: string, row: Row): Row {
-  const out: Row = { ...row };
+  const out: Row = Object.fromEntries(Object.entries(row).map(([field, value]) => [field, tooDeep(value) ? null : value]));
   for (const [field, required] of Object.entries(FILE_COLUMNS[table] ?? {})) {
     if (!(field in out) || out[field] === null) continue;
     out[field] = safeFileValue(out[field]) ?? (required ? '' : null);

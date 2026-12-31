@@ -7,7 +7,7 @@ import { session, type SessionState } from '@/data/session';
 import { syncState, type SyncState } from '@/data/syncState';
 import { PLAIN_LOOK, writeAvatar } from '@/domain/avatar/options';
 import { readInviteCard, writeInviteCard } from '@/domain/inviteCard';
-import { keyFromText, openCard, openKeyring, sealContext, sealJson } from '@/domain/sealing';
+import { keyFromText, openCard, openKeyring, openText, sealContext, sealJson, sealText } from '@/domain/sealing';
 import { fromRemoteRow, type RemoteRow } from '@/domain/sync';
 import { makeExpense, makeMessage, makeTrip } from '@/domain/testing';
 import type { ID, User, UserProfile } from '@/domain/types';
@@ -405,6 +405,20 @@ describe('un serveur malhonnête', () => {
     change('expenses', DINNER, { sealed: sealJson(forged, key, sealContext('expenses', DINNER, TRIP), secureRandom) });
     await settle();
     expect(titles()).toEqual(['Dîner', 'Taxi']);
+  });
+
+  it('une ligne imbriquée des milliers de fois est ignorée : les autres arrivent, et le téléphone s’enregistre encore', async () => {
+    await both();
+    const key = keyFromText(syncState.get().tripKeys[TRIP]) as Uint8Array;
+    const contents = (id: ID) => openText(server.tables.expenses.get(id)?.sealed, key, sealContext('expenses', id, TRIP))!.trimEnd();
+    const write = (id: ID, text: string) => change('expenses', id, { sealed: sealText(text, key, sealContext('expenses', id, TRIP), secureRandom) });
+    const deep = '['.repeat(8000) + ']'.repeat(8000);
+    write(DINNER, contents(DINNER).replace(/"shares":\[.*?\]/, `"shares":${deep}`));
+    write(TAXI, contents(TAXI).replace('"Taxi"', '"Taxi du soir"'));
+    expect(contents(DINNER)).toContain(deep);
+    await settle();
+    expect(titles()).toEqual(['Dîner', 'Taxi du soir']);
+    expect(() => JSON.stringify(snapshot())).not.toThrow();
   });
 });
 
