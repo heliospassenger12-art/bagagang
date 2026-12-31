@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import type { GeoPoint } from '@/domain/itinerary';
@@ -21,10 +22,12 @@ export interface PeopleCardProps {
   onPick: (id: ID) => void;
   /** Des personnes inventées : on ne propose pas d'aller les rejoindre. */
   invented: boolean;
+  /** Au-dessus de la liste : qui voit où je suis. */
+  header?: ReactNode;
 }
 
 /** Qui est où, en bas de la carte ; toucher une ligne va voir la personne. */
-export function PeopleCard({ people, mine, now, selectedId, onPick, invented }: PeopleCardProps) {
+export function PeopleCard({ people, mine, now, selectedId, onPick, invented, header }: PeopleCardProps) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
   const toast = useToast();
@@ -34,6 +37,12 @@ export function PeopleCard({ people, mine, now, selectedId, onPick, invented }: 
   };
   return (
     <View style={[elevation(theme, 'lg'), { backgroundColor: colors.surface, borderRadius: radius.xl }]} testID="position-people">
+      {header ? (
+        <>
+          <View style={{ paddingHorizontal: spacing.lg, paddingVertical: spacing.md }}>{header}</View>
+          <Divider />
+        </>
+      ) : null}
       <ScrollView style={{ maxHeight: MOST, borderRadius: radius.xl }} showsVerticalScrollIndicator={false}>
         {people.map((person, index) => {
           const where = whereText(person, mine, now);

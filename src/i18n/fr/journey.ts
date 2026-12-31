@@ -58,6 +58,8 @@ export const journey = {
   /** L'heure jouée par le film : « 17:42 ». */
   playing: '{badge} · {time}',
   count: { one: '{count} en route', other: '{count} en route' },
+  /** Personne en route pour l'instant. */
+  trips: { one: '{count} trajet', other: '{count} trajets' },
 
   mine: {
     title: 'Mes trajets',

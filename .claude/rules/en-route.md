@@ -49,11 +49,14 @@ paths:
   PERSONNE choisie, avec sa fin tenue par le serveur ; la position est scellée pour elle seule (`sealLetter` : son adresse, puis la clé du voyage), donc
   seulement dans un voyage chiffré et en ligne. Que la DERNIÈRE position, jamais d'historique ; reçue, elle reste en mémoire. Seul l'appareil où le partage
   a commencé envoie, seulement app ouverte (`PositionSender`, à la racine) : jamais de position en arrière-plan. Toujours montrer l'ÂGE d'une position.
-  Bloquer, se déconnecter ou réinitialiser arrête le partage, où qu'il ait commencé ; sans réseau, on le DIT avant (`confirmHidden`). Partages et arrêts partent dans l'ordre (`inLine`). Base en ligne à jour depuis le 26/12. Entrées : l'épingle de l'onglet Groupe, et une carte sur la page du voyage quand quelqu'un partage.
+  Bloquer, se déconnecter ou réinitialiser arrête le partage, où qu'il ait commencé ; sans réseau, on le DIT avant (`confirmHidden`). Partages et arrêts partent dans l'ordre (`inLine`). Base en ligne à jour depuis le 26/12. Entrées : le bouton « Où est le gang ? » de
+  l'onglet Groupe (à partir de deux ; jamais une épingle sans mot), et une carte sur la page du voyage quand quelqu'un partage. La carte dit TOUJOURS qui voit où
+  JE suis (`seenByText`, `SeenByLine`) : « Personne… » seulement si le serveur l'a confirmé ; un arrêt fait sans réseau se dit, et part dès son retour.
+- Liste du gang : une ligne = le prénom, puis les deux heures EN PREMIER (`rideWhen`), puis les villes : une heure ne se coupe jamais.
 - **Les véhicules en 3D** (`src/earth/travellers/` ; formes `public/earth/vehicles/`, portraits) : GÉNÉRÉS par `docs/vehicules/` (Higgsfield, puis nos
   couleurs). Des dessins : ni livrée ni logo d'une compagnie. « BagaGang » sur leurs flancs est le nom de l'APP, écrit à
   l'affichage, partout sauf sur le radar (vrais trains et avions) : police et place dans `src/earth/cinema/nameplate.ts`, seul endroit à changer
-  (`docs/vehicules/README.md`).
+  (`docs/vehicules/README.md`). Un train raconté tient EN ENTIER sur son chemin (`drawnAt`) : la queue en gare au départ, la tête en gare à l'arrivée.
 - **Le radar** (`src/features/radar/`, filtres « Avions » et « Trains » du globe ; sources et règles : `docs/radar/README.md`) : ÉTEINT par défaut, un seul à
   la fois ; toucher un véhicule = sa fiche, puis « Monter à bord ». `useGlobeRadar` tient la caméra et la météo ; `useTrainRadar` et `usePlaneRadar`, les
   véhicules. Trains : horaires en direct de la SNCF, position CALCULÉE, toujours dit. Avions : positions VRAIES d'adsb.lol, 75 s de retard, jamais au-delà

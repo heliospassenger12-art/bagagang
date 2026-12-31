@@ -77,7 +77,7 @@ export class Track {
     return this.distanceAt(ms + 1000) - this.distanceAt(ms - 1000) > 0.5;
   }
 
-  /** Où l'on est après cette distance ; au-delà des deux bouts, on prolonge tout droit (la queue d'un train en gare). */
+  /** Où l'on est après cette distance ; au-delà des deux bouts, on prolonge tout droit (l'arrière d'un car à la gare). */
   placeAt(distance: number): Place {
     const { points, far } = this;
     const last = points.length - 1;

@@ -177,6 +177,47 @@ describe('voyageurs en route', () => {
     expect(aboveClouds({ ...ride, metres: 500 })).toBe(0);
   });
 
+  it('un train tient en entier sur son chemin : la queue en gare au départ, la tête en gare à l’arrivée', () => {
+    // Marseille → Lyon, tout droit vers le nord : derrière la gare, c'est la mer.
+    const track: TrackPoint[] = [[5.38, 43.3, 0, T0], [5.38, 45.76, 0, T0 + 2 * HOUR]];
+    const list = new Rides();
+    list.update([{ id: 't', kind: 'train', track, color: '#F2603F' }]);
+    const seen = (at: number, perPixel: number) => {
+      list.clock = { from: at, at: Date.now(), speed: 0 };
+      list.frame(perPixel, true);
+      const lats = bodyOf(list.find('t')!).map(({ lat }) => lat);
+      return { head: Math.max(...lats), tail: Math.min(...lats) };
+    };
+    for (const perPixel of [10, 400]) {
+      expect(seen(T0 - HOUR, perPixel).tail).toBeCloseTo(43.3, 6);
+      expect(seen(T0 + 9 * HOUR, perPixel).head).toBeCloseTo(45.76, 6);
+      // À mi-chemin, il est à mi-chemin ; et il avance toujours.
+      const half = seen(T0 + HOUR, perPixel);
+      expect((half.head + half.tail) / 2).toBeCloseTo(44.53, 6);
+      expect(seen(T0 + 0.1 * HOUR, perPixel).tail).toBeGreaterThan(43.3);
+    }
+    // De très loin, il est plus long que son chemin : posé au milieu, autant devant que derrière.
+    const wide = seen(T0, 9000);
+    expect((wide.head + wide.tail) / 2).toBeCloseTo(44.53, 6);
+  });
+
+  it('un retard annoncé à un train raconté : il repart de l’endroit où on le voit', () => {
+    const list = new Rides();
+    const late = (hours: number): EarthTraveller => ({ id: 't', kind: 'train', color: '#F2603F', track: [[5, 44, 0, T0], [5, 46, 0, T0 + (2 + hours) * HOUR]] });
+    list.clock = { from: T0 + HOUR, at: Date.now(), speed: 0 };
+    const time = jest.spyOn(performance, 'now').mockReturnValue(1000);
+    list.update([late(0)]);
+    list.frame(300, false);
+    const { lat } = list.find('t')!;
+    list.update([late(1)]);
+    list.frame(300, false);
+    expect(list.find('t')!.lat).toBeCloseTo(lat, 5);
+    time.mockReturnValue(9000);
+    list.frame(300, false);
+    expect(list.find('t')!.lat).toBeLessThan(lat - 0.2);
+    time.mockRestore();
+  });
+
   it('le doigt répond sur toute la longueur : la tête, et la queue du train', () => {
     const long = (id: string) => {
       const ride = rides.find(id)!;

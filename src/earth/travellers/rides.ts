@@ -25,6 +25,8 @@ const GROW_MS = 170;
 const SLIDE_MS = 1600;
 /** Plus près, l'écart ne se voit pas ; plus loin de son nouveau chemin, il n'est plus dessus. */
 const SLIDE = { least: 40, aside: 3000 };
+/** Ce qu'un train occupe devant et derrière sa place, en longueurs de véhicule : il traîne deux voitures. */
+const TRAIN_REACH = { head: 0.45, tail: 2.25 };
 /** Hauteur de vol dessinée (points) : à sa vraie hauteur, un avion toucherait presque le sol. */
 const LIFT = { share: 0.16, least: 14, most: 84, small: 7 };
 
@@ -140,15 +142,31 @@ function sameWay(a: EarthTraveller['track'], b: EarthTraveller['track']): boolea
 }
 
 /** De l'endroit où on le voit à celui où il devrait être. */
-function slideOf(track: Track, spot: { lon: number; lat: number }, now: number): Ride['slide'] {
-  const { distance, away } = track.nearest(spot);
-  const metres = distance - track.distanceAt(now);
+function slideOf(track: Track, old: Ride, now: number): Ride['slide'] {
+  const { distance, away } = track.nearest(old);
+  const metres = distance - drawnAt({ ...old, track }, now);
   return away < SLIDE.aside && Math.abs(metres) > SLIDE.least ? { metres, since: performance.now() } : null;
 }
 
-/** Distance parcourue sur son chemin à l'heure `now`, glissement compris. */
-function distanceOf({ track, slide }: Pick<Ride, 'track' | 'slide'>, now: number): number {
-  return track.distanceAt(now) + (slide ? slide.metres * (1 - smooth(0, SLIDE_MS, performance.now() - slide.since)) : 0);
+type Placed = Pick<Ride, 'track' | 'traveller' | 'size'>;
+
+/**
+ * Où le dessiner sur son chemin à l'heure `now`. Un train est dessiné bien plus long qu'en vrai : au départ, il a la queue
+ * en gare, et à l'arrivée, la tête. Sinon ses voitures dépassent derrière la ville, jusque dans la mer.
+ */
+function drawnAt({ track, traveller: { kind, small }, size }: Placed, now: number): number {
+  const distance = track.distanceAt(now);
+  if (kind !== 'train' || small) return distance;
+  const [head, tail] = [TRAIN_REACH.head * size, TRAIN_REACH.tail * size];
+  const room = track.length - head - tail;
+  // Vu de très loin, il est plus long que son chemin : il se pose au milieu.
+  return room > 0 ? tail + (distance / track.length) * room : (track.length + tail - head) / 2;
+}
+
+/** La même place, glissement compris. */
+function distanceOf(ride: Placed & Pick<Ride, 'slide'>, now: number): number {
+  const { slide } = ride;
+  return drawnAt(ride, now) + (slide ? slide.metres * (1 - smooth(0, SLIDE_MS, performance.now() - slide.since)) : 0);
 }
 
 function lengthOf({ kind, small, picked }: EarthTraveller, scene: boolean, perPixel: number): number {
@@ -162,7 +180,7 @@ function lengthOf({ kind, small, picked }: EarthTraveller, scene: boolean, perPi
 /** Le doigt répond sur tout le véhicule : quelques places de sa tête à sa queue (un train en traîne trois longueurs). */
 export function bodyOf({ traveller: { kind, small }, track, distance, size }: Ride): readonly { lon: number; lat: number; metres: number }[] {
   if (small) return [track.placeAt(distance)];
-  const [head, tail] = kind === 'train' ? [0.45, 2.25] : [0.35, 0.35];
+  const { head, tail } = kind === 'train' ? TRAIN_REACH : { head: 0.35, tail: 0.35 };
   const steps = kind === 'train' ? 8 : 2;
   return Array.from({ length: steps + 1 }, (_, i) => track.placeAt(distance + size * (head - ((head + tail) * i) / steps)));
 }

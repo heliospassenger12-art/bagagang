@@ -22,7 +22,7 @@ import { Button, elevation, IconButton, Text, useSafeInsets, useTheme, useToast 
 import { canBoard } from './aboard';
 import { AboardView } from './AboardView';
 import type { Scene } from './film';
-import { rideStatus } from './journeyDisplay';
+import { rideHours } from './journeyDisplay';
 import { meetPlaceUrl } from './meetPlace';
 import { RideCard } from './RideCard';
 import { RideList } from './RideList';
@@ -230,7 +230,7 @@ export function RideStage({ kind, rides, skies, realNow, opens, filmFor, onBack,
   const zone = (selected ?? rides[0]).journey.from.timezone;
   const title = film ? t('journey.playing', { badge, time: formatTime(new Date(now).toISOString(), zone) }) : t(onMine ? 'journey.short' : 'journey.title');
   const about = kind === 'example' ? t('journey.example.note') : kind === 'preview' ? t('journey.preview.note') : film ? t('journey.preview.fast') : null;
-  const caption = about ?? (moving > 0 ? tn('journey.count', moving) : rideStatus(rides[0].journey, realNow));
+  const caption = about ?? (moving > 0 ? tn('journey.count', moving) : selected ? rideHours(selected.journey) : tn('journey.trips', rides.length));
 
   const own = selected?.mine && actionsFor ? actionsFor(selected) : null;
   const canMeet = kind === 'live' && !film && selected && !selected.mine && (phase === 'moving' || phase === 'due' || phase === 'soon');

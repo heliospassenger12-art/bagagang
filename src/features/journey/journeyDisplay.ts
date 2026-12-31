@@ -1,4 +1,4 @@
-import { formatDateTime, formatTime } from '@/domain/dates';
+import { formatDateTime, formatDayShort, formatTime, zonedDayOf } from '@/domain/dates';
 import { journeyPhase, journeyTimes, type Journey, type JourneyVehicle } from '@/domain/journey';
 import type { SharedJourney } from '@/domain/onTheWay';
 import type { ID, User } from '@/domain/types';
@@ -58,6 +58,20 @@ export function rideTimes(journey: Journey): { departure: string; arrival: strin
     arrival: journey.estimated && !journey.arrivedAt ? t('journey.about', { time: arrival }) : arrival,
     late: late > 0 ? t('journey.late', { time: durationLabel(late) }) : null,
   };
+}
+
+/** « 15:06 → 16:56 » : assez court pour tenir partout. */
+export function rideHours(journey: Journey): string {
+  const { departure, arrival } = rideTimes(journey);
+  return `${departure} → ${arrival}`;
+}
+
+/** Dans la liste du gang, les heures d'abord : « 15:06 → 16:56 · ven. 15 janv. », puis « 15:06 → 16:56 · arrive dans 42 min ». */
+export function rideWhen(journey: Journey, now: number): string {
+  const status = rideStatus(journey, now);
+  const start = new Date(journeyTimes(journey).start).toISOString();
+  const rest = journeyPhase(journey, now) === 'planned' ? formatDayShort(zonedDayOf(start, journey.from.timezone)) : status.charAt(0).toLowerCase() + status.slice(1);
+  return `${rideHours(journey)} · ${rest}`;
 }
 
 export const rideTitle = ({ from, to }: Pick<Journey, 'from' | 'to'>): string => `${from.name} → ${to.name}`;

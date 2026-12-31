@@ -31,7 +31,7 @@ const people = [['me', 'Alice'], ['lea', 'Léa'], ['tom', 'Tom']].map(([id, name
 const trip = makeTrip({ id: 't', memberIds: ['me', 'lea', 'tom'] });
 const ctx = { tripId: 't', trip, me: people[0], members: people, usersById: Object.fromEntries(people.map((one) => [one.id, one])) } as unknown as ShareSheetProps['ctx'];
 const positions = (over: Partial<ShareSheetProps['positions']> = {}): ShareSheetProps['positions'] => ({
-  seen: [], mine: [], now: Date.now(), block: null, failing: false, offline: false, refresh: jest.fn(), ...over,
+  seen: [], mine: [], now: Date.now(), block: null, failing: false, known: true, stopping: false, offline: false, refresh: jest.fn(), ...over,
 });
 
 let root: Root;

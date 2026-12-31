@@ -3,11 +3,11 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import type { ID } from '@/domain/types';
 import { Divider, elevation, Icon, PressableScale, Text, useTheme } from '@/ui';
 
-import { rideLabel, rideStatus, rideTitle } from './journeyDisplay';
+import { rideLabel, rideTitle, rideWhen } from './journeyDisplay';
 import type { StageRide } from './stageRide';
 import { VehiclePortrait } from './VehiclePortrait';
 
-const ROW = 62;
+const ROW = 78;
 /** Trois lignes et demie : on voit qu'il y en a d'autres. */
 const MOST = ROW * 3.5;
 
@@ -27,14 +27,17 @@ export function RideList({ rides, now, onPick }: { rides: readonly StageRide[]; 
               scaleTo={0.98}
               accessibilityRole="button"
               accessibilityLabel={rideLabel(names, journey, now)}
-              style={[styles.row, { gap: spacing.md, paddingHorizontal: spacing.lg }]}
+              style={[styles.row, { gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }]}
               testID={`journey-row-${id}`}>
               <View style={[styles.portrait, { backgroundColor: colors.surfaceAlt, borderRadius: radius.md, borderColor: color }]}>
                 <VehiclePortrait vehicle={journey.vehicle} width={50} />
               </View>
               <View style={styles.flex}>
                 <Text variant="subhead" weight="semibold" numberOfLines={1}>
-                  {names} · {rideStatus(journey, now)}
+                  {names}
+                </Text>
+                <Text variant="footnote" weight="medium" testID={`journey-when-${id}`}>
+                  {rideWhen(journey, now)}
                 </Text>
                 <Text variant="footnote" tone="secondary" numberOfLines={1}>
                   {rideTitle(journey)}
@@ -50,7 +53,7 @@ export function RideList({ rides, now, onPick }: { rides: readonly StageRide[]; 
 }
 
 const styles = StyleSheet.create({
-  row: { height: ROW, flexDirection: 'row', alignItems: 'center' },
+  row: { minHeight: ROW, flexDirection: 'row', alignItems: 'center' },
   portrait: { width: 62, height: 40, alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
   flex: { flex: 1, minWidth: 0 },
 });

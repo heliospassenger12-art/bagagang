@@ -59,7 +59,7 @@ export function RideCard({ ride, now, moment, way, note, onStep, actions }: Ride
           <Text variant="headline" numberOfLines={1}>
             {names}
           </Text>
-          <Text variant="subhead" weight="medium" tone="secondary" numberOfLines={1} testID="journey-ride-status">
+          <Text variant="subhead" weight="medium" tone="secondary" numberOfLines={2} testID="journey-ride-status">
             {rideStatus(journey, now)}
           </Text>
         </View>

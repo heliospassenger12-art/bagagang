@@ -56,7 +56,7 @@ function TodayCard({ ctx, rides, now }: { ctx: TripContext; rides: Ride[]; now: 
             <Text variant="headline" numberOfLines={1}>
               {names}
             </Text>
-            <Text variant="subhead" weight="medium" tone="secondary" numberOfLines={1}>
+            <Text variant="subhead" weight="medium" tone="secondary" numberOfLines={2}>
               {rideStatus(journey, now)}
               {others > 0 ? ` · ${tn('journey.more', others)}` : ''}
             </Text>

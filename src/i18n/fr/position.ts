@@ -12,6 +12,14 @@ export const position = {
     offline: 'Pas de réseau',
   },
 
+  /** Qui voit où JE suis : la réponse est toujours écrite sur la carte. */
+  me: {
+    nobody: 'Personne ne voit où vous êtes',
+    seen: { one: '{names} voit où vous êtes', other: '{names} voient où vous êtes' },
+    everyone: 'Tout le gang voit où vous êtes',
+    stopping: 'Votre dernière position reste visible jusqu’au retour du réseau',
+  },
+
   infoTitle: 'Qui voit quoi ?',
   infoChoice: 'Rien n’est partagé tant que vous ne l’avez pas décidé. Vous choisissez avec qui, et pour combien de temps.',
   infoOpen: 'Votre position part seulement quand BagaGang est ouvert. Ensuite, on voit la dernière, avec son âge.',

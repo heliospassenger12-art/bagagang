@@ -23,7 +23,8 @@ import { Button, elevation, IconButton, InfoButton, initialsOf, Text, useSafeIns
 
 import { examplePeople } from './example';
 import { PeopleCard } from './PeopleCard';
-import { ageText, type MapPerson } from './positionDisplay';
+import { ageText, seenByText, type MapPerson } from './positionDisplay';
+import { SeenByLine } from './SeenByLine';
 import { ShareSheet } from './ShareSheet';
 import { MAP_MS, usePositions } from './usePositions';
 
@@ -59,11 +60,10 @@ function Positions({ ctx }: { ctx: TripContext }) {
   if (example) return <ExampleStage people={example} destination={trip.destination} onBack={() => setExample(null)} />;
   const caption = offline
     ? t('position.caption.offline')
-    : mine.length > 0
-      ? t('position.caption.mine')
-      : people.length > 0
-        ? tn('position.caption.seen', people.length)
-        : t('position.caption.nobody');
+    : people.length > 0
+      ? tn('position.caption.seen', people.length)
+      : t(mine.length > 0 ? 'position.caption.mine' : 'position.caption.nobody');
+  const seenBy = seenByText(positions, members.filter(({ id }) => id !== me.id));
   return (
     <Stage
       people={people}
@@ -74,8 +74,9 @@ function Positions({ ctx }: { ctx: TripContext }) {
       caption={caption}
       onBack={back}
       action={<Button title={t(mine.length > 0 ? 'position.share.ongoing' : 'position.share.short')} accessibilityLabel={t(mine.length > 0 ? 'position.share.active' : 'position.share.action')} icon="location" size="sm" variant={mine.length > 0 ? 'accent' : 'tonal'} onPress={() => setSheet(true)} testID="position-share" />}
+      seenBy={seenBy ? <SeenByLine {...seenBy} /> : null}
       empty={
-        <EmptyCard failing={failing || offline} sharing={mine.length > 0} onShare={() => setSheet(true)} onExample={() => setExample(examplePeople(trip.destination, members.map(({ name }) => name), Date.now()))} />
+        <EmptyCard failing={failing || offline} sharing={mine.length > 0} seenBy={seenBy ? <SeenByLine {...seenBy} /> : null} onShare={() => setSheet(true)} onExample={() => setExample(examplePeople(trip.destination, members.map(({ name }) => name), Date.now()))} />
       }>
       <ShareSheet ctx={ctx} positions={positions} visible={sheet} onClose={() => setSheet(false)} />
     </Stage>
@@ -87,7 +88,7 @@ function ExampleStage({ people, destination, onBack }: { people: MapPerson[]; de
   return <Stage people={people} own={null} now={now} destination={destination} title={t('position.example.badge')} caption={t('position.caption.example')} onBack={onBack} backLabel={t('position.example.back')} invented />;
 }
 
-function EmptyCard({ failing, sharing, onShare, onExample }: { failing: boolean; sharing: boolean; onShare: () => void; onExample: () => void }) {
+function EmptyCard({ failing, sharing, seenBy, onShare, onExample }: { failing: boolean; sharing: boolean; seenBy: React.ReactNode; onShare: () => void; onExample: () => void }) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
   const lines = [t('position.infoChoice'), t('position.infoOpen'), t('position.infoSecret'), t('position.infoEnd')];
@@ -104,6 +105,7 @@ function EmptyCard({ failing, sharing, onShare, onExample }: { failing: boolean;
         </View>
         <InfoButton title={t('position.infoTitle')} lines={lines} testID="position-info" />
       </View>
+      {seenBy}
       {sharing ? null : <Button title={t('position.share.action')} icon="location" variant="accent" size="lg" fullWidth onPress={onShare} testID="position-start" />}
       <Button title={t('position.example.action')} icon="eye-outline" variant="ghost" fullWidth onPress={onExample} testID="position-example" />
     </View>
@@ -120,13 +122,15 @@ interface StageProps {
   onBack: () => void;
   backLabel?: string;
   action?: React.ReactNode;
+  /** Qui voit où je suis. */
+  seenBy?: React.ReactNode;
   empty?: React.ReactNode;
   invented?: boolean;
   children?: React.ReactNode;
 }
 
 /** La Terre en 3D, chacun à sa dernière position, et la liste en bas. */
-function Stage({ people, own, now, destination, title, caption, onBack, backLabel, action, empty, invented = false, children }: StageProps) {
+function Stage({ people, own, now, destination, title, caption, onBack, backLabel, action, seenBy, empty, invented = false, children }: StageProps) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
   const insets = useSafeInsets();
@@ -204,7 +208,7 @@ function Stage({ people, own, now, destination, title, caption, onBack, backLabe
         </View>
       ) : null}
       <View style={[styles.floating, { left: spacing.md, right: spacing.md, bottom: spacing.sm + insets.bottom }]} onLayout={(event) => setCardHeight(Math.round(event.nativeEvent.layout.height))} pointerEvents="box-none">
-        {people.length > 0 ? <PeopleCard people={people} mine={own?.fix ?? null} now={now} selectedId={selected} onPick={pick} invented={invented} /> : empty}
+        {people.length > 0 ? <PeopleCard people={people} mine={own?.fix ?? null} now={now} selectedId={selected} onPick={pick} invented={invented} header={seenBy} /> : empty}
       </View>
       <View
         style={[styles.top, { paddingTop: insets.top + spacing.sm, paddingBottom: spacing.xs, paddingHorizontal: spacing.lg, gap: spacing.sm }]}

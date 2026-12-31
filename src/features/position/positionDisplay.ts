@@ -3,7 +3,9 @@ import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl, havers
 import { shareEnd, type Fix, type ShareLength } from '@/domain/livePosition';
 import type { ID, Trip } from '@/domain/types';
 import { timeLeft } from '@/features/journey/journeyDisplay';
-import { t } from '@/i18n';
+import { joinNames } from '@/features/planning/subgroupDisplay';
+import { t, tn } from '@/i18n';
+import type { MyShare } from '@/services/livePositions';
 
 /** Quelqu'un sur la carte : sa dernière position, et quand il l'a donnée. */
 export interface MapPerson {
@@ -38,6 +40,28 @@ export function untilText(endsAt: number, now: number): string {
   const tz = deviceTimeZone();
   const [end, today] = [endsAt, now].map((at) => new Date(at).toISOString());
   return t('position.share.until', { time: zonedDayOf(end, tz) === zonedDayOf(today, tz) ? formatTime(end, tz) : formatDateTime(end, tz) });
+}
+
+export interface MySharing {
+  mine: readonly Pick<MyShare, 'viewerId' | 'endsAt'>[];
+  /** Le serveur a répondu : aucun autre de mes appareils ne partage à mon insu. */
+  known: boolean;
+  /** Un arrêt fait sans réseau n'est pas encore arrivé au serveur. */
+  stopping: boolean;
+  now: number;
+}
+
+/** Qui voit où JE suis, en une ligne ; `null` : on n'en est pas sûr, et on ne rassure pas à tort. */
+export function seenByText({ mine, known, stopping, now }: MySharing, others: readonly { id: ID; name: string }[]): { text: string; seen: boolean } | null {
+  if (mine.length === 0) {
+    if (stopping) return { text: t('position.me.stopping'), seen: true };
+    return known ? { text: t('position.me.nobody'), seen: false } : null;
+  }
+  const names = others.filter(({ id }) => mine.some(({ viewerId }) => viewerId === id)).map(({ name }) => name);
+  const who = names.length === 0 ? t('position.card.mine') : others.length > 1 && names.length === others.length ? t('position.me.everyone') : tn('position.me.seen', names.length, { names: joinNames(names) });
+  // Des fins différentes se lisent dans « En cours », personne par personne.
+  const [until, ...rest] = [...new Set(mine.map(({ endsAt }) => untilText(endsAt, now)))];
+  return { text: rest.length === 0 ? `${who} · ${until.charAt(0).toLowerCase()}${until.slice(1)}` : who, seen: true };
 }
 
 /** L'heure de fin se compte depuis l'appui, pas depuis l'ouverture de la feuille. */

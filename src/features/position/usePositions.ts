@@ -3,14 +3,20 @@ import { AppState } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { useStoresHydrated } from '@/data/hydration';
-import { useSyncState } from '@/data/syncState';
+import { syncState, useSyncState } from '@/data/syncState';
+import type { ID } from '@/domain/types';
 import { useNow, useTurns, useWatching } from '@/features/live/useLiveTransit';
 import {
   flushPositionStops, forgetEndedShares, myShares, readPositions, sendPosition, shareBlock, useMyPosition, type ShareBlock, type TripPositions,
 } from '@/services/livePositions';
+import { useIsOffline } from '@/services/network';
 import { followPosition, getCurrentPosition } from '@/services/places';
 
 const NOTHING: TripPositions = { seen: [], mine: [] };
+type Stops = ReturnType<typeof syncState.get>['positionStops'];
+/** Les arrêts de ce voyage qui attendent encore le réseau, et ceux qu'ils concernent. */
+const stopsOf = (stops: Stops, tripId: ID): Stops => stops.filter((stop) => stop.tripId === null || stop.tripId === tripId);
+const stopping = (stops: Stops, viewerId: ID): boolean => stops.some((stop) => stop.viewerId === null || stop.viewerId === viewerId);
 /** Sur la carte, puis sur la page du voyage (une ligne de texte n'a pas besoin de mieux). */
 export const MAP_MS = 15_000;
 export const CARD_MS = 60_000;
@@ -20,6 +26,10 @@ export interface Positions extends TripPositions {
   block: ShareBlock | null;
   /** La dernière demande est restée sans réponse. */
   failing: boolean;
+  /** On sait vraiment à qui je montre ma position : le serveur a répondu, ou rien ne peut être partagé ici. */
+  known: boolean;
+  /** Un arrêt fait sans réseau attend encore : ma dernière position reste visible. */
+  stopping: boolean;
   offline: boolean;
   /** Relire tout de suite (je viens de partager, ou d'arrêter). */
   refresh: () => void;
@@ -33,16 +43,22 @@ export function usePositions({ tripId, me }: Pick<TripContext, 'tripId' | 'me'>,
   const here = useSyncState((state) => state.positionShares[tripId]);
   const [read, setRead] = useState<TripPositions>(NOTHING);
   const [failing, setFailing] = useState(false);
+  const [answered, setAnswered] = useState(false);
+  const waiting = useSyncState((state) => state.positionStops);
   const [round, setRound] = useState(0);
   const turn = useCallback(
     async (signal: AbortSignal) => {
       // `round` : une demande de relecture recommence aussitôt.
       void round;
+      const before = stopsOf(syncState.get().positionStops, tripId);
       try {
         const found = await readPositions(tripId, me.id);
         if (signal.aborted) return true;
-        setRead(found ?? NOTHING);
+        // Le serveur ne sait pas encore ce que je viens d'arrêter : ce n'est pas un partage de mon autre appareil.
+        const stops = [...before, ...stopsOf(syncState.get().positionStops, tripId)];
+        setRead(found ? { ...found, mine: found.mine.filter(({ viewerId, elsewhere }) => !elsewhere || !stopping(stops, viewerId)) } : NOTHING);
         setFailing(false);
+        setAnswered(true);
         return true;
       } catch {
         if (!signal.aborted) setFailing(true);
@@ -53,14 +69,16 @@ export function usePositions({ tripId, me }: Pick<TripContext, 'tripId' | 'me'>,
   );
   useTurns(watching && block === null, everyMs, turn);
   const refresh = useCallback(() => setRound((before) => before + 1), []);
+  const stops = stopsOf(waiting, tripId);
 
-  if (block) return { ...NOTHING, now, block, failing: false, offline, refresh };
+  if (block) return { ...NOTHING, now, block, failing: false, known: stops.length === 0, stopping: stops.length > 0, offline, refresh };
   // Même sans réseau, une fin passée efface : on n'affiche jamais quelqu'un au-delà de ce qu'il a accepté.
   const seen = read.seen.filter(({ endsAt }) => endsAt > now);
   // Mon téléphone sait mieux que le serveur ce que je viens d'arrêter ou de commencer.
   const local = Object.entries(here ?? {}).map(([viewerId, end]) => ({ viewerId, endsAt: Date.parse(end), elsewhere: false }));
-  const mine = [...local, ...read.mine.filter(({ viewerId, elsewhere }) => elsewhere && !here?.[viewerId])].filter(({ endsAt }) => endsAt > now);
-  return { seen, mine, now, block, failing, offline, refresh };
+  const mine = [...local, ...read.mine.filter(({ viewerId, elsewhere }) => elsewhere && !here?.[viewerId] && !stopping(stops, viewerId))].filter(({ endsAt }) => endsAt > now);
+  const lost = failing || offline;
+  return { seen, mine, now, block, failing, known: answered && !lost && stops.length === 0, stopping: stops.length > 0 && lost, offline, refresh };
 }
 
 const BEAT_MS = 60_000;
@@ -90,14 +108,15 @@ export function PositionSender(): null {
   useEffect(() => {
     if (ready && any) forgetEndedShares();
   }, [ready, any, now]);
-  // Un arrêt fait sans réseau : on réessaie jusqu'à ce que le serveur ait tout effacé.
+  // Un arrêt fait sans réseau : il part dès que le réseau revient (`offline` change), et on réessaie jusqu'à ce que le serveur ait tout effacé.
   const waiting = useSyncState((state) => state.positionStops.length > 0);
+  const offline = useIsOffline();
   useEffect(() => {
     if (!ready || !awake || !waiting) return undefined;
     void flushPositionStops();
     const timer = setInterval(() => void flushPositionStops(), BEAT_MS);
     return () => clearInterval(timer);
-  }, [ready, awake, waiting]);
+  }, [ready, awake, waiting, offline]);
 
   useEffect(() => {
     if (!sharing) return undefined;
