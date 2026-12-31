@@ -10,6 +10,8 @@ import { KIDS, PETS, type CompanionCounts } from '@/domain/companions';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ChecklistKind } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { peopleChosen, PeopleShare } from '@/features/common/PeopleShare';
+import { SaveFor, useTogether } from '@/features/common/SaveFor';
 import { TripUnavailable } from '@/features/trip';
 import { CompanionCounters } from '@/features/trip/CompanionCounters';
 import { t, tn } from '@/i18n';
@@ -21,7 +23,6 @@ import { usePackingContext } from './usePackingContext';
 import {
   a11yState,
   Button,
-  Card,
   Icon,
   Screen,
   ScreenHeader,
@@ -30,15 +31,13 @@ import {
   TextField,
   useTheme,
   useToast,
-  VisibilityBadge,
-  VisibilityPicker,
   type IconName,
 } from '@/ui';
 
 /** `null` = « Liste vide » (aucun modèle). */
 type TemplateChoice = string | null;
 
-/** Création d'une liste : type, modèle de départ, nom et partage (privé par défaut). */
+/** Création d'une liste : type, modèle de départ, nom ; à plusieurs, « Juste moi » ou « Tout le gang » en créant (seul : privée). */
 export default function NewChecklistScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable />;
@@ -101,8 +100,8 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   // Tant qu'on n'a pas tapé son propre nom (`null`), le nom suit le modèle choisi.
   const [typedTitle, setTypedTitle] = useState<string | null>(null);
   const [titleError, setTitleError] = useState<string | undefined>(undefined);
-  const [share, setShare] = useState<ShareSettings>(PRIVATE);
-  const [shareOpen, setShareOpen] = useState(false);
+  const together = useTogether(trip, me.id);
+  const [people, setPeople] = useState<ShareSettings | null>(null);
   const [saving, setSaving] = useState(false);
   const [allShown, setAllShown] = useState(false);
 
@@ -128,7 +127,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
     if (typedTitle === null) setTitleError(undefined);
   };
 
-  const submit = async () => {
+  const submit = async (answer?: ShareSettings) => {
     if (saving) return;
     if (title.trim().length === 0) {
       setTitleError(t('checklists.create.nameRequired'));
@@ -137,7 +136,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
     }
     setSaving(true);
     try {
-      const list = await createChecklist({ tripId, title, kind, templateKey, share, packing, companionCount: countOf(templates.find((template) => template.key === templateKey)) }, me.id);
+      const list = await createChecklist({ tripId, title, kind, templateKey, share: answer ?? people ?? PRIVATE, packing, companionCount: countOf(templates.find((template) => template.key === templateKey)) }, me.id);
       haptics.success();
       // `replace` : le bouton retour de la liste ramène à l'onglet, pas à ce formulaire.
       router.replace(`/trip/${tripId}/list/${list.id}`);
@@ -158,13 +157,6 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   const isFront = (template: ChecklistTemplate) => template === templates[0] || Boolean(template.companion) || (template.audience === 'group' && (packing?.people ?? 1) > 1) || template.key === templateKey;
   const hiddenCount = templates.filter((template) => !isFront(template)).length;
   const foldable = !allShown && hiddenCount > 1;
-
-  const shareHint =
-    share.visibility === 'private'
-      ? t('checklists.create.privateByDefault')
-      : share.visibility === 'group'
-        ? t('checklists.create.sharedGroupHint')
-        : t('checklists.create.sharedCustomHint');
 
   const renderChoice = (
     key: TemplateChoice,
@@ -234,12 +226,11 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
       keyboardAvoiding
       header={<ScreenHeader title={t('checklists.create.title')} back />}
       footer={
-        <Button
+        <SaveFor
           title={t('checklists.create.submit')}
-          onPress={submit}
+          ask={together && !peopleChosen(people)}
           loading={saving}
-          fullWidth
-          size="lg"
+          onSave={(answer) => void submit(answer)}
           testID="list-create"
         />
       }
@@ -322,44 +313,17 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
           testID="list-title"
         />
 
-        <View style={{ gap: spacing.sm }}>
-          <Text variant="headline">{t('checklists.create.visibilitySection')}</Text>
-          <Card elevated={false} padding="md">
-            <View style={[styles.shareRow, { gap: spacing.md }]}>
-              <View style={[styles.flex, { gap: spacing.sm }]}>
-                <VisibilityBadge
-                  visibility={share.visibility}
-                  sharedWithCount={share.sharedWith.length}
-                  long
-                  style={styles.badge}
-                  testID="list-new-badge"
-                />
-                <Text variant="footnote" tone="secondary" testID="list-new-share-hint">
-                  {shareHint}
-                </Text>
-              </View>
-              <Button
-                title={t('checklists.create.changeVisibility')}
-                variant="tonal"
-                size="sm"
-                onPress={() => setShareOpen(true)}
-                testID="list-new-share"
-              />
-            </View>
-          </Card>
-        </View>
+        <PeopleShare
+          title={t('checklists.create.visibilitySection')}
+          value={people}
+          onChange={setPeople}
+          members={members}
+          ownerId={me.id}
+          hints={{ private: t('checklists.create.privateByDefault'), group: t('checklists.create.sharedGroupHint'), custom: t('checklists.create.sharedCustomHint') }}
+          changeLabel={t('checklists.create.changeVisibility')}
+          testID="list-new"
+        />
       </View>
-
-      {/* Toujours présent : on pilote `visible` (c'est ce qui permet l'animation de fermeture). */}
-      <VisibilityPicker
-        visible={shareOpen}
-        onClose={() => setShareOpen(false)}
-        value={share}
-        onChange={setShare}
-        members={members}
-        ownerId={me.id}
-        canEdit
-      />
     </Screen>
   );
 }
@@ -371,6 +335,4 @@ const styles = StyleSheet.create({
   choice: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, minHeight: 64 },
   choiceIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   choiceTitle: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
-  shareRow: { flexDirection: 'row', alignItems: 'center' },
-  badge: { alignSelf: 'flex-start' },
 });

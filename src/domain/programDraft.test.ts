@@ -1,5 +1,6 @@
 import {
-  draftDays, collectDraftWishes, draftProgram, isEveningWish, momentStartMinutes, type DraftWish } from './programDraft';
+  draftDays, collectDraftWishes, draftProgram, isEveningWish, momentStartMinutes, type DraftInput, type DraftWish, type GangLeg } from './programDraft';
+import type { SlotEvent } from './freeSlot';
 import { slotOf } from './places';
 import type { DayWeather } from './weather';
 
@@ -312,5 +313,78 @@ describe('cases vides de la proposition de séjour', () => {
 
   it('début d’un moment : 9 h 30, 14 h, 21 h', () => {
     expect((['morning', 'lunch', 'afternoon', 'dinner', 'evening'] as const).map(momentStartMinutes)).toEqual([570, 750, 840, 1170, 1260]);
+  });
+});
+
+describe('le jour où l’on voyage', () => {
+  const tz = 'Europe/Paris';
+  const weekend = ['2027-01-15', '2027-01-16', '2027-01-17'];
+  /** Heure de Paris en janvier : UTC + 1. */
+  const time = (day: number, hour: number, minute = 0) => new Date(Date.UTC(2027, 0, day, hour - 1, minute)).toISOString();
+  const train = (id: string, day: number, from: [number, number?], to: [number, number?] | null): SlotEvent => ({ id, type: 'train', startsAt: time(day, ...from), endsAt: to && time(day, ...to) });
+  const by = (who: string, leg: SlotEvent): GangLeg => ({ ...leg, who });
+  const draftOf = (more: Partial<DraftInput>) =>
+    draftProgram({ days: weekend, timezone: tz, events: [], weather: [], wishes: [wish('A', { votes: 4 }), wish('B', { votes: 3 }), wish('C', { votes: 2 }), wish('D')], ...more });
+  const visits = (draft: ReturnType<typeof draftProgram>, index: number) => draft.days[index].slots.flatMap((slot) => (slot.kind === 'wish' ? [slot.startsAt] : []));
+  const meals = (draft: ReturnType<typeof draftProgram>, index: number) => draft.days[index].slots.flatMap((slot) => (slot.kind === 'meal' ? [slot.meal] : []));
+  const free = (draft: ReturnType<typeof draftProgram>, index: number) => draft.days[index].free.map(({ moment }) => moment);
+
+  it('train qui arrive à 20 h 35 : ni visite, ni dîner, ni case vide avant', () => {
+    const draft = draftOf({ events: [train('aller', 15, [18], [20, 35])] });
+    expect(visits(draft, 0)).toEqual([]);
+    expect(meals(draft, 0)).toEqual([]);
+    // Le soir, il reste deux heures après l'arrivée : la case se propose, sans rien imposer.
+    expect(free(draft, 0)).toEqual(['evening']);
+    expect(visits(draft, 1).length).toBeGreaterThan(0);
+  });
+
+  it('à quatre, les visites attendent que plus de la moitié soit là ; mes cases vides, non', () => {
+    const others = [by('lea', train('lea', 15, [18], [20, 35])), by('tom', train('tom', 15, [18], [20, 35]))];
+    const draft = draftOf({ events: [train('aller', 15, [11], [13])], others, people: 4 });
+    expect(visits(draft, 0)).toEqual([]);
+    expect(free(draft, 0)).toEqual(['afternoon', 'evening']);
+    expect(meals(draft, 0)).toEqual(['dinner']);
+    // Un seul en retard : les trois autres commencent sans attendre.
+    expect(visits(draftOf({ events: [train('aller', 15, [11], [13])], others: others.slice(0, 1), people: 4 }), 0)[0]).toBe(time(15, 14));
+    // À deux, on s'attend.
+    expect(visits(draftOf({ others: others.slice(0, 1), people: 2 }), 0)).toEqual([]);
+  });
+
+  it('le train d’un autre ne s’affiche pas dans ma journée', () => {
+    const draft = draftOf({ others: [by('lea', train('lea', 15, [18], [20, 35]))], people: 2 });
+    expect(draft.days.flatMap((day) => day.planned)).toEqual([]);
+  });
+
+  it('la moitié repart à midi : plus de visite l’après-midi', () => {
+    const others = [by('lea', train('lea', 17, [12], [14])), by('tom', train('tom', 17, [12], [14]))];
+    const draft = draftOf({ others, people: 4, wishes: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((key) => wish(key)) });
+    for (const start of visits(draft, 2)) expect(Date.parse(start)).toBeLessThanOrEqual(Date.parse(time(17, 8)));
+    expect(free(draft, 2)).toContain('afternoon');
+  });
+
+  it('sans aucun billet : visites à partir de 14 h le premier jour, ni dîner ni soirée le dernier', () => {
+    const draft = draftOf({ travelDays: { first: true, last: true }, wishes: ['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((key) => wish(key)) });
+    expect(visits(draft, 0)[0]).toBe(time(15, 14));
+    expect(free(draft, 0)).toContain('morning');
+    expect(meals(draft, 2)).toEqual(['lunch']);
+    expect(free(draft, 2)).not.toContain('evening');
+    // Un aller simple n'a pas de dernier jour ; en pleine route, plus de premier jour non plus.
+    expect(meals(draftOf({ travelDays: { first: true, last: false } }), 2)).toEqual(['lunch', 'dinner']);
+    expect(visits(draftOf({ travelDays: { first: true, last: true }, tripStart: '2027-01-14' }), 0)[0]).toBe(time(15, 9, 30));
+  });
+
+  it('le billet passe avant ces habitudes', () => {
+    const early = draftOf({ events: [train('aller', 15, [6], [8])], travelDays: { first: true, last: true } });
+    expect(visits(early, 0)[0]).toBe(time(15, 9, 30));
+    const late = draftOf({ events: [train('retour', 17, [23], [23, 50])], travelDays: { first: true, last: true } });
+    expect(meals(late, 2)).toEqual(['lunch', 'dinner']);
+  });
+
+  it('une arrivée écrite nulle part ne se montre pas ; un vol dont on ne sait que le jour non plus', () => {
+    const flight: SlotEvent = { id: 'vol', type: 'flight', startsAt: time(16, 0), endsAt: null, startTimezone: tz, reminders: [] };
+    const draft = draftOf({ events: [train('aller', 15, [9], null), flight] });
+    expect(draft.days[0].planned).toMatchObject([{ id: 'aller', startsAt: time(15, 9), open: true }]);
+    expect(draft.days[1].planned).toMatchObject([{ id: 'vol', untimed: true }]);
+    expect(draft.days[1].slots).toEqual([]);
   });
 });

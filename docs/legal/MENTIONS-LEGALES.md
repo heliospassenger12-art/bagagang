@@ -62,7 +62,7 @@ ODbL 1.0 (https://opendatacommons.org/licenses/odbl/). « Trains » : horaires e
 transport.data.gouv.fr (licence ODbL 1.0) ; la position des trains est calculée par l'application. « Avions » : positions
 relevées par les contributeurs d'adsb.lol (https://www.adsb.lol, licence ODbL 1.0) ; compagnies, modèles d'avions et trajets
 habituels : Virtual Radar Server (« standing data »), en partie par adsb.lol (domaine public, CC0). « Qui est en route ? »,
-« Avions » et « Trains » : météo Open-Meteo (CC BY 4.0) ; routes © IGN
+« Avions » et « Trains », « Programme » et « Proposition de séjour » : météo Open-Meteo (CC BY 4.0) ; routes © IGN
 (Licence Ouverte) ; réseau ferré tiré d'OpenStreetMap (© ses contributeurs) et des horaires de SNCF Voyageurs, mis à
 disposition sous la même licence ODbL 1.0 ; aéroports : vrs-standing-data, par adsb.lol (domaine public, CC0),
 fuseaux horaires tirés d'OpenStreetMap (© ses contributeurs, ODbL 1.0). Les photos des lieux viennent de Wikimedia Commons ;

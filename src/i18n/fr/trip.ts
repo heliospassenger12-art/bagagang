@@ -228,7 +228,9 @@ export const trip = {
     info1: 'BagaGang lit chaque document sur ce téléphone et remplit les dates, le programme, les billets et les prix. Rien n’est envoyé.',
     info2: 'Une photo floue ou un PDF scanné peut être mal lu : touchez une réservation pour vérifier ou corriger.',
     info2App: 'Le texte des PDF est lu. Pour les captures et les photos, seul le code-barres l’est ici ; la version web lit aussi leur texte.',
-    info3: 'Tout est ajouté en privé : vous partagez ensuite ce que vous voulez avec le groupe.',
+    info3: 'Vos trajets, vos documents et vos prix sont ajoutés en privé : vous partagez ensuite ce que vous voulez.',
+    /** Sous « Ajouter la réservation pour… » : ce que « Tout le gang » ne montre pas. */
+    gangNote: 'Vos trajets, vos documents et vos prix restent privés.',
     start: 'Début',
     end: 'Fin',
     address: 'Adresse',
@@ -242,6 +244,7 @@ export const trip = {
     failed: 'Une partie des réservations n’a pas pu être ajoutée.',
     openInTrip: 'Importer mes réservations',
     added: 'Ajouté au voyage (en privé)',
+    addedGang: 'Ajouté au programme du gang',
     at: 'à {time}',
     roundTrip: 'Aller {out} · Retour {back}',
     kind: {

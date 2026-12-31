@@ -1,26 +1,26 @@
 /**
  * La case de la « Proposition de séjour » que la personne veut remplir (« mardi matin »). Elle la
- * touche, choisit une idée dans Explorer, et l'ajout se fait à ce moment-là, avec le partage de la
- * proposition. Gardée en mémoire le temps du parcours seulement : rien n'est enregistré ni envoyé.
+ * touche, choisit une idée dans Explorer, et l'ajout se fait à ce moment-là. Gardée en mémoire le temps
+ * du parcours seulement : rien n'est enregistré ni envoyé.
  */
 import { useSyncExternalStore } from 'react';
 
 import { formatDayLong } from '@/domain/dates';
 import type { SlotTarget } from '@/domain/programDraft';
-import type { ID, Visibility } from '@/domain/types';
+import type { ID } from '@/domain/types';
 import { t } from '@/i18n';
 
 export interface PendingSlot extends SlotTarget {
   tripId: ID;
   /** Qui a touché la case : une autre identité ne la reprend pas. */
   userId: ID;
-  /** Partage choisi dans la proposition (« Pour tout le groupe » ou non). */
-  visibility: Extract<Visibility, 'private' | 'group'>;
   /** Road trip : la ville où l'on est ce jour-là. Explorer la montre tant que la case attend, sans changer l'étape choisie à la main. */
   stop: string | null;
 }
 
 let pending: PendingSlot | null = null;
+/** Combien de cases ont été touchées : à chacune, Explorer repart d'une page neuve (ni la recherche d'avant, ni la carte). */
+let turns = 0;
 const listeners = new Set<() => void>();
 
 function emit() {
@@ -36,6 +36,7 @@ function subscribe(listener: () => void) {
 
 export function setSlotTarget(next: PendingSlot): void {
   pending = next;
+  turns += 1;
   emit();
 }
 
@@ -56,6 +57,10 @@ export function moveSlotTarget(tripId: ID, stop: string): void {
 export function useSlotTarget(tripId: ID, userId: ID | null): PendingSlot | null {
   const current = useSyncExternalStore(subscribe, () => pending, () => pending);
   return current && current.tripId === tripId && current.userId === userId ? current : null;
+}
+
+export function useSlotTurn(): number {
+  return useSyncExternalStore(subscribe, () => turns, () => turns);
 }
 
 /** « Pour mardi matin ». */

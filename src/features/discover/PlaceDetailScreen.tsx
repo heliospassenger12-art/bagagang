@@ -379,7 +379,6 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
         ctx={ctx}
         place={place}
         suggestedStart={target ? slotInstant(target.day, momentStartMinutes(target.moment), trip.timezone) : null}
-        initialVisibility={target?.visibility}
         note={target ? slotTargetLabel(target) : undefined}
         onAdded={(event) => {
           setAdding(false);

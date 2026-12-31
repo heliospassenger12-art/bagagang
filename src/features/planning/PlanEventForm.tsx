@@ -14,12 +14,14 @@ import {
   zonedDayOf,
 } from '@/domain/dates';
 import { endTimeKnown, startTimeKnown } from '@/domain/eventTime';
+import { meanwhile } from '@/domain/freeSlot';
 import { endPointOf, startPointOf, type GeoPoint } from '@/domain/itinerary';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import { defaultReminders } from '@/domain/reminders';
-import { attendanceOf, type Attendance } from '@/domain/subgroups';
+import { attendanceOf, namesOthers, newStepFor, type Attendance } from '@/domain/subgroups';
 import type { ISODate, PlanEvent, PlanEventType, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { SaveFor, useTogether } from '@/features/common/SaveFor';
 import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { GpsPointSection } from '@/features/itinerary/GpsPointSection';
 import { itineraryPath } from '@/features/itinerary/itineraryPaths';
@@ -38,10 +40,10 @@ import { defaultStart } from './planDefaults';
 import { capitalize, goBackOr, PLAN_TYPE_ICONS, planEventPath, planningPath, planTypeLabel } from './planDisplay';
 import { isTransport, PLAN_TYPES, sortReminders, type ReminderDraft } from './planModel';
 import { RemindersEditor } from './RemindersEditor';
-import { ShareCard } from './ShareCard';
+import { SameTimeLine } from './SameTimeLine';
 import { useSubgroups } from './subgroupDisplay';
-import { useMyProgram } from './useMyProgram';
 import { TimeZoneField } from './TimeZoneField';
+import { useMyTime } from './useGangTime';
 
 export interface PlanEventFormProps {
   ctx: TripContext;
@@ -87,7 +89,7 @@ export function morningAfter(start: Date): Date {
  * Les heures saisies sont celles DU LIEU : le sélecteur de date ne connaît
  * que l'heure du téléphone, on convertit donc au moment d'enregistrer
  * (`pickerDateToUtc`) avec le fuseau choisi juste en dessous.
- * Un nouvel événement est PRIVÉ par défaut.
+ * À plusieurs, un nouvel événement se crée « Juste moi » ou « Tout le gang » (`SaveFor`) ; seul, il est privé.
  */
 export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' }: PlanEventFormProps) {
   const { tripId, trip, me, members, usersById } = ctx;
@@ -102,9 +104,10 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   const [title, setTitle] = useState(event?.title ?? preset?.title ?? '');
   const [titleError, setTitleError] = useState<string | undefined>(undefined);
   const [startTz, setStartTz] = useState<TimeZone>(event?.startTimezone ?? trip.timezone);
-  const myProgram = useMyProgram(ctx);
+  const mine = useMyTime(ctx);
+  const together = useTogether(trip, me.id);
   const [start, setStart] = useState<Date | null>(() =>
-    event ? utcToPickerDate(event.startsAt, event.startTimezone) : defaultStart(trip, myProgram, preset?.day),
+    event ? utcToPickerDate(event.startsAt, event.startTimezone) : defaultStart(trip, mine, preset?.day),
   );
   // Réservation importée dont on ne sait que le jour : l'heure reste à donner.
   const [startTimed, setStartTimed] = useState(!event || startTimeKnown(event));
@@ -135,25 +138,17 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   // Points GPS (facultatifs) : le lieu, ou le départ et l'arrivée d'un transport.
   const [startPoint, setStartPoint] = useState<GeoPoint | null>(() => (event ? startPointOf(event) : preset?.point ?? null));
   const [endPoint, setEndPoint] = useState<GeoPoint | null>(() => (event ? endPointOf(event) : null));
-  const [share, setShare] = useState<ShareSettings>(PRIVATE);
-  // « Qui y va ? » : l'auteur seul par défaut ; un ancien événement (sans réglage) = tous ceux qui le voient.
+  // « Qui y va ? » : rien tant qu'on n'y a pas touché (création, voir `newStepFor`) ; un ancien événement (sans réglage) = tous ceux qui le voient.
   const subgroups = useSubgroups(tripId);
-  const initialAttendance: Attendance = useMemo(() => {
-    if (!event) return { mode: 'people', userIds: [me.id] };
+  const initialAttendance: Attendance | null = useMemo(() => {
+    if (!event) return null;
     const stored = attendanceOf(event);
     if (stored) return stored;
     if (event.visibility === 'group') return { mode: 'all' };
     return { mode: 'people', userIds: [event.ownerId, ...(event.visibility === 'custom' ? event.sharedWith : [])] };
-  }, [event, me.id]);
-  const [attendance, setAttendance] = useState<Attendance>(initialAttendance);
-  // En création, « Qui y va ? » suit le partage tant qu'on n'y a pas touché (partagé au groupe → tout le groupe).
-  const [attendanceTouched, setAttendanceTouched] = useState(editing);
-  const changeShare = (next: ShareSettings) => {
-    setShare(next);
-    if (attendanceTouched) return;
-    setAttendance(next.visibility === 'group' ? { mode: 'all' } : { mode: 'people', userIds: [me.id] });
-  };
-  const { saving, setSaving, askFirst } = useUnsavedGuard([type, title, start, end, startTz, endTz, location, endLocation, reference, notes, startPoint, endPoint, attendance, share]);
+  }, [event]);
+  const [attendance, setAttendance] = useState<Attendance | null>(initialAttendance);
+  const { saving, setSaving, askFirst } = useUnsavedGuard([type, title, start, end, startTz, endTz, location, endLocation, reference, notes, startPoint, endPoint, attendance]);
   // « Excursion » a son propre formulaire (rendez-vous, retour, à emporter).
   const [excursion, setExcursion] = useState(false);
 
@@ -166,8 +161,12 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
       (!!event &&
         (!!event.endsAt || !!event.reference || !!event.notes || !!startPointOf(event) || event.startTimezone !== trip.timezone)),
   );
-  const optionsSummary = t('planning.form.moreSummary', { count: reminders.length });
+  const optionsSummary = t(!editing && members.length > 1 ? 'planning.form.moreSummaryGang' : 'planning.form.moreSummary', { count: reminders.length });
   const startIso = start ? pickerDateToUtc(start, startTz) : undefined;
+  const sameTime = useMemo(
+    () => (startIso && startTimed ? meanwhile({ id: event?.id ?? '', type, startsAt: startIso, endsAt: end ? pickerDateToUtc(end, endTz) : null }, mine) : []),
+    [startIso, startTimed, event?.id, type, end, endTz, mine],
+  );
 
   const chooseType = (next: PlanEventType) => {
     haptics.selection();
@@ -215,7 +214,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
     toast.show(t('planning.gps.placeFilled'), { icon: 'location-outline' });
   };
 
-  const submit = async () => {
+  const submit = async (answer?: ShareSettings) => {
     if (saving) return;
     const missing: string[] = [];
     if (title.trim().length === 0) {
@@ -269,7 +268,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
     try {
       if (event) {
         await updatePlanEvent(event.id, input, me.id);
-        if (JSON.stringify(attendance) !== JSON.stringify(initialAttendance)) {
+        if (attendance && JSON.stringify(attendance) !== JSON.stringify(initialAttendance)) {
           // Le formulaire a prévenu si le partage devait être élargi pour les personnes choisies.
           await setPlanEventAttendance(event.id, attendance, me.id, { widenShare: true });
         }
@@ -277,7 +276,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
         toast.show(t('planning.form.saved'), { tone: 'success' });
         leave();
       } else {
-        const created = await createPlanEvent(tripId, { ...input, share, attendance, widenShare: true }, me.id);
+        const created = await createPlanEvent(tripId, { ...input, ...newStepFor(attendance, me.id, answer), widenShare: true }, me.id);
         haptics.success();
         if (fromItinerary) {
           // Retour à l'itinéraire : l'étape y apparaît, au jour indiqué par le message.
@@ -369,6 +368,20 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
     />
   );
 
+  const whoGoes = (
+    <AttendeesField
+      value={attendance}
+      onChange={setAttendance}
+      trip={trip}
+      members={members}
+      usersById={usersById}
+      meId={me.id}
+      ownerId={event?.ownerId ?? me.id}
+      subgroups={subgroups}
+      share={event ? { visibility: event.visibility, sharedWith: event.sharedWith } : PRIVATE}
+    />
+  );
+
   if (excursion) {
     return <ExcursionForm ctx={ctx} event={event} onDone={onDone} preset={preset} origin={origin} onOther={editing ? undefined : () => setExcursion(false)} />;
   }
@@ -390,12 +403,11 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
         />
       }
       footer={
-        <Button
+        <SaveFor
           title={editing ? t('planning.form.save') : fromItinerary ? t('itinerary.add.submit') : t('planning.form.create')}
-          onPress={submit}
+          ask={!editing && together && !namesOthers(attendance, me.id)}
           loading={saving}
-          fullWidth
-          size="lg"
+          onSave={(answer) => void submit(answer)}
           testID="plan-form-submit"
         />
       }
@@ -442,15 +454,18 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
           testID="plan-form-title"
         />
 
-        <DayTimeField
-          label={t('planning.form.startLabel')}
-          value={start}
-          timed={startTimed}
-          onChange={chooseStart}
-          error={startError}
-          helper={!editing && preset?.day && !preset.title && !startTouched ? t('planning.form.startPresetHelper') : undefined}
-          testID="plan-form-start"
-        />
+        <View style={{ gap: spacing.sm }}>
+          <DayTimeField
+            label={t('planning.form.startLabel')}
+            value={start}
+            timed={startTimed}
+            onChange={chooseStart}
+            error={startError}
+            helper={!editing && preset?.day && !preset.title && !startTouched ? t('planning.form.startPresetHelper') : undefined}
+            testID="plan-form-start"
+          />
+          <SameTimeLine titles={sameTime.map(({ title: other }) => other)} testID="plan-form-overlap" />
+        </View>
 
         <TextField
           label={transport ? t('planning.form.fromLabel') : t('planning.form.locationLabel')}
@@ -475,39 +490,10 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
         {stay ? endField : null}
 
         {/* Le partage d'un événement existant se règle sur sa fiche (badge privé / partagé). */}
-        {editing ? null : (
-          <ShareCard
-            title={t('planning.form.visibilitySection')}
-            value={share}
-            onChange={changeShare}
-            members={members}
-            ownerId={me.id}
-            hints={{
-              private: t('planning.form.privateHint'),
-              group: t('planning.form.groupHint'),
-              custom: t('planning.form.customHint'),
-            }}
-            changeLabel={t('planning.form.changeVisibility')}
-            testID="plan-form"
-          />
-        )}
-
-        <AttendeesField
-          value={attendance}
-          onChange={(next) => {
-            setAttendance(next);
-            setAttendanceTouched(true);
-          }}
-          trip={trip}
-          members={members}
-          usersById={usersById}
-          meId={me.id}
-          ownerId={event?.ownerId ?? me.id}
-          subgroups={subgroups}
-          share={event ? { visibility: event.visibility, sharedWith: event.sharedWith } : share}
-        />
+        {editing ? whoGoes : null}
 
         <MoreOptions open={optionsOpen} onOpenChange={setOptionsOpen} summary={optionsSummary} testID="plan-form-more">
+          {editing ? null : whoGoes}
           <TimeZoneField
             label={t('planning.form.startZoneLabel')}
             value={startTz}

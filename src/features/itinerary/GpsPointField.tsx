@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { formatCoordinates, type GeoPoint } from '@/domain/itinerary';
+import type { GeoPoint } from '@/domain/itinerary';
 import { t } from '@/i18n';
 import { Button, Icon, Text, useTheme } from '@/ui';
 
 import { PointChooser, type PointBusy, type PointSource } from './PointChooser';
 
 export interface GpsPointFieldProps {
-  /** « Point du lieu », « Point de départ », « Point d'arrivée ». */
+  /** « Le lieu », « Le départ », « L'arrivée ». */
   label: string;
   value: GeoPoint | null;
   onChange: (point: GeoPoint | null, source: PointSource) => void;
@@ -19,12 +19,11 @@ export interface GpsPointFieldProps {
   testID: string;
 }
 
-/** Une ligne « point GPS » d'un formulaire : l'état du point et le bouton qui ouvre les façons de le choisir. */
+/** Une ligne « Sur la carte » d'un formulaire : placé ou non, et le bouton qui ouvre les façons de le placer. Jamais de coordonnées. */
 export function GpsPointField({ label, value, onChange, placeText, around, testID }: GpsPointFieldProps) {
   const { colors, spacing } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [busy, setBusy] = useState<PointBusy>(null);
-  const coordinates = value ? formatCoordinates(value) : '';
 
   return (
     <View style={[styles.row, { gap: spacing.md, paddingVertical: spacing.sm }]}>
@@ -33,8 +32,8 @@ export function GpsPointField({ label, value, onChange, placeText, around, testI
         <Text variant="footnote" tone="secondary">
           {label}
         </Text>
-        <Text variant="subhead" weight={value ? 'medium' : 'regular'} tone={value ? 'default' : 'secondary'} selectable={!!value} testID={`${testID}-value`}>
-          {value ? coordinates : t('planning.gps.none')}
+        <Text variant="subhead" weight={value ? 'medium' : 'regular'} tone={value ? 'default' : 'secondary'} testID={`${testID}-value`}>
+          {t(value ? 'planning.gps.placed' : 'planning.gps.none')}
         </Text>
         {busy ? (
           <View style={[styles.busy, { gap: spacing.sm }]} accessibilityRole="progressbar">
@@ -51,9 +50,7 @@ export function GpsPointField({ label, value, onChange, placeText, around, testI
         size="sm"
         onPress={() => setMenuOpen(true)}
         disabled={busy !== null}
-        accessibilityLabel={
-          value ? t('planning.gps.changeLabel', { label, coordinates }) : t('planning.gps.chooseLabel', { label })
-        }
+        accessibilityLabel={t(value ? 'planning.gps.changeLabel' : 'planning.gps.chooseLabel', { label })}
         testID={`${testID}-button`}
       />
       <PointChooser

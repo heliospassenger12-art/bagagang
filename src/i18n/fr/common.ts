@@ -34,6 +34,13 @@ export const common = {
     leave: 'Quitter',
     stay: 'Rester',
   },
+  /** Enregistrer, quand on part à plusieurs : « Créer la liste pour… » « Juste moi » « Tout le gang ». */
+  forWhom: {
+    question: '{title} pour…',
+    me: 'Juste moi',
+    gang: 'Tout le gang',
+    people: 'Choisir des personnes',
+  },
   /** Billet ou réservation affichés en grand. */
   document: {
     opening: 'Ouverture du document',

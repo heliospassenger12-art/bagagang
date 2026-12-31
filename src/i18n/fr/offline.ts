@@ -194,8 +194,8 @@ export const offline = {
     },
   },
   needsNetwork: {
-    weather: 'Météo et IA d’« Organiser »',
-    weatherHint: 'La météo, l’IA et les événements passent par Internet. Sans réseau, le programme est proposé sans eux.',
+    weather: 'Météo et IA',
+    weatherHint: 'La météo du séjour, l’IA et les événements passent par Internet. Sans réseau, le programme est proposé sans eux.',
     entryDocs: 'Demande d’entrée',
     entryDocsHint: 'Les papiers restent lisibles. La demande (ETA, ESTA…) se fait sur le site officiel, en ligne.',
     translate: 'Traduire avec l’appareil photo',

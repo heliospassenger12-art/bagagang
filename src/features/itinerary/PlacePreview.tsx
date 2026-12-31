@@ -6,7 +6,6 @@ import type { TripContext } from '@/data/hooks';
 import { zonedDayOf } from '@/domain/dates';
 import {
   endPointOf,
-  formatCoordinates,
   isTransport,
   missingPoints,
   sequenceSteps,
@@ -34,7 +33,7 @@ export interface PlacePreviewProps {
 }
 
 /**
- * Section « Sur la carte » de la fiche d'un événement : aperçu du lieu, coordonnées, bouton
+ * Section « Sur la carte » de la fiche d'un événement : aperçu du lieu, ce qui reste à placer, bouton
  * « Y aller » (Plans ou Google Maps) et, pour le propriétaire, de quoi placer un point manquant.
  */
 export function PlacePreview({ ctx, event, mine, ownerName }: PlacePreviewProps) {
@@ -69,15 +68,16 @@ export function PlacePreview({ ctx, event, mine, ownerName }: PlacePreviewProps)
     setPlaceMenu(true);
   };
 
-  const pointRow = (label: string, point: GeoPoint | null, testID: string) => (
+  // Le nom du lieu, jamais ses coordonnées : elles ne disent rien à personne (« Y aller » les donne à qui les veut).
+  const pointRow = (label: string, point: GeoPoint | null, text: string, testID: string) => (
     <View style={[styles.row, { gap: spacing.md, paddingVertical: spacing.sm }]}>
       <Icon name={point ? 'location' : 'location-outline'} size={20} tone={point ? 'primary' : 'tertiary'} />
       <View style={styles.flex}>
         <Text variant="footnote" tone="secondary">
           {label}
         </Text>
-        <Text variant="body" tone={point ? 'default' : 'secondary'} selectable={!!point} testID={testID}>
-          {point ? formatCoordinates(point) : t('planning.detail.gpsMissing')}
+        <Text variant="body" tone={point ? 'default' : 'secondary'} testID={testID}>
+          {point ? text.trim() || t('planning.gps.placed') : t('planning.gps.none')}
         </Text>
       </View>
     </View>
@@ -103,14 +103,15 @@ export function PlacePreview({ ctx, event, mine, ownerName }: PlacePreviewProps)
         ) : null}
 
         {placed ? (
-          transport ? (
+          // Tout est sur le plan juste au-dessus, avec les noms : ces lignes ne servent que s'il manque quelque chose.
+          showPreview && !missing.start && !missing.end ? null : transport ? (
             <>
-              {pointRow(t('planning.detail.gpsStart'), start, 'plan-event-gps-start')}
+              {pointRow(t('planning.detail.from'), start, event.location, 'plan-event-gps-start')}
               <Divider />
-              {pointRow(t('planning.detail.gpsEnd'), end, 'plan-event-gps-end')}
+              {pointRow(t('planning.detail.to'), end, event.endLocation, 'plan-event-gps-end')}
             </>
           ) : (
-            pointRow(t('planning.detail.gpsPoint'), start, 'plan-event-gps-start')
+            pointRow(t('planning.detail.location'), start, event.location, 'plan-event-gps-start')
           )
         ) : (
           <Text variant="subhead" tone="secondary" testID="plan-event-gps-none">

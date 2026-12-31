@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { AGENDA_HOUR_HEIGHT, agendaOffset, moveSpan } from '@/domain/dayAgenda';
@@ -61,6 +61,7 @@ export function AgendaBoard({
   entries,
   notes = [],
   initialDay,
+  dayInfo,
   testID,
 }: {
   days: readonly ISODate[];
@@ -69,6 +70,8 @@ export function AgendaBoard({
   entries: readonly AgendaEntry[];
   notes?: readonly AgendaNote[];
   initialDay?: ISODate;
+  /** Une précision sous les dates (la météo du jour), téléphone droit seulement : tourné, la place manque en hauteur. */
+  dayInfo?: (day: ISODate) => ReactNode;
   testID: string;
 }) {
   const { spacing, colors } = useTheme();
@@ -197,6 +200,7 @@ export function AgendaBoard({
           ))}
         </ScrollView>
       ) : null}
+      {dayInfo?.(shown)}
       {hint}
       {notesOf(shown).map((item) => (
         <NoteLine key={item.key} item={item} />
@@ -206,9 +210,10 @@ export function AgendaBoard({
   );
 }
 
-const NOTE_HEIGHT = 44;
+/** Hauteur d'une ligne « Heure à préciser », pour garder les colonnes alignées. */
+export const NOTE_HEIGHT = 44;
 
-function NoteLine({ item, short = false }: { item: AgendaNote; short?: boolean }) {
+export function NoteLine({ item, short = false }: { item: AgendaNote; short?: boolean }) {
   const { colors, radius, spacing } = useTheme();
   return (
     <PressableScale

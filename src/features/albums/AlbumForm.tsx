@@ -6,27 +6,15 @@ import type { TripContext } from '@/data/hooks';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { Album, CoverKey } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { peopleChosen, PeopleShare } from '@/features/common/PeopleShare';
+import { SaveFor, useTogether } from '@/features/common/SaveFor';
 import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
+import { ShareCard } from '@/features/planning/ShareCard';
 import { CoverPicker } from '@/features/trip/CoverPicker';
 import { t } from '@/i18n';
 import { createAlbum, setAlbumShare, updateAlbum } from '@/services/albums';
 import { haptics } from '@/services/haptics';
-import {
-  Button,
-  Card,
-  Icon,
-  memoryColors,
-  MoreOptions,
-  sameShare,
-  Screen,
-  StickerTop,
-  Text,
-  TextField,
-  useTheme,
-  useToast,
-  VisibilityBadge,
-  VisibilityPicker,
-} from '@/ui';
+import { Icon, memoryColors, MoreOptions, sameShare, Screen, StickerTop, Text, TextField, useTheme, useToast } from '@/ui';
 
 export interface AlbumFormProps {
   ctx: TripContext;
@@ -36,7 +24,8 @@ export interface AlbumFormProps {
 
 /**
  * Formulaire d'un album (création et modification) : nom, description,
- * illustration par défaut et partage. Un nouvel album est PRIVÉ par défaut.
+ * illustration par défaut et partage. À plusieurs, un nouvel album se crée
+ * « Juste moi » ou « Tout le gang » (`SaveFor`) ; seul, il est privé.
  */
 export function AlbumForm({ ctx, album }: AlbumFormProps) {
   const { tripId, trip, me, members } = ctx;
@@ -48,13 +37,12 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
   const [nameError, setNameError] = useState<string | undefined>(undefined);
   const [description, setDescription] = useState(album?.description ?? '');
   const [coverKey, setCoverKey] = useState<CoverKey>(album?.coverKey ?? trip.coverKey);
-  const [share, setShare] = useState<ShareSettings>(
-    album ? { visibility: album.visibility, sharedWith: album.sharedWith } : PRIVATE,
-  );
-  const [shareOpen, setShareOpen] = useState(false);
+  const together = useTogether(trip, me.id);
+  // Création : `null` tant qu'on n'a pas demandé à choisir des personnes.
+  const [share, setShare] = useState<ShareSettings | null>(album ? { visibility: album.visibility, sharedWith: album.sharedWith } : null);
   const { saving, setSaving } = useUnsavedGuard([name, description, coverKey, share]);
 
-  const submit = async () => {
+  const submit = async (answer?: ShareSettings) => {
     if (saving) return;
     if (name.trim().length === 0) {
       setNameError(t('albums.form.nameRequired'));
@@ -66,7 +54,7 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
       if (album) {
         await updateAlbum(album.id, { name, description, coverKey }, me.id);
         const before: ShareSettings = { visibility: album.visibility, sharedWith: album.sharedWith };
-        if (!sameShare(before, share)) {
+        if (share && !sameShare(before, share)) {
           try {
             await setAlbumShare(album.id, share, me.id);
           } catch (error) {
@@ -88,7 +76,7 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
         if (router.canGoBack()) router.back();
         else router.replace(`/trip/${tripId}/album/${album.id}`);
       } else {
-        const created = await createAlbum({ tripId, name, description, coverKey, share }, me.id);
+        const created = await createAlbum({ tripId, name, description, coverKey, share: answer ?? share ?? PRIVATE }, me.id);
         haptics.success();
         // `replace` : le bouton retour de l'album ramène à l'onglet, pas à ce formulaire.
         router.replace(`/trip/${tripId}/album/${created.id}`);
@@ -106,12 +94,15 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
     }
   };
 
-  const shareHint =
-    share.visibility === 'private'
-      ? t('albums.form.privateHint')
-      : share.visibility === 'group'
-        ? t('albums.form.groupHint')
-        : t('albums.form.customHint');
+  const card = {
+    title: t('albums.form.visibilitySection'),
+    onChange: setShare,
+    members,
+    ownerId: album?.ownerId ?? me.id,
+    hints: { private: t('albums.form.privateHint'), group: t('albums.form.groupHint'), custom: t('albums.form.customHint') },
+    changeLabel: t('albums.form.changeVisibility'),
+    testID: 'album-form',
+  };
 
   return (
     <Screen
@@ -120,12 +111,11 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
       padded={false}
       edges={['bottom']}
       footer={
-        <Button
+        <SaveFor
           title={editing ? t('albums.form.save') : t('albums.form.create')}
-          onPress={submit}
+          ask={!editing && together && !peopleChosen(share)}
           loading={saving}
-          fullWidth
-          size="lg"
+          onSave={(answer) => void submit(answer)}
           testID="album-form-submit"
         />
       }
@@ -165,58 +155,26 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
           />
         </MoreOptions>
 
-        <View style={{ gap: spacing.sm }}>
-          <Text variant="headline">{t('albums.form.visibilitySection')}</Text>
-          <Card elevated={false} padding="md">
-            <View style={[styles.shareRow, { gap: spacing.md }]}>
-              <View style={[styles.flex, { gap: spacing.sm }]}>
-                <VisibilityBadge
-                  visibility={share.visibility}
-                  sharedWithCount={share.sharedWith.length}
-                  long
-                  style={styles.badge}
-                  testID={`album-form-badge-${share.visibility}`}
-                />
-                <Text variant="footnote" tone="secondary">
-                  {shareHint}
-                </Text>
-              </View>
-              <Button
-                title={t('albums.form.changeVisibility')}
-                variant="tonal"
-                size="sm"
-                onPress={() => setShareOpen(true)}
-                testID="album-form-share"
-              />
+        {editing && share ? (
+          <View style={{ gap: spacing.sm }}>
+            <ShareCard {...card} value={share} />
+            {/* Un média n'a pas de réglage à lui : il est vu par ceux qui voient l'album. */}
+            <View style={[styles.follow, { gap: spacing.xs + 2 }]}>
+              <Icon name="information-circle-outline" size={16} tone="secondary" />
+              <Text variant="footnote" tone="secondary" style={styles.flex}>
+                {t('albums.form.mediaFollow')}
+              </Text>
             </View>
-          </Card>
-          {/* Un média n'a pas de réglage à lui : il est vu par ceux qui voient l'album. */}
-          <View style={[styles.follow, { gap: spacing.xs + 2 }]}>
-            <Icon name="information-circle-outline" size={16} tone="secondary" />
-            <Text variant="footnote" tone="secondary" style={styles.flex}>
-              {t('albums.form.mediaFollow')}
-            </Text>
           </View>
-        </View>
+        ) : (
+          <PeopleShare {...card} value={share} />
+        )}
       </View>
-
-      {/* Toujours présent : on pilote `visible` (c'est ce qui permet l'animation de fermeture). */}
-      <VisibilityPicker
-        visible={shareOpen}
-        onClose={() => setShareOpen(false)}
-        value={share}
-        onChange={setShare}
-        members={members}
-        ownerId={album?.ownerId ?? me.id}
-        canEdit
-      />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  shareRow: { flexDirection: 'row', alignItems: 'center' },
-  badge: { alignSelf: 'flex-start' },
   follow: { flexDirection: 'row', alignItems: 'flex-start' },
 });

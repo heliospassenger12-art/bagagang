@@ -12,7 +12,8 @@ import { SubgroupChip } from './SubgroupChip';
 import { joinNames, peopleNames } from './subgroupDisplay';
 
 export interface AttendeesFieldProps {
-  value: Attendance;
+  /** `null` : pas encore répondu (création). La réponse vient alors de « Juste moi » ou « Tout le gang », en enregistrant. */
+  value: Attendance | null;
   onChange: (next: Attendance) => void;
   trip: Trip;
   members: User[];
@@ -27,7 +28,8 @@ export interface AttendeesFieldProps {
 
 type Choice = 'me' | 'all' | 'people' | `group:${string}`;
 
-function choiceOf(value: Attendance, ownerId: ID, peopleOpen: boolean): Choice {
+function choiceOf(value: Attendance | null, ownerId: ID, peopleOpen: boolean): Choice | null {
+  if (!value) return null;
   if (value.mode === 'all') return 'all';
   if (value.mode === 'subgroup') return `group:${value.subgroupId}`;
   if (!peopleOpen && value.userIds.length === 1 && value.userIds[0] === ownerId) return 'me';
@@ -41,16 +43,16 @@ function choiceOf(value: Attendance, ownerId: ID, peopleOpen: boolean): Choice {
  */
 export function AttendeesField({ value, onChange, trip, members, usersById, meId, ownerId, subgroups, share }: AttendeesFieldProps) {
   const { spacing } = useTheme();
-  const [peopleOpen, setPeopleOpen] = useState(value.mode === 'people' && !(value.userIds.length === 1 && value.userIds[0] === ownerId));
+  const [peopleOpen, setPeopleOpen] = useState(value?.mode === 'people' && !(value.userIds.length === 1 && value.userIds[0] === ownerId));
   const choice = choiceOf(value, ownerId, peopleOpen);
-  const hidden = hiddenAttendees(value, { ownerId, ...share }, trip, subgroups);
+  const hidden = value ? hiddenAttendees(value, { ownerId, ...share }, trip, subgroups) : [];
   const solo = members.length <= 1;
 
   const pick = (next: Choice) => {
     setPeopleOpen(next === 'people');
     if (next === 'me') onChange({ mode: 'people', userIds: [ownerId] });
     else if (next === 'all') onChange({ mode: 'all' });
-    else if (next === 'people') onChange({ mode: 'people', userIds: value.mode === 'people' ? value.userIds : [ownerId] });
+    else if (next === 'people') onChange({ mode: 'people', userIds: value?.mode === 'people' ? value.userIds : [ownerId] });
     else onChange({ mode: 'subgroup', subgroupId: next.slice('group:'.length) });
   };
 
@@ -92,7 +94,7 @@ export function AttendeesField({ value, onChange, trip, members, usersById, meId
           testID="plan-form-attendees-people"
         />
       </View>
-      {choice === 'people' && value.mode === 'people' ? (
+      {choice === 'people' && value?.mode === 'people' ? (
         <MemberPicker
           members={members}
           value={value.userIds}
@@ -114,7 +116,7 @@ export function AttendeesField({ value, onChange, trip, members, usersById, meId
                 {t('planning.attendees.widenTitle')}
               </Text>
               <Text variant="footnote" tone="secondary">
-                {value.mode === 'all'
+                {value?.mode === 'all'
                   ? t('planning.attendees.widenGroup')
                   : tn('planning.attendees.widenPeople', hidden.length, {
                       names: joinNames(peopleNames(hidden, usersById, meId)),

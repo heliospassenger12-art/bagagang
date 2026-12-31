@@ -10,6 +10,12 @@ paths:
   - "src/domain/interests.ts"
   - "src/domain/programDraft.ts"
   - "src/domain/stayDays.ts"
+  - "src/domain/freeSlot.ts"
+  - "src/domain/visitHours.ts"
+  - "src/domain/gangLegs.ts"
+  - "src/features/weather/**"
+  - "src/features/common/SaveFor*"
+  - "src/features/common/PeopleShare.tsx"
   - "src/domain/rides.ts"
   - "src/services/rides.ts"
   - "src/features/rides/**"
@@ -40,6 +46,15 @@ paths:
 - **Programme pendant le voyage** (essai du 30/12) : il s'ouvre sur AUJOURD'HUI ; le train de ce matin y reste tant qu'il n'est pas arrivé, le
   logement de ce soir est sous aujourd'hui (« Jusqu'au … »), et les raccourcis (`ProgramShortcuts`) passent après les jours. Sans heure, une
   étape n'est passée que le soir de son jour (`eventEnd`) ; à l'agenda, elle est au-dessus de la grille. Décaler le début d'une étape garde sa durée.
+- **« Juste moi » ou « Tout le gang »** (essai du 30/12, choix A) : à plusieurs (`useTogether` : le gang est là, ou attendu), le bouton qui ajoute
+  devient cette question (`SaveFor` ; `ForWhomSheet` pour un ajout d'un seul toucher). Partout : lieu, étape, excursion, logement, import, liste, album,
+  film, proposition. Les deux réponses ont le même poids : on ne pousse pas à partager. Seul, ou en modifiant : bouton simple. Billets, trajets et prix
+  restent privés sans question. « Choisir des personnes » (`PeopleShare`) seulement dès trois participants.
+- **La bonne heure** (essai du 30/12) : une heure PROPOSÉE est libre et plausible, la personne garde la main. `firstFreeSlot` (`freeSlot.ts`) : rien avant
+  mon arrivée ni après mon départ, rien de déjà passé pendant le voyage, rien par-dessus une étape où je vais ; `visitStarts` (`visitHours.ts`) : dans les
+  horaires d'OpenStreetMap s'ils sont sûrs, sinon l'heure du genre de lieu (12 h 30 ou 19 h 30 pour un restaurant, le soir pour un bar). MON temps =
+  `useMyTime` (étapes, billets, « Mon trajet »). Deux choses à la même heure : une ligne le dit (`SameTimeLine`), sans empêcher. Dans la proposition, le
+  premier jour commence à l'arrivée du dernier du gang (`gangLegs.ts`, seulement ce qu'il partage) ; une heure ou une fin inconnue ne s'invente pas.
 - **Journées par quartier** (28/12, demande de la personne) : `draftProgram` place d'abord les envies les plus demandées, puis `arrangeStay`
   (`src/domain/stayDays.ts`) déplace et échange les visites tant que le séjour y gagne : trajet de la journée du logement au logement (sinon
   centre de l'étape, `stayBases`), météo, journées trop pleines, deux visites du même genre, heure d'un café, d'un glacier, d'un marché.
@@ -59,10 +74,11 @@ paths:
   Synchronisés (`tripInterests`, chacun n'écrit que SA ligne). Envies en vrac (`ideas`, `src/domain/wishes.ts`, écran
   `src/features/wishes/`) : même partage que les goûts ; « Moi aussi » COPIE l'envie dans sa propre ligne (jamais
   d'écriture dans celle d'un autre). « Organiser » (`draftProgram`, `src/domain/programDraft.ts`) ne fait qu'un
-  BROUILLON (arrivée comptée seulement le 1er jour du voyage, `tripStart` ; « pour le groupe » coché d'office sauf
-  si les envies choisies ne sont pas partagées) : rien n'entre au planning sans « Ajouter au planning » (`addDraftToPlanning`). Deux vues au choix : AGENDA de 6 h à minuit, un jour à la fois (`DayAgenda` et `AgendaBoard` dans `features/common`, partagés avec l'onglet Programme ; `src/domain/dayAgenda.ts`, par défaut) ou Liste ; choix gardé sur le téléphone (`session.organizeView`). Accès : l'étape Programme du fil et l'onglet Programme (`ProgramShortcuts`), pas l'écran Envies. C'est la « Proposition de séjour » : elle s'ouvre même SANS envie (aussi depuis un programme vide) et montre des cases vides à toucher (`DraftDay.free`, `FreeRow` : matin, après-midi, soirée libres → Idées) ; un repas reste « libre » (pas forcément un resto). Le budget se donne dès la création, question 3 « Quel budget ? » (`BudgetStep`, `BudgetEditor`). Repas réservés « à choisir » :
+  BROUILLON (arrivée comptée seulement le 1er jour du voyage, `tripStart` ; si les envies choisies ne
+  sont pas partagées avec tous, la question « Juste moi / Tout le gang » le dit) : rien n'entre au planning sans « Ajouter au planning » (`addDraftToPlanning`). Deux vues au choix : AGENDA de 6 h à minuit, un jour à la fois (`DayAgenda` et `AgendaBoard` dans `features/common`, partagés avec l'onglet Programme ; `src/domain/dayAgenda.ts`, par défaut) ou Liste ; choix gardé sur le téléphone (`session.organizeView`). Accès : l'étape Programme du fil et l'onglet Programme (`ProgramShortcuts`), pas l'écran Envies. C'est la « Proposition de séjour » : elle s'ouvre même SANS envie (aussi depuis un programme vide) et montre des cases vides à toucher (`DraftDay.free`, `FreeRow` : matin, après-midi, soirée libres → Idées) ; un repas reste « libre » (pas forcément un resto). Le budget se donne dès la création, question 3 « Quel budget ? » (`BudgetStep`, `BudgetEditor`). Repas réservés « à choisir » :
   jamais de restaurant, d'événement ou de prix inventé. Météo (`src/services/weather.ts`, Open-Meteo) : prévisions à
   15 jours sinon l'an dernier aux mêmes dates, toujours étiquetées ; n'envoie que le point arrondi, le nom et les dates.
+  `src/features/weather/` la montre à côté du jour dans le Programme, et sur la couverture pendant le voyage : prévisions seulement (`useForecast`).
   La mer (`src/domain/sea.ts`, `tripSea`, Open-Meteo Marine) : eau et vagues, 8 jours de prévisions puis l'an dernier,
   seulement pour un voyage « Plage » ou « Bateau » (`wantsSea`).
   « Affiner avec l'IA » (`src/services/aiHelp.ts`, `src/domain/aiHints.ts`, fonction serveur

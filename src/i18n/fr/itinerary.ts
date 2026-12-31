@@ -84,13 +84,13 @@ export const itinerary = {
   empty: {
     tripTitle: 'Aucune étape pour l’instant',
     tripMessage:
-      'Ajoutez un vol, un hébergement ou une visite avec son heure. Donnez-lui ensuite un point GPS : l’étape apparaît sur la carte, reliée aux autres.',
+      'Ajoutez un vol, un hébergement ou une visite avec son heure. Placez-la ensuite sur la carte : elle y apparaît, reliée aux autres.',
     dayTitle: 'Rien de prévu ce jour-là',
     dayMessage: 'Ajoutez une étape : elle sera créée pour {date}, et vous choisirez son heure.',
     noPointTitle: 'Aucune étape sur la carte',
     noPointMessage:
-      'Vos étapes n’ont pas encore de point GPS. Touchez « Placer sur la carte » sous une étape pour la situer.',
-    noPointOthers: 'Ces étapes n’ont pas encore de point GPS. Seule la personne qui a créé une étape peut la placer.',
+      'Vos étapes n’y sont pas encore. Touchez « Placer sur la carte » sous une étape pour la situer.',
+    noPointOthers: 'Ces étapes n’y sont pas encore. Seule la personne qui a créé une étape peut la placer.',
   },
   links: {
     goThereTitle: 'Y aller',
@@ -154,7 +154,6 @@ export const itinerary = {
     confirm: 'Utiliser ces coordonnées',
   },
   point: {
-    menuTitle: 'Point GPS',
     onMap: 'Placer sur la carte',
     myPosition: 'Ma position actuelle',
     searchAddress: 'Chercher l’adresse',

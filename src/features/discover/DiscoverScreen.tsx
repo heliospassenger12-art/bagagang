@@ -20,6 +20,7 @@ import { OsmCard } from './OsmCard';
 import { PlaceSearchField } from './PlaceSearchField';
 import { RoundIcon, WishesHeart } from './RoundIcon';
 import { SearchResults } from './SearchResults';
+import { useSlotTurn } from './slotTarget';
 import { SlotTargetBanner } from './SlotTargetBanner';
 import { useExplorer } from './useExplorer';
 import { usePlaceSearch } from './usePlaceSearch';
@@ -30,9 +31,10 @@ import { usePlaceSearch } from './usePlaceSearch';
  */
 export function DiscoverScreen() {
   const ctx = useTripContext();
+  const turn = useSlotTurn();
   if (!ctx) return <TripUnavailable edges={['top']} />;
-  // `key` : changer d'identité repart des goûts de la nouvelle personne.
-  return <DiscoverContent key={ctx.me.id} ctx={ctx} />;
+  // `key` : changer d'identité repart des goûts de la nouvelle personne ; « Choisir », dans la proposition, repart d'une page neuve.
+  return <DiscoverContent key={`${ctx.me.id}-${turn}`} ctx={ctx} />;
 }
 
 function DiscoverContent({ ctx }: { ctx: TripContext }) {

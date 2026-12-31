@@ -1,6 +1,6 @@
 /** Ce que la proposition de séjour et le programme savent des endroits : où l'on dort chaque jour, et les trajets d'un endroit au suivant. */
 import { zonedDayOf } from '@/domain/dates';
-import { TRAVEL_DAY_MINUTES, type SlotDay } from '@/domain/freeSlot';
+import { TRAVEL_DAY_MINUTES, type SlotDay, type SlotEvent } from '@/domain/freeSlot';
 import { endPointOf, haversineMeters, startPointOf, type GeoPoint } from '@/domain/itinerary';
 import type { DraftDay, DraftSlot } from '@/domain/programDraft';
 import type { RidePoint } from '@/domain/rides';
@@ -19,7 +19,7 @@ const MIN_M = 60;
 const PASSING_M = 40_000;
 
 /** Le logement où l'on se réveille ce jour-là, s'il est placé sur la carte. */
-function lodgingOn(events: readonly PlanEvent[], day: ISODate, tz: string, waking: boolean): GeoPoint | null {
+function lodgingOn(events: readonly SlotEvent[], day: ISODate, tz: string, waking: boolean): GeoPoint | null {
   const nights = events
     .filter((event) => event.type === 'lodging' && startPointOf(event))
     .map((event) => ({ event, from: zonedDayOf(event.startsAt, tz), to: event.endsAt ? zonedDayOf(event.endsAt, tz) : '9999-12-31' }))
@@ -53,7 +53,7 @@ export function daysNearPlace(point: GeoPoint, days: readonly ISODate[], trip: P
 }
 
 /** Où l'on arrive et d'où l'on repart, pour ce qui est déjà au programme (hors logement). */
-export function plannedPoints(events: readonly PlanEvent[]): Record<string, { from: GeoPoint; to: GeoPoint }> {
+export function plannedPoints(events: readonly SlotEvent[]): Record<string, { from: GeoPoint; to: GeoPoint }> {
   return Object.fromEntries(
     events.flatMap((event) => {
       const from = startPointOf(event) ?? endPointOf(event);
@@ -77,7 +77,7 @@ const slotPlace = (slot: DraftSlot): RidePlace | null => {
 type Leg = Omit<RideStep, 'answer'>;
 
 /** Les trajets d'une journée, rangés par la ligne où l'on arrive. Une ligne sans lieu (repas libre) ne coupe pas la chaîne. */
-export function dayLegs(day: DraftDay, options: { rowKey: (slot: DraftSlot) => string; kept: (slot: DraftSlot) => boolean; events: readonly PlanEvent[]; timezone: string; homeName: string }): Map<string, Leg> {
+export function dayLegs(day: DraftDay, options: { rowKey: (slot: DraftSlot) => string; kept: (slot: DraftSlot) => boolean; events: readonly (SlotEvent & { title: string })[]; timezone: string; homeName: string }): Map<string, Leg> {
   const byId = new Map(options.events.map((event) => [event.id, event]));
   const points = plannedPoints(options.events);
   const stops: Stop[] = [

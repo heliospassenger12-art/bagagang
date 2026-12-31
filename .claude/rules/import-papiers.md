@@ -63,7 +63,8 @@ paths:
   n'annule pas le reste, `failed` le compte ; le fichier d'un billet non créé est effacé). Ensuite, sans faire attendre
   l'écran, l'adresse est cherchée par le téléphone (`placeImportedEvent`, comme « Placer sur la carte ») pour poser
   l'étape sur la carte ; introuvable ou sans réseau : rien ne change. Même import dans un voyage existant : carte
-  « Importer une réservation » en tête de Billets (`saveImport`).
+  « Importer une réservation » en tête de Billets (`saveImport`). À plusieurs, un logement ou une activité s'y ajoute « Juste moi » ou « Tout le gang »
+  (30/12) ; trajets, billets, documents et prix restent privés, et la question le dit.
 
 - **Heure inconnue** (essai du 30/12, `src/domain/eventTime.ts`) : une étape dont on ne sait que le jour est rangée à 0 h SANS rappel ;
   `startTimeKnown` / `endTimeKnown` disent si l'heure est vraie. On n'écrit JAMAIS « 00:00 » : « Heure à préciser ». Donner l'heure plus tard

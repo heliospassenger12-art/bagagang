@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -11,7 +11,7 @@ import { applyHints, type WishHint } from '@/domain/aiHints';
 import { formatDayLong, formatDayShort, formatMonthYear, formatTime, todayISO } from '@/domain/dates';
 import { matchingWish, toFixedEvent, type LocalEvent } from '@/domain/localEvents';
 import { profilesForViewer } from '@/domain/interests';
-import { canView, GROUP, PRIVATE } from '@/domain/permissions';
+import { canView, PRIVATE, type ShareSettings } from '@/domain/permissions';
 import { AGENDA_HOUR_HEIGHT, agendaOffset, moveSpan } from '@/domain/dayAgenda';
 import {
   collectDraftWishes,
@@ -26,17 +26,20 @@ import {
   type PlannedItem,
   type SlotTarget,
 } from '@/domain/programDraft';
+import { isTransport } from '@/domain/itinerary';
 import { shortPlaceName } from '@/domain/placeNames';
 import { datedStops, parseRoute, stopOnDay } from '@/domain/roadTrip';
-import { seaLevelOf, type DaySea } from '@/domain/sea';
-import type { DayWeather, WeatherKind } from '@/domain/weather';
+import type { DaySea } from '@/domain/sea';
 import { errorMessage } from '@/features/common/errorMessage';
+import { SaveFor, useTogether } from '@/features/common/SaveFor';
 import { discoverPath, findPlace as findKnownPlace, themesPath } from '@/features/discover/discoverDisplay';
+import { familyPath } from '@/features/discover/explore';
 import { clearSlotTarget, setSlotTarget } from '@/features/discover/slotTarget';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { levelLabel, useTripBudget } from '@/features/discover/useTripBudget';
 import { planEventWhen } from '@/features/planning/excursionDisplay';
-import { capitalize, planEventPath } from '@/features/planning/planDisplay';
+import { capitalize } from '@/features/planning/planDisplay';
+import { myTimePath, useMyTime, useOthersLegs } from '@/features/planning/useGangTime';
 import { TripUnavailable, useNextPrepStep, usePrepReturn } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { AiHelpError, askWishHints } from '@/services/aiHelp';
@@ -58,32 +61,20 @@ import {
   Screen,
   ScreenHeader,
   SegmentedControl,
-  SwitchRow,
   PressableScale,
   Text,
   useTheme,
   useToast,
-  type IconName,
 } from '@/ui';
 
-import { WIDE_HOUR } from '@/features/common/AgendaBoard';
+import { NOTE_HEIGHT, NoteLine, WIDE_HOUR, type AgendaNote } from '@/features/common/AgendaBoard';
 import { AGENDA_GUTTER, DayAgenda, type AgendaBlock } from '@/features/common/DayAgenda';
+import { SeaPill, useDayWeather, WeatherPill } from '@/features/weather';
 import { LocalEventsSection } from './LocalEventsSection';
-import { useDayWeather } from './useDayWeather';
 import { knownStopPoint } from '@/features/roadtrip/routePoints';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 import { dayLegs, legPoints, plannedPoints, RideLine, rideText, stayBases, useRideSheet, withAnswer } from '@/features/rides';
 import { useRides } from '@/services/rides';
-
-const WEATHER_ICONS: Record<WeatherKind, IconName> = {
-  sun: 'sunny-outline',
-  cloud: 'partly-sunny-outline',
-  fog: 'cloud-outline',
-  drizzle: 'rainy-outline',
-  rain: 'rainy-outline',
-  snow: 'snow-outline',
-  storm: 'thunderstorm-outline',
-};
 
 const slotKey = (slot: DraftSlot) => (slot.kind === 'wish' ? slot.wish.key : slot.kind === 'event' ? slot.event.key : slot.meal);
 interface DayRect {
@@ -158,13 +149,29 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const allEvents = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
   const events = useMemo(() => allEvents.filter((event) => canView(event, me.id, trip)), [allEvents, me.id, trip]);
 
-  const titleById = useMemo(() => new Map(events.map((event) => [event.id, event.title])), [events]);
+  // Ce qui prend mon temps : là où je vais, et tous mes trajets, même ceux qui ne sont que dans mes billets ou dits au gang.
+  // Le train d'un autre ne me prend rien : il fait seulement attendre le gang avant de visiter.
+  const mine = useMyTime(ctx);
+  const others = useOthersLegs(ctx);
+  const taken = useMemo(() => {
+    const ids = new Set(mine.map(({ id }) => id));
+    return [...mine, ...events.filter((event) => !isTransport(event.type) && !ids.has(event.id))];
+  }, [mine, events]);
+  const takenById = useMemo(() => new Map(taken.map((one) => [one.id, one])), [taken]);
   const eventById = useMemo(() => new Map(events.map((event) => [event.id, event])), [events]);
-  /** Heures d'un événement déjà prévu ; « Heure à préciser » pour une excursion sans heure de rendez-vous. */
+  const titleOf = (id: string) => takenById.get(id)?.title ?? '';
+  /** Heures de ce qui est déjà prévu : jamais une arrivée que personne n'a écrite ; « Heure à préciser » quand on ne sait que le jour. */
   const plannedTime = (item: PlannedItem) => {
+    if (item.untimed) return t('planning.timeMissing');
     const event = eventById.get(item.id);
-    const time = `${formatTime(item.startsAt, trip.timezone)} – ${formatTime(item.endsAt, trip.timezone)}`;
+    const start = formatTime(item.startsAt, trip.timezone);
+    const time = item.open ? start : `${start} – ${formatTime(item.endsAt, trip.timezone)}`;
     return event ? planEventWhen(event, time, trip) : time;
+  };
+  /** Sa fiche au programme, mon billet, ou le trajet dit au gang. */
+  const openPlanned = (id: string) => {
+    const one = takenById.get(id);
+    router.push(myTimePath(tripId, { id, page: one && 'page' in one ? one.page : undefined }) as Href);
   };
   // Revenu sur la proposition : la case qu'on voulait remplir n'est plus en attente.
   useEffect(() => clearSlotTarget(), []);
@@ -274,14 +281,16 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     () =>
       weather
         ? draftProgram({
-            days, timezone: trip.timezone, events, weather: weather.days, wishes, fixed, tripStart: trip.startDate,
+            days, timezone: trip.timezone, events: taken, others, people: trip.memberIds.length, weather: weather.days, wishes, fixed, tripStart: trip.startDate,
+            // Aller simple : on ne sait pas quand on rentre.
+            travelDays: { first: true, last: !trip.oneWay },
             bases: stayBases(days, trip, events, center, knownStopPoint),
-            plannedPoints: plannedPoints(events),
+            plannedPoints: plannedPoints(taken),
           })
         : null,
     // `book` : le point d'une étape arrive avec sa ville.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [weather, days, trip, events, wishes, fixed, center, book],
+    [weather, days, trip, events, taken, others, wishes, fixed, center, book],
   );
 
   // Créneaux déplacés à la main sur l'agenda (appui long puis glisser) : jour et heures choisis, par identité d'origine.
@@ -322,8 +331,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const [unchecked, setUnchecked] = useState<Set<string>>(new Set());
   // Repas « à choisir » (sans lieu ni envie) : PAS cochés d'office, on les coche si on y tient.
   const [checkedMeals, setCheckedMeals] = useState<Set<string>>(new Set());
-  // `null` : pas encore touché ; « pour le groupe » d'office seulement si tout ce qui est coché l'est déjà.
-  const [forGroupChoice, setForGroupChoice] = useState<boolean | null>(null);
+  const together = useTogether(trip, me.id);
   const [saving, setSaving] = useState(false);
   const view = useSession((state) => state.organizeView ?? 'agenda');
   // Téléphone tourné : toujours l'agenda, sans le choix Agenda / Liste (la place manque en hauteur).
@@ -343,12 +351,12 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   );
 
   const narrowSources = checkedSlots.some((slot) => slot.kind !== 'event' && !!slot.wish && !groupWishKeys.has(slot.wish.key));
-  const forGroup = forGroupChoice ?? !narrowSources;
 
-  // Case vide ou repas à choisir : Explorer s'ouvre en sachant pour quel moment et dans quelle ville, avec le partage de la proposition.
+  // Case vide ou repas à choisir : Explorer s'ouvre en sachant pour quel moment et dans quelle ville ; pour un repas, droit aux tables.
   const chooseFor = (day: string, moment: SlotTarget['moment']) => {
-    setSlotTarget({ tripId, userId: me.id, day, moment, visibility: forGroup ? 'group' : 'private', stop: stopOf(day) });
+    setSlotTarget({ tripId, userId: me.id, day, moment, stop: stopOf(day) });
     router.dismissTo(discoverPath(tripId));
+    if (moment === 'lunch' || moment === 'dinner') router.push(familyPath(tripId, 'eat') as Href);
   };
 
   // Comment aller d'un endroit au suivant : seulement entre ce que l'on garde.
@@ -357,10 +365,10 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
       new Map(
         (draft?.days ?? []).map((day) => [
           day.day,
-          dayLegs(day, { rowKey: slotId, kept: (slot) => !unchecked.has(slotId(slot)), events, timezone: trip.timezone, homeName: t('rides.home') }),
+          dayLegs(day, { rowKey: slotId, kept: (slot) => !unchecked.has(slotId(slot)), events: taken, timezone: trip.timezone, homeName: t('rides.home') }),
         ]),
       ),
-    [draft, unchecked, events, trip.timezone],
+    [draft, unchecked, taken, trip.timezone],
   );
   const { find: findRide } = useRides(tripId, useMemo(() => legPoints([...legs.values()]), [legs]));
   const rideSheet = useRideSheet();
@@ -379,7 +387,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     setUnchecked(copy);
   };
 
-  const save = async () => {
+  const save = async (share: ShareSettings = PRIVATE) => {
     if (checkedSlots.length === 0) {
       toast.show(t('wishes.organizeScreen.nothingChecked'));
       return;
@@ -407,7 +415,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     );
     setSaving(true);
     try {
-      await addDraftToPlanning(tripId, items, forGroup ? GROUP : PRIVATE, me.id);
+      await addDraftToPlanning(tripId, items, share, me.id);
       haptics.success();
       toast.show(tn('wishes.organizeScreen.addedToast', items.length), { tone: 'success' });
       // Venu du fil « Préparer le voyage » : l'étape est faite, on enchaîne (après la dernière : la page du voyage).
@@ -456,7 +464,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
             {row.free ? (
               <FreeRow day={day.day} free={row.free} timezone={trip.timezone} onChoose={() => chooseFor(day.day, row.free.moment)} />
             ) : row.planned ? (
-              <PlannedRow item={row.planned} title={titleById.get(row.planned.id) ?? ''} time={plannedTime(row.planned)} />
+              <PlannedRow item={row.planned} title={titleOf(row.planned.id)} time={plannedTime(row.planned)} />
             ) : (
               <SlotRow
                 mealNote={mealNote}
@@ -476,9 +484,16 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     </View>
   );
 
+  /** Prévu ce jour-là sans qu'on sache l'heure : une ligne au-dessus de la grille, jamais un bloc à minuit. */
+  const notesOf = (day: DraftDay): AgendaNote[] =>
+    day.planned
+      .filter(({ untimed }) => untimed)
+      .map((item) => ({ key: item.id, day: day.day, title: titleOf(item.id), note: plannedTime(item), icon: 'calendar', onPress: () => openPlanned(item.id), testID: `organize-planned-${item.id}` }));
+  const gridRows = (day: DraftDay) => dayRows(day).filter((row) => !row.planned?.untimed);
+
   /** Les blocs d'une journée pour l'agenda : mêmes lignes et mêmes gestes que la liste. */
   const blocksOf = (day: DraftDay): AgendaBlock[] =>
-    dayRows(day).map((row): AgendaBlock => {
+    gridRows(day).map((row): AgendaBlock => {
       const span = row.free ?? row.planned ?? row.slot;
       const time = `${formatTime(span.startsAt, trip.timezone)} – ${formatTime(span.endsAt, trip.timezone)}`;
       const ride = rideTo(day.day, row);
@@ -504,7 +519,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
       if (row.planned) {
         const { id } = row.planned;
         const when = plannedTime(row.planned);
-        const title = titleById.get(id) ?? '';
+        const title = titleOf(id);
         return {
           ...base,
           time: when,
@@ -512,7 +527,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
           title,
           icon: 'calendar',
           tone: 'success',
-          onPress: () => router.push(planEventPath(tripId, id)),
+          onPress: () => openPlanned(id),
           accessibilityLabel: t('wishes.organizeScreen.plannedA11y', { time: when, title }),
           testID: `organize-planned-${id}`,
           extra: rideExtra,
@@ -587,8 +602,10 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
 
   const shownDay = draft?.days.find((day) => day.day === pickedDay) ?? draft?.days[0];
   // Heures du matin masquées : les mêmes pour toutes les colonnes (une heure avant le tout premier bloc).
-  const firstTops = (draft?.days ?? []).flatMap((day) => dayRows(day).map((row) => agendaOffset((row.free ?? row.planned ?? row.slot).startsAt, day.day, trip.timezone)));
+  const firstTops = (draft?.days ?? []).flatMap((day) => gridRows(day).map((row) => agendaOffset((row.free ?? row.planned ?? row.slot).startsAt, day.day, trip.timezone)));
   const commonSkip = firstTops.length > 0 ? Math.max(0, Math.floor(Math.max(0, Math.min(...firstTops)) / AGENDA_HOUR_HEIGHT) - 1) : 2;
+  // Côte à côte, chaque colonne garde la même place au-dessus de sa grille : les heures restent alignées.
+  const noteRows = Math.max(0, ...(draft?.days ?? []).map((day) => notesOf(day).length));
   const week = draft ? (
     <View style={{ gap: spacing.sm }} testID="organize-week">
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -spacing.lg }} contentContainerStyle={{ paddingHorizontal: spacing.lg }}>
@@ -597,6 +614,13 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
             <Text variant="subhead" weight="semibold" numberOfLines={1} accessibilityRole="header" style={{ marginLeft: index === 0 ? AGENDA_GUTTER : 4 }}>
               {capitalize(formatDayShort(day.day))}
             </Text>
+            {noteRows > 0 ? (
+              <View style={{ height: noteRows * NOTE_HEIGHT, marginLeft: index === 0 ? AGENDA_GUTTER : 4 }}>
+                {notesOf(day).map((item) => (
+                  <NoteLine key={item.key} item={item} short />
+                ))}
+              </View>
+            ) : null}
             <DayAgenda day={day.day} today={today} timezone={trip.timezone} blocks={blocksOf(day)} skip={commonSkip} compact={index > 0} hourHeight={WIDE_HOUR} testID={`organize-agenda-${day.day}`} />
           </View>
         ))}
@@ -631,6 +655,9 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
         {t('wishes.organizeScreen.agendaHint')}
         {days.length > 1 ? ` ${t('wishes.organizeScreen.turnHint')}` : ''}
       </Text>
+      {notesOf(shownDay).map((item) => (
+        <NoteLine key={item.key} item={item} />
+      ))}
       <DayAgenda day={shownDay.day} today={today} timezone={trip.timezone} blocks={blocksOf(shownDay)} testID="organize-agenda" />
     </View>
   ) : null;
@@ -676,12 +703,15 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   // Sans envie et sans rien de coché, pas de bouton « Ajouter 0 créneau » : l'écran invite à choisir.
   const footer =
     !draft || (wishes.length === 0 && checkedSlots.length === 0) ? undefined : (
-      <Button
+      <SaveFor
         title={tn('wishes.organizeScreen.addToPlanning', checkedSlots.length)}
+        ask={together}
+        note={narrowSources ? t('wishes.organizeScreen.gangNote') : null}
         icon="calendar"
-        onPress={() => void save()}
-        disabled={saving || checkedSlots.length === 0}
-        fullWidth
+        size="md"
+        loading={saving}
+        disabled={checkedSlots.length === 0}
+        onSave={(share) => void save(share)}
         testID="organize-add"
       />
     );
@@ -767,17 +797,6 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                 <Text style={{ marginTop: spacing.sm }}>{draft.leftOver.map((wish) => wish.title).join(' · ')}</Text>
               </Card>
             ) : null}
-
-            <Card padding="none">
-              <SwitchRow
-                label={t('wishes.organizeScreen.forGroup')}
-                description={narrowSources ? t('wishes.organizeScreen.forGroupNarrow') : t('wishes.organizeScreen.forGroupHint')}
-                icon="people-outline"
-                value={forGroup}
-                onValueChange={setForGroupChoice}
-                testID="organize-for-group"
-              />
-            </Card>
           </>
         )}
       </View>
@@ -795,59 +814,10 @@ function DayHeading({ day, place, sea }: { day: DraftDay; place: string | null; 
         <Text variant="headline" accessibilityRole="header" style={styles.flex}>
           {place ? `${formatDayLong(day.day)} · ${shortPlaceName(place)}` : formatDayLong(day.day)}
         </Text>
-        {day.weather ? <WeatherPill weather={day.weather} /> : null}
+        {day.weather ? <WeatherPill weather={day.weather} testID={`organize-weather-${day.day}`} /> : null}
       </View>
-      {sea ? <SeaPill sea={sea} /> : null}
+      {sea ? <SeaPill sea={sea} testID={`organize-sea-${day.day}`} /> : null}
     </>
-  );
-}
-
-function WeatherPill({ weather }: { weather: DayWeather }) {
-  const { spacing } = useTheme();
-  const source = weather.source === 'forecast' ? t('wishes.organizeScreen.weatherForecast') : t('wishes.organizeScreen.weatherLastYear');
-  const max = weather.tMax === null ? '–' : Math.round(weather.tMax);
-  const min = weather.tMin === null ? '–' : Math.round(weather.tMin);
-  return (
-    <View
-      style={[styles.row, { gap: spacing.xs }]}
-      accessible
-      accessibilityLabel={t('wishes.organizeScreen.weatherA11y', {
-        day: formatDayLong(weather.day),
-        kind: t(`wishes.kind.${weather.kind}`),
-        max,
-        min,
-        source,
-      })}
-      testID={`organize-weather-${weather.day}`}>
-      <Icon name={WEATHER_ICONS[weather.kind]} size={18} tone="secondary" />
-      <Text variant="footnote">{`${max}° / ${min}°`}</Text>
-      <Text variant="caption" tone="tertiary">
-        {source}
-      </Text>
-    </View>
-  );
-}
-
-function SeaPill({ sea }: { sea: DaySea }) {
-  const { spacing } = useTheme();
-  const source = sea.source === 'forecast' ? t('wishes.organizeScreen.weatherForecast') : t('wishes.organizeScreen.weatherLastYear');
-  const level = seaLevelOf(sea.waveMax);
-  const parts = [
-    sea.waterTemp !== null ? t('wishes.organizeScreen.seaWater', { temp: Math.round(sea.waterTemp) }) : null,
-    level ? t(`wishes.organizeScreen.seaLevel.${level}`) : null,
-  ].filter((part): part is string => !!part);
-  return (
-    <View
-      style={[styles.row, { gap: spacing.xs }]}
-      accessible
-      accessibilityLabel={t('wishes.organizeScreen.seaA11y', { text: parts.join(', '), source })}
-      testID={`organize-sea-${sea.day}`}>
-      <Icon name="water-outline" size={18} tone="secondary" />
-      <Text variant="footnote">{parts.join(' · ')}</Text>
-      <Text variant="caption" tone="tertiary">
-        {source}
-      </Text>
-    </View>
   );
 }
 

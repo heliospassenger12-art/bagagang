@@ -15,6 +15,8 @@ export interface ShareCardProps {
   /** Phrase d'explication pour chaque réglage. */
   hints: { private: string; group: string; custom: string };
   changeLabel: string;
+  /** La feuille de réglage s'ouvre avec la carte. */
+  opened?: boolean;
   /** Préfixe des testID (`<prefix>-share`, `<prefix>-badge-private`…). */
   testID: string;
 }
@@ -25,9 +27,9 @@ export interface ShareCardProps {
  * bouton qui ouvre la feuille de réglage. Rien n'est enregistré ici : le
  * formulaire envoie le réglage au service au moment de créer.
  */
-export function ShareCard({ title, value, onChange, members, ownerId, hints, changeLabel, testID }: ShareCardProps) {
+export function ShareCard({ title, value, onChange, members, ownerId, hints, changeLabel, opened = false, testID }: ShareCardProps) {
   const { spacing } = useTheme();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(opened);
   return (
     <View style={{ gap: spacing.sm }}>
       <Text variant="headline">{title}</Text>

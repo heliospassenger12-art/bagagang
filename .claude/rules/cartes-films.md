@@ -33,7 +33,7 @@ paths:
 - Le message du verso n'est JAMAIS coupé : `writingSize` (`render/fonts.ts`) réduit l'écriture jusqu'à ce que tout tienne avec
   la formule et la signature. La taille choisie est un maximum ; l'éditeur le dit en une ligne. Même calcul à l'écran et sur
   l'image. Une nouvelle police a besoin de ses largeurs mesurées (`letters`).
-- Montages : privés par défaut ; seul l'auteur modifie, envoie vers Photos ou supprime un montage. Un média n'y entre
+- Montages et albums : à plusieurs, la création demande « Juste moi » ou « Tout le gang » (30/12, `SaveFor`) ; seul, tout reste privé. Seul l'auteur modifie, envoie vers Photos ou supprime un montage. Un média n'y entre
   que si `canBroadcastMedia` l'autorise (sinon `forbidden`) ; le média d'un autre participant demande
   `authorConsent: true` (sinon `needs-author`). Dans un montage partagé, chacun ne voit que les médias qu'il a le droit de voir
   (ni affichés, ni comptés) ; la vidéo finale est vue par tous ceux qui voient le montage ; la sortir du téléphone

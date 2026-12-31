@@ -51,7 +51,8 @@ paths:
   visibles (`buildItinerary` filtre avec `canView`) : une étape privée d'un autre n'est ni affichée, ni numérotée, ni
   comptée dans les distances. Une étape est « sur la carte » dès qu'elle a un point de départ OU d'arrivée (`isPlaced`) :
   même règle pour l'itinéraire et l'écran Hors ligne. Seul le propriétaire d'une étape la place, la déplace ou retire
-  son point (`updatePlanEvent` vérifie `canManage`), même si elle est partagée avec le groupe.
+  son point (`updatePlanEvent` vérifie `canManage`), même si elle est partagée avec le groupe. À l'écran, un point se dit avec des mots (« Placé sur
+  la carte », « Pas encore placé »), jamais avec ses coordonnées ; seule la feuille « Y aller » les montre, en petit.
 
 - Numéros de téléphone (`User.phone`) : visibles seulement des personnes qui partagent un voyage avec leur titulaire ;
   on ne modifie que le sien ou celui d'un voyageur simulé (`setUserPhone`).
@@ -62,6 +63,8 @@ paths:
   explicite, rien n'est enregistré et tous ceux qui voient l'événement y vont (billet ajouté au planning, Découvrir,
   « Où manger ensuite ? ») ; seul le formulaire du planning envoie un choix. On n'y inscrit JAMAIS quelqu'un qui ne voit
   pas l'événement (`invalid`, sauf `widenShare: true` annoncé à l'écran) ; les rappels ne sonnent que chez ceux qui y vont.
+- Une étape NOUVELLE (30/12) : le partage vient de la question « Juste moi / Tout le gang » (`SaveFor`), et « Qui y va ? » suit (`newStepFor`) ;
+  des personnes nommées dans « Qui y va ? » valent réponse. Modifier une étape ne pose jamais la question : son partage a sa pastille, sur la fiche.
 - Sous-groupes : visibles SEULEMENT de leur créateur et de leurs membres (`canSeeSubgroup`, `useSubgroups`,
   `subgroupsVisibleTo` ; règle `subgroups_select` en SQL). Un événement qui vise un sous-groupe garde une copie de ses
   membres (`attendeeIds`) : qui voit l'événement sans voir le sous-groupe voit les prénoms, jamais le nom. Si le

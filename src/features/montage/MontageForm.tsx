@@ -20,6 +20,8 @@ import {
 } from '@/domain/montage';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ID, MediaItem, Montage, MontageFormat, User } from '@/domain/types';
+import { peopleChosen, PeopleShare } from '@/features/common/PeopleShare';
+import { SaveFor, useTogether } from '@/features/common/SaveFor';
 import { errorMessage } from '@/features/common/errorMessage';
 import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { goBackOr } from '@/features/planning/planDisplay';
@@ -38,8 +40,6 @@ import {
   TextField,
   useTheme,
   useToast,
-  VisibilityBadge,
-  VisibilityPicker,
 } from '@/ui';
 
 import { MontageConsentCard } from './MontageConsentCard';
@@ -60,7 +60,8 @@ export interface MontageFormProps {
 
 /**
  * Formulaire d'un montage (création et modification) : titre, format, carton de titre, choix et
- * ordre des photos et vidéos, accord des autres auteurs, partage. Un nouveau montage est PRIVÉ.
+ * ordre des photos et vidéos, accord des autres auteurs, partage. À plusieurs, un nouveau montage se
+ * crée « Juste moi » ou « Tout le gang » (`SaveFor`) ; seul, il est privé.
  * L'écran qui l'affiche lui donne `key={me.id}` : tout repart de zéro si l'identité change.
  */
 export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
@@ -87,8 +88,9 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
   // Création depuis un album : on part des médias demandés, réduits à ceux que je peux diffuser.
   const [preselected] = useState(() => (montage ? null : initialMontageSelection(groups, preselection)));
   const [mediaIds, setMediaIds] = useState<ID[]>(() => (preselected ? preselected.ids : saved.items.map((item) => item.id)));
-  const [share, setShare] = useState<ShareSettings>(PRIVATE);
-  const [shareOpen, setShareOpen] = useState(false);
+  const together = useTogether(trip, me.id);
+  // `null` tant qu'on n'a pas demandé à choisir des personnes.
+  const [share, setShare] = useState<ShareSettings | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   // Empreinte de l'accord coché : si les médias concernés changent, la case se décoche toute seule.
   const [consentFor, setConsentFor] = useState<string | null>(null);
@@ -137,7 +139,7 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
     setConsentError(false);
   };
 
-  const submit = async () => {
+  const submit = async (answer?: ShareSettings) => {
     if (saving) return;
     if (title.trim().length === 0) {
       setTitleError(t('montage.form.titleRequired'));
@@ -176,7 +178,7 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
       } else {
         const created = await createMontage(
           tripId,
-          { title, format, intro, mediaIds: itemIds, authorConsent: consentGiven, share },
+          { title, format, intro, mediaIds: itemIds, authorConsent: consentGiven, share: answer ?? share ?? PRIVATE },
           me.id,
         );
         haptics.success();
@@ -190,12 +192,6 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
     }
   };
 
-  const shareHint =
-    share.visibility === 'private'
-      ? t('montage.form.privateHint')
-      : share.visibility === 'group'
-        ? t('montage.form.groupHint')
-        : t('montage.form.customHint');
   const kinds = kindsSummary(items);
 
   return (
@@ -204,12 +200,13 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
       keyboardAvoiding
       header={<ScreenHeader title={editing ? t('montage.form.editTitle') : t('montage.form.createTitle')} back />}
       footer={
-        <Button
+        <SaveFor
           title={editing ? t('montage.form.save') : t('montage.form.create')}
-          onPress={submit}
+          ask={!editing && together && !peopleChosen(share)}
+          // Partager le montage n'ouvre aucun album : chacun n'y voit que ce qu'il voyait déjà.
+          note={t('montage.form.mediaFollow')}
           loading={saving}
-          fullWidth
-          size="lg"
+          onSave={(answer) => void submit(answer)}
           testID="montage-form-submit"
         />
       }
@@ -382,39 +379,16 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
         ) : null}
 
         {!editing ? (
-          <View style={{ gap: spacing.sm }}>
-            <Text variant="headline">{t('montage.form.visibilitySection')}</Text>
-            <Card elevated={false} padding="md">
-              <View style={[styles.sectionRow, { gap: spacing.md }]}>
-                <View style={[styles.flex, { gap: spacing.sm }]}>
-                  <VisibilityBadge
-                    visibility={share.visibility}
-                    sharedWithCount={share.sharedWith.length}
-                    long
-                    style={styles.start}
-                    testID={`montage-form-badge-${share.visibility}`}
-                  />
-                  <Text variant="footnote" tone="secondary">
-                    {shareHint}
-                  </Text>
-                </View>
-                <Button
-                  title={t('montage.form.changeVisibility')}
-                  variant="tonal"
-                  size="sm"
-                  onPress={() => setShareOpen(true)}
-                  testID="montage-form-share"
-                />
-              </View>
-            </Card>
-            {/* Partager le montage n'ouvre aucun album : chacun n'y voit que ce qu'il voyait déjà. */}
-            <View style={[styles.hint, { gap: spacing.xs + 2 }]}>
-              <Icon name="information-circle-outline" size={16} tone="secondary" />
-              <Text variant="footnote" tone="secondary" style={styles.flex}>
-                {t('montage.form.mediaFollow')}
-              </Text>
-            </View>
-          </View>
+          <PeopleShare
+            title={t('montage.form.visibilitySection')}
+            value={share}
+            onChange={setShare}
+            members={members}
+            ownerId={me.id}
+            hints={{ private: t('montage.form.privateHint'), group: t('montage.form.groupHint'), custom: t('montage.form.customHint') }}
+            changeLabel={t('montage.form.changeVisibility')}
+            testID="montage-form"
+          />
         ) : null}
       </View>
 
@@ -428,15 +402,6 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
         meId={me.id}
         onToggle={toggle}
         onToggleAlbum={toggleAlbum}
-      />
-      <VisibilityPicker
-        visible={shareOpen}
-        onClose={() => setShareOpen(false)}
-        value={share}
-        onChange={setShare}
-        members={members}
-        ownerId={me.id}
-        canEdit
       />
     </Screen>
   );

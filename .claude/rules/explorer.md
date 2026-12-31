@@ -48,6 +48,8 @@ paths:
     « Incontournable » est pris (l'envie forte d'une personne).
   - « Fermé le lundi » (`closedOn`, `osmHours.ts`) : seulement quand les horaires d'OpenStreetMap le disent sans aucun doute ; jamais « ouvert ».
 
+- **« Choisir » pour une case libre** (30/12, `slotTarget`) : Explorer repart d'une page neuve (ni l'ancienne recherche, ni la carte) ; pour un déjeuner
+  ou un dîner, « Bien manger » s'ouvre directement. La case visée reste écrite (« Pour samedi matin »), une croix l'oublie.
 - **« Que faire à Annecy ? »** (28/12, `WhatToDo`) : juste sous la couverture du voyage, avant « Préparer le voyage », des raccourcis vers les
   familles d'Explorer qui ont vraiment des lieux ici (`familyPath`, mêmes noms et icônes). Les activités doivent se voir SANS descendre ni chercher.
 

@@ -147,7 +147,7 @@ l'iPhone).
   partent un point approximatif de la destination (à environ 1 km près) et les dates du séjour, jamais votre nom,
   votre e-mail ni votre position. Ticketmaster est une société américaine ; « Voir » ouvre son site, soumis à sa
   propre politique de confidentialité.
-- **Open-Meteo** (météo) : quand vous ouvrez « Organiser ». Seuls le point de la destination (arrondi), son nom et les dates du voyage sont envoyés, jamais votre nom ni votre position.
+- **Open-Meteo** (météo) : quand vous ouvrez « Proposition de séjour », et, dans les 16 jours qui précèdent le voyage puis pendant, « Programme » ou la page du voyage. Seuls le point de la destination (arrondi), son nom et les dates du voyage sont envoyés, jamais votre nom ni votre position.
 - **Liens « Réserver » et sites de transport** : ils ne s'ouvrent que si vous les touchez. Le lien ne contient que
   le nom du lieu et la ville, jamais votre nom, votre numéro ou votre position. « Chercher un billet » et « Chercher un logement »
   ouvrent la page d'accueil du site choisi, sans rien de votre voyage. Sur un lien marqué « Partenaire »,

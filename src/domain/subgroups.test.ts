@@ -1,3 +1,4 @@
+import { GROUP, PRIVATE } from './permissions';
 import {
   attendanceFields,
   attendanceOf,
@@ -9,6 +10,8 @@ import {
   isAttending,
   isBackgroundEvent,
   matchingSubgroup,
+  namesOthers,
+  newStepFor,
   nextSubgroupColor,
   parallelBlocks,
   PROGRAM_ALL,
@@ -152,6 +155,30 @@ describe('sous-groupes', () => {
   it('noms identiques à la casse et aux accents près', () => {
     expect(sameSubgroupName('Équipe  marché ', 'equipe marche')).toBe(true);
     expect(sameSubgroupName('Les filles', 'Les garçons')).toBe(false);
+  });
+});
+
+describe('nouvelle étape : « Juste moi » ou « Tout le gang »', () => {
+  const lea = { mode: 'people' as const, userIds: ['me', 'lea'] };
+
+  it('la réponse dit à la fois qui la voit et qui y va', () => {
+    expect(newStepFor(null, 'me', GROUP)).toEqual({ share: GROUP, attendance: { mode: 'all' } });
+    expect(newStepFor(null, 'me', PRIVATE)).toEqual({ share: PRIVATE, attendance: { mode: 'people', userIds: ['me'] } });
+    // Sans question (on part seul) : à soi.
+    expect(newStepFor(null, 'me')).toEqual({ share: PRIVATE, attendance: { mode: 'people', userIds: ['me'] } });
+  });
+
+  it('des personnes nommées : la question ne se pose plus, le partage s’élargit pour elles seules', () => {
+    expect(namesOthers(null, 'me')).toBe(false);
+    expect(namesOthers({ mode: 'people', userIds: ['me'] }, 'me')).toBe(false);
+    expect([namesOthers(lea, 'me'), namesOthers({ mode: 'all' }, 'me'), namesOthers({ mode: 'subgroup', subgroupId: 'boys' }, 'me')]).toEqual([true, true, true]);
+    const step = newStepFor(lea, 'me', GROUP);
+    expect(step).toEqual({ share: PRIVATE, attendance: lea });
+    expect(widenShareFor(step.share, 'me', step.attendance, trip, groups)).toEqual({ visibility: 'custom', sharedWith: ['lea'] });
+  });
+
+  it('« Juste moi » coché, puis « Tout le gang » : tout le monde la voit, moi seul y vais', () => {
+    expect(newStepFor({ mode: 'people', userIds: ['me'] }, 'me', GROUP)).toEqual({ share: GROUP, attendance: { mode: 'people', userIds: ['me'] } });
   });
 });
 

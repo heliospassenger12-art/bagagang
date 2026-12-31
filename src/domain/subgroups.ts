@@ -10,7 +10,7 @@
  */
 import { startTimeKnown } from './eventTime';
 import { isExcursion } from './excursion';
-import { audienceOf, normalizeShare, type ShareSettings } from './permissions';
+import { audienceOf, normalizeShare, PRIVATE, type ShareSettings } from './permissions';
 import type { AttendeeMode, ID, PlanEvent, Subgroup, SubgroupColor, Trip } from './types';
 
 /** Couleurs proposées aux sous-groupes, dans l'ordre d'attribution. */
@@ -182,6 +182,20 @@ export function widenShareFor(
   return normalizeShare({ visibility: 'custom', sharedWith: [...base, ...missing] }, ownerId, trip);
 }
 
+/** « Qui y va ? » nomme quelqu'un d'autre que moi. */
+export function namesOthers(picked: Attendance | null, me: ID): boolean {
+  return !!picked && !(picked.mode === 'people' && picked.userIds.every((id) => id === me));
+}
+
+/**
+ * Qui voit une NOUVELLE étape, et qui y va. Nommer quelqu'un dans « Qui y va ? » suffit : le partage s'élargit pour lui
+ * (`widenShareFor`). Sinon c'est la réponse donnée en enregistrant, « Juste moi » ou « Tout le gang ».
+ */
+export function newStepFor(picked: Attendance | null, me: ID, answer: ShareSettings = PRIVATE): { share: ShareSettings; attendance: Attendance } {
+  if (picked && namesOthers(picked, me)) return { share: PRIVATE, attendance: picked };
+  return { share: answer, attendance: picked ?? (answer.visibility === 'group' ? { mode: 'all' } : { mode: 'people', userIds: [me] }) };
+}
+
 // ---------------------------------------------------------------------------
 // Programmes : « Mon programme », « Tout le groupe », un sous-groupe
 // ---------------------------------------------------------------------------
@@ -279,11 +293,6 @@ export function overlaps(a: Timed, b: Timed): boolean {
   const y = span(b);
   if (!x || !y) return false;
   return x.start < y.end && y.start < x.end;
-}
-
-/** Ce qui est prévu en même temps que `event` (les « fonds », comme un hôtel, ne comptent pas). */
-export function sameTimeAs<T extends Timed>(event: Timed, others: readonly T[]): T[] {
-  return others.filter((other) => other.id !== event.id && !isBackgroundEvent(other) && overlaps(event, other));
 }
 
 /**

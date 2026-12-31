@@ -14,6 +14,7 @@ import { ArrivalsCard } from '@/features/account/ArrivalsCard';
 import { JourneyTripCard } from '@/features/journey/JourneyTripCard';
 import { PositionTripCard } from '@/features/position/PositionTripCard';
 import { OfflineBanner } from '@/features/offline';
+import { TodayWeather } from '@/features/weather';
 import { t, tn } from '@/i18n';
 import {
   Badge,
@@ -121,11 +122,13 @@ export function TripOverviewScreen() {
                 </Text>
               </View>
             ) : null}
-            <View style={[styles.inline, { gap: spacing.sm, marginTop: spacing.xs }]}>
+            <View style={[styles.inline, styles.wrap, { columnGap: spacing.sm, rowGap: spacing.xs, marginTop: spacing.xs }]}>
               <Text variant="subhead" tone="inverse" weight="medium">
                 {formatTripDates(trip)}
               </Text>
               <Badge text={countdownLabel(trip)} tone="accent" />
+              {/* Sur place : « je prends le parapluie ? », sans rien chercher. */}
+              {status === 'ongoing' ? <TodayWeather trip={trip} testID="trip-weather" /> : null}
             </View>
             {/* --- Participants, sur la photo sous les dates -------------------- */}
             <View style={{ marginTop: spacing.sm }}>
@@ -217,6 +220,7 @@ const styles = StyleSheet.create({
   flexShrink: { flexShrink: 1 },
   row: { flexDirection: 'row', alignItems: 'stretch' },
   inline: { flexDirection: 'row', alignItems: 'center' },
+  wrap: { flexWrap: 'wrap' },
   cover: { overflow: 'hidden' },
   coverImage: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   coverBar: { flexDirection: 'row', alignItems: 'center', gap: 4 },

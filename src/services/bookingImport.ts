@@ -1,7 +1,8 @@
 /**
  * « Importer une réservation » à la création d'un voyage : enregistre d'un coup ce que la personne
- * a validé (logement ou trajet au planning, dépense, billets). Tout est PRIVÉ, comme ce que l'on crée
- * soi-même : la personne le partagera au groupe quand elle voudra. Rien n'est envoyé hors du téléphone.
+ * a validé (logement ou trajet au planning, dépense, billets). Tout est PRIVÉ, sauf l'étape elle-même
+ * (logement, activité, excursion) si la personne a répondu « Tout le gang » : ses trajets, ses billets, ses
+ * documents et ses prix restent à elle. Rien n'est envoyé hors du téléphone.
  */
 import { db } from '@/data/db';
 import { BOOKING_PLACES, DESTINATION_COUNTRIES } from '@/data/destinations';
@@ -11,6 +12,7 @@ import { addDays, zonedDayOf } from '@/domain/dates';
 import { destinationDefaults } from '@/domain/destinations';
 import { eventDay } from '@/domain/eventTime';
 import { EXCURSION_REMINDERS, writeExcursionNotes } from '@/domain/excursion';
+import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import { ticketTypeToPlanType } from '@/domain/tickets';
 import type { CurrencyCode, ExpenseCategory, ID, ISODate, PlanEvent, PlanEventType, Ticket, TimeZone } from '@/domain/types';
 
@@ -118,8 +120,9 @@ function sameDeparture({ tripId, type, startsAt }: Ticket, day: ISODate | null, 
 /**
  * Chaque élément est ajouté indépendamment : si l'un échoue, les autres sont gardés et `failed` le compte.
  * Le fichier d'un billet qui n'a pas pu être créé est effacé (il ne servirait plus à rien).
+ * `share` : pour l'étape seulement, et jamais pour un trajet (voir en tête du fichier).
  */
-export async function importBooking(tripId: ID, input: BookingImportInput, actorId: ID): Promise<BookingImportResult> {
+export async function importBooking(tripId: ID, input: BookingImportInput, actorId: ID, share: ShareSettings = PRIVATE): Promise<BookingImportResult> {
   const trip = requireTripMember(tripId, actorId);
   const result: BookingImportResult = { eventId: null, returnEventId: null, expenseId: null, ticketIds: [], failed: 0 };
   const attempt = async <T>(step: () => Promise<T>): Promise<T | null> => {
@@ -162,6 +165,7 @@ export async function importBooking(tripId: ID, input: BookingImportInput, actor
           ...(event.kind === 'excursion' ? { notes: excursionNotes(event), reminders: EXCURSION_REMINDERS.map((reminder) => ({ ...reminder })) } : {}),
           // Sans heure écrite dans le mail : pas de rappel à une heure qu'on aurait inventée.
           ...(instants.timed ? {} : { reminders: [] }),
+          share: journey ? PRIVATE : share,
         },
         actorId,
       ),

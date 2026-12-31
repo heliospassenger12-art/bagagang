@@ -20,6 +20,7 @@ import { CurrentUserChip, ProgramSwitch, TripUnavailable } from '@/features/trip
 import type { ProgramView } from '@/features/trip/ProgramSwitch';
 import { t, tn } from '@/i18n';
 import { errorMessage } from '@/features/common/errorMessage';
+import { useForecast, WeatherPill } from '@/features/weather';
 import { haptics } from '@/services/haptics';
 import { orientation } from '@/services/orientation';
 import { useRides } from '@/services/rides';
@@ -77,6 +78,7 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
   // Avant le départ, on prépare : proposition et billets en tête. Sur place, la journée passe d'abord. Fini : plus rien à ajouter.
   const during = today >= trip.startDate;
   const over = !trip.oneWay && today > trip.endDate;
+  const forecast = useForecast(trip, today);
   const rows = useMemo(() => timelineRows(timeline, pastOpen, during && !over && visible.length > 0), [timeline, pastOpen, during, over, visible.length]);
 
   // Photo des lieux connus (visites) : le programme donne envie, sans rien demander de plus.
@@ -139,15 +141,14 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
       );
     }
     if (item.kind === 'day') {
+      const weather = item.past ? undefined : forecast.get(item.day);
       return (
-        <Text
-          variant="headline"
-          tone={item.past ? 'secondary' : 'default'}
-          accessibilityRole="header"
-          style={{ marginTop: spacing.lg, marginBottom: spacing.sm }}
-          testID={`planning-day-${item.day}`}>
-          {capitalize(formatRelativeDay(item.day))}
-        </Text>
+        <View style={[styles.dayHead, { marginTop: spacing.lg, marginBottom: spacing.sm, gap: spacing.sm }]}>
+          <Text variant="headline" tone={item.past ? 'secondary' : 'default'} accessibilityRole="header" style={styles.dayName} testID={`planning-day-${item.day}`}>
+            {capitalize(formatRelativeDay(item.day))}
+          </Text>
+          {weather ? <WeatherPill weather={weather} testID={`planning-weather-${item.day}`} /> : null}
+        </View>
       );
     }
     if (item.kind === 'pastToggle') {
@@ -303,6 +304,11 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
       </View>
     ) : null;
 
+  const weatherOf = (day: string) => {
+    const weather = forecast.get(day);
+    return weather ? <WeatherPill weather={weather} testID={`planning-weather-${day}`} /> : null;
+  };
+
   const openNew = () => router.push(`${planningPath(tripId)}/new`);
 
   return (
@@ -336,7 +342,7 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
       {viewSwitch}
       {view === 'agenda' && visible.length > 0 ? (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: 96 }} testID="planning-agenda-scroll">
-          <AgendaBoard days={tripDays} today={today} timezone={trip.timezone} entries={entries} notes={untimed} initialDay={today} testID="planning-agenda" />
+          <AgendaBoard days={tripDays} today={today} timezone={trip.timezone} entries={entries} notes={untimed} initialDay={today} dayInfo={weatherOf} testID="planning-agenda" />
         </ScrollView>
       ) : (
       <FlatList
@@ -398,6 +404,8 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  dayHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  dayName: { flexShrink: 1 },
   listContent: { flexGrow: 1 },
   empty: { flex: 1, justifyContent: 'center' },
   parallel: { borderWidth: StyleSheet.hairlineWidth, borderStyle: 'dashed' },

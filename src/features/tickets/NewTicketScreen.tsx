@@ -9,6 +9,7 @@ import { canManage } from '@/domain/permissions';
 import { isTransportTicket } from '@/domain/tickets';
 import type { PlanEvent } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { useTogether } from '@/features/common/SaveFor';
 import { goBackOr, planEventPath, planningPath, ticketsPath } from '@/features/planning/planDisplay';
 import { ImportBookingSheet, itemFromDocument, needsWholeBooking, saveImport, TripUnavailable, type PendingImport } from '@/features/trip';
 import { t } from '@/i18n';
@@ -39,6 +40,7 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me } = ctx;
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
+  const together = useTogether(trip, me.id);
   const params = useLocalSearchParams<{ for?: string; event?: string; mail?: string }>();
   // Billet d'une excursion ou d'un logement déjà au programme : il s'y relie au lieu de créer un second événement.
   const linked = useRow('planEvents', params.event);
@@ -284,18 +286,19 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
         visible={severalOpen}
         initial={read}
         tripCurrency={trip.baseCurrency}
+        together={together}
         onClose={() => {
           setSeveralOpen(false);
           // Déjà lue puis abandonnée : on ne laisse pas traîner sa copie.
           if (read) dropPending();
         }}
-        onUse={(pending) => {
+        onUse={(pending, share) => {
           setSeveralOpen(false);
           // Le document est gardé avec la réservation (ou déjà effacé par la feuille, si on l'a retiré).
           pendingFile.current = null;
-          void saveImport(tripId, pending, trip.baseCurrency, me.id)
+          void saveImport(tripId, pending, trip.baseCurrency, me.id, share)
             .then(({ failed, ticketIds }) => {
-              toast.show(t(failed ? 'trip.import.failed' : 'trip.import.added'), { tone: failed ? 'danger' : 'success' });
+              toast.show(t(failed ? 'trip.import.failed' : share?.visibility === 'group' ? 'trip.import.addedGang' : 'trip.import.added'), { tone: failed ? 'danger' : 'success' });
               // Un seul billet de transport : la liste propose, une fois, de montrer ce trajet au gang.
               const only = ticketIds.length === 1 ? db.get('tickets', ticketIds[0]) : undefined;
               if (scope === 'transport' && only && isTransportTicket(only)) router.dismissTo(`${ticketsPath(tripId)}?offer=${only.id}`);

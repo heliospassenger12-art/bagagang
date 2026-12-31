@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
-import { isEmptyBooking } from '@/domain/bookingImport';
+import { isEmptyBooking, isJourneyKind } from '@/domain/bookingImport';
 import { todayISO } from '@/domain/dates';
+import type { ShareSettings } from '@/domain/permissions';
 import type { CurrencyCode, ISODate } from '@/domain/types';
+import { SaveFor } from '@/features/common/SaveFor';
 import { analyseTicketFile } from '@/features/tickets/analyseTicket';
 import { emptyDetection } from '@/features/tickets/ticketModel';
 import { t, tn } from '@/i18n';
@@ -34,8 +36,10 @@ export interface ImportBookingSheetProps {
   tripCurrency: CurrencyCode;
   /** Ouvert depuis « Où dormez-vous ? » : ce qu'on ne reconnaît pas est le logement, à ces dates. */
   stay?: { start: ISODate; end: ISODate };
+  /** On part à plusieurs : un logement ou une activité s'ajoute « Juste moi » ou « Tout le gang ». */
+  together?: boolean;
   onClose: () => void;
-  onUse: (pending: PendingImport) => void;
+  onUse: (pending: PendingImport, share?: ShareSettings) => void;
 }
 
 /**
@@ -43,7 +47,7 @@ export interface ImportBookingSheetProps {
  * colle un mail ; l'app les lit un par un et range chaque réservation. Tout est lu sur le téléphone,
  * rien n'est envoyé. Chaque réservation reste modifiable avant « Ajouter ».
  */
-export function ImportBookingSheet({ visible, initial, tripCurrency, stay, onClose, onUse }: ImportBookingSheetProps) {
+export function ImportBookingSheet({ visible, initial, tripCurrency, stay, together = false, onClose, onUse }: ImportBookingSheetProps) {
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
   // Ouverte avec `key` neuve à chaque fois (voir ImportBookingBlock) : on repart de ce qui a été validé.
@@ -143,8 +147,7 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, stay, onClo
     onClose();
   };
 
-  const use = () => {
-    const kept = items.filter((item) => hasImportContent(item, tripCurrency));
+  const use = (share?: ShareSettings) => {
     // Documents retirés qui venaient d'une ouverture précédente : plus personne ne s'en sert.
     const files = new Set(pendingTickets({ items: kept }).map((ticket) => ticket.document.file));
     for (const { document } of pendingTickets(initial)) {
@@ -152,11 +155,13 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, stay, onClo
     }
     added.current = [];
     haptics.success();
-    onUse({ items: kept });
+    onUse({ items: kept }, share);
   };
 
   const busy = picking || progress !== null;
-  const count = items.filter((item) => hasImportContent(item, tripCurrency)).length;
+  const kept = items.filter((item) => hasImportContent(item, tripCurrency));
+  // Un trajet ou un billet reste à soi ; un logement ou une activité peut être pour tout le gang.
+  const ask = together && kept.some(({ booking }) => booking.startDate !== null && !isJourneyKind(booking.kind));
   const web = Platform.OS === 'web';
 
   return (
@@ -167,7 +172,14 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, stay, onClo
       scroll
       footer={
         items.length ? (
-          <Button title={tn('trip.import.use', count)} onPress={use} disabled={!count || busy} size="lg" fullWidth testID="import-use" />
+          <SaveFor
+            title={tn('trip.import.use', kept.length)}
+            ask={ask}
+            note={t('trip.import.gangNote')}
+            disabled={kept.length === 0 || busy}
+            onSave={use}
+            testID="import-use"
+          />
         ) : undefined
       }
       testID="import-sheet">

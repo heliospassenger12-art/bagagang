@@ -5,8 +5,10 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { TripContext } from '@/data/hooks';
 import { addDays, parseISODate, pickerDateToUtc, toISODate } from '@/domain/dates';
 import { datedStops, isRoadTrip, parseRoute, stopOnDay } from '@/domain/roadTrip';
+import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import { firstGap, nightsLeft } from '@/domain/stayNights';
 import { errorMessage } from '@/features/common/errorMessage';
+import { SaveFor, useTogether } from '@/features/common/SaveFor';
 import { leaveUnsaved, useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { ImportBookingSheet, saveImport, useNextPrepStep, usePrepReturn } from '@/features/trip';
 import { t } from '@/i18n';
@@ -52,7 +54,8 @@ function dayAt(day: string | null | undefined, hour: number): Date | null {
  * « Où dormez-vous ? » : chez soi ou des proches (on donne l'adresse) ou une location (on importe la réservation :
  * capture, PDF, mail). Dans un voyage à UN endroit, le logement dure tout le séjour : aucune date n'est demandée. Un
  * road trip, ou des nuits déjà réservées ailleurs : on dit quand on y est, à partir de la première nuit sans toit.
- * L'étape créée est PRIVÉE. Pas de point à placer ici : sur le téléphone, l'adresse est cherchée ensuite, sans faire attendre.
+ * À plusieurs, on enregistre « Juste moi » ou « Tout le gang ». Pas de point à placer ici : sur le téléphone, l'adresse est
+ * cherchée ensuite, sans faire attendre.
  */
 export function StayForm({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me } = ctx;
@@ -65,6 +68,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   const [other, setOther] = useState('');
   const [address, setAddress] = useState('');
   const program = useMyProgram(ctx);
+  const together = useTogether(trip, me.id);
   const [gap] = useState(() => firstGap(nightsLeft(trip, program)));
   const [dated] = useState(() => road || (gap !== null && program.some((event) => event.type === 'lodging')));
   const [start, setStart] = useState<Date | null>(() => dayAt(gap?.from ?? trip.startDate, 15));
@@ -98,7 +102,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   // Le « check-in » ne vaut que pour une location : ailleurs, les jours suffisent.
   const dateMode = who === 'own' ? 'date' : 'datetime';
 
-  const submit = async () => {
+  const submit = async (share: ShareSettings = PRIVATE) => {
     if (saving) return;
     if (!title) {
       setError(t('stay.where.otherMissing'));
@@ -126,6 +130,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
           location: address.trim(),
           // Chez soi ou chez des proches : pas de « check-in », donc aucun rappel. Une location garde les rappels conseillés.
           ...(who === 'own' ? { reminders: [] } : {}),
+          share,
         },
         me.id,
       );
@@ -151,7 +156,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
       header={<ScreenHeader title={t('stay.home.title')} back={leave} />}
       footer={
         askAddress ? (
-          <Button title={t('stay.where.save')} onPress={() => void submit()} loading={saving} fullWidth size="lg" testID="stay-submit" />
+          <SaveFor title={t('stay.where.save')} ask={together} onSave={(share) => void submit(share)} loading={saving} testID="stay-submit" />
         ) : (
           <Button
             title={t('stay.where.import')}
@@ -269,12 +274,13 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
         initial={null}
         tripCurrency={trip.baseCurrency}
         stay={nights}
+        together={together}
         onClose={() => setImportOpen(false)}
-        onUse={(pending) => {
+        onUse={(pending, share) => {
           setImportOpen(false);
-          void saveImport(tripId, pending, trip.baseCurrency, me.id)
+          void saveImport(tripId, pending, trip.baseCurrency, me.id, share)
             .then(({ failed }) => {
-              toast.show(t(failed ? 'trip.import.failed' : 'trip.import.added'), { tone: failed ? 'danger' : 'success' });
+              toast.show(t(failed ? 'trip.import.failed' : share?.visibility === 'group' ? 'trip.import.addedGang' : 'trip.import.added'), { tone: failed ? 'danger' : 'success' });
               const housed = pending.items.some((item) => item.booking.kind === 'lodging');
               leaveUnsaved();
               (fromThread && housed && !failed ? goNext : leave)();

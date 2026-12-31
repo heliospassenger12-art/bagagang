@@ -1,4 +1,4 @@
-import { closedOn, closedWeekdays, readableOsmHours, type HoursWords } from './osmHours';
+import { closedOn, closedWeekdays, openingOn, readableOsmHours, type HoursWords } from './osmHours';
 
 const WORDS: HoursWords = {
   days: { Mo: 'lun', Tu: 'mar', We: 'mer', Th: 'jeu', Fr: 'ven', Sa: 'sam', Su: 'dim' },
@@ -77,5 +77,35 @@ describe('fermé toute la journée, chaque semaine : seulement si c’est écrit
     expect(closedOn('Tu-Su 12:00-14:00', '2027-01-05')).toBe(false);
     expect(closedOn('Mo-Sa 12:00-14:00', '2027-01-03')).toBe(true); // un dimanche
     expect(closedOn('Tu-Su 12:00-14:00', '')).toBe(false);
+  });
+
+  it('des heures seules valent pour tous les jours, un jour « off » ensuite l’emporte', () => {
+    expect(closedWeekdays('10:00-18:00; Tu off')).toEqual(['Tu']);
+    expect(closedWeekdays('Tu off; 10:00-18:00')).toEqual([]);
+  });
+});
+
+describe('ses heures un jour précis', () => {
+  const [MONDAY, TUESDAY, FRIDAY, SUNDAY] = ['2027-01-04', '2027-01-05', '2027-01-08', '2027-01-10'];
+  const h = (hours: number) => hours * 60;
+
+  it('les plages écrites, vides quand c’est fermé', () => {
+    const hours = 'Tu-Sa 11:45-13:30,18:00-21:30; Su 11:45-13:30';
+    expect(openingOn(hours, TUESDAY)).toEqual([{ start: h(11.75), end: h(13.5) }, { start: h(18), end: h(21.5) }]);
+    expect(openingOn(hours, SUNDAY)).toEqual([{ start: h(11.75), end: h(13.5) }]);
+    expect(openingOn(hours, MONDAY)).toEqual([]);
+    expect(openingOn('10:00-18:00', MONDAY)).toEqual([{ start: h(10), end: h(18) }]);
+    expect(openingOn('24/7', MONDAY)).toEqual([{ start: 0, end: h(24) }]);
+  });
+
+  it('après minuit, et « à partir de »', () => {
+    expect(openingOn('Fr-Sa 18:00-02:00', FRIDAY)).toEqual([{ start: h(18), end: h(26) }]);
+    expect(openingOn('Mo-Su 19:00+', FRIDAY)).toEqual([{ start: h(19), end: h(24) }]);
+  });
+
+  it('on ne sait pas : rien', () => {
+    for (const hours of [null, '', 'Apr-Oct: Tu-Su 09:00-18:00', 'Tu-Sa 08:30-14:30; 17:00-21:30', 'sur rendez-vous', 'off'])
+      expect([hours, openingOn(hours, TUESDAY)]).toEqual([hours, null]);
+    expect(openingOn('10:00-18:00', '')).toBeNull();
   });
 });

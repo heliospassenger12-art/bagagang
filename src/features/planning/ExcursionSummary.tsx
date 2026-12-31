@@ -7,7 +7,7 @@ import type { TripContext } from '@/data/hooks';
 import { deviceTimeZone, formatDayLong, formatTime, zonedDayOf } from '@/domain/dates';
 import { startTimeKnown } from '@/domain/eventTime';
 import { addressRouteUrls, excursionDeparture, type ExcursionDetails } from '@/domain/excursion';
-import { sameTimeAs } from '@/domain/subgroups';
+import { meanwhile } from '@/domain/freeSlot';
 import type { Checklist, PlanEvent } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { GoThereSheet } from '@/features/itinerary/GoThereSheet';
@@ -22,8 +22,9 @@ import { DetailRow } from './DetailRow';
 import { EventTickets } from './EventTickets';
 import { capitalize } from './planDisplay';
 import { dateTimeWithZone, zoneSuffix } from './planModel';
+import { SameTimeLine } from './SameTimeLine';
 import { useEventTickets } from './useEventTickets';
-import { useMyProgram } from './useMyProgram';
+import { useMyTime } from './useGangTime';
 
 /**
  * L'essentiel d'une excursion, dans l'ordre où l'on en a besoin : le rendez-vous (heure, lieu, itinéraire), le retour,
@@ -36,8 +37,8 @@ export function ExcursionSummary({ ctx, event, details, mine }: { ctx: TripConte
   const [goOpen, setGoOpen] = useState(false);
   const [addressOpen, setAddressOpen] = useState(false);
   const { tickets, hidden } = useEventTickets(ctx, event);
-  const myProgram = useMyProgram(ctx);
-  const together = useMemo(() => sameTimeAs(event, myProgram), [event, myProgram]);
+  const myTime = useMyTime(ctx);
+  const sameTime = useMemo(() => meanwhile(event, myTime), [event, myTime]);
 
   const tz = event.startTimezone;
   const known = startTimeKnown(event);
@@ -86,14 +87,7 @@ export function ExcursionSummary({ ctx, event, details, mine }: { ctx: TripConte
         ) : null}
       </Card>
 
-      {together.length > 0 ? (
-        <View style={[styles.row, { gap: spacing.sm }]} testID="excursion-together">
-          <Icon name="git-compare-outline" size={18} tone="warning" />
-          <Text variant="footnote" style={styles.flex}>
-            {t('planning.excursion.form.overlap', { titles: together.map((other) => other.title).join(', ') })}
-          </Text>
-        </View>
-      ) : null}
+      <SameTimeLine titles={sameTime.map(({ title }) => title)} testID="excursion-together" />
 
       {/* --- 2. Départ, retour, prestataire, référence, billet --------------------- */}
       <Card elevated={false} padding="md" testID="excursion-times">

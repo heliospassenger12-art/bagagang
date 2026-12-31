@@ -9,7 +9,10 @@
  * - les lieux proches sont regroupés le même jour, dans un ordre qui évite les allers-retours, en partant de l'endroit où
  *   l'on dort (`src/domain/stayDays.ts`) ; un quartier trop riche déborde sur un autre jour ;
  * - matin 9 h 30 – 12 h 30, après-midi 14 h – 18 h 30, soirée 21 h – 23 h 30 (concerts, bars, spectacles) ;
- * - jamais sur un événement déjà prévu, jamais avant l'arrivée ni dans les 2 h avant le départ ;
+ * - jamais sur un événement déjà prévu, jamais avant l'arrivée ni dans les 2 h avant le départ. L'arrivée est celle du billet ou du
+ *   trajet dit au gang (« Mon trajet ») ; les visites attendent que plus de la moitié du gang soit là, les cases vides non. Sans
+ *   billet (`travelDays`) : les visites du premier jour commencent à 14 h, le dernier jour finit avec l'après-midi ;
+ * - le train d'un autre ne prend pas mon temps, et ne s'affiche pas : il ne fait que décaler les visites ;
  * - une journée à trois visites ou plus se partage avec une journée plus calme, si cela n'éloigne pas trop ;
  * - 30 min de battement entre deux activités, ou le temps du trajet s'il est plus long ; les jours bien remplis sont évités (équilibre) ;
  * - déjeuner et dîner sont réservés (créneaux libres « à choisir ») : l'app n'invente aucun restaurant ;
@@ -22,8 +25,8 @@
  */
 import { AGENDA_START_HOUR } from './dayAgenda';
 import { isExcursion } from './excursion';
-import { arrivalInstant, busyOf, TRANSPORT_BUFFER_MINUTES, type Busy, type SlotEvent } from './freeSlot';
-import { haversineMeters, isTransport, type GeoPoint } from './itinerary';
+import { busyOf, endSaid, onSite, shownSpan, startSaid, TRAVEL_DAY_MINUTES, type Busy, type SlotEvent } from './freeSlot';
+import { haversineMeters, type GeoPoint } from './itinerary';
 import { slotInstant, slotOf } from './places';
 import type { InterestProfile } from './interests';
 import { ideaKey, isMealIdea } from './wishes';
@@ -31,13 +34,11 @@ import { addDays, diffDays } from './dates';
 import { travelMinutes } from './rides';
 import { arrangeStay, outOfReach, type StayDay, type StayItem } from './stayDays';
 import { outdoorScore, type DayWeather } from './weather';
-import type { ISODate, InterestTheme, TimeZone } from './types';
+import type { ID, ISODate, InterestTheme, TimeZone } from './types';
 
 const MINUTE = 60_000;
 /** Battement entre deux activités (trajet), en minutes. */
 export const GAP_MINUTES = 30;
-/** Pas d'activité dans les 2 h qui précèdent un transport de départ (le dernier jour). */
-export const DEPARTURE_MARGIN_MINUTES = 120;
 /** Durée par défaut d'une envie sans durée connue. */
 export const DEFAULT_WISH_MINUTES = 120;
 
@@ -115,8 +116,14 @@ export interface FixedEvent {
 export interface DraftInput {
   days: readonly ISODate[];
   timezone: TimeZone;
-  /** Événements déjà au programme (ceux que la personne voit). */
+  /** Événements déjà au programme (ceux que la personne voit) et ses propres trajets : ils prennent son temps. */
   events: readonly SlotEvent[];
+  /** Trajets des AUTRES (`othersLegs`) : on attend le gang pour visiter. */
+  others?: readonly GangLeg[];
+  /** Combien l'on est dans le gang : ceux dont on ne sait rien sont là comme prévu. */
+  people?: number;
+  /** Le premier jour est celui de l'arrivée, le dernier celui du retour, même quand aucun billet ne le dit. */
+  travelDays?: { first: boolean; last: boolean };
   weather: readonly DayWeather[];
   wishes: readonly DraftWish[];
   /** Réserver déjeuner et dîner (par défaut oui). */
@@ -133,6 +140,11 @@ export interface DraftInput {
   bases?: Readonly<Record<ISODate, GeoPoint | null>>;
   /** Où se passe un événement déjà au programme : on y arrive à `from`, on en repart de `to`. */
   plannedPoints?: Readonly<Record<string, { from: GeoPoint; to: GeoPoint }>>;
+}
+
+/** Le trajet de quelqu'un d'autre. */
+export interface GangLeg extends SlotEvent {
+  who: ID;
 }
 
 export type DraftReason = 'niceWeather' | 'shelter' | 'nearby' | null;
@@ -166,6 +178,10 @@ export interface PlannedItem {
   id: string;
   startsAt: string;
   endsAt: string;
+  /** L'heure de fin n'est écrite nulle part : la place prise est estimée, l'écran ne dit que le début. */
+  open?: boolean;
+  /** On ne connaît que le jour (« Heure à préciser »). */
+  untimed?: boolean;
 }
 
 export interface DraftDay {
@@ -190,8 +206,11 @@ interface DayState {
   day: ISODate;
   weather: DayWeather | null;
   busy: Busy[];
+  /** Les visites : quand le gang est là. */
   notBefore: number | null;
   notAfter: number | null;
+  /** Les cases vides et les repas : dès que MOI, j'y suis. */
+  mine: { from: number | null; until: number | null };
   slots: DraftSlot[];
   points: GeoPoint[];
   /** Événements déjà au programme, à leurs heures réelles (sans battement). */
@@ -205,12 +224,19 @@ interface PlannedSpan extends PlannedItem {
   everyDay: boolean;
 }
 
-/** Heures réelles d'un événement du programme, `null` s'il ne bloque rien (hébergement, date illisible). */
+/** Heures d'un événement du programme telles qu'on les montre, `null` s'il ne bloque rien (hébergement, date illisible). */
 function plannedSpan(event: SlotEvent): PlannedSpan | null {
-  const busy = busyOf(event);
-  if (!busy) return null;
-  const end = isTransport(event.type) ? busy.end - TRANSPORT_BUFFER_MINUTES * MINUTE : busy.end;
-  return { id: event.id, startsAt: new Date(busy.start).toISOString(), endsAt: new Date(end).toISOString(), start: busy.start, end, everyDay: isExcursion(event) };
+  const span = shownSpan(event);
+  return (
+    span && {
+      id: event.id,
+      startsAt: new Date(span.start).toISOString(),
+      endsAt: new Date(span.end).toISOString(),
+      ...span,
+      everyDay: isExcursion(event),
+      ...(startSaid(event) ? (endSaid(event) ? null : { open: true }) : { untimed: true }),
+    }
+  );
 }
 
 /** L'événement occupe-t-il une partie de ce jour, entre 6 h et minuit (un retour à 2 h du matin ne compte pas) ? */
@@ -218,15 +244,25 @@ function inWakingHours(item: PlannedSpan, day: ISODate, tz: TimeZone): boolean {
   return item.start < Date.parse(slotInstant(addDays(day, 1), 0, tz)) && Date.parse(slotInstant(day, AGENDA_START_HOUR * 60, tz)) < item.end;
 }
 
-function departureLimit(day: ISODate, lastDay: ISODate, tz: TimeZone, events: readonly SlotEvent[]): number | null {
-  if (day !== lastDay) return null;
-  let earliest: number | null = null;
-  for (const event of events) {
-    if (!isTransport(event.type) || slotOf(event.startsAt, tz).day !== day) continue;
-    const start = Date.parse(event.startsAt);
-    if (!Number.isNaN(start) && (earliest === null || start < earliest)) earliest = start;
-  }
-  return earliest === null ? null : earliest - DEPARTURE_MARGIN_MINUTES * MINUTE;
+const ORDER = { arrival: 1, departure: -1 } as const;
+
+/**
+ * L'heure où PLUS de la moitié du gang est là (à deux, il faut les deux), ou la dernière où plus de la moitié y est encore. Une heure
+ * par personne qu'on connaît ; les autres suivent `usual`. `null` : personne n'a rien dit, et rien n'est prévu.
+ */
+function mostOfGang(way: keyof typeof ORDER, known: readonly (number | null)[], people: number, usual: number | null): number | null {
+  const said = known.filter((at): at is number => at !== null);
+  if (said.length === 0) return usual;
+  const all = [...said, ...Array.from({ length: Math.max(0, people - said.length) }, () => usual ?? -Infinity * ORDER[way])].sort((a, b) => (a - b) * ORDER[way]);
+  const at = all[Math.floor(all.length / 2)];
+  return Number.isFinite(at) ? at : null;
+}
+
+/** Les trajets rangés par personne. */
+function byPerson(legs: readonly GangLeg[]): GangLeg[][] {
+  const all = new Map<ID, GangLeg[]>();
+  for (const leg of legs) all.set(leg.who, [...(all.get(leg.who) ?? []), leg]);
+  return [...all.values()];
 }
 
 function isFree(state: DayState, start: number, end: number): boolean {
@@ -258,7 +294,7 @@ function freeMoments(state: DayState, tz: TimeZone): FreeMoment[] {
     if (Number.isNaN(start) || Number.isNaN(end)) continue;
     const taken = state.slots.some((slot) => slot.kind !== 'meal' && Date.parse(slot.startsAt) < end && start < Date.parse(slot.endsAt));
     const planned = state.planned.some((item) => item.start < end && start < item.end);
-    if (taken || planned || findStart(state, range, 60, tz) === null) continue;
+    if (taken || planned || findStart({ ...state, notBefore: state.mine.from, notAfter: state.mine.until }, range, 60, tz) === null) continue;
     out.push({ moment, startsAt: new Date(start).toISOString(), endsAt: new Date(end).toISOString() });
   }
   return out;
@@ -374,42 +410,38 @@ export function draftDays(startDate: ISODate, endDate: ISODate, today: ISODate):
 
 /** Brouillon de programme (voir les règles en tête du fichier). */
 export function draftProgram(input: DraftInput): ProgramDraft {
-  const { days, timezone: tz, events } = input;
+  const { days, timezone: tz, events, others = [] } = input;
   if (days.length === 0) return { days: [], leftOver: [...input.wishes], clashes: [...(input.fixed ?? [])] };
   const weatherOf = new Map(input.weather.map((item) => [item.day, item]));
   const busy = events.map(busyOf).filter((item): item is Busy => !!item);
   const planned = events.map(plannedSpan).filter((item): item is PlannedSpan => !!item);
   const first = days[0];
   const last = days[days.length - 1];
-  const isStart = first === (input.tripStart ?? first);
-  // Un seul jour à organiser : le même jour peut avoir l'aller ET le retour. Le premier transport est
-  // l'arrivée (si c'est le début du voyage), le dernier le départ ; sinon le premier est le départ.
-  let departureLeg: number | null = null;
-  if (first === last) {
-    const legs = events
-      .filter((event) => isTransport(event.type) && slotOf(event.startsAt, tz).day === first)
-      .map((event) => Date.parse(event.startsAt))
-      .filter((start) => !Number.isNaN(start))
-      .sort((a, b) => a - b);
-    if (isStart ? legs.length >= 2 : legs.length >= 1) departureLeg = isStart ? legs[legs.length - 1] : legs[0];
-  }
-  const arrivalEvents =
-    departureLeg === null
-      ? events
-      : events.filter((event) => !(isTransport(event.type) && Date.parse(event.startsAt) >= (departureLeg as number)));
-  const arrival = isStart ? arrivalInstant({ startDate: first, endDate: last, timezone: tz }, arrivalEvents) : null;
-  const lastLimit =
-    first === last
-      ? departureLeg === null
-        ? null
-        : departureLeg - DEPARTURE_MARGIN_MINUTES * MINUTE
-      : departureLimit(last, last, tz, events);
+  const trip = { startDate: first, endDate: last, timezone: tz };
+  // Pendant le voyage, on organise la suite : plus d'arrivée à attendre.
+  const begun = first !== (input.tripStart ?? first);
+  const mine = onSite(trip, events, begun);
+  const { first: arriving, last: leaving } = first === last ? { first: false, last: false } : { first: !begun && input.travelDays?.first, last: input.travelDays?.last };
+  // Sans billet de retour, ni dîner ni soirée le jour où l'on rentre ; sans billet d'aller, pas de visite avant 14 h.
+  const usual = {
+    from: arriving ? Date.parse(slotInstant(first, TRAVEL_DAY_MINUTES, tz)) : null,
+    until: leaving ? Date.parse(slotInstant(last, WINDOWS.afternoon.end, tz)) : null,
+  };
+  const until = mine.until ?? usual.until;
+  // À plusieurs, on ne visite pas à deux pendant que les trois autres sont dans le train.
+  const gang = byPerson(others).map((legs) => onSite(trip, legs, begun));
+  const people = Math.max(input.people ?? 1, gang.length + 1);
+  const gangFrom = mostOfGang('arrival', [mine.from, ...gang.map(({ from }) => from)], people, usual.from);
+  const gangUntil = mostOfGang('departure', [mine.until, ...gang.map((one) => one.until)], people, usual.until);
+  const latestOf = (a: number | null, b: number | null) => (a === null || b === null ? (a ?? b) : Math.max(a, b));
+  const soonestOf = (a: number | null, b: number | null) => (a === null || b === null ? (a ?? b) : Math.min(a, b));
   const states: DayState[] = days.map((day, index) => ({
     day,
     weather: weatherOf.get(day) ?? null,
     busy: [...busy],
-    notBefore: index === 0 ? arrival : null,
-    notAfter: day === last ? lastLimit : null,
+    notBefore: index === 0 ? latestOf(mine.from, gangFrom) : null,
+    notAfter: day === last ? soonestOf(until, gangUntil) : null,
+    mine: { from: index === 0 ? mine.from : null, until: day === last ? until : null },
     slots: [],
     points: [],
     planned,
@@ -445,7 +477,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
         const range = MEALS[meal];
         const start = Date.parse(slotInstant(state.day, range.start, tz));
         const end = Date.parse(slotInstant(state.day, range.end, tz));
-        if (Number.isNaN(start) || Number.isNaN(end) || !isFree(state, start, end)) continue;
+        if (Number.isNaN(start) || Number.isNaN(end) || !isFree({ ...state, notBefore: state.mine.from, notAfter: state.mine.until }, start, end)) continue;
         state.slots.push({ kind: 'meal', day: state.day, startsAt: new Date(start).toISOString(), endsAt: new Date(end).toISOString(), meal, wish: null });
         occupy(state, start, end, false);
       }
@@ -503,6 +535,8 @@ export function draftProgram(input: DraftInput): ProgramDraft {
       const tableCount = state.slots.filter((slot) => slot.kind === 'meal' && slot.wish).length;
       for (const slot of state.slots) {
         if (slot.kind !== 'meal' || slot.wish) continue;
+        // Une table à plusieurs attend aussi le gang.
+        if (Date.parse(slot.startsAt) < (state.notBefore ?? -Infinity) || Date.parse(slot.endsAt) > (state.notAfter ?? Infinity)) continue;
         let score = -tableCount * 2 - index * 0.01 + (slot.meal === 'dinner' ? 0.5 : 0);
         if (wish.point) score -= mealDetour(state, slot, wish.point, bases[index], input.plannedPoints) / 8;
         if (!best || score > best.score) best = { slot, score };
@@ -522,7 +556,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
       slots: [...state.slots].sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
       planned: planned
         .filter((item) => slotOf(item.startsAt, tz).day === state.day || (item.everyDay && inWakingHours(item, state.day, tz)))
-        .map(({ id, startsAt, endsAt }) => ({ id, startsAt, endsAt }))
+        .map(({ id, startsAt, endsAt, open, untimed }) => ({ id, startsAt, endsAt, open, untimed }))
         .sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
       free: freeMoments(state, tz),
     })),

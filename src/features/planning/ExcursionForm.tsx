@@ -16,11 +16,13 @@ import {
   writeExcursionNotes,
   type ExcursionKind,
 } from '@/domain/excursion';
+import { meanwhile } from '@/domain/freeSlot';
 import { startPointOf, type GeoPoint } from '@/domain/itinerary';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
-import { attendanceOf, sameTimeAs, type Attendance } from '@/domain/subgroups';
+import { attendanceOf, namesOthers, newStepFor, type Attendance } from '@/domain/subgroups';
 import type { PlanEvent, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { SaveFor, useTogether } from '@/features/common/SaveFor';
 import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { GpsPointSection } from '@/features/itinerary/GpsPointSection';
 import { itineraryPath } from '@/features/itinerary/itineraryPaths';
@@ -30,7 +32,7 @@ import { haptics } from '@/services/haptics';
 import { reverseGeocode } from '@/services/places';
 import { createPlanEvent, updatePlanEvent } from '@/services/planning';
 import { setPlanEventAttendance } from '@/services/planningGroups';
-import { Button, Chip, DateField, Icon, MoreOptions, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
+import { Button, Chip, DateField, MoreOptions, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
 
 import { AttendeesField } from './AttendeesField';
 import { EXCURSION_ICONS, excursionKindLabel } from './excursionDisplay';
@@ -39,10 +41,10 @@ import { goBackOr, planEventPath, planningPath } from './planDisplay';
 import type { PlanEventPreset } from './PlanEventForm';
 import { sortReminders, type ReminderDraft } from './planModel';
 import { RemindersEditor } from './RemindersEditor';
-import { ShareCard } from './ShareCard';
+import { SameTimeLine } from './SameTimeLine';
 import { useSubgroups } from './subgroupDisplay';
 import { TimeZoneField } from './TimeZoneField';
-import { useMyProgram } from './useMyProgram';
+import { useMyTime } from './useGangTime';
 
 export interface ExcursionFormProps {
   ctx: TripContext;
@@ -83,7 +85,8 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
   const toast = useToast();
   const editing = !!event;
   const fromItinerary = origin === 'itinerary' && !editing;
-  const myProgram = useMyProgram(ctx);
+  const mine = useMyTime(ctx);
+  const together = useTogether(trip, me.id);
   const [stored] = useState(() => (event ? readExcursion(event) : null));
 
   const [kind, setKind] = useState<ExcursionKind>(stored?.kind ?? 'other');
@@ -91,7 +94,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
   const [tz, setTz] = useState<TimeZone>(event?.startTimezone ?? trip.timezone);
   // Le jour est proposé, l'heure jamais : un rendez-vous inventé ferait rater le vrai. Sans heure, rangé à 0 h sans rappel.
   const [day, setDay] = useState<Date | null>(() =>
-    event ? utcToPickerDate(event.startsAt, event.startTimezone) : defaultStart(trip, myProgram, preset?.day),
+    event ? utcToPickerDate(event.startsAt, event.startTimezone) : defaultStart(trip, mine, preset?.day),
   );
   const timeKnown = !!event && startTimeKnown(event);
   const [meetTime, setMeetTime] = useState<Date | null>(() => (event && timeKnown ? utcToPickerDate(event.startsAt, event.startTimezone) : null));
@@ -118,21 +121,20 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
   const [reminders, setReminders] = useState<ReminderDraft[]>(() =>
     sortReminders((timeKnown ? event.reminders : EXCURSION_REMINDERS).map(({ offsetMinutes, label }) => ({ offsetMinutes, label }))),
   );
-  const [share, setShare] = useState<ShareSettings>(PRIVATE);
   const subgroups = useSubgroups(tripId);
-  const initialAttendance: Attendance = useMemo(() => {
-    if (!event) return { mode: 'people', userIds: [me.id] };
+  // Création : rien tant qu'on n'a pas touché « Qui y va ? » (voir `newStepFor`).
+  const initialAttendance: Attendance | null = useMemo(() => {
+    if (!event) return null;
     const known = attendanceOf(event);
     if (known) return known;
     if (event.visibility === 'group') return { mode: 'all' };
     return { mode: 'people', userIds: [event.ownerId, ...(event.visibility === 'custom' ? event.sharedWith : [])] };
-  }, [event, me.id]);
-  const [attendance, setAttendance] = useState<Attendance>(initialAttendance);
-  const [attendanceTouched, setAttendanceTouched] = useState(editing);
+  }, [event]);
+  const [attendance, setAttendance] = useState<Attendance | null>(initialAttendance);
   const [optionsOpen, setOptionsOpen] = useState(
     () => !!preset?.point || !!(stored && (stored.provider || stored.startTime || stored.bring.length || stored.notes)) || !!event?.reference || lastDay !== null,
   );
-  const { saving, setSaving, askFirst } = useUnsavedGuard([kind, title, day, meetTime, place, backTime, lastDay, provider, departure, bring, reference, notes, point, attendance, share]);
+  const { saving, setSaving, askFirst } = useUnsavedGuard([kind, title, day, meetTime, place, backTime, lastDay, provider, departure, bring, reference, notes, point, attendance]);
 
   /** Retour : le jour du rendez-vous (ou le dernier jour choisi), le lendemain si l'heure tombe avant. */
   const end = useMemo(() => {
@@ -143,16 +145,11 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
   }, [start, backTime, lastDay]);
   const nextDay = !lastDay && !!start && !!end && toISODate(end) !== toISODate(start);
 
-  const together = useMemo(() => {
+  const sameTime = useMemo(() => {
     if (!start || !meetTime) return [];
     const startsAt = pickerDateToUtc(start, tz);
-    return sameTimeAs({ id: event?.id ?? '', type: 'activity', notes: '[Excursion]', startsAt, endsAt: end ? pickerDateToUtc(end, tz) : null }, myProgram);
-  }, [start, meetTime, end, tz, event?.id, myProgram]);
-
-  const changeShare = (next: ShareSettings) => {
-    setShare(next);
-    if (!attendanceTouched) setAttendance(next.visibility === 'group' ? { mode: 'all' } : { mode: 'people', userIds: [me.id] });
-  };
+    return meanwhile({ id: event?.id ?? '', type: 'activity', notes: '[Excursion]', startsAt, endsAt: end ? pickerDateToUtc(end, tz) : null }, mine);
+  }, [start, meetTime, end, tz, event?.id, mine]);
 
   const leave = () => {
     if (onDone) onDone();
@@ -167,7 +164,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
     if (address) setPlace((current) => (current.trim() ? current : address));
   };
 
-  const submit = async () => {
+  const submit = async (answer?: ShareSettings) => {
     if (saving) return;
     const startsAt = start ? pickerDateToUtcKeeping(start, tz, { iso: event?.startsAt, tz: event?.startTimezone }) : null;
     const endsAt = end ? pickerDateToUtcKeeping(end, tz, { iso: event?.endsAt, tz: event?.endTimezone ?? event?.startTimezone }) : null;
@@ -205,7 +202,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
     try {
       if (event) {
         await updatePlanEvent(event.id, input, me.id);
-        if (JSON.stringify(attendance) !== JSON.stringify(initialAttendance)) {
+        if (attendance && JSON.stringify(attendance) !== JSON.stringify(initialAttendance)) {
           await setPlanEventAttendance(event.id, attendance, me.id, { widenShare: true });
         }
         haptics.success();
@@ -213,7 +210,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
         leave();
         return;
       }
-      const created = await createPlanEvent(tripId, { ...input, share, attendance, widenShare: true }, me.id);
+      const created = await createPlanEvent(tripId, { ...input, ...newStepFor(attendance, me.id, answer), widenShare: true }, me.id);
       haptics.success();
       toast.show(t('planning.excursion.form.created'), { tone: 'success' });
       if (fromItinerary) leave();
@@ -223,6 +220,20 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
       toast.show(errorMessage(error, { invalid: t('planning.form.invalid'), forbidden: t('planning.form.forbidden') }), { tone: 'danger' });
     }
   };
+
+  const whoGoes = (
+    <AttendeesField
+      value={attendance}
+      onChange={setAttendance}
+      trip={trip}
+      members={members}
+      usersById={usersById}
+      meId={me.id}
+      ownerId={event?.ownerId ?? me.id}
+      subgroups={subgroups}
+      share={event ? { visibility: event.visibility, sharedWith: event.sharedWith } : PRIVATE}
+    />
+  );
 
   const clear = (label: string, onPress: () => void, testID: string) => (
     <Button title={label} icon="close" variant="ghost" size="sm" onPress={onPress} style={styles.start} testID={testID} />
@@ -234,12 +245,11 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
       keyboardAvoiding
       header={<ScreenHeader title={t(editing ? 'planning.excursion.form.editTitle' : 'planning.excursion.form.createTitle')} back={() => void askFirst(leave)} />}
       footer={
-        <Button
+        <SaveFor
           title={t(editing ? 'planning.form.save' : 'planning.excursion.form.create')}
-          onPress={submit}
+          ask={!editing && together && !namesOthers(attendance, me.id)}
           loading={saving}
-          fullWidth
-          size="lg"
+          onSave={(answer) => void submit(answer)}
           testID="excursion-submit"
         />
       }
@@ -323,17 +333,15 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
             testID="excursion-back"
           />
           {backTime ? clear(t('planning.excursion.form.backClear'), () => setBackTime(null), 'excursion-back-clear') : null}
-          {together.length > 0 ? (
-            <View style={[styles.row, { gap: spacing.sm }]} accessibilityLiveRegion="polite" testID="excursion-overlap">
-              <Icon name="git-compare-outline" size={18} tone="warning" />
-              <Text variant="footnote" style={styles.flex}>
-                {t('planning.excursion.form.overlap', { titles: together.map((other) => other.title).join(', ') })}
-              </Text>
-            </View>
-          ) : null}
+          <SameTimeLine titles={sameTime.map(({ title: other }) => other)} testID="excursion-overlap" />
         </View>
 
-        <MoreOptions open={optionsOpen} onOpenChange={setOptionsOpen} summary={t('planning.excursion.form.more')} testID="excursion-more">
+        <MoreOptions
+          open={optionsOpen}
+          onOpenChange={setOptionsOpen}
+          summary={t(!editing && members.length > 1 ? 'planning.excursion.form.moreGang' : 'planning.excursion.form.more')}
+          testID="excursion-more">
+          {editing ? null : whoGoes}
           <TextField
             label={t('planning.excursion.form.provider')}
             placeholder={t('planning.excursion.form.providerPlaceholder')}
@@ -419,32 +427,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
           <RemindersEditor value={reminders} onChange={setReminders} />
         </MoreOptions>
 
-        {editing ? null : (
-          <ShareCard
-            title={t('planning.form.visibilitySection')}
-            value={share}
-            onChange={changeShare}
-            members={members}
-            ownerId={me.id}
-            hints={{ private: t('planning.form.privateHint'), group: t('planning.form.groupHint'), custom: t('planning.form.customHint') }}
-            changeLabel={t('planning.form.changeVisibility')}
-            testID="excursion"
-          />
-        )}
-        <AttendeesField
-          value={attendance}
-          onChange={(next) => {
-            setAttendance(next);
-            setAttendanceTouched(true);
-          }}
-          trip={trip}
-          members={members}
-          usersById={usersById}
-          meId={me.id}
-          ownerId={event?.ownerId ?? me.id}
-          subgroups={subgroups}
-          share={event ? { visibility: event.visibility, sharedWith: event.sharedWith } : share}
-        />
+        {editing ? whoGoes : null}
         {onOther ? (
           <Button title={t('planning.excursion.form.otherType')} variant="ghost" size="sm" onPress={onOther} style={styles.start} testID="excursion-other-type" />
         ) : null}
@@ -455,7 +438,5 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
 
 const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap' },
-  row: { flexDirection: 'row', alignItems: 'center' },
-  flex: { flex: 1 },
   start: { alignSelf: 'flex-start' },
 });
