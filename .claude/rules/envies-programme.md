@@ -133,5 +133,7 @@ paths:
   selon le nombre de participants (tentes, réchauds…). To-do « Préparatifs » : démarches des activités et, dès
   8 personnes, celles d'un grand groupe. Les raisons sont affichées avant de créer la liste.
 
+- **Sous le titre d'une étape**, le lieu ou le trajet, jamais ce que le titre dit déjà (`routeLabel`, `planModel.ts`, 31/12) : « Brasserie Le Stern »
+  ne s'écrit pas deux fois, et « Le Stern, 1 rue du Dôme » laisse l'adresse seule.
 - **Photos du Programme** (`placeOfEvent`, `src/domain/eventPlace.ts`) : une étape montre la photo d'un lieu du catalogue
   seulement si le NOM et le POINT concordent. Transports : la ville sur son illustration (`CityBanner`), sinon son nom seul.

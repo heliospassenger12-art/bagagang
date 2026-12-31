@@ -145,10 +145,19 @@ describe('étape déplacée', () => {
 
 describe('trajet', () => {
   it('assemble départ et arrivée', () => {
-    expect(routeLabel({ location: 'Paris CDG', endLocation: 'Rome FCO' })).toBe('Paris CDG → Rome FCO');
-    expect(routeLabel({ location: 'Via della Scala 31', endLocation: '' })).toBe('Via della Scala 31');
-    expect(routeLabel({ location: ' ', endLocation: 'Rome' })).toBe('→ Rome');
-    expect(routeLabel({ location: '', endLocation: '' })).toBe('');
+    expect(routeLabel({ title: 'Vol AF1204', location: 'Paris CDG', endLocation: 'Rome FCO' })).toBe('Paris CDG → Rome FCO');
+    expect(routeLabel({ title: 'Hôtel', location: 'Via della Scala 31', endLocation: '' })).toBe('Via della Scala 31');
+    expect(routeLabel({ title: 'Vol', location: ' ', endLocation: 'Rome' })).toBe('→ Rome');
+    expect(routeLabel({ title: '', location: '', endLocation: '' })).toBe('');
+  });
+
+  it('ne répète pas ce que le titre dit déjà', () => {
+    expect(routeLabel({ title: 'Train Paris Est → Strasbourg', location: 'Paris Est', endLocation: 'Strasbourg' })).toBe('');
+    expect(routeLabel({ title: 'Brasserie Le Stern', location: 'Brasserie Le Stern', endLocation: '' })).toBe('');
+    expect(routeLabel({ title: 'Le Stern', location: 'Le Stern, 1 rue du Dôme', endLocation: '' })).toBe('1 rue du Dôme');
+    // Un bout de mot n'est pas le lieu.
+    expect(routeLabel({ title: 'Niceville en fête', location: 'Nice', endLocation: '' })).toBe('Nice');
+    expect(routeLabel({ title: 'Train Paris → Lyon', location: 'Paris Gare de Lyon', endLocation: 'Lyon Part-Dieu' })).toBe('Paris Gare de Lyon → Lyon Part-Dieu');
   });
 
   it('reconnaît les types avec départ et arrivée', () => {

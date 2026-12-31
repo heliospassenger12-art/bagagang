@@ -104,13 +104,22 @@ export function eventTimeRange(event: EventSpan, deviceTz: TimeZone, shownOn?: I
   return `${timeWithZone(startsAt, startTimezone, deviceTz)} → ${end}${zoneSuffix(endsAt, endTimezone, deviceTz)}`;
 }
 
-/** « Paris CDG → Rome FCO », « Paris CDG », « → Rome FCO » ou chaîne vide. */
-export function routeLabel(event: Pick<PlanEvent, 'location' | 'endLocation'>): string {
-  const from = event.location.trim();
-  const to = event.endLocation.trim();
-  if (from && to) return `${from} → ${to}`;
-  if (to) return `→ ${to}`;
-  return from;
+/** Ces mots sont dans le titre, entiers (« Nice » n'est pas dans « Niceville »). */
+function saysAlready(title: string, words: string): boolean {
+  const at = title.indexOf(words);
+  return at >= 0 && !/[\p{L}\d]$/u.test(title.slice(0, at)) && !/^[\p{L}\d]/u.test(title.slice(at + words.length));
+}
+
+/**
+ * Sous le titre d'une carte : « Paris CDG → Rome FCO », « → Rome FCO », l'adresse, ou rien. Jamais ce que le titre dit déjà :
+ * rien sous « Train Paris → Lyon », et l'adresse seule pour « Le Stern, 1 rue du Dôme » sous « Le Stern ».
+ */
+export function routeLabel(event: Pick<PlanEvent, 'title' | 'location' | 'endLocation'>): string {
+  const [title, from, to] = [event.title.trim(), event.location.trim(), event.endLocation.trim()];
+  const route = from && to ? `${from} → ${to}` : to ? `→ ${to}` : from;
+  if (!title || !route) return route;
+  if (saysAlready(title, route)) return '';
+  return route.startsWith(`${title}, `) ? route.slice(title.length + 2) : route;
 }
 
 export interface TimelineDay {
