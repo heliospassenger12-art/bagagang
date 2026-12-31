@@ -356,12 +356,18 @@ export function dequeue(outbox: readonly OutboxEntry[], sent: OutboxEntry): Outb
 }
 
 /**
+ * Envoyés après tout le reste, dans cet ordre : une photo part avec son fichier, et un film cite ses photos. Un message ou une
+ * dépense n'attend donc pas la fin d'un album.
+ */
+export const SENT_LAST: readonly SyncedTable[] = ['media', 'montages'];
+
+/**
  * Ordre d'envoi : d'abord les créations et modifications, des tables « parentes » vers les tables
- * « enfants » (personne → voyage → dépense), puis mes marques (favoris, réactions, « lu »), puis les
- * suppressions dans l'ordre inverse.
+ * « enfants » (personne → voyage → dépense), photos et films en dernier, puis mes marques (favoris, réactions,
+ * « lu »), puis les suppressions dans l'ordre inverse.
  */
 export function orderOutbox(outbox: readonly OutboxEntry[]): OutboxEntry[] {
-  const rank = (table: SyncedTable) => SYNCED_TABLES.indexOf(table);
+  const rank = (table: SyncedTable) => (SENT_LAST.includes(table) ? SYNCED_TABLES.length + SENT_LAST.indexOf(table) : SYNCED_TABLES.indexOf(table));
   const upserts = outbox.filter((entry) => entry.op === 'upsert').sort((a, b) => rank(a.table) - rank(b.table));
   const marks = outbox.filter((entry) => entry.op === 'mine');
   const deletes = outbox.filter((entry) => entry.op === 'delete').sort((a, b) => rank(b.table) - rank(a.table));

@@ -3,28 +3,16 @@
  * Supabase par un faux serveur en mémoire dans les tests (`fakeRemote.ts`).
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { File, UploadType } from 'expo-file-system';
 
 import { base64ToBytes, utf8Decode } from '@/domain/bytes';
 import type { AccountDevice } from '@/domain/devices';
 import type { KeyStep } from '@/domain/keyBoxes';
 import type { RemoteRow } from '@/domain/sync';
-import { localFileAt } from '@/services/files';
 
-import { openDownloadedFile, outgoingCopyOf } from './fileSeal';
+import { receiveFile, sendFile } from './fileTransport';
+import { RemoteFailure, statusOf } from './remoteFailure';
 
-/** Échec d'un appel au serveur, avec le code Postgres ou HTTP quand il existe. */
-export class RemoteFailure extends Error {
-  code: string | null;
-  status: number | null;
-
-  constructor(message: string, code: string | null = null, status: number | null = null) {
-    super(message);
-    this.name = 'RemoteFailure';
-    this.code = code;
-    this.status = status;
-  }
-}
+export { RemoteFailure };
 
 export interface RemoteDeletion {
   table_name: string;
@@ -105,7 +93,7 @@ export interface Remote {
   setMessageMarks(messageId: string, emojis: string[], read: boolean): Promise<void>;
   /**
    * Dépose un fichier du téléphone dans le stockage en ligne, chiffré avec `key` si elle est donnée.
-   * `false` s'il n'est pas sur le téléphone.
+   * `false` s'il n'est pas sur le téléphone (ou, sur le site, s'il n'a pas à en partir).
    */
   uploadFile(storagePath: string, relativePath: string, mimeType: string, key?: Uint8Array | null): Promise<boolean>;
   /** Copie un fichier du stockage en ligne sur le téléphone (déchiffré avec `key`) ; `false` s'il y était déjà. */
@@ -154,13 +142,6 @@ export interface Remote {
 interface PostgrestLikeError {
   message: string;
   code?: string;
-}
-
-/** Code HTTP d'une erreur du stockage, quand il est connu. */
-function statusOf(error: unknown): number | null {
-  const status = (error as { statusCode?: unknown; status?: unknown }).statusCode ?? (error as { status?: unknown }).status;
-  const value = Number(status);
-  return Number.isFinite(value) && value > 0 ? value : null;
 }
 
 function fail(error: PostgrestLikeError | null, status?: number): void {
@@ -293,47 +274,8 @@ export function supabaseRemote(client: SupabaseClient): Remote {
       });
       fail(error, status);
     },
-    async uploadFile(storagePath, relativePath, mimeType, key) {
-      const source = localFileAt(relativePath);
-      if (!source?.exists) return false;
-      const file = await outgoingCopyOf(source, key);
-      const { data, error } = await client.storage.from(BUCKET).createSignedUploadUrl(storagePath, { upsert: true });
-      if (error) {
-        file.delete();
-        throw new RemoteFailure(error.message, null, statusOf(error));
-      }
-      let result;
-      try {
-        result = await file.upload(data.signedUrl, {
-          httpMethod: 'PUT',
-          uploadType: UploadType.BINARY_CONTENT,
-          headers: { 'content-type': mimeType, 'x-upsert': 'true' },
-        });
-      } catch (failure) {
-        throw new RemoteFailure(failure instanceof Error ? failure.message : String(failure));
-      } finally {
-        if (file.exists) file.delete();
-      }
-      if (result.status >= 300) throw new RemoteFailure(`upload ${result.status}`, null, result.status);
-      return true;
-    },
-    async downloadFile(storagePath, relativePath, key) {
-      const file = localFileAt(relativePath);
-      if (!file || file.exists) return false;
-      const { data, error } = await client.storage.from(BUCKET).createSignedUrl(storagePath, 300);
-      if (error) throw new RemoteFailure(error.message, null, statusOf(error));
-      if (key) {
-        // Fichier abîmé ou pas chiffré avec cette clé : il n'est pas rangé, on réessaiera plus tard.
-        if (!(await openDownloadedFile(data.signedUrl, file, key))) throw new RemoteFailure('unreadable file', null, 422);
-        return true;
-      }
-      try {
-        await File.downloadFileAsync(data.signedUrl, file);
-      } catch (failure) {
-        throw new RemoteFailure(failure instanceof Error ? failure.message : String(failure));
-      }
-      return true;
-    },
+    uploadFile: (storagePath, relativePath, mimeType, key) => sendFile(client.storage.from(BUCKET), storagePath, relativePath, mimeType, key),
+    downloadFile: (storagePath, relativePath, key) => receiveFile(client.storage.from(BUCKET), storagePath, relativePath, key),
     async sealingVersion() {
       const { data, error, status } = await client.rpc('sealing_version');
       // Fonction absente : base pas encore à jour, tout marche comme avant.

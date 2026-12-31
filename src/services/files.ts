@@ -10,8 +10,7 @@
  * navigateur (`webFiles.ts`), sous le même chemin relatif. S'il ne peut pas l'être (plus de place,
  * trop lourd, « Mes papiers »), on garde l'adresse d'origine (blob:), qui meurt avec la page.
  *
- * Demain, avec le backend, ces fonctions enverront aussi le fichier vers le
- * stockage en ligne ; les écrans n'auront rien à changer.
+ * L'envoi en ligne, chiffré, se fait ailleurs (`sync/fileTransport.ts` et son jumeau `.web.ts`).
  */
 import { Directory, File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
@@ -129,7 +128,7 @@ export function uriFor(relativePath: string | null | undefined): string | null {
   if (!relativePath) return null;
   if (isAbsoluteUri(relativePath)) return isOnDeviceUri(relativePath) ? relativePath : null;
   // Navigateur : lu et déchiffré à la demande (l'écran se redessine quand il est prêt, `useLocalFileUri`) ;
-  // rien si c'est le fichier d'un autre participant, resté sur son téléphone.
+  // rien si le fichier n'est pas ici : la synchro va alors le chercher (`webFiles.asked`).
   if (isWeb) return isSafeRelativePath(relativePath) ? webFiles.peek(relativePath) : null;
   try {
     const file = fileFor(relativePath);

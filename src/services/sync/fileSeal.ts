@@ -1,7 +1,7 @@
 /**
  * Fichiers des voyages chiffrés (photos, vidéos, billets) : chiffrés sur le téléphone avant de partir,
  * déchiffrés à l'arrivée. AES-256-GCM du téléphone (rapide, même pour une vidéo), une clé par fichier.
- * Seulement sur iPhone et Android : le site n'échange pas de fichiers.
+ * Pour iPhone et Android ; le site a sa propre version, au même format (`fileTransport.web.ts`).
  */
 import { AESEncryptionKey, AESSealedData, aesDecryptAsync, aesEncryptAsync } from 'expo-crypto';
 import { Directory, File, Paths } from 'expo-file-system';

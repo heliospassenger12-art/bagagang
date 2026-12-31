@@ -32,6 +32,8 @@ export interface SyncState {
   knownMembers: Record<ID, ID[]>;
   /** Fichiers déjà déposés dans le stockage en ligne (chemins `<voyage>/<dossier>/<fichier>`). */
   uploadedFiles: string[];
+  /** Parmi eux, ceux que le serveur a refusés (trop lourds…) : ils restent sur cet appareil, et l'album le dit. */
+  refusedFiles: string[];
   /** Augmente à chaque fichier reçu d'un autre téléphone (les images se rechargent). */
   filesVersion: number;
   /**
@@ -149,6 +151,7 @@ const initialState: SyncState = {
   onlineTripIds: [],
   knownMembers: {},
   uploadedFiles: [],
+  refusedFiles: [],
   filesVersion: 0,
   pendingLogin: null,
   pendingInviteCode: null,

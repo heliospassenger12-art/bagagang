@@ -340,6 +340,7 @@ export function forgetAccountLocally(): void {
     onlineTripIds: [],
     knownMembers: {},
     uploadedFiles: [],
+    refusedFiles: [],
     outbox: [],
     cursors: {},
     deletionsCursor: null,

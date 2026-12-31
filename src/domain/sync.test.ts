@@ -375,6 +375,18 @@ describe('file d’attente', () => {
     ]);
   });
 
+  it('un message n’attend pas la fin d’un album : les photos partent après lui, et les films après leurs photos', () => {
+    const ordered = orderOutbox([
+      entry('montages', 'f1', 'upsert'),
+      entry('media', 'p1', 'upsert'),
+      entry('messages', 'm1', 'upsert'),
+      entry('albums', 'a1', 'upsert'),
+      entry('albums', 'a2', 'delete'),
+      entry('media', 'p2', 'delete'),
+    ]);
+    expect(ordered.map((item) => item.id)).toEqual(['a1', 'm1', 'p1', 'f1', 'p2', 'a2']);
+  });
+
   it('réessaie sans réseau, abandonne ce que les règles refusent', () => {
     expect(remoteErrorAction(null)).toBe('retry');
     expect(remoteErrorAction({ code: null, status: 0 })).toBe('retry');

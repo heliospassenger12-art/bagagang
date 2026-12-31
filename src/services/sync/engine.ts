@@ -31,6 +31,7 @@ import {
   FILE_FIELDS,
   filesOf,
   mimeTypeOf,
+  SENT_LAST,
   storagePathOf,
   cursorWithMargin,
   dequeue,
@@ -51,6 +52,7 @@ import {
   type RemoteRow,
   type SyncedTable,
   TRIP_TABLES,
+  type TripTable,
   withMontageClips,
 } from '@/domain/sync';
 import type { ChatMessage, ID, Montage, PlanEvent, TableName, Tables, Trip, User, UserProfile } from '@/domain/types';
@@ -67,6 +69,7 @@ import { isShut, MissingKey, sealedRemote } from './sealedRemote';
 import { addSteps, hasUnsaid, hearSteps, keepVoices } from './stepCards';
 import { followTripKeys, rotateDueKeys } from './tripKeys';
 import { checkSealing, isTripSealed, noteCompanions, syncKeyring, vault } from './vault';
+import { failedDownloads, failedLately, lateRows, noteUploaded, outgoingFilesOf, receiveSiteFiles, retryFilesOf, siteShelf, stopSiteFiles, whenSiteFilesArrive } from './siteFiles';
 
 /** Coordonnées privées et avatar d'une personne (champs de l'app ; voir `pickCard`). */
 const PRIVATE_USER_FIELDS = ['lastName', 'phone', 'email', 'paypalMe', 'avatar'] as const;
@@ -287,7 +290,8 @@ async function withVisibleClips(remote: Remote, raws: RemoteRow[]): Promise<Mont
 }
 
 /**
- * Dépose les fichiers cités par une ligne (PDF d'un billet, photo du chat) avant la ligne elle-même.
+ * Dépose les fichiers cités par une ligne (PDF d'un billet, photo du chat) avant la ligne elle-même ; sur le site, seulement
+ * ceux que quelqu'un d'autre voit (`siteFiles.ts`).
  * Un fichier refusé par le serveur n'empêche pas l'envoi de la ligne ; une coupure de réseau, si.
  */
 async function uploadFilesOf(remote: Remote, table: SyncedTable, row: Record<string, unknown>): Promise<void> {
@@ -296,13 +300,13 @@ async function uploadFilesOf(remote: Remote, table: SyncedTable, row: Record<str
   // Seul l'auteur d'une ligne dépose ses fichiers : le serveur refuse qu'on écrase celui d'un autre.
   const authorField = FILE_AUTHOR_FIELD[table];
   if (!authorField || row[authorField] !== syncState.get().accountUserId) return;
-  for (const relativePath of filesOf(table, row)) {
+  for (const relativePath of outgoingFilesOf(table as TripTable, row as Record<string, unknown> & { id: ID; tripId: ID })) {
     const path = storagePathOf(tripId, relativePath);
     if (syncState.get().uploadedFiles.includes(path)) continue;
     try {
-      if (await remote.uploadFile(path, relativePath, mimeTypeOf(relativePath))) {
-        syncState.set({ uploadedFiles: [...syncState.get().uploadedFiles, path] });
-      }
+      if (await remote.uploadFile(path, relativePath, mimeTypeOf(relativePath))) noteUploaded(path);
+      // Le site n'a rien pu en faire (illisible…) : il n'y revient qu'à la prochaine ouverture.
+      else if (siteShelf()) localFailures.set(`fichier/${path}`, MAX_LOCAL_FAILURES);
     } catch (error) {
       if (error instanceof MissingKey) throw error;
       const failure = error instanceof RemoteFailure ? error : null;
@@ -314,28 +318,48 @@ async function uploadFilesOf(remote: Remote, table: SyncedTable, row: Record<str
       if (failure && !refused && remoteErrorAction(failure) === 'retry') throw error;
       console.warn('[sync] fichier refusé', path, error);
       // Refusé par le serveur : inutile d'insister. Problème d'ici : il repartira avec la prochaine version de la ligne.
-      if (failure) syncState.set({ uploadedFiles: [...syncState.get().uploadedFiles, path] });
+      if (failure) {
+        noteUploaded(path);
+        syncState.set({ refusedFiles: [...syncState.get().refusedFiles, path] });
+      }
     }
   }
 }
 
-/**
- * Fichiers qu'on n'a pas pu recevoir, et quand. Supabase répond « introuvable » aussi bien pour un
- * fichier pas encore déposé par son auteur que pour un fichier refusé : on réessaie 10 min plus tard.
- */
-const failedDownloads = new Map<string, number>();
-const DOWNLOAD_RETRY_MS = 10 * 60_000;
+/** Photos : on s'arrête là pour ce passage, le temps d'envoyer et de recevoir le reste. */
+const FILES_PER_PASS_MS = 10_000;
+
+/** Autre chose qu'une photo attend depuis `since` (un message écrit pendant l'envoi d'un album). */
+function lighterWaits(since: number): boolean {
+  return syncState.get().outbox.some((entry) => !SENT_LAST.includes(entry.table) && (entry.seq ?? 0) > since * 1000);
+}
+
+/** Site : dépose ce qui vient d'être partagé (album rempli avant, billet déjà là), puis renvoie sa ligne pour prévenir les autres. */
+async function sendLateFiles(remote: Remote): Promise<void> {
+  const startedAt = Date.now();
+  const given = (path: string) => (localFailures.get(`fichier/${path}`) ?? 0) >= MAX_LOCAL_FAILURES;
+  for (const { table, row } of await lateRows(given)) {
+    if (waitingInOutbox(table, row.id)) continue;
+    await uploadFilesOf(remote, table, row);
+    noteChange({ table, id: row.id, op: 'upsert' });
+    if (Date.now() - startedAt > FILES_PER_PASS_MS || lighterWaits(startedAt)) return;
+  }
+}
 
 /** Copie sur le téléphone les fichiers des billets et du chat reçus des autres. */
 async function downloadMissingFiles(remote: Remote): Promise<void> {
+  if (siteShelf()) {
+    await sendLateFiles(remote);
+    receiveSiteFiles(remote);
+    return;
+  }
   for (const table of TRIP_TABLES) {
     if (!FILE_FIELDS[table]) continue;
     const rows = db.list(table, (row) => syncState.isTripOnline(row.tripId)) as unknown as Record<string, unknown>[];
     for (const row of rows) {
       for (const relativePath of filesOf(table, row)) {
         const path = storagePathOf(row.tripId as ID, relativePath);
-        const failedAt = failedDownloads.get(path);
-        if (failedAt !== undefined && Date.now() - failedAt < DOWNLOAD_RETRY_MS) continue;
+        if (failedLately(path)) continue;
         try {
           if (await remote.downloadFile(path, relativePath)) {
             syncState.set({ filesVersion: syncState.get().filesVersion + 1 });
@@ -375,7 +399,21 @@ async function restoreCurrency(remote: Remote, tripId: ID): Promise<boolean> {
 /** Envoie la file d'attente. Renvoie `false` si le serveur ne répond pas (on réessaiera). */
 async function push(remote: Remote): Promise<boolean> {
   let resend = false;
+  const startedAt = Date.now();
+  let filesSince: number | null = null;
+  let paused = false;
   for (const entry of orderOutbox(syncState.get().outbox)) {
+    const last = entry.op === 'upsert' && SENT_LAST.includes(entry.table);
+    if (last) {
+      // Au moins une photo par passage ; les suivantes attendent si un message est arrivé, ou si cela dure.
+      paused ||= filesSince !== null && (Date.now() - filesSince > FILES_PER_PASS_MS || lighterWaits(startedAt));
+      filesSince ??= Date.now();
+    }
+    // Un film attend ses photos ; un album ne s'efface qu'après le départ de celles qu'on en a sorties, sinon elles partiraient avec lui.
+    if (paused && (last || (entry.op === 'delete' && entry.table === 'albums'))) {
+      resend = true;
+      continue;
+    }
     try {
       if (!(await sendOne(remote, entry))) {
         resend = true;
@@ -524,6 +562,7 @@ export function removeTripLocally(tripId: ID): void {
   syncState.set({
     outbox: syncState.get().outbox.filter((entry) => entry.id !== tripId),
     uploadedFiles: syncState.get().uploadedFiles.filter((path) => !path.startsWith(`${tripId}/`)),
+    refusedFiles: syncState.get().refusedFiles.filter((path) => !path.startsWith(`${tripId}/`)),
   });
 }
 
@@ -836,7 +875,10 @@ async function sweepOrphanFiles(remote: Remote): Promise<void> {
     if (orphans.length > 0) {
       await remote.removeFiles(orphans);
       const gone = new Set(orphans);
-      syncState.set({ uploadedFiles: syncState.get().uploadedFiles.filter((path) => !gone.has(path)) });
+      syncState.set({
+        uploadedFiles: syncState.get().uploadedFiles.filter((path) => !gone.has(path)),
+        refusedFiles: syncState.get().refusedFiles.filter((path) => !gone.has(path)),
+      });
     }
     syncState.set({ lastFileSweepAt: new Date().toISOString() });
   } catch (error) {
@@ -882,6 +924,7 @@ async function pull(remote: Remote, me: ID): Promise<void> {
     for (const raw of await readSince(remote, remoteTableName(table))) {
       const tripId = raw.trip_id as ID;
       if (db.get('trips', tripId) && syncState.isTripOnline(tripId)) {
+        retryFilesOf(table, raw);
         known.push(raw);
         authors.push(...authorsOf(raw));
       } else {
@@ -1023,6 +1066,9 @@ export function startSync(): () => void {
     if (state === 'active') void syncNow();
   });
   stopFns.push(() => subscription.remove());
+  // Site : un écran montre une photo qui n'est pas encore ici, on va la chercher tout de suite.
+  const shelf = siteShelf();
+  if (shelf) stopFns.push(shelf.onAsked(() => receiveSiteFiles(currentRemote())));
   void syncNow();
   return stopSync;
 }
@@ -1030,6 +1076,7 @@ export function startSync(): () => void {
 export function stopSync(): void {
   stopFns.forEach((stop) => stop());
   stopFns = [];
+  stopSiteFiles();
   if (timer) clearTimeout(timer);
   timer = null;
 }
@@ -1037,10 +1084,9 @@ export function stopSync(): void {
 /** Arrête la synchro et attend la fin du passage en cours. `false` s'il ne finit pas à temps. */
 export async function quietSync(timeoutMs = 12_000): Promise<boolean> {
   stopSync();
-  if (!running) return true;
   let late: ReturnType<typeof setTimeout> | undefined;
   const ended = await Promise.race([
-    running.then(() => true, () => true),
+    Promise.all([running, whenSiteFilesArrive()]).then(() => true, () => true),
     new Promise<boolean>((resolve) => {
       late = setTimeout(() => resolve(false), timeoutMs);
     }),
@@ -1052,6 +1098,7 @@ export async function quietSync(timeoutMs = 12_000): Promise<boolean> {
 /** Fin du passage en cours, quelle que soit sa durée. */
 export async function whenSyncEnds(): Promise<void> {
   await running?.catch(() => undefined);
+  await whenSiteFilesArrive();
 }
 
 /** Avant de se déconnecter : envoie ce qui attend encore, sans faire patienter plus que `timeoutMs`. */
@@ -1076,4 +1123,5 @@ export async function settleForTests(): Promise<void> {
   if (timer) clearTimeout(timer);
   timer = null;
   if (running) await running;
+  await whenSiteFilesArrive();
 }

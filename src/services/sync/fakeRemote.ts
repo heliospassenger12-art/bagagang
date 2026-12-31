@@ -414,14 +414,18 @@ export function createFakeServer(): FakeServer {
             record(name, id, (row.trip_id as string | undefined) ?? null, [owner].filter((who): who is string => !!who));
           }
           table.delete(id);
+          // Effacés avec leur liste ou leur album, les enfants laissent chacun leur trace (`record_deletion`).
           if (name === 'checklists') {
             for (const [itemId, item] of server.tables.checklist_items) {
-              if (item.checklist_id === id) server.tables.checklist_items.delete(itemId);
+              if (item.checklist_id !== id) continue;
+              record('checklist_items', itemId, item.trip_id as string);
+              server.tables.checklist_items.delete(itemId);
             }
           }
           if (name === 'albums') {
             for (const [mediaId, item] of server.tables.media) {
               if (item.album_id === id) {
+                record('media', mediaId, item.trip_id as string);
                 server.tables.media.delete(mediaId);
                 dropClips((clip) => clip.media_id === mediaId);
               }
