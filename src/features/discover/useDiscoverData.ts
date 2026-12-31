@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { catalogCityFor, catalogPlacesOf } from '@/data/catalog';
-import { atPlace, knownDestination, placeLabel } from '@/data/destinations';
+import { atPlace, knownDestination, placeLabel, townOfZone } from '@/data/destinations';
 import { SEASONAL_EVENTS } from '@/data/catalog/seasonalEvents';
 import { skiResortFor } from '@/data/ski';
 import { useRows } from '@/data/db';
@@ -22,6 +22,7 @@ import { useMyProfile } from '@/features/profile/useMyProfile';
 import { knownStopPoint } from '@/features/roadtrip/routePoints';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 
+import type { AwayFrom } from './discoverDisplay';
 import { useAround } from './useAround';
 import { withStayPlaces } from './useShelves';
 
@@ -74,10 +75,13 @@ export function useDiscoverData(ctx: TripContext) {
     // Le nom à dire et à chercher sur le web (« Faro », même si ses lieux sont rangés sous l'Algarve), et sa phrase (« en Corse »).
     const placeName = placeLabel(focus, city?.name);
     const at = placeName ? atPlace(placeName === city?.name ? placeName : focus) : '';
-    // Une région, une île ou un pays n'a pas de « centre ».
+    // Une région, une île ou un pays n'a pas de « centre » : les distances partent d'une de ses villes, et on la nomme (« 38 km de Brest »).
     const said = knownDestination(focus);
     const wide = !!said && isZone(said);
-    return { city, places, agreement, myRow, steps, center, radiusKm, rows, seasonal, stay, placeName, at, wide, resort, centerKnown: !!city || known !== null || !!around, reachKm };
+    const town = townOfZone(said);
+    const centerKnown = !!city || known !== null || !!around;
+    const from: AwayFrom | undefined = town ? { town } : !wide && centerKnown ? 'center' : undefined;
+    return { city, places, agreement, myRow, steps, center, radiusKm, rows, seasonal, stay, placeName, at, wide, from, resort, centerKnown, reachKm };
   }, [storedRows, profile, events, trip, tripId, me.id, radiusKm, focus, around]);
 
   // À part : passer une carte ne doit pas refaire la liste des lieux.

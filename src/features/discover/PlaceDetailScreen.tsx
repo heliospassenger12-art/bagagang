@@ -44,7 +44,7 @@ import {
 
 import { AddToProgramSheet } from './AddToProgramSheet';
 import {
-  awayLabel,
+  awayOf,
   CLOSE_BY_M,
   cuisineNames,
   dietLabel,
@@ -146,7 +146,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
         ? away < CLOSE_BY_M
           ? t('discover.place.distanceClose', { from: fromLabel })
           : t('discover.place.distanceValue', { distance: formatDistance(away), from: fromLabel })
-        : awayLabel(away, from === 'me' ? 'me' : data.city || data.centerKnown ? 'center' : undefined);
+        : awayOf({ place, distanceMeters: away }, from === 'me' ? 'me' : data.from);
 
   const meals = useMemo(
     () => mealSuggestions(place, ALL_CATALOG_PLACES.filter((item) => item.id !== place.id), data.profiles, 'lunch'),

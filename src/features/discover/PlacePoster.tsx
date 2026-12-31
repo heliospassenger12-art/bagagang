@@ -7,7 +7,7 @@ import type { RankedPlace } from '@/domain/places';
 import { t } from '@/i18n';
 import { elevation, Icon, PressableScale, RemoteImage, Text, useTheme } from '@/ui';
 
-import { awayLabel, KIND_ICONS, kindLabel, type AwayFrom } from './discoverDisplay';
+import { awayOf, KIND_ICONS, kindLabel, type AwayFrom } from './discoverDisplay';
 import { kindDrawing } from './kindArt';
 import { usePlacePhoto } from './usePlacePhoto';
 
@@ -15,12 +15,12 @@ import { usePlacePhoto } from './usePlacePhoto';
 export function PlacePoster({ entry, width, height, selected = false, from, onPress, onLongPress, testID }: { entry: Pick<RankedPlace, 'place' | 'distanceMeters'>; width: number; height: number; selected?: boolean; from?: AwayFrom; onPress: () => void; /** Dans la discussion : le menu du message. */ onLongPress?: () => void; testID: string }) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
-  const { place, distanceMeters } = entry;
+  const { place } = entry;
   const photo = usePlacePhoto(place);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const shown = photo && failedUrl !== photo.url ? photo : null;
   const drawing = shown ? null : kindDrawing(place);
-  const facts = [kindLabel(place.kind, place.topKind, place.name), distanceMeters !== null ? awayLabel(distanceMeters, from) : null].filter(Boolean).join(' · ');
+  const facts = [kindLabel(place.kind, place.topKind, place.name), awayOf(entry, from)].filter(Boolean).join(' · ');
   return (
     <PressableScale
       onPress={onPress}

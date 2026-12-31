@@ -19,7 +19,7 @@ import { familyColors } from '@/ui/familyColors';
 
 import { ChipScroller } from './ChipScroller';
 import { DietSheet } from './DietSheet';
-import { dietLabel, kindLabel, placePath } from './discoverDisplay';
+import { dietLabel, kindLabel, placePath, reachLabel } from './discoverDisplay';
 import { starsLegend } from './EscaleStars';
 import { EventsList } from './EventsList';
 import { familyLabel } from './explore';
@@ -61,7 +61,7 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
   const [dieting, setDieting] = useState(false);
   const explorer = useExplorer(ctx, { around, allPrices, radius });
   const { anchor, anchors, from, reachKm, usualKm, searchKm, placesOf, peopleWithThemes, gangSize, stayCatalog, candidates, noDog } = explorer;
-  const { resort, stay, placeName, at, profiles } = explorer.data;
+  const { resort, stay, placeName, at, profiles, wide } = explorer.data;
   const nearMe = anchor?.key === 'me';
   const position = useAroundMe(me.id);
   const diets = useDiets(me.id);
@@ -86,13 +86,7 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
   const activeFilters = [anchor?.key !== anchors.find((item) => item.key !== 'me')?.key, reachKm !== usualKm, activeBrand !== null, allPrices].filter(Boolean).length;
   const title = family === 'all' && anchor && anchor.key !== 'city' ? t('discover.explore.nearby') : familyLabel(family);
   // D'où partent les distances, et jusqu'où l'on regarde : la même chose que dans les filtres.
-  const subtitle = !anchor
-    ? placeName || undefined
-    : nearMe
-      ? t('discover.screen.withinMe', { km: reachKm })
-      : from === 'center'
-        ? t('discover.screen.withinCity', { place: placeName, km: reachKm })
-        : t('discover.screen.within', { place: anchor.label, km: reachKm });
+  const subtitle = reachLabel({ anchor, from, placeName, wide, reachKm, usualKm });
   const legend = starsLegend(list.slice(0, limit).map((entry) => entry.place));
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const card = (entry: RankedPlace, eyebrow?: string, testID?: string) => (
@@ -172,8 +166,8 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
         <EmptyState
           icon="locate-outline"
           title={t('discover.screen.empty')}
-          message={t('discover.screen.nothingNearMe', { place: placeName })}
-          actionLabel={anchors.some((item) => item.key === 'city') ? t('discover.screen.backToCity', { place: placeName }) : undefined}
+          message={at ? t('discover.screen.nothingNearMe', { at }) : t('discover.screen.emptyHint')}
+          actionLabel={at && anchors.some((item) => item.key === 'city') ? t('discover.screen.backToCity', { at }) : undefined}
           onAction={() => setAround('city')}
           testID="family-near-me-none"
         />

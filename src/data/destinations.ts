@@ -425,6 +425,9 @@ export function tidyDestination(text: string): string {
   return stops.length > 0 ? formatRoute(stops.map((stop) => ({ ...stop, name: properName(stop.name) }))) : properName(text);
 }
 
+/** Une région, une île ou un pays n'a pas de centre : ses distances partent d'une de ses villes (« Brest » pour la Bretagne). `null` : pas de ville écrite. */
+export const townOfZone = (place: Destination | null): string | null => (place && isZone(place) && place.town ? place.town : null);
+
 /** « à Lyon », « en Corse », « au Japon », « sur l'île de Ré » : la destination, ou l'étape, dans une phrase. */
 export function atPlace(text: string): string {
   const said = mainDestination(text);

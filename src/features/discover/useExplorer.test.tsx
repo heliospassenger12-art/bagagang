@@ -19,7 +19,7 @@ const mockPlaces = [at('Loin', 28), at('Quartier', 8), at('Gare', 2), at('Centre
 jest.mock('./useDiscoverData', () => ({
   useDiscoverData: () => ({
     city: { key: 'annecy', name: 'Annecy', center: { latitude: 45.9, longitude: 6.12 } }, places: mockPlaces, profiles: [], myRow: undefined, steps: [], center: { latitude: 45.9, longitude: 6.12 }, radiusKm: 3,
-    placeName: 'Annecy', resort: null, centerKnown: false, seasonal: { during: [], later: [] }, stay: null, reachKm: null,
+    placeName: 'Annecy', wide: false, from: 'center', resort: null, centerKnown: false, seasonal: { during: [], later: [] }, stay: null, reachKm: null,
   }),
 }));
 jest.mock('@/features/stay/useStayCatalog', () => ({ useStayCatalog: () => ({ area: undefined, daily: [], focus: null }) }));

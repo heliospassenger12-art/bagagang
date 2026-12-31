@@ -103,6 +103,7 @@ export const stay = {
     title: 'Sur place',
     aroundLodging: 'Autour de votre logement',
     aroundCenter: 'Autour du centre : {place}',
+    aroundTown: 'Autour {from}',
     mapA11y: 'Carte des commerces autour de vous',
     home: 'Votre logement',
     waiting: 'En cours de téléchargement…',

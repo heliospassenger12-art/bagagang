@@ -117,6 +117,7 @@ export function CityIdeasScreen() {
               key={key}
               title={shelfLabel(key)}
               places={places}
+              from="center"
               onOpen={(id) => {
                 const entry = places.find((one) => one.place.id === id);
                 if (entry) show(entry.place);

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { catalogCityFor } from '@/data/catalog';
 import { AREA_CENTERS } from '@/data/catalog/tops/around/centers';
-import { ALL_COUNTRIES, atPlace, countryHint, fromPlace, DESTINATIONS, knownDestination, knownPlace, PLACES, placeLabel, tidyDestination, ZONES } from '@/data/destinations';
+import { ALL_COUNTRIES, atPlace, countryHint, fromPlace, DESTINATIONS, knownDestination, knownPlace, PLACES, placeLabel, tidyDestination, townOfZone, ZONES } from '@/data/destinations';
 import { CITY_ZONES } from '@/data/zones';
 import { namesOf, normalizeDestination, searchDestinations } from '@/domain/destinations';
 import { haversineMeters } from '@/domain/itinerary';
@@ -97,6 +97,13 @@ describe('régions, îles, pays et parcs', () => {
       'Ontario (Californie)': 'à Ontario',
     };
     expect(Object.fromEntries(Object.keys(said).map((text) => [text, atPlace(text)]))).toEqual(said);
+  });
+
+  it('une région, une île ou un pays : la ville d’où partent ses distances', () => {
+    const towns = (texts: string[]) => texts.map((text) => townOfZone(knownDestination(text)));
+    expect(towns(['Bretagne', 'Corse', 'Italie', 'Lyon', 'Annecy', 'Nulle-Part-sur-Mer', ''])).toEqual(['Brest', 'Ajaccio', 'Rome', null, null, null, null]);
+    // Un lieu sans ville écrite (un parc, une île) : rien n'est inventé.
+    expect(towns(['Grand Canyon', 'Disneyland Paris'])).toEqual([null, null]);
   });
 
   it('avec « de » dans un titre, étapes comprises', () => {

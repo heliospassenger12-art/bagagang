@@ -6,13 +6,15 @@ import type { Place, RankedPlace } from '@/domain/places';
 import { t } from '@/i18n';
 import { Icon, PressableScale, RemoteImage, Text, elevation, useTheme } from '@/ui';
 
-import { awayLabel, KIND_ICONS, kindLabel } from './discoverDisplay';
+import { awayOf, KIND_ICONS, kindLabel, type AwayFrom } from './discoverDisplay';
 import { kindDrawing } from './kindArt';
 import { usePlacePhoto } from './usePlacePhoto';
 
 export interface PlaceShelfProps {
   title: string;
   places: readonly RankedPlace[];
+  /** D'où partent les distances. */
+  from: AwayFrom | undefined;
   onOpen: (placeId: string) => void;
   /** « Tout voir » ; absent quand tout est déjà là. */
   onAll?: () => void;
@@ -22,7 +24,7 @@ export interface PlaceShelfProps {
 }
 
 /** Un rayon : son nom, « Tout voir », et des cartes en photo à faire défiler. Prend toute la largeur de l'écran. */
-export function PlaceShelf({ title, places, onOpen, onAll, allLabel, testID, cardTestID }: PlaceShelfProps) {
+export function PlaceShelf({ title, places, from, onOpen, onAll, allLabel, testID, cardTestID }: PlaceShelfProps) {
   const { spacing } = useTheme();
   return (
     <View style={{ gap: spacing.sm }} testID={testID}>
@@ -51,7 +53,7 @@ export function PlaceShelf({ title, places, onOpen, onAll, allLabel, testID, car
         horizontal
         data={places}
         keyExtractor={(entry) => entry.place.id}
-        renderItem={({ item: entry }) => <ShelfCard entry={entry} onPress={() => onOpen(entry.place.id)} testID={cardTestID?.(entry.place.id) ?? `${testID}-${entry.place.id}`} />}
+        renderItem={({ item: entry }) => <ShelfCard entry={entry} from={from} onPress={() => onOpen(entry.place.id)} testID={cardTestID?.(entry.place.id) ?? `${testID}-${entry.place.id}`} />}
         initialNumToRender={3}
         maxToRenderPerBatch={4}
         windowSize={3}
@@ -63,12 +65,12 @@ export function PlaceShelf({ title, places, onOpen, onAll, allLabel, testID, car
   );
 }
 
-function ShelfCard({ entry, onPress, testID }: { entry: RankedPlace; onPress: () => void; testID: string }) {
+function ShelfCard({ entry, from, onPress, testID }: { entry: RankedPlace; from: AwayFrom | undefined; onPress: () => void; testID: string }) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
-  const { place, distanceMeters } = entry;
+  const { place } = entry;
   const kind = kindLabel(place.kind, place.topKind, place.name);
-  const facts = [kind, distanceMeters !== null ? awayLabel(distanceMeters, 'center') : null].filter(Boolean).join(' · ');
+  const facts = [kind, awayOf(entry, from)].filter(Boolean).join(' · ');
   return (
     <PressableScale
       onPress={onPress}

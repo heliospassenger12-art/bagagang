@@ -18,13 +18,15 @@ import { useShelves } from './useShelves';
 export function MustSeeStrip({ ctx }: { ctx: TripContext }) {
   const { tripId } = ctx;
   const { spacing } = useTheme();
-  const shelf = useShelves(ctx, useDiscoverData(ctx)).find(({ key }) => key === 'see');
+  const data = useDiscoverData(ctx);
+  const shelf = useShelves(ctx, data).find(({ key }) => key === 'see');
   if (!shelf) return null;
   return (
     <View style={{ marginTop: spacing.xl, marginBottom: spacing.md }}>
       <PlaceShelf
         title={t('discover.mustSee.title')}
         places={shelf.places}
+        from={data.from}
         onOpen={(id) => router.push(placePath(tripId, id))}
         onAll={() => router.push(familyPath(tripId, 'see'))}
         testID="trip-must-see"

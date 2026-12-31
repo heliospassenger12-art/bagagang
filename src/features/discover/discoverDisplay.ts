@@ -2,6 +2,7 @@
 import { catalogPlace } from '@/data/catalog';
 import type { Cuisine, Diet } from '@/domain/foodTags';
 import { formatDistance } from '@/domain/itinerary';
+import { atTown, placeFrom } from '@/domain/placeNames';
 import { isEatingPlace, normalizeSearch, type Place, type PlaceKind, type PriceLevel, type RankedPlace } from '@/domain/places';
 import type { ShelfKey } from '@/domain/shelves';
 import type { EventTaste } from '@/domain/themeGroups';
@@ -197,16 +198,48 @@ export function durationLabel(minutes: number | null): string {
   return rest === 0 ? `${hours}\u00a0h` : `${hours}\u00a0h\u00a0${String(rest).padStart(2, '0')}`;
 }
 
-/** D'où part la distance écrite sous un lieu ; absent : le point dit en tête de l'écran. */
-export type AwayFrom = 'center' | 'me' | 'lodging';
+/** D'où part la distance écrite sous un lieu ; `town` : une région n'a pas de centre, on part d'une de ses villes. Absent : le point dit en tête de l'écran. */
+export type AwayFrom = 'center' | 'me' | 'lodging' | { town: string };
 /** En dessous, des mètres ne disent plus rien (« 0 m »). */
 export const CLOSE_BY_M = 100;
 
-/** « 300 m du centre », « tout près » : on sait d'où, et ce n'est pas un temps de marche. */
+/** « de Brest », « du Havre » */
+export const fromTown = (town: string): string => placeFrom(atTown(town));
+
+/** « 300 m du centre », « 38 km de Brest », « tout près » : on sait d'où, et ce n'est pas un temps de marche. */
 export function awayLabel(meters: number, from?: AwayFrom): string {
+  if (typeof from === 'object') return meters < CLOSE_BY_M ? atTown(from.town) : `${formatDistance(meters)} ${fromTown(from.town)}`;
   if (meters < CLOSE_BY_M) return t(from === 'center' ? 'discover.away.atCenter' : 'discover.away.close');
   const distance = formatDistance(meters);
   return from ? t(`discover.away.${from}`, { distance }) : distance;
+}
+
+/** Ce que regarde une liste : depuis où, et jusqu'où. */
+export interface Reach {
+  /** Le point choisi (`city` : la destination ; `me` : ma position) ; `null` : aucun. */
+  anchor: { key: string; label: string } | null;
+  from?: AwayFrom;
+  placeName: string;
+  /** La destination est une région, une île ou un pays. */
+  wide: boolean;
+  reachKm: number;
+  /** Le rayon d'office depuis ce point. */
+  usualKm: number;
+}
+
+/** En tête d'une liste : « Lyon · 30 km autour du centre ». Une région entière : son nom suffit, puis « Bretagne · 3 km autour de Brest ». */
+export function reachLabel({ anchor, from, placeName: place, wide, reachKm: km, usualKm }: Reach): string | undefined {
+  if (!anchor) return place || undefined;
+  if (anchor.key === 'me') return t('discover.screen.withinMe', { km });
+  if (wide && anchor.key === 'city' && km === usualKm) return place;
+  if (typeof from === 'object') return t('discover.screen.withinTown', { place, km, from: fromTown(from.town) });
+  return from === 'center' ? t('discover.screen.withinCity', { place, km }) : t('discover.screen.within', { place: anchor.label, km });
+}
+
+/** La distance d'un lieu, si elle apprend quelque chose : Brest n'est pas « à Brest ». */
+export function awayOf({ place, distanceMeters }: Pick<RankedPlace, 'place' | 'distanceMeters'>, from?: AwayFrom): string | null {
+  if (distanceMeters === null || (typeof from === 'object' && from.town === place.name)) return null;
+  return awayLabel(distanceMeters, from);
 }
 
 /** Ce que le genre du lieu dit déjà : « Pizzeria · Pizza » n'apprend rien. */
@@ -221,7 +254,8 @@ export function cuisineNames(cuisines: readonly Cuisine[], most: number): string
 export const dietLabel = (diet: Diet): string => t(`discover.diets.names.${diet}`);
 
 /** Sous le nom d'un lieu : son genre, son enseigne, où il est, sa cuisine ou le temps qu'on y passe, son prix. */
-export function placeLine({ place, distanceMeters }: Pick<RankedPlace, 'place' | 'distanceMeters'>, from?: AwayFrom): string[] {
+export function placeLine(entry: Pick<RankedPlace, 'place' | 'distanceMeters'>, from?: AwayFrom): string[] {
+  const { place } = entry;
   // Enseigne (« Basic-Fit ») : seulement si le nom ne la dit pas déjà.
   const brand = place.brand && !normalizeSearch(place.name).includes(normalizeSearch(place.brand)) ? place.brand : null;
   // Le temps d'un achat (« 10 min » à la boulangerie) ne sert à personne.
@@ -229,7 +263,7 @@ export function placeLine({ place, distanceMeters }: Pick<RankedPlace, 'place' |
   return [
     kindLabel(place.kind, place.topKind, place.name),
     brand,
-    distanceMeters !== null ? awayLabel(distanceMeters, from) : null,
+    awayOf(entry, from),
     cuisineNames((place.cuisines ?? []).filter((one) => !SAID_BY_KIND[place.kind]?.includes(one)), 2),
     staying ? t('discover.place.staying', { duration: staying }) : null,
     place.price !== null ? priceLabel(place.price) : null,

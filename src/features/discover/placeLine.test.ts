@@ -2,7 +2,7 @@
 import type { Place } from '@/domain/places';
 import { closedLabel } from '@/features/stay/stayDisplay';
 
-import { awayLabel, cuisineNames, durationLabel, namesWithMe, placeLine, reasonOf } from './discoverDisplay';
+import { awayLabel, awayOf, cuisineNames, durationLabel, namesWithMe, placeLine, reachLabel, reasonOf, type Reach } from './discoverDisplay';
 import { fameOf, starsLegend } from './EscaleStars';
 
 jest.mock('@react-native-async-storage/async-storage', () => jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'));
@@ -21,6 +21,31 @@ it('« 0 m » se dit « tout près », et une distance dit d’où elle part', (
   expect(plain(awayLabel(28_000, 'lodging'))).toBe('28 km du logement');
   expect(plain(awayLabel(120, 'me'))).toBe('120 m de vous');
   expect(plain(awayLabel(1240))).toBe('1,2 km');
+});
+
+it('une région n’a pas de centre : « 38 km de Brest », jamais « 38 km du centre »', () => {
+  const away = (meters: number, town: string) => plain(awayLabel(meters, { town }));
+  expect(away(38_000, 'Brest')).toBe('38 km de Brest');
+  expect(away(12_000, 'Le Havre')).toBe('12 km du Havre');
+  expect(away(7_400, 'Ajaccio')).toBe('7,4 km d’Ajaccio');
+  expect(away(40, 'Brest')).toBe('à Brest');
+  // Brest elle-même : « à Brest » n'apprend rien.
+  expect(awayOf({ place: { ...place({}), name: 'Brest' }, distanceMeters: 0 }, { town: 'Brest' })).toBeNull();
+  expect(awayOf({ place: place({}), distanceMeters: null }, 'center')).toBeNull();
+});
+
+it('en tête d’une liste : une région entière dit son nom, un rayon choisi dit autour de quoi', () => {
+  const city = { key: 'city', label: 'Lyon, centre' };
+  const reach = (extra: Partial<Reach>) => reachLabel({ anchor: city, from: 'center', placeName: 'Lyon', wide: false, reachKm: 30, usualKm: 30, ...extra });
+  const bretagne: Partial<Reach> = { anchor: { key: 'city', label: 'Bretagne' }, from: { town: 'Brest' }, placeName: 'Bretagne', wide: true, reachKm: 249, usualKm: 249 };
+  expect(reach({})).toBe('Lyon · 30 km autour du centre');
+  expect(reach(bretagne)).toBe('Bretagne');
+  expect(reach({ ...bretagne, reachKm: 3 })).toBe('Bretagne · 3 km autour de Brest');
+  // Un parc sans ville de repère, une étape, ma position, aucun point.
+  expect(reach({ anchor: { key: 'city', label: 'Grand Canyon' }, from: undefined, placeName: 'Grand Canyon', wide: true, reachKm: 10 })).toBe('Grand Canyon · 10 km autour');
+  expect(reach({ ...bretagne, anchor: { key: 'event:e1', label: 'Musée' }, from: undefined, reachKm: 5, usualKm: 5 })).toBe('Musée · 5 km autour');
+  expect(reach({ anchor: { key: 'me', label: 'Autour de moi' }, from: 'me', reachKm: 10 })).toBe('10 km autour de vous');
+  expect(reach({ anchor: null, placeName: '' })).toBeUndefined();
 });
 
 it('le temps se lit « sur place », et ne se dit pas pour un repas', () => {

@@ -354,7 +354,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const idea = polarKeyOf(place.id) !== null;
   const facts = idea
     ? [t('discover.polar.label')]
-    : placeLine({ place, distanceMeters: fromHome || wide || far ? distanceMeters : null }, fromHome ? 'lodging' : data.city || data.centerKnown ? 'center' : undefined);
+    : placeLine({ place, distanceMeters: fromHome || wide || far ? distanceMeters : null }, fromHome ? 'lodging' : data.from);
   // Seul (ou seul concerné) : tout vient de mes thèmes, inutile de l'écrire sur chaque carte.
   const onlyMyTastes = wishedBy.length === 0 && likedBy.length === 1 && likedBy[0] === me.id;
   const reason = onlyMyTastes ? null : reasonOf(current, { meId: me.id, usersById, gangSize });

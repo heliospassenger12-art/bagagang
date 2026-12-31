@@ -139,7 +139,7 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
     /** `ranked`, plus les aires de jeux et les parcs à chiens : la recherche les trouve quand on les demande. */
     everywhere: found,
     /** D'où partent les distances, dit sous chaque lieu ; un autre point est écrit en tête de l'écran. */
-    from: (nearMe ? 'me' : anchor?.key === 'city' && (city || centerKnown) ? 'center' : undefined) as AwayFrom | undefined,
+    from: (nearMe ? 'me' : anchor?.key === 'city' ? data.from : undefined) as AwayFrom | undefined,
     /** Les rayons proposés : ceux d'un lieu et, depuis la ville, toute la ville et ses environs. */
     radiusChoices: anchor?.key === 'city' ? [...RADIUS_CHOICES_KM, cityKm] : RADIUS_CHOICES_KM,
     usualKm, searchKm,

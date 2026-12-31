@@ -30,7 +30,7 @@ export interface FiltersSheetProps {
 /** Ce qui se règle rarement : autour de quoi, jusqu'où, quelle enseigne, quel prix. */
 export function FiltersSheet({ visible, onClose, userId, explorer, onAround, onRadius, brands, brand, onBrand, allPrices, onAllPrices }: FiltersSheetProps) {
   const { spacing } = useTheme();
-  const { anchors, anchor, budgetLevels, hidden, radiusChoices, reachKm, usualKm } = explorer;
+  const { anchors, anchor, budgetLevels, data, hidden, radiusChoices, reachKm, usualKm } = explorer;
   const me = useAroundMe(userId, () => onAround('me'));
   // « Ma position » : juste après la ville, même quand elle n'a pas encore été demandée.
   const others = anchors.filter((item) => item.key !== 'me');
@@ -60,7 +60,7 @@ export function FiltersSheet({ visible, onClose, userId, explorer, onAround, onR
             {me.trouble ?? t('discover.screen.aroundMeHint')}
           </Text>
           {me.toSettings ? <Button title={t('position.trouble.settings')} size="sm" variant="secondary" onPress={() => void openAppSettings()} testID="discover-around-settings" /> : null}
-          {anchor ? <RadiusPicker value={reachKm} choices={radiusChoices} onChange={(km) => onRadius(km === usualKm ? null : km)} testID="discover-radius" /> : null}
+          {anchor ? <RadiusPicker value={reachKm} choices={radiusChoices} wholeKm={data.wide && anchor.key === 'city' ? usualKm : undefined} onChange={(km) => onRadius(km === usualKm ? null : km)} testID="discover-radius" /> : null}
         </View>
         {brands.length > 1 ? (
           <View style={{ gap: spacing.sm }}>

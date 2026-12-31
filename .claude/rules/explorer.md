@@ -44,6 +44,7 @@ paths:
     OpenStreetMap autour d'elle.
   - Tenir ce qu'on annonce : le rayon choisi trie vraiment (`useExplorer`) et ne vaut que pour l'écran ; « Ça vous tente ? » reste à 15 km, le reste derrière « Voir
     aussi plus loin ». Une distance dit d'où elle part (`awayLabel` : « 300 m du centre », « tout près »), une durée se lit « 30 min sur place ».
+    Une région, une île ou un pays n'a pas de « centre » : « 38 km de Brest » (`townOfZone`), et en tête son nom suffit (`reachLabel`), jamais « 249 km autour du centre ».
   - La renommée est une pastille « Très connu » / « Connu » (`fameOf`), JAMAIS des étoiles : on les lisait « bien noté ». Les étoiles sont celles de la rédaction.
     « Incontournable » est pris (l'envie forte d'une personne).
   - « Église », « Mosquée »… (`sacredKindOf`, `worship.ts`) seulement si le NOM du lieu le dit ; sinon « Église, temple, mosquée ». Jamais pour une ancienne

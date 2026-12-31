@@ -2,7 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
-import { atPlace } from '@/data/destinations';
+import { atPlace, knownDestination, townOfZone } from '@/data/destinations';
 import { webSearchUrl } from '@/data/transport/build';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { hasPet } from '@/domain/companions';
@@ -10,7 +10,7 @@ import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl } from 
 import { shortPlaceName } from '@/domain/placeNames';
 import { dailyGroupsFor, type DailyGroup } from '@/domain/places';
 import { dailyPlaces, type DailyPlace } from '@/domain/tripCatalog';
-import { kindLabel } from '@/features/discover/discoverDisplay';
+import { fromTown, kindLabel } from '@/features/discover/discoverDisplay';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
@@ -73,7 +73,9 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
     if (!focus || !(await openEventLink(webSearchUrl(onCallSearchQuery(focus.name))))) fail();
   };
 
-  const subtitle = focus ? (focus.spot?.lodging ? t('stay.daily.aroundLodging') : t('stay.daily.aroundCenter', { place: shortPlaceName(focus.name) })) : undefined;
+  // « Autour de Brest » : une région n'a pas de centre.
+  const town = focus ? townOfZone(knownDestination(focus.name)) : null;
+  const subtitle = focus ? (focus.spot?.lodging ? t('stay.daily.aroundLodging') : town ? t('stay.daily.aroundTown', { from: fromTown(town) }) : t('stay.daily.aroundCenter', { place: shortPlaceName(focus.name) })) : undefined;
   const info = (
     <InfoButton title={t('stay.daily.infoTitle')} lines={[t('stay.daily.info1'), t('stay.daily.info2'), t('stay.daily.info3')]} testID="daily-info" />
   );
