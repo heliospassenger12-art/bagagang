@@ -32,8 +32,39 @@ describe('ce qui part au service d’adresses', () => {
     '24 quai Eustache Chappuis, clés chez la voisine, Annecy',
     '24 quai Eustache Chappuis, leo@exemple.fr, Annecy',
     '24 quai Eustache Chappuis, 4512B, Annecy',
-  ])('jamais le code, l’étage ni un nom : « %s »', (written) => {
+    '24 quai Eustache Chappuis étage 3 porte gauche, Annecy',
+    '24 quai Eustache Chappuis 1er droite, Annecy',
+    '24 quai Eustache Chappuis 06-12-34-56-78, Annecy',
+    '24 quai Eustache Chappuis 06/12/34/56/78, Annecy',
+    '24 quai Eustache Chappuis 0033612345678, Annecy',
+    '24 quai Eustache Chappuis +33 (0)6 12 34 56 78, Annecy',
+    'Chez Malik Benali 24 quai Eustache Chappuis, Annecy',
+    '24 quai Eustache Chappuis chez Malik Benali, Annecy',
+    '24 quai Eustache Chappuis, Annecy, Malik',
+    'Mme Durand, 24 quai Eustache Chappuis, Annecy',
+  ])('jamais le code, l’étage, un téléphone ni un nom : « %s »', (written) => {
     expect(askedAddress(written, 'Annecy')?.text).toBe('24 quai Eustache Chappuis, Annecy');
+  });
+
+  it('un nom écrit après la ville ne part pas ; une autre ville que celle du voyage, si', () => {
+    expect(askedAddress('12 rue des Lilas, 74000 Annecy, Mme Durand', 'Lyon')?.text).toBe('12 rue des Lilas, 74000 Annecy');
+    expect(askedAddress('12 rue des Lilas 74000 Annecy, Malik', 'Lyon')?.text).toBe('12 rue des Lilas 74000 Annecy');
+    expect(askedAddress('Chez Malik rue des Lilas 12, Annecy', 'Annecy')?.text).toBe('rue des Lilas 12, Annecy');
+    expect(askedAddress('12 rue des Lilas, Doussard', 'Annecy')?.text).toBe('12 rue des Lilas, Doussard');
+    expect(askedAddress('12 rue des Lilas, 74210, Doussard', 'Annecy')?.text).toBe('12 rue des Lilas, 74210, Doussard');
+  });
+
+  it('« Hôtel », « Châtel » : pas le mot « tél »', () => {
+    expect(askedAddress('Hôtel du Nord, Annecy')?.text).toBe('Hôtel du Nord, Annecy');
+    expect(askedAddress('45 route de Vonnes 74390 Châtel tél 06 12 34 56 78', 'Morzine')?.text).toBe('45 route de Vonnes 74390 Châtel');
+    expect(askedAddress('12 rue des Lilas clé sous le pot, Annecy')?.text).toBe('12 rue des Lilas, Annecy');
+    expect(mapAddress('Hôtel Terminus, Route de la Gare, 74390 Châtel')).toBe('Hôtel Terminus, Route de la Gare, 74390 Châtel');
+  });
+
+  it('« Chez » dans un vrai nom de rue ou d’hôtel reste', () => {
+    expect(askedAddress('12 route de Chez Dufour, 74500 Publier')?.text).toBe('12 route de Chez Dufour, 74500 Publier');
+    expect(askedAddress('Lieu-dit Chez Gaillard, 16200 Jarnac')?.text).toBe('Lieu-dit Chez Gaillard, 16200 Jarnac');
+    expect(askedAddress('Hôtel Chez Swann, Paris')?.text).toBe('Hôtel Chez Swann, Paris');
   });
 
   it('cinq chiffres seuls ne passent pas pour un second code postal', () => {
@@ -122,6 +153,7 @@ it('l’adresse pour l’appli de cartes : dans tous les pays, sans le code de l
   expect(mapAddress('12 rue des Lilas, 3e étage, code 4512B, 67000 Strasbourg')).toBe('12 rue des Lilas, 67000 Strasbourg');
   expect(mapAddress('Via Garibaldi 7, 00153 Roma')).toBe('Via Garibaldi 7, 00153 Roma');
   expect(mapAddress('Chez Malik, Rua Augusta 24, Lisboa, tél. 06 12 34 56 78')).toBe('Rua Augusta 24, Lisboa');
+  expect(mapAddress('Chez Malik Benali Rua Augusta 24, Lisboa, +351 912 345 678')).toBe('24, Lisboa');
   expect(mapAddress('chez Léa')).toBe('');
   expect(mapAddress(' - ')).toBe('');
 });

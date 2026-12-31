@@ -100,7 +100,8 @@ Relecture faite à part, par un second lecteur : aucune faille utilisable de l'e
 - **Ce que voient les autres** : les serveurs de cartes et le réseau de transport voient l'adresse IP et la zone affichée
   (≈ 800 m au plus précis), jamais un nom, une adresse, un voyage ni un point posé sur la carte.
 - **L'adresse d'une étape**, sur le site : elle ne part que si l'on touche « Placer sur la carte », vers le seul service d'adresses de l'État
-  (`data.geopf.fr`), en France, sans le code de la porte, l'étage ni un nom (`src/domain/addressSearch.ts`), sans cookie ni page d'origine.
+  (`data.geopf.fr`), en France, sans cookie ni page d'origine. L'app en retire ce qu'elle reconnaît : code de la porte, étage, téléphone, « chez … »,
+  « Mme … », ce qui suit la ville (`src/domain/addressSearch.ts`). Un nom écrit autrement au milieu de l'adresse peut encore partir.
 - **App iPhone** : la carte y reçoit l'endroit du logement et des étapes. Tout son code est donc rangé DANS l'app
   (`assets/earth/page.html`, fabriqué par `npm run earth`) ; du site ne viennent que des images et des polices. La page
   refuse tout autre code, n'ouvre aucune autre page, et seuls les liens des crédits s'ouvrent, dans Safari.

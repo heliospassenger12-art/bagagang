@@ -51,7 +51,8 @@ paths:
   a commencé envoie, seulement app ouverte (`PositionSender`, à la racine) : jamais de position en arrière-plan. Toujours montrer l'ÂGE d'une position.
   Bloquer, se déconnecter ou réinitialiser arrête le partage, où qu'il ait commencé ; sans réseau, on le DIT avant (`confirmHidden`). Partages et arrêts partent dans l'ordre (`inLine`). Base en ligne à jour depuis le 26/12. Entrées : le bouton « Où est le gang ? » de
   l'onglet Groupe (à partir de deux ; jamais une épingle sans mot), et une carte sur la page du voyage quand quelqu'un partage. La carte dit TOUJOURS qui voit où
-  JE suis (`seenByText`, `SeenByLine`) : « Personne… » seulement si le serveur l'a confirmé ; un arrêt fait sans réseau se dit, et part dès son retour.
+  JE suis (`seenByText`, `SeenByLine`) : « Personne… » seulement si le serveur l'a confirmé, ou si rien n'a jamais pu partir d'ici (pas de compte, voyage pas
+  en ligne) ; au moindre doute, la ligne ne s'affiche pas. Un arrêt fait sans réseau se dit, et part dès son retour ; arrêter reste possible sans la clé du voyage.
 - Liste du gang : une ligne = le prénom, puis les deux heures EN PREMIER (`rideWhen`), puis les villes : une heure ne se coupe jamais.
 - **Les véhicules en 3D** (`src/earth/travellers/` ; formes `public/earth/vehicles/`, portraits) : GÉNÉRÉS par `docs/vehicules/` (Higgsfield, puis nos
   couleurs). Des dessins : ni livrée ni logo d'une compagnie. « BagaGang » sur leurs flancs est le nom de l'APP, écrit à

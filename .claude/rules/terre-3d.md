@@ -54,4 +54,4 @@ paths:
   France, le service d'adresses de l'État (`domain/addressSearch.ts`, `services/addressSearch.ts`, `useAddressSearch`), sans clé. Notre conseil,
   appliqué le 31/12 sans réponse du propriétaire : modifiable. Règles : rien ne part avant un toucher ; `AddressNote` (« L'adresse sera
   envoyée… ») est JUSTE à côté du bouton (`noted`), sinon le bouton et la phrase sont dans la feuille ; jamais le code de la porte, l'étage, un
-  nom ; il répond toujours quelque chose : on ne garde qu'un endroit dont le nom ET la ville étaient écrits, sinon « introuvable ».
+  téléphone ni un nom reconnaissable (« chez … », « Mme … », ce qui suit la ville) ; il répond toujours quelque chose : on ne garde qu'un endroit dont le nom ET la ville étaient écrits, sinon « introuvable ».

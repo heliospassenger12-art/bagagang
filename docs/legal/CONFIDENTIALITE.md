@@ -104,9 +104,9 @@ l'iPhone).
 - **Placer une adresse sur la carte** : sur le site, en France seulement, quand vous touchez « Placer sur la carte » ou « Chercher
   l'adresse », l'adresse écrite est envoyée au **service d'adresses de l'État** (Géoplateforme, tenue par l'IGN), qui répond l'endroit.
   Une phrase le dit à côté du bouton ; tant que vous ne le touchez pas, rien ne part. Partent la rue, le numéro, le code postal et la
-  ville (celle du voyage si vous ne l'avez pas écrite), ou le nom d'un lieu (une gare, un camping…). L'app retire avant ce qui ne sert qu'à
-  la porte : code, étage, appartement, « chez … », numéro de téléphone. Ce service voit aussi votre adresse IP ; ni votre nom, ni votre
-  voyage, ni vos dates. Dans l'application, c'est la recherche d'adresse du téléphone (celle d'Apple sur iPhone) : elle reçoit l'adresse
+  ville (celle du voyage si vous ne l'avez pas écrite), ou le nom d'un lieu (une gare, un camping…). L'app retire avant ce qu'elle
+  reconnaît et qui n'est pas l'adresse : code de la porte, étage, appartement, « chez … », « Mme … », numéro de téléphone. Ce service voit
+  aussi votre adresse IP ; ni votre voyage, ni vos dates. Dans l'application, c'est la recherche d'adresse du téléphone (celle d'Apple sur iPhone) : elle reçoit l'adresse
   quand vous touchez « Chercher l'adresse », et celle d'un logement ou d'une réservation quand vous l'enregistrez.
 - **« En direct »** (bus, trams et bateaux d'une ville) : tant que cet écran est ouvert, et seulement alors, votre
   appareil demande au réseau de transport où sont ses véhicules, toutes les quinze secondes environ. À Bordeaux, c'est le
@@ -152,8 +152,10 @@ l'iPhone).
   environ, et les jours du trajet) et, pour une voiture ou un car en France, la route à l'**IGN** (les deux villes,
   arrondies à 1 km environ). Quand vous écrivez une ville que l'app ne connaît pas, le mot tapé est envoyé à
   Open-Meteo. Ces services voient l'adresse IP de l'appareil ; jamais qui voyage, ni avec qui.
-- **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire, ou quand vous cherchez sur la carte ce que BagaGang n'a pas (un
-  médecin, un distributeur…). Partent alors vos mots et le nom de la ville, jamais votre position ni votre logement.
+- **Plans d'Apple / Google Maps** : seulement quand vous touchez l'un de leurs boutons. Pour un itinéraire part l'endroit où vous allez
+  (votre logement si c'est lui ; ou, si vous touchez « Aller rejoindre », la position qu'une personne vous montre) : son point, ou son
+  adresse sans le code ni l'étage. Pour une recherche (un médecin, un distributeur…) partent vos mots et le nom de la ville. BagaGang
+  n'y envoie jamais votre propre position.
 - **Anthropic (Claude)**, l'IA de « Affiner avec l'IA » : seulement si vous touchez ce bouton. Partent le nom de la
   destination, le mois du voyage et le titre des envies, jamais votre nom, votre numéro ou votre position. Les
   serveurs d'Anthropic peuvent se trouver hors de l'Union européenne (États-Unis) ; ce transfert est encadré par les

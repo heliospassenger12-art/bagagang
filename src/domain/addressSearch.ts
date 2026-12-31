@@ -2,7 +2,7 @@
  * Placer une adresse écrite à la main : ce que l'on demande au service d'adresses de l'État (Géoplateforme, IGN), et ce que l'on croit de
  * sa réponse. Logique PURE ; la demande elle-même est dans `services/addressSearch.ts`.
  *
- * Il ne reçoit que l'adresse : ni le code de la porte, ni l'étage, ni « chez Malik ». Et il répond toujours quelque chose (« Résidence des
+ * Il ne reçoit que l'adresse : ni le code de la porte, ni l'étage, ni « chez Malik », ni téléphone. Et il répond toujours quelque chose (« Résidence des
  * Cimes » → « Allée des Mélèzes ») : on ne garde qu'un endroit dont le NOM et la VILLE étaient écrits. Mieux vaut « introuvable » qu'une
  * épingle au mauvais endroit.
  */
@@ -39,31 +39,48 @@ const PLACE =
   /\b(?:gare|halte|aeroport|aerodrome|port|embarcadere|camping|hotel|auberge|refuge|gite|chalet|residence|domaine|village|villages|center parcs?|parc|musee|stade|arena|zenith|palais|chateau|abbaye|cathedrale|basilique|eglise|theatre|opera|cinema|zoo|aquarium|hopital|mairie|plage|lac|col|station|telepherique|piscine|thermes|universite)\b/;
 const POSTCODE = /\b\d{5}\b/;
 
+/** Un mot entier, accents compris : pour `\b`, « Hôtel » et « Châtel » contiennent le mot « tel ». */
+const wholeWord = (inside: string, after = ''): RegExp => new RegExp(`(?<![\\p{L}\\d])(?:${inside})(?![\\p{L}\\d])${after}`, 'giu');
+
 /** Ce qui ne sert qu'une fois devant l'immeuble. Écrit au milieu de l'adresse, il en est retiré ; seul entre deux virgules, il n'est pas gardé. */
 const INSIDE: readonly RegExp[] = [
   // « code 4512B », « digicode : 12A34 » : jusqu'à la virgule, on ne sait pas où il finit.
-  /\b(?:digi)?codes?\b.*$/i,
-  /\b(?:interphone|sonnette|sonner|wi-?fi|t[ée]l(?:[ée]phone)?|cl[ée]s?|clefs?)\b.*$/i,
-  /\b(?:rez[- ]de[- ]chauss[ée]e|rdc)\b/gi,
-  /\b\d{1,2}\s*(?:er|[èe]re|[èe]me|nde?|[èe])?\s*[ée]tage\b(?:\s+(?:[àa]\s+)?(?:gauche|droite|face))?/gi,
-  /\b(?:appartement|appart|appt|apt|porte|b[âa]timent|b[âa]t|escalier|esc|chambre)\b\.?\s*(?:n°|no?\.?)?\s*(?:\d{1,4}\s?[a-z]?|[a-z]\d{0,3})(?![\w'’])/gi,
+  wholeWord('(?:digi)?codes?|interphone|sonnette|sonner|wi-?fi|t[ée]l(?:[ée]phone)?|cl[ée]s?|clefs?', '.*$'),
+  wholeWord('rez[- ]de[- ]chauss[ée]e|rdc'),
+  wholeWord('\\d{1,2}\\s*(?:er|[èe]re|[èe]me|nde?|[èe])?\\s*[ée]tage|[ée]tage\\s*\\d{1,2}', '(?:\\s+(?:[àa]\\s+)?(?:gauche|droite|face))?'),
+  wholeWord("(?:porte|\\d{1,2}\\s*(?:er|[èe]me|nde?|[èe]))\\s+(?:[àa]\\s+)?(?:gauche|droite|(?:d['’]?\\s?en )?face)"),
+  wholeWord('(?:appartement|appart|appt|apt|porte|b[âa]timent|b[âa]t|escalier|esc|chambre)\\.?\\s*(?:n°|no?\\.?)?\\s*(?:\\d{1,4}\\s?[a-z]?|[a-z]\\d{0,3})', "(?!['’])"),
   // Un numéro de téléphone, une adresse e-mail, un lien.
-  /(?:\+\d{2}|\b0)[\s.]?\d(?:[\s.]?\d{2}){4}\b/g,
+  /\+\d[\d\s.()/-]{7,}\d|\b(?:00\d{2}|0)[\s./-]?\d(?:[\s./-]?\d{2}){4}\b/g,
   /\S+@\S+|\bhttps?:\S+/gi,
 ];
 
-/** Le texte coupé aux virgules, sans ce qui ne sert qu'une fois devant l'immeuble. */
+/** Juste avant « chez », ces mots en font un vrai nom : « route de Chez Dufour », « Hôtel Chez Swann ». */
+const NAMED = /^(?:route|rte|chemin|rue|impasse|allee|hameau|dit|lieu ?dit|sentier|voie|montee|hotel|auberge|refuge|gite|camping|restaurant)$/;
+
+/** « Chez Malik Benali 12 rue des Lilas » : le nom s'arrête au premier chiffre, ou au mot « rue ». */
+function withoutHost(part: string): string {
+  const all = part.split(' ');
+  const at = all.findIndex((word) => /^chez$/i.test(word));
+  if (at < 0) return part;
+  const before = all.slice(0, at).filter((word) => !/^(?:de|du|des)$/i.test(word));
+  if (NAMED.test(normalizeDestination(before[before.length - 1] ?? ''))) return part;
+  const next = all.findIndex((word, i) => i > at && (/\d/.test(word) || STREET.test(normalizeDestination(word))));
+  return [...all.slice(0, at), ...(next < 0 ? [] : all.slice(next))].join(' ');
+}
+
+/** Le texte coupé aux virgules, sans ce qui ne sert qu'une fois devant l'immeuble ni le nom de qui y habite. */
 const usefulParts = (text: string): string[] =>
   text
     .slice(0, MOST_TEXT)
     .split(/[,;\n\r\t]+|\s[-–—·|]\s/)
-    .map((part) => INSIDE.reduce((kept, pattern) => kept.replace(pattern, ' '), part).replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
+    .map((part) => withoutHost(INSIDE.reduce((kept, pattern) => kept.replace(pattern, ' '), part).replace(/\s+/g, ' ').trim()))
+    .filter((part) => part !== '' && !/^(?:mme|mlle|mr|m\.|madame|monsieur|mademoiselle|famille)\s/i.test(part));
 
 /** L'adresse à donner à l'appli de cartes ou à un chauffeur, dans tous les pays : telle qu'écrite, mais ni le code de la porte, ni l'étage, ni « chez Malik ». */
 export const mapAddress = (text: string): string =>
   usefulParts(text)
-    .filter((part) => !/^chez\b/i.test(part) && /[\p{L}\d]/u.test(part))
+    .filter((part) => /[\p{L}\d]/u.test(part))
     .join(', ');
 
 const words = (text: string): string[] =>
@@ -99,11 +116,14 @@ export function askedAddress(text: string, town: string | null = null): AddressQ
   // Un seul code postal, de préférence avec sa ville : cinq chiffres seuls, c'est peut-être le code de la porte.
   const coded = said.flatMap((part, i) => (POSTCODE.test(part) ? [i] : []));
   const postcode = coded.includes(at) ? at : (coded.find((i) => /[a-z]/.test(said[i] ?? '')) ?? coded[0]);
+  const isTown = (part: string) => town !== null && namesTown(part, town);
+  // « 74000 Annecy » : la ville est dite. Ce qui suit encore est un nom de personne.
+  const townSaid = parts.some(isTown) || said.some((part) => /\b\d{5} [a-z]/.test(part));
   const kept = parts.filter((part, i) => {
-    if (i === at || i === postcode || (town !== null && namesTown(part, town))) return true;
+    if (i === at || i === postcode || isTown(part)) return true;
     // « 7, rue des Frères » : le numéro ; « …, Doussard » : la ville, écrite à la fin.
     if (i === at - 1) return /^\d{1,4}\s?(?:[a-z]|bis|ter|quater)?$/i.test(part);
-    return at >= 0 && i > at && i === parts.length - 1 && /^[a-z ]{2,40}$/.test(said[i] ?? '') && !/^chez\b/.test(said[i] ?? '');
+    return !townSaid && at >= 0 && i > at && i === parts.length - 1 && /^[a-z ]{2,40}$/.test(said[i] ?? '');
   });
   const question = kept.join(', ').replace(/^[^\p{L}\d]+/u, '');
   if ((at < 0 && !POSTCODE.test(question)) || question.length < 3) return null;
