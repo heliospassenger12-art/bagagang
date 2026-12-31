@@ -4,6 +4,7 @@ export * from './draw';
 export * from './flight';
 export { groupsOf, type AvatarShape } from './kit';
 export * from './menu';
+export { AVATAR_ACTS, type AvatarAct } from './moves';
 export * from './options';
 export * from './random';
 export * from './starters';

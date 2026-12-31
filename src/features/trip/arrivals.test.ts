@@ -1,7 +1,7 @@
 import { COMPANIONS, isPet } from '@/domain/companions';
 import { GANG_PICTURES, type GangPicture } from '@/ui/gangPictures';
 
-import { createArrivals, entranceOf, LANDS_AT, pictureOf, POSE, posesOf, type Arrival } from './arrivals';
+import { avatarPosesOf, createArrivals, entranceOf, LANDS_AT, pictureOf, POSE, posesOf, type Arrival } from './arrivals';
 import { ARRIVAL_TRACKS, type ArrivalTrackId } from './arrivalTracks';
 import { MAX_FIGURES, stageLayout } from './stageLayout';
 
@@ -50,6 +50,32 @@ describe('comment chacun arrive', () => {
     expect(poses[0]).toBe(POSE.jump);
     expect(poses).toContain(POSE.land);
     expect(poses.indexOf(POSE.land)).toBeGreaterThan(poses.indexOf(POSE.jump));
+  });
+
+  it('huit avatars, huit entrées ; en fauteuil, ni galipette ni valise, et jamais deux fois de suite la même', () => {
+    const next = createArrivals();
+    expect(new Set(Array.from({ length: 8 }, () => next('avatar'))).size).toBe(8);
+    const seated = Array.from({ length: 7 }, () => next('wheelchair'));
+    seated.forEach((way, index) => {
+      expect(way).not.toBe(seated[index - 1]);
+      expect(['toss', 'trunk', 'sky', 'hops']).not.toContain(way);
+    });
+  });
+
+  it.each(TRACKS)('%s : un avatar finit par un salut, et court une jambe après l’autre', (id) => {
+    const poses = avatarPosesOf(id);
+    expect(poses).toHaveLength(ARRIVAL_TRACKS[id].y.length);
+    expect(poses.at(-1)).toBe(POSE.greet);
+    const strides = poses.filter((pose, index) => (pose === POSE.runLeft || pose === POSE.runRight) && pose !== poses[index - 1]);
+    if (id === 'stroll' || id === 'hops') expect(strides.length).toBeGreaterThanOrEqual(3);
+    else expect(strides).toHaveLength(0);
+  });
+
+  it('un fauteuil roule bien à plat', () => {
+    const who = { width: 120, height: 150, middle: 80, stage: 358, below: 0 };
+    expect(entranceOf('slide', who, 'wheelchair').tilt).toBe(0);
+    expect(entranceOf('parachute', who, 'wheelchair').tilt).toBeLessThan(0.5);
+    expect(entranceOf('slide', who, 'avatar').tilt).toBe(1);
   });
 
   it('un animal court jusqu’à sa place, sans jamais plier les genoux', () => {

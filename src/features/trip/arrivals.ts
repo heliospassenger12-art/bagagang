@@ -7,8 +7,15 @@ import { ARRIVAL_TRACKS, type ArrivalTrackId } from './arrivalTracks';
 /** Le bébé ne tombe pas, ne roule pas, ne saute pas : il apparaît en fondu, et c'est tout. */
 export type Arrival = ArrivalTrackId | 'fade';
 
+/** Un avatar : la personne s'est dessinée elle-même. En fauteuil roulant, elle a ses propres entrées. */
+export type Arriving = Companion | 'avatar' | 'wheelchair';
+
 /** Les entrées de chacun, dans l'ordre. Les animaux arrivent sur leurs pattes ou dans la valise, l'oiseau en volant. */
-const WAYS: Readonly<Record<Companion, readonly Arrival[]>> = {
+const WAYS: Readonly<Record<Arriving, readonly Arrival[]>> = {
+  // « Chaque avatar arrive à sa façon » : en sautant, en courant, en glissant…
+  avatar: ['sky', 'stroll', 'slide', 'parachute', 'hops', 'trunk', 'plane', 'toss'],
+  // Il roule jusqu'à sa place, descend en parachute ou de l'avion ; ni galipette, ni valise.
+  wheelchair: ['slide', 'parachute', 'plane'],
   adult: ['sky', 'parachute', 'toss', 'trunk', 'plane', 'slide'],
   teen: ['slide', 'toss', 'plane', 'sky', 'trunk'],
   child: ['trunk', 'parachute', 'plane', 'slide'],
@@ -22,8 +29,8 @@ const WAYS: Readonly<Record<Companion, readonly Arrival[]>> = {
 };
 
 /** Tire l'entrée suivante de chacun, à tour de rôle, en évitant celle qu'on vient de voir. */
-export function createArrivals(): (kind: Companion) => Arrival {
-  const turns = new Map<Companion, number>();
+export function createArrivals(): (kind: Arriving) => Arrival {
+  const turns = new Map<Arriving, number>();
   let last: Arrival | null = null;
   return (kind) => {
     const ways = WAYS[kind];
@@ -69,10 +76,12 @@ export interface Entrance {
   extra: number;
   /** Rejoué plus lentement que nature : ce qui traverse la scène, on doit avoir le temps de le voir. */
   slow: number;
+  /** Part gardée du balancement : un fauteuil roule bien à plat. */
+  tilt: number;
 }
 
 /** Règle le mouvement enregistré sur la place de chacun : `middle`, le milieu de sa place ; `below`, la hauteur au-dessus de sa rangée. */
-export function entranceOf(id: ArrivalTrackId, who: { width: number; height: number; middle: number; stage: number; below: number }): Entrance {
+export function entranceOf(id: ArrivalTrackId, who: { width: number; height: number; middle: number; stage: number; below: number }, as: 'avatar' | 'wheelchair' | null = null): Entrance {
   const track = ARRIVAL_TRACKS[id];
   const { width, height, middle, stage, below } = who;
   const near = middle <= stage / 2 ? 1 : -1;
@@ -91,12 +100,19 @@ export function entranceOf(id: ArrivalTrackId, who: { width: number; height: num
     drift,
     lift: bounded ? Math.min(1, Math.max(0.3, (HEADROOM + below - height) / (peak * height))) : 1,
     extra: falls ? 0 : Math.max(0, away - start),
-    slow: SLOWED[id] ?? 1,
+    // Un avatar court ; un animal (« Autre ») trottine.
+    slow: as && id === 'stroll' ? 0.82 : (SLOWED[id] ?? 1),
+    tilt: as !== 'wheelchair' ? 1 : id === 'slide' ? 0 : 0.35,
   };
 }
 
-/** Debout, en l'air (bras levés, ou en pleine course pour un animal), à l'appui (genoux pliés). */
-export const POSE = { stand: 0, jump: 1, land: 2 } as const;
+/**
+ * Debout, en l'air (bras levés, ou en pleine course pour un animal), à l'appui (genoux pliés). Un avatar a aussi ses deux
+ * foulées et un salut.
+ */
+export const POSE = { stand: 0, jump: 1, land: 2, runLeft: 3, runRight: 4, greet: 5 } as const;
+/** Une fois arrivé, il salue le temps d'être vu, puis reprend la pose qu'il s'est choisie. */
+export const GREET_MS = 800;
 const OFF_GROUND = 0.06;
 const BEND_MS = 150;
 
@@ -113,6 +129,20 @@ export function posesOf(id: ArrivalTrackId, runs: boolean): number[] {
     if (id === 'slide') return ms < 480 ? POSE.land : POSE.stand;
     if (y > OFF_GROUND) return POSE.jump;
     return track.landings.some((landing) => ms >= landing - step && ms < landing + BEND_MS) ? POSE.land : POSE.stand;
+  });
+}
+
+/** Les gestes d'un avatar, à chaque image du mouvement enregistré ; le dernier (le salut) dure ensuite `GREET_MS`. */
+export function avatarPosesOf(id: ArrivalTrackId): number[] {
+  const track = ARRIVAL_TRACKS[id];
+  const step = track.ms / (track.y.length - 1);
+  const landings: readonly number[] = track.landings;
+  const calm = Math.max(LANDS_AT[id], ...landings) + BEND_MS;
+  return posesOf(id, false).map((pose, index) => {
+    const ms = index * step;
+    // En courant ou en bondissant, une jambe puis l'autre.
+    if ((id === 'stroll' || id === 'hops') && ms < LANDS_AT[id]) return landings.filter((landing) => landing <= ms + 1).length % 2 ? POSE.runRight : POSE.runLeft;
+    return ms > calm ? POSE.greet : pose;
   });
 }
 

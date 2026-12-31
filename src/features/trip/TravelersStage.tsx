@@ -1,9 +1,10 @@
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 
 import type { TripContext } from '@/data/hooks';
+import { readAvatar } from '@/domain/avatar';
 import { isPet, KIDS, PETS, type Companion } from '@/domain/companions';
 import { plannedGuestsOf } from '@/domain/plannedGuests';
 import { t } from '@/i18n';
@@ -21,6 +22,12 @@ import { MAX_FIGURES, NAME_HEIGHT, stageLayout } from './stageLayout';
 const PAW_TALL = 0.3;
 /** Personne n'est plus petit que cela, même au milieu de douze. */
 const LEAST_HEIGHT = 36;
+/** À l'ouverture, les avatars entrent l'un après l'autre. */
+const FIRST_MS = 350;
+const BETWEEN_MS = 280;
+const LAST_MS = 1700;
+/** Les avatars déjà entrés dans ce voyage : revenir sur la page ne rejoue rien, changer d'avatar si. */
+const entered = new Set<string>();
 
 interface Figure {
   key: string;
@@ -35,7 +42,8 @@ interface Figure {
 /**
  * Tout le gang, debout côte à côte : les personnes déjà nommées avec leur prénom, puis les autres adultes, les
  * enfants et les animaux. Chacun est un voyageur illustré, dans le style des pochettes (jamais de bonhomme bâton : le
- * propriétaire n'en veut plus), sauf qui s'est fait un avatar. Un nouveau venu fait son entrée, chaque fois autrement.
+ * propriétaire n'en veut plus), sauf qui s'est fait un avatar. Un nouveau venu fait son entrée, chaque fois autrement ; un
+ * avatar aussi, la première fois qu'on le voit ici.
  */
 export function TravelersStage({ ctx }: { ctx: TripContext }) {
   const { trip, tripId, me, members } = ctx;
@@ -58,7 +66,7 @@ export function TravelersStage({ ctx }: { ctx: TripContext }) {
   const width = Math.min(screen, 560) - spacing.lg * 2;
   const { height, tall, cell, slots } = stageLayout(shown.length + (hidden > 0 ? 1 : 0), width);
 
-  // Ceux qui sont là à l'ouverture ne font pas d'entrée ; « Réduire les animations » non plus.
+  // Les dessins déjà là à l'ouverture ne font pas d'entrée, les avatars si (une fois) ; « Réduire les animations » non plus.
   const calm = useReducedMotion();
   const [opened, setOpened] = useState(false);
   useEffect(() => {
@@ -70,19 +78,24 @@ export function TravelersStage({ ctx }: { ctx: TripContext }) {
   const onLand = useCallback(() => bump.set(withSequence(withTiming(1, { duration: 90 }), withTiming(0, { duration: 170 }))), [bump]);
   const next = (['adult', 'child', 'teen'] as const).map((kind) => GANG_PICTURES[pictureOf(kind, everyone.filter((one) => one.kind === kind).length) ?? 'adultHat'] as GangPicture);
   const lastSlot = slots.at(-1);
+  const focused = useIsFocused();
+  const drawn = shown.filter((one) => one.avatar);
   return (
     // Fond crème de l'illustration, identique en clair et en sombre (comme la valise).
     <View style={[styles.stage, shadow.sm, { width, height }]} testID="trip-start-people">
       {shown.map((one, index) => (
         <Someone
-          key={one.key}
+          // Un avatar changé fait son entrée à son tour.
+          key={`${one.key} ${one.avatar ?? ''}`}
           figure={one}
           mine={one.key === me.id}
           slot={slots[index] ?? { x: 0, y: 0 }}
           cell={cell}
           tall={tall}
           stage={width}
-          arrive={opened && !calm ? nextArrival : null}
+          arrive={(opened || one.avatar) && !calm ? nextArrival : null}
+          mark={`${tripId} ${one.key} ${one.avatar ?? ''}`}
+          turn={focused ? Math.min(LAST_MS, FIRST_MS + Math.max(0, drawn.indexOf(one)) * BETWEEN_MS) : null}
           bump={bump}
           onLand={onLand}
         />
@@ -101,11 +114,25 @@ interface SomeoneProps extends Pick<Parameters<typeof GangFigure>[0], 'slot' | '
   figure: Figure;
   mine: boolean;
   arrive: ReturnType<typeof createArrivals> | null;
+  /** Ce qui dit qu'un avatar est déjà entré. */
+  mark: string;
+  /** Un avatar attend son tour (ms), et que la page soit devant (`null` : on est sur une autre). */
+  turn: number | null;
 }
 
-function Someone({ figure: { key, kind, rank, name, avatar }, mine, arrive, cell, tall, ...stage }: SomeoneProps) {
-  const [arrival] = useState(() => arrive?.(kind) ?? null);
+function Someone({ figure: { key, kind, rank, name, avatar }, mine, arrive, mark, turn, cell, tall, ...stage }: SomeoneProps) {
   const drawing = figureOf(avatar);
+  const as = !drawing ? null : readAvatar(avatar)?.stance === 'wheelchair' ? ('wheelchair' as const) : ('avatar' as const);
+  const [arrival] = useState(() => (as && entered.has(mark) ? null : (arrive?.(as ?? kind) ?? null)));
+  const [here, setHere] = useState(as === null || arrival === null);
+  useEffect(() => {
+    if (here || turn === null) return undefined;
+    const timer = setTimeout(() => {
+      entered.add(mark);
+      setHere(true);
+    }, turn);
+    return () => clearTimeout(timer);
+  }, [here, mark, turn]);
   const id = drawing ? null : pictureOf(kind, rank, name);
   const art: GangPicture | null = id ? GANG_PICTURES[id] : null;
   const share = drawing ? 1 : (art?.tall ?? PAW_TALL);
@@ -118,8 +145,9 @@ function Someone({ figure: { key, kind, rank, name, avatar }, mine, arrive, cell
       {name}
     </Text>
   );
+  if (!here) return null;
   return (
-    <GangFigure {...stage} width={width} height={height} cell={cell} tall={tall} arrival={arrival} art={art} flip={kind === 'adult' && rank % 14 > 6} runs={isPet(kind)} drawing={drawn} unit={height / share} accessible={!mine} label={name} testID={`stage-${key}`}>
+    <GangFigure {...stage} width={width} height={height} cell={cell} tall={tall} arrival={arrival} art={art} avatar={as && avatar ? { recipe: avatar, as } : null} flip={kind === 'adult' && rank % 14 > 6} runs={isPet(kind)} drawing={drawn} unit={height / share} accessible={!mine} label={name} testID={`stage-${key}`}>
       {mine ? (
         // Mon personnage se touche : c'est là qu'on le crée ou qu'on le change.
         <PressableScale onPress={() => router.push('/avatar')} accessibilityRole="button" accessibilityLabel={`${name}. ${t(avatar ? 'avatar.changeMine' : 'avatar.createMine')}`} style={styles.touch} testID="stage-me">

@@ -71,7 +71,7 @@ export { CheckCircle, type CheckCircleProps } from './CheckCircle';
 export { ListRow, type ListRowProps } from './ListRow';
 export { Avatar, type AvatarProps } from './Avatar';
 export { AvatarPicture } from './AvatarPicture';
-export { figureOf, flightOf, portraitOf, tileOf } from './avatarPictures';
+export { figureOf, flightOf, moveOf, portraitOf, tileOf } from './avatarPictures';
 export { avatarSectionColors, avatarTile } from './avatarColors';
 export { initialsOf } from './initials';
 export { AvatarStack, type AvatarStackProps, type AvatarStackUser } from './AvatarStack';

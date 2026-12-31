@@ -4,6 +4,7 @@ import { aidShapes, bagShapes, glassesShapes, HAT_FIT, hatOf, itemShapes, jewelS
 import { beard, hairLayers } from './hair';
 import { ears, faceBase, features, headLines, mouthOf } from './head';
 import { boundsOf, ellipse, type AvatarShape } from './kit';
+import { bendLegs, liftOf, type AvatarAct } from './moves';
 import type { AvatarLook } from './options';
 
 export interface AvatarDrawing {
@@ -43,17 +44,25 @@ export function forSize(shapes: readonly AvatarShape[], scale: number): AvatarSh
 /** Haut du cadre en pied : juste au-dessus du plus haut chapeau. */
 const TOP = 28;
 
-/** L'avatar en pied. `blink` : les yeux fermés, le temps d'un clignement. */
-export function drawAvatar(look: AvatarLook, blink = false): AvatarDrawing {
-  const frame = frameOf(look);
-  const body = bodyLayers(look, frame);
+/** Ce qui est posé par terre à côté de lui ne vole pas avec lui : il le retrouve une fois arrivé. */
+const LEFT_BEHIND: ReadonlySet<AvatarLook['item']> = new Set(['suitcase', 'surfboard', 'skis', 'poles', 'guitar', 'ball']);
+
+/** L'avatar en pied. `blink` : les yeux fermés, le temps d'un clignement. `act` : son geste quand il arrive. */
+export function drawAvatar(chosen: AvatarLook, blink = false, act: AvatarAct = 'stand'): AvatarDrawing {
+  const look: AvatarLook = act !== 'stand' && LEFT_BEHIND.has(chosen.item) ? { ...chosen, item: 'none' } : chosen;
+  const frame = frameOf(look, act);
+  const still = bodyLayers(look, frame);
+  const cloth = look.top === 'longDress' || (look.top !== 'dress' && look.top !== 'jumpsuit' && look.top !== 'dungarees' && look.bottom === 'longSkirt');
+  // Assis, les jambes ne bougent pas.
+  const legs = (shapes: readonly AvatarShape[]): AvatarShape[] => (frame.seated ? [...shapes] : bendLegs(shapes, act, { ankle: frame.ankle, axis: frame.hip * 0.5 + 2.4, cloth }));
+  const body = { ...still, legs: legs(still.legs), torso: legs(still.torso) };
   const bag = bagShapes(look, frame);
   const item = itemShapes(look, frame);
   const head = headShapes(look, blink);
-  const wide = look.item === 'none' && look.stance === 'standing' ? 200 : 244;
+  const wide = act === 'stand' && look.item === 'none' && look.stance === 'standing' ? 200 : 244;
   return {
     shapes: [...item.behind, ...head.behind, ...body.behind, ...bag.behind, ...body.legs, ...body.torso, ...neckShapes(look), ...bag.front, ...item.front.filter(() => look.item === 'float'), ...body.arms, ...body.front, ...item.front.filter(() => look.item !== 'float'), ...head.front],
-    view: [120 - wide / 2, TOP, wide, frame.floor + 10 - TOP],
+    view: [120 - wide / 2, TOP, wide, frame.floor - (frame.seated ? 0 : liftOf(act, frame.ankle)) + 10 - TOP],
   };
 }
 

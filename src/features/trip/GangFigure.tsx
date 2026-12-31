@@ -4,11 +4,12 @@ import Animated, { Easing, FadeIn, FadeOut, useAnimatedStyle, useSharedValue, wi
 import Svg, { Path } from 'react-native-svg';
 
 import { haptics } from '@/services/haptics';
-import { brand, motion, PaperPlane, STICKER_PICTURES } from '@/ui';
+import type { AvatarAct } from '@/domain/avatar';
+import { AvatarPicture, brand, motion, moveOf, PaperPlane, STICKER_PICTURES } from '@/ui';
 import { PARACHUTE_PICTURE, type GangPicture, type GangPose } from '@/ui/gangPictures';
 
 import { ARRIVAL_TRACKS, type ArrivalTrack } from './arrivalTracks';
-import { entranceOf, POSE, posesOf, type Arrival, type Entrance } from './arrivals';
+import { avatarPosesOf, entranceOf, GREET_MS, POSE, posesOf, type Arrival, type Entrance } from './arrivals';
 import { NAME_HEIGHT } from './stageLayout';
 
 const GLIDE = { duration: 340, easing: motion.easeOut };
@@ -31,7 +32,10 @@ function across(track: ArrivalTrack, way: Entrance, ms: number): number {
   return (sample(track.x, ms, track.ms) * way.drift - way.extra * Math.max(0, 1 - ms / way.lands)) * way.side;
 }
 
-const STILL: Entrance = { side: 1, from: 0, lands: 0, drift: 1, lift: 1, extra: 0, slow: 1 };
+const STILL: Entrance = { side: 1, from: 0, lands: 0, drift: 1, lift: 1, extra: 0, slow: 1, tilt: 1 };
+/** Le salut s'efface sur la pose choisie : ce qu'il a posé par terre (valise, planche…) réapparaît en douceur. */
+const SETTLE_MS = 220;
+const ACTS: Readonly<Record<number, AvatarAct>> = { [POSE.jump]: 'jump', [POSE.land]: 'land', [POSE.runLeft]: 'runLeft', [POSE.runRight]: 'runRight', [POSE.greet]: 'greet' };
 
 export interface GangFigureProps {
   /** Largeur et hauteur du dessin, pieds en bas. */
@@ -50,6 +54,8 @@ export interface GangFigureProps {
   /** Son voyageur illustré ; à défaut (avatar, patte), un dessin du code. */
   art: GangPicture | null;
   flip: boolean;
+  /** L'avatar que cette personne s'est fait, et ses entrées à lui. */
+  avatar: { recipe: string; as: 'avatar' | 'wheelchair' } | null;
   /** Un animal : il regarde là où il va. */
   runs: boolean;
   drawing: ReactNode;
@@ -62,11 +68,11 @@ export interface GangFigureProps {
 }
 
 /** Quelqu'un du gang, à sa place, et sa façon d'arriver : un mouvement calculé par un moteur physique, rejoué ici. */
-export function GangFigure({ width, height, slot, cell, tall, stage, arrival, bump, onLand, art, flip, runs, drawing, unit, children, accessible, label, testID }: GangFigureProps) {
+export function GangFigure({ width, height, slot, cell, tall, stage, arrival, bump, onLand, art, avatar, flip, runs, drawing, unit, children, accessible, label, testID }: GangFigureProps) {
   // La façon d'arriver se décide une fois, à la première image : une place qui change ensuite ne relance rien.
   const [entry] = useState(() => {
     if (!arrival || arrival === 'fade') return { track: null, way: STILL, fade: arrival === 'fade' };
-    return { track: ARRIVAL_TRACKS[arrival] as ArrivalTrack, way: entranceOf(arrival, { width, height, middle: slot.x + cell / 2, stage, below: slot.y }), fade: false };
+    return { track: ARRIVAL_TRACKS[arrival] as ArrivalTrack, way: entranceOf(arrival, { width, height, middle: slot.x + cell / 2, stage, below: slot.y }, avatar?.as), fade: false };
   });
   const { track, way, fade } = entry;
   // Les images de l'entrée d'abord, le mouvement ensuite ; une fois en place, il ne reste que la pose debout.
@@ -76,7 +82,9 @@ export function GangFigure({ width, height, slot, cell, tall, stage, arrival, bu
   const expected = art ? 1 + (track && art.jump ? 1 : 0) + (track && art.land ? 1 : 0) : 0;
   const ready = late || loaded >= expected;
   const onLoad = () => setLoaded((now) => now + 1);
-  const total = track?.ms ?? FADE_MS;
+  // `course` : le mouvement enregistré ; un avatar salue encore un instant une fois arrivé.
+  const course = track?.ms ?? FADE_MS;
+  const total = course + (track && avatar ? GREET_MS : 0);
   const clock = useSharedValue(track || fade ? way.from / total : 1);
 
   useEffect(() => {
@@ -99,7 +107,7 @@ export function GangFigure({ width, height, slot, cell, tall, stage, arrival, bu
     // eslint-disable-next-line react-hooks/exhaustive-deps -- une seule entrée en scène : `onLand` change à chaque rendu
   }, [clock, fade, ready, total, track, way]);
 
-  const [poses] = useState(() => (track && arrival && arrival !== 'fade' ? posesOf(arrival, runs) : null));
+  const [poses] = useState(() => (track && arrival && arrival !== 'fade' ? (avatar ? avatarPosesOf(arrival) : posesOf(arrival, runs)) : null));
 
   // La place glisse quand le gang se serre ; la taille aussi.
   const x = useSharedValue(slot.x);
@@ -125,8 +133,8 @@ export function GangFigure({ width, height, slot, cell, tall, stage, arrival, bu
       opacity: 1,
       transform: [
         { translateX: across(track, way, ms) * height },
-        { translateY: -sample(track.y, ms, total) * way.lift * height },
-        { rotate: `${sample(track.turn, ms, total) * way.side}rad` },
+        { translateY: -sample(track.y, ms, course) * way.lift * height },
+        { rotate: `${sample(track.turn, ms, course) * way.side * way.tilt}rad` },
         { scale: size.get() },
       ],
     };
@@ -136,14 +144,14 @@ export function GangFigure({ width, height, slot, cell, tall, stage, arrival, bu
   const soft = useAnimatedStyle(() => {
     const ms = clock.get() * total;
     if (!track || ms >= total) return { transform: [{ scaleX: 1 }, { scaleY: 1 }] };
-    const press = sample(track.tall, ms, total);
+    const press = sample(track.tall, ms, course);
     const grown = trunk ? Math.min(1, 0.25 + (0.75 * ms) / 260) : 1;
     return { transform: [{ scaleX: (2 - press) * grown }, { scaleY: press * grown }] };
   });
   const shade = useAnimatedStyle(() => {
     const ms = clock.get() * total;
     if (!track || ms >= total) return { opacity: 0.13 * (fade ? clock.get() : 1), transform: [{ translateX: 0 }, { scale: 1 }] };
-    const high = Math.max(0, sample(track.y, ms, total) * way.lift);
+    const high = Math.max(0, sample(track.y, ms, course) * way.lift);
     return { opacity: 0.13 / (1 + high * 1.6), transform: [{ translateX: across(track, way, ms) * height }, { scale: 1 / (1 + high * 0.35) }] };
   });
 
@@ -155,12 +163,13 @@ export function GangFigure({ width, height, slot, cell, tall, stage, arrival, bu
       accessibilityLabel={accessible ? label : undefined}
       testID={testID}>
       <Animated.View style={[styles.shade, { width: width * 0.9, left: (cell - width * 0.9) / 2, top: tall - 7 }, shade]} />
-      {track && arrival === 'parachute' ? <Canopy track={track} clock={clock} cell={cell} tall={tall} height={height} side={way.side} /> : null}
-      {track && arrival === 'plane' ? <Passing track={track} way={way} clock={clock} cell={cell} tall={tall} height={height} /> : null}
+      {track && arrival === 'parachute' ? <Canopy track={track} total={total} clock={clock} cell={cell} tall={tall} height={height} side={way.side} /> : null}
+      {track && arrival === 'plane' ? <Passing track={track} total={total} way={way} clock={clock} cell={cell} tall={tall} height={height} /> : null}
       <Animated.View style={[styles.body, { width, height, left: (cell - width) / 2, top: tall - height }, body]}>
         <Animated.View style={[styles.soft, soft]}>
           <View style={[styles.fill, flip || (runs && way.side === -1) ? styles.flip : null]}>
-            {art ? <Poses art={art} poses={poses} clock={clock} tall={unit} width={width} height={height} moving={!done} onLoad={onLoad} /> : drawing}
+            {art ? <Poses art={art} poses={poses} clock={clock} tall={unit} width={width} height={height} moving={!done} onLoad={onLoad} /> : poses && !done && avatar ? null : drawing}
+            {avatar && poses && !done && track ? <Moves recipe={avatar.recipe} poses={poses} clock={clock} course={course} total={total} width={width} height={height}>{drawing}</Moves> : null}
           </View>
         </Animated.View>
       </Animated.View>
@@ -176,6 +185,8 @@ export function GangFigure({ width, height, slot, cell, tall, stage, arrival, bu
 
 interface PropProps {
   track: ArrivalTrack;
+  /** Durée de l'horloge, salut compris. */
+  total: number;
   clock: SharedValue<number>;
   cell: number;
   tall: number;
@@ -184,15 +195,15 @@ interface PropProps {
 }
 
 /** La toile du parachute : elle se balance, puis le vent l'emporte. */
-function Canopy({ track, clock, cell, tall, height, side }: PropProps) {
+function Canopy({ track, total, clock, cell, tall, height, side }: PropProps) {
   const width = height * 1.05;
-  const { ms: total, canopy } = track;
+  const { ms: course, canopy } = track;
   const style = useAnimatedStyle(() => {
     if (!canopy || clock.get() >= 1) return { opacity: 0 };
     const ms = clock.get() * total;
     return {
-      opacity: Math.min(1, (total * 0.86 - ms) / 260),
-      transform: [{ translateX: sample(canopy.x, ms, total) * height * side }, { translateY: -sample(canopy.y, ms, total) * height }, { rotate: `${sample(canopy.turn, ms, total) * side * 0.6}rad` }],
+      opacity: Math.min(1, (course * 0.86 - ms) / 260),
+      transform: [{ translateX: sample(canopy.x, ms, course) * height * side }, { translateY: -sample(canopy.y, ms, course) * height }, { rotate: `${sample(canopy.turn, ms, course) * side * 0.6}rad` }],
     };
   });
   return (
@@ -203,9 +214,8 @@ function Canopy({ track, clock, cell, tall, height, side }: PropProps) {
 }
 
 /** L'avion en papier sur lequel il arrive debout : il saute, l'avion continue tout droit. */
-function Passing({ track, way, clock, cell, tall, height }: Omit<PropProps, 'side'> & { way: Entrance }) {
+function Passing({ track, total, way, clock, cell, tall, height }: Omit<PropProps, 'side'> & { way: Entrance }) {
   const size = height * 1.15;
-  const { ms: total } = track;
   const top = (track.y[0] ?? 0) * way.lift;
   const pace = across(track, way, 100) - across(track, way, 0);
   const style = useAnimatedStyle(() => {
@@ -302,6 +312,53 @@ function Pose({ art, pose, seen, tall, width, height, onLoad }: PoseProps) {
   return (
     <Animated.View style={[styles.pose, { width: wide, height: high, left: (width - wide) / 2 - (art.shift ?? 0) * tall }, style]}>
       <Image source={art.source} style={styles.fill} resizeMode="contain" fadeDuration={0} onLoad={onLoad} />
+    </Animated.View>
+  );
+}
+
+interface MovesProps {
+  recipe: string;
+  poses: readonly number[];
+  clock: SharedValue<number>;
+  /** Durée du mouvement, puis de l'horloge entière (le salut en plus). */
+  course: number;
+  total: number;
+  width: number;
+  height: number;
+  /** Lui, debout, comme il restera. */
+  children: ReactNode;
+}
+
+/** Un avatar qui arrive : ses gestes, dessinés pour lui, l'un après l'autre ; à la fin, il ne reste que sa pose à lui. */
+function Moves({ recipe, poses, clock, course, total, width, height, children }: MovesProps) {
+  const stand = useAnimatedStyle(() => {
+    const ms = clock.get() * total;
+    return { opacity: ms >= total - SETTLE_MS || poses[Math.min(poses.length - 1, Math.floor((ms / course) * (poses.length - 1)))] === 0 ? 1 : 0 };
+  });
+  const own = moveOf(recipe, 'stand');
+  if (!own) return children;
+  // Seulement les gestes de cette entrée-là.
+  return (
+    <>
+      <Animated.View style={[styles.pose, { width, height, left: 0 }, stand]}>{children}</Animated.View>
+      {[...new Set(poses)].map((pose) => (ACTS[pose] ? <Move key={pose} act={ACTS[pose]} unit={height / own.view[3]} {...{ recipe, pose, poses, clock, course, total, width }} /> : null))}
+    </>
+  );
+}
+
+function Move({ recipe, act, pose, poses, clock, course, total, width, unit }: Omit<MovesProps, 'children' | 'height'> & { act: AvatarAct; pose: number; unit: number }) {
+  const style = useAnimatedStyle(() => {
+    const ms = clock.get() * total;
+    const now = poses[Math.min(poses.length - 1, Math.floor((ms / course) * (poses.length - 1)))];
+    return { opacity: now === pose ? Math.max(0, Math.min(1, (total - ms) / SETTLE_MS)) : 0 };
+  });
+  const drawing = moveOf(recipe, act);
+  if (!drawing) return null;
+  const wide = drawing.view[2] * unit;
+  const high = drawing.view[3] * unit;
+  return (
+    <Animated.View style={[styles.pose, { width: wide, height: high, left: (width - wide) / 2 }, style]}>
+      <AvatarPicture drawing={drawing} width={wide} height={high} />
     </Animated.View>
   );
 }

@@ -30,3 +30,8 @@ est refusée. L'ordre des noms est en haut du script.
 Chutes, rebonds, galipettes et glissades sont calculés par Jolt Physics (licence MIT) et enregistrés dans
 `src/features/trip/arrivalTracks.ts` ; l'app les rejoue. Le moteur lui-même n'est PAS dans l'app : les règles de sécurité du site refusent le
 WebAssembly, et le JavaScript de l'iPhone ne sait pas le lire. Après un changement de mouvement, revoir `LANDS_AT` (`arrivals.ts`).
+
+## Les avatars
+
+Qui s'est fait un avatar rejoue les mêmes mouvements avec SES gestes (saut, réception, deux foulées, salut), dessinés par le code :
+`src/domain/avatar/moves.ts`. Aucune image à fabriquer.

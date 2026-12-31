@@ -2,7 +2,7 @@
  * Les portraits déjà dessinés, gardés en mémoire : la même personne apparaît souvent dix fois sur un écran.
  * Rien n'est enregistré : c'est la recette (un court texte) qui voyage, le dessin se refait partout.
  */
-import { backdropShapes, cropTo, drawAvatar, drawFlight, drawPortrait, forSize, placeBackdrop, readAvatar, tileShape, tileView, type AvatarDrawing, type AvatarPart } from '@/domain/avatar';
+import { backdropShapes, cropTo, drawAvatar, drawFlight, drawPortrait, forSize, placeBackdrop, readAvatar, tileShape, tileView, type AvatarAct, type AvatarDrawing, type AvatarPart } from '@/domain/avatar';
 
 interface Drawn {
   most: number;
@@ -45,6 +45,20 @@ export function figureOf(recipe: string | null | undefined): AvatarDrawing | nul
   return remember(portraits, `${recipe}|pied`, () => {
     const look = readAvatar(recipe);
     return look ? drawAvatar(look) : null;
+  });
+}
+
+/** Ses gestes quand il arrive (« Qui vient ? »), à part : ils ne servent que le temps d'une entrée. */
+const moves: Drawn = { most: 60, kept: new Map() };
+/** Taille, en points par unité du dessin, où ces gestes se voient : un adulte fait 150 points de haut au plus. */
+const MOVE_SCALE = 0.4;
+
+export function moveOf(recipe: string, act: AvatarAct): AvatarDrawing | null {
+  return remember(moves, `${recipe}|${act}`, () => {
+    const look = readAvatar(recipe);
+    if (!look) return null;
+    const { shapes, view } = drawAvatar(look, false, act);
+    return { shapes: forSize(shapes, MOVE_SCALE), view };
   });
 }
 

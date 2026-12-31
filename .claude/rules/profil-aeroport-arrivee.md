@@ -45,6 +45,10 @@ paths:
     fauteuil peuvent dire quelque chose de quelqu'un. Chaque choix est nommé avec respect, sans mot « normal » ni catégorie homme/femme.
   - Ce qui est porté en plus (casque, lunettes, sac, veste…) s'enlève d'un toucher en haut de « Modèles » et d'« Extras » (`AvatarWorn`). Le casque audio n'est
     ni dans un modèle ni tiré au hasard (31/12 : « pourquoi le personnage a un casque jaune ? ») ; on peut toujours le choisir soi-même.
+  - **Il arrive à sa façon dans « Qui vient ? »** (31/12) : en sautant, en courant, en glissant… (`WAYS.avatar`, `arrivals.ts`), salue, puis prend SA pose. Gestes
+    dessinés pour lui (`src/domain/avatar/moves.ts`) : les bras, et les jambes pliées en déformant ce qui est déjà dessiné, donc un nouvel habit n'a rien à
+    prévoir. Le visage ne change JAMAIS (test). En fauteuil roulant : il roule bien à plat, ou descend en parachute ou de l'avion ; ni galipette, ni valise, et
+    ses jambes ne bougent pas. Une seule fois par voyage tant que l'app est ouverte (`entered`) ; un avatar changé refait son entrée. « Réduire les animations » : tous là.
   - Les voyageurs de l'exemple ont le leur (`DEMO_AVATARS`). Vitesse : une vignette se dessine en 1 ms environ (`remember`) ; ne pas ajouter de traits
     invisibles à petite taille (`forSize`).
 

@@ -2,6 +2,7 @@
 import { CLOTH, SKIN } from './colors';
 import { chinOf, faceOutline, HEAD_SCALE, HEAD_X, HEAD_Y } from './head';
 import { bend, blob, box, curls, detail, ellipse, flip, light, luma, mapPath, mirrored, poly, remember, shade, skinShade, tube, type AvatarShape, type Point } from './kit';
+import type { AvatarAct } from './moves';
 import type { AvatarLook } from './options';
 
 const MID = HEAD_X;
@@ -36,15 +37,17 @@ export interface Frame extends Build {
   ankle: number;
   floor: number;
   seated: boolean;
+  /** Le geste du moment (`moves.ts`) : les bras le suivent. */
+  act: AvatarAct;
 }
 
-export function frameOf(look: AvatarLook): Frame {
+export function frameOf(look: AvatarLook, act: AvatarAct = 'stand'): Frame {
   const build = BUILDS[look.build];
   const seated = look.stance === 'wheelchair';
   const crotch = 266;
   // Assis : les cuisses viennent vers nous, seuls les tibias descendent.
   const ankle = seated ? 294 + LEGS[look.height] * 0.56 : crotch + LEGS[look.height];
-  return { ...build, top: 166, waistY: 224, hipY: 254, crotch, knee: seated ? 292 : crotch + LEGS[look.height] * 0.48, ankle, floor: ankle + 19, seated };
+  return { ...build, top: 166, waistY: 224, hipY: 254, crotch, knee: seated ? 292 : crotch + LEGS[look.height] * 0.48, ankle, floor: ankle + 19, seated, act };
 }
 
 // ---------------------------------------------------------------------------
@@ -69,7 +72,20 @@ export function armsOf(look: AvatarLook, frame: Frame): { right: Arm; left: Arm 
   const up = make([s + 21, 194], [s + 29, 158], [s + 31, 147], true);
   const onHip = frame.seated ? relaxed : make([s + 25, 208], [hip + 6, 238], [hip - 1, 243]);
   const holding = make([s + 14, 212], [s + 17, 182], [s + 18, 174]);
-  const base = look.pose === 'hips' ? { right: onHip, left: onHip } : look.pose === 'wave' ? { right: up, left: relaxed } : look.pose === 'cheer' ? { right: up, left: up } : { right: relaxed, left: relaxed };
+  // En pleine course, un bras devant, l'autre derrière ; à la réception, les bras écartés pour l'équilibre.
+  const ahead = make([s + 17, 206], [s + 9, 180], [s + 6, 171]);
+  const behind = make([s + 20, 203], [s + 27, 232], [s + 29, 240]);
+  const wide = make([s + 24, 200], [s + 45, 212], [s + 53, 215], true);
+  const moving = {
+    stand: null,
+    jump: { right: up, left: up },
+    land: frame.seated ? null : { right: wide, left: wide },
+    runLeft: frame.seated ? null : { right: behind, left: ahead },
+    runRight: frame.seated ? null : { right: ahead, left: behind },
+    // Qui salue déjà lève les deux bras ; les autres saluent.
+    greet: look.pose === 'wave' ? { right: up, left: up } : { right: up, left: relaxed },
+  }[frame.act];
+  const base = moving ?? (look.pose === 'hips' ? { right: onHip, left: onHip } : look.pose === 'wave' ? { right: up, left: relaxed } : look.pose === 'cheer' ? { right: up, left: up } : { right: relaxed, left: relaxed });
   const held = look.item === 'icecream' || look.item === 'cup' || look.item === 'map' || (look.item === 'poles' && !frame.seated);
   const left = held ? holding : base.left;
   const mirror = (arm: Arm): Arm => ({ ...arm, shoulder: [-arm.shoulder[0], arm.shoulder[1]], elbow: [-arm.elbow[0], arm.elbow[1]], wrist: [-arm.wrist[0], arm.wrist[1]], hand: [-arm.hand[0], arm.hand[1]] });
