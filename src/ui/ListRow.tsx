@@ -81,7 +81,7 @@ export function ListRow({
         ) : null}
       </View>
       {right}
-      {interactive ? null : action}
+      {interactive || !action ? null : <View>{action}</View>}
       {chevron ? <Icon name="chevron-forward" size={18} tone="tertiary" /> : null}
     </>
   );
@@ -116,7 +116,7 @@ export function ListRow({
   return (
     <View style={[styles.pair, { paddingRight: spacing.lg }, style]}>
       {line}
-      {action}
+      <View>{action}</View>
     </View>
   );
 }

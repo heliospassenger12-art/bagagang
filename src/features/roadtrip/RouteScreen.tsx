@@ -236,7 +236,7 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
                   haptic="selection"
                   accessibilityRole="button"
                   accessibilityLabel={t('roadtrip.stop', { n: index + 1 }) + ` : ${name}`}
-                  style={[styles.flex, styles.stop, { gap: spacing.md }]}
+                  style={[styles.flex, styles.line, { gap: spacing.md }]}
                   testID={`route-row-${index}`}>
                   <StopNumber n={index + 1} />
                   <View style={[styles.flex, { gap: 2 }]}>
@@ -325,6 +325,7 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  line: { flexDirection: 'row', alignItems: 'center' },
   stop: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5 },
   badge: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   inline: { flexDirection: 'row', alignItems: 'center' },
