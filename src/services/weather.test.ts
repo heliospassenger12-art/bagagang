@@ -71,14 +71,17 @@ describe('météo du voyage', () => {
     expect((await readAlong(read, lost.slice(1), 'Europe/Rome', '2027-05-01')).status).toBe('unavailable');
   });
 
-  it('trouve une ville par son nom (premier résultat), null sinon ou sans réseau', async () => {
+  it('trouve une ville par son nom dans le pays écrit, null sinon ou sans réseau', async () => {
     const calls: string[] = [];
     const fetcher = fakeFetcher({ 'geocoding-api.open-meteo.com': { results: [{ name: 'Rome', ...ROME }] } }, calls);
     expect(await findPlace('Rome, Italie', fetcher)).toEqual(ROME);
-    expect(calls[0]).toBe('https://geocoding-api.open-meteo.com/v1/search?name=Rome&count=1&language=fr&format=json');
+    expect(calls[0]).toBe('https://geocoding-api.open-meteo.com/v1/search?name=Rome&count=20&language=fr&format=json');
     expect(await findPlace('Rome', fetcher)).toEqual(ROME);
     expect(calls).toHaveLength(1);
     expect(await findPlace('Nulle part', fakeFetcher({}, []))).toBeNull();
+    const twins = { results: [{ name: 'Strasbourg', latitude: 51.07, longitude: -104.96, country_code: 'CA' }, { name: 'Strasbourg', latitude: 48.58, longitude: 7.75, country_code: 'FR', population: 293771 }] };
+    const two = fakeFetcher({ 'geocoding-api.open-meteo.com': twins }, []);
+    expect([await findPlace('Strasbourg', two), await findPlace('Strasbourg, Canada', two), await findPlace('Strasbourg, Italie', two)].map((point) => point?.latitude ?? null)).toEqual([48.58, 51.07, null]);
   });
 });
 

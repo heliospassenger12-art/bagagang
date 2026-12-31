@@ -2,7 +2,8 @@
  * Catalogue des transports : Rome (très complet), Paris, Barcelone, Lisbonne, Londres,
  * Amsterdam, New York, et des options génériques pour toute autre ville.
  */
-import { knownDestination, knownPlace } from '@/data/destinations';
+import { DESTINATIONS, knownDestination } from '@/data/destinations';
+import { findDestination } from '@/domain/destinations';
 import type { TransportCity } from '@/domain/transport';
 
 import {
@@ -37,6 +38,8 @@ export function stopTransportCity(name: string, place: string): TransportCity {
 }
 
 function isThatNetwork(city: string, place: string): boolean {
-  const [ours, theirs] = [knownPlace(city), knownDestination(place)];
-  return !ours || !theirs || ours.key === theirs.key;
+  const [ours, theirs] = [findDestination(city, DESTINATIONS), knownDestination(place)];
+  // Pas encore lue : seul, un nom partagé est la ville de France.
+  if (!theirs) return !ours?.frenchFirst;
+  return !ours || ours.key === theirs.key;
 }

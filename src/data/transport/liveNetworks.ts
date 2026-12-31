@@ -599,7 +599,7 @@ export function liveNetworkOfCity(name: string): LiveNetwork | null {
   if (key) {
     const known = LIVE_NETWORKS.find((network) => network.cityKey === key);
     if (known) return known;
-    // Deux villes du même nom (Valence, Vienne) : « Valence » seul est celle que l'app propose, en Espagne ; « Valence, France » non.
+    // Deux villes du même nom : « Vienne » seul est celle d'Autriche ; « Vienne, France » non.
     if (!/\b(france|drome|isere|reunion)\b/.test(normalizeDestination(name))) return null;
   }
   const said = destinationCityPart(name);

@@ -5,14 +5,14 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import { catalogCityFor } from '@/data/catalog';
-import { ALL_COUNTRIES, countryHint, DESTINATIONS, knownDestination, knownPlace, tidyDestination } from '@/data/destinations';
+import { ALL_COUNTRIES, countryHint, DESTINATIONS, knownDestination, knownPlace, tidyDestination, writtenPlace } from '@/data/destinations';
 import { rememberTown, townInBook, useTownBook } from '@/data/townBook';
 import { townPoint } from '@/data/townPoints';
-import { findDestination, isZone, type Destination } from '@/domain/destinations';
-import type { GeoPoint } from '@/domain/itinerary';
+import { findDestination, isZone, normalizeDestination, sameCountry, type Destination } from '@/domain/destinations';
+import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
 import { shortPlaceName } from '@/domain/placeNames';
 import { formatRoute, parseRoute, stopNames } from '@/domain/roadTrip';
-import { exactTown, homonyms, joinTowns, onTheWay, readTowns, searchTowns, townShards, townsNamedLike, type Town } from '@/domain/towns';
+import { exactTown, farBetterKnown, homonyms, joinTowns, onTheWay, readTowns, searchTowns, townShards, townsNamedLike, type Town } from '@/domain/towns';
 
 import { readOpen, siteFile } from './openFiles';
 
@@ -44,7 +44,7 @@ function loadShard(key: string): Promise<readonly Town[]> {
 }
 
 /** Les villes des fichiers où ce texte se cherche. */
-async function townsOf(text: string): Promise<readonly Town[]> {
+export async function townsOf(text: string): Promise<readonly Town[]> {
   return joinTowns(await Promise.all(townShards(text).map(loadShard)));
 }
 
@@ -66,11 +66,26 @@ export function useDestination(text: string): Destination | null {
   return knownDestination(text);
 }
 
+/**
+ * Un voyage d'avant le 31/12/2026, « Valence » à l'heure de Madrid : le nom seul voulait alors dire celle d'Espagne. Il la garde.
+ */
+function heldPlace(destination: string, timezone: string | undefined): string | null {
+  const place = findDestination(destination, DESTINATIONS);
+  const alone = place?.frenchFirst === true && normalizeDestination(destination) === normalizeDestination(place.name);
+  return alone && ALL_COUNTRIES[place.country]?.timezone === timezone ? writtenPlace(place) : null;
+}
+
 /** Les villes des étapes d'un voyage, lues dès qu'il s'ouvre : chaque écran en connaît alors le point et le pays. */
-export function useTripTowns(destination: string): void {
+export function useTripTowns(destination: string, timezone?: string): void {
   useEffect(() => {
-    for (const name of stopNames(destination)) if (!knownDestination(name)) void findTown(name);
-  }, [destination]);
+    const held = heldPlace(destination, timezone);
+    if (held) void townsOf(held).then((towns) => rememberFound(destination, exactTown(held, towns, countryHint)));
+    else for (const name of stopNames(destination)) if (!knownDestination(name)) void findTown(name);
+  }, [destination, timezone]);
+}
+
+function rememberFound(text: string, town: Town | null): void {
+  if (town) rememberTown(text, town);
 }
 
 const NONE: readonly Town[] = [];
@@ -78,15 +93,27 @@ const NONE: readonly Town[] = [];
 /** Les villes déjà lues des fichiers où ce texte se cherche. */
 const loaded = (text: string): readonly Town[] => joinTowns(townShards(text).map((key) => shards.get(key) ?? NONE));
 
+/** Le centre d'une ville relevé par deux sources. */
+const SAME_TOWN_M = 25_000;
+
+/** Ce texte, relu plus tard dans un voyage, mène-t-il à cette ville et à aucune autre du même nom ? */
+function leadsTo(text: string, town: Town): boolean {
+  const place = knownPlace(text);
+  if (!place) return exactTown(text, loaded(text), countryHint) === town;
+  const point = isZone(place) || !sameCountry(place.country, town.country) ? null : pointOf(text);
+  return point !== null && haversineMeters(point, town.point) <= SAME_TOWN_M;
+}
+
 /**
- * Le texte le plus court qui retrouve cette ville : « Sagres », « Lagos, Portugal » (celle du Nigeria est bien plus grande),
- * « Valence (Drôme) ». Ses fichiers viennent d'être lus : elle était proposée.
+ * Le texte le plus court qui retrouve cette ville : « Sagres », « Lagos, Portugal » (celle du Nigeria est bien plus grande), « Valence,
+ * Espagne », « Vienne (Isère) ». Ses fichiers viennent d'être lus : elle était proposée.
  */
 export function townText(town: Town): string {
   const short = shortPlaceName(town.name);
   const country = town.country === 'FR' ? undefined : ALL_COUNTRIES[town.country]?.name;
-  const finds = (text: string) => !knownPlace(text) && exactTown(text, loaded(text), countryHint) === town;
-  return [short, ...(country ? [`${short}, ${country}`] : [])].find(finds) ?? town.name;
+  const texts = [short, ...(country ? [`${short}, ${country}`] : []), town.name, ...(town.region ? [`${short} (${town.region})`] : [])];
+  // Deux villages du même nom dans la même région : au moins la région est la bonne.
+  return texts.find((text) => leadsTo(text, town)) ?? texts.at(-1) ?? town.name;
 }
 
 /** Le point d'une étape déjà connue : le sien, sinon celui de sa ville du catalogue. */
@@ -170,7 +197,9 @@ export function useDestinationSearch(text: string, others: readonly string[]): D
     }
     const nearby = towns.length > 0 && route ? stopOnTheWay(text, route.split('\n')) : null;
     const twins = homonyms(usual.name, usual.country, towns, place ? null : exact).filter((town) => town !== nearby);
-    return { exact, nearby, suggestions: nearby ? [usual, ...twins] : twins };
+    // Encore en train d'écrire (« Valen ») : le village qui s'appelle ainsi ne cache pas « Valence ».
+    const longer = place || !exact ? [] : searchTowns(text, towns, 3).filter((town) => farBetterKnown(town, exact) && !twins.includes(town));
+    return { exact, nearby, suggestions: nearby ? [usual, ...twins] : [...longer, ...twins] };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, towns, route, book]);
 }

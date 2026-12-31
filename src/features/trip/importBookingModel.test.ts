@@ -115,6 +115,16 @@ describe('importer plusieurs documents', () => {
     expect(destinationOf(all(doc(porto), doc(lisbon)))?.name).toBe('Lisbonne (3 nuits) → Porto (2 nuits)');
   });
 
+  it('prend la ville du pays où va le billet, écrite pour qu’on la retrouve', () => {
+    const to = (from: string, city: string) => destinationOf(all(doc(train(from, city, '11 juin 2027', '18h04'))));
+    expect(to('Lyon', 'Valence')).toMatchObject({ name: 'Valence (Drôme)', main: { country: 'FR' } });
+    expect(to('Madrid', 'Valence')).toMatchObject({ name: 'Valence, Espagne', main: { country: 'ES' } });
+    expect(to('Lyon', 'Vienne')).toMatchObject({ name: 'Vienne (Isère)', main: { country: 'FR' } });
+    expect(to('Paris', 'Strasbourg')).toMatchObject({ name: 'Strasbourg', main: { country: 'FR' } });
+    const naples = 'Hôtel\nArrivée : 12/06/2027\nDépart : 15/06/2027\nAdresse : 200 5th Avenue, Naples, FL 34102, USA';
+    expect(formPatchFrom({ items: all(doc(naples)) }, EMPTY_FORM)).toMatchObject({ destination: 'Naples, États-Unis', baseCurrency: 'USD' });
+  });
+
   it('ne prend jamais la ville de départ pour la destination', () => {
     expect(destinationOf([doc('Train\nDépart : 11/06/2027 à 18h04\nParis Gare de Lyon\nArrivée\nBrive')])).toBeNull();
     expect(destinationOf([itemFromText('m', 'Vol\nDépart de Paris le 11/06/2027', TODAY)])).toBeNull();

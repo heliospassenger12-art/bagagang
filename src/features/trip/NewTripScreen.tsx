@@ -3,7 +3,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useTable } from '@/data/db';
+import { ALL_COUNTRIES, knownDestination } from '@/data/destinations';
 import { useCurrentUser } from '@/data/hooks';
+import { destinationDefaults } from '@/domain/destinations';
 import { defaultTripCurrency } from '@/domain/profile';
 import { errorMessage } from '@/features/common/errorMessage';
 import { useMyProfile } from '@/features/profile/useMyProfile';
@@ -46,7 +48,11 @@ export function NewTripScreen() {
       // Seul au départ, avec ou sans compte : les autres s'ajoutent à la question suivante, « Qui vient ? ».
       const values = defaultTripValues(me, knownUsers, defaultTripCurrency(profile, deviceCurrency()), false);
       const destination = typeof wantedDestination === 'string' ? wantedDestination.trim().slice(0, 400) : '';
-      return destination ? { ...values, destination } : values;
+      if (!destination) return values;
+      // Déjà écrite en arrivant (idée, globe) : son heure et sa monnaie suivent tout de suite, comme à la saisie.
+      const known = knownDestination(destination);
+      const { timezone, currency } = known ? destinationDefaults(known, ALL_COUNTRIES) : { timezone: null, currency: null };
+      return { ...values, destination, ...(timezone ? { timezone } : null), ...(currency ? { baseCurrency: currency } : null) };
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [me?.id],

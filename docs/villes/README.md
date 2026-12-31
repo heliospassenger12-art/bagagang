@@ -11,6 +11,12 @@ Une destination écrite à la main doit être reconnue, et proposer tout de suit
 | `public/pays/<PAYS>.json`, `monde.json`, `monde-<continent>.json`, `pays.json` | les pages de « Je cherche des idées » : grandes villes, incontournables, insolites, tops | `grandes.py`, `insolites.py`, `pays.py` |
 | `public/villes-dessins/*.webp`, `src/data/townArt.ts` | le dessin des vingt plus grandes villes de chaque pays, et les 200 plus grandes villes de France avec 52 villes de vacances (`france.json`) | `grandes.py`, `planches.py` |
 
+## Les noms partagés
+
+`python3 -I docs/villes/doublons.py` compte les villes de même nom dans `public/villes/` (`--liste` les écrit toutes). Au 31 décembre 2026 : 25 044 noms
+portés par plusieurs villes, dont 8 336 dans plusieurs pays. La règle est dans `.claude/rules/ouverture-creation.md`, son contrôle dans
+`src/services/townTwins.test.ts`.
+
 ## Restos, loisirs, marchés : toute la France
 
 | Fichier de l'app | Contenu | Script |

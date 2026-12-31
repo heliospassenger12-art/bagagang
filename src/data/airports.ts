@@ -98,7 +98,7 @@ export const AIRPORTS: readonly Airport[] = [
   airport('CTA', 'Catane', ['catane', 'catania'], 37.4668, 15.0664, 'IT'),
   airport('AGP', 'Malaga', ['malaga'], 36.6749, -4.4991, 'ES'),
   airport('PMI', 'Palma de Majorque', ['palma', 'majorque', 'mallorca', 'palma de majorque', 'palma de mallorca'], 39.5517, 2.7388, 'ES'),
-  airport('VLC', 'Valence (Espagne)', ['valencia', 'valence espagne'], 39.4893, -0.4816, 'ES'),
+  airport('VLC', 'Valence (Espagne)', ['valencia', 'valence espagne', 'valence'], 39.4893, -0.4816, 'ES'),
   airport('SVQ', 'Séville', ['seville', 'sevilla'], 37.418, -5.8931, 'ES'),
   airport('ALC', 'Alicante', ['alicante'], 38.2822, -0.5582, 'ES'),
   airport('BIO', 'Bilbao', ['bilbao'], 43.3011, -2.9106, 'ES'),

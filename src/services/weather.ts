@@ -5,9 +5,12 @@
  * Aucune fonction ne lève d'erreur : sans réseau, on renvoie ce qu'on a déjà (statut `offline`).
  * Les réponses sont gardées en mémoire 3 heures.
  */
+import { countryHint, knownDestination } from '@/data/destinations';
+import { normalizeDestination, placeQueries, sameCountry } from '@/domain/destinations';
 import { roundCoordinate, type GeoPoint } from '@/domain/itinerary';
 import { destinationCityName } from '@/domain/transport';
 import { parseSea, seaRequests, type DaySea } from '@/domain/sea';
+import { renown } from '@/domain/towns';
 import { parseDailyWeather, weatherRequests, type DayWeather, type WeatherRequest } from '@/domain/weather';
 import type { ISODate, TimeZone } from '@/domain/types';
 
@@ -54,17 +57,29 @@ async function getJson(url: string, fetcher: WeatherFetcher): Promise<unknown> {
   }
 }
 
-/** Point GPS d'une ville d'après son nom (premier résultat d'Open-Meteo), `null` si introuvable. */
+/** Le pays écrit à côté du nom (« Strasbourg, Canada »), ou celui de la ville déjà connue ; `null` : le nom est seul. */
+function countryOf(destination: string): string | null {
+  const [query] = placeQueries(destination, countryHint);
+  const written = [query?.inside ?? '', ...(query?.after ?? [])].map((hint) => (hint ? countryHint(hint) : null)).find((code) => code !== null);
+  return written ?? knownDestination(destination)?.country ?? null;
+}
+
+/** Point GPS d'une ville d'après son nom (Open-Meteo), `null` si introuvable : celle du pays écrit, sinon la plus connue, jamais un homonyme au hasard. */
 export async function findPlace(destination: string, fetcher: WeatherFetcher | undefined = defaultFetcher()): Promise<GeoPoint | null> {
   const name = destinationCityName(destination);
   if (!name || !fetcher) return null;
-  const cacheKey = name.toLowerCase();
+  const country = countryOf(destination);
+  const cacheKey = `${name.toLowerCase()}|${country ?? ''}`;
   if (placeCache.has(cacheKey)) return placeCache.get(cacheKey) ?? null;
   try {
-    const json = (await getJson(`${GEOCODING_URL}?name=${encodeURIComponent(name)}&count=1&language=fr&format=json`, fetcher)) as {
-      results?: { latitude?: unknown; longitude?: unknown }[];
+    const json = (await getJson(`${GEOCODING_URL}?name=${encodeURIComponent(name)}&count=20&language=fr&format=json`, fetcher)) as {
+      results?: { name?: unknown; latitude?: unknown; longitude?: unknown; country_code?: unknown; population?: unknown }[];
     };
-    const first = json?.results?.[0];
+    const rows = (Array.isArray(json?.results) ? json.results : []).filter((row) => !country || typeof row.country_code !== 'string' || sameCountry(row.country_code, country));
+    const same = rows.filter((row) => typeof row.name === 'string' && normalizeDestination(row.name) === normalizeDestination(name));
+    const fame = (row: (typeof rows)[number]) =>
+      renown({ country: typeof row.country_code === 'string' ? row.country_code : '', population: typeof row.population === 'number' ? row.population : 0 });
+    const first = (same.length > 0 ? same : rows).reduce<(typeof rows)[number] | undefined>((best, row) => (best && fame(best) >= fame(row) ? best : row), undefined);
     const point =
       first && typeof first.latitude === 'number' && typeof first.longitude === 'number'
         ? { latitude: first.latitude, longitude: first.longitude }

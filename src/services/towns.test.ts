@@ -37,8 +37,8 @@ describe('les villes d’un voyage', () => {
   });
 
   it('se retrouvent avec le texte le plus court', async () => {
-    const texts = await Promise.all(['Sagres (Faro)', 'Lagos, Portugal', 'Lagos', 'Valence, France', 'Saint-Malo'].map(findTown));
-    expect(texts.map((town) => town && townText(town))).toEqual(['Sagres', 'Lagos, Portugal', 'Lagos', 'Valence (Drôme)', 'Saint-Malo']);
+    const texts = await Promise.all(['Sagres (Faro)', 'Lagos, Portugal', 'Lagos', 'Valence, France', 'Valence, Espagne', 'Vienne, France', 'Saint-Malo'].map(findTown));
+    expect(texts.map((town) => town && townText(town))).toEqual(['Sagres', 'Lagos, Portugal', 'Lagos', 'Valence', 'Valence, Espagne', 'Vienne (Isère)', 'Saint-Malo']);
   });
 
   it('ne prennent pas la voisine du catalogue', async () => {
@@ -78,12 +78,17 @@ describe('road trip : un nom partagé', () => {
   it('est la ville qui est sur la route', async () => {
     expect(await settled('Lisbonne (2 nuits) → Sagres (1 nuit) → Lagos')).toBe('Lisbonne (2 nuits) → Sagres (1 nuit) → Lagos, Portugal');
     expect(knownStopPoint('Lagos, Portugal')).not.toBeNull();
-    expect(await settled('Lyon → Valence → Avignon')).toBe('Lyon → Valence (Drôme) → Avignon');
+    expect(await settled('Lyon → Valence → Avignon')).toBe('Lyon → Valence → Avignon');
+    expect(knownStopPoint('Valence')?.longitude).toBeGreaterThan(4);
+    // Celle d'Espagne, bien plus grande, est la bonne quand on en est plus près.
+    expect(await settled('Barcelone → Valence')).toBe('Barcelone → Valence, Espagne');
+    expect(await settled('Madrid → Valence → Alicante')).toBe('Madrid → Valence, Espagne → Alicante');
+    expect(await settled('Paris → Valence')).toBe('Paris → Valence');
     expect(await settled('Varsovie → Brest')).toBe('Varsovie → Brest, Biélorussie');
   });
 
   it('reste celle que tout le monde connaît quand elle est sur la route aussi', async () => {
-    for (const text of ['Barcelone → Valence', 'Salzbourg → Vienne', 'New York → Paris → Londres', 'Séville → Grenade → Cordoue', 'Paris → Bruges → Amsterdam']) {
+    for (const text of ['Salzbourg → Vienne', 'New York → Paris → Londres', 'Séville → Grenade → Cordoue', 'Paris → Bruges → Amsterdam']) {
       expect(await settled(text)).toBe(text);
     }
   });

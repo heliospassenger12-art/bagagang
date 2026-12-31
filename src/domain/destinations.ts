@@ -31,6 +31,8 @@ export interface Destination {
   aliases?: readonly string[];
   /** Fuseau propre à la ville quand il diffère de celui du pays (îles, grands pays). */
   timezone?: TimeZone;
+  /** Une grande ville de France porte le même nom : écrit seul, il la désigne ; celle-ci se trouve avec son pays (« Valence, Espagne »). */
+  frenchFirst?: true;
 }
 
 /** Ce qu'on tape à la place d'une ville : région, département, île, pays, parc (`src/data/zones.ts`). */
@@ -155,9 +157,15 @@ export function findDestination(text: string, list: readonly Destination[], coun
     const bare = withoutArticle(full);
     const fits = ({ country }: Destination) =>
       (!inside || agrees(inside, country, '', countryOf) === true) && after.every((hint) => agrees(hint, country, '', countryOf) !== false);
+    // « Valence » seul est en France ; « Valencia » et « Valence, Espagne » sont bien en Espagne.
+    const said = ({ country }: Destination) => [inside, ...after].some((hint) => hint !== '' && agrees(hint, country, '', countryOf) === true);
+    const called = (one: Destination, written: string) => {
+      const index = namesOf(one).indexOf(written);
+      return index > 0 || (index === 0 && (!one.frenchFirst || said(one)));
+    };
     const found =
-      list.find((one) => fits(one) && namesOf(one).includes(name)) ??
-      list.find((one) => fits(one) && namesOf(one).includes(full)) ??
+      list.find((one) => fits(one) && called(one, name)) ??
+      list.find((one) => fits(one) && called(one, full)) ??
       // L'article se dit devant une région ou un pays (« la Bretagne », « l'Italie »), pas devant une ville.
       list.find((one) => isZone(one) && fits(one) && namesOf(one).some((other) => withoutArticle(other) === bare));
     if (found) return found;
@@ -244,10 +252,10 @@ export function searchDestinations(text: string, list: readonly Destination[], l
     .map(({ destination }) => destination);
 }
 
-/** « Split, Croatie » ; le nom seul pour un pays (« Italie ») ou quand le pays est inconnu. */
+/** « Split, Croatie » ; le nom seul pour un pays (« Italie »), s'il le dit déjà (« Strasbourg (Canada) ») ou quand le pays est inconnu. */
 export function destinationLabel(destination: Destination, countries: Readonly<Record<string, DestinationCountry>>): string {
   const country = countries[destination.country];
-  return country && country.name !== destination.name ? `${destination.name}, ${country.name}` : destination.name;
+  return country && country.name !== destination.name && !destination.name.endsWith(`(${country.name})`) ? `${destination.name}, ${country.name}` : destination.name;
 }
 
 /** Fuseau et devise à régler d'office pour une ville reconnue (`currency` absent : on n'y touche pas). */

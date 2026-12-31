@@ -3,12 +3,12 @@ import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AIRPORTS } from '@/data/airports';
 import { catalogCityFor } from '@/data/catalog';
-import { ALL_COUNTRIES, countryHint, knownDestination, PLACES } from '@/data/destinations';
+import { ALL_COUNTRIES, countryHint, knownDestination, PLACES, writtenPlace } from '@/data/destinations';
 import { skiResorts } from '@/data/ski';
 import { TRANSPORT_CITIES } from '@/data/transport';
 import { cityTransitFor } from '@/data/transport/generic';
 import { airportInText } from '@/domain/airportAccess';
-import { destinationLabel, isZone, normalizeDestination, searchDestinations, type Destination } from '@/domain/destinations';
+import { destinationLabel, isZone, normalizeDestination, sameCountry, searchDestinations, type Destination } from '@/domain/destinations';
 import { shortPlaceName } from '@/domain/placeNames';
 import { isSkiDestinationKey, searchSkiResorts, skiResortAsDestination } from '@/domain/skiResorts';
 import { thumbUrl } from '@/domain/placePhotos';
@@ -55,7 +55,14 @@ function suggest(text: string, recognized: Destination | null, towns: readonly D
   const names = new Set([...known, ...resorts].map((one) => normalizeDestination(one.name)));
   const others = towns.filter((town) => !names.has(normalizeDestination(town.name)));
   // Une grande ville passe avant une petite station au nom voisin.
-  const places = known.slice(0, others.length + resorts.length > 0 ? PLACES_SHOWN : SHOWN);
+  const places: Destination[] = known.slice(0, others.length + resorts.length > 0 ? PLACES_SHOWN : SHOWN);
+  // « Valen » : celle de la Drôme, que le nom seul désigne, puis celle d'Espagne.
+  const shared = places.findIndex((one) => one.frenchFirst);
+  const twin = others.find((one) => isTown(one) && one.country === 'FR' && normalizeDestination(shortPlaceName(one.name)) === normalizeDestination(places[shared]?.name ?? ''));
+  if (twin) {
+    places.splice(shared, 0, twin);
+    others.splice(others.indexOf(twin), 1);
+  }
   return [...places, ...others.slice(0, SHOWN - places.length - resorts.length), ...resorts];
 }
 
@@ -64,16 +71,18 @@ const NO_STOPS: readonly string[] = [];
 
 /** Ce qui s'écrit quand on touche une proposition. `shared` : le nom seul veut dire une autre ville, plus près des autres étapes. */
 function pickedText(destination: Destination, shared: boolean): string {
-  const text = isTown(destination) ? townText(destination) : destination.name;
+  const text = isTown(destination) ? townText(destination) : writtenPlace(destination);
   return shared && !/[,(]/.test(text) ? `${text}, ${ALL_COUNTRIES[destination.country]?.name ?? destination.country}` : text;
 }
 
 /** Ce que l'app a déjà de prêt pour cette ville (transports, aéroport, activités). */
-function readyItems(name: string): string[] {
+function readyItems({ name, country, frenchFirst }: Destination): string[] {
   const items: string[] = [];
   if (cityFromText(name, TRANSPORT_CITIES) || cityTransitFor(name)) items.push(t('trip.form.destinationReady.transport'));
-  if (airportInText(name, AIRPORTS)) items.push(t('trip.form.destinationReady.airport'));
-  if (catalogCityFor(name)) items.push(t('trip.form.destinationReady.activities'));
+  // Strasbourg, au Canada, n'a pas l'aéroport d'Alsace.
+  const airport = airportInText(name, AIRPORTS);
+  if (airport && sameCountry(airport.country, country)) items.push(t('trip.form.destinationReady.airport'));
+  if (catalogCityFor(writtenPlace({ name, country, frenchFirst }))) items.push(t('trip.form.destinationReady.activities'));
   return items;
 }
 
@@ -115,7 +124,7 @@ export function DestinationField({
   const ski = recognized !== null && isSkiDestinationKey(recognized.key);
   const ready = useMemo(() => {
     if (!recognized) return [];
-    return ski ? [t('trip.form.destinationReady.ski')] : readyItems(recognized.name);
+    return ski ? [t('trip.form.destinationReady.ski')] : readyItems(recognized);
   }, [recognized, ski]);
 
   const input = {
@@ -209,12 +218,15 @@ export function DestinationField({
                 index > 0 ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border } : null,
               ]}>
               <DestinationThumb destination={destination} />
-              <Text variant="body" weight="semibold" numberOfLines={1} style={styles.flexShrink}>
-                {isTown(destination) ? shortPlaceName(destination.name) : destination.name}
-              </Text>
-              <Text variant="footnote" tone="secondary" numberOfLines={1} style={styles.flexShrink}>
-                {whatItIs(destination)}
-              </Text>
+              <View style={styles.flexShrink}>
+                <Text variant="body" weight="semibold" numberOfLines={1}>
+                  {isTown(destination) ? shortPlaceName(destination.name) : destination.name}
+                </Text>
+                {/* Sur sa propre ligne, le pays devant : deux villes du même nom ne se confondent pas, même sur un petit écran. */}
+                <Text variant="footnote" tone="secondary" numberOfLines={1}>
+                  {whatItIs(destination)}
+                </Text>
+              </View>
             </PressableScale>
           ))}
         </View>
@@ -223,13 +235,13 @@ export function DestinationField({
   );
 }
 
-/** « Haute-Savoie · France », « Région · France », « Pays », « Suisse · station de ski ». */
+/** « France · Haute-Savoie », « Région · France », « Pays », « Suisse · station de ski ». */
 function whatItIs(destination: Destination): string {
   const country = ALL_COUNTRIES[destination.country]?.name;
   const parts = isZone(destination)
     ? [destination.kind === 'place' ? null : t(`trip.form.placeKind.${destination.kind}`), destination.kind === 'country' ? null : country]
     : isTown(destination)
-      ? [destination.region, country]
+      ? [country, destination.region]
       : [country, isSkiDestinationKey(destination.key) ? t('trip.form.destinationReady.ski') : null];
   return parts.filter(Boolean).join(' · ');
 }

@@ -15,6 +15,7 @@ import {
   namesOf,
   normalizeDestination,
   placeQueries,
+  sameCountry,
   spelledOut,
   withoutArticle,
   type Destination,
@@ -152,7 +153,7 @@ export const DESTINATIONS: readonly Destination[] = [
   city('barcelone', 'Barcelone', 'ES', ['barcelona']),
   city('madrid', 'Madrid', 'ES'),
   city('seville', 'Séville', 'ES', ['sevilla']),
-  city('valence', 'Valence', 'ES', ['valencia']),
+  { ...city('valence', 'Valence', 'ES', ['valencia']), frenchFirst: true },
   city('malaga', 'Malaga', 'ES'),
   city('alicante', 'Alicante', 'ES', ['alacant']),
   city('bilbao', 'Bilbao', 'ES', ['bilbo']),
@@ -335,6 +336,14 @@ export function countryHint(hint: string): string | null {
   return hints.get(withoutArticle(hint)) ?? null;
 }
 
+/** Le pays écrit en toutes lettres, jamais une région : « Vienne » est aussi un département. `null` : pas un nom de pays. */
+export function countryNamed(text: string): string | null {
+  const name = withoutArticle(normalizeDestination(text));
+  if (!name) return null;
+  const named = Object.entries(ALL_COUNTRIES).find(([, country]) => withoutArticle(normalizeDestination(country.name)) === name)?.[0];
+  return named ?? ZONES.find((zone) => zone.kind === 'country' && namesOf(zone).includes(name))?.country ?? null;
+}
+
 /** Déjà cherchés : les écrans redemandent sans cesse la même destination. */
 const seen = new Map<string, Destination | null>();
 const SEEN_MAX = 400;
@@ -357,6 +366,20 @@ export function knownPlace(text: string): Destination | null {
  */
 export function knownDestination(text: string): Destination | null {
   return knownPlace(text) ?? townInBook(text);
+}
+
+/** Ce qu'on écrit dans un voyage pour cette destination : son nom, avec son pays quand le nom seul en désigne une autre (« Valence, Espagne »). */
+export function writtenPlace({ name, country, frenchFirst }: Pick<Destination, 'name' | 'country' | 'frenchFirst'>): string {
+  const alone = knownPlace(name);
+  const shared = frenchFirst === true || (alone !== null && !sameCountry(alone.country, country));
+  return shared && ALL_COUNTRIES[country] ? `${shortPlaceName(name)}, ${ALL_COUNTRIES[country].name}` : name;
+}
+
+/** Un endroit choisi ailleurs (globe, idées), avec son pays en toutes lettres : le nom seul s'il y mène, sinon les deux (« Strasbourg, Canada »). */
+export function placeInCountry(name: string, country: string): string {
+  const alone = knownPlace(name);
+  const code = countryNamed(country);
+  return !country || name === country || (alone !== null && code !== null && sameCountry(alone.country, code)) ? name : `${name}, ${country}`;
 }
 
 /** Où est cette destination : le point d'une région ou d'une ville déjà lue. Les villes de cette liste ont le leur ailleurs (`townPoints.ts`). */
@@ -386,8 +409,11 @@ export function isThatCity(text: string, city: { aliases: readonly string[]; cen
   if (!place) {
     if (!cites(text, city.aliases)) return false;
     // Pas encore lue, ou pas de réseau : le pays écrit à côté suffit à écarter un homonyme.
-    const country = knownPlace(city.aliases[0] ?? '')?.country;
+    const own = findDestination(city.aliases[0] ?? '', DESTINATIONS);
+    const country = own?.country;
     const [query] = placeQueries(text, countryHint);
+    // « Valence » seul est en France : le guide de celle d'Espagne attend son pays.
+    if (own?.frenchFirst && query?.name === namesOf(own)[0]) return false;
     return !country || !query || [query.inside, ...query.after].every((hint) => !hint || agrees(hint, country, '', countryHint) !== false);
   }
   const point = pointOf(place);
