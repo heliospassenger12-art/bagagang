@@ -8,7 +8,7 @@ import { findAddress } from '@/services/addressSearch';
 
 import { useAddressAnswer, useSearchableAddress } from './useAddressSearch';
 
-jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
+jest.mock('@react-native-async-storage/async-storage', () => jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 jest.mock('@/services/addressSearch', () => ({ findAddress: jest.fn() }));
 // Les villes de ces essais sont connues de l'app : rien à télécharger.
 jest.mock('@/services/towns', () => ({ findTown: async () => null }));

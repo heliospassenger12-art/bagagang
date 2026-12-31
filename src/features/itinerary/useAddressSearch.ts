@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
-import { useTripContext } from '@/data/hooks';
 import { askedAddress, knowsAddressesOf } from '@/domain/addressSearch';
 import { shortPlaceName } from '@/domain/placeNames';
 import type { ISODate } from '@/domain/types';

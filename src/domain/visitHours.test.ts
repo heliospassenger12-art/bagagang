@@ -3,7 +3,6 @@ import { visitStarts } from './visitHours';
 
 const MONDAY = '2027-01-04';
 const TUESDAY = '2027-01-05';
-const h = (hours: number) => hours * 60;
 
 const starts = (kind: PlaceKind, more: Partial<Pick<Place, 'hours' | 'topKind'>> = {}, day = TUESDAY, minutes = 90) =>
   visitStarts({ kind, hours: '', ...more }, day, minutes).map(({ from, to }) => [from / 60, to / 60]);

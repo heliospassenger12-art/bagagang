@@ -14,6 +14,7 @@ import { JoinTripScreen } from './JoinTripScreen';
 
 const mockParams = jest.fn((): { code?: string; broken?: string } => ({}));
 const mockReplace = jest.fn();
+const mockSetParams = jest.fn();
 const mockPreview = jest.fn();
 const mockJoin = jest.fn();
 const mockShow = jest.fn();
@@ -22,7 +23,10 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 jest.mock('expo-notifications', () => ({}));
-jest.mock('expo-router', () => ({ router: { replace: (...args: unknown[]) => mockReplace(...args) }, useLocalSearchParams: () => mockParams() }));
+jest.mock('expo-router', () => ({
+  router: { replace: (...args: unknown[]) => mockReplace(...args), setParams: (...args: unknown[]) => mockSetParams(...args) },
+  useLocalSearchParams: () => mockParams(),
+}));
 jest.mock('@/services/onlineTrips', () => ({
   previewInvite: (...args: unknown[]) => mockPreview(...args),
   joinTripWithCode: (...args: unknown[]) => mockJoin(...args),
@@ -177,10 +181,13 @@ it('lien coupé en route : c’est dit avant de demander un e-mail, et un lien e
   await press('join-check');
   expect(prop('join-code', 'error')).toEqual(expect.stringContaining('incomplet'));
   expect(byId('sign-in')).toHaveLength(0);
+  expect(mockSetParams).not.toHaveBeenCalled();
   await type(LINK);
   await press('join-check');
   expect(prop('join-invited', 'card')).toMatchObject({ from: 'Camille' });
   expect(byId('sign-in')).toHaveLength(1);
+  // Page rechargée pendant la lecture de l'e-mail : l'adresse ne dit plus « lien abîmé », l'invitation gardée s'ouvre.
+  expect(mockSetParams).toHaveBeenCalledWith({ broken: undefined, code: undefined });
 });
 
 it('déjà dans le voyage : on l’ouvre', async () => {

@@ -2,7 +2,7 @@ import { deviceTimeZone, zonedWallTimeToUtc } from '@/domain/dates';
 
 import { seenByText, type MySharing } from './positionDisplay';
 
-jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
+jest.mock('@react-native-async-storage/async-storage', () => jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 
 const at = (hour: number) => Date.parse(zonedWallTimeToUtc({ year: 2027, month: 1, day: 16, hour, minute: 0 }, deviceTimeZone()));
 const now = at(15);

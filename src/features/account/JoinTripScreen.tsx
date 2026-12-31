@@ -98,6 +98,8 @@ export function JoinTripScreen() {
       setWrong(parseInviteCode(typed) ? 'account.join.brokenLink' : 'account.join.invalidCode');
       return;
     }
+    // Le temps d'aller lire l'e-mail, Safari peut recharger la page : elle doit rouvrir CETTE invitation, pas redire « lien incomplet ».
+    if (broken) router.setParams({ broken: undefined, code: undefined });
     setPicked(undefined);
     setAsked(false);
     setSought({ link: typed });
