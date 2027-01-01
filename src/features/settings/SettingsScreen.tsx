@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { useCurrentUser } from '@/data/hooks';
 import { fullNameOf } from '@/domain/profile';
@@ -12,6 +12,7 @@ import { MyPaypalRow } from '@/features/payments';
 import { AccountRow } from '@/features/account/AccountRow';
 import { DiscoverRadiusSetting } from '@/features/discover/DiscoverRadiusSetting';
 import { CatalogSetting } from '@/features/stay/CatalogSetting';
+import { canKeepCopy, KeepCopySheet } from '@/features/home/KeepCopySheet';
 import { useResumeTrips } from '@/features/home/useResumeTrips';
 import { t } from '@/i18n';
 import { confirmHidden } from '@/features/position/confirmHidden';
@@ -58,6 +59,7 @@ export function SettingsScreen() {
   const me = useCurrentUser();
   const [icon] = useState(() => onIphone() && isInstalledSite());
   const resume = useResumeTrips();
+  const [copying, setCopying] = useState(false);
   const { spacing } = theme;
   const version = Constants.expoConfig?.version ?? t('settings.about.versionUnknown');
 
@@ -170,7 +172,33 @@ export function SettingsScreen() {
               testID="settings-resume"
             />
             <Divider inset={spacing.lg} />
+          </>
+        ) : null}
+        {Platform.OS === 'web' ? (
+          <>
+            {canKeepCopy() ? (
+              <>
+                <ListRow
+                  title={t('home.copy.title')}
+                  subtitle={t('home.copy.hint')}
+                  left={<Icon name="download-outline" tone="primary" />}
+                  onPress={() => setCopying(true)}
+                  testID="settings-copy"
+                />
+                <Divider inset={spacing.lg} />
+              </>
+            ) : null}
+            <ListRow
+              title={t('home.copy.resume')}
+              subtitle={t('home.copy.resumeHint')}
+              left={<Icon name="folder-open-outline" tone="primary" />}
+              onPress={resume.startFile}
+              disabled={resume.busy}
+              testID="settings-copy-resume"
+            />
+            <Divider inset={spacing.lg} />
             {resume.sheet}
+            <KeepCopySheet visible={copying} onClose={() => setCopying(false)} />
           </>
         ) : null}
         <ListRow

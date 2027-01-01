@@ -5,6 +5,7 @@ import { computeBalances, mineFirst, simplifyDebts, type Transfer } from '@/doma
 import { formatMoney } from '@/domain/money';
 import type { Expense } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { undoable } from '@/features/common/undoToast';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { recordSettlement } from '@/services/expenses';
@@ -111,7 +112,8 @@ function BalancesContent({ ctx }: { ctx: ExpenseContext }) {
 
   const removeSettlement = async (settlement: Expense) => {
     try {
-      if (await removeExpense(settlement, ctx)) toast.show(t('expenses.settlement.deleted'));
+      const { removed, undo } = await removeExpense(settlement, ctx);
+      if (removed) toast.show(t('expenses.settlement.deleted'), undoable(undo));
     } catch (error) {
       toast.show(errorMessage(error, { 'not-found': t('expenses.errors.notFound') }), { tone: 'danger' });
     }

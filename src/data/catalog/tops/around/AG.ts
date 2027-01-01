@@ -13,7 +13,7 @@ export const ROWS: readonly AroundRow[] = [
   ["beach","Q25041774","Runaway Beach","","AG",17.145,-61.8572,2,0,"en:Runaway Beach",0],
   ["city","Q36262","Saint John's","","AG:Paroisse de Saint-John",17.1211,-61.8447,90,["St Johns Antigua 2012.jpg","71","This image or media was taken or created by Matt H. Wade .…","CC BY-SA 3.0",960,580],"fr:Saint John's",0],
   ["museum","Q2912720","Musée d'Antigua-et-Barbuda","Saint John's","AG:Paroisse de Saint-John",17.1222,-61.8439,10,["ANTIGUA MUSEUM.jpg","ef","JERRYE & ROY KLOTZ MD","CC BY-SA 3.0",960,637],"fr:Musée d'Antigua-et-Barbuda",0],
-  ["mountain","Q1718336","Mont Obama","","AG:Saint-Mary",17.05,-61.85,12,["Boggy Peak.JPG","1d","dearinaima","CC BY 3.0",500,667],"fr:Pic Boggy",0],
+  ["mountain","Q1718336","Mont Obama (Boggy Peak)","","AG:Saint-Mary",17.05,-61.85,12,["Boggy Peak.JPG","1d","dearinaima","CC BY 3.0",500,667],"fr:Pic Boggy",0],
   ["beach","Q141302904","Ffryes Beach","","AG:Saint-Mary",17.0497,-61.896,2,["Unnamed Road, Antigua and Barbuda - panoramio (9).jpg","a4","Андрей Бобровский","CC BY 3.0",960,641],"en:Ffryes Beach",0],
   ["museum","Q1435206","Chantier naval d'Antigua","","AG:Saint-Paul",17.0083,-61.7644,32,["Nelson's Dockyard.jpg","f1","David Stanley","CC BY 2.0",960,720],"fr:Chantier naval d'Antigua",0],
   ["unesco","Q124310652","Clarence House","","AG:Saint-Paul",17.01,-61.7622,3,["Antigua - Clarence House.jpg","bf","John R. Anjo","Public domain",960,609],"en:Clarence House, English Harbour",0],

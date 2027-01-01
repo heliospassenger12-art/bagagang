@@ -171,7 +171,7 @@ export const ROWS: readonly AroundRow[] = [
   ["ruins","Q1143307","Cuicuilco","Tlalpan","MX:Mexico",19.3017,-99.1817,33,["Pirámide de Cuicuilco al Sur del Distrito Federal.jpg","11","Felipe huerta hdez","CC BY-SA 3.0",960,643],"fr:Cuicuilco",0],
   ["museum","Q1046414","Maison-atelier de Luis Barragán","","MX:Mexico",19.4111,-99.1925,32,["Luis Barragan House exterior 02.jpg","d9","Ymblanter","CC BY-SA 3.0",960,1112],"fr:Maison-atelier de Luis Barragán",0],
   ["tower","Q844813","Torre Mayor","","MX:Mexico",19.4242,-99.1756,32,["Torre Mayor, México D.F., México, 2014-10-13, DD 11.JPG","3c","Diego Delso","CC BY-SA 3.0",960,2319],"fr:Torre Mayor",0],
-  ["island","Q15401946","Isla de las Muñecas","Xochimilco","MX:Mexico",19.2722,-99.0888,23,["Casa en la isla de las muñecas.JPG","57","Psagency1990","CC BY-SA 4.0",960,720],"en:Island of the Dolls",0],
+  ["island","Q15401946","Île aux Poupées","Xochimilco","MX:Mexico",19.2722,-99.0888,23,["Casa en la isla de las muñecas.JPG","57","Psagency1990","CC BY-SA 4.0",960,720],"en:Island of the Dolls",0],
   ["theatre","Q2525012","Arènes de Mexico","","MX:Mexico",19.3829,-99.18,21,["EntrancePlazaTorosDF.JPG","ac","AlejandroLinaresGarcia","CC BY-SA 4.0",960,643],"fr:Arènes de Mexico",0],
   ["tower","Q2712478","World Trade Center","Benito Juárez","MX:Mexico",19.3947,-99.1739,21,["Torre wtc mexico.jpg","78","Daniel Manrique","CC BY-SA 3.0",960,1334],"en:World Trade Center Mexico City",0],
   ["garden","Q3355305","Alameda Central","Cuauhtémoc","MX:Mexico",19.4356,-99.1439,20,["Alameda Central CDMX IMG 0731 (25892685445).jpg","1f","Gobierno CDMX","CC0",960,640],"fr:Alameda Central",0],

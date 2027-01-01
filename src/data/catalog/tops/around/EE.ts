@@ -35,7 +35,7 @@ export const ROWS: readonly AroundRow[] = [
   ["sacred","Q777726","Église du Saint-Esprit","Tallinn","EE:Harju",59.4381,24.7458,20,["Tallinn asv2022-04 img74 Holy Spirit Church.jpg","c3","A.Savin","FAL",960,1152],"fr:Église du Saint-Esprit de Tallinn",0],
   ["museum","Q919611","Kumu","Tallinn","EE:Harju",59.4364,24.7964,16,["Õhuvaade Kumule ja Kadrioru pargile (cropped).png","4a","Mait Metsur, aerofotod.ee","CC BY-SA 4.0",500,334],"fr:Kumu",0],
   ["island","Q380699","Aegna","Tallinn","EE:Harju",59.5806,24.7578,15,["Õhuvaade Aegna saarest.jpg","99","Mait Metsur, aerofotod.ee","CC BY-SA 4.0",960,640],"fr:Aegna",0],
-  ["unesco","Q726803","Centre historique de Tallinn","Tallinn","EE:Harju",59.4372,24.7453,15,["Old Town of Tallinn, Tallinn, Estonia - panoramio (58).jpg","ed","Ben Bender","CC BY-SA 3.0",960,645],"en:Tallinn Old Town",0],
+  ["unesco","Q726803","Vieille ville de Tallinn","Tallinn","EE:Harju",59.4372,24.7453,15,["Old Town of Tallinn, Tallinn, Estonia - panoramio (58).jpg","ed","Ben Bender","CC BY-SA 3.0",960,645],"en:Tallinn Old Town",0],
   ["island","Q1132553","Naissaar","Commune de Viimsi","EE:Harju",59.5667,24.5167,14,["Naissaar aerial.jpg","ca","Migro","Public domain",960,720],"fr:Naissaar",0],
   ["castle","Q12365990","Palais du président de la république d'Estonie","Tallinn","EE:Harju",59.438,24.794,14,["Palacio presidencial Kadriorg, Tallinn, Estonia, 2012-08-12, DD 04.JPG","5e","Diego Delso","CC BY-SA 3.0",960,483],"fr:Palais présidentiel (Tallinn)",0],
   ["lake","Q334761","Lac Ülemiste","Tallinn","EE:Harju",59.3993,24.7689,12,["Airplane landing at Tallinn Airport.jpg","7f","Hannu","Public domain",960,720],"fr:Lac Ülemiste",0],

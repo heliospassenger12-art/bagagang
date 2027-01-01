@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import { type TripContext } from '@/data/hooks';
+import { useIsTripOnline } from '@/data/syncState';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { CurrentUserChip } from '@/features/trip';
 import { t, tn } from '@/i18n';
@@ -31,6 +32,7 @@ export function OfflineContent({ ctx }: OfflineContentProps) {
   const { tripId, trip, me } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
+  const here = !useIsTripOnline(tripId);
   const { check, busy, failed, run } = useOfflineCheck(tripId, me.id);
 
   const checkNow = async () => {
@@ -71,6 +73,8 @@ export function OfflineContent({ ctx }: OfflineContentProps) {
           onCheck={() => void checkNow()}
         />
         {check ? <MissingFilesCard files={check.missing} /> : null}
+        {/* Une seule copie, sur cet appareil : cela se dit ici, pas dans un volet. */}
+        {here ? <OnlineCopyCard tripId={tripId} /> : null}
       </View>
 
       {check ? (
@@ -96,7 +100,7 @@ export function OfflineContent({ ctx }: OfflineContentProps) {
         <MoreOptions title={t('offline.needsNetwork.more')} summary={t('offline.needsNetwork.title')} testID="offline-more-info">
           <View style={{ gap: spacing.md }}>
             <NeedsNetworkCard />
-            <OnlineCopyCard tripId={tripId} />
+            {here ? null : <OnlineCopyCard tripId={tripId} />}
           </View>
         </MoreOptions>
       </View>

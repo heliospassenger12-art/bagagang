@@ -3,6 +3,7 @@
  * Les textes du catalogue sont des DONNÉES éditoriales (comme le voyage de démonstration),
  * pas des textes d'interface.
  */
+import { TWIN_FAME } from './twinFame';
 import type { Place, PlaceKind, PriceLevel } from '@/domain/places';
 import type { InterestTheme } from '@/domain/types';
 
@@ -51,6 +52,7 @@ export function placeFactory(city: string) {
     escaleStars: extras.s,
     bookingAdvised: extras.b ?? false,
     source: 'catalog',
+    ...(TWIN_FAME[id] ? { renown: TWIN_FAME[id] } : {}),
   });
 }
 

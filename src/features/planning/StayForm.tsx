@@ -10,6 +10,7 @@ import { canSaveStay, findSavedStay, STAY_KINDS, type SavedStay, type StayKind, 
 import { firstGap, nightsLeft } from '@/domain/stayNights';
 import { errorMessage } from '@/features/common/errorMessage';
 import { SaveFor, useTogether } from '@/features/common/SaveFor';
+import { savedDraft, useDraft } from '@/features/common/useDraft';
 import { leaveUnsaved, useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { SearchSites } from '@/features/partners';
 import { ImportBookingSheet, ImportCall, saveImport, useNextPrepStep, usePrepReturn } from '@/features/trip';
@@ -51,15 +52,17 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   const { width, fontScale } = useWindowDimensions();
   const toast = useToast();
   const road = isRoadTrip(trip.destination);
-  const [who, setWho] = useState<StayWho>('own');
-  const [kind, setKind] = useState<StayKind>('home');
+  const draftKey = `stay:${tripId}`;
+  const [resumed] = useState(() => savedDraft<{ who: StayWho; kind: StayKind; name: string; address: string }>(draftKey));
+  const [who, setWho] = useState<StayWho>(resumed?.who ?? 'own');
+  const [kind, setKind] = useState<StayKind>(resumed?.kind ?? 'home');
   // « Lequel ? » (autre), ou le nom sous lequel on le garde (« Chez mamie ») : il devient le titre de l'étape.
-  const [name, setName] = useState('');
+  const [name, setName] = useState(resumed?.name ?? '');
   const [keep, setKeep] = useState(false);
   // Rempli par un logement gardé qui a un nom : on le montre.
   const [named, setNamed] = useState(false);
   const saved = useSavedStays(me.id);
-  const [address, setAddress] = useState('');
+  const [address, setAddress] = useState(resumed?.address ?? '');
   const program = useMyProgram(ctx);
   const together = useTogether(trip, me.id);
   const [gap] = useState(() => firstGap(nightsLeft(trip, program)));
@@ -74,7 +77,8 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   const [importOpen, setImportOpen] = useState(false);
   const [importKey, setImportKey] = useState(0);
   const [error, setError] = useState<string | undefined>(undefined);
-  const { saving, setSaving } = useUnsavedGuard([name, address]);
+  const { saving, setSaving } = useUnsavedGuard([name, address], resumed !== null);
+  useDraft(draftKey, saving || (!name.trim() && !address.trim()) ? null : { who, kind, name, address });
 
   const leave = () => goBackOr(`/trip/${tripId}`);
   // Venu du fil « Préparer le voyage » : une fois enregistré, on enchaîne sur l'étape suivante.

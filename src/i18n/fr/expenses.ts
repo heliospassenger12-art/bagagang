@@ -191,6 +191,16 @@ export const expenses = {
     saveBeforeChat: 'Enregistrez d’abord vos modifications, puis envoyez la dépense dans le chat.',
     deleted: 'Dépense supprimée',
   },
+  /** Les adultes annoncés dans « Qui vient ? » que les comptes ne connaissent pas encore. */
+  missing: {
+    title: { one: 'Il manque 1 personne dans les comptes', other: 'Il manque {count} personnes dans les comptes' },
+    hint: 'Un prénom suffit, sans compte ni application. Les enfants ne comptent pas : leur part est celle de leurs parents.',
+    label: 'Prénom {number}',
+    placeholder: 'Ex. Léa',
+    save: 'Les ajouter aux comptes',
+    done: 'C’est fait : les prochaines dépenses se partagent avec eux.',
+    shared: { one: 'C’est fait : {count} dépense est maintenant partagée entre tous.', other: 'C’est fait : {count} dépenses sont maintenant partagées entre tous.' },
+  },
   split: {
     title: 'Répartition',
     modeLabel: 'Mode de répartition',

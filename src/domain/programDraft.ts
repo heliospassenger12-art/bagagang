@@ -9,6 +9,7 @@
  * - les lieux proches sont regroupés le même jour, dans un ordre qui évite les allers-retours, en partant de l'endroit où
  *   l'on dort (`src/domain/stayDays.ts`) ; un quartier trop riche déborde sur un autre jour ;
  * - matin 9 h 30 – 12 h 30, après-midi 14 h – 18 h 30, soirée 21 h – 23 h 30 (concerts, bars, spectacles) ;
+ * - jamais quand le lieu est fermé ; sans horaires connus, un musée ou un monument commence à 16 h au plus tard (`mayStartAt`) ;
  * - jamais sur un événement déjà prévu, jamais avant l'arrivée ni dans les 2 h avant le départ. L'arrivée est celle du billet ou du
  *   trajet dit au gang (« Mon trajet ») ; les visites attendent que plus de la moitié du gang soit là, les cases vides non. Sans
  *   billet (`travelDays`) : les visites du premier jour commencent à 14 h, le dernier jour finit avec l'après-midi ;
@@ -35,6 +36,7 @@ import { travelMinutes } from './rides';
 import { arrangeStay, outOfReach, type StayDay, type StayItem } from './stayDays';
 import { outdoorScore, type DayWeather } from './weather';
 import type { ID, ISODate, InterestTheme, TimeZone } from './types';
+import { mayStartAt } from './visitHours';
 
 const MINUTE = 60_000;
 /** Battement entre deux activités (trajet), en minutes. */
@@ -82,6 +84,8 @@ export interface DraftWish {
   moment?: WishMoment;
   /** Genre du lieu (« cafe », « museum »…), quand on le connaît. */
   kind?: string;
+  /** Ses horaires, tels qu'OpenStreetMap les écrit. */
+  hours?: string;
 }
 
 export type WishMoment = 'morning' | 'afternoon' | 'evening';
@@ -272,11 +276,11 @@ function isFree(state: DayState, start: number, end: number): boolean {
 }
 
 /** Premier début libre dans la plage `window` pour `minutes` minutes, ou `null`. */
-function findStart(state: DayState, range: { start: number; end: number }, minutes: number, tz: TimeZone): number | null {
+function findStart(state: DayState, range: { start: number; end: number }, minutes: number, tz: TimeZone, open: (at: number) => boolean = () => true): number | null {
   for (let at = range.start; at + minutes <= range.end; at += 30) {
     const start = Date.parse(slotInstant(state.day, at, tz));
     if (Number.isNaN(start)) return null;
-    if (isFree(state, start, start + minutes * MINUTE)) return start;
+    if (isFree(state, start, start + minutes * MINUTE) && open(start)) return start;
   }
   return null;
 }
@@ -330,6 +334,19 @@ function reasonOf(state: DayState, wish: DraftWish): DraftReason {
   return null;
 }
 
+/** Ouvert à cet instant, d'après ses horaires ou son genre (le même instant est demandé des milliers de fois). */
+function openingOf(wish: DraftWish, tz: TimeZone): (at: number) => boolean {
+  const known = new Map<number, boolean>();
+  return (at) => {
+    const seen = known.get(at);
+    if (seen !== undefined) return seen;
+    const { day, minutes } = slotOf(new Date(at).toISOString(), tz);
+    const open = mayStartAt(wish, day, minutes, minutesOf(wish));
+    known.set(at, open);
+    return open;
+  };
+}
+
 type Stay = StayItem & { wish: DraftWish };
 
 const WEATHER_UNKNOWN = 1;
@@ -339,7 +356,7 @@ function arrange(states: readonly DayState[], ranked: readonly DraftWish[], left
   const tz = input.timezone;
   const rank = new Map(ranked.map((wish, index) => [wish.key, index]));
   const itemOf = (wish: DraftWish): Stay => ({
-    key: wish.key, wish, rank: rank.get(wish.key) ?? 0, point: wish.point, minutes: minutesOf(wish), outdoor: wish.outdoor, kind: wish.kind ?? null, moments: momentsOf(wish),
+    key: wish.key, wish, rank: rank.get(wish.key) ?? 0, point: wish.point, minutes: minutesOf(wish), outdoor: wish.outdoor, kind: wish.kind ?? null, moments: momentsOf(wish), open: openingOf(wish, tz),
   });
   const span = (day: ISODate, range: { start: number; end: number }) => ({ start: Date.parse(slotInstant(day, range.start, tz)), end: Date.parse(slotInstant(day, range.end, tz)) });
   const days = states.map((state): StayDay => {
@@ -494,10 +511,11 @@ export function draftProgram(input: DraftInput): ProgramDraft {
     if (wish.meal) continue;
     const minutes = minutesOf(wish);
     const windows = momentsOf(wish);
+    const open = openingOf(wish, tz);
     let best: { state: DayState; start: number; score: number } | null = null;
     states.forEach((state, index) => {
       for (const window of windows) {
-        const start = findStart(state, WINDOWS[window], minutes, tz);
+        const start = findStart(state, WINDOWS[window], minutes, tz, open);
         if (start === null) continue;
         const score = dayScore(state, wish, index);
         if (!best || score > best.score) best = { state, start, score };
@@ -529,6 +547,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
   const bases = days.map((day) => input.bases?.[day] ?? null);
   for (const wish of ordered) {
     if (!wish.meal) continue;
+    const open = openingOf(wish, tz);
     let best: { slot: Extract<DraftSlot, { kind: 'meal' }>; score: number } | null = null;
     states.forEach((state, index) => {
       if (outOfReach(bases, index, wish.point)) return;
@@ -537,6 +556,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
         if (slot.kind !== 'meal' || slot.wish) continue;
         // Une table à plusieurs attend aussi le gang.
         if (Date.parse(slot.startsAt) < (state.notBefore ?? -Infinity) || Date.parse(slot.endsAt) > (state.notAfter ?? Infinity)) continue;
+        if (!open(Date.parse(slot.startsAt))) continue;
         let score = -tableCount * 2 - index * 0.01 + (slot.meal === 'dinner' ? 0.5 : 0);
         if (wish.point) score -= mealDetour(state, slot, wish.point, bases[index], input.plannedPoints) / 8;
         if (!best || score > best.score) best = { slot, score };
@@ -571,7 +591,7 @@ const INDOOR_THEMES: readonly InterestTheme[] = ['museums', 'art', 'wellness', '
 /** Ce que le catalogue sait d'un lieu (durée conseillée, thèmes), `null` pour un lieu inconnu. */
 export type PlaceInfo = (
   placeId: string,
-) => { durationMin: number | null; themes: readonly InterestTheme[]; kind?: string } | null;
+) => { durationMin: number | null; themes: readonly InterestTheme[]; kind?: string; hours?: string } | null;
 
 /** Lieux où l'on va pour un repas (le marché ou le glacier restent des visites). */
 const MEAL_PLACE_KINDS: readonly string[] = ['restaurant', 'pizzeria', 'streetFood'];
@@ -627,6 +647,7 @@ export function collectDraftWishes(
           point: { latitude: place.latitude, longitude: place.longitude },
           meal: MEAL_PLACE_KINDS.includes(info?.kind ?? ''),
           ...(info?.kind ? { kind: info.kind } : {}),
+          ...(info?.hours ? { hours: info.hours } : {}),
         },
         profile.userId,
       );

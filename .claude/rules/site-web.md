@@ -75,3 +75,5 @@ paths:
   `monde`, `france`, `lieux`, `liens`, `stay`, `neige`, `villes`, `pays`, `sentiers` ; l'adresse et le nom ne changent pas, et `readOpen` reconnaît un fichier
   compressé à ses deux premiers octets. Un nouveau dossier de données s'ajoute à sa liste ET se lit par `readOpen`. Le script échoue au-delà de 1 Go. Dans
   `public/`, les fichiers restent lisibles ; jamais retirer des lieux pour gagner de la place.
+- **Copie de sauvegarde** (1/01/2027, `tripsCopy.ts`, `KeepCopySheet`) : un fichier chiffré et son code, sans compte, depuis Réglages ou « Hors ligne ». Site seulement ; photos, fichiers et papiers n'y
+  sont pas, l'écran le dit. Ouverture coupée par le réseau (`ouverture.js`) : on l'écrit, et un toucher recommence.

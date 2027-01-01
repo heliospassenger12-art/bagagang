@@ -94,6 +94,7 @@ export const KIND_ICONS: Record<PlaceKind, IconName> = {
   beach: 'umbrella-outline',
   waterSport: 'boat-outline',
   swimming: 'water-outline',
+  lake: 'water-outline',
   harbor: 'boat-outline',
   themePark: 'balloon-outline',
   waterPark: 'water-outline',

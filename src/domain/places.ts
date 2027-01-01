@@ -26,6 +26,7 @@ import type { ID, ISODate, ISODateTime, InterestTheme, PlanEvent, TimeZone } fro
 import { mainDestination } from './roadTrip';
 import { capacityFromOsm, sportsFromOsm, type SpectatorSport } from './sports';
 import { FUN_TRADE_THEMES, isShopTrade, tradeOf, type Trade } from './trades';
+import { waterKind } from './waters';
 
 export type PlaceKind =
   | 'monument'
@@ -46,6 +47,7 @@ export type PlaceKind =
   | 'beach'
   | 'waterSport'
   | 'swimming'
+  | 'lake'
   | 'harbor'
   | 'themePark'
   | 'waterPark'
@@ -291,7 +293,14 @@ function tablePart(place: Place): number {
   // On ne part pas à Auckland pour une enseigne qu'on a chez soi.
   if (place.brand || isChain(place.name)) return -0.1;
   // Un nom qu'on ne sait pas lire (« 十二颯 », sans écriture latine dans la carte) reste, mais après ceux qu'on peut demander à un passant.
-  return (LATIN.test(place.name) ? 0 : -0.2) + (place.label ? 0.35 : 0) + (place.themes.includes('localFood') ? 0.2 : 0) + (place.website ? 0.08 : 0) + (place.menu ? 0.05 : 0) + (place.hours ? 0.04 : 0);
+  return (LATIN.test(place.name) ? 0 : -0.2) + (place.label ? 0.4 : 0) + (place.themes.includes('localFood') ? 0.35 : 0) + (place.website ? 0.08 : 0) + (place.menu ? 0.05 : 0) + (place.hours ? 0.04 : 0);
+}
+
+/** Notoriété relevée. Celle d'un stade vient de ses matchs (« Stade olympique de Rome », rangé monument, passait devant le Colisée). */
+function knownAs(place: Pick<Place, 'kind' | 'themes' | 'fame' | 'renown'>): number | undefined {
+  const fame = place.fame ?? place.renown;
+  const stadium = place.kind === 'stadium' || (place.kind === 'monument' && place.themes.includes('sport'));
+  return fame !== undefined && stadium ? fame / 4 : fame;
 }
 
 export function scorePlace(
@@ -322,11 +331,12 @@ export function scorePlace(
   // au pied du centre ne doit pas devancer un lieu célèbre à dix minutes). 5 étoiles = 1 ; 1 étoile = 0,35 ; sans note = 0,15.
   // Notoriété relevée : plus fine que les étoiles (le château d'une petite ville a peu d'articles, mais plus que ses voisins).
   // Un stade est lu pour ses matchs, pas pour sa visite : il ne passe pas devant la Mosquée bleue (Istanbul).
-  const fame = place.kind === 'stadium' && place.fame !== undefined ? place.fame / 4 : (place.fame ?? place.renown);
+  const fame = knownAs(place);
   const picked = place.fame === undefined && place.escaleStars ? 0.35 + (0.65 * (place.escaleStars - 1)) / 4 : 0;
   const starPart = fame !== undefined ? Math.max(picked, 0.35 + 0.65 * Math.min(1, Math.log2(1 + fame) / 6.5)) : picked || 0.15 + tablePart(place);
   // Un lieu très connu vaut de traverser la ville : ses dix premiers kilomètres ne comptent pas (le Sensō-ji de Tokyo est à dix de la mairie).
-  const far = distanceMeters === null ? null : Math.max(0, distanceMeters - ((fame ?? 0) >= VERY_KNOWN ? ACROSS_TOWN : 0));
+  const veryKnown = (fame ?? 0) >= VERY_KNOWN || (fame === undefined && place.escaleStars === 5);
+  const far = distanceMeters === null ? null : Math.max(0, distanceMeters - (veryKnown ? ACROSS_TOWN : 0));
   const distancePart = far === null ? 0.5 : Math.max(0, 1 - far / (radiusKm * 1000));
   const score = Math.round(55 * matchPart + 25 * starPart + 10 * distancePart + (wishedBy.length > 0 ? 10 : 0) + (mustBy.length > 0 ? 5 : 0));
   return { score: Math.min(100, Math.max(0, score)), likedBy, matchedThemes, wishedBy, mustBy, maybeBy };
@@ -352,7 +362,7 @@ export function rankPlaces(places: readonly Place[], options: RankOptions): Rank
     (a, b) =>
       b.score - a.score ||
       // À note égale, le plus connu (à New York, tout ce qui est très célèbre a la même note), puis le plus proche.
-      (b.place.fame ?? b.place.renown ?? 0) - (a.place.fame ?? a.place.renown ?? 0) ||
+      (knownAs(b.place) ?? 0) - (knownAs(a.place) ?? 0) ||
       (a.distanceMeters ?? 0) - (b.distanceMeters ?? 0) ||
       a.place.name.localeCompare(b.place.name, 'fr'),
   );
@@ -1090,7 +1100,11 @@ function osmKind(tags: Record<string, string>): { kind: PlaceKind; themes: Inter
     if (sport === 'swimming' && leisure !== 'swimming_area' && natural !== 'water' && natural !== 'beach') return null;
     if (natural !== 'beach') return { kind: 'waterSport', themes: ['water', 'sport'] };
   }
-  if (natural === 'water' && (water === 'lake' || water === 'reservoir')) return { kind: 'swimming', themes: ['water', 'nature'] };
+  // Un lac se regarde ; on n'y nage que si la carte le dit, et jamais dans un bassin d'eaux de pluie (`waters.ts`).
+  if (natural === 'water' && (water === 'lake' || water === 'reservoir')) {
+    const kind = waterKind(tags);
+    return kind && { kind, themes: kind === 'lake' ? ['nature'] : ['water', 'nature'] };
+  }
   // Salle de spectacle : opéra seulement si l'étiquette le dit (jamais deviné d'après le nom). Aucun programme ni séance.
   if (amenity === 'theatre') {
     const opera = /opera/.test(`${tags['theatre:genre'] ?? ''} ${tags['theatre:type'] ?? ''}`);
@@ -1130,6 +1144,7 @@ export const DEFAULT_DURATION_BY_KIND: Record<PlaceKind, number> = {
   beach: 180,
   waterSport: 150,
   swimming: 120,
+  lake: 60,
   harbor: 45,
   themePark: 300,
   waterPark: 240,

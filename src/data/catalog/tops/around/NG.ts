@@ -77,7 +77,7 @@ export const ROWS: readonly AroundRow[] = [
   ["ruins","Q2092142","Eredo de Sungbo","Ijebu Ode","NG:Ogun",6.6481,3.9937,13,["Sungbo-eredo-photo.jpg","85","angiekake","CC BY-SA 4.0",500,336],"fr:Eredo de Sungbo",0],
   ["park","Q23058301","Hi-Impact Planet","","NG:Ogun",6.7268,3.4188,2,0,"en:Hi-Impact Planet",0],
   ["unesco","Q621498","Osun-Oshogbo","","NG:Osun",7.7549,4.5506,26,["OsunOsogbo Shrine Sacrifice Spot.jpg","99","Inyang Effiong","CC BY-SA 4.0",960,640],"fr:Osun-Oshogbo",0],
-  ["waterfall","Q19580042","Erin-Ijesha Waterfalls","Oriade","NG:Osun",7.5653,4.9022,10,["Erin Ijesha Water fall Osun state (11).jpg","6c","Tadekwiki","CC BY-SA 4.0",960,636],"en:Erin-Ijesha Waterfalls",0],
+  ["waterfall","Q19580042","Chutes d’Erin-Ijesha","Oriade","NG:Osun",7.5653,4.9022,10,["Erin Ijesha Water fall Osun state (11).jpg","6c","Tadekwiki","CC BY-SA 4.0",960,636],"en:Erin-Ijesha Waterfalls",0],
   ["city","Q183298","Ibadan","","NG:Oyo",7.3775,3.9058,65,["Aerial view of Ibadan from the top of Mapo Hall 1.jpg","b1","Lafemo 123","CC BY-SA 4.0",960,720],"fr:Ibadan",0],
   ["garden","Q28401561","Agodi Gardens","Ibadan","NG:Oyo",7.4069,3.8992,7,["Agodi Garden Ibadan4.jpg","38","Hizick27","CC BY-SA 4.0",960,1600],"en:Agodi Gardens",0],
   ["lake","Q723558","Asejire Reservoir","Oyo","NG:Oyo",7.3669,4.1333,5,["Asejire Reservoir.jpg","5e","Abolaji Rasaq","CC BY-SA 4.0",960,539],"en:Asejire Reservoir",0],
@@ -90,5 +90,5 @@ export const ROWS: readonly AroundRow[] = [
   ["mountain","Q976055","Chappal Waddi","Gashaka","NG:Taraba|CM",7.0361,11.715,12,["Chappal Wadi.jpg","a5","Dotun55","CC BY-SA 4.0",960,720],"fr:Chappal Waddi",0],
   ["city","Q3787","Abuja","","NG:Territoire de la capitale fédérale du Nigeria",9.0556,7.4914,144,["The National Assembly Globe.jpg","e4","Ovinuchi Prince Ejiohuo","CC BY-SA 4.0",960,625],"fr:Abuja",0],
   ["sacred","Q1430127","Mosquée nationale d'Abuja","Abuja","NG:Territoire de la capitale fédérale du Nigeria",9.0608,7.4925,18,["AbujaNationalMosque.jpg","d4","Shiraz Chakera","CC BY-SA 2.0",960,718],"fr:Mosquée nationale d'Abuja",0],
-  ["sacred","Q268445","National Church of Nigeria","Abuja","NG:Territoire de la capitale fédérale du Nigeria",9.0514,7.4947,10,["Catedral Nacional em Abuja, Nigéria.jpg","58","Moises.on","CC BY 2.0",500,657],"en:National Christian Centre",0],
+  ["sacred","Q268445","Église nationale du Nigeria","Abuja","NG:Territoire de la capitale fédérale du Nigeria",9.0514,7.4947,10,["Catedral Nacional em Abuja, Nigéria.jpg","58","Moises.on","CC BY 2.0",500,657],"en:National Christian Centre",0],
 ];

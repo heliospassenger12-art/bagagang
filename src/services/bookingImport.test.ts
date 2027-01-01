@@ -1,6 +1,6 @@
 /**
  * « Importer une réservation » : tout ce qui est importé reste PRIVÉ (logement, dépense perso,
- * billets), sauf le logement ou l'activité donnés à « Tout le gang » ; et rien n'est mis à une heure
+ * billets), sauf le logement ou l'activité (et le prix) donnés à « Tout le gang » ; et rien n'est mis à une heure
  * que le mail ne donnait pas.
  */
 import { db } from '@/data/db';
@@ -142,12 +142,16 @@ describe('importer une réservation', () => {
     expect(deleteFile).not.toHaveBeenCalledWith('tickets/ok.pdf');
   });
 
-  it('« Tout le gang » : le logement est partagé ; le document, le prix et les trajets restent privés', async () => {
+  it('« Tout le gang » : le logement et son prix sont partagés ; le document et les trajets restent privés', async () => {
     const paid = { title: 'Logement', amountMinor: 42000, currency: 'EUR' as const, date: '2027-03-12' };
     const stay = await importBooking('trip-1', { event: LODGING, expense: paid, tickets: [{ type: 'hotel', title: 'Confirmation', file: 'tickets/h.pdf', fileKind: 'pdf', planned: true }] }, 'me', GROUP);
     expect(db.get('planEvents', stay.eventId!)).toMatchObject({ visibility: 'group' });
     expect(db.get('tickets', stay.ticketIds[0])).toMatchObject({ visibility: 'private' });
-    expect(db.get('expenses', stay.expenseId!)).toMatchObject({ visibility: 'private' });
+    // Partagé entre tous ceux du voyage, au centime près.
+    const price = db.get('expenses', stay.expenseId!)!;
+    expect(price).toMatchObject({ visibility: 'group', paidBy: 'me', splitMode: 'equal' });
+    expect(price.shares.map((one) => one.userId).sort()).toEqual([...db.get('trips', 'trip-1')!.memberIds].sort());
+    expect(price.shares.reduce((sum, one) => sum + one.amountMinor, 0)).toBe(42000);
 
     const train = await importBooking('trip-1', { event: { ...LODGING, kind: 'train', title: 'Train', outbound: { from: 'Porto', to: 'Lisbonne', arrival: '18:10', arrivalDays: 0 } }, expense: null, tickets: [] }, 'me', GROUP);
     expect(db.get('planEvents', train.eventId!)).toMatchObject({ visibility: 'private' });

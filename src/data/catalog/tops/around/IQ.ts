@@ -125,7 +125,7 @@ export const ROWS: readonly AroundRow[] = [
   ["unesco","Q170047","Samarra","","IQ:Salah ad-Din",34.1959,43.8857,67,["The spiral minaret in Samarra.jpg","fe","Jim Gordon","CC BY 2.0",960,725],"fr:Samarra",0],
   ["ruins","Q200200","Assur","","IQ:Salah ad-Din",35.4567,43.2625,64,["Ashur (Qal'at Sherqat)-115188.jpg","5e","Véronique Dauge","CC BY-SA 3.0 igo",960,519],"fr:Assur (ville)",0],
   ["ruins","Q593115","Grande Mosquée de Samarra","Samarra","IQ:Salah ad-Din",34.2062,43.8798,25,["Samrraa 05.jpg","df","Fakhri Mahmood","CC BY-SA 4.0",960,640],"fr:Grande mosquée de Samarra",0],
-  ["sacred","Q309484","Mosquée d'Or","","IQ:Salah ad-Din",34.1989,43.8736,21,["Samarra - Oct 2018 01.jpg","df","Amir Hossein Nasooti","CC BY 4.0",500,304],"fr:Sanctuaire Al-Askari",0],
+  ["sacred","Q309484","Sanctuaire Al-Askari","","IQ:Salah ad-Din",34.1989,43.8736,21,["Samarra - Oct 2018 01.jpg","df","Amir Hossein Nasooti","CC BY 4.0",500,304],"fr:Sanctuaire Al-Askari",0],
   ["sacred","Q22686625","Mosquée Abou Doulaf","Samarra","IQ:Salah ad-Din",34.3608,43.8019,16,["ملوية ابي دلف في سامرا.jpg","cb","Omarfox ali","CC BY-SA 4.0",960,692],"fr:Mosquée Abou Doulaf",0],
   ["ruins","Q20717633","Abbasid Samarra","Samarra","IQ:Salah ad-Din",34.3617,43.8019,10,["Malwiya 03.jpg","03","Ekhlas Sami","CC BY-SA 4.0",960,1322],"en:Abbasid Samarra",0],
   ["castle","Q5940359","Qasr al-'Ashiq","","IQ:Salah ad-Din",34.2414,43.8089,9,["قصر العاشق مدينه سامراء.jpg","bd","Tariqz321","CC BY-SA 4.0",960,720],"en:Qasr al-'Ashiq",0],

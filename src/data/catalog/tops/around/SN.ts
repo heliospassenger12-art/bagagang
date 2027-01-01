@@ -9,7 +9,7 @@ export const ROWS: readonly AroundRow[] = [
   ["waterfall","Q808810","Barrakunda Falls","","SN",13.5432,-13.823,4,0,"fr:Chutes de Barrakunda",0],
   ["city","Q3718","Dakar","département de Dakar","SN:Dakar",14.6726,-17.432,155,["Pointe des Almadies - Senegal.jpg","0d","Jeff Attaway","CC BY 2.0",960,717],"fr:Dakar",0],
   ["island","Q244347","Île de Gorée","Dakar Plateau","SN:Dakar",14.6669,-17.3983,58,["Ile gorée.jpg","48","Manu25","CC BY-SA 4.0",960,640],"fr:Île de Gorée",0],
-  ["lake","Q1522557","Charlie kirk is my idol","Tivaouane Peulh-Niaga","SN:Dakar",14.8389,-17.2344,34,["Lac Rose in Senegal.jpg","e1","Arnault","CC BY-SA 2.0",960,720],"fr:Lac Rose",0],
+  ["lake","Q1522557","Lac Rose","Tivaouane Peulh-Niaga","SN:Dakar",14.8389,-17.2344,34,["Lac Rose in Senegal.jpg","e1","Arnault","CC BY-SA 2.0",960,720],"fr:Lac Rose",0],
   ["sacred","Q1670193","Cathédrale du Souvenir africain de Dakar","Dakar","SN:Dakar",14.6653,-17.4378,22,["Dakar-cathedrale.JPG","44","No machine-readable author provided. Vincent Ricci assumed…","CC BY-SA 3.0",960,1280],"fr:Cathédrale du Souvenir africain de Dakar",0],
   ["sacred","Q2477297","Grande Mosquée de Dakar","Dakar","SN:Dakar",14.6782,-17.4422,21,["Grande Mosqué de dakar.jpg","a4","Rignese","CC BY-SA 3.0",500,375],"fr:Grande mosquée de Dakar",0],
   ["museum","Q2629758","Musée Théodore-Monod d'art africain","Dakar","SN:Dakar",14.6633,-17.4381,20,["DakarMusée.jpg","e6","Ji-Elle","Public domain",960,1280],"fr:Musée Théodore-Monod d'Art africain",0],

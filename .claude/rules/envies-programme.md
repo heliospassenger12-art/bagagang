@@ -142,3 +142,5 @@ paths:
 - **Photos du Programme** (`placeOfEvent`, `src/domain/eventPlace.ts`) : une étape montre la photo d'un lieu du catalogue
   seulement si le NOM et le POINT concordent. Transports : la ville sur son illustration (`CityBanner`), sinon son nom seul.
 - **Mobilité réduite** (31/12) : valise `packing-reduced` (papiers, matériel, traitements), proposée seulement si quelqu'un est coché dans « Qui vient ? ».
+- **Proposition de séjour réaliste** (1/01/2027) : jamais à une heure où le lieu est fermé ; sans horaires connus, musée ou monument avant 16 h (`mayStartAt`). Gorges, grottes, parcs de
+  plein air à la mauvaise saison : « à vérifier », jamais « fermé » (`oftenShutThen`). Sans aucune envie : les incontournables, deux par jour, jamais gardés comme envies.

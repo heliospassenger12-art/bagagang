@@ -16,6 +16,7 @@ import type { ISODateTime, PlanEvent, TimeZone } from '@/domain/types';
 import { AirportAccessCard } from '@/features/airport';
 import { ArrivalCard } from '@/features/arrival';
 import { errorMessage } from '@/features/common/errorMessage';
+import { undoable } from '@/features/common/undoToast';
 import { shareItemToChat } from '@/features/common/shareToChat';
 import { NextMealCard } from '@/features/discover/NextMealCard';
 import { PlacePreview } from '@/features/itinerary/PlacePreview';
@@ -24,6 +25,7 @@ import { OwnJourneyCard } from '@/features/journey/OwnJourneyCard';
 import { t, tn } from '@/i18n';
 import { NO_REMINDERS_HERE } from '@/services/calendar';
 import { haptics } from '@/services/haptics';
+import { withUndo } from '@/services/undo';
 import { deletePlanEvent, setPlanEventShare } from '@/services/planning';
 import { answerPlanEvent, carriesVoices } from '@/services/stepVoices';
 import { deleteTicket } from '@/services/tickets';
@@ -135,11 +137,13 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
     try {
       // On quitte d'abord la fiche : elle ne doit pas afficher « indisponible » pendant la suppression.
       back();
-      await deletePlanEvent(event.id, me.id);
-      // Un logement et sa confirmation n'ont qu'une fiche : ils partent ensemble.
-      if (stay) for (const ticket of tickets) if (canManage(ticket, me.id)) await deleteTicket(ticket.id, me.id);
+      const undo = await withUndo(event.tripId, async () => {
+        await deletePlanEvent(event.id, me.id);
+        // Un logement et sa confirmation n'ont qu'une fiche : ils partent ensemble.
+        if (stay) for (const ticket of tickets) if (canManage(ticket, me.id)) await deleteTicket(ticket.id, me.id);
+      });
       haptics.success();
-      toast.show(t('planning.detail.deleted'), { tone: 'success' });
+      toast.show(t('planning.detail.deleted'), undoable(undo, { tone: 'success' }));
     } catch (error) {
       toast.show(errorMessage(error, { forbidden: t('planning.form.forbidden') }), { tone: 'danger' });
     }

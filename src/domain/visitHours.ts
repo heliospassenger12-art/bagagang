@@ -47,6 +47,7 @@ const USUAL: Readonly<Record<PlaceKind, readonly StartRange[]>> = {
   waterPark: [between(10, 14)],
   park: STROLL,
   viewpoint: STROLL,
+  lake: STROLL,
   neighborhood: STROLL,
   harbor: STROLL,
   beach: STROLL,
@@ -124,4 +125,29 @@ export function visitStarts(place: Pick<Place, 'kind' | 'hours' | 'topKind'>, da
   // Un bar qui ferme à 18 h : au plus près de son heure habituelle.
   const best = usual[0]?.from ?? 0;
   return inside.map(({ from, to }) => ({ from: Math.min(Math.max(best, from), to), to }));
+}
+
+/** Des portes et un guichet : sans horaires connus, on n'y envoie personne en fin de journée. */
+const CLOSES_EARLY: readonly string[] = ['monument', 'museum', 'church', 'library', 'artsCentre', 'aquarium', 'zoo', 'themePark', 'waterPark'];
+const LAST_ENTRY = 16 * 60;
+
+/** Peut-on proposer d'y commencer à cette heure ? Ses horaires commandent ; sans eux, un musée ou un monument se visite avant 16 h. */
+export function mayStartAt(place: { kind?: string; hours?: string | null }, day: ISODate, minutes: number, durationMin: number): boolean {
+  const open = openingOn(place.hours, day);
+  if (!open) return !CLOSES_EARLY.includes(place.kind ?? '') || minutes <= LAST_ENTRY;
+  return open.some(({ start, end }) => start <= minutes && minutes + Math.min(durationMin, 60) <= end);
+}
+
+const SHUT_IN_WINTER = /\b(gorges?|grottes?|gouffres?|aven|cavernes?|accrobranche|parc aquatique|water ?park|aquapark)\b/iu;
+const SUMMER_KINDS: readonly string[] = ['waterPark', 'themePark', 'adventurePark', 'zipLine', 'viaFerrata', 'miniGolf'];
+
+/**
+ * Beaucoup de gorges, de grottes et de parcs de plein air ferment à la mauvaise saison, et la carte ne l'écrit presque jamais. On ne dit
+ * donc pas « fermé » : on dit de vérifier. Novembre à mars au nord, mai à septembre au sud ; rien près de l'équateur, ni si l'on a ses dates.
+ */
+export function oftenShutThen(place: { name: string; kind?: string; topKind?: string; hours?: string | null; latitude: number }, day: ISODate): boolean {
+  if (Math.abs(place.latitude) < 30) return false;
+  const month = Number(day.slice(5, 7));
+  const cold = place.latitude > 0 ? month >= 11 || month <= 3 : month >= 5 && month <= 9;
+  return cold && !openingOn(place.hours, day) && (SUMMER_KINDS.includes(place.kind ?? '') || place.topKind === 'canyon' || SHUT_IN_WINTER.test(place.name));
 }

@@ -34,6 +34,7 @@ import { sealStoredPapers } from '@/services/paperVault';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
 import { startSync, stopSync } from '@/services/sync/engine';
 import { relinkMyTickets } from '@/services/tickets';
+import { dropHeldFiles } from '@/services/undo';
 import { keepSiteData } from '@/services/webApp';
 import { orientation } from '@/services/orientation';
 
@@ -57,6 +58,8 @@ export function useBackgroundTasks(): void {
   // Préparation des notifications + ouverture de l'événement au toucher d'un rappel.
   useEffect(() => {
     if (!hydrated) return undefined;
+    // Fichiers d'une suppression que l'app, fermée trop tôt, n'a pas eu le temps d'effacer.
+    void dropHeldFiles();
     void configureNotifications({ channelName: t('common.remindersChannel') });
     return addNotificationResponseListener((data) => {
       const tripId = typeof data.tripId === 'string' ? data.tripId : '';

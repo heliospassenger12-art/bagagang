@@ -141,6 +141,8 @@ export const common = {
   agenda: {
     hint: 'Touchez pour ouvrir. Appui long pour déplacer.',
   },
+  /** Dans le bandeau d'une suppression. */
+  undo: 'Annuler',
   ui: {
     increase: 'Augmenter',
     decrease: 'Diminuer',

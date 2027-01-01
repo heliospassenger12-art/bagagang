@@ -41,6 +41,22 @@ export const home = {
     after: 'Ensuite, ouvrez toujours BagaGang par son icône : ce que vous changez dans Safari n’y arrive plus.',
     lock: 'Votre code d’ouverture ne suit pas non plus : remettez-le dans l’appli, dans Réglages › Sécurité.',
   },
+  /** « Garder une copie » : les voyages de cet appareil dans un fichier, pour ne pas tout perdre avec lui. */
+  copy: {
+    title: 'Garder une copie',
+    hint: 'Un fichier, pour ne pas tout perdre',
+    code: 'Notez ce code : sans lui, la copie ne s’ouvre pas.',
+    file: 'Rangez ensuite le fichier ailleurs : dans Fichiers, ou envoyez-le-vous par e-mail.',
+    save: 'Enregistrer le fichier',
+    done: 'Copie faite. Gardez le code avec.',
+    note: 'Mes voyages BagaGang (illisibles sans leur code). À reprendre dans BagaGang : Réglages, « Reprendre une copie ».',
+    stays: 'Restent sur cet appareil : les photos, les films, les cartes postales, les fichiers des billets, « Mes papiers » et « Mes logements ».',
+    sealed: 'La copie est illisible sans son code, et BagaGang ne la reçoit pas.',
+    again: 'Elle ne bouge plus ensuite : refaites-en une après de gros changements.',
+    resume: 'Reprendre une copie',
+    resumeHint: 'Depuis un fichier enregistré',
+    bad: 'Ce fichier n’est pas une copie de BagaGang.',
+  },
   resume: {
     title: 'Reprendre mes voyages',
     hint: 'Restés dans Safari',

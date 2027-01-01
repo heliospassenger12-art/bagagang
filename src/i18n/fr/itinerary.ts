@@ -86,6 +86,7 @@ export const itinerary = {
     tripMessage:
       'Ajoutez un vol, un hébergement ou une visite avec son heure. Placez-la ensuite sur la carte : elle y apparaît, reliée aux autres.',
     dayTitle: 'Rien de prévu ce jour-là',
+    dayStay: 'Vous dormez à « {name} ».',
     dayMessage: 'Ajoutez une étape : elle sera créée pour {date}, et vous choisirez son heure.',
     noPointTitle: 'Aucune étape sur la carte',
     noPointMessage:

@@ -51,5 +51,6 @@ export function WhatToDo({ ctx }: { ctx: TripContext }) {
 }
 
 const styles = StyleSheet.create({
-  tile: { width: 88, height: 80, alignItems: 'center', justifyContent: 'center', gap: 6 },
+  // Texte agrandi dans Safari : la tuile grandit avec lui, elle ne coupe pas « Bien manger ».
+  tile: { minWidth: 88, minHeight: 80, padding: 4, alignItems: 'center', justifyContent: 'center', gap: 6 },
 });

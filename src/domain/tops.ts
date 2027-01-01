@@ -94,7 +94,8 @@ export function decodeTop(row: TopRow, atlas: TopAtlas): TopPlace {
     id,
     name,
     town: town || null,
-    areas: where.split('|').map((area) => {
+    // Sans région : un territoire que l'atlas ne range nulle part (île Bouvet). Il reste dans le top du monde.
+    areas: where.split('|').filter(Boolean).map((area) => {
       const country = area.slice(0, 2);
       const region = area.slice(3) || null;
       return { country, region, continent: atlas.regions[area] ?? atlas.countries[country]?.[1] ?? null };

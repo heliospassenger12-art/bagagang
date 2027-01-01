@@ -94,6 +94,7 @@ export function siteTiles(index: SiteIndex, layer: SiteLayer, { latitude, longit
 /** Jusqu'où l'on va pour cela (km), et combien on en garde : les plus proches. */
 type Rule = readonly [family: string, km: number, most: number];
 const WATER: readonly PlaceKind[] = ['beach', 'swimming', 'harbor', 'waterSport'];
+/** Les lacs à part : une plage ne perd plus sa place pour cinquante étangs. */
 
 function ruleFor(job: CatalogJob, place: Place): Rule {
   const { kind } = place;
@@ -101,6 +102,7 @@ function ruleFor(job: CatalogJob, place: Place): Rule {
     case 'visit':
       if (FUN_PARK_KINDS.includes(kind)) return ['parcs', 30, 60];
       if (WATER.includes(kind)) return ['eau', 20, 80];
+      if (kind === 'lake') return ['lacs', 20, 30];
       if (kind === 'park') return ['jardins', 8, 60];
       // À part : une grande ville a quarante églises avant son premier musée.
       return kind === 'church' || kind === 'market' ? [kind, 15, 40] : ['visites', 15, 200];

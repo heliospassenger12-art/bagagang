@@ -5,7 +5,6 @@ import type { AroundRow } from '@/domain/aroundPlaces';
 export const ROWS: readonly AroundRow[] = [
   ["city","Q1865","Kuala Lumpur","Malaisie","MY",3.1478,101.6953,198,["Kuala Lumpur with Petronas Towers.jpg","ff","thomasgl","Public domain",500,320],"fr:Kuala Lumpur",0],
   ["city","Q182378","Putrajaya","Malaisie","MY",2.93,101.69,90,["Putrajaya Collage.jpg","ac","See above. Compilation by Fazley Fadzil .","CC BY-SA 4.0",960,533],"fr:Putrajaya",0],
-  ["island","Q36117","Bornéo","","BN|ID|MY",-1.0,114.0,60,["Gunung Kongkemul Borneo.png","e8","NASA","Public domain",960,711],"fr:Bornéo",0],
   ["nationalpark","Q3663554","Parc national d'Endau-Rompin","","MY",2.4389,103.273,31,["Kincin.jpg","f6","Ondřej Žváček","CC BY 2.5",960,660],"en:Endau-Rompin National Park",0],
   ["island","Q1936216","Récif Swallow","","MY",7.5,113.75,20,["Swallow Reef10.jpg","7d","matthew lee","CC BY 2.0",960,720],"fr:Récif Swallow",0],
   ["lake","Q1420437","Kenyir Lake","","MY",5.0,102.8,18,["Kenyir Lake 1.JPG","b1","RoB","CC BY-SA 3.0",960,720],"en:Kenyir Lake",0],

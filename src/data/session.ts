@@ -42,6 +42,10 @@ export interface SessionState {
   moreContrast: boolean;
   /** Par liste : masquer les éléments effectués. */
   hideDoneByChecklist: Record<ID, boolean>;
+  /** Fichiers d'une suppression encore annulable (`services/undo.ts`) : effacés au lancement suivant si l'app s'est fermée avant. */
+  leavingFiles?: string[];
+  /** La saisie en cours quand l'app est passée derrière (`features/common/useDraft.ts`). */
+  draft?: { key: string; at: number; value: object } | null;
   /** Atelier : les faux voyageurs répondent dans le chat. Ignoré hors développement (`services/chat.ts`). */
   simulateReplies: boolean;
   /** Sons de l'app (toucher, message, étape validée). Activés par défaut. */

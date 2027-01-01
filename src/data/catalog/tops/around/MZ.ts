@@ -27,7 +27,7 @@ export const ROWS: readonly AroundRow[] = [
   ["beach","Q33332218","Plage de Barra","","MZ:Inhambane",-23.7931,35.5181,3,0,"fr:Plage de Barra",0],
   ["mountain","Q1353678","Mont Binga","District de Sussundenga","MZ:Manica",-19.7742,33.0606,11,["Mt Binga Mozambique.JPG","38","Axel Bohnstedt","CC BY-SA 3.0",960,720],"fr:Mont Binga",0],
   ["sacred","Q127722","Cathédrale Notre-Dame-de-l'Immaculée-Conception de Maputo","District de KaMpfumo","MZ:Maputo",-25.969,32.575,19,["Cathedral of maputo 05.jpg","79","Alexander Leisser","CC BY-SA 4.0",960,1444],"fr:Cathédrale Notre-Dame-de-l'Immaculée-Conception de Maputo",0],
-  ["museum","Q2944171","Natural History Museum of Mozambique","","MZ:Maputo",-25.9773,32.5869,15,["Museu de História Natural.jpg","35","James and Alex BonTempo from Baltimore, USA","CC BY-SA 2.0",500,667],"es:Museo de historia natural de Mozambique",0],
+  ["museum","Q2944171","Musée d’histoire naturelle de Maputo","","MZ:Maputo",-25.9773,32.5869,15,["Museu de História Natural.jpg","35","James and Alex BonTempo from Baltimore, USA","CC BY-SA 2.0",500,667],"es:Museo de historia natural de Mozambique",0],
   ["island","Q2306773","Inhaca","KaNyaka","MZ:Maputo",-26.0167,32.95,9,["Inhaca - Board with Map.jpg","5c","Meraj Chhaya from Johannesburg, South Africa","CC BY 2.0",960,861],"fr:Île Inhaca",0],
   ["island","Q331099","Île de Mozambique","district de Ilha de Moçambique","MZ:Nampula",-15.0367,40.7328,69,["Beach cleaning.jpg","cc","Rosino","CC BY-SA 2.0",960,720],"fr:Île de Mozambique",0],
   ["sacred","Q4992162","Chapelle de Nossa Senhora de Baluarte","île de Mozambique","MZ:Nampula",-15.0289,40.7446,7,["Nossa Senhora do Baluarte.jpg","65","Erik Cleves Kristensen","CC BY 2.0",960,720],"fr:Chapelle Nossa Senhora de Baluarte",0],

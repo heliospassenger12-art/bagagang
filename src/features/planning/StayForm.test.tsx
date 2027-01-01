@@ -30,6 +30,7 @@ jest.mock('@/ui', () => {
     useToast: () => ({ show: jest.fn() }),
   };
 });
+jest.mock('@/features/common/useDraft', () => ({ savedDraft: () => null, useDraft: () => undefined }));
 jest.mock('./StayTiles', () => {
   const { createElement: h } = jest.requireActual('react');
   const { View } = jest.requireActual('react-native');

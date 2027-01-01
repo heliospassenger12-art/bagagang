@@ -305,7 +305,7 @@ export async function removeMember(tripId: ID, userId: ID, actorId: ID): Promise
 }
 
 /** Vrai si une ligne restante (d'un autre voyage) utilise encore ce fichier : on ne doit alors pas l'effacer. */
-function isFileStillUsed(path: string): boolean {
+export function isFileStillUsed(path: string): boolean {
   return (
     db.list('media', (row) => row.file === path || row.thumbnailFile === path).length > 0 ||
     db.list('messages', (row) => row.mediaFile === path || row.mediaThumbnailFile === path).length > 0 ||

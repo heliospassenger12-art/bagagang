@@ -138,7 +138,7 @@ export const ROWS: readonly AroundRow[] = [
   ["ruins","Q1632701","Huaca Prieta","","PE:La Libertad",-7.924,-79.307,8,["Huaca Prieta-3.jpg","98","AlisonRuthHughes","CC BY-SA 4.0",500,283],"fr:Huaca Prieta",0],
   ["ruins","Q289725","Huaca del Dragón","","PE:La Libertad",-8.0764,-79.0491,6,["HuacaDelDragon.jpg","49","Veronique Debord","CC BY-SA 2.0",960,640],"en:Huaca del Dragón",0],
   ["sacred","Q5657325","Cathédrale Sainte-Marie","","PE:Lambayeque",-6.7717,-79.8376,26,["Cathedral of Chiclayo.jpg","03","Cifras Confiables","CC BY-SA 4.0",960,1280],"fr:Cathédrale Sainte-Marie de Chiclayo",0],
-  ["ruins","Q2716571","Sipán","","PE:Lambayeque",-6.8013,-79.6019,13,["HuacaRajada3.JPG","4a","Catatine","CC BY-SA 4.0",960,720],"fr:Huaca Rajada",0],
+  ["ruins","Q2716571","Huaca Rajada (Sipán)","","PE:Lambayeque",-6.8013,-79.6019,13,["HuacaRajada3.JPG","4a","Catatine","CC BY-SA 4.0",960,720],"fr:Huaca Rajada",0],
   ["ruins","Q1677131","Túcume","","PE:Lambayeque",-6.5158,-79.8442,10,["Site of Túcume 04.jpg","4f","Bernard Gagnon","CC BY-SA 3.0",960,643],"fr:Túcume",0],
   ["ruins","Q523757","Ventarron","","PE:Lambayeque",-6.8059,-79.7596,8,["Huaca Ventarrón - Vista frontal.jpg","df","Enrique Jara","CC BY-SA 4.0",500,333],"en:Ventarron",0],
   ["ruins","Q13189531","Batán Grande","","PE:Lambayeque",-6.47,-79.796,6,["Huaca El Loro (El oro) - Vista desde el Cerro Las Salinas.jpg","70","Enrique Jara","CC BY-SA 4.0",500,276],"fr:Batán Grande",0],

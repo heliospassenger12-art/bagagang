@@ -5,6 +5,7 @@ import type { TripContext } from '@/data/hooks';
 import { MAX_PLANNED_GUESTS, plannedGuestsOf } from '@/domain/plannedGuests';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t, tn } from '@/i18n';
+import { useMissingAdults } from '@/services/accountPeople';
 import { haptics } from '@/services/haptics';
 import { setPlannedGuests } from '@/services/trips';
 import { Button, Card, Chip, Icon, InfoButton, Text, TextField, useTheme, useToast } from '@/ui';
@@ -20,6 +21,7 @@ export function PlannedGuestsCard({ ctx }: { ctx: TripContext }) {
   const toast = useToast();
   const guests = plannedGuestsOf(trip);
   const canEdit = trip.createdBy === me.id;
+  const missing = useMissingAdults(trip, me.id);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -105,7 +107,7 @@ export function PlannedGuestsCard({ ctx }: { ctx: TripContext }) {
           </View>
         ) : null}
         <Text variant="caption" tone="tertiary" testID="planned-guests-total">
-          {tn('trip.planned.total', total)}
+          {missing > 0 ? tn('trip.planned.missing', missing) : tn('trip.planned.total', total)}
         </Text>
       </View>
     </Card>

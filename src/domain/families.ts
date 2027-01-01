@@ -29,7 +29,7 @@ const SHELVES_OF: Readonly<Record<FamilyKey, readonly ShelfKey[]>> = {
 /** Genres en plus de ceux des rayons : tout lieu proposé a sa famille (testé). */
 const ALSO: Readonly<Partial<Record<FamilyKey, readonly PlaceKind[]>>> = {
   see: ['harbor'],
-  nature: ['park', 'viewpoint', 'beach', 'harbor', 'horseRiding', 'nordicSki', 'snowshoe', 'skiTour'],
+  nature: ['park', 'viewpoint', 'lake', 'beach', 'harbor', 'horseRiding', 'nordicSki', 'snowshoe', 'skiTour'],
   fun: ['escapeGame', 'arcade', 'guide', 'travelAgency'],
   relax: ['gym', 'library'],
   shop: ['skiShop', 'localShop'],

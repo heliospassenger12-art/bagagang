@@ -17,7 +17,7 @@ export const ROWS: readonly AroundRow[] = [
   ["theatre","Q17068907","Théâtre national de Somalie","Mogadiscio","SO:Banaadir",2.0374,45.3375,10,["National Theatre of Somalia.jpg","0a","UNSOM UN Photo / Mukhtar Nuur","Public domain",960,640],"fr:Théâtre national de Somalie",0],
   ["beach","Q25108684","Lido Beach, Mogadishu","Mogadiscio","SO:Banaadir",2.0398,45.3637,6,["Lido Beach 2023B.jpg","91","Dan Sloan","CC BY-SA 2.0",960,640],"en:Lido Beach, Mogadishu",0],
   ["lighthouse","Q135438856","Mogadishu Lighthouse","Mogadiscio","SO:Banaadir",2.0323,45.3453,4,["On a desserted beach in Mogadishu, Somalia in Dec 2024 (cropped).jpg","47","Drew Binsky","CC BY-SA 4.0",960,1091],"en:Mogadishu Lighthouse",0],
-  ["sacred","Q186169","Fakr ad-Din Mosque","Mogadiscio","SO:Banaadir",2.0335,45.3429,21,0,"en:Fakhr al-Din Mosque",0],
+  ["sacred","Q186169","Mosquée Fakr ad-Din","Mogadiscio","SO:Banaadir",2.0335,45.3429,21,0,"en:Fakhr al-Din Mosque",0],
   ["mountain","Q649162","Shimbiris","","SO:Sanaag",10.7358,47.245,14,["Somalia Topography en.png","3c","Sadalmelik","Public domain",960,1165],"fr:Shimbiris",0],
   ["city","Q168652","Hargeisa","","SO:Woqooyi Galbeed",9.5656,44.0606,88,["HargeisaDrone.jpg","0b","Somaliland.com","Public domain",500,499],"fr:Hargeisa",0],
   ["ruins","Q18169328","Gaanlibah","district de Hargeïsa","SO:Woqooyi Galbeed",9.8614,44.8149,5,["Gacan Libaax, Somaliland.jpg","e0","Siirski","Public domain",960,639],"fr:Gaanlibah",0],

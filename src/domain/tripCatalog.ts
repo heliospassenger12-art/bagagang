@@ -300,9 +300,9 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
  * Les fichiers du site ont gagné quelque chose ce jour-là : une liste gardée avant est RELUE sur le site (sans rien demander à
  * OpenStreetMap). Stades de Wikidata ; cuisine et régimes des restos ; puis,
  * partout, l'adresse la plus proche, des sites, des menus et des tables reconnues (`scripts/stay/adresses.mjs`) ; l'accès en fauteuil,
- * les toilettes adaptées et le matériel médical (`scripts/stay/acces.mjs`).
+ * les toilettes adaptées et le matériel médical (`scripts/stay/acces.mjs`) ; les lacs à part des baignades (`docs/baignade`).
  */
-const SITE_SINCE = Date.parse('2027-01-01T06:28:00Z');
+const SITE_SINCE = Date.parse('2027-01-01T19:53:00Z');
 /** Relevé d'avant ce jour : la partie est datée du jour où on l'a lue. Sans cela, elle serait relue à chaque ouverture. */
 export const datedWhenRead = (at: string): boolean => Date.parse(at) < SITE_SINCE;
 const isOld = (entry: { at: string } | undefined): boolean => !!entry && datedWhenRead(entry.at);

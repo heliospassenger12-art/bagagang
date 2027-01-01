@@ -4,8 +4,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
-import { formatTime } from '@/domain/dates';
+import { formatTime, zonedDayOf } from '@/domain/dates';
 import { startTimeKnown } from '@/domain/eventTime';
+import { canView } from '@/domain/permissions';
+import { stayOn } from '@/domain/stayNights';
 import { todayPlan } from '@/domain/todayPlan';
 import type { PlanEvent } from '@/domain/types';
 import { useNow, useWatching } from '@/features/live/useLiveTransit';
@@ -15,7 +17,7 @@ import { Card, Icon, PressableScale, Text, useTheme } from '@/ui';
 
 const MINUTE = 60_000;
 
-/** Pendant le voyage : ce que j'ai de prévu maintenant, puis juste après. Rien de prévu : pas de carte. */
+/** Pendant le voyage : ce que j'ai de prévu maintenant, puis juste après, et où je dors ce soir. Rien de tout cela : pas de carte. */
 export function TodayCard({ ctx }: { ctx: TripContext }) {
   const { trip, tripId, me } = ctx;
   const { colors, spacing } = useTheme();
@@ -24,7 +26,9 @@ export function TodayCard({ ctx }: { ctx: TripContext }) {
   const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
   const subgroups = useRows('subgroups', (row) => row.tripId === tripId, [tripId]);
   const plan = useMemo(() => todayPlan(events, me.id, trip, subgroups, time), [events, me.id, trip, subgroups, time]);
-  if (!plan.now && !plan.next && !plan.someTime) return null;
+  const tonight = useMemo(() => stayOn(events.filter((event) => canView(event, me.id, trip)), zonedDayOf(new Date(time).toISOString(), trip.timezone)), [events, me.id, trip, time]);
+  const planned = !!(plan.now || plan.next || plan.someTime);
+  if (!planned && !tonight) return null;
 
   const timeOf = (event: PlanEvent) => (startTimeKnown(event) ? formatTime(event.startsAt, event.startTimezone) : t('planning.timeMissing'));
   const line = (event: PlanEvent, label: string, when: string, strong: boolean, testID = strong ? 'today-now' : 'today-next') => (
@@ -58,6 +62,8 @@ export function TodayCard({ ctx }: { ctx: TripContext }) {
       {plan.next
         ? line(plan.next, t(plan.nextIsTomorrow ? 'trip.today.tomorrow' : plan.now || plan.someTime ? 'trip.today.next' : 'trip.today.first'), timeOf(plan.next), !plan.now && !first)
         : null}
+      {planned && tonight ? rule : null}
+      {tonight ? line(tonight, t('trip.today.tonight'), tonight.location.trim() || t('trip.today.stay'), false, 'today-stay') : null}
     </Card>
   );
 }

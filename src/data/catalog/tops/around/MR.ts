@@ -7,7 +7,7 @@ export const ROWS: readonly AroundRow[] = [
   ["lighthouse","Q7294669","Ras Nouadhibou lighthouse","","MR",20.7724,-17.0476,3,["Cap Blanc - buildings - 2005-01-30 at 04-39-53.jpg","8f","Edwin","CC BY 2.0",960,720],"en:Cap Blanc Lighthouse",0],
   ["nationalpark","Q1209241","Parc national du Diawling","","MR",16.4167,-16.35,10,0,"fr:Parc national du Diawling",0],
   ["unesco","Q2845953","Anciens ksour de Ouadane, Chinguetti, Tichitt et Oualata","","MR:Adrar|MR:Hodh Ech Chargui|MR:Tagant",20.9289,-11.6236,16,["مسجد شنقيط التاريخي.jpg","11","Mohamed Natti","CC BY-SA 4.0",960,720],"fr:Anciens ksour de Ouadane, Chinguetti, Tichitt et Oualata",0],
-  ["sacred","Q2667425","Chinguetti Mosque","Chinguetti","MR:Adrar",20.4633,-12.3667,15,["مسجد شنقيط التاريخي.jpg","11","Mohamed Natti","CC BY-SA 4.0",960,720],"en:Chinguetti Mosque",0],
+  ["sacred","Q2667425","Mosquée de Chinguetti","Chinguetti","MR:Adrar",20.4633,-12.3667,15,["مسجد شنقيط التاريخي.jpg","11","Mohamed Natti","CC BY-SA 4.0",960,720],"en:Chinguetti Mosque",0],
   ["ruins","Q639003","Azougui","Aïn Ehel Taya","MR:Adrar",20.5662,-13.1055,11,["AzouguiArchaeologicalSite.jpg","65","Clemens Schmillen","CC BY-SA 4.0",960,620],"fr:Azougui",0],
   ["nationalpark","Q539518","Parc national du Banc-d'Arguin","","MR:Dakhlet Nouadhibou",20.2347,-16.1089,39,["PNBA 43.JPG","43","Kokopelado","CC BY-SA 3.0",960,720],"fr:Parc national du Banc-d'Arguin",0],
   ["island","Q651207","Arguin","","MR:Dakhlet Nouadhibou",20.6033,-16.4614,27,["AMH-6744-NA View of Arguin castle.jpg","63","Johannes Vingboons","Public domain",960,730],"fr:Île d'Arguin",0],

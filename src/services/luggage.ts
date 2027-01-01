@@ -102,6 +102,9 @@ async function isSaved(): Promise<boolean> {
   return (await stored('escale.db.v1', pickTables())) && (await stored('escale.session.v1', session.get()));
 }
 
+/** Ce texte contient une valise (ouverte ou non avec le bon code). */
+export const isLuggage = (text: string): boolean => text.length <= MOST_TEXT && LUGGAGE.test(text);
+
 /** Défait la valise trouvée dans `text`, avec le code tapé ou, sans lui, celui que l'iPhone a recopié. */
 export async function unpackLuggage(text: string, typed?: string): Promise<Resumed> {
   const [, saltText, sealed] = (text.length <= MOST_TEXT && LUGGAGE.exec(text)) || [];

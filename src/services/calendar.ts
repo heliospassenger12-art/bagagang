@@ -27,7 +27,7 @@ export const addToCalendar = (content: string, fileName: string): Promise<Calend
 /** Une trace de randonnée, pour une appli de carte ou une montre. Même règle : dans le toucher, sur le site seulement. */
 export const handTrace = (content: string, fileName: string): Promise<CalendarOutcome> => handFile(content, fileName, 'application/gpx+xml', onIphone());
 
-async function handFile(content: string, fileName: string, type: string, share: boolean): Promise<CalendarOutcome> {
+export async function handFile(content: string, fileName: string, type: string, share: boolean): Promise<CalendarOutcome> {
   if (!NO_REMINDERS_HERE || typeof document === 'undefined') return 'failed';
   try {
     if (share) {

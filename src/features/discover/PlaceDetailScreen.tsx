@@ -14,6 +14,7 @@ import { placePhones } from '@/domain/phone';
 import { mealSuggestions, needsOnSiteCheck, scorePlace, slotInstant, type Place } from '@/domain/places';
 import { momentStartMinutes } from '@/domain/programDraft';
 import type { User } from '@/domain/types';
+import { oftenShutThen } from '@/domain/visitHours';
 import { errorMessage } from '@/features/common/errorMessage';
 import { DetailRow } from '@/features/planning/DetailRow';
 import { PartnerMention } from '@/features/partners';
@@ -249,6 +250,16 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
           ))}
           {needsAccess && !place.wheelchair ? <Badge text={accessLabel(place)} tone="neutral" /> : null}
         </View>
+        {place.kind === 'lake' || place.kind === 'swimming' ? (
+          <Text variant="footnote" tone="secondary" testID="place-swim-note">
+            {t('discover.place.swimNote')}
+          </Text>
+        ) : null}
+        {oftenShutThen(place, trip.startDate) ? (
+          <Text variant="footnote" tone="secondary" testID="place-season-note">
+            {t('discover.place.seasonNote')}
+          </Text>
+        ) : null}
         {needsOnSiteCheck(place.kind) ? (
           <Text variant="footnote" tone="secondary" testID="place-thrill-note">
             {t('discover.place.thrillNote')}

@@ -24,7 +24,7 @@ export const ROWS: readonly AroundRow[] = [
   ["cave","Q2088062","Grotte de Philipp","","NA:Erongo",-21.7999,15.6402,3,["Phillips Cave Erongo Namibia.JPG","e8","F igy","CC BY-SA 3.0",960,720],"fr:Grotte de Philipp",0],
   ["cave","Q1017372","Paradis du Bushman","","NA:Erongo",-21.7884,15.6258,3,["2008-06-28 11-13-23 Namibia Erongo Uigaran.JPG","1a","Hansueli Krapf This file was uploaded with Commonist .","CC BY-SA 3.0",960,720],"fr:Paradis du Bushman",0],
   ["city","Q3935","Windhoek","","NA:Khomas",-22.57,17.0836,90,["Windhoek-Skyline.jpg","a1","Bries","CC BY-SA 2.5",960,643],"fr:Windhoek",0],
-  ["sacred","Q1087458","Christ Church, Windhoek","Windhoek","NA:Khomas",-22.5678,17.0872,36,["Iglesia de Cristo, Windhoek, Namibia, 2018-08-04, DD 05.jpg","6d","Diego Delso","CC BY-SA 4.0",960,806],"en:Christ Church, Windhoek",0],
+  ["sacred","Q1087458","Christuskirche de Windhoek","Windhoek","NA:Khomas",-22.5678,17.0872,36,["Iglesia de Cristo, Windhoek, Namibia, 2018-08-04, DD 05.jpg","6d","Diego Delso","CC BY-SA 4.0",960,806],"en:Christ Church, Windhoek",0],
   ["museum","Q325241","Alte Feste","Windhoek","NA:Khomas",-22.5693,17.0884,21,["Alte Feste Windhoek (Aussenansicht).jpg","9d","Alexander Johmann","CC BY-SA 2.0",960,720],"fr:Alte Feste",0],
   ["castle","Q3884636","Sanderburg","Windhoek","NA:Khomas",-22.5744,17.0925,8,["Sanderburg.jpg","aa","Pgallert","CC BY-SA 3.0",960,649],"en:Sanderburg",0],
   ["museum","Q28196088","Musée Mémorial de l'Indépendance","Windhoek","NA:Khomas",-22.5686,17.088,7,["National Museum of Namibia.jpg","6a","IUM 240052021","CC BY-SA 4.0",500,666],"fr:Musée Mémorial de l'Indépendance",0],

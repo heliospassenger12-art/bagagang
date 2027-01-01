@@ -199,6 +199,7 @@ export const discover = {
     beach: 'Plage',
     waterSport: 'Sport nautique',
     swimming: 'Baignade',
+    lake: 'Lac',
     harbor: 'Port',
     themePark: 'Parc d’attractions',
     waterPark: 'Parc aquatique',
@@ -388,8 +389,8 @@ export const discover = {
     explain:
       'Les étoiles « Coup de cœur BagaGang » sont une sélection de la rédaction de BagaGang, pas des avis de clients.',
     explainVenue: 'Nom, emplacement et nombre de places : Wikidata.',
-    osm: 'Lieu OpenStreetMap · sans note',
-    wikidata: 'Lieu Wikidata · sans note',
+    osm: 'Pas de note : les infos viennent de la carte OpenStreetMap',
+    wikidata: 'Pas de note : les infos viennent de Wikipédia',
   },
 
   /** Renommée (docs/popularite : articles et lectures de Wikipédia, guides de voyage) : des mots, jamais des étoiles ni une note. */
@@ -740,6 +741,8 @@ export const discover = {
     staying: '{duration} sur place',
     booking: 'Réservation conseillée',
     // Sensations fortes : l'app ne connaît aucune règle (âge, poids, encadrement).
+    swimNote: 'Avant de vous baigner, vérifiez sur place que c’est permis et surveillé.',
+    seasonNote: 'Ce genre de lieu ferme souvent à cette saison : vérifiez ses dates avant d’y aller.',
     thrillNote: 'Encadrement et conditions à vérifier sur place.',
     // Faits écrits dans OpenStreetMap, affichés tels quels.
     facts: {

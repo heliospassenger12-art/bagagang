@@ -150,7 +150,7 @@ export const ROWS: readonly AroundRow[] = [
   ["unesco","Q4680630","Ensemble sculptural de Constantin Brâncuși à Târgu Jiu","","RO:Gorj",45.0374,23.2854,15,["Parcul coloanei infinitului.jpg","d0","Korinna","CC BY-SA 3.0 ro",960,721],"fr:Ensemble sculptural de Constantin Brâncuși à Târgu Jiu",0],
   ["mountain","Q897451","Parângu Mare","","RO:Gorj|RO:Hunedoara",45.3403,23.5408,7,["ParanguMare.jpg","c3","Sbodash at English Wikipedia","Public domain",960,720],"fr:Parângu Mare",0],
   ["cave","Q4410491","Peștera Muierilor","Baia de Fier","RO:Gorj",45.1919,23.7569,7,["Pestera Muierii (2).jpg","a4","Cristian Bortes","CC BY 2.0",960,720],"fr:Peștera Muierilor",0],
-  ["lake","Q1029508","Lac Roșu","","RO:Harghita",46.7893,25.7869,18,["Lacul Rosu 092.jpg","33","No machine-readable author provided. Laurap assumed (based…","Public domain",960,720],"en:Red Lake (Romania)",0],
+  ["lake","Q1029508","Lac Rouge","","RO:Harghita",46.7893,25.7869,18,["Lacul Rosu 092.jpg","33","No machine-readable author provided. Laurap assumed (based…","Public domain",960,720],"en:Red Lake (Romania)",0],
   ["castle","Q6710829","Château Lázár","Lăzarea","RO:Harghita",46.7492,25.5305,7,["Castelul Lazar - Lăzarea.jpg","3c","Octavian Manescu","CC BY-SA 3.0 ro",960,720],"fr:Château Lázár",0],
   ["castle","Q614686","Château Mikó de Miercurea-Ciuc","Miercurea-Ciuc","RO:Harghita",46.3561,25.8028,5,["RO HR Miercurea Ciuc Miko castle.jpg","b9","Andrei Stroe","CC BY-SA 3.0",960,627],"fr:Château Mikó",0],
   ["castle","Q126576","Château de Hunedoara","","RO:Hunedoara",45.7491,22.8883,37,["Castelul Corvinilor HD.jpg","b4","Carcea Daniel","CC BY-SA 3.0 ro",960,640],"fr:Château de Hunedoara",0],

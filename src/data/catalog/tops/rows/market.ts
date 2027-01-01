@@ -62,7 +62,7 @@ export const ROWS: readonly TopRow[] = [
   ["Q113412747","Marché de l'Abaceria","Gràcia","ES:Catalogne",41.4021,2.1595,2,["Mercat de l'Abaceria Central.JPG","fd","Jordiferrer","CC BY-SA 3.0",960,720],"fr:Marché de l'Abaceria",0],
   ["Q27869258","Mercat Marsans","Cornellà de Llobregat","ES:Catalogne",41.3614,2.075,2,["Mercat Marsans de Cornellà de Llobregat.png","f7","Josepnogue","CC BY-SA 4.0",960,541],"en:Mercat Marsans",0],
   ["Q11936527","Mercat de Collblanc","Collblanc","ES:Catalogne",41.3748,2.1203,2,["Mercat de Collblanc, l'Hospitalet-4.JPG","65","Deosringas","CC BY-SA 3.0",960,720],"es:Mercado de Collblanc",0],
-  ["Q2197068","Marché Central de Valence","Valence","ES:Communauté valencienne",39.4735,-0.3789,19,["Фасад центрального рынка Валенсии.jpg","45","Лука Флорио","CC BY-SA 3.0",500,334],"fr:Marché central de Valence",0],
+  ["Q2197068","Marché central de Valence","Valence","ES:Communauté valencienne",39.4735,-0.3789,19,["Фасад центрального рынка Валенсии.jpg","45","Лука Флорио","CC BY-SA 3.0",500,334],"fr:Marché central de Valence",0],
   ["Q9031615","Marché central d'Alicante","Alicante","ES:Communauté valencienne",38.3482,-0.4861,9,["Mercado de Abastos (Alicante) 01.jpg","6e","Basilio","CC BY-SA 3.0",960,720],"fr:Marché central d'Alicante",0],
   ["Q6010527","Market hall of Alginet","Alginet","ES:Communauté valencienne",39.262,-0.4692,2,["Alginet - Mercado Trasera.jpg","f3","Rafa Esteve","CC BY-SA 4.0",960,540],"es:Mercado de Alginet",0],
   ["Q108287727","Mossén Sorell Market Hall","Valence","ES:Communauté valencienne",39.4779,-0.3805,2,["Mercat de Mossén Sorell, exterior.JPG","7b","Joanbanjo","CC BY-SA 3.0",960,720],"es:Mercado de Mossén Sorell",0],

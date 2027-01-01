@@ -4,11 +4,7 @@ import type { AroundRow } from '@/domain/aroundPlaces';
 // prettier-ignore
 export const ROWS: readonly AroundRow[] = [
   ["city","Q3630","Jakarta","Indonésie","ID",-6.1753,106.8269,243,["Bundaran Hotel Indonesia (2025) (cropped).jpg","9b","Medelam","CC BY 4.0",960,540],"fr:Jakarta",0],
-  ["island","Q3812","Célèbes","Indonésie","ID",-2.0,121.0,65,["Sulawesi topography plain.png","b7","RXerself","CC BY-SA 4.0",960,1211],"fr:Célèbes",0],
-  ["island","Q36117","Bornéo","","BN|ID|MY",-1.0,114.0,60,["Gunung Kongkemul Borneo.png","e8","NASA","Public domain",960,711],"fr:Bornéo",0],
   ["city","Q110601629","Nusantara","Indonésie","ID",-0.973,116.7088,60,["Joko Widodo planting tree in Sumbu Kebangsaan, December 2023.jpg","be","BPMI President's Secretariat/Muchlis Jr","Public domain",960,640],"fr:Nusantara (ville)",0],
-  ["island","Q3757","Java","Indonésie","ID",-7.3117,109.4183,57,["Gunung Merapi 2006-05-14, MODIS.jpg","0b","NASA","Public domain",960,720],"fr:Java (île)",0],
-  ["island","Q3492","Sumatra","Indonésie","ID",-0.2989,101.2708,52,["Map of Sumatra in Atlas sekolah Hindia Nederland.jpg","55","Gelder, W. van","CC0",960,644],"fr:Sumatra",0],
   ["cave","Q1822737","Liang Bua","","ID",-8.5342,120.4603,28,["Homo floresiensis cave.jpg","d3","Rosino","CC BY-SA 2.0",960,638],"fr:Liang Bua",0],
   ["park","Q2713110","Zoo de Ragunan","","ID",-6.3116,106.8199,23,["Ragunan zoo Jakarta Indonesia.jpg","8d","Midori","CC BY-SA 3.0",960,720],"fr:Zoo de Ragunan",0],
   ["ruins","Q2491478","Temple de Panataran","","ID",-8.0161,112.2092,15,["Candi Panataran 34200113.jpg","8c","ESCapade","CC BY-SA 3.0",500,204],"fr:Temple de Panataran",0],
@@ -249,7 +245,6 @@ export const ROWS: readonly AroundRow[] = [
   ["sacred","Q12497340","Sultan of Ternate Mosque","Kota Ternate","ID:Moluques du Nord",0.7985,127.3853,4,["Masjid-ternate.jpg","10","The original uploader was Baskoro Aji at Indonesian Wikiped…","GFDL",500,313],"en:Sultan of Ternate Mosque",0],
   ["ruins","Q1318724","Trinil","","ID:Ngawi",-7.3743,111.3578,12,["The most ancient skeletal remains of man 1.png","83","Hrdli♯‍ka, Ale¿Ł, 1869-1943.","Public domain",960,1005],"fr:Trinil",0],
   ["city","Q27860","Jayapura","","ID:Papouasie",-2.5425,140.7045,78,["Jayapura Montage.jpg","bf","File:Kota Jayapura, Papua.jpg : Nekomong File:Jypra - panor…","CC BY-SA 3.0",500,681],"fr:Jayapura",0],
-  ["island","Q40285","Nouvelle-Guinée","","ID:Papouasie|ID:Papouasie occidentale|PG",-5.0,140.0,75,["PapuaNG.png","93","NASA, Cropped by User:Jklamo","Public domain",960,653],"fr:Nouvelle-Guinée",0],
   ["nationalpark","Q4516","Parc national de Lorentz","","ID:Papouasie",-4.75,137.8333,39,["Taman Nasional Lorentz.jpg","23","Ganjarmustika1904","CC BY-SA 4.0",960,460],"fr:Parc national de Lorentz",0],
   ["nationalpark","Q36607","Parc national de Wasur","","ID:Papouasie",-8.6,140.833,21,["Wasur Rainbow 1994.jpg","c4","Standel","CC BY 2.0",500,328],"fr:Parc national de Wasur",0],
   ["island","Q855314","Biak","kabupaten de Biak Numfor","ID:Papouasie",-0.945,135.9361,20,["Schouten Islands (IN) Topography.png","0c","Sadalmelik","Public domain",960,728],"fr:Biak",0],

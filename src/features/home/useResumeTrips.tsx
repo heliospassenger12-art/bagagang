@@ -3,7 +3,8 @@ import { useRef, useState } from 'react';
 
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { readCopied, unpackLuggage, type Resumed } from '@/services/luggage';
+import { isLuggage, readCopied, unpackLuggage, type Resumed } from '@/services/luggage';
+import { pickCopy } from '@/services/tripsCopy';
 import { useToast } from '@/ui';
 
 import { ResumeSheet, type ResumeNeed } from './ResumeSheet';
@@ -38,6 +39,16 @@ export function useResumeTrips(after: (account: boolean) => void = toAccount) {
     after(result.account);
   };
 
+  const startFile = async () => {
+    if (need === 'opening') return;
+    const text = await pickCopy();
+    if (text === null) return;
+    if (!isLuggage(text)) return toast.show(t('home.copy.bad'), { tone: 'danger' });
+    // Jamais le code que l'iPhone a pu recopier : celui de la copie se tape.
+    copied.current = text;
+    setNeed('needs-code');
+  };
+
   const start = async () => {
     if (need === 'opening') return;
     const text = await readCopied();
@@ -47,6 +58,8 @@ export function useResumeTrips(after: (account: boolean) => void = toAccount) {
 
   return {
     start: () => void start(),
+    /** « Reprendre une copie » : choisir le fichier, puis taper son code. */
+    startFile: () => void startFile(),
     /** Vrai du premier toucher jusqu'à la fin : la session change avant que tout soit vérifié. */
     busy: need === 'opening',
     sheet: (

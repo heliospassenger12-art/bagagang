@@ -176,7 +176,7 @@ export const ROWS: readonly AroundRow[] = [
   ["mountain","Q1249658","Ailama","","GE:Ratcha-Letchkhoumie et Basse-Svanétie|RU:Kabardino-Balkarie",42.9575,43.1797,6,["Zagari pass, view to the east, mountains Ailama and Curungol (Oct 2015).jpg","bd","Karel61","Public domain",960,720],"en:Ailama",0],
   ["sacred","Q65283437","Zemo Krikhi Church of the Archangel","Ambrolaouri","GE:Ratcha-Letchkhoumie et Basse-Svanétie",42.4969,43.1936,4,["Krikhi fresco.jpg","07","Unknown author Unknown author","Public domain",500,374],"en:Zemo Krikhi church",0],
   ["castle","Q16534749","Château de Rabati","Akhaltsikhe","GE:Samtskhé-Djavakhétie",41.6429,42.9781,32,["Akhalcikhe, old city general view.jpg","1d","I kynitsky","CC BY-SA 4.0",960,640],"fr:Château de Rabati",0],
-  ["castle","Q16642125","Romanov Palace","Borjomi","GE:Samtskhé-Djavakhétie",41.8361,43.3906,13,["Likani Palace.JPG","6b","Kober","Public domain",960,720],"en:Likani Villa",0],
+  ["castle","Q16642125","Palais Romanov de Likani","Borjomi","GE:Samtskhé-Djavakhétie",41.8361,43.3906,13,["Likani Palace.JPG","6b","Kober","Public domain",960,720],"en:Likani Villa",0],
   ["lake","Q120352","Lac Paravani","","GE:Samtskhé-Djavakhétie",41.4444,43.8122,11,["ParavaniLake-1- C.jpg","a6","Paata Vardanashvili (Photograph edited by Vassil)","CC BY 2.0",960,623],"fr:Lac Paravani",0],
   ["sacred","Q1620674","Monastère de Timotessoubani","Bordjomi","GE:Samtskhé-Djavakhétie",41.8106,43.5182,9,["Timotesubani Monastery.jpg","ea","BRUTE","CC BY 2.0",960,720],"fr:Monastère de Timotessoubani",0],
   ["lake","Q421825","Lac Kartsakhi","","GE:Samtskhé-Djavakhétie|TR:Ardahan",41.2147,43.2147,8,["კარწახი.jpg","bf","Stratovara","CC BY-SA 4.0",960,342],"fr:Lac Kartsakhi",0],

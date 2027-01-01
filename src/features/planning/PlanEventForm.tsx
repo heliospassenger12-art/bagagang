@@ -24,6 +24,7 @@ import { attendanceOf, namesOthers, newStepFor, type Attendance } from '@/domain
 import type { ISODate, PlanEvent, PlanEventType, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { SaveFor, useTogether } from '@/features/common/SaveFor';
+import { savedDraft, useDraft } from '@/features/common/useDraft';
 import { useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { GpsPointSection } from '@/features/itinerary/GpsPointSection';
 import { itineraryPath } from '@/features/itinerary/itineraryPaths';
@@ -103,14 +104,16 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   const initialType: PlanEventType = event?.type ?? preset?.type ?? NEW_STEP_TYPE;
 
   const [opened] = useState(event);
-  const [type, setType] = useState<PlanEventType>(initialType);
-  const [title, setTitle] = useState(event?.title ?? preset?.title ?? '');
+  const draftKey = `step:${trip.id}`;
+  const [resumed] = useState(() => (event || preset ? null : savedDraft<{ type: PlanEventType; title: string; start: string; end: string; location: string; endLocation: string; reference: string; notes: string }>(draftKey)));
+  const [type, setType] = useState<PlanEventType>(resumed?.type ?? initialType);
+  const [title, setTitle] = useState(event?.title ?? preset?.title ?? resumed?.title ?? '');
   const [titleError, setTitleError] = useState<string | undefined>(undefined);
   const [startTz, setStartTz] = useState<TimeZone>(event?.startTimezone ?? trip.timezone);
   const mine = useMyTime(ctx);
   const together = useTogether(trip, me.id);
   const [start, setStart] = useState<Date | null>(() =>
-    event ? utcToPickerDate(event.startsAt, event.startTimezone) : defaultStart(trip, mine, preset?.day),
+    event ? utcToPickerDate(event.startsAt, event.startTimezone) : resumed?.start ? new Date(resumed.start) : defaultStart(trip, mine, preset?.day),
   );
   // Réservation importée dont on ne sait que le jour : l'heure reste à donner.
   const [startTimed, setStartTimed] = useState(!event || startTimeKnown(event));
@@ -122,13 +125,13 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   // Tant que le fuseau d'arrivée n'a pas été choisi à la main, il suit celui du départ.
   const [endTzTouched, setEndTzTouched] = useState(!!event?.endTimezone && event.endTimezone !== event.startTimezone);
   const [end, setEnd] = useState<Date | null>(() =>
-    event?.endsAt ? utcToPickerDate(event.endsAt, event.endTimezone ?? event.startTimezone) : presetEnd(preset?.endDay),
+    event?.endsAt ? utcToPickerDate(event.endsAt, event.endTimezone ?? event.startTimezone) : resumed?.end ? new Date(resumed.end) : presetEnd(preset?.endDay),
   );
   const [endError, setEndError] = useState<string | undefined>(undefined);
-  const [location, setLocation] = useState(event?.location ?? '');
-  const [endLocation, setEndLocation] = useState(event?.endLocation ?? '');
-  const [reference, setReference] = useState(event?.reference ?? '');
-  const [notes, setNotes] = useState(event?.notes ?? '');
+  const [location, setLocation] = useState(event?.location ?? resumed?.location ?? '');
+  const [endLocation, setEndLocation] = useState(event?.endLocation ?? resumed?.endLocation ?? '');
+  const [reference, setReference] = useState(event?.reference ?? resumed?.reference ?? '');
+  const [notes, setNotes] = useState(event?.notes ?? resumed?.notes ?? '');
   const [reminders, setReminders] = useState<ReminderDraft[]>(() =>
     sortReminders(
       event
@@ -151,7 +154,8 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
     return { mode: 'people', userIds: [event.ownerId, ...(event.visibility === 'custom' ? event.sharedWith : [])] };
   }, [event]);
   const [attendance, setAttendance] = useState<Attendance | null>(initialAttendance);
-  const { saving, setSaving, askFirst } = useUnsavedGuard([type, title, start, end, startTz, endTz, location, endLocation, reference, notes, startPoint, endPoint, attendance]);
+  const { saving, setSaving, askFirst } = useUnsavedGuard([type, title, start, end, startTz, endTz, location, endLocation, reference, notes, startPoint, endPoint, attendance], resumed !== null);
+  useDraft(draftKey, event || preset || saving || ![title, location, endLocation, reference, notes].some((text) => text.trim()) ? null : { type, title, start: start?.toISOString(), end: end?.toISOString(), location, endLocation, reference, notes });
   // « Excursion » a son propre formulaire (rendez-vous, retour, à emporter).
   const [excursion, setExcursion] = useState(false);
 

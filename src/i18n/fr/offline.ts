@@ -2,7 +2,7 @@
 export const offline = {
   title: 'Hors ligne',
   // Bandeau discret de l'accueil et de l'écran du voyage, affiché seulement sans réseau.
-  banner: 'Hors ligne — tout reste accessible',
+  banner: 'Hors ligne — vos voyages restent ouverts, les cartes déjà vues aussi',
   bannerA11y: 'Pas de réseau. Tout ce qui est dans BagaGang reste accessible.',
   network: {
     online: 'Réseau disponible',
@@ -236,6 +236,6 @@ export const offline = {
     siteFiles: 'Sauf vos vidéos, et vos photos et billets privés : sur le site, ils restent sur cet appareil.',
     siteStays: 'Les photos et les fichiers, eux, restent sur cet appareil.',
     here: 'Ce voyage n’est que sur ce téléphone',
-    hereBody: 'Perdu ou réinitialisé, il disparaît avec lui. Le carnet PDF en garde une trace.',
+    hereBody: 'Téléphone perdu ou réinitialisé, le voyage disparaît avec lui.',
   },
 } as const;

@@ -73,3 +73,6 @@ paths:
 - **Formulaire** : « Montants » : la dernière case vide se remplit avec ce qui reste (`completeAmounts`) ; « Répartir le reste
   également » pour plusieurs cases, ou en plus de ce qui est noté (`spreadRemainder`). Catégorie : rien de choisi
   d'avance, devinée d'après le titre (`guessExpenseCategory`), « Autre » sinon ; jamais bloquante.
+- **Adultes déclarés mais sans prénom** (1/01/2027, `accountPeople.ts`, `MissingPeople`) : cinq personnes dans « Qui vient ? », une seule dans les comptes, c'était une
+  part fausse. Les dépenses demandent leurs prénoms (personnes prévues) ; si j'étais seul, mes dépenses communes à parts égales sont repartagées. Après le voyage,
+  « À faire maintenant » dit d'abord qu'il reste un remboursement (`nextTripStep`, `owing`).

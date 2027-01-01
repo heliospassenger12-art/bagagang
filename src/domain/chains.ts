@@ -12,6 +12,7 @@ const CHAINS: ReadonlySet<string> = new Set([
   'hungry jacks', 'red rooster', 'the coffee club', 'gloria jeans', 'gloria jeans coffees', 'the coffee bean tea leaf', 'wimpy', 'steers', 'jollibee', 'mos burger', 'gong cha', 'chatime', 'old wild west',
   'segafredo', 'quick', 'pret a manger', 'vapiano', 'hippopotamus', 'buffalo grill', 'flunch', 'courtepaille', 'memphis coffee', 'del arte', 'la croissanterie', 'brioche doree',
   'columbus cafe', 'columbus cafe co', 'marie blachere', 'feuillette', 'paul', 'otacos', 'o tacos', 'pizza inn', 'chicken inn', 'debonairs pizza', 'espresso house', 'coffee fellows', 'hooters', 'shake shack',
+  'lunch garden', 'novotel cafe', 'ibis kitchen', 'ikea restaurant', 'restaurant ikea', 'la pataterie', 'leon de bruxelles', 'leon', 'pizza del arte', 'bistro regent', 'campanile', 'crescendo',
 ]);
 
 /** « McDonald’s (麦当劳) » et « Domino's » : sans accents, sans signes, sans ce qui est entre parenthèses. */

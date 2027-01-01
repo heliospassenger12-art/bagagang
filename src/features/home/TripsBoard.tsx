@@ -6,9 +6,11 @@ import { useTable } from '@/data/db';
 import { session, useSession } from '@/data/session';
 import type { ID, Trip, User } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { undoable } from '@/features/common/undoToast';
 import { confirmTripDelete, confirmTripLeave, tripLeaveError } from '@/features/trip/confirmTripDelete';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
+import { withUndo } from '@/services/undo';
 import { leaveTrip } from '@/services/onlineTrips';
 import { deleteTrip } from '@/services/trips';
 import { Button, roundColor, Screen, useBackCloses, useTheme, useToast, type ScreenProps } from '@/ui';
@@ -71,9 +73,10 @@ export function TripsBoard({ when, mine, top, bottom, header, edges, testID }: T
     const mine = trip.createdBy === myId;
     if (!(await (mine ? confirmTripDelete(trip, myId) : confirmTripLeave(trip, myId)))) return;
     try {
-      await (mine ? deleteTrip(trip.id, myId) : leaveTrip(trip.id, myId));
+      // Quitter le voyage d'un autre se dit au serveur : cela ne s'annule pas d'ici.
+      const undo = mine ? await withUndo(trip.id, () => deleteTrip(trip.id, myId)) : await leaveTrip(trip.id, myId).then(() => null);
       haptics.success();
-      toast.show(t(mine ? 'trip.overview.deleted' : 'trip.overview.left'), { tone: 'success' });
+      toast.show(t(mine ? 'trip.overview.deleted' : 'trip.overview.left'), undoable(undo, { tone: 'success' }));
     } catch (error) {
       toast.show(mine ? errorMessage(error) : tripLeaveError(error), { tone: 'danger' });
     }

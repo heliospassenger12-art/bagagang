@@ -48,7 +48,7 @@ export const ROWS: readonly AroundRow[] = [
   ["cave","Q6025084","Cave of Thor","","SA:La Mecque",21.3768,39.85,2,0,"",0],
   ["city","Q35484","Médine","","SA:Médine",24.47,39.61,140,["Madeena masjid nabavi 12122008230.jpg","cd","Bluemangoa2z at Malayalam Wikipedia","Public domain",960,720],"fr:Médine",0],
   ["ruins","Q27356","Madâin Sâlih","","SA:Médine",26.7917,37.9528,72,["Madain Saleh (6730361263).jpg","cd","Sammy Six","CC BY 2.0",960,640],"fr:Madâin Sâlih",0],
-  ["sacred","Q486080","Masjid al-Nabawi","Médine","SA:Médine",24.4683,39.6108,55,["Madeena masjid nabavi 12122008230.jpg","cd","Bluemangoa2z at Malayalam Wikipedia","Public domain",960,720],"fr:Mosquée du Prophète",0],
+  ["sacred","Q486080","Mosquée du Prophète","Médine","SA:Médine",24.4683,39.6108,55,["Madeena masjid nabavi 12122008230.jpg","cd","Bluemangoa2z at Malayalam Wikipedia","Public domain",960,720],"fr:Mosquée du Prophète",0],
   ["sacred","Q276569","Mosquée de Quba","Médine","SA:Médine",24.4392,39.6172,40,["Quba Mosque from Afar (2024).jpg","bf","Kaliper1","CC BY-SA 4.0",960,720],"fr:Mosquée de Quba",0],
   ["sacred","Q2334553","Mosquée Al Qiblatain","Médine","SA:Médine",24.4841,39.5789,28,["Masjid al-Qiblatain.jpg","bc","Aiman titi","CC BY-SA 3.0",960,720],"fr:Mosquée Al Qiblatain",0],
   ["sacred","Q14921963","Al Jum'ah Mosque","Médine","SA:Médine",24.4455,39.6152,14,["Masjid Jum'ah.jpg","4c","Imam Khairul Annas","CC BY-SA 3.0",960,632],"en:Al Jum'ah Mosque",0],

@@ -12,6 +12,7 @@ import { eventsLeavingWith, eventsOfTicket, livesByItself } from '@/domain/ticke
 import { isTransportTicket } from '@/domain/tickets';
 import type { Ticket } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { undoable } from '@/features/common/undoToast';
 import { shareItemToChat } from '@/features/common/shareToChat';
 import { OwnJourneyCard } from '@/features/journey/OwnJourneyCard';
 import { DetailRow } from '@/features/planning/DetailRow';
@@ -20,6 +21,7 @@ import { dayWithTime } from '@/features/planning/planModel';
 import { t, tn } from '@/i18n';
 import { useNeedsAccess } from '@/services/companions';
 import { haptics } from '@/services/haptics';
+import { withUndo } from '@/services/undo';
 import { addTicketToPlanning, deleteTicket, setTicketShare } from '@/services/tickets';
 import {
   Button,
@@ -127,9 +129,9 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
     try {
       // On quitte d'abord la fiche : elle ne doit pas afficher « indisponible » pendant la suppression.
       back();
-      await deleteTicket(ticket.id, me.id, { keepPlanEvent });
+      const undo = await withUndo(ticket.tripId, () => deleteTicket(ticket.id, me.id, { keepPlanEvent }));
       haptics.success();
-      toast.show(t('tickets.detail.deleted'), { tone: 'success' });
+      toast.show(t('tickets.detail.deleted'), undoable(undo, { tone: 'success' }));
     } catch (error) {
       toast.show(errorMessage(error, { forbidden: t('tickets.form.forbidden') }), { tone: 'danger' });
     }

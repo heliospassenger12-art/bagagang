@@ -562,6 +562,7 @@ export const FAMILY_OF_KIND: Record<PlaceKind, PlaceFamily> = {
   beach: 'water',
   waterSport: 'water',
   swimming: 'water',
+  lake: 'nature',
   harbor: 'water',
   themePark: 'fun',
   waterPark: 'fun',

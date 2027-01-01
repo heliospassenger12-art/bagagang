@@ -1,8 +1,8 @@
 /**
  * « Importer une réservation » à la création d'un voyage : enregistre d'un coup ce que la personne
  * a validé (logement ou trajet au planning, dépense, billets). Tout est PRIVÉ, sauf l'étape elle-même
- * (logement, activité, excursion) si la personne a répondu « Tout le gang » : ses trajets, ses billets, ses
- * documents et ses prix restent à elle. Rien n'est envoyé hors du téléphone.
+ * (logement, activité, excursion) et le prix si la personne a répondu « Tout le gang » : ses trajets, ses
+ * billets et ses documents restent à elle. Rien n'est envoyé hors du téléphone.
  */
 import { db } from '@/data/db';
 import { bookingCity } from '@/data/bookingTowns';
@@ -14,9 +14,11 @@ import { destinationDefaults } from '@/domain/destinations';
 import { eventDay } from '@/domain/eventTime';
 import { EXCURSION_REMINDERS, writeExcursionNotes } from '@/domain/excursion';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
+import { splitEqually } from '@/domain/splits';
 import { ticketTypeToPlanType } from '@/domain/tickets';
 import type { CurrencyCode, ExpenseCategory, ID, ISODate, PlanEvent, PlanEventType, Ticket, TimeZone } from '@/domain/types';
 
+import { everyoneOf } from './accountPeople';
 import { requireTripMember } from './guards';
 import { createExpense } from './expenses';
 import { deleteFile } from './files';
@@ -181,6 +183,8 @@ export async function importBooking(tripId: ID, input: BookingImportInput, actor
   }
 
   const expense = input.expense;
+  // « Tout le gang » : le prix se partage aussi, entre tous ceux que les comptes connaissent.
+  const common = share.visibility === 'group';
   if (expense) {
     const created = await attempt(() =>
       createExpense(
@@ -191,10 +195,10 @@ export async function importBooking(tripId: ID, input: BookingImportInput, actor
           currency: expense.currency,
           paidBy: actorId,
           splitMode: 'equal',
-          shares: [],
+          shares: common ? splitEqually(expense.amountMinor, everyoneOf(trip)) : [],
           category: categoryOf(event?.kind ?? expense.kind ?? 'other'),
           date: expense.date,
-          isPrivate: true,
+          isPrivate: !common,
         },
         actorId,
       ),

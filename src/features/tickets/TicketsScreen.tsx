@@ -138,7 +138,7 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
           </View>
         ) : null}
       </View>
-      {offer ? <JourneyOfferSheet key={offer} ctx={ctx} ticketId={offer} onDone={() => router.setParams({ offer: undefined })} /> : null}
+      {offer && ctx.trip.memberIds.length > 1 ? <JourneyOfferSheet key={offer} ctx={ctx} ticketId={offer} onDone={() => router.setParams({ offer: undefined })} /> : null}
     </Screen>
   );
 }

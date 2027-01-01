@@ -19,6 +19,7 @@ import {
   type ItineraryStep,
   type MapRegion,
 } from '@/domain/itinerary';
+import { stayOn } from '@/domain/stayNights';
 import { concurrentIds, filterProgram, PROGRAM_MINE, type ProgramFilter } from '@/domain/subgroups';
 import { hintStepOf, transportHintAfterLast, transportHintBefore } from '@/domain/transport';
 import type { ID } from '@/domain/types';
@@ -102,6 +103,9 @@ export function ItineraryContent({ ctx, onView }: { ctx: TripContext; onView?: (
       : fallbackDay;
   const sequence = sequenceFor(itinerary, selection);
   const currentDay = selection === ALL_DAYS ? null : itinerary.days.find((day) => day.day === selection) ?? null;
+
+  // Le logement n'est une étape que le jour où l'on y arrive : les autres jours, on rappelle où l'on dort.
+  const stay = currentDay ? stayOn(programEvents, currentDay.day) : null;
 
   // --- Carte ---------------------------------------------------------------------------------
   const markers = useMemo(() => routeMarkers(sequence), [sequence]);
@@ -336,7 +340,7 @@ export function ItineraryContent({ ctx, onView }: { ctx: TripContext; onView?: (
               <EmptyState
                 sticker="scrapbook"
                 title={t('itinerary.empty.dayTitle')}
-                message={t('itinerary.empty.dayMessage', { date: currentDay ? dayChipLabel(currentDay) : '' })}
+                message={[stay ? t('itinerary.empty.dayStay', { name: stay.title }) : '', t('itinerary.empty.dayMessage', { date: currentDay ? dayChipLabel(currentDay) : '' })].filter(Boolean).join(' ')}
                 actionLabel={t('itinerary.add.fab')}
                 onAction={() => addStep(null)}
                 testID="itinerary-empty-day"

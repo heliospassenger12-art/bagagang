@@ -202,7 +202,7 @@ describe('score et classement', () => {
 
 describe('lieu écrit à la main et popularité mesurée', () => {
   it('un lieu très visité passe devant, sans perdre ses étoiles ni porter de pastille', () => {
-    const plain: Place = { ...rome.find((place) => place.id === 'rome-pantheon')!, themes: [], fame: undefined, escaleStars: 3 };
+    const plain: Place = { ...rome.find((place) => place.id === 'rome-pantheon')!, themes: [], fame: undefined, renown: undefined, escaleStars: 3 };
     const known = { ...plain, renown: 95 };
     expect(scorePlace(known, [], 5000, 30).score).toBeGreaterThan(scorePlace(plain, [], 5000, 30).score);
     // Peu connue, une adresse choisie garde toute sa place.
@@ -303,7 +303,8 @@ describe('OpenStreetMap', () => {
     expect(byName['Location de kayaks'].kind).toBe('waterSport');
     expect(byName['École de voile'].kind).toBe('waterSport');
     expect(byName['Coin baignade']).toMatchObject({ kind: 'swimming', themes: ['water', 'nature'] });
-    expect(byName['Lac de Tolla'].kind).toBe('swimming');
+    // Un lac se regarde : on n’y nage que si la carte le dit.
+    expect(byName['Lac de Tolla']).toMatchObject({ kind: 'lake', themes: ['nature'] });
     expect(byName['Port de plaisance'].kind).toBe('harbor');
     expect(byName['Piscine municipale']).toMatchObject({ kind: 'pool', themes: ['sport', 'family'] });
     expect(byName['Spot de surf']).toMatchObject({ kind: 'beach', themes: ['beaches', 'water', 'nature'] });

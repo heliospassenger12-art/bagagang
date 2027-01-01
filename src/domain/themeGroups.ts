@@ -141,6 +141,7 @@ const WILD_KINDS: readonly PlaceKind[] = [
   'beach',
   'waterSport',
   'swimming',
+  'lake',
   'zipLine',
   'paragliding',
   'skydiving',

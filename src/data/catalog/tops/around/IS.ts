@@ -165,7 +165,7 @@ export const ROWS: readonly AroundRow[] = [
   ["lighthouse","Q3378269","Phare de Hópsnes","Grindavík","IS:Suðurnes",63.8264,-22.4065,2,["Faro de Hopsnes, Suðurland, Islandia, 2014-08-13, DD 082.JPG","fe","Diego Delso","CC BY-SA 4.0",960,553],"fr:Phare de Hópsnes",0],
   ["lighthouse","Q3378398","Phare de Stafnes","","IS:Suðurnes",63.9709,-22.752,2,["Faro de Stafnes, Suðurnes, Islandia, 2014-08-13, DD 012.JPG","20","Diego Delso","CC BY-SA 4.0",960,640],"fr:Phare de Stafnes",0],
   ["island","Q1427341","Flatey","Reykhólahreppur","IS:Vestfirðir",65.3747,-22.9164,29,["Flatey thorp.jpg","a2","Kolbrún Ragna","Public domain",960,720],"fr:Flatey (Breiðafjörður)",0],
-  ["waterfall","Q281535","Fjallfoss","","IS:Vestfirðir",65.7328,-23.1993,23,["Cascada Dynjandi, Vestfirðir, Islandia, 2014-08-14, DD 148-150 HDR.JPG","2a","Diego Delso","CC BY-SA 4.0",960,1453],"fr:Dynjandi",0],
+  ["waterfall","Q281535","Cascade de Dynjandi","","IS:Vestfirðir",65.7328,-23.1993,23,["Cascada Dynjandi, Vestfirðir, Islandia, 2014-08-14, DD 148-150 HDR.JPG","2a","Diego Delso","CC BY-SA 4.0",960,1453],"fr:Dynjandi",0],
   ["glacier","Q555948","Drangajökull","","IS:Vestfirðir",66.15,-22.25,8,["Drangajökull.jpg","1b","AgainErick","CC BY-SA 3.0",960,638],"fr:Drangajökull",0],
   ["island","Q272311","Æðey","","IS:Vestfirðir",66.0995,-22.6625,7,["AEdey.JPG","5b","Bromr","CC BY-SA 3.0",960,720],"fr:Æðey",0],
   ["lighthouse","Q3378179","Phare de Bjargtangar","","IS:Vestfirðir",65.5031,-24.5342,4,["LatrabjargLighthouseIce.JPG","37","TommyBee","Public domain",960,720],"fr:Phare de Bjargtangar",0],

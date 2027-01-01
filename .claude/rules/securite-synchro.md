@@ -167,3 +167,4 @@ paths:
   « tout le groupe voit… » passe par eux (voyage pas en ligne, voyage en clair).
 - **Une ligne relue à l'identique n'est PAS réécrite** (`sameContent`, `db.applyRemote`) : sinon chaque passage de synchro change toutes les
   références, le livre se défait et la carte d'Explorer se recadre. Un écran qui calcule longtemps compare un contenu (`useSteady`), jamais une référence.
+- **Brouillon et fichiers en attente** (1/01/2027) : `session.draft` et `session.leavingFiles` sont chiffrés avec la session, jamais synchronisés, jamais dans la valise ni la copie.

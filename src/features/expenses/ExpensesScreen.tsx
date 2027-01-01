@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
 import { memberStats, myCost, myPosition, tripCost } from '@/domain/expenseStats';
@@ -13,6 +13,7 @@ import { dayLabel } from './expenseDisplay';
 import { ExpenseRow } from './ExpenseRow';
 import { ExpensesEmpty } from './ExpensesEmpty';
 import { groupExpensesByDay } from './expenseModel';
+import { MissingPeople } from './MissingPeople';
 import { EveryoneTab } from './stats/EveryoneTab';
 import { MyTab } from './stats/MyTab';
 import { TripTab } from './stats/TripTab';
@@ -44,7 +45,17 @@ export default function ExpensesScreen() {
 function ExpensesContent({ ctx }: { ctx: ExpenseContext }) {
   const { tripId, trip, me, usersById } = ctx;
   const { spacing } = useTheme();
-  const [tab, setTab] = useState<Tab>('me');
+  // « Les comptes sont à solder » (après le voyage) ouvre tout de suite « Chacun » ; l'onglet garde ensuite le choix de la personne.
+  const asked = useLocalSearchParams<{ tab?: string }>().tab === 'everyone';
+  const [tab, setTab] = useState<Tab>(asked ? 'everyone' : 'me');
+  const [answered, setAnswered] = useState(asked);
+  if (asked !== answered) {
+    setAnswered(asked);
+    if (asked) setTab('everyone');
+  }
+  useEffect(() => {
+    if (asked) router.setParams({ tab: undefined });
+  }, [asked]);
   const { visible, group } = useTripExpenses(ctx);
   const fab = useFabAside();
   const currency = trip.baseCurrency;
@@ -99,6 +110,8 @@ function ExpensesContent({ ctx }: { ctx: ExpenseContext }) {
         accessibilityLabel={t('expenses.tabs.label')}
         testID="expenses-tabs"
       />
+      {/* Des dépenses, mais pas tout le monde : les parts seraient fausses. */}
+      {isEmpty || tab === 'trip' ? null : <MissingPeople ctx={ctx} />}
       {isEmpty ? (
         <ExpensesEmpty onAdd={addExpense} />
       ) : tab === 'me' ? (

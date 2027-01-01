@@ -5,6 +5,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { session, useSession } from '@/data/session';
+import { computeBalances, simplifyDebts } from '@/domain/balances';
 import { todayISO, tripStatus } from '@/domain/dates';
 import { neverOrganized, nextTripStep, type NextStepKey } from '@/domain/nextStep';
 import { canView, canViewMedia } from '@/domain/permissions';
@@ -14,6 +15,7 @@ import { Button, Card, Icon, IconButton, Text, useTheme, type IconName } from '@
 
 const STEP_ICONS: Record<NextStepKey, IconName> = {
   expense: 'wallet-outline',
+  settle: 'swap-horizontal-outline',
   book: 'book-outline',
   memories: 'images-outline',
   own: 'airplane-outline',
@@ -25,6 +27,8 @@ function stepHref(key: NextStepKey, tripId: string): string {
   switch (key) {
     case 'expense':
       return `/trip/${tripId}/expense/new`;
+    case 'settle':
+      return `/trip/${tripId}/expenses?tab=everyone`;
     case 'book':
       return `/trip/${tripId}/book`;
     case 'memories':
@@ -52,16 +56,26 @@ export function NextStepCard({ ctx }: { ctx: TripContext }) {
   );
   const myTrips = useRows('trips', (row) => row.createdBy === me.id, [me.id]);
 
+  const owing = useMemo(() => {
+    try {
+      const common = expenses.filter((expense) => expense.visibility === 'group' && canView(expense, me.id, trip));
+      return simplifyDebts(computeBalances(common, trip.memberIds, trip.baseCurrency)).some(({ from, to }) => from === me.id || to === me.id);
+    } catch {
+      return false; // soldes incohérents : la page des comptes l'explique
+    }
+  }, [expenses, trip, me.id]);
+
   const step = useMemo(
     () =>
       nextTripStep({
         status: tripStatus(trip, todayISO(new Date(), trip.timezone)),
         expenseCount: expenses.filter((expense) => canView(expense, me.id, trip)).length,
+        owing,
         photoCount: media.filter((item) => canViewMedia(item, albums.find((album) => album.id === item.albumId), me.id, trip)).length,
         guest: neverOrganized(myTrips, me.id, DEMO_TRIP_NAME),
         dismissed,
       }),
-    [trip, expenses, albums, media, myTrips, me.id, dismissed],
+    [trip, expenses, owing, albums, media, myTrips, me.id, dismissed],
   );
   if (!step) return null;
 

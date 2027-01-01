@@ -16,9 +16,9 @@ const ABOVE_FOOTER = 84;
 /**
  * Écrans qui ont déjà leur bouton en bas : les formulaires « Nouveau… », les thèmes (« Voir les idées »), « Ça vous tente ? »
  * (la coche y est dans l'en-tête, `PrepNextButton`), la proposition de séjour (« Ajouter au programme » enchaîne) et « Qui
- * est en route ? », dont la fiche est posée en bas.
+ * est en route ? », dont la fiche est posée en bas. La fiche d'un lieu n'est pas une étape : la coche y cachait « Ajouter au programme ».
  */
-const OWN_BUTTON = /\/new$|\/discover\/interests$|\/discover\/swipe$|\/wishes\/organize$|\/journey$|\/journey\/share$/;
+const OWN_BUTTON = /\/new$|\/discover\/place\/|\/discover\/interests$|\/discover\/swipe$|\/wishes\/organize$|\/journey$|\/journey\/share$/;
 
 /** L'étape suivante du fil qui reste à faire (ni faite ni passée), dans l'ordre du fil ; `null` après la dernière. */
 export function useNextPrepStep(ctx: TripContext, from: PrepStep) {

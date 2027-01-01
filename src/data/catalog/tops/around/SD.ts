@@ -6,7 +6,7 @@ export const ROWS: readonly AroundRow[] = [
   ["lake","Q182796","Lac Nasser","","EG:Assouan|SD",22.5,31.86,56,["Abu Simbel, Nefertari Temple, Lake Nasser, Egypt, Oct 2004.jpg","04","Przemyslaw \" Blueshade \" Idzkiewicz","CC BY-SA 2.0",960,588],"fr:Lac Nasser",0],
   ["nationalpark","Q1226290","Parc national du Dinder","","SD",12.0,35.2333,22,["نهر الدندر من الطائرة.JPG","1e","محسن الفكي","CC BY-SA 3.0",500,375],"fr:Parc national du Dinder",0],
   ["ruins","Q286426","Musawwarat es-Sofra","","SD",16.4158,33.3236,17,["Musawwarat.jpg","04","erdbeernaut","CC BY-SA 2.0",960,679],"fr:Musawwarat es-Sofra",0],
-  ["ruins","Q1457914","Temple d'Amon","Nubie","SD",20.4333,30.3333,13,["Soleb1.jpg","28","Clemens Schmillen","CC BY-SA 4.0",960,656],"fr:Soleb",0],
+  ["ruins","Q1457914","Soleb","Nubie","SD",20.4333,30.3333,13,["Soleb1.jpg","28","Clemens Schmillen","CC BY-SA 4.0",960,656],"fr:Soleb",0],
   ["ruins","Q584387","Faras","Soudan","EG|SD",22.2,31.46,11,["Excavations at Faras 056.jpg","ec","Tadeusz Biniewski","CC BY-SA 3.0 pl",960,958],"fr:Faras (Soudan)",0],
   ["lake","Q1412494","Lac Ptolémée","","SD",19.5,26.0,9,["Journal.pone.0076514.g004.png","54","Juan C. Larrasoaña, Andrew P. Roberts, Eelco J. Rohling","CC BY 4.0",960,912],"fr:Lac Ptolémée",0],
   ["sacred","Q1227931","Cathédrale de Faras","Faras","SD",22.1817,31.4969,8,["MNW-Faras Gallery model of the cathedral.jpg","53","Zbigniew Doliński (model) and Piotr Ligier (photo)","CC BY-SA 3.0 pl",960,761],"fr:Cathédrale de Faras",0],

@@ -154,7 +154,7 @@ export const ROWS: readonly AroundRow[] = [
   ["museum","Q623017","Musée universel de Joanneum","Innere Stadt","AT:Styrie",47.0686,15.4375,27,["Graz Altes Joanneum.jpg","1d","Photo: Andreas Praefcke","CC BY 3.0",960,760],"fr:Musée universel de Joanneum",0],
   ["spa","Q251065","Bad Aussee","district de Liezen","AT:Styrie",47.61,13.7828,22,["Bad Aussee - Ortszentrum.JPG","9a","C.Stadler/Bwag","CC BY-SA 4.0",960,547],"fr:Bad Aussee",0],
   ["castle","Q872115","Riegersburg","Riegersburg","AT:Styrie",47.0047,15.9325,21,["Riegersburg - Burg, Südwestansicht.JPG","69","C.Stadler/Bwag","CC BY-SA 4.0",960,640],"en:Riegersburg Castle",0],
-  ["museum","Q484911","Landeszeughaus. Graz, Autriche","Graz","AT:Styrie",47.0696,15.4397,20,["Graz Zeughaus.L1270367.jpg","0a","E.mil.mil ( talk )","CC BY-SA 3.0 at",960,1280],"en:Styrian Armoury",0],
+  ["museum","Q484911","Arsenal de Styrie","Graz","AT:Styrie",47.0696,15.4397,20,["Graz Zeughaus.L1270367.jpg","0a","E.mil.mil ( talk )","CC BY-SA 3.0 at",960,1280],"en:Styrian Armoury",0],
   ["sacred","Q669743","Basilique de la Nativité-de-Marie","Mariazell","AT:Styrie",47.7728,15.3186,19,["Mariazell - Basilika1.JPG","70","C.Stadler/Bwag","CC BY-SA 3.0 at",960,695],"fr:Basilique de la Nativité-de-Marie de Mariazell",0],
   ["lake","Q605796","Lac Toplitz","Grundlsee","AT:Styrie",47.6441,13.9281,19,["Aerial image of the Toplitzsee (view from the southwest).jpg","81","Carsten Steger","CC BY-SA 4.0",960,742],"fr:Lac Toplitz",0],
   ["museum","Q667615","Abbaye d'Admont","Admont","AT:Styrie",47.575,14.4622,18,["Admont - Benediktinerstift.JPG","44","C.Stadler/Bwag","CC BY-SA 4.0",960,595],"fr:Abbaye d'Admont",0],

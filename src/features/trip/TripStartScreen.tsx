@@ -11,6 +11,7 @@ import { CatalogAutoStart } from '@/features/stay/CatalogCard';
 import { updateTrip } from '@/services/trips';
 import { useToast } from '@/ui';
 
+import { askToShift } from './askToShift';
 import { BudgetStep } from './BudgetStep';
 import { NewTripForm } from './NewTripForm';
 import { TripUnavailable } from './TripUnavailable';
@@ -95,6 +96,8 @@ function WhereStep({ ctx, onNext }: { ctx: TripContext; onNext: () => void }) {
         },
         me.id,
       );
+      const shifted = await askToShift({ id: trip.id, startDate: trip.startDate }, values.startDate ?? trip.startDate, me.id);
+      if (shifted) toast.show(shifted, { tone: 'success' });
       onNext();
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });

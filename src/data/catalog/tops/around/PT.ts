@@ -6,7 +6,7 @@ export const ROWS: readonly AroundRow[] = [
   ["castle","Q1073173","Palais royal de Queluz","Queluz e Belas","PT",38.7504,-9.2582,39,["Jardim Pênsil, Palácio Nacional de Queluz 06.jpg","b8","Kent Wang","CC BY 4.0",960,640],"fr:Palais royal de Queluz",0],
   ["sacred","Q7409276","Basilique Notre-Dame de Sameiro","","PT",41.5419,-8.3695,34,["Exterior of Basílica Nossa Senhora do Sameiro 76.jpg","4a","Kent Wang","CC BY 4.0",960,960],"fr:Basilique Notre-Dame de Sameiro",0],
   ["beach","Q1752037","Praia da Rocha (Portimão)","","PT",37.1167,-8.5333,25,["Praia da Rocha - Portugal (11747902275).jpg","12","Vitor Oliveira from Torres Vedras, PORTUGAL","CC BY-SA 2.0",960,1280],"fr:Praia da Rocha",1],
-  ["beach","Q10353058","Praia do Norte (Nazaré)","","PT",39.6044,-9.0856,23,["Nazare North at sunset 2021 -4 (wide with beach).jpg","e9","Addshore","CC BY-SA 3.0",960,718],"en:Praia do Norte (Nazaré)",1],
+  ["beach","Q10353058","Praia do Norte","","PT",39.6044,-9.0856,23,["Nazare North at sunset 2021 -4 (wide with beach).jpg","e9","Addshore","CC BY-SA 3.0",960,718],"en:Praia do Norte (Nazaré)",1],
   ["ruins","Q429318","Milreu","Conceição e Estoi","PT",37.0954,-7.904,19,["Ruínasromanasmilreu.jpg","0f","Masterfixe","CC BY-SA 4.0",960,720],"fr:Milreu",0],
   ["mountain","Q2746237","Torre","Beiras et Serra da Estrela","PT",40.3219,-7.6129,17,["Os quatro edifícios.jpg","06","JC Ferreira - Fotografia","CC BY-SA 4.0",960,640],"fr:Torre (tour)",0],
   ["beach","Q1626861","Praia da Marinha (Algarve)","","PT",37.0897,-8.412,16,["Praia da Marinha (2012-09-27), by Klugschnacker in Wikipedia (86).JPG","bd","Klugschnacker","CC BY-SA 3.0",960,1445],"en:Praia da Marinha",1],

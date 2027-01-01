@@ -3,7 +3,6 @@ import type { AroundRow } from '@/domain/aroundPlaces';
 
 // prettier-ignore
 export const ROWS: readonly AroundRow[] = [
-  ["island","Q36117","Bornéo","","BN|ID|MY",-1.0,114.0,60,["Gunung Kongkemul Borneo.png","e8","NASA","Public domain",960,711],"fr:Bornéo",0],
   ["nationalpark","Q9055985","Ulu Temburong National Park","","BN",4.478,115.208,22,["Long way to go....jpg","13","SomeBaL_","CC BY-SA 2.0",500,333],"en:Ulu Temburong National Park",0],
   ["park","Q6185044","Jerudong Park","","BN",4.9369,114.835,11,["Jerudong2004-Roller coaster.jpg","c8","de:Benutzer:Pygmalion","CC BY-SA 3.0",500,346],"fr:Jerudong Park",0],
   ["mountain","Q1003282","Bukit Pagon","","BN|MY",4.3,115.3333,10,["SunriseOverBukitPagonAC1.jpg","fd","Accassidy","CC BY 3.0",960,554],"fr:Bukit Pagon",0],

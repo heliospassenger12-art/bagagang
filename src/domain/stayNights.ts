@@ -31,3 +31,13 @@ export function firstGap(nights: readonly ISODate[]): { from: ISODate; to: ISODa
   while (nights.includes(to)) to = addDays(to, 1);
   return { from, to };
 }
+
+/** Où l'on dort le soir de ce jour-là : le dernier arrivé l'emporte (on change d'hôtel). Un logement sans date de départ dure jusqu'au suivant. */
+export function stayOn<T extends Night>(events: readonly T[], day: ISODate): T | null {
+  return (
+    events
+      .filter((event) => event.type === 'lodging' && eventDay(event) <= day && (!event.endsAt || day < zonedDayOf(event.endsAt, event.endTimezone ?? event.startTimezone)))
+      .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
+      .at(-1) ?? null
+  );
+}

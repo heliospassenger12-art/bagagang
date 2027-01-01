@@ -26,15 +26,17 @@ function ask(): Promise<boolean> {
  * Un formulaire ne se referme jamais sur ce qu'on vient d'écrire sans demander : flèche, geste, bouton du téléphone ou
  * du navigateur. `values` : ce que la personne peut avoir changé (le reste, l'app le retrouve seule).
  *
+ * `resumed` : la saisie vient d'un brouillon (`useDraft`), elle n'est donc enregistrée nulle part.
+ *
  * Remplace le `saving` du formulaire : `setSaving(true)` avant d'enregistrer laisse sortir aussitôt, `setSaving(false)`
  * (échec) reprend la garde. `askFirst(leave)` : pour un retour qui ne change pas d'écran (fiche en cours de modification).
  */
-export function useUnsavedGuard(values: readonly unknown[]) {
+export function useUnsavedGuard(values: readonly unknown[], resumed = false) {
   const now = JSON.stringify(values);
   const [first] = useState(now);
   const [saving, setBusy] = useState(false);
   const free = useRef(false);
-  const dirty = now !== first && !saving;
+  const dirty = (resumed || now !== first) && !saving;
 
   const setSaving = useCallback((next: boolean) => {
     free.current = next;

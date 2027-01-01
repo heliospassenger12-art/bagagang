@@ -144,7 +144,7 @@ const IDEAS: readonly Idea[] = [
   // --- Dehors ------------------------------------------------------------------------
   { words: 'nature, forêt, plein air, dehors, campagne', themes: ['nature'] },
   { words: 'parc, jardin, pique nique, botanique', kinds: ['park'], tops: ['garden', 'nationalpark'], precise: true },
-  { words: 'lac', tops: ['lake'], near: { kinds: ['swimming', 'beach'] } },
+  { words: 'lac', kinds: ['lake'], tops: ['lake'], near: { kinds: ['swimming', 'beach'] } },
   { words: 'plage, baignade, se baigner, nager', kinds: ['beach', 'swimming'], tops: ['beach'], near: { kinds: ['pool'] } },
   { words: 'piscine', kinds: ['pool'], precise: true, near: { kinds: ['waterPark', 'spa', 'swimming'] } },
   { words: 'cascade', tops: ['waterfall'] },

@@ -33,7 +33,7 @@ export const ROWS: readonly AroundRow[] = [
   ["nationalpark","Q1473095","Parc national Soberanía","","PA:Panama",9.0743,-79.6598,21,["The Pipeline at Rio Mendoza - Flickr - treegrow.jpg","e1","Katja Schulz from Washington, D. C., USA","CC BY 2.0",960,720],"en:Soberanía National Park",0],
   ["island","Q741106","Île de Taboga","","PA:Panama",8.7935,-79.5548,19,["Taboga Insel.jpg","ae","Editorpana","CC BY-SA 3.0",500,376],"fr:Île de Taboga",0],
   ["sacred","Q5758391","Cathédrale-basilique Sainte-Marie de Panama City","Panama","PA:Panama",8.9525,-79.5352,14,["Panama Catedral Metropolitana.jpg","4f","Editorpana","CC BY 3.0",500,628],"fr:Cathédrale-basilique Sainte-Marie de Panama",0],
-  ["tower","Q3541144","Trump Ocean Club International Hotel & Tower","Panama","PA:Panama",8.9756,-79.5072,13,["Panama 08 2013 Trump Ocean Tower 7085.JPG","42","Mariordo (Mario Roberto Durán Ortiz)","CC BY-SA 3.0",960,1440],"fr:JW Marriott Panama",0],
+  ["tower","Q3541144","JW Marriott Panama","Panama","PA:Panama",8.9756,-79.5072,13,["Panama 08 2013 Trump Ocean Tower 7085.JPG","42","Mariordo (Mario Roberto Durán Ortiz)","CC BY-SA 3.0",960,1440],"fr:JW Marriott Panama",0],
   ["castle","Q3064689","Palacio de las Garzas","Panama","PA:Panama",8.954,-79.5344,11,["Una mañana tranquila en el Palacio de Las Garzas.JPG","b8","Anelita Cocoa Celis","CC BY-SA 3.0",960,543],"fr:Palacio de las Garzas",0],
   ["lake","Q2031187","Lac Bayano","","PA:Panama",9.15,-78.76,6,["Lago Bayano.jpg","7e","Jcorrea21","CC BY-SA 3.0",960,720],"fr:Lac Bayano",0],
   ["park","Q9055836","Parque Municipal Summit","Ancón (Panama)","PA:Panama",9.0662,-79.6456,9,0,"en:Parque Municipal Summit",0],

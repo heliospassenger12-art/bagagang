@@ -215,3 +215,6 @@ paths:
   (`docs/acces/README.md`), sinon l'accès disparaît des fichiers refaits. `src/data/catalog/placeAccess.ts` est GÉNÉRÉ.
 - **Une ville qui porte le nom de sa région ou de son État est une ville** (01/01/2027) : `areaFor` cède devant la ville lue (`townBook`) ; sinon Québec
   montrait Montréal, Washington Seattle, Izmir Éphèse. Les petits noms (« Rio », « Vegas », « CDMX ») sont dans `EVERYDAY` (`domain/destinations.ts`).
+- **Lacs et baignades** (1/01/2027, `docs/baignade/baignade.py`, `src/domain/waters.ts`) : un plan d'eau n'est PAS une baignade. Genre `lake` ; `swimming` seulement si la carte ou `permis.json` le dit.
+  Bassins techniques retirés. À relancer après toute fabrique de lieux, puis `docs/villes/corriger.py` (noms vandalisés, renommée des lieux écrits à la main, `twinFame.ts`).
+- **Restaurants** : une table du pays ou un label passe devant ; les enseignes (`chains.ts`) après. Jamais de note inventée.

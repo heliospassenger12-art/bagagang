@@ -30,6 +30,24 @@
   let state = 'here';
   const waiting = [];
 
+  /** Le réseau a coupé avant la fin du tout premier téléchargement : on le dit, et un toucher (ou son retour) recommence. */
+  let cut = false;
+  window.addEventListener(
+    'error',
+    ({ target }) => {
+      if (cut || state !== 'here' || !(target instanceof HTMLScriptElement)) return;
+      cut = true;
+      const words = cover.querySelector('p');
+      words.textContent = 'La connexion a coupé. Touchez l’écran pour réessayer.';
+      words.style.visibility = 'visible';
+      words.setAttribute('role', 'alert');
+      const again = () => window.location.reload();
+      cover.addEventListener('click', again);
+      window.addEventListener('online', again);
+    },
+    true,
+  );
+
   function dressed() {
     if (document.fonts.status === 'loading') return false;
     return [...document.querySelectorAll('#root img')].every((image) => {

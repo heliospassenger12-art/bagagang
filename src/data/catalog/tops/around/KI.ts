@@ -8,7 +8,6 @@ export const ROWS: readonly AroundRow[] = [
   ["island","Q911028","Starbuck","","KI",-5.6417,-155.8778,13,["NASA-StarbuckIsland.jpg","36","NASA","Public domain",500,350],"fr:Starbuck (île)",0],
   ["island","Q741650","Flint","","KI",-11.43,-151.8192,11,["NASA-FlintIsland.jpg","2c","Image courtesy of the Image Science & Analysis Laboratory,…","Public domain",500,639],"fr:Flint (île)",0],
   ["museum","Q2398223","Te Umanibong","","KI",1.3665,173.1214,5,["Te Umanibong.jpg","f4","Obkiribati1","CC BY-SA 3.0",500,374],"fr:Te Umanibong",0],
-  ["island","Q710","Kiribati","","KI",1.4667,173.0333,98,0,"fr:Kiribati",0],
   ["island","Q193331","Île Christmas","","KI:Line Islands",1.85,-157.4,67,["Kiritimati-EO.jpg","a0","NASA","Public domain",960,763],"fr:Île Christmas (Kiribati)",0],
   ["island","Q127335","Tabuaeran","","KI:Line Islands",3.8773,-159.3375,31,["Tabuaeran Kiribati.jpg","dc","NASA","Public domain",960,633],"fr:Tabuaeran",0],
   ["island","Q911037","Teraina","","KI:Line Islands",4.6833,-160.3778,17,["Teraina Kiribati.jpg","7a","NASA","Public domain",960,646],"fr:Teraina",0],

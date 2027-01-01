@@ -560,7 +560,6 @@ export const ROWS: readonly AroundRow[] = [
   ["theatre","Q28097931","Shakhty Drama Theatre","Chakhty","RU:Oblast de Rostov",47.7086,40.2097,3,["Драматический театр в г.Шахты.JPG","39","Елена Вайнер","Public domain",960,720],"",0],
   ["garden","Q28667165","Volgodonsk Arboretum","Volgodonsk","RU:Oblast de Rostov",47.5139,42.1336,3,["Дендрологический парк3 Волгодонск.JPG","e3","Afanaseva ED","CC BY-SA 4.0",960,720],"",0],
   ["city","Q7859","Ioujno-Sakhalinsk","","RU:Oblast de Sakhaline",46.95,142.7333,73,["Yuzhno-Sakhalinsk overview.jpg","e3","Maarten","CC BY 2.0",960,638],"fr:Ioujno-Sakhalinsk",0],
-  ["island","Q7792","Sakhaline","","RU:Oblast de Sakhaline",50.5,143.0,52,["Cape Tihii. Sakhalin coast of Sea of Okhotsk.JPG","89","Vihljun","Public domain",960,720],"fr:Sakhaline",0],
   ["island","Q215727","Itouroup","raïon de Kourilsk","RU:Oblast de Sakhaline",45.225,147.875,32,["Iturup Terra cut.jpg","43","MODIS Rapid Response Project at NASA/GSFC","Public domain",960,780],"fr:Itouroup",0],
   ["island","Q847285","Kounachir","raïon de Ioujno-Kourilsk","RU:Oblast de Sakhaline|JP",44.07,145.77,32,["Kunashir Terra cut.jpg","60","MODIS Rapid Response Project at NASA/GSFC","Public domain",500,640],"fr:Kounachir",0],
   ["island","Q1043128","Chikotan","raïon de Kourilsk","RU:Oblast de Sakhaline",43.8,146.75,26,["ShikotanSTS112-E-5660k.PNG","f4","NASA","Public domain",960,480],"fr:Chikotan",0],

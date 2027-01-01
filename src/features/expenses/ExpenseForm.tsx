@@ -6,7 +6,9 @@ import { formatRelativeDay, parseISODate, toISODate, todayISO } from '@/domain/d
 import { CURRENCY_CODES, formatMoney, getCurrency } from '@/domain/money';
 import type { Expense, ExpenseCategory, ISODate } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { undoable } from '@/features/common/undoToast';
 import { shareItemToChat } from '@/features/common/shareToChat';
+import { savedDraft, useDraft } from '@/features/common/useDraft';
 import { leaveUnsaved, useUnsavedGuard } from '@/features/common/useUnsavedGuard';
 import { OptionSheet } from '@/features/trip/OptionSheet';
 import { PickerField } from '@/features/trip/PickerField';
@@ -41,6 +43,7 @@ import {
   type ExpenseDraft,
 } from './expenseModel';
 import { MemberChip } from './MemberChip';
+import { MissingPeople } from './MissingPeople';
 import { removeExpense } from './removeExpense';
 import { SplitEditor } from './SplitEditor';
 import { peopleOf, type ExpenseContext } from './useExpenseContext';
@@ -67,6 +70,8 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
   const { colors, spacing, radius } = theme;
   const toast = useToast();
 
+  const draftKey = `expense:${tripId}:${initialPrivate}`;
+  const [resumed] = useState(() => (expense ? null : savedDraft<ExpenseDraft>(draftKey)));
   const [draft, setDraft] = useState<ExpenseDraft>(() =>
     expense
       ? draftFromExpense(expense, trip.baseCurrency, peopleIds)
@@ -80,12 +85,14 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
             category: initialCategory,
           }),
           ...initial,
+          ...resumed,
         },
   );
   // Brouillon tel qu'il était à l'ouverture : sert à savoir si des changements attendent d'être enregistrés.
   const [openedDraft] = useState(() => JSON.stringify(draft));
   const [showErrors, setShowErrors] = useState(false);
-  const { saving, setSaving, askFirst } = useUnsavedGuard([draft]);
+  const { saving, setSaving, askFirst } = useUnsavedGuard([draft], resumed !== null);
+  useDraft(draftKey, expense || saving || (resumed === null && JSON.stringify(draft) === openedDraft) ? null : draft);
   const [currencyOpen, setCurrencyOpen] = useState(false);
   // Date, catégorie, répartition et note sont rangées : ouvertes d'office si la dépense en a de particulières.
   const [optionsOpen, setOptionsOpen] = useState(
@@ -165,10 +172,11 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
   const remove = async () => {
     if (!expense) return;
     try {
-      if (!(await removeExpense(expense, ctx))) return;
+      const { removed, undo } = await removeExpense(expense, ctx);
+      if (!removed) return;
       leaveUnsaved();
       haptics.success();
-      toast.show(t('expenses.form.deleted'));
+      toast.show(t('expenses.form.deleted'), undoable(undo));
       leave();
     } catch (error) {
       toast.show(
@@ -350,6 +358,11 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
             testID="expense-private"
           />
         </Card>
+
+        {/* Jamais « partagée avec le groupe » avec soi seul, sans le dire. */}
+        {draft.isPrivate ? null : (
+          <MissingPeople ctx={ctx} onAdded={(ids) => setDraft((current) => ({ ...current, included: [...new Set([...current.included, ...ids])] }))} />
+        )}
 
         {draft.isPrivate ? null : (
           <View style={{ gap: spacing.xs + 2 }}>

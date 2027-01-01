@@ -25,7 +25,9 @@ describe('dessin d’un lieu sans photo', () => {
 
   it('couvre tous les genres d’activité (commerces : leur icône ; boutique ou activité de station : le dessin de son métier)', () => {
     const missing = Object.keys(DEFAULT_DURATION_BY_KIND).filter((kind) => !KIND_ART[kind]);
-    expect(missing.sort()).toEqual(['adaptedToilets', 'bakery', 'grocery', 'localShop', 'medicalShop', 'petShop', 'pharmacy', 'resortFun', 'supermarket', 'vet']);
+    expect(missing.sort()).toEqual(['adaptedToilets', 'bakery', 'grocery', 'lake', 'localShop', 'medicalShop', 'petShop', 'pharmacy', 'resortFun', 'supermarket', 'vet']);
+    // Un lac prend le dessin des marcheurs au bord du lac.
+    expect(drawingKey(place('lake'))).toBe('guidedHike');
     expect(KIND_ART.iceFishing).toHaveLength(1);
   });
 });

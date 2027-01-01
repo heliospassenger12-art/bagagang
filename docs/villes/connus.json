@@ -574,6 +574,8 @@
   "Q142208521": ["waterfall", "Argyle Falls"]
  },
  "ecartes": {
+  "Q373767": "Île des Faisans : au milieu de la Bidassoa, on n’y débarque pas",
+  "Q93259": "Petites Antilles : tout un archipel, pas UN lieu",
   "Q710": "Kiribati : la destination entière, pas une visite",
   "Q1027": "Maurice : la destination entière, pas une visite",
   "Q3492": "Sumatra : une île trop grande pour être UN lieu",
@@ -665,6 +667,7 @@
   "Q135418161": "Hot Rat Summer : pas un lieu de visite"
  },
  "noms": {
+  "Q172125": "Lascaux (grotte fermée : voir Lascaux IV)",
   "Q337": "Webster Lake",
   "Q18602": "Twentytwo",
   "Q22567": "Ancienne porte (Altpörtel)",

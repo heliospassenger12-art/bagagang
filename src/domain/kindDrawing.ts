@@ -41,7 +41,7 @@ const FOR_TOP: Readonly<Partial<Record<PreciseKind, string>>> = {
 export function drawingKey(place: Pick<Place, 'id' | 'kind' | 'topKind'> & { name?: string }): string | null {
   const polar = polarKeyOf(place.id);
   if (polar) return polar === 'iceFishing' || polar === 'snowshoe' || polar === 'nordicSki' ? polar : null;
-  const key = place.topKind ? (FOR_TOP[place.topKind] ?? null) : place.kind;
+  const key = place.topKind ? (FOR_TOP[place.topKind] ?? null) : place.kind === 'lake' ? 'guidedHike' : place.kind;
   // Notre dessin est une église : jamais pour une synagogue, une mosquée ou un temple.
   return key === 'church' && worshipKindOf(place.name ?? '') ? null : key;
 }

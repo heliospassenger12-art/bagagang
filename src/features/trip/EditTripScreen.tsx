@@ -5,14 +5,17 @@ import { useRows, useTable } from '@/data/db';
 import { useTripContext } from '@/data/hooks';
 import { useIsTripOnline } from '@/data/syncState';
 import { errorMessage } from '@/features/common/errorMessage';
+import { undoable } from '@/features/common/undoToast';
 import { leaveUnsaved } from '@/features/common/useUnsavedGuard';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
+import { withUndo } from '@/services/undo';
 import { leaveTrip } from '@/services/onlineTrips';
 import { setTripMobility } from '@/services/transport';
 import { deleteTrip, updateTrip } from '@/services/trips';
 import { Button, ScreenHeader, useToast } from '@/ui';
 
+import { askToShift } from './askToShift';
 import { CompanionCounters } from './CompanionCounters';
 import { confirmTripDelete, confirmTripLeave, tripLeaveError } from './confirmTripDelete';
 import { resolveParticipants } from './resolveParticipants';
@@ -71,8 +74,10 @@ export function EditTripScreen() {
       if (values.mobility !== (trip.mobility ?? 'ideas') && me.id === trip.createdBy) {
         await setTripMobility(trip.id, values.mobility, me.id);
       }
+      const shifted = await askToShift({ id: trip.id, startDate: trip.startDate }, values.startDate ?? trip.startDate, me.id);
       haptics.success();
-      toast.show(t('trip.form.saved'), { tone: 'success' });
+      toast.show(shifted ?? t('trip.form.saved'), { tone: 'success' });
+      leaveUnsaved();
       if (router.canGoBack()) router.back();
       else router.replace(`/trip/${trip.id}`);
     } catch (error) {
@@ -88,9 +93,9 @@ export function EditTripScreen() {
       // On quitte d'abord les écrans du voyage : ils ne doivent pas afficher « voyage introuvable ».
       leaveUnsaved();
       router.dismissTo('/');
-      await deleteTrip(trip.id, me.id);
+      const undo = await withUndo(trip.id, () => deleteTrip(trip.id, me.id));
       haptics.success();
-      toast.show(t('trip.overview.deleted'), { tone: 'success' });
+      toast.show(t('trip.overview.deleted'), undoable(undo, { tone: 'success' }));
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     }

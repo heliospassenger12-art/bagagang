@@ -4,7 +4,6 @@ import type { AroundRow } from '@/domain/aroundPlaces';
 // prettier-ignore
 export const ROWS: readonly AroundRow[] = [
   ["city","Q36526","Port Moresby","District de la capitale nationale","PG",-9.4789,147.1494,126,["Port Moresby Town2 Mschlauch.jpg","6a","MSchlauch","Public domain",500,285],"fr:Port Moresby",0],
-  ["island","Q40285","Nouvelle-Guinée","","ID:Papouasie|ID:Papouasie occidentale|PG",-5.0,140.0,75,["PapuaNG.png","93","NASA, Cropped by User:Jklamo","Public domain",960,653],"fr:Nouvelle-Guinée",0],
   ["mountain","Q277441","Mont Wilhelm","Papouasie-Nouvelle-Guinée","PG",-5.78,145.0296,32,["Mount Wilhelm.jpg","2d","Nomadtales ( talk · contribs )","CC BY-SA 2.1 au",960,720],"fr:Mont Wilhelm",0],
   ["mountain","Q1367889","Mont Lamington","","PG",-8.95,148.15,9,["Mount Lamington 1951.jpg","b6","Wally Johnson, Australia Bureau of Mineral Resources","Public domain",500,315],"fr:Mont Lamington",0],
   ["volcano","Q5209925","Dakataua","","PG",-5.0556,150.1083,5,["Ulawun steam plume.jpg","1e","NASA","Public domain",500,437],"fr:Dakataua",0],

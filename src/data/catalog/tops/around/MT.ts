@@ -9,7 +9,7 @@ export const ROWS: readonly AroundRow[] = [
   ["cave","Q882491","Grotte bleue","","MT",35.8214,14.4567,31,["Grotto0287.JPG","e3","Ninaeva Нина Силаева","CC BY-SA 3.0",960,720],"fr:Grotte bleue (Malte)",0],
   ["city","Q39583","Birkirkara","région Est","MT",35.9,14.4667,26,["Birkirkara-residencial-area.jpg","98","Thyes","CC BY-SA 3.0",960,403],"fr:Birkirkara",0],
   ["beach","Q20922839","Golden Bay (Malte)","","MT",35.9336,14.3422,17,["Bahía dorada, isla de Malta, Malta, 2021-08-23, DD 62.jpg","d4","Diego Delso","CC BY-SA 4.0",960,369],"fr:Golden Bay (Malte)",1],
-  ["ruins","Q1760477","Clapham Junction","","MT",35.8522,14.3969,16,["Misrah Ghar il-Kbir 5.jpg","6c","Lysy","CC BY-SA 3.0",960,720],"fr:Misraħ Għar il-Kbir",0],
+  ["ruins","Q1760477","Misraħ Għar il-Kbir","","MT",35.8522,14.3969,16,["Misrah Ghar il-Kbir 5.jpg","6c","Lysy","CC BY-SA 3.0",960,720],"fr:Misraħ Għar il-Kbir",0],
   ["lake","Q1639436","Inland Sea","","MT",36.0537,14.1912,13,["Dwejra Inland Sea Tunnel 1.jpg","14","HH58","CC BY-SA 4.0",960,1280],"en:Inland Sea, Gozo",0],
   ["island","Q755984","Îles de Saint-Paul","","MT",35.9669,14.4022,13,["Malta - St. Paul Islands - Fly view.jpg","b0","Samuele on English Wikipedia Samuele nella Wikipedia Italia…","Public domain",500,375],"fr:Îles de Saint-Paul",0],
   ["beach","Q573993","Blue Lagoon (Comino)","","MT",36.0142,14.3233,11,["Blue Lagoon and Cominotto.JPG","3e","Erik1980","CC BY-SA 3.0",960,720],"fr:Lagon bleu (Malte)",1],

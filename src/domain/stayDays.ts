@@ -28,6 +28,8 @@ export interface StayItem {
   kind: string | null;
   /** Dans quel moment, par ordre de préférence. */
   moments: readonly StayMoment[];
+  /** Ouvert à cet instant ? Absent : toujours. */
+  open?: (at: number) => boolean;
 }
 export type StayMoment = 'morning' | 'afternoon' | 'evening';
 
@@ -79,6 +81,7 @@ function schedule<T extends StayItem>(day: StayDay, order: readonly T[]): Placed
       const range = day.windows[moment];
       for (let at = range.start; at + length <= range.end && start === null; at += STEP) {
         if (at < from || (day.notAfter !== null && at + length > day.notAfter)) continue;
+        if (item.open && !item.open(at)) continue;
         if (!day.busy.some((span) => at < span.end && span.start < at + length)) start = at;
       }
       if (start !== null) break;

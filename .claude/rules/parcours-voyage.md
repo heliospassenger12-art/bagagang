@@ -117,3 +117,7 @@ paths:
   « Modifier le voyage ». Refusé si l'on est cité dans une dépense du groupe ; sans réseau, rien ne change. Le créateur supprime.
   La question compte ce qui sera PERDU (`tripLeaveMessage` : éléments privés, photos et vidéos jamais parties de l'appareil) et conseille de l'enregistrer.
   « Modifier le voyage » : « Inviter le gang » (`onInvite`) ; ajouter un voyageur simulé seulement s'il y en a déjà un (voyage d'exemple).
+- **Dates changées** (1/01/2027, `shiftProgram.ts`, `askToShift`) : on propose de décaler le programme avec elles ; une réservation garde sa date, et on le dit.
+- **« Annuler »** (`undo.ts`, `undoToast.ts`) : toute suppression passe par `withUndo`. Les fichiers ne partent qu'au bout de 12 s. Voyage en ligne : une seule ligne se rend.
+- **Brouillon** (`useDraft.ts`) : dépense, logement et étape NOUVEAUX gardent leur saisie si le téléphone recharge l'app ; quitter l'écran l'efface.
+- **Ce soir** : la page du voyage et le jour vide de la carte disent où l'on dort (`stayOn`). La coche du fil n'apparaît pas sur la fiche d'un lieu : elle en cachait le bouton.

@@ -3,11 +3,9 @@ import type { AroundRow } from '@/domain/aroundPlaces';
 
 // prettier-ignore
 export const ROWS: readonly AroundRow[] = [
-  ["island","Q1027","Maurice","","MU",-20.2,57.5,199,["Mauritius 23.08.2009 11-42-31.jpg","96","Simisa ( talk · contribs )","CC BY-SA 3.0",960,638],"fr:Maurice (pays)",0],
   ["island","Q208668","Rodrigues","Maurice","MU",-19.72,63.42,66,["Rodrigues CalcareniticShore.jpg","73","B.navez","CC BY-SA 3.0",960,720],"fr:Rodrigues",0],
   ["island","Q196042","Agaléga","Maurice","MU",-10.415,56.635,31,["Agalega North ISS.jpg","06","NASA","Public domain",960,552],"fr:Archipel d'Agaléga",0],
   ["lake","Q2338515","Grand Bassin","","MU",-20.4181,57.4919,29,["Grand Bassin, Mauritius.jpg","70","Starts","CC BY-SA 4.0",960,794],"fr:Grand Bassin (Maurice)",0],
-  ["island","Q2656389","Île Maurice","Maurice","MU",-20.3,57.5833,28,["Mont-piton-1.jpg","9a","Kikibelux","CC BY-SA 3.0",960,640],"fr:Île Maurice",0],
   ["nationalpark","Q2421766","Parc national des gorges de Rivière Noire","","MU",-20.4167,57.4167,26,["BlackRiverGorges.jpg","52","Mauritiustrip","Public domain",960,643],"fr:Parc national des gorges de Rivière Noire",0],
   ["island","Q511859","Saint-Brandon","Maurice","MU",-16.6333,59.6333,23,["Cargados Carajos Shoals ISS.jpg","9c","NASA","Public domain",960,640],"fr:Saint-Brandon",0],
   ["beach","Q6464588","La Preneuse","","MU",-20.354,57.366,3,["La-preneuse-beach-mauritius.jpg","63","Contrarianmind","CC BY-SA 3.0",960,720],"en:La Preneuse",0],

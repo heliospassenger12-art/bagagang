@@ -17,6 +17,12 @@ describe('nextTripStep', () => {
     expect(step({})).toBe('memories');
   });
 
+  it('après : l’argent dû passe avant les souvenirs, qui reviennent une fois la carte rangée', () => {
+    expect(step({ owing: true, photoCount: 3 })).toBe('settle');
+    expect(step({ owing: true, photoCount: 3, dismissed: ['settle'] })).toBe('book');
+    expect(step({ owing: true, status: 'ongoing', expenseCount: 2 })).toBeNull();
+  });
+
   it('après, pour l’invité sans photo : « À votre tour ? » ; avec des photos, son livre d’abord', () => {
     expect(step({ guest: true })).toBe('own');
     expect(step({ guest: true, photoCount: 2 })).toBe('book');

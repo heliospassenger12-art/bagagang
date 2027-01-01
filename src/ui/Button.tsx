@@ -110,7 +110,8 @@ export function Button({
         <Text
           variant={spec.text}
           weight="semibold"
-          numberOfLines={1}
+          numberOfLines={2}
+          align="center"
           maxFontSizeMultiplier={1.4}
           style={[styles.label, { color: palette.foreground }]}>
           {title}

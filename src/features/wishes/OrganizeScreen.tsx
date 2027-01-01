@@ -31,12 +31,14 @@ import { shortPlaceName } from '@/domain/placeNames';
 import { datedStops, parseRoute, stopOnDay } from '@/domain/roadTrip';
 import type { DaySea } from '@/domain/sea';
 import { answerOf } from '@/domain/stepVoices';
+import { oftenShutThen } from '@/domain/visitHours';
 import { errorMessage } from '@/features/common/errorMessage';
 import { SaveFor, useTogether } from '@/features/common/SaveFor';
 import { discoverPath, findPlace as findKnownPlace, themesPath } from '@/features/discover/discoverDisplay';
 import { familyPath } from '@/features/discover/explore';
 import { clearSlotTarget, setSlotTarget } from '@/features/discover/slotTarget';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
+import { useShelves } from '@/features/discover/useShelves';
 import { levelLabel, useTripBudget } from '@/features/discover/useTripBudget';
 import { planEventWhen } from '@/features/planning/excursionDisplay';
 import { capitalize } from '@/features/planning/planDisplay';
@@ -142,7 +144,9 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const goNext = useNextPrepStep(ctx, 'program');
   const { spacing, colors } = useTheme();
   const toast = useToast();
-  const { profiles, places, center } = useDiscoverData(ctx);
+  const found = useDiscoverData(ctx);
+  const { profiles, places, center } = found;
+  const sights = useShelves(ctx, found).find(({ key }) => key === 'see');
   // Budget : les repas « à choisir » rappellent le niveau de prix qui tient dans l'enveloppe (repère).
   const budgetMax = useTripBudget(ctx).levels.max;
   const mealNote = budgetMax
@@ -214,7 +218,15 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   );
   const [hints, setHints] = useState<WishHint[] | null>(null);
   const [aiBusy, setAiBusy] = useState(false);
-  const wishes = useMemo(() => (hints ? applyHints(baseWishes, hints) : baseWishes), [baseWishes, hints]);
+  // Aucune envie notée : plutôt que des cases vides, on part des lieux les plus connus d'ici (deux par jour). Rien n'est gardé comme envie.
+  const starters = useMemo(() => {
+    if (baseWishes.length > 0 || !sights) return [];
+    const byId = new Map(sights.places.map(({ place }) => [place.id, place]));
+    const picks = sights.places.filter(({ place }) => !days.every((day) => oftenShutThen(place, day))).slice(0, Math.min(days.length * 2, 12));
+    const profile = { userId: me.id, themes: [], shared: false, wishes: picks.map(({ place }) => ({ placeId: place.id, name: place.name, latitude: place.latitude, longitude: place.longitude, addedAt: '' })) };
+    return collectDraftWishes([profile], events.map((event) => event.title), (placeId) => byId.get(placeId) ?? null);
+  }, [baseWishes, sights, days, me.id, events]);
+  const wishes = useMemo(() => (hints ? applyHints(baseWishes, hints) : baseWishes.length > 0 ? baseWishes : starters), [baseWishes, hints, starters]);
 
   const askAi = async () => {
     setAiBusy(true);
@@ -353,7 +365,12 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     [draft, unchecked, checkedMeals],
   );
 
-  const narrowSources = checkedSlots.some((slot) => slot.kind !== 'event' && !!slot.wish && !groupWishKeys.has(slot.wish.key));
+  // Gorges, grottes, parcs de plein air : souvent fermés à cette saison, et la carte ne l'écrit pas.
+  const shutThen = checkedSlots.flatMap((slot) =>
+    slot.kind === 'wish' && slot.wish.point && oftenShutThen({ name: slot.wish.title, kind: slot.wish.kind, hours: slot.wish.hours, latitude: slot.wish.point.latitude }, slot.day) ? [slot.wish.title] : [],
+  );
+
+  const narrowSources = checkedSlots.some((slot) => slot.kind !== 'event' && !!slot.wish && baseWishes.length > 0 && !groupWishKeys.has(slot.wish.key));
 
   // Case vide ou repas à choisir : Explorer s'ouvre en sachant pour quel moment et dans quelle ville ; pour un repas, droit aux tables.
   const chooseFor = (day: string, moment: SlotTarget['moment']) => {
@@ -733,13 +750,13 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
           </View>
         ) : (
           <>
-            {wishes.length === 0 ? (
+            {baseWishes.length === 0 ? (
               <Card testID="organize-empty">
                 <Text variant="headline" accessibilityRole="header">
-                  {t('wishes.organizeScreen.emptyTitle')}
+                  {t(starters.length > 0 ? 'wishes.organizeScreen.starterTitle' : 'wishes.organizeScreen.emptyTitle')}
                 </Text>
                 <Text variant="callout" tone="secondary" style={{ marginTop: spacing.xs }}>
-                  {t('wishes.organizeScreen.emptyBody')}
+                  {t(starters.length > 0 ? 'wishes.organizeScreen.starterBody' : 'wishes.organizeScreen.emptyBody')}
                 </Text>
                 <View style={[styles.row, styles.wrap, { gap: spacing.sm, marginTop: spacing.md }]}>
                   <Button
@@ -759,6 +776,11 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                   />
                 </View>
               </Card>
+            ) : null}
+            {shutThen.length > 0 && !low ? (
+              <Text variant="footnote" tone="secondary" testID="organize-season">
+                {t('wishes.organizeScreen.season', { names: shutThen.join(', ') })}
+              </Text>
             ) : null}
             {weather && weather.status !== 'ok' && !low ? (
               <Text variant="footnote" tone="secondary" testID="organize-weather-note">

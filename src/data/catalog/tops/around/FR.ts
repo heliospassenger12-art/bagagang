@@ -3,7 +3,6 @@ import type { AroundRow } from '@/domain/aroundPlaces';
 
 // prettier-ignore
 export const ROWS: readonly AroundRow[] = [
-  ["island","Q17070","La Réunion","France","FR",-21.1144,55.5325,131,["L'île de la Réunion vue par le satellite Sentinel-2 (cropped).jpg","2b","European Space Agency / CNES","Attribution",960,813],"fr:La Réunion",0],
   ["unesco","Q750675","Beffrois de Belgique et de France","","BE|FR",50.6353,3.5148,29,["Belfort Brugge.jpg","7b","L. Ellis ( https://www.flickr.com/people/lellis_sjca/ )","CC BY 2.0",960,1440],"fr:Beffrois de Belgique et de France",0],
   ["theatre","Q872222","Théâtre national de l'Opéra-Comique","","FR",48.8709,2.3375,27,["Opéra Comique, Paris 11 March 2018.jpg","e3","Arthur Weidmann from Paris, France","CC BY-SA 2.0",960,720],"fr:Théâtre national de l'Opéra-Comique",0],
   ["ski","Q844809","Luchon-Superbagnères","","FR",42.768,0.577,21,["SuperbagneresPano.JPG","f2","AchilleT","Public domain",960,720],"fr:Luchon-Superbagnères",0],
@@ -366,7 +365,7 @@ export const ROWS: readonly AroundRow[] = [
   ["city","Q132671","Pau","arrondissement de Pau","FR:Nouvelle-Aquitaine",43.3008,-0.37,109,["Montage Pau 4.jpg","16","Flo641","CC BY-SA 4.0",960,1256],"fr:Pau",0],
   ["city","Q6616","Poitiers","","FR:Nouvelle-Aquitaine",46.5811,0.3353,109,["Poitiers hill.jpg","4d","Vermario at English Wikipedia","Public domain",500,375],"fr:Poitiers",0],
   ["city","Q45656","Limoges","","FR:Nouvelle-Aquitaine",45.8344,1.2617,108,["Centre-ville et champ de Juillet.JPG","f2","Babsy","CC BY-SA 3.0",960,640],"fr:Limoges",0],
-  ["cave","Q172125","Grotte de Lascaux","Montignac-Lascaux","FR:Nouvelle-Aquitaine",45.0538,1.171,104,["Lascaux painting.jpg","1e","EU","Public domain",500,328],"fr:Grotte de Lascaux",0],
+  ["cave","Q172125","Lascaux (grotte fermée : voir Lascaux IV)","Montignac-Lascaux","FR:Nouvelle-Aquitaine",45.0538,1.171,104,["Lascaux painting.jpg","1e","EU","Public domain",500,328],"fr:Grotte de Lascaux",0],
   ["park","Q1475660","Futuroscope","","FR:Nouvelle-Aquitaine",46.6692,0.3689,84,["Le parc du futuroscope.JPG","db","Koakoo","CC BY-SA 3.0",960,720],"fr:Futuroscope",0],
   ["city","Q82185","La Rochelle","","FR:Nouvelle-Aquitaine",46.1594,-1.1514,80,["La Rochelle Vieux-Port.JPG","30","Remi Jouan","CC BY-SA 3.0",960,653],"fr:La Rochelle",0],
   ["village","Q270294","Saint-Jean-Pied-de-Port","","FR:Nouvelle-Aquitaine",43.1632,-1.2381,73,["00 2786 Saint Jean-Pied-de-Port, Frankreich,.jpg","0f","W. Bulach","CC BY-SA 4.0",960,640],"fr:Saint-Jean-Pied-de-Port",0],

@@ -681,7 +681,7 @@ export const ROWS: readonly AroundRow[] = [
   ["island","Q658437","Gökçeada","district de Gökçeada","TR:Çanakkale",40.1626,25.8289,50,["Gokceada5.JPG","e7","Mehmet Ergun","CC BY-SA 2.5",500,291],"fr:Imbros",0],
   ["island","Q211817","Ténédos","","TR:Çanakkale",39.8167,26.05,48,["Bozcaada 021.jpg","a1","Nevit Dilmen ( talk )","CC BY-SA 3.0",960,640],"fr:Ténédos",0],
   ["ruins","Q744631","Assos","Ayvacık","TR:Çanakkale",39.4906,26.3367,38,["Assos.jpg","a4","Gregorof at English Wikipedia","CC BY-SA 2.5",960,720],"fr:Assos",0],
-  ["ruins","Q2261221","Hisarlik","","TR:Çanakkale",39.9572,26.2389,23,["Walls of Troy (2).jpg","e2","CherryX","CC BY-SA 3.0",960,720],"fr:Site archéologique de Troie",0],
+  ["ruins","Q2261221","Site archéologique de Troie","","TR:Çanakkale",39.9572,26.2389,23,["Walls of Troy (2).jpg","e2","CherryX","CC BY-SA 3.0",960,720],"fr:Site archéologique de Troie",0],
   ["museum","Q5994097","Musée de Troie","Çanakkale","TR:Çanakkale",39.9553,26.2492,17,["Museum of Troy (53022400001).jpg","6c","Troya Müzesi from Çanakkale, Türkiye","CC BY-SA 2.0",960,640],"fr:Musée de Troie",0],
   ["ruins","Q1393407","Alexandrie de Troade","Ezine","TR:Çanakkale",39.7613,26.1526,13,["Troas Therme 2.JPG","2a","Horacio36","CC BY-SA 3.0",960,720],"fr:Alexandrie de Troade",0],
   ["ruins","Q950952","Dardanie","Çanakkale","TR:Çanakkale",40.0758,26.3628,12,["Troade.png","23","Gilles Mairet","CC BY-SA 4.0",960,996],"fr:Dardanie (Asie Mineure)",0],

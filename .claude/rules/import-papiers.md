@@ -84,3 +84,4 @@ paths:
   limitée à 2 Mo décompressés par texte (`readEntry`), mail collé tronqué (`MAX_IMPORT_TEXT`). Garder ces bornes.
 - **Assistance** (31/12, `src/domain/assistance.ts`, `AssistanceCard`) : pour un billet de transport, si `useNeedsAccess` : quand la demander, d'après la page de l'Union européenne.
   « C'est demandé » reste sur ce téléphone (`session.assistanceAskedByKey`). Ce n'est PAS une notification : ne jamais le promettre.
+- **« Tout le gang » à l'import** (1/01/2027) : la dépense est commune et partagée entre tous ; le billet, les papiers et le trajet restent privés.

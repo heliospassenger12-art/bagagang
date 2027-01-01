@@ -4,6 +4,7 @@ import type { TripContext } from '@/data/hooks';
 import { formatMoney } from '@/domain/money';
 import type { Expense } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { undoable } from '@/features/common/undoToast';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import {
@@ -39,9 +40,10 @@ export function SettlementDetail({ ctx, settlement }: SettlementDetailProps) {
 
   const remove = async () => {
     try {
-      if (!(await removeExpense(settlement, ctx))) return;
+      const { removed, undo } = await removeExpense(settlement, ctx);
+      if (!removed) return;
       haptics.success();
-      toast.show(t('expenses.settlement.deleted'));
+      toast.show(t('expenses.settlement.deleted'), undoable(undo));
       leave();
     } catch (error) {
       toast.show(errorMessage(error, { 'not-found': t('expenses.errors.notFound') }), { tone: 'danger' });

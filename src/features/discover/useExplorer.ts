@@ -14,6 +14,7 @@ import { osmCacheKey, RADIUS_CHOICES_KM, rankPlaces, type Place, type RankedPlac
 import { SIGHT_KM } from '@/domain/sights';
 import { fittingThemes, kindFits, tripStyle } from '@/domain/themeGroups';
 import { areaPlaces } from '@/domain/tripCatalog';
+import { oftenShutThen } from '@/domain/visitHours';
 import { useStayCatalog } from '@/features/stay/useStayCatalog';
 import { t } from '@/i18n';
 import { useCompanions, useGangSize } from '@/services/companions';
@@ -47,6 +48,9 @@ export interface ExplorerChoice {
 
 /** « Chercher autour » (OpenStreetMap) ne va pas plus loin. */
 const OSM_MAX_KM = 10;
+
+/** Une poussette, des petites jambes : jusque-là, c'est « à côté ». */
+const NEAR_KID_M = 5_000;
 
 /** Tout ce qu'Explorer sait montrer : lieux connus, catalogue du séjour et recherches gardées, rangés selon les goûts. */
 export function useExplorer(ctx: TripContext, { around, allPrices = false, radius = null }: ExplorerChoice = {}) {
@@ -138,7 +142,13 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
   /** Les lieux d'une grande image, déjà rangés. */
   const placesOf = (key: ExploreKey): RankedPlace[] => {
     if (isFamily(key)) return placesInFamily(key, ranked, cold);
-    if (isCompanionFilter(key)) return found.filter(({ place }) => matchesCompanion(place, key, { withoutDog: noDog }));
+    if (isCompanionFilter(key)) {
+      const fitting = found.filter(({ place }) => matchesCompanion(place, key, { withoutDog: noDog }));
+      if (key !== 'baby' && key !== 'child') return fitting;
+      // Avec un petit, le parc d'à côté passe avant le grand parc à vingt kilomètres ; ce qui ferme souvent à cette saison vient après.
+      const later = ({ place, distanceMeters }: RankedPlace) => ((distanceMeters ?? 0) > NEAR_KID_M ? 1 : 0) + (oftenShutThen(place, ctx.trip.startDate) ? 2 : 0);
+      return [...fitting].sort((a, b) => later(a) - later(b));
+    }
     if (key === 'gang') return ranked.filter(({ place }) => place.themes.some((theme) => groupThemes.includes(theme)));
     return key === 'all' ? ranked : [];
   };

@@ -175,9 +175,21 @@ export function localFileAt(relativePath: string): File | null {
   return fileFor(relativePath);
 }
 
+/** Une suppression que l'on peut encore annuler (`undo.ts`) garde ses fichiers : ils lui sont confiés au lieu d'être effacés. */
+let holder: ((path: string) => void) | null = null;
+
+export function holdDeletions(keep: (path: string) => void): () => void {
+  const previous = holder;
+  holder = keep;
+  return () => {
+    holder = previous;
+  };
+}
+
 /** Supprime un fichier de l'app. Ne lève jamais d'erreur (fichier déjà absent, navigateur…). */
 export async function deleteFile(relativePath: string | null | undefined): Promise<void> {
   if (!relativePath || isAbsoluteUri(relativePath)) return;
+  if (holder) return holder(relativePath);
   try {
     if (isWeb) {
       if (isSafeRelativePath(relativePath)) await webFiles.remove(relativePath);
