@@ -104,13 +104,19 @@ l'iPhone).
   (Autriche) et de l'IGN, et suivent de plus près l'endroit que vous regardez. Il en va de même des cartes « IGN » et « Pentes et neige »
   des pages de sentiers : elles montrent le sentier choisi, jamais votre position. « On va où ? » envoie le mot tapé, et
   rien d'autre, à **Open-Meteo**.
-- **Placer une adresse sur la carte** : sur le site, en France seulement, quand vous touchez « Placer sur la carte » ou « Chercher
+- **Placer une adresse sur la carte** : sur le site, en France, quand vous touchez « Placer sur la carte » ou « Chercher
   l'adresse », l'adresse écrite est envoyée au **service d'adresses de l'État** (Géoplateforme, tenue par l'IGN), qui répond l'endroit.
   Une phrase le dit à côté du bouton ; tant que vous ne le touchez pas, rien ne part. Partent la rue, le numéro, le code postal et la
   ville (celle du voyage si vous ne l'avez pas écrite), ou le nom d'un lieu (une gare, un camping…). L'app retire avant ce qu'elle
   reconnaît et qui n'est pas l'adresse : code de la porte, étage, appartement, « chez … », « Mme … », numéro de téléphone. Ce service voit
   aussi votre adresse IP ; ni votre voyage, ni vos dates. Dans l'application, c'est la recherche d'adresse du téléphone (celle d'Apple sur iPhone) : elle reçoit l'adresse
   quand vous touchez « Chercher l'adresse », et celle d'un logement ou d'une réservation quand vous l'enregistrez.
+- **Placer un hôtel ou une location hors de France** : sur le site, quand vous touchez « Placer sur la carte » ou « Chercher l'adresse »,
+  la rue (ou le nom de l'endroit) et la ville sont envoyées à **Nominatim**, le service gratuit de la Fondation OpenStreetMap
+  (Royaume-Uni), qui répond l'endroit. Une phrase le dit à côté du bouton. Il voit aussi votre adresse IP et le nom de notre site ; ni
+  votre nom, ni votre voyage, ni vos dates. Un bout de texte que l'app ne reconnaît pas ne part pas. L'adresse d'un logement noté
+  « chez moi » ou « chez des proches » n'y va **jamais** : vous posez l'épingle vous-même. Données © contributeurs OpenStreetMap (ODbL) ;
+  [leurs règles de confidentialité](https://osmfoundation.org/wiki/Privacy_Policy).
 - **« En direct »** (bus, trams et bateaux d'une ville) : tant que cet écran est ouvert, et seulement alors, votre
   appareil demande au réseau de transport où sont ses véhicules, toutes les quinze secondes environ. À Bordeaux, c'est le
   serveur de données ouvertes de **Bordeaux Métropole**, tenu par la société Mecatran. Il voit votre adresse IP et, si

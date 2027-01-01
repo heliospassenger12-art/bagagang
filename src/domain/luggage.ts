@@ -96,7 +96,7 @@ const prep: Check = (value) =>
 /** Mes réglages rangés par voyage, par liste ou par personne (la clé commence par cet identifiant), et ce que leur valeur a le droit d'être. */
 const KEYED: Record<string, Check> = {
   hideDoneByChecklist: flag, dismissedStepsByTrip: listOf(text), skippedPlacesByKey: listOf(text), newsSeenByKey: moment, routeStopByTrip: text,
-  companionsByKey: isRecord, assistanceAskedByKey: listOf(text), eventTastesByKey: listOf(text), prepByKey: prep, inspirationLikedByUser: listOf(text),
+  companionsByKey: isRecord, assistanceAskedByKey: listOf(text), rentalStaysByKey: listOf(text), eventTastesByKey: listOf(text), prepByKey: prep, inspirationLikedByUser: listOf(text),
 };
 /** L'ordre des voyages et les voyages épinglés. */
 const TRIP_LISTS = ['tripOrder', 'pinnedTripIds'] as const;

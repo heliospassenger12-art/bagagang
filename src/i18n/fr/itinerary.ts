@@ -144,6 +144,7 @@ export const itinerary = {
     foundStreet: 'Rue trouvée : {place}. Touchez l’endroit exact.',
     notFound: '« {place} » reste introuvable. Faites glisser la carte, zoomez, puis touchez l’endroit exact.',
     searchDown: 'Le service d’adresses ne répond pas. Faites glisser la carte, zoomez, puis touchez l’endroit exact.',
+    privacyOsm: 'Recherche par Nominatim, © contributeurs OpenStreetMap. Seuls la rue ou le nom de l’endroit, et la ville, y sont allés. Les cartes ne voient que le quartier affiché.',
     privacySent: 'L’adresse est allée au service d’adresses de l’État, à personne d’autre. Les cartes ne voient que le quartier affiché.',
   },
   coordinates: {
@@ -166,6 +167,9 @@ export const itinerary = {
     /** Sur le site : la même chose, en disant à qui elle part. */
     searchState: 'Chercher l’adresse (service de l’État)',
     toState: 'L’adresse sera envoyée au service d’adresses de l’État, à personne d’autre.',
+    /** Location hors de France. */
+    searchOsm: 'Chercher l’adresse (OpenStreetMap)',
+    toOsm: 'La rue ou le nom de l’endroit, et la ville, seront envoyés à OpenStreetMap, une association au Royaume-Uni. Rien d’autre.',
     typeCoordinates: 'Saisir ou coller des coordonnées',
     remove: 'Retirer le point',
     locating: 'Recherche de votre position…',

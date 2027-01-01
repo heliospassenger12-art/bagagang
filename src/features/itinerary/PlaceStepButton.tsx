@@ -23,7 +23,7 @@ export function PlaceStepButton({ event, actorId, testID = 'place-step' }: Place
   return (
     <View style={[styles.block, { gap: spacing.xs, marginTop: spacing.sm }]}>
       <Button title={t('planning.detail.placePoint')} icon="location-outline" variant="tonal" size="sm" onPress={() => setOpen(true)} testID={testID} />
-      <AddressNote texts={[event.location]} day={zonedDayOf(event.startsAt, event.startTimezone)} />
+      <AddressNote texts={[event.location]} day={zonedDayOf(event.startsAt, event.startTimezone)} stepId={event.type === 'lodging' ? event.id : null} />
       <StepPointChooser event={event} which="start" visible={open} onClose={() => setOpen(false)} actorId={actorId} around={null} noted />
     </View>
   );

@@ -76,6 +76,7 @@ export function StepPointChooser({ event, which, visible, onClose, actorId, arou
       placeText={event ? (which === 'end' ? event.endLocation : event.location) : ''}
       around={around}
       day={event ? zonedDayOf(event.startsAt, event.startTimezone) : null}
+      stepId={event?.type === 'lodging' ? event.id : null}
       noted={noted}
       onChange={(point) => void save(point)}
     />

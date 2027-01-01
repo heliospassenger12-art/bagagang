@@ -161,7 +161,7 @@ export function PlacePreview({ ctx, event, mine, ownerName }: PlacePreviewProps)
         </View>
         {mine && (missing.start || missing.end) ? (
           <View style={{ marginTop: spacing.sm }}>
-            <AddressNote texts={[missing.start ? event.location : '', missing.end ? event.endLocation : '']} day={day} />
+            <AddressNote texts={[missing.start ? event.location : '', missing.end ? event.endLocation : '']} day={day} stepId={event.type === 'lodging' ? event.id : null} />
           </View>
         ) : null}
       </Card>

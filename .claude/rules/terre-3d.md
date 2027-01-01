@@ -56,3 +56,8 @@ paths:
   appliqué le 31/12 sans réponse du propriétaire : modifiable. Règles : rien ne part avant un toucher ; `AddressNote` (« L'adresse sera
   envoyée… ») est JUSTE à côté du bouton (`noted`), sinon le bouton et la phrase sont dans la feuille ; jamais le code de la porte, l'étage, un
   téléphone ni un nom reconnaissable (« chez … », « Mme … », ce qui suit la ville) ; il répond toujours quelque chose : on ne garde qu'un endroit dont le nom ET la ville étaient écrits, sinon « introuvable ».
+  HORS DE FRANCE (accord du propriétaire, 1er janvier 2027) : Nominatim, le service d'OpenStreetMap, pour MA LOCATION seulement (`services/rentalStays.ts` marque
+  l'étape créée par « Location » ou par l'import, sur l'appareil), JAMAIS « chez moi » ni « chez des proches », ni un autre genre d'étape. Seuls la rue ou le nom de l'hôtel et
+  la ville partent (`domain/foreignAddress.ts`) ; le reste (un nom ?) sert à vérifier la réponse. Ses règles sont en tête de `services/foreignAddress.ts` : une demande
+  par seconde pour TOUT le site, jamais pendant la saisie ni en série, jamais pour un catalogue, © OpenStreetMap affiché ; `public/app/adresses.json`
+  (`etranger`) l'arrête aussitôt. Si l'app est très utilisée, il faudra un autre service.

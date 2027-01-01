@@ -99,7 +99,7 @@ paths:
   Les dates sont alors remplies d'avance avec les premières nuits sans toit (`firstGap`). Étape privée. Le point GPS n'est RÉCLAMÉ nulle part pour un
   logement (ni ici, ni dans le fil) ; sur le téléphone, l'adresse est cherchée
   ensuite sans attendre (`placeImportedEvent`) ; sur le site, un bouton le PROPOSE à qui a créé l'étape : « Placer sur la carte » sous l'adresse
-  de la fiche (`PlaceStepButton`), « Placer mon logement » dans « Sur place » (`StayHomeCard`) ; en France l'adresse est alors cherchée
+  de la fiche (`PlaceStepButton`), « Placer mon logement » dans « Sur place » (`StayHomeCard`) ; en France l'adresse est alors cherchée, et ailleurs celle d'une location seulement
   (fiche `terre-3d.md`). Sans point, « Sur place » part du centre. Ce logement sert ensuite à « Sur place » (15 km), aux transports et à
   « Je suis arrivé » ; pour eux, seul un point ARRONDI part.
 

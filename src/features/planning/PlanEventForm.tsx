@@ -373,6 +373,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
       endLocation={endLocation}
       around={null}
       day={start && toISODate(start)}
+      stepId={stay && event?.type === 'lodging' ? event.id : null}
     />
   );
 

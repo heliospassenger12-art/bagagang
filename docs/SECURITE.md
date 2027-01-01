@@ -102,6 +102,8 @@ Relecture faite à part, par un second lecteur : aucune faille utilisable de l'e
 - **L'adresse d'une étape**, sur le site : elle ne part que si l'on touche « Placer sur la carte », vers le seul service d'adresses de l'État
   (`data.geopf.fr`), en France, sans cookie ni page d'origine. L'app en retire ce qu'elle reconnaît : code de la porte, étage, téléphone, « chez … »,
   « Mme … », ce qui suit la ville (`src/domain/addressSearch.ts`). Un nom écrit autrement au milieu de l'adresse peut encore partir.
+  Hors de France, et pour une LOCATION seulement (`rentalStays`), la rue ou le nom de l'endroit et la ville vont à Nominatim (OpenStreetMap), avec le
+  nom du site, jamais la page ; ce que l'app ne reconnaît pas ne part pas (`src/domain/foreignAddress.ts`).
 - **App iPhone** : la carte y reçoit l'endroit du logement et des étapes. Tout son code est donc rangé DANS l'app
   (`assets/earth/page.html`, fabriqué par `npm run earth`) ; du site ne viennent que des images et des polices. La page
   refuse tout autre code, n'ouvre aucune autre page, et seuls les liens des crédits s'ouvrent, dans Safari.

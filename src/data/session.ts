@@ -102,6 +102,8 @@ export interface SessionState {
   companionsByKey: Record<string, CompanionCounts>;
   /** Billets dont l'assistance (mobilité réduite) est demandée : par clé `voyage:personne`. Sur ce téléphone seulement. Écrit par `src/services/assistance.ts`. */
   assistanceAskedByKey: Record<string, string[]>;
+  /** Mes étapes « logement » qui sont des locations : par clé `voyage:personne`. Sur ce téléphone seulement. Écrit par `src/services/rentalStays.ts`. */
+  rentalStaysByKey: Record<string, string[]>;
   /**
    * Thèmes, catégorie « Événements » (match, concert, festival…) : par clé `voyage:personne`. Sur ce téléphone
    * seulement, jamais synchronisé. Écrit par `src/services/eventTastes.ts`.
@@ -155,6 +157,7 @@ const initialState: SessionState = {
   routeStopByTrip: {},
   companionsByKey: {},
   assistanceAskedByKey: {},
+  rentalStaysByKey: {},
   eventTastesByKey: {},
   prepByKey: {},
   inspirationLikedByUser: {},

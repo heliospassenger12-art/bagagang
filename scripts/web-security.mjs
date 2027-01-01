@@ -56,6 +56,8 @@ const connect = [
   'https://gibs.earthdata.nasa.gov',
   'https://tiles.maps.eox.at',
   'https://data.geopf.fr',
+  // L'adresse d'une location hors de France (Nominatim, OpenStreetMap), au toucher seulement : `src/services/foreignAddress.ts`
+  'https://nominatim.openstreetmap.org',
   // « En direct » : positions et prochains passages, publiés par le réseau lui-même (Bordeaux Métropole, TBM)
   'https://bdx.mecatran.com',
   // … ou redonnés par le portail national des transports (Brest, Rennes, Dijon, Le Mans, Amiens, Cannes, Valence, Vannes)

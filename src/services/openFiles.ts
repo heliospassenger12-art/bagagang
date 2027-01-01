@@ -80,6 +80,7 @@ async function measured(response: Response, ours: boolean): Promise<OpenAnswer> 
 /**
  * Ne lève jamais d'erreur : `null` = pas de réponse, ou pas la bonne. `take` reçoit aussi l'heure où la réponse a commencé.
  * `absent` : ce que veut dire « ce fichier n'existe pas ». `ask` : la question posée à un service, et le nom de l'app s'il le demande ; jamais rien sur la personne.
+ * `referrerPolicy: 'origin'` : pour un service qui exige de savoir quel site demande (jamais quelle page).
  */
 export async function readOpen<T>(
   url: string,
@@ -88,7 +89,7 @@ export async function readOpen<T>(
   take: (answer: OpenAnswer, received: number) => Promise<T>,
   signal?: AbortSignal,
   absent: T | null = null,
-  ask?: { method?: 'POST'; headers?: Readonly<Record<string, string>>; body?: string },
+  ask?: { method?: 'POST'; headers?: Readonly<Record<string, string>>; body?: string; referrerPolicy?: 'origin' },
 ): Promise<T | null> {
   const controller = new AbortController();
   const stop = () => controller.abort();

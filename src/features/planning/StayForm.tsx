@@ -19,6 +19,7 @@ import { placeImportedEvent } from '@/services/bookingImport';
 import { useNeedsAccess } from '@/services/companions';
 import { haptics } from '@/services/haptics';
 import { createPlanEvent } from '@/services/planning';
+import { markRentalStay } from '@/services/rentalStays';
 import { removeStay, saveStay, useSavedStays } from '@/services/savedStays';
 import { Card, confirm, DateField, Divider, Icon, memoryColors, Screen, StickerTop, SwitchRow, Text, TextField, useTheme, useToast, type IconName } from '@/ui';
 import { brand } from '@/ui/brand';
@@ -159,6 +160,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
         },
         me.id,
       );
+      if (who === 'rental') markRentalStay(created.id, me.id);
       const kept = keeping && (await saveStay(me.id, { who, kind, name, address }, me.id).then(() => true, () => false));
       haptics.success();
       toast.show(t(kept ? 'stay.where.addedKept' : 'stay.where.added'), { tone: 'success' });

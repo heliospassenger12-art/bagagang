@@ -55,7 +55,7 @@ export function StayHomeCard({ ctx, place, located }: StayHomeCardProps) {
         />
         {mine ? (
           <View style={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.md }}>
-            <AddressNote texts={[mine.location]} day={eventDay(mine)} />
+            <AddressNote texts={[mine.location]} day={eventDay(mine)} stepId={mine.id} />
           </View>
         ) : null}
       </Card>

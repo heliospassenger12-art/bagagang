@@ -29,13 +29,13 @@ export interface FoundAddress {
 }
 
 /** Longueur que le service accepte (le champ « Lieu » en a 120). */
-const MOST_TEXT = 200;
+export const MOST_TEXT = 200;
 /** On ne lit pas plus de réponses que l'on n'en a demandé. */
 export const MOST_ANSWERS = 5;
 
-const STREET =
+export const STREET =
   /\b(?:rue|r|avenue|av|ave|boulevard|bd|bld|blvd|bvd|chemin|impasse|imp|allees?|all|place|pl|placette|quai|route|rte|cours|square|sq|passage|lotissement|hameau|lieu ?dit|montee|faubourg|fbg|fg|voie|sentier|sente|cite|promenade|esplanade|traverse|venelle|ruelle|rond point|parvis|chaussee|corniche|carrefour|rampe)\b/;
-const PLACE =
+export const NAMED_PLACE =
   /\b(?:gare|halte|aeroport|aerodrome|port|embarcadere|camping|hotel|auberge|refuge|gite|chalet|residence|domaine|village|villages|center parcs?|parc|musee|stade|arena|zenith|palais|chateau|abbaye|cathedrale|basilique|eglise|theatre|opera|cinema|zoo|aquarium|hopital|mairie|plage|lac|col|station|telepherique|piscine|thermes|universite)\b/;
 const POSTCODE = /\b\d{5}\b/;
 
@@ -70,7 +70,7 @@ function withoutHost(part: string): string {
 }
 
 /** Le texte coupé aux virgules, sans ce qui ne sert qu'une fois devant l'immeuble ni le nom de qui y habite. */
-const usefulParts = (text: string): string[] =>
+export const usefulParts = (text: string): string[] =>
   text
     .slice(0, MOST_TEXT)
     .split(/[,;\n\r\t]+|\s[-–—·|]\s/)
@@ -83,7 +83,7 @@ export const mapAddress = (text: string): string =>
     .filter((part) => /[\p{L}\d]/u.test(part))
     .join(', ');
 
-const words = (text: string): string[] =>
+export const words = (text: string): string[] =>
   normalizeDestination(text)
     .split(/[^a-z0-9]+/)
     .map((word) => (word === 'st' ? 'saint' : word === 'ste' ? 'sainte' : word))
@@ -112,7 +112,7 @@ export function askedAddress(text: string, town: string | null = null): AddressQ
   const said = parts.map(normalizeDestination);
   const street = said.findIndex((part) => STREET.test(part));
   const index = street >= 0 ? 'address' : 'poi';
-  const at = street >= 0 ? street : said.findIndex((part) => PLACE.test(part));
+  const at = street >= 0 ? street : said.findIndex((part) => NAMED_PLACE.test(part));
   // Un seul code postal, de préférence avec sa ville : cinq chiffres seuls, c'est peut-être le code de la porte.
   const coded = said.flatMap((part, i) => (POSTCODE.test(part) ? [i] : []));
   const postcode = coded.includes(at) ? at : (coded.find((i) => /[a-z]/.test(said[i] ?? '')) ?? coded[0]);
@@ -131,7 +131,7 @@ export function askedAddress(text: string, town: string | null = null): AddressQ
 }
 
 /** Un mot écrit, à une faute près : « garibaldy » pour « garibaldi ». */
-const isSaid = (word: string, asked: readonly string[]): boolean => asked.some((one) => one === word || looksLike(one, word) !== null);
+export const isSaid = (word: string, asked: readonly string[]): boolean => asked.some((one) => one === word || looksLike(one, word) !== null);
 
 interface Candidate {
   type: string;

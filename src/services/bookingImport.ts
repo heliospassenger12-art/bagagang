@@ -24,6 +24,7 @@ import { createExpense } from './expenses';
 import { deleteFile } from './files';
 import { geocodeAddress } from './places';
 import { createPlanEvent, updatePlanEvent } from './planning';
+import { markRentalStay } from './rentalStays';
 import { attachTicketToEvent, createTicket, type TicketInput } from './tickets';
 
 /** Billet de l'import, avec le jour et l'heure LUS dans le document quand il y en a (heure du lieu). */
@@ -173,6 +174,8 @@ export async function importBooking(tripId: ID, input: BookingImportInput, actor
         actorId,
       ),
     );
+    // Une réservation est une location : hors de France, son adresse pourra être cherchée.
+    if (created?.type === 'lodging') markRentalStay(created.id, actorId);
     return created?.id ?? null;
   };
   if (event && roundTrip) {

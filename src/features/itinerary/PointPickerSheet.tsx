@@ -19,8 +19,8 @@ export interface PointPickerSheetProps {
   around: GeoPoint | null;
   /** Adresse ou nom déjà noté : rappelé au-dessus de la carte, où l'on place le point à l'œil. */
   placeText?: string;
-  /** Site, en France : l'adresse peut être cherchée. `answer` à `null` : pas encore demandé. */
-  address?: { sent: string; answer: AddressAnswer | 'searching' | null; onSearch: () => void } | null;
+  /** Site : l'adresse peut être cherchée (`abroad` : par OpenStreetMap, sinon par l'État). `answer` à `null` : pas encore demandé. */
+  address?: { sent: string; abroad?: boolean; answer: AddressAnswer | 'searching' | null; onSearch: () => void } | null;
   onConfirm: (point: GeoPoint, source: 'map' | 'address') => void;
   /** Navigateur, ou hors ligne : passer à la saisie de coordonnées. */
   onTypeInstead: () => void;
@@ -159,7 +159,7 @@ export function PointPickerSheet({
           <View style={{ gap: spacing.xs, alignItems: 'flex-start' }}>
             <Button title={t('itinerary.point.searchAddress')} icon="search-outline" variant="tonal" size="sm" onPress={address.onSearch} testID="point-picker-search" />
             <Text variant="caption" tone="tertiary">
-              {t('itinerary.point.toState')}
+              {t(address.abroad ? 'itinerary.point.toOsm' : 'itinerary.point.toState')}
             </Text>
           </View>
         ) : null}
@@ -188,7 +188,7 @@ export function PointPickerSheet({
           </View>
         ) : null}
         <Text variant="caption" tone="tertiary">
-          {t(answer === null ? 'itinerary.picker.privacy' : 'itinerary.picker.privacySent')}
+          {t(answer === null ? 'itinerary.picker.privacy' : address?.abroad ? 'itinerary.picker.privacyOsm' : 'itinerary.picker.privacySent')}
         </Text>
       </View>
     </Sheet>
