@@ -1,0 +1,37 @@
+{
+ "city": "Rabat",
+ "aliases": [
+  "rabat"
+ ],
+ "country": "MA",
+ "at": [
+  34.013,
+  -6.833
+ ],
+ "networks": [
+  {
+   "name": "Tramway Rabat-Salé",
+   "operator": "Transdev Rabat Salé",
+   "modes": [
+    "tram"
+   ],
+   "url": "https://www.tram-way.ma/en/timetable/",
+   "fr": "Tramway de Rabat-Salé, exploité par Transdev : horaires, billets et abonnements.",
+   "source": "https://www.tram-way.ma/en/timetable/",
+   "proof": "Timetable - Tramway Rabat Salé",
+   "apps": [
+    {
+     "name": "Tram Mobile",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id1588746412",
+     "android": "https://play.google.com/store/apps/details?id=fr.airweb.rabat",
+     "developer": "TRANSDEV RABAT SALE"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Le réseau de bus Rabat-Salé-Témara (Blassty, Rabat Région Mobilité) n'est pas traité ici : pas de site de l'autorité retenu."
+ ],
+ "key": "rabat"
+}

@@ -1,0 +1,34 @@
+{
+ "slug": "nouvelle-zelande",
+ "document": "passport",
+ "documentQuote": "Tout visiteur doit par contre disposer de son passeport en cours de validité",
+ "notes": [
+  {
+   "text": "Pas de visa pour un séjour de moins de 90 jours.",
+   "quote": "peuvent visiter la Nouvelle-Zélande sans visa pour une période inférieure à 90 jours."
+  },
+  {
+   "text": "Billet retour ou vers un autre pays obligatoire.",
+   "quote": "d’un billet d’avion de retour ou à destination d’un pays tiers"
+  },
+  {
+   "text": "Preuve de moyens suffisants pour le séjour.",
+   "quote": "pouvoir prouver qu’il disposera sur place de moyens suffisants pour son séjour."
+  },
+  {
+   "text": "Fruits frais, charcuterie, miel : strictement interdits.",
+   "quote": "Sont notamment strictement interdits les produits suivants"
+  },
+  {
+   "text": "Déclarez vos chaussures et matériels de randonnée déjà utilisés.",
+   "quote": "tous matériels et vêtements de camping, de trekking et de marche ayant déjà été utilisés à la campagne ou à la montagne."
+  }
+ ],
+ "authorization": {
+  "name": "NZeTA",
+  "note": "Autorisation de voyage électronique obligatoire, même en transit. Taxe touristique incluse.",
+  "quote": "Tous les visiteurs doivent présenter la preuve de l’obtention de la NZeTA",
+  "url": "https://www.immigration.govt.nz/visas/new-zealand-electronic-travel-authority-nzeta/"
+ },
+ "doubt": ""
+}

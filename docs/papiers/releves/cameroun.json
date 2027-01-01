@@ -1,0 +1,26 @@
+{
+ "slug": "cameroun",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois après la date de retour prévue.",
+   "quote": "Les voyageurs doivent notamment disposer d’un passeport valide 6 mois après la date de retour prévue"
+  },
+  {
+   "text": "Billet retour et justificatif de logement demandés.",
+   "quote": "d’un billet retour et d’un justificatif de lieu de séjour"
+  },
+  {
+   "text": "Vaccin contre la fièvre jaune obligatoire.",
+   "quote": "La vaccination contre la fièvre jaune est obligatoire pour entrer sur le territoire camerounais."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "À demander en ligne avant le départ.",
+  "quote": "Les demandes de visa doivent être déposées en ligne, via la plateforme internet dédiée",
+  "url": "https://evisacam.cm/ords/dl_portal/r/public_portal/home"
+ },
+ "doubt": ""
+}

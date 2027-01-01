@@ -1,0 +1,40 @@
+{
+ "city": "Cordoue",
+ "aliases": [
+  "cordoue",
+  "cordoba"
+ ],
+ "country": "ES",
+ "at": [
+  37.892,
+  -4.773
+ ],
+ "networks": [
+  {
+   "name": "Aucorsa - Córdoba",
+   "operator": "Autobuses de Córdoba, S.A. (AUCORSA)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://aucorsa.es/",
+   "fr": "Réseau de bus urbains de Cordoue exploité par AUCORSA, avec horaires par ligne.",
+   "source": "https://aucorsa.es/linea/1/",
+   "proof": "1",
+   "apps": [
+    {
+     "name": "AUCORSA",
+     "role": "les deux",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=es.aucorsa.pwa&hl=en_US",
+     "developer": "Autobuses de Córdoba, S.A."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas de site d'accueil AUCORSA trouvé : lien vers la page de la ligne 1",
+  "iOS : aucune application officielle identifiée",
+  "Tarifs réguliers non retenus : données trouvées limitées aux services de Feria"
+ ],
+ "key": "cordoue"
+}

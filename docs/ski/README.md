@@ -90,6 +90,5 @@ Le programme écrit `src/data/ski/resorts.ts` et `docs/ski/releve.json` (ce qui 
 3. Ne jamais écrire un numéro de fiche (« Q… ») de mémoire : le copier depuis le relevé.
 4. `npm test` : `src/data/ski/resorts.test.ts` vérifie que chaque pays d'une station est connu de l'app
    (`ALL_COUNTRIES`), que les points sont en Europe ou en Amérique et que les liens sont en https.
-   Un pays nouveau s'ajoute dans `src/data/destinations.ts` ; sans relevé officiel de ses papiers d'entrée,
-   il va dans `ENTRY_RULES_PENDING` (`src/data/entryRules.ts`) : l'app dit alors « pas encore relevé »
-   et renvoie au site officiel, sans rien affirmer.
+   Un pays nouveau s'ajoute dans `src/data/destinations.ts` ; sans relevé officiel de ses papiers d'entrée
+   (`docs/papiers/`), l'app dit « pas encore de relevé » et renvoie au site officiel, sans rien affirmer.

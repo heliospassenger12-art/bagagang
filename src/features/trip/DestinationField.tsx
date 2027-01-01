@@ -6,7 +6,7 @@ import { catalogCityFor } from '@/data/catalog';
 import { ALL_COUNTRIES, countryHint, knownDestination, PLACES, writtenPlace } from '@/data/destinations';
 import { skiResorts } from '@/data/ski';
 import { isNetworkOf, TRANSPORT_CITIES } from '@/data/transport';
-import { cityTransitFor } from '@/data/transport/generic';
+import { transitNamed } from '@/data/transport/generic';
 import { airportInText } from '@/domain/airportAccess';
 import { destinationLabel, isZone, normalizeDestination, sameCountry, searchDestinations, type Destination } from '@/domain/destinations';
 import { shortPlaceName } from '@/domain/placeNames';
@@ -79,8 +79,8 @@ function pickedText(destination: Destination, shared: boolean): string {
 function readyItems(destination: Destination): string[] {
   const { name, country, frenchFirst } = destination;
   const items: string[] = [];
-  const network = cityTransitFor(name);
-  if (cityFromText(name, TRANSPORT_CITIES) || (network && isNetworkOf(network, destination, 'point' in destination ? (destination as Town).point : null))) items.push(t('trip.form.destinationReady.transport'));
+  const point = 'point' in destination ? (destination as Town).point : null;
+  if (cityFromText(name, TRANSPORT_CITIES) || transitNamed(name).some((network) => isNetworkOf(network, destination, point))) items.push(t('trip.form.destinationReady.transport'));
   // Strasbourg, au Canada, n'a pas l'aéroport d'Alsace.
   const airport = airportInText(name, AIRPORTS);
   if (airport && sameCountry(airport.country, country)) items.push(t('trip.form.destinationReady.airport'));

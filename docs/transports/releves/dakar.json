@@ -1,0 +1,40 @@
+{
+ "city": "Dakar",
+ "aliases": [
+  "dakar"
+ ],
+ "country": "SN",
+ "at": [
+  14.694,
+  -17.444
+ ],
+ "networks": [
+  {
+   "name": "CETUD (Conseil exécutif des transports urbains de Dakar)",
+   "operator": null,
+   "modes": [
+    "bus",
+    "train"
+   ],
+   "url": "https://cetud.sn/",
+   "fr": "Autorité des transports urbains de Dakar : TER, BRT et bus.",
+   "source": "https://cetud.sn/wp-content/uploads/2025/09/RTC-Fiche-projet.pdf",
+   "proof": "RTC Fiche projet",
+   "apps": [
+    {
+     "name": "CETUD Mobilités",
+     "role": "itineraires",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=sn.cetud.move",
+     "developer": "Executive Council for Sustainable Urban Transport"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Dakar Dem Dikk : site officiel non trouvé (aucune URL d'exploitant dans les résultats)",
+  "TER : site exploitant non trouvé",
+  "Application iOS CETUD Mobilités non trouvée"
+ ],
+ "key": "dakar"
+}

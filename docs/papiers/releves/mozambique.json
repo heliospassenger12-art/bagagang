@@ -1,0 +1,30 @@
+{
+ "slug": "mozambique",
+ "document": "passport",
+ "documentQuote": "Le passeport doit être valide 6 mois au-delà de la date de fin de séjour et disposer d’au moins 2 pages vierges",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois après la fin du séjour, avec 2 pages vierges.",
+   "quote": "Le passeport doit être valide 6 mois au-delà de la date de fin de séjour et disposer d’au moins 2 pages vierges"
+  },
+  {
+   "text": "Billet aller-retour, réservation d’hôtel et ressources demandés.",
+   "quote": "billet d’avion A/R, moyen de subsistance, réservations hôtelières"
+  },
+  {
+   "text": "Les réservations d’hôtel doivent être déjà payées.",
+   "quote": "Attention, les réservations hôtelières doivent être payées."
+  },
+  {
+   "text": "En voiture, licence d’importation temporaire à obtenir à la frontière.",
+   "quote": "doivent obtenir à la frontière une licence d’importation temporaire de leur véhicule"
+  }
+ ],
+ "authorization": {
+  "name": "e-Visa",
+  "note": "Autorisation en ligne obligatoire, à lancer 5 à 7 jours avant le voyage. Visa finalisé à l’arrivée.",
+  "quote": "il est fait obligation de solliciter une autorisation en ligne via le portail evisa.gov.mz",
+  "url": "https://www.evisa.gov.mz/"
+ },
+ "doubt": "Visa délivrable à l’aéroport seulement si la procédure en ligne n’a pu aboutir (à justifier). Visites à des proches : visa à l’ambassade avant le départ."
+}

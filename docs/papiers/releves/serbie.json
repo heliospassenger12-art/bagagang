@@ -1,0 +1,29 @@
+{
+ "slug": "serbie",
+ "document": "id-or-passport",
+ "documentQuote": "munis soit d’un passeport (sans visa) soit d’une carte nationale d’identité dont la validité couvre au moins la durée du séjour.",
+ "notes": [
+  {
+   "text": "Carte d’identité ou passeport, valable pendant tout le séjour.",
+   "quote": "soit d’une carte nationale d’identité dont la validité couvre au moins la durée du séjour."
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de 90 jours.",
+   "quote": "Les citoyens de l’Union européenne peuvent se rendre en Serbie pour des séjours inférieurs à 90 jours"
+  },
+  {
+   "text": "Carte d’identité à date dépassée mais prolongée : imprimez la notice.",
+   "quote": "En cas de voyage uniquement avec une CNI, il convient de télécharger et d’imprimer la notice multilingue"
+  },
+  {
+   "text": "Chez un particulier : déclarez-vous à la police dans les 24 heures.",
+   "quote": "doit déclarer sa présence au commissariat du quartier de la ville où il séjourne, dans les 24 heures qui suivent son arrivée."
+  },
+  {
+   "text": "Document déclaré volé ou perdu : l’entrée est refusée.",
+   "quote": "Les autorités serbes ne reconnaissent pas la validité d’une carte d’identité ou d’un passeport qui aurait été antérieurement déclaré(e) volé(e) ou perdu(e)"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

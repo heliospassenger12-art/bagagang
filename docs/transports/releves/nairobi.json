@@ -1,0 +1,32 @@
+{
+ "city": "Nairobi",
+ "aliases": [
+  "nairobi"
+ ],
+ "country": "KE",
+ "at": [
+  -1.283,
+  36.817
+ ],
+ "networks": [
+  {
+   "name": "Nairobi Commuter Rail",
+   "operator": "Kenya Railways",
+   "modes": [
+    "train"
+   ],
+   "url": "https://krc.co.ke/nairobi-commuter-rail-service/",
+   "fr": "Train de banlieue de Nairobi, exploité par Kenya Railways.",
+   "source": "https://krc.co.ke/nairobi-commuter-rail-service/",
+   "proof": "NAIROBI COMMUTER RAIL SERVICE",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Nairobi Metropolitan Services : site officiel non trouvé",
+  "Matatus et bus : aucun opérateur officiel avec site trouvé",
+  "Aucune application officielle de transport public trouvée (Nishukishe, Waah, Metropass ne sont pas éditées par une autorité)",
+  "BRT : pas encore en service"
+ ],
+ "key": "nairobi"
+}

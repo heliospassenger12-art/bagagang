@@ -1,0 +1,37 @@
+{
+ "city": "Shanghai",
+ "aliases": [
+  "shanghai"
+ ],
+ "country": "CN",
+ "at": [
+  31.222,
+  121.458
+ ],
+ "networks": [
+  {
+   "name": "Shanghai Metro",
+   "operator": "Shentong Metro Group",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://english.shanghai.gov.cn/en-Transportation/index.html",
+   "fr": "Métro de Shanghai, exploité par le groupe Shentong Metro, avec informations officielles sur les transports de la municipalité.",
+   "source": "https://english.shanghai.gov.cn/en-Transportation/index.html",
+   "proof": "english.shanghai.gov.cn",
+   "apps": [
+    {
+     "name": "Shanghai Metro DADUHUI",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1202750238",
+     "android": null,
+     "developer": "上海申通地铁集团有限公司"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Aucune application Android officielle trouvée dans les résultats Google Play."
+ ],
+ "key": "shanghai"
+}

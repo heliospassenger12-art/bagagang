@@ -1,0 +1,36 @@
+{
+ "city": "Grenoble",
+ "aliases": [
+  "grenoble"
+ ],
+ "country": "FR",
+ "at": [
+  45.187,
+  5.726
+ ],
+ "networks": [
+  {
+   "name": "M Réso (TAG)",
+   "operator": "SPL M TAG",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.tag.fr/",
+   "fr": "Réseau de tramways et de bus de l’agglomération grenobloise, avec plans et fiches horaires.",
+   "source": "https://www.tag.fr/61-lignes.htm",
+   "proof": "Lignes et horaires - M réso : transports en commun",
+   "apps": [
+    {
+     "name": "L'Appli M",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id966169282",
+     "android": null,
+     "developer": "Grenoble Alpes Metropole"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "grenoble"
+}

@@ -1,0 +1,36 @@
+{
+ "city": "Reims",
+ "aliases": [
+  "reims"
+ ],
+ "country": "FR",
+ "at": [
+  49.265,
+  4.029
+ ],
+ "networks": [
+  {
+   "name": "Grand Reims Mobilités (Citura)",
+   "operator": "Transdev Grand Reims",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.grandreims.fr/",
+   "fr": "Réseau de tramway et de bus du Grand Reims (Citura), avec lignes et horaires.",
+   "source": "https://www.grandreims.fr/se-deplacer/transports-publics",
+   "proof": "Grand Reims Mobilités",
+   "apps": [
+    {
+     "name": "Grand Reims Mobilités",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1182300033",
+     "android": "https://play.google.com/store/apps/details?id=fr.cityway.android_v2.citura&hl=en_US",
+     "developer": "TRANSDEV GRAND REIMS"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "reims"
+}

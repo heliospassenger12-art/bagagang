@@ -1,0 +1,37 @@
+{
+ "city": "Limoges",
+ "aliases": [
+  "limoges"
+ ],
+ "country": "FR",
+ "at": [
+  45.834,
+  1.262
+ ],
+ "networks": [
+  {
+   "name": "TCL (Limoges Métropole)",
+   "operator": "Société des Transports en Commun de Limoges Métropole (STCL)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.stcl.fr/",
+   "fr": "Réseau de bus TCL de Limoges Métropole, avec fiches horaires par ligne à télécharger.",
+   "source": "https://www.stcl.fr/fr/les-fiches-horaires/53",
+   "proof": "Téléchargez les fiches horaires - Réseau TCL",
+   "apps": [
+    {
+     "name": "MyTCL App'",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6755533827",
+     "android": null,
+     "developer": "Société des Transports en Commun de Limoges Métropole"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Google Play : fiche MyTCL App' trouvée sans développeur nommé dans le résultat ; non retenue."
+ ],
+ "key": "limoges"
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "thailande",
+ "document": "passport",
+ "documentQuote": "de la durée de validité du passeport, qui doit être d’au moins six mois à compter de la date d’entrée sur le territoire thaïlandais.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après l’entrée.",
+   "quote": "de la durée de validité du passeport, qui doit être d’au moins six mois à compter de la date d’entrée sur le territoire thaïlandais."
+  },
+  {
+   "text": "Un passeport déchiré ou abîmé peut entraîner un refus d’entrée.",
+   "quote": "que le passeport ne soit pas déchiré, abîmé, ou ne comporte pas une anomalie particulière"
+  },
+  {
+   "text": "Pas de visa jusqu’à 30 jours, pour le tourisme uniquement.",
+   "quote": "les ressortissants français détenteurs d'un passeport ordinaire peuvent séjourner en Thaïlande, sans visa, jusqu'à 30 jours, à des fins touristiques uniquement"
+  },
+  {
+   "text": "Seulement deux entrées sans visa par année civile.",
+   "quote": "Seules deux entrées sans visa sont autorisées par année civile, quel que soit le mode de transport."
+  }
+ ],
+ "authorization": {
+  "name": "Carte d’arrivée TDAC",
+  "note": "Formulaire à remplir en ligne dans les 3 jours avant votre arrivée.",
+  "quote": "doivent remplir électroniquement la nouvelle carte d’arrivée digitale, mise en place par les services thaïlandais de l’immigration",
+  "url": "https://tdac.immigration.go.th/"
+ },
+ "doubt": ""
+}

@@ -1,0 +1,39 @@
+{
+ "city": "Dresde",
+ "aliases": [
+  "dresde",
+  "dresden"
+ ],
+ "country": "DE",
+ "at": [
+  51.051,
+  13.738
+ ],
+ "networks": [
+  {
+   "name": "DVB - Dresden",
+   "operator": "Dresdner Verkehrsbetriebe AG",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://dvb.de/",
+   "fr": "Réseau de tramways et de bus de Dresde exploité par DVB, avec horaires par ligne et billets.",
+   "source": "https://dvb.de/",
+   "proof": "Start - DVB",
+   "apps": [
+    {
+     "name": "DVB mobil",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1174905421",
+     "android": "https://play.google.com/store/apps/details?id=de.dvb.dvbmobil&hl=en_US",
+     "developer": "Dresdner Verkehrsbetriebe AG"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs non retenus : non vérifiés à la date actuelle"
+ ],
+ "key": "dresde"
+}

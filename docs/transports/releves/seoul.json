@@ -1,0 +1,39 @@
+{
+ "city": "Séoul",
+ "aliases": [
+  "seoul",
+  "seoul-si"
+ ],
+ "country": "KR",
+ "at": [
+  37.566,
+  126.978
+ ],
+ "networks": [
+  {
+   "name": "Seoul Metropolitan Subway (TOPIS)",
+   "operator": "Seoul Metropolitan Government",
+   "modes": [
+    "metro",
+    "bus"
+   ],
+   "url": "https://topis.seoul.go.kr/openEngSubway.do",
+   "fr": "Métro de Séoul : informations officielles sur les lignes et les correspondances publiées par le gouvernement métropolitain.",
+   "source": "https://topis.seoul.go.kr/openEngSubway.do",
+   "proof": "topis.seoul.go.kr",
+   "apps": [
+    {
+     "name": "Seoul Subway - Official App (또타지하철)",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1174757125",
+     "android": "https://play.google.com/store/apps/details?id=com.seoulmetro.safety_keeper",
+     "developer": "Seoul Metro"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Réseau exploité par Seoul Metro et Korail ; seule l'URL TOPIS (ville de Séoul) est retenue ici."
+ ],
+ "key": "seoul"
+}

@@ -1,0 +1,38 @@
+{
+ "key": "ankara",
+ "city": "Ankara",
+ "aliases": [
+  "ankara"
+ ],
+ "country": "TR",
+ "at": [
+  39.92,
+  32.854
+ ],
+ "networks": [
+  {
+   "name": "EGO Genel Müdürlüğü (métro, Ankaray, bus)",
+   "operator": "EGO Genel Müdürlüğü",
+   "modes": [
+    "metro",
+    "bus"
+   ],
+   "url": "https://ego.gov.tr/",
+   "fr": "Bus, métro et Ankaray d’Ankara, exploités par EGO Genel Müdürlüğü (direction générale).",
+   "source": "https://ego.gov.tr/dosya/indir/18705.pdf",
+   "proof": "ego.gov.tr",
+   "apps": [
+    {
+     "name": "EGO CEP'TE",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id501322549",
+     "android": null,
+     "developer": "EGO Genel Müdürlüğü"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Application Android EGO CEP'TE non vérifiée."
+ ]
+}

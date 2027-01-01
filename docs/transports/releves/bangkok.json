@@ -1,0 +1,46 @@
+{
+ "key": "bangkok",
+ "city": "Bangkok",
+ "aliases": [
+  "bangkok",
+  "krung thep"
+ ],
+ "country": "TH",
+ "at": [
+  13.754,
+  100.501
+ ],
+ "networks": [
+  {
+   "name": "BTS Skytrain",
+   "operator": "Bangkok Mass Transit System Public Company Limited",
+   "modes": [
+    "train",
+    "metro"
+   ],
+   "url": "https://www.bts.co.th/",
+   "fr": "Réseau ferré aérien BTS de Bangkok : lignes Sukhumvit et Silom, avec extensions.",
+   "source": "https://www.bts.co.th/eng/library/system-structuer.html",
+   "proof": "Structure and Stations : Routes",
+   "apps": [
+    {
+     "name": "THE SKYTRAINs",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6446191311",
+     "android": null,
+     "developer": "Bangkok Mass Transit System Public Company Limited"
+    },
+    {
+     "name": "BTS SkyTrain",
+     "role": "itineraires",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=com.bts.skytrain&hl=en_SG&gl=US",
+     "developer": "Bangkok Mass Transit System Public Company Limited (site bts.co.th)"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Réseau MRT : aucune URL officielle trouvée dans les résultats"
+ ]
+}

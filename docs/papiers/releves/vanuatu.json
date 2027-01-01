@@ -1,0 +1,25 @@
+{
+ "slug": "vanuatu",
+ "document": "passport",
+ "documentQuote": "Les visiteurs doivent présenter un passeport dont la durée de validité dépasse d’au moins six mois la date de fin de séjour envisagée",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la fin du séjour.",
+   "quote": "Les visiteurs doivent présenter un passeport dont la durée de validité dépasse d’au moins six mois la date de fin de séjour envisagée"
+  },
+  {
+   "text": "Visa à l’arrivée, valable 3 mois.",
+   "quote": "Un visa visiteur valable trois mois sera délivré à l’arrivée sur le sol vanuatais, quelle que soit la durée du séjour."
+  },
+  {
+   "text": "Billet retour obligatoire, avec départ dans les 3 mois.",
+   "quote": "ainsi qu’un billet retour valide pour une date de départ n’excédant pas trois mois à compter de la date d’arrivée"
+  },
+  {
+   "text": "Réservation d’hôtel ou lettre d’hébergement obligatoire.",
+   "quote": "une réservation d’hôtel ou une lettre d’invitation prouvant l’hébergement par la famille/amis."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

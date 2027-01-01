@@ -1,0 +1,37 @@
+{
+ "city": "Cardiff",
+ "aliases": [
+  "cardiff"
+ ],
+ "country": "GB",
+ "at": [
+  51.48,
+  -3.18
+ ],
+ "networks": [
+  {
+   "name": "Cardiff Bus",
+   "operator": "Cardiff City Transport Services Ltd",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.cardiffbus.com/",
+   "fr": "Réseau de bus de Cardiff exploité par Cardiff Bus, avec billets mobiles et horaires par ligne.",
+   "source": "https://www.cardiffbus.com/mobile-tickets",
+   "proof": "Fares and tickets - Cardiff Bus",
+   "apps": [
+    {
+     "name": "Cardiff Bus",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id670910962",
+     "android": "https://play.google.com/store/apps/details?id=com.buscms.cardiffbus.iphone&hl=en_US",
+     "developer": "Cardiff City Transport Services Ltd"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs non retenus : pages mêlant anciennes promotions et tarifs courants"
+ ],
+ "key": "cardiff"
+}

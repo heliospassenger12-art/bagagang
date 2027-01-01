@@ -1,0 +1,39 @@
+{
+ "city": "Cluj-Napoca",
+ "aliases": [
+  "cluj-napoca",
+  "cluj"
+ ],
+ "country": "RO",
+ "at": [
+  46.767,
+  23.6
+ ],
+ "networks": [
+  {
+   "name": "CTP Cluj-Napoca",
+   "operator": "Compania de Transport Public Cluj-Napoca SA",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://ctpcj.ro/index.php/ro/orare-linii/linii-urbane",
+   "fr": "Tramway, trolleybus et bus urbains de Cluj-Napoca, exploités par la CTP, avec horaires par ligne et lignes de nuit.",
+   "source": "https://ctpcj.ro/index.php/ro/orare-linii/linii-urbane",
+   "proof": "CTP Cluj-Napoca - Linii urbane",
+   "apps": [
+    {
+     "name": "CTP Online",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id6761008999",
+     "android": null,
+     "developer": "Primăria Cluj-Napoca"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas d'app Android officielle confirmée dans les résultats."
+ ],
+ "key": "cluj-napoca"
+}

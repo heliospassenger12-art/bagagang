@@ -1,7 +1,7 @@
 import { isSafeWebUrl, normalizeTransportText, storeLinkFor, type CityTransit } from '@/domain/transport';
 
 import { CITY_TRANSIT } from './cityTransit';
-import { cityTransitFor, genericTransportCity } from './generic';
+import { cityTransitFor, genericTransportCity, transitNamed } from './generic';
 import { isNetworkOf, TRANSPORT_CITIES } from './index';
 
 const LYON_TEST: CityTransit = {
@@ -84,16 +84,22 @@ describe('données relevées (cityTransit.ts)', () => {
     const keys = CITY_TRANSIT.map((city) => city.key);
     expect(new Set(keys).size).toBe(keys.length);
     const aliases = CITY_TRANSIT.flatMap((city) => city.aliases.map(normalizeTransportText));
-    expect(new Set(aliases).size).toBe(aliases.length);
+    // Un nom partagé (Córdoba) : deux pays différents, sinon le mauvais réseau sortirait.
+    const shared = aliases.filter((alias, index) => aliases.indexOf(alias) !== index);
+    expect(shared).toEqual(['cordoba']);
+    for (const alias of shared) expect(new Set(transitNamed(alias).map((city) => city.country)).size).toBe(transitNamed(alias).length);
     for (const alias of aliases) expect(catalogAliases.has(alias)).toBe(false);
   });
 
   it('hors d’Europe : jamais le réseau d’un homonyme', () => {
-    const network = cityTransitFor('Córdoba')!;
+    const network = transitNamed('Córdoba').find((one) => one.country === 'AR')!;
+    const spanish = transitNamed('Córdoba').find((one) => one.country === 'ES')!;
     const town = (country: string) => ({ key: 'x', name: 'Córdoba', country });
     expect(network).toMatchObject({ country: 'AR' });
     expect(isNetworkOf(network, town('AR'), { latitude: -31.4, longitude: -64.2 })).toBe(true);
     expect(isNetworkOf(network, town('ES'), { latitude: 37.9, longitude: -4.8 })).toBe(false);
+    expect(isNetworkOf(spanish, town('ES'), { latitude: 37.9, longitude: -4.8 })).toBe(true);
+    expect(isNetworkOf(spanish, town('AR'), { latitude: -31.4, longitude: -64.2 })).toBe(false);
     expect(isNetworkOf(network, null, null)).toBe(false);
     expect(isNetworkOf(cityTransitFor('Portland')!, { key: 'x', name: 'Portland', country: 'US' }, { latitude: 43.66, longitude: -70.26 })).toBe(false);
   });

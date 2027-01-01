@@ -1,0 +1,43 @@
+{
+ "city": "Tromsø",
+ "aliases": [
+  "tromso",
+  "tromsø"
+ ],
+ "country": "NO",
+ "at": [
+  69.649,
+  18.955
+ ],
+ "networks": [
+  {
+   "name": "Troms Fylkestrafikk - Tromsø",
+   "operator": "Troms Fylkestrafikk",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://fylkestrafikk.no/menu/plan-your-journey/routes-and-travel-search/timetables/bus/",
+   "fr": "Réseau de bus urbains de Tromsø, géré par Troms Fylkestrafikk, avec recherche d’horaires de bus en ligne.",
+   "source": "https://fylkestrafikk.no/menu/plan-your-journey/routes-and-travel-search/timetables/bus/",
+   "proof": "Timetables for bus",
+   "apps": [
+    {
+     "name": "Svipper",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6502283055",
+     "android": "https://play.google.com/store/apps/details?id=no.trfylke.svipper.production&hl=en_US",
+     "developer": "Troms fylkeskommune"
+    },
+    {
+     "name": "Troms Billett",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id1451183907",
+     "android": "https://play.google.com/store/apps/details?id=no.fylkestrafikk.tromsbillett&gl=NO",
+     "developer": "Troms Fylkestrafikk"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "tromso"
+}

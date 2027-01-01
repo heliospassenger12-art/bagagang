@@ -1,0 +1,31 @@
+{
+ "key": "katmandou",
+ "city": "Katmandou",
+ "aliases": [
+  "katmandou",
+  "kathmandu",
+  "kathmandou"
+ ],
+ "country": "NP",
+ "at": [
+  27.702,
+  85.321
+ ],
+ "networks": [
+  {
+   "name": "Sajha Yatayat",
+   "operator": "Sajha Yatayat (coopérative)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://sajhayatayat.com.np/",
+   "fr": "Coopérative de bus Sajha Yatayat : lignes de la vallée de Katmandou et longue distance.",
+   "source": "https://sajhayatayat.com.np/",
+   "proof": "Sajha Yatayat",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "App Sajha Plus : aucun lien store trouvé dans les résultats"
+ ]
+}

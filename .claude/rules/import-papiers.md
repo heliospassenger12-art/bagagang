@@ -16,13 +16,18 @@ paths:
   - "src/services/tickets.ts"
   - "src/services/deviceLock.ts"
   - "src/data/entryRules.ts"
+  - "src/data/entryRulesWorld.ts"
+  - "docs/papiers/**"
 ---
 
 # Import de réservations, lecture de PDF et d'images, papiers d'entrée, « Mes papiers »
 
   Papiers d'entrée (`src/domain/entryRules.ts`, `src/data/entryRules.ts`, `src/features/entry/`) : pour un voyageur
   FRANÇAIS, relevés sur diplomatie.gouv.fr / service-public.gouv.fr (date affichée, « à vérifier avant de partir »,
-  source officielle) ; liens de demande (ETA, ESTA, AVE, TDAC) = sites officiels seulement, jamais d'intermédiaire.
+  source officielle) ; liens de demande (ETA, ESTA, AVE, TDAC) = ceux que donne la fiche du ministère, jamais d'intermédiaire.
+  216 pays et territoires (1er janvier 2027) : `src/data/entryRulesWorld.ts` est GÉNÉRÉ par `docs/papiers/gen.py` (chaque phrase a sa
+  citation mot pour mot dans `docs/papiers/releves/` ; règles datées confirmées dans `corrections.json`). Pas de lien en https : pas de bouton.
+  Un nom partagé dit son pays (« Visa (Algérie) »), sinon un visa rangé pour un pays éteindrait la pastille d'un autre.
   Rien ne surgit pendant la création (fenêtre retirée le 23/12 : la pastille rouge suffit) ; page « Papiers » (`/trip/<id>/documents`,
   écrite en grand, « Voir un autre pays » pour vérifier n'importe quel pays connu) ouverte par la carte « Papiers » de
   « Billets et papiers » (`EntryDocsCard`, toujours là ; l'ancien bouton rose sur la photo est retiré, accord

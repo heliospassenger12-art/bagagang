@@ -1,0 +1,30 @@
+{
+ "city": "Kyoto",
+ "aliases": [
+  "kyoto"
+ ],
+ "country": "JP",
+ "at": [
+  35.021,
+  135.754
+ ],
+ "networks": [
+  {
+   "name": "Kyoto City Bus & Subway",
+   "operator": "Kyoto Municipal Transportation Bureau",
+   "modes": [
+    "metro",
+    "bus"
+   ],
+   "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/en/",
+   "fr": "Bus et métro municipaux de Kyoto, avec plans, horaires et guide d’utilisation du Bureau des transports de la ville.",
+   "source": "https://www2.city.kyoto.lg.jp/kotsu/webguide/en/comm/routemap.html",
+   "proof": "kyoto City Bus & Subway Route Map",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application de transport officielle du Bureau municipal des transports trouvée dans les résultats App Store et Google Play ; la route planner Arukumachi KYOTO n'a pas de développeur confirmé."
+ ],
+ "key": "kyoto"
+}

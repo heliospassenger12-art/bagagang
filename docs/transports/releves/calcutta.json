@@ -1,0 +1,30 @@
+{
+ "key": "calcutta",
+ "city": "Calcutta",
+ "aliases": [
+  "calcutta",
+  "kolkata"
+ ],
+ "country": "IN",
+ "at": [
+  22.563,
+  88.363
+ ],
+ "networks": [
+  {
+   "name": "Kolkata Metro (Metro Railway Kolkata)",
+   "operator": "Metro Railway, Kolkata (Indian Railways)",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://mtp.indianrailways.gov.in/",
+   "fr": "Métro de Kolkata, exploité par Metro Railway Kolkata : horaires et grille tarifaire.",
+   "source": "https://mtp.indianrailways.gov.in/",
+   "proof": "Metro Railway Kolkata: Home",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "App Aamar Kolkata Metro : éditeur CRIS, non retenue faute de confirmation d'exploitant"
+ ]
+}

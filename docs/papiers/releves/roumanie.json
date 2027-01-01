@@ -1,0 +1,17 @@
+{
+ "slug": "roumanie",
+ "document": "id-or-passport",
+ "documentQuote": "les ressortissants français peuvent y entrer munis d’un passeport ou d’une carte nationale d’identité (CNI) en cours de validité.",
+ "notes": [
+  {
+   "text": "CNI à date dépassée refusée, même prolongée de 5 ans.",
+   "quote": "il est nécessaire d’utiliser exclusivement un passeport valide ou une CNI en cours de validité"
+  },
+  {
+   "text": "En voiture, taxe routière « roviniete » obligatoire.",
+   "quote": "La « roviniete », taxe perçue dans le cadre de l’utilisation des routes publiques, concerne tous les véhicules circulant en Roumanie"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

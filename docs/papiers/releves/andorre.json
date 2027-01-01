@@ -1,0 +1,17 @@
+{
+ "slug": "andorre",
+ "document": "id-or-passport",
+ "documentQuote": "Une carte nationale d’identité ou un passeport français en cours de validité suffisent",
+ "notes": [
+  {
+   "text": "Pas de visa nécessaire.",
+   "quote": "Aucun visa n’est nécessaire pour l’entrée sur le territoire andorran"
+  },
+  {
+   "text": "Mineur sans ses parents avec carte d’identité : autorisation écrite des parents.",
+   "quote": "il est impératif que les mineurs voyageant non accompagnés d’un ou des parent(s) et munis d’une carte nationale d’identité"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

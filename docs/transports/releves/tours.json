@@ -1,0 +1,36 @@
+{
+ "city": "Tours",
+ "aliases": [
+  "tours"
+ ],
+ "country": "FR",
+ "at": [
+  47.393,
+  0.688
+ ],
+ "networks": [
+  {
+   "name": "Fil Bleu",
+   "operator": "Keolis Tours",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.filbleu.fr/",
+   "fr": "Réseau de tramway et de bus de Tours Métropole, avec plans, lignes et horaires.",
+   "source": "https://www.filbleu.fr/en/",
+   "proof": "Accueil: Filbleu",
+   "apps": [
+    {
+     "name": "Fil Bleu",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1055138264",
+     "android": "https://play.google.com/store/apps/details?id=com.codetroopers.transport.tours&hl=en_US",
+     "developer": "Keolis Tours"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "tours"
+}

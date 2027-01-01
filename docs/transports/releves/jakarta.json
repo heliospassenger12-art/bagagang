@@ -1,0 +1,38 @@
+{
+ "key": "jakarta",
+ "city": "Jakarta",
+ "aliases": [
+  "jakarta",
+  "djakarta"
+ ],
+ "country": "ID",
+ "at": [
+  -6.215,
+  106.845
+ ],
+ "networks": [
+  {
+   "name": "Transjakarta",
+   "operator": "PT Transportasi Jakarta",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://transjakarta.co.id/",
+   "fr": "Bus à haut niveau de service (BRT) de Jakarta, avec lignes Feeder et Mikrotrans.",
+   "source": "https://transjakarta.co.id/services",
+   "proof": "transjakarta.co.id",
+   "apps": [
+    {
+     "name": "TJ:Transjakarta",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id6502437836",
+     "android": "https://play.google.com/store/apps/details?id=com.transjakmobile&hl=en_US",
+     "developer": "PT. Transportasi Jakarta"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Rail MRT/LRT Jakarta non couvert"
+ ]
+}

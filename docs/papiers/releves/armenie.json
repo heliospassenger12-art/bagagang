@@ -1,0 +1,21 @@
+{
+ "slug": "armenie",
+ "document": "passport",
+ "documentQuote": "L’entrée sur le territoire s’effectue sur présentation d’un passeport valide pour la durée du séjour envisagée.",
+ "notes": [
+  {
+   "text": "Passeport valable pendant tout le séjour, sinon amende au départ.",
+   "quote": "Tout dépassement de la date de fin de validité du passeport au jour du départ est sanctionné d’une amende."
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de 6 mois.",
+   "quote": "Les ressortissants français souhaitant séjourner moins de 6 mois en Arménie ne sont pas soumis à une obligation de visa."
+  },
+  {
+   "text": "Frontières fermées avec la Turquie et l’Azerbaïdjan.",
+   "quote": "Les postes-frontières avec la Turquie et l’Azerbaïdjan sont fermés."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

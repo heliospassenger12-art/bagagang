@@ -1,0 +1,29 @@
+{
+ "city": "Dunedin",
+ "aliases": [
+  "dunedin"
+ ],
+ "country": "NZ",
+ "at": [
+  -45.874,
+  170.504
+ ],
+ "networks": [
+  {
+   "name": "Orbus Dunedin",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.orc.govt.nz/orbus/dunedin-bus-timetables",
+   "fr": "Réseau de bus Orbus de Dunedin, horaires et plan publiés par l’Otago Regional Council.",
+   "source": "https://www.orc.govt.nz/orbus/dunedin-bus-timetables",
+   "proof": "dunedin bus timetables",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle Orbus de planification trouvée (Orbus On Demand est un service à la demande)"
+ ],
+ "key": "dunedin"
+}

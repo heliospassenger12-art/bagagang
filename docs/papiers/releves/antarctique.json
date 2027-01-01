@@ -1,0 +1,21 @@
+{
+ "slug": "antarctique",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Aucun passeport ni visa pour l’Antarctique même.",
+   "quote": "Aucune formalité de passeport ou de visa n’est requise."
+  },
+  {
+   "text": "Une escale dans un autre pays peut exiger passeport ou visa.",
+   "quote": "En cas d’escale ou de transit dans un Etat étranger avant de se rendre en Antarctique, ces formalités peuvent toutefois s’avérer nécessaires."
+  },
+  {
+   "text": "Voyage indépendant : autorisation d’activité obligatoire avant le départ.",
+   "quote": "Pour les voyageurs indépendants, une autorisation d’activité dans la zone du Traité sur l’Antarctique doit être sollicitée"
+  }
+ ],
+ "authorization": null,
+ "doubt": "Aucun passeport requis sur place ; « passport » mis par défaut. Autorisation obligatoire pour les seuls voyageurs indépendants (en note, pas en démarche)."
+}

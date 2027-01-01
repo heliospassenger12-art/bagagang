@@ -1,0 +1,40 @@
+{
+ "city": "Nuremberg",
+ "aliases": [
+  "nuremberg",
+  "nurnberg"
+ ],
+ "country": "DE",
+ "at": [
+  49.454,
+  11.078
+ ],
+ "networks": [
+  {
+   "name": "VAG Nürnberg",
+   "operator": "VAG Verkehrs-Aktiengesellschaft",
+   "modes": [
+    "metro",
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.vag.de/",
+   "fr": "Réseau de métro, tramways et bus de Nuremberg exploité par VAG, avec plans et horaires par ligne.",
+   "source": "https://www.vag.de/",
+   "proof": "Startseite: VAG Verkehrs-Aktiengesellschaft",
+   "apps": [
+    {
+     "name": "NürnbergMOBIL",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1537763475",
+     "android": "https://play.google.com/store/apps/details?id=de.nuernbergmobil&hl=en_US",
+     "developer": "VAG Verkehrs-Aktiengesellschaft"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs non retenus : prix légèrement différents selon les pages"
+ ],
+ "key": "nuremberg"
+}

@@ -1,0 +1,39 @@
+{
+ "city": "Abidjan",
+ "aliases": [
+  "abidjan"
+ ],
+ "country": "CI",
+ "at": [
+  5.354,
+  -4.002
+ ],
+ "networks": [
+  {
+   "name": "SOTRA",
+   "operator": "SOTRA (Société des Transports Abidjanais)",
+   "modes": [
+    "bus",
+    "ferry"
+   ],
+   "url": "https://enrolement.sotra.ci/",
+   "fr": "Réseau de bus urbains d’Abidjan : monbus, express, monbato et wibus, avec carte MonPass.",
+   "source": "https://enrolement.sotra.ci/",
+   "proof": "Accueil",
+   "apps": [
+    {
+     "name": "SOTRA MOBILE",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6443695261",
+     "android": "https://play.google.com/store/apps/details?id=com.asis.sotraandroid",
+     "developer": "SOTRA"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Le site sotra.ci n'apparaît en https que sur les pages d'enrôlement ; les pages d'information sont en http, non retenues.",
+  "Mon PASS SOTRA non retenue : fiche non datée et rôle non confirmé."
+ ],
+ "key": "abidjan"
+}

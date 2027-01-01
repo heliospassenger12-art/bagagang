@@ -1,0 +1,38 @@
+{
+ "city": "Cagliari",
+ "aliases": [
+  "cagliari"
+ ],
+ "country": "IT",
+ "at": [
+  39.231,
+  9.119
+ ],
+ "networks": [
+  {
+   "name": "CTM Cagliari",
+   "operator": "CTM S.p.A.",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.ctmcagliari.it/",
+   "fr": "Réseau de bus urbains de Cagliari exploité par CTM S.p.A., avec points de vente et application CTM BusFinder.",
+   "source": "https://www.ctmcagliari.it/punti-vendita/",
+   "proof": "Punti Vendita e CTM Point - Cagliari",
+   "apps": [
+    {
+     "name": "CTM BusFinder",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id537254928",
+     "android": "https://play.google.com/store/apps/details?id=biz.zetesis.busfinderdroid&hl=en_US",
+     "developer": "GreenShare srl, prestataire de CTM S.p.A. selon la fiche de l'app"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Métro de Cagliari non couvert : exploité par un autre opérateur",
+  "Tarifs non retenus : pages CTM anciennes"
+ ],
+ "key": "cagliari"
+}

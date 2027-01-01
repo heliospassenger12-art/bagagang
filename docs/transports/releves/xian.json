@@ -1,0 +1,38 @@
+{
+ "city": "Xi'an",
+ "aliases": [
+  "xian",
+  "xi'an"
+ ],
+ "country": "CN",
+ "at": [
+  34.258,
+  108.929
+ ],
+ "networks": [
+  {
+   "name": "Xi'an Metro",
+   "operator": "Xi'an Rail Transit Group",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://www.xianrail.com/",
+   "fr": "Métro de Xi’an exploité par Xi’an Rail Transit Group : lignes, tarifs et informations d’exploitation.",
+   "source": "https://www.xianrail.com/operations",
+   "proof": "西安地铁",
+   "apps": [
+    {
+     "name": "西安地铁-官方App (Xi'an Metro Official App)",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1325483350",
+     "android": null,
+     "developer": "Xi'an Rail Transit Group Company Limited"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas d'application Android officielle identifiée dans les résultats Google Play. Le site xametro.gov.cn n'a pas été confirmé (résultat vide)."
+ ],
+ "key": "xian"
+}

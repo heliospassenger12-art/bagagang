@@ -1,0 +1,34 @@
+{
+ "city": "Hô Chi Minh-Ville",
+ "aliases": [
+  "ho chi minh",
+  "ho chi minh city",
+  "ho chi minh-ville",
+  "saigon"
+ ],
+ "country": "VN",
+ "at": [
+  10.777,
+  106.701
+ ],
+ "networks": [
+  {
+   "name": "Bus de Hô Chi Minh-Ville (MCPT)",
+   "operator": "Ho Chi Minh City Management Centre of Public Transport (MCPT)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://buyttphcm.com.vn/",
+   "fr": "Bus urbains de Hô Chi Minh-Ville, publiés par le centre de gestion des transports publics (MCPT).",
+   "source": "https://buyttphcm.com.vn/en-us/Home/ArtMID/5618/ArticleID/4543/%C4%90i%E1%BB%81u-ch%E1%BB%89nh-l%E1%BB%99-tr236nh-v224-gi225-v233-tuy%E1%BA%BFn-xe-bu253t-s%E1%BB%91-158-v224-161",
+   "proof": "Ho Chi Minh City Department of Construction<br />Ho Chi Minh City Management Centre of Public Transport (MCPT) - Điều chỉnh lộ trình và giá vé tuyến xe buýt số 158 và 161",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Métro Ligne 1 : aucun site officiel exploitant trouvé ; seul le bus est couvert.",
+  "MultiGo (Go Labs Technology) non retenue : se dit officielle mais la désignation par l'autorité n'apparaît pas dans le résultat.",
+  "Pages du site majoritairement en vietnamien ; liste complète des lignes non trouvée."
+ ],
+ "key": "ho-chi-minh-ville"
+}

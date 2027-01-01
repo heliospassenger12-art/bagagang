@@ -1,0 +1,31 @@
+{
+ "key": "bichkek",
+ "city": "Bichkek",
+ "aliases": [
+  "bichkek",
+  "bishkek"
+ ],
+ "country": "KG",
+ "at": [
+  42.87,
+  74.59
+ ],
+ "networks": [
+  {
+   "name": "Transports urbains de Bichkek (mairie)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://bishkek.gov.kg/en/post/21328",
+   "fr": "Bus, trolleybus et minibus de Bichkek ; la mairie publie les informations et contacts des transports urbains.",
+   "source": "https://bishkek.gov.kg/en/post/21328",
+   "proof": "bishkek.gov.kg",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Application My City citée par la mairie, développeur non attribué dans les résultats, non écrite.",
+  "Bus.kg : source tierce, non retenue."
+ ]
+}

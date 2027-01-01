@@ -17,9 +17,14 @@ import { sharedOptions } from './shared';
 
 /** Réseau officiel connu pour la ville saisie (nom exact ou un de ses alias), sinon `undefined`. */
 export function cityTransitFor(name: string, list: readonly CityTransit[] = CITY_TRANSIT): CityTransit | undefined {
+  return transitNamed(name, list)[0];
+}
+
+/** Tous les réseaux qui portent ce nom : Córdoba en a un en Argentine et un en Espagne. */
+export function transitNamed(name: string, list: readonly CityTransit[] = CITY_TRANSIT): CityTransit[] {
   const needle = normalizeTransportText(name);
-  if (!needle) return undefined;
-  return list.find((city) => city.aliases.some((alias) => normalizeTransportText(alias) === needle));
+  if (!needle) return [];
+  return list.filter((city) => city.aliases.some((alias) => normalizeTransportText(alias) === needle));
 }
 
 const MODE_KIND: Record<CityTransitNetwork['modes'][number], TransportKind> = {

@@ -1,0 +1,42 @@
+{
+ "city": "Gênes",
+ "aliases": [
+  "genes",
+  "genova"
+ ],
+ "country": "IT",
+ "at": [
+  44.405,
+  8.944
+ ],
+ "networks": [
+  {
+   "name": "AMT Genova",
+   "operator": "AMT Genova S.p.A.",
+   "modes": [
+    "bus",
+    "metro",
+    "funicular",
+    "ferry",
+    "train"
+   ],
+   "url": "https://www.amt.genova.it/amt/",
+   "fr": "Réseau de bus, métro, funiculaires et navette maritime Navebus de Gênes, exploité par AMT.",
+   "source": "https://www.amt.genova.it/amt/",
+   "proof": "AZIENDA MOBILITA' E TRASPORTI SpA |",
+   "apps": [
+    {
+     "name": "AMT Genova",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1460252262",
+     "android": "https://play.google.com/store/apps/details?id=it.genova.amt.app&hl=en_US",
+     "developer": "AMT Genova S.p.A."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs et horaires non vérifiés : pages AMT de dates différentes"
+ ],
+ "key": "genes"
+}

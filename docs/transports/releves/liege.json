@@ -1,0 +1,36 @@
+{
+ "city": "Liège",
+ "aliases": [
+  "liege"
+ ],
+ "country": "BE",
+ "at": [
+  50.634,
+  5.567
+ ],
+ "networks": [
+  {
+   "name": "TEC Liège-Verviers",
+   "operator": "Opérateur de Transport de Wallonie (OTW)",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.letec.be/",
+   "fr": "Réseau de bus et de tram (T1) de Liège, avec lignes BUSWAY et Connect, exploité par le TEC.",
+   "source": "https://nouveaureseau.letec.be/documents/horaires-des-lignes/",
+   "proof": "Horaires des lignes - Mon nouveau réseau liégeois",
+   "apps": [
+    {
+     "name": "TEC",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1438618535",
+     "android": "https://play.google.com/store/apps/details?id=be.otw.tecmobile&hl=en_US",
+     "developer": "Opérateur de Transport de Wallonie"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "liege"
+}

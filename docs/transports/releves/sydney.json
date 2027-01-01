@@ -1,0 +1,39 @@
+{
+ "city": "Sydney",
+ "aliases": [
+  "sydney"
+ ],
+ "country": "AU",
+ "at": [
+  -33.868,
+  151.207
+ ],
+ "networks": [
+  {
+   "name": "Transport for NSW",
+   "operator": "Transport for NSW",
+   "modes": [
+    "metro",
+    "tram",
+    "bus",
+    "train",
+    "ferry"
+   ],
+   "url": "https://transportnsw.info/",
+   "fr": "Réseau de transport public de Sydney : trains, métro, tramway, bus et ferries, géré par Transport for NSW.",
+   "source": "https://transportnsw.info/travel-info/ways-to-get-around",
+   "proof": "ways to get around",
+   "apps": [
+    {
+     "name": "Opal Travel",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id941006607",
+     "android": "https://play.google.com/store/apps/details?id=au.com.opal.travel",
+     "developer": "Transport for NSW"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "sydney"
+}

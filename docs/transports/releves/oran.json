@@ -1,0 +1,29 @@
+{
+ "city": "Oran",
+ "aliases": [
+  "oran"
+ ],
+ "country": "DZ",
+ "at": [
+  35.699,
+  -0.636
+ ],
+ "networks": [
+  {
+   "name": "Tramway d'Oran (SETRAM)",
+   "operator": "SETRAM",
+   "modes": [
+    "tram"
+   ],
+   "url": "https://www.setram.dz/nos-reseaux/ORN",
+   "fr": "Tramway d’Oran exploité par la SETRAM : page du réseau, tarifs et points de vente.",
+   "source": "https://www.setram.dz/nos-reseaux/ORN",
+   "proof": "Espace Client",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Bus d'Oran : aucun site officiel trouvé. App TrakiBus (App Store) non retenue : développeur et caractère officiel non confirmés. Page SETRAM 'Espace Client' utilisée comme page du réseau, pas une page horaires."
+ ],
+ "key": "oran"
+}

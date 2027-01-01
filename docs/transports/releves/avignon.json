@@ -1,0 +1,38 @@
+{
+ "city": "Avignon",
+ "aliases": [
+  "avignon"
+ ],
+ "country": "FR",
+ "at": [
+  43.949,
+  4.808
+ ],
+ "networks": [
+  {
+   "name": "Orizo (Grand Avignon)",
+   "operator": null,
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://itineraires.orizo.fr/",
+   "fr": "Réseau de bus Orizo du Grand Avignon, avec horaires par ligne et recherche d’itinéraire.",
+   "source": "https://itineraires.orizo.fr/fr/plan-du-site/reseau/Orizo/ORIZO",
+   "proof": "Horaires des lignes du réseau Orizo",
+   "apps": [
+    {
+     "name": "ORIZO",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1484926018",
+     "android": null,
+     "developer": "SPL Tecelys"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Conflit : l'App Store cite SPL Tecelys, la fiche Google Play cite TCRA ; Android non retenu."
+ ],
+ "key": "avignon"
+}

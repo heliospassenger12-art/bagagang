@@ -1,0 +1,29 @@
+{
+ "slug": "qatar",
+ "document": "passport",
+ "documentQuote": "La validité du passeport doit être supérieure à six mois pour être admis à entrer au Qatar.",
+ "notes": [
+  {
+   "text": "Passeport valable plus de 6 mois.",
+   "quote": "La validité du passeport doit être supérieure à six mois pour être admis à entrer au Qatar."
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de 90 jours.",
+   "quote": "Pour les courts séjours d’une durée inférieure à 90 jours, les ressortissants français sont dispensés de visa."
+  },
+  {
+   "text": "Billet retour et justificatif d’hébergement obligatoires.",
+   "quote": "Un billet de retour ou de départ vers une autre destination et un justificatif d’hébergement devront être présentés"
+  },
+  {
+   "text": "Plus de 30 jours : assurance santé obligatoire, à souscrire avant le départ.",
+   "quote": "A noter qu’une assurance santé est obligatoire pour tout séjour supérieur à 30 jours."
+  },
+  {
+   "text": "Alcool et viande de porc interdits à l’importation.",
+   "quote": "Parmi les produits dont l’importation est interdite au Qatar figurent notamment l’alcool, la viande de porc"
+  }
+ ],
+ "authorization": null,
+ "doubt": "La fiche ne précise pas à partir de quand se comptent les 6 mois. Assurance : « plus d’un mois » / « plus de 30 jours »."
+}

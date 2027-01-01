@@ -1,0 +1,30 @@
+{
+ "slug": "nicaragua",
+ "document": "passport",
+ "documentQuote": "Le passeport doit avoir une validité minimum de 6 mois après la date de sortie du pays.",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois après la sortie du pays, en parfait état.",
+   "quote": "Le passeport doit avoir une validité minimum de 6 mois après la date de sortie du pays."
+  },
+  {
+   "text": "Pas de visa jusqu’à 90 jours.",
+   "quote": "ne sont pas soumis à l’obligation de visa à l’entrée au Nicaragua dans le cadre d’un court séjour (90 jours maximum)."
+  },
+  {
+   "text": "Billet retour obligatoire.",
+   "quote": "d’un passeport en parfait état (pas de couverture décollée, de pages chiffonnées) et présenter un billet retour."
+  },
+  {
+   "text": "Taxe à payer à l’arrivée, en monnaie américaine uniquement.",
+   "quote": "(qu’il n’est pas possible de régler en euros) doit être acquittée à l’arrivée dans le pays."
+  }
+ ],
+ "authorization": {
+  "name": "Formulaire d’entrée",
+  "note": "Formulaire à remplir avant l’entrée, en ligne ou par e-mail : l’adresse est sur la source officielle.",
+  "quote": "avant l’entrée sur le territoire, le formulaire ci-dessous doit être rempli et envoyé à l’adresse […].",
+  "url": ""
+ },
+ "doubt": "Fièvre jaune : la fiche dit d’être « en règle » et renvoie à la rubrique Santé, sans dire si elle vise un voyageur venant de France. Pas de lien du formulaire."
+}

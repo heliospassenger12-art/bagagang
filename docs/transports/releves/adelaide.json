@@ -1,0 +1,37 @@
+{
+ "city": "Adélaïde",
+ "aliases": [
+  "adelaide"
+ ],
+ "country": "AU",
+ "at": [
+  -34.929,
+  138.599
+ ],
+ "networks": [
+  {
+   "name": "Adelaide Metro",
+   "operator": null,
+   "modes": [
+    "bus",
+    "train",
+    "tram"
+   ],
+   "url": "https://www.adelaidemetro.com.au/",
+   "fr": "Réseau de bus, trains et tramways d’Adélaïde, géré par le gouvernement de l’Australie-Méridionale.",
+   "source": "https://www.adelaidemetro.com.au/about-us/what-is-adelaide-metro",
+   "proof": "what is adelaide metro",
+   "apps": [
+    {
+     "name": "Adelaide Metro Buy & Go",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id1624406203",
+     "android": "https://play.google.com/store/apps/details?id=au.gov.sa.adelaidemetroapp",
+     "developer": "Department for Infrastructure and Transport (Government of South Australia)"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "adelaide"
+}

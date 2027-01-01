@@ -1,0 +1,40 @@
+{
+ "key": "doha",
+ "city": "Doha",
+ "aliases": [
+  "doha",
+  "ad-dawha",
+  "al-dawha"
+ ],
+ "country": "QA",
+ "at": [
+  25.285,
+  51.531
+ ],
+ "networks": [
+  {
+   "name": "Karwa (Mowasalat)",
+   "operator": "Mowasalat",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://mowasalat.com/",
+   "fr": "Bus publics de Doha et du Qatar (marque Karwa) exploités par Mowasalat.",
+   "source": "https://mowasalat.com/",
+   "proof": "Attention Bus Passengers",
+   "apps": [
+    {
+     "name": "Karwa Journey Planner",
+     "role": "les deux",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=com.mowasalat.karwabus",
+     "developer": "Mowasalat"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Métro de Doha (Qatar Rail, qr.com.qa) : site officiel non trouvé dans un résultat, non écrit.",
+  "App iOS Karwa (id1371425483) : développeur non lu dans le résultat, lien non écrit."
+ ]
+}

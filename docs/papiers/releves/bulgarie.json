@@ -1,0 +1,21 @@
+{
+ "slug": "bulgarie",
+ "document": "id-or-passport",
+ "documentQuote": "ils peuvent entrer et séjourner en Bulgarie avec un passeport ou une carte nationale d’identité en cours de validité",
+ "notes": [
+  {
+   "text": "Un document déjà déclaré perdu ou volé est refusé, même retrouvé.",
+   "quote": "L’entrée sur le territoire bulgare est systématiquement refusée à toute personne se présentant avec un document d’identité"
+  },
+  {
+   "text": "Passeport ou carte périmé : entrée refusée.",
+   "quote": "Les passeports et CNI ayant dépassé leur date de validité seront considérés comme invalides"
+  },
+  {
+   "text": "Carte d’identité prolongée acceptée, mais risque de longs contrôles.",
+   "quote": "nos concitoyens se retrouvent souvent bloqués par de longs contrôles de police s’ils présentent une CNI à date expirée."
+  }
+ ],
+ "authorization": null,
+ "doubt": "Contradiction : les documents à date dépassée sont refusés, mais les CNI prolongées de 5 ans sont officiellement acceptées."
+}

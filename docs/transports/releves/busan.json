@@ -1,0 +1,37 @@
+{
+ "city": "Busan",
+ "aliases": [
+  "busan",
+  "pusan"
+ ],
+ "country": "KR",
+ "at": [
+  35.102,
+  129.03
+ ],
+ "networks": [
+  {
+   "name": "Busan Metro",
+   "operator": "Busan Transportation Corporation",
+   "modes": [
+    "metro",
+    "tram"
+   ],
+   "url": "https://www.busan.go.kr/eng/public-transportation",
+   "fr": "Métro de Busan (lignes 1 à 4) et tramway léger de Gimhae, exploités par la Busan Transportation Corporation.",
+   "source": "https://www.busan.go.kr/eng/public-transportation",
+   "proof": "public transportation",
+   "apps": [
+    {
+     "name": "부산도시철도 - Busan Subway",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id6451433140",
+     "android": "https://play.google.com/store/apps/details?id=kr.busan.humetro",
+     "developer": "부산교통공사"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "busan"
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "sri-lanka",
+ "document": "passport",
+ "documentQuote": "les visiteurs doivent être munis d’un passeport d’une durée de validité d’au moins 6 mois après la date d’entrée",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la date d’entrée.",
+   "quote": "les visiteurs doivent être munis d’un passeport d’une durée de validité d’au moins 6 mois après la date d’entrée"
+  },
+  {
+   "text": "Billet de retour obligatoire.",
+   "quote": "après la date d’entrée, d’un billet de retour et de justificatifs de ressources pour la durée de leur séjour."
+  },
+  {
+   "text": "Preuve de ressources demandée pour la durée du séjour.",
+   "quote": "d’un billet de retour et de justificatifs de ressources pour la durée de leur séjour."
+  }
+ ],
+ "authorization": {
+  "name": "ETA",
+  "note": "À obtenir en ligne avant l’arrivée, uniquement sur le site officiel.",
+  "quote": "Tous les voyageurs demeurent toutefois tenus d’obtenir une ETA préalablement à leur arrivée sur le territoire sri-lankais.",
+  "url": "https://eta.gov.lk/slvisa/"
+ },
+ "doubt": ""
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "bhoutan",
+ "document": "passport",
+ "documentQuote": "Le passeport doit être valable 6 mois à compter de la date d’entrée au Bhoutan.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la date d’entrée.",
+   "quote": "Le passeport doit être valable 6 mois à compter de la date d’entrée au Bhoutan."
+  },
+  {
+   "text": "Une taxe de séjour journalière (SDF) est obligatoire.",
+   "quote": "les voyageurs étrangers doivent s’acquitter de la taxe (Sustainable Development Fee – SDF)"
+  },
+  {
+   "text": "Passage par l’Inde : visa indien obligatoire avant le départ.",
+   "quote": "le visa indien est obligatoire et doit être demandé avant le départ"
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa obligatoire, demandé par un tour-opérateur agréé au moins 15 jours avant le départ.",
+  "quote": "La demande doit être faite au moins 15 jours avant le départ, par l’intermédiaire d’un des nombreux tour-opérateurs agréés",
+  "url": "https://bhutan.travel/visa"
+ },
+ "doubt": ""
+}

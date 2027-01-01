@@ -1,0 +1,39 @@
+{
+ "city": "Héraklion",
+ "aliases": [
+  "heraklion",
+  "iraklio",
+  "irakleio"
+ ],
+ "country": "GR",
+ "at": [
+  35.328,
+  25.143
+ ],
+ "networks": [
+  {
+   "name": "CityBus Heraklion",
+   "operator": "Δήμος Ηρακλείου (Municipality of Heraklion)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.heraklion.gr/ourplace/citybus/citybus.html",
+   "fr": "Réseau de bus urbain CityBus de Héraklion, géré par la municipalité, avec lignes et horaires.",
+   "source": "https://www.heraklion.gr/ourplace/citybus/citybus.html",
+   "proof": "CityBus Heraklion",
+   "apps": [
+    {
+     "name": "Heraklion Go",
+     "role": "les deux",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=com.ktel.goheraklion.android&hl=en_US",
+     "developer": "Municipality of Heraklion"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas de lien iOS vérifié pour Heraklion Go."
+ ],
+ "key": "heraklion"
+}

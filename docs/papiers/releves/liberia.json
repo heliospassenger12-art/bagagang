@@ -1,0 +1,26 @@
+{
+ "slug": "liberia",
+ "document": "passport",
+ "documentQuote": "Les voyageurs doivent également disposer d’un passeport valable au moins six mois après la date de retour prévue et d’un billet retour.",
+ "notes": [
+  {
+   "text": "Valable au moins 6 mois après la date de retour prévue.",
+   "quote": "Les voyageurs doivent également disposer d’un passeport valable au moins six mois après la date de retour prévue et d’un billet retour."
+  },
+  {
+   "text": "Billet retour obligatoire.",
+   "quote": "Les voyageurs doivent également disposer d’un passeport valable au moins six mois après la date de retour prévue et d’un billet retour."
+  },
+  {
+   "text": "Vaccin contre la fièvre jaune obligatoire.",
+   "quote": "Le vaccin contre la fièvre jaune est obligatoire pour entrer sur le territoire libérien."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Depuis la France, à demander à l’ambassade du Libéria compétente, en personne ou par écrit.",
+  "quote": "demande en personne ou par écrit auprès de l’ambassade du Libéria compétente",
+  "url": ""
+ },
+ "doubt": "Demande en ligne réservée aux Français vivant dans un pays sans représentation du Libéria ; lien non retenu."
+}

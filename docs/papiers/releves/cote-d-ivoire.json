@@ -1,0 +1,22 @@
+{
+ "slug": "cote-d-ivoire",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Passeport valable plus de 6 mois.",
+   "quote": "Les ressortissants français munis d’un passeport ordinaire avec une validité supérieure à 6 mois"
+  },
+  {
+   "text": "Vaccin contre la fièvre jaune obligatoire.",
+   "quote": "sont soumis à l’obligation de visa biométrique et de vaccination contre la fièvre jaune"
+  }
+ ],
+ "authorization": {
+  "name": "Visa biométrique",
+  "note": "À demander avant le départ, au consulat ou en ligne (e-visa retiré à l’aéroport d’Abidjan).",
+  "quote": "par internet, sur le site : https://snedai.com/ [https://snedai.com/]. Après enregistrement et paiement en ligne des frais",
+  "url": "https://snedai.com/"
+ },
+ "doubt": ""
+}

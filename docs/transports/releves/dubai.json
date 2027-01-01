@@ -1,0 +1,42 @@
+{
+ "key": "dubai",
+ "city": "Dubaï",
+ "aliases": [
+  "dubai",
+  "dubaï",
+  "dubayy"
+ ],
+ "country": "AE",
+ "at": [
+  25.2,
+  55.28
+ ],
+ "networks": [
+  {
+   "name": "Roads and Transport Authority (RTA)",
+   "operator": "Roads and Transport Authority (RTA)",
+   "modes": [
+    "metro",
+    "tram",
+    "bus",
+    "ferry"
+   ],
+   "url": "https://rta.ae/wps/portal/rta/ae/public-transport",
+   "fr": "Métro, tram, bus et transport maritime de Dubaï, gérés par la RTA.",
+   "source": "https://rta.ae/wps/portal/rta/ae/public-transport",
+   "proof": "public transport",
+   "apps": [
+    {
+     "name": "RTA Dubai",
+     "role": "billets",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=com.rta.rtadubai",
+     "developer": "Roads and Transport Authority"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "App iOS RTA Dubai (id426109507) : développeur non lu dans le résultat, lien non écrit."
+ ]
+}

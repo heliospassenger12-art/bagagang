@@ -1,0 +1,34 @@
+{
+ "slug": "royaume-uni",
+ "document": "passport",
+ "documentQuote": "Les voyageurs français et européens doivent disposer d’un passeport valide pour entrer au Royaume-Uni.",
+ "notes": [
+  {
+   "text": "Carte d’identité refusée, sauf résidents au statut (pre-)settled.",
+   "quote": "il n’est plus possible d’entrer sur le territoire britannique avec une carte d’identité, même valide, depuis le 1er octobre 2021."
+  },
+  {
+   "text": "Pas de visa pour un séjour touristique de 6 mois maximum.",
+   "quote": "sans visa, pour une durée de six mois maximum, dans le cadre d’un séjour touristique"
+  },
+  {
+   "text": "Gibraltar : carte d’identité ou passeport, sans ETA.",
+   "quote": "Pour entrer à Gibraltar les voyageurs français, quel que soit leur âge, doivent être munis d’un passeport ou d’une carte nationale d’identité valide"
+  },
+  {
+   "text": "Viande et produits laitiers interdits à l’importation depuis l’UE.",
+   "quote": "la viande, les produits à base de viande, le lait et les produits laitiers en provenance de la plupart des pays non membres de l’UE et de tout pays de l’UE."
+  },
+  {
+   "text": "Sprays d’autodéfense et armes blanches interdits.",
+   "quote": "les armes offensives, y compris les armes blanches ;\nles sprays d’autodéfense ;"
+  }
+ ],
+ "authorization": {
+  "name": "ETA",
+  "note": "Autorisation électronique de voyage obligatoire avant le départ, sur le site officiel ou l’application « UK ETA ».",
+  "quote": "les citoyens français doivent être en possession d’une Autorisation électronique de voyage (ETA) pour voyager au Royaume-Uni",
+  "url": ""
+ },
+ "doubt": "Lien officiel de l’ETA enveloppé dans un redirecteur (protect.checkpoint.com) dans la fiche : url laissée vide. Voyages scolaires : élèves avec CNI et sans ETA."
+}

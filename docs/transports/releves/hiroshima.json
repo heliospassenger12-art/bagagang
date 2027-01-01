@@ -1,0 +1,30 @@
+{
+ "city": "Hiroshima",
+ "aliases": [
+  "hiroshima"
+ ],
+ "country": "JP",
+ "at": [
+  34.4,
+  132.45
+ ],
+ "networks": [
+  {
+   "name": "Hiroden (Hiroshima Electric Railway)",
+   "operator": "Hiroshima Electric Railway Co., Ltd.",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.hiroden.co.jp/",
+   "fr": "Tramway de Hiroshima et réseau de bus de Hiroden, exploités par la compagnie Hiroshima Electric Railway.",
+   "source": "https://www.hiroden.co.jp/company/outline/pdf/company-profile.pdf",
+   "proof": "company profile",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle Hiroden trouvée dans les résultats App Store et Google Play ; Imadoko est indiqué comme non officiel."
+ ],
+ "key": "hiroshima"
+}

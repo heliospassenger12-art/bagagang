@@ -1,0 +1,38 @@
+{
+ "key": "bangalore",
+ "city": "Bangalore",
+ "aliases": [
+  "bangalore",
+  "bengaluru"
+ ],
+ "country": "IN",
+ "at": [
+  12.972,
+  77.594
+ ],
+ "networks": [
+  {
+   "name": "BMTC (bus urbains)",
+   "operator": "Bengaluru Metropolitan Transport Corporation",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://mybmtc.karnataka.gov.in/",
+   "fr": "Bus urbains de Bangalore (BMTC) : stations, lignes et services feeder du métro.",
+   "source": "https://mybmtc.karnataka.gov.in/info-1/Bus+Stations/en",
+   "proof": "Bus Stations - Bengaluru Metropolitan Transport Corporation",
+   "apps": [
+    {
+     "name": "Namma BMTC 2.0",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id6808674938",
+     "android": "https://play.google.com/store/apps/details?id=com.bmtc.bmtcavls.two&hl=en_US",
+     "developer": "Bengaluru Metropolitan Transport Corporation"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Métro de Bangalore (BMRCL) non couvert"
+ ]
+}

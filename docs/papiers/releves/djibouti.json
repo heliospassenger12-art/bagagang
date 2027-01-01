@@ -1,0 +1,18 @@
+{
+ "slug": "djibouti",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Visa obligatoire. À l’arrivée, il n’est pas garanti.",
+   "quote": "à l’arrivée sur le territoire pour une durée d’un mois, à la discrétion de la compagnie aérienne au départ"
+  }
+ ],
+ "authorization": {
+  "name": "e-Visa",
+  "note": "Visa obligatoire. Demandez-le en ligne avant le départ : à l’arrivée, il n’est pas garanti.",
+  "quote": "en utilisant une procédure de e-visa : https://www.evisa.gouv.dj/",
+  "url": "https://www.evisa.gouv.dj/"
+ },
+ "doubt": "Visa à l’arrivée possible mais discrétionnaire. Rien sur la validité du passeport."
+}

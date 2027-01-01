@@ -1,0 +1,38 @@
+{
+ "city": "Utrecht",
+ "aliases": [
+  "utrecht"
+ ],
+ "country": "NL",
+ "at": [
+  52.091,
+  5.122
+ ],
+ "networks": [
+  {
+   "name": "U-OV - Utrecht",
+   "operator": "U-OV (Transdev)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.u-ov.nl/",
+   "fr": "Réseau de bus de la ville et de la province d’Utrecht, exploité par U-OV, avec horaires par ligne.",
+   "source": "https://www.u-ov.nl/reisinformatie/dienstregeling-buslijnen-utrecht",
+   "proof": "dienstregeling-buslijnen-utrecht",
+   "apps": [
+    {
+     "name": "U-OV",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id6744519527",
+     "android": "https://play.google.com/store/apps/details?id=nl.infoplazamobility.app.uov",
+     "developer": "Transdev, selon la fiche de l'app"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Qbuzz non retenu : n'exploite plus le réseau urbain d'Utrecht selon les résultats",
+  "Tarifs 2027 non retenus : à confirmer sur u-ov.nl"
+ ],
+ "key": "utrecht"
+}

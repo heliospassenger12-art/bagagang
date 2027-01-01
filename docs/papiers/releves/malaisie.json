@@ -1,0 +1,34 @@
+{
+ "slug": "malaisie",
+ "document": "passport",
+ "documentQuote": "Ils doivent impérativement être en possession d’un passeport ayant une validité d’au moins six mois après la date de fin de séjour",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la fin du séjour, en bon état.",
+   "quote": "Ils doivent impérativement être en possession d’un passeport ayant une validité d’au moins six mois après la date de fin de séjour"
+  },
+  {
+   "text": "Pas de visa jusqu’à 90 jours en Malaisie péninsulaire et au Sabah.",
+   "quote": "n’ont pas besoin de visa pour un séjour de moins de 90 jours en Malaisie péninsulaire et dans l’État du Sabah."
+  },
+  {
+   "text": "Au Sarawak, permis de 30 jours donné à l’arrivée.",
+   "quote": "Les touristes se rendant dans l’État du Sarawak obtiennent un permis de séjour valable 30 jours à leur arrivée"
+  },
+  {
+   "text": "Billet retour ou de poursuite du voyage obligatoire.",
+   "quote": "et d’un billet retour ou de poursuite du voyage."
+  },
+  {
+   "text": "Par la mer ou la route, vérifiez que votre passeport est bien tamponné.",
+   "quote": "Les voyageurs entrés en Malaisie par voie maritime ou terrestre doivent s’assurer, à leur arrivée, qu’un officier de l’immigration appose un cachet"
+  }
+ ],
+ "authorization": {
+  "name": "Carte d’arrivée MDAC",
+  "note": "Formulaire en ligne obligatoire, à valider dans les 3 jours avant l’arrivée.",
+  "quote": "tout voyageur à destination de la Malaisie doit obligatoirement remplir et valider en ligne un formulaire d’arrivée dans les 3 jours précédents son arrivée",
+  "url": "https://imigresen-online.imi.gov.my/mdac/main"
+ },
+ "doubt": ""
+}

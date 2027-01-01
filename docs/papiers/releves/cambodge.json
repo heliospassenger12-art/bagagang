@@ -1,0 +1,25 @@
+{
+ "slug": "cambodge",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois au-delà de la fin de validité du visa.",
+   "quote": "Le passeport doit impérativement faire apparaître une durée de validité d’au moins 6 mois au-delà de la date de fin de validité du visa sollicité."
+  },
+  {
+   "text": "Visa obligatoire : en ligne avant le départ ou à l’arrivée.",
+   "quote": "Les visas de tourisme (« T ») et d’affaires (« E ») peuvent être obtenus directement à l’arrivée à tous les postes-frontières aériens"
+  },
+  {
+   "text": "Assurance hospitalisation et rapatriement obligatoire.",
+   "quote": "Tout voyage/séjour au Cambodge nécessite d’être muni d’une assurance couvrant les frais d’hospitalisation et de rapatriement"
+  },
+  {
+   "text": "En avion, remplissez l’application Cambodia e-arrival.",
+   "quote": "chaque voyageur arrivant aux aéroports est tenu de compléter l’application Cambodia e-arrival"
+  }
+ ],
+ "authorization": null,
+ "doubt": "e-arrival obligatoire aux aéroports mais faisable à l’arrivée : non mis en démarche avant départ. La fiche dit e-visa disponible puis « pas encore disponible ». Frontières avec la Thaïlande fermées."
+}

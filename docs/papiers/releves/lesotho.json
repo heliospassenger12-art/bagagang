@@ -1,0 +1,21 @@
+{
+ "slug": "lesotho",
+ "document": "passport",
+ "documentQuote": "Le passeport doit être valable au moins 3 mois après la date de sortie du Lesotho",
+ "notes": [
+  {
+   "text": "Valable 3 mois après la sortie du pays, avec deux pages vierges.",
+   "quote": "Le passeport doit être valable au moins 3 mois après la date de sortie du Lesotho et comporter au moins deux pages vierges."
+  },
+  {
+   "text": "Pas de visa à demander pour un séjour de moins de 14 jours.",
+   "quote": "Pour des séjours inférieurs à 14 jours, les titulaires d’un passeport français sont dispensés de demander un visa avant de se rendre sur place."
+  },
+  {
+   "text": "Plus de 14 jours : visa à demander par courriel.",
+   "quote": "Pour tout séjour de plus de 14 jours, un visa est requis. Il doit être demandé via l’adresse mail suivante"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

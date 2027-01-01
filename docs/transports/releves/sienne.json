@@ -1,0 +1,32 @@
+{
+ "city": "Sienne",
+ "aliases": [
+  "sienne",
+  "siena"
+ ],
+ "country": "IT",
+ "at": [
+  43.318,
+  11.331
+ ],
+ "networks": [
+  {
+   "name": "Tiemme - Siena",
+   "operator": "Tiemme S.p.A.",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.tiemmespa.it/i-nostri-servizi/buxi-siena/",
+   "fr": "Réseau de bus urbains de Sienne exploité par Tiemme, avec le service à réservation BUXI.",
+   "source": "https://www.tiemmespa.it/i-nostri-servizi/buxi-siena/",
+   "proof": "Buxi Siena - Tiemme S.p.A.",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle de Tiemme trouvée",
+  "at bus non retenue : développeur Autolinee Toscane, exploitant régional",
+  "Horaires et tarifs non vérifiés : pages Tiemme de 2019-2020"
+ ],
+ "key": "sienne"
+}

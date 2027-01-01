@@ -1,0 +1,49 @@
+{
+ "city": "Islamabad",
+ "aliases": [
+  "islamabad"
+ ],
+ "country": "PK",
+ "at": [
+  33.721,
+  73.043
+ ],
+ "networks": [
+  {
+   "name": "Pakistan Metrobus",
+   "operator": "Punjab Mass Transit Authority (PMA)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://pma.punjab.gov.pk/",
+   "fr": "Metrobus Islamabad-Rawalpindi, bus à haut niveau de service, exploité par la PMA.",
+   "source": "https://pma.punjab.gov.pk/",
+   "proof": "Welcome to Punjab Masstransit Authority",
+   "apps": []
+  },
+  {
+   "name": "Réseau de bus CDA Islamabad",
+   "operator": "Capital Development Authority (CDA)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.cda.gov.pk/cdaTransitMap",
+   "fr": "Lignes de bus de la CDA à Islamabad (FR, ST), avec plan de transit officiel.",
+   "source": "https://www.cda.gov.pk/cdaTransitMap",
+   "proof": "Transit Map of Islamabad",
+   "apps": [
+    {
+     "name": "CDA Metro App",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6748020370",
+     "android": "https://play.google.com/store/apps/details?id=com.kentkart.cdamobile",
+     "developer": "Capital Development Authority - CDA"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Aucune app PMA spécifique à Islamabad ; eTransit Punjab est une app de la province, non retenue."
+ ],
+ "key": "islamabad"
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "haiti",
+ "document": "passport",
+ "documentQuote": "Les voyageurs français ne peuvent pénétrer sur le territoire haïtien que munis d’un passeport valide six mois après la date de retour prévue",
+ "notes": [
+  {
+   "text": "Valable au moins 6 mois après la date de retour prévue.",
+   "quote": "munis d’un passeport valide six mois après la date de retour prévue"
+  },
+  {
+   "text": "Taxe touristique à payer à l’arrivée, en devises.",
+   "quote": "les non-résidents doivent s’acquitter d’une taxe touristique payable en devises"
+  },
+  {
+   "text": "Gardez la carte verte remise à l’arrivée : elle est exigée au départ.",
+   "quote": "Ce document est exigé par les autorités au départ du voyageur"
+  },
+  {
+   "text": "Les frontières avec la République dominicaine sont fermées.",
+   "quote": "Les frontières terrestres, aériennes et maritimes entre Haïti et la République dominicaine sont actuellement fermées."
+  }
+ ],
+ "authorization": null,
+ "doubt": "Frontières dites fermées mais des vols depuis Cap-Haïtien sont cités ; visa et durée de séjour sans formalités non précisés."
+}

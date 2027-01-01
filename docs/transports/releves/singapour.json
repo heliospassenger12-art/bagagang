@@ -1,0 +1,39 @@
+{
+ "key": "singapour",
+ "city": "Singapour",
+ "aliases": [
+  "singapour",
+  "singapore",
+  "singapura"
+ ],
+ "country": "SG",
+ "at": [
+  1.29,
+  103.85
+ ],
+ "networks": [
+  {
+   "name": "LTA (MRT, LRT et bus)",
+   "operator": "Land Transport Authority (LTA)",
+   "modes": [
+    "metro",
+    "train",
+    "bus"
+   ],
+   "url": "https://www.lta.gov.sg/",
+   "fr": "Autorité des transports de Singapour : réseau MRT, LRT et bus, planification et services.",
+   "source": "https://www.lta.gov.sg/content/ltagov/en/who_we_are/our_work/public_transport_system.html",
+   "proof": "Public Transport System",
+   "apps": [
+    {
+     "name": "MyTransport.SG",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1306661188",
+     "android": "https://play.google.com/store/apps/details?id=sg.gov.lta.mytransportsg&hl=en",
+     "developer": "Land Transport Authority (Singapore)"
+    }
+   ]
+  }
+ ],
+ "failures": []
+}

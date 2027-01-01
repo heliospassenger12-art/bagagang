@@ -1,0 +1,41 @@
+{
+ "city": "Hong Kong",
+ "aliases": [
+  "hong kong",
+  "hongkong",
+  "hong-kong",
+  "xianggang"
+ ],
+ "country": "HK",
+ "at": [
+  22.278,
+  114.175
+ ],
+ "networks": [
+  {
+   "name": "MTR (Hong Kong)",
+   "operator": "MTR Corporation Limited",
+   "modes": [
+    "metro",
+    "tram",
+    "bus",
+    "train"
+   ],
+   "url": "https://www.mtr.com.hk/en/customer/services/our_network_introduction.html",
+   "fr": "Réseau ferroviaire MTR de Hong Kong : métro, Light Rail, Airport Express et réseau de bus de rabattement.",
+   "source": "https://www.mtr.com.hk/en/customer/services/our_network_introduction.html",
+   "proof": "services and facilities",
+   "apps": [
+    {
+     "name": "MTR Mobile",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id369295276",
+     "android": "https://play.google.com/store/apps/details?id=com.mtr.mtrmobile",
+     "developer": "MTR Corporation Limited"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "hong-kong"
+}

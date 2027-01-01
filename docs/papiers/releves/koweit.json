@@ -1,0 +1,25 @@
+{
+ "slug": "koweit",
+ "document": "passport",
+ "documentQuote": "Les ressortissants français en visite au Koweït doivent être en possession d’un passeport ordinaire comportant une validité supérieure à 6 mois.",
+ "notes": [
+  {
+   "text": "Passeport ordinaire valable plus de 6 mois. Passeport d’urgence non reconnu.",
+   "quote": "d’un passeport ordinaire comportant une validité supérieure à 6 mois."
+  },
+  {
+   "text": "Visa à l’arrivée à l’aéroport si vous êtes né en France.",
+   "quote": "Pour les détenteurs d’un passeport français, nés en France, il est possible d’entrer au Koweït, en demandant son visa à l’arrivée"
+  },
+  {
+   "text": "Né en Iran, Irak, Liban, Égypte ou certains pays : visa avant le départ.",
+   "quote": "ne s’applique pas aux personnes nées en Iran, en Irak, au Pakistan, en Syrie, au Liban, en Égypte ou au Yémen"
+  },
+  {
+   "text": "Porc et alcool interdits à l’importation.",
+   "quote": "La consommation de porc et d’alcool étant interdite, toute tentative d’importer ces produits sur le territoire koweïtien est passible d’une peine de prison."
+  }
+ ],
+ "authorization": null,
+ "doubt": "Le visa en ligne n’est que recommandé pour les Français nés en France."
+}

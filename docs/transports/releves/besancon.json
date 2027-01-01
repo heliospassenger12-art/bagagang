@@ -1,0 +1,36 @@
+{
+ "city": "Besançon",
+ "aliases": [
+  "besancon"
+ ],
+ "country": "FR",
+ "at": [
+  47.242,
+  6.021
+ ],
+ "networks": [
+  {
+   "name": "Ginko (Grand Besançon)",
+   "operator": "Keolis Besançon Mobilités",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.ginko.voyage/",
+   "fr": "Réseau de tramway et de bus du Grand Besançon (Ginko), avec horaires et calendrier voyageurs.",
+   "source": "https://www.ginko.voyage/se-deplacer/horaires-affluences/calendrier-voyageurs",
+   "proof": "Calendrier voyageurs - Ginko",
+   "apps": [
+    {
+     "name": "Ginko Mobilités",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1399493025",
+     "android": "https://play.google.com/store/apps/details?id=voyage.ginko.app&hl=en_US",
+     "developer": "Keolis Besançon Mobilités"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "besancon"
+}

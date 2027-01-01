@@ -1,0 +1,29 @@
+{
+ "city": "Zadar",
+ "aliases": [
+  "zadar"
+ ],
+ "country": "HR",
+ "at": [
+  44.116,
+  15.225
+ ],
+ "networks": [
+  {
+   "name": "Liburnija Zadar - gradske linije",
+   "operator": "Liburnija d.o.o.",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://liburnija-zadar.hr/",
+   "fr": "Lignes de bus urbains de Zadar, exploitées par Liburnija, avec liste des lignes et horaires par ligne.",
+   "source": "https://liburnija-zadar.hr/en/city-transport/",
+   "proof": "City transport",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "App Liburnija ePokaz non retenue : la description ne mentionne pas d'horaires, et son éditeur n'est pas confirmé dans les résultats. SmartCity Zadar non retenue : éditeur non confirmé."
+ ],
+ "key": "zadar"
+}

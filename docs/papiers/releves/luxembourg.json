@@ -1,0 +1,17 @@
+{
+ "slug": "luxembourg",
+ "document": "id-or-passport",
+ "documentQuote": "les ressortissants français munis d’un passeport ou d’une carte nationale d’identité en cours de validité peuvent y entrer librement",
+ "notes": [
+  {
+   "text": "Entrée libre pour un séjour de moins de 3 mois.",
+   "quote": "peuvent y entrer librement pour un séjour inférieur à 3 mois."
+  },
+  {
+   "text": "Avec une CNI à date dépassée mais prolongée, le passeport est conseillé.",
+   "quote": "il est fortement recommandé de privilégier l’utilisation d’un passeport valide à celle d’une CNI portant une date de fin de validité dépassée"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

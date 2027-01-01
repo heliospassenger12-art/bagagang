@@ -1,0 +1,25 @@
+{
+ "slug": "montenegro",
+ "document": "id-or-passport",
+ "documentQuote": "Une carte nationale d’identité en cours de validité suffit pour les séjours inférieurs à 30 jours. Au-delà, un passeport est nécessaire.",
+ "notes": [
+  {
+   "text": "Carte d’identité suffisante moins de 30 jours. Au-delà, passeport.",
+   "quote": "Une carte nationale d’identité en cours de validité suffit pour les séjours inférieurs à 30 jours. Au-delà, un passeport est nécessaire."
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de 90 jours.",
+   "quote": "n’ont pas besoin de visa pour les séjours inférieurs à 90 jours."
+  },
+  {
+   "text": "Chez un particulier, enregistrez votre séjour sous 24 heures.",
+   "quote": "dans les 24 heures suivant son arrivée. Le contrevenant se verra infliger une amende"
+  },
+  {
+   "text": "En voiture, prouvez que vous en êtes propriétaire (originaux).",
+   "quote": "le conducteur d’un véhicule doit en être le propriétaire et le justifier à partir des originaux des documents d’identification"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

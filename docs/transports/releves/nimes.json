@@ -1,0 +1,37 @@
+{
+ "city": "Nîmes",
+ "aliases": [
+  "nimes"
+ ],
+ "country": "FR",
+ "at": [
+  43.838,
+  4.36
+ ],
+ "networks": [
+  {
+   "name": "Tango Bus (Nîmes Métropole)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.tangobus.fr/",
+   "fr": "Réseau de bus Tango de Nîmes Métropole (lignes Tram’bus T, urbaines, périurbaines), avec guides horaires.",
+   "source": "https://www.tangobus.fr/fr/guides-horaires-2026-2027",
+   "proof": "Guides horaires - Tango Bus",
+   "apps": [
+    {
+     "name": "TangoBus",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1512996891",
+     "android": null,
+     "developer": "Transdev Nîmes"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Conflit : l'App Store cite Transdev Nîmes, la fiche Google Play cite Keolis Nîmes Métropole ; Android non retenu."
+ ],
+ "key": "nimes"
+}

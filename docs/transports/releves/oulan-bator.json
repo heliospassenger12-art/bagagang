@@ -1,0 +1,39 @@
+{
+ "city": "Oulan-Bator",
+ "aliases": [
+  "oulan-bator",
+  "ulaanbaatar",
+  "ulan bator"
+ ],
+ "country": "MN",
+ "at": [
+  47.908,
+  106.883
+ ],
+ "networks": [
+  {
+   "name": "Bus d’Oulan-Bator",
+   "operator": "Ulaanbaatar municipality, Public Transport Department",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.transport.ub.gov.mn/p/96",
+   "fr": "Réseau de bus public d’Oulan-Bator, géré par la municipalité : lignes, horaires et service de l’aéroport.",
+   "source": "https://www.transport.ub.gov.mn/p/96",
+   "proof": "PUBLIC TRANSPORTATION SERVICES",
+   "apps": [
+    {
+     "name": "UBCARD",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id6480404534",
+     "android": "https://play.google.com/store/apps/details?id=com.publictransport.bus_passenger",
+     "developer": "Department of Public Transport"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas de métro à Oulan-Bator (le projet de métro n'est qu'en projet). L'app UB Smart Bus (Ulaanbaatar Smart Card LLC) n'est pas retenue : développeur non municipal."
+ ],
+ "key": "oulan-bator"
+}

@@ -1,0 +1,38 @@
+{
+ "city": "Canberra",
+ "aliases": [
+  "canberra"
+ ],
+ "country": "AU",
+ "at": [
+  -35.283,
+  149.128
+ ],
+ "networks": [
+  {
+   "name": "Transport Canberra",
+   "operator": "Transport Canberra and City Services",
+   "modes": [
+    "bus",
+    "tram"
+   ],
+   "url": "https://transport.act.gov.au/",
+   "fr": "Réseau de bus et de tramway léger de Canberra, géré par Transport Canberra.",
+   "source": "https://transport.act.gov.au/",
+   "proof": "Plan your journey",
+   "apps": [
+    {
+     "name": "MyWay+",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id6737500620",
+     "android": null,
+     "developer": "Transport Canberra and City Services"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Application Android MyWay+ : éditeur non confirmé dans les résultats"
+ ],
+ "key": "canberra"
+}

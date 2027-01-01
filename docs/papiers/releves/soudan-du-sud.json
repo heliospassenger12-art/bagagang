@@ -1,0 +1,22 @@
+{
+ "slug": "soudan-du-sud",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Vaccin contre la fièvre jaune obligatoire, avec carnet de vaccination.",
+   "quote": "être vaccinés contre la fièvre jaune et munis d’un carnet de vaccination."
+  },
+  {
+   "text": "Séjour de plus de 3 jours : enregistrez-vous dès l’arrivée.",
+   "quote": "Pour tout séjour de plus de trois jours, il est nécessaire de se faire enregistrer dès son arrivée sur le territoire sud-soudanais"
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "À obtenir avant le départ : la compagnie peut refuser l’embarquement sans visa.",
+  "quote": "les compagnies aériennes peuvent refuser d’embarquer les personnes qui ne sont pas en possession d’un visa valide avant leur départ",
+  "url": ""
+ },
+ "doubt": ""
+}

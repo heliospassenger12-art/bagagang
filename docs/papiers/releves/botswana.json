@@ -1,0 +1,25 @@
+{
+ "slug": "botswana",
+ "document": "passport",
+ "documentQuote": "Le passeport doit être valable au moins six mois après l’entrée au Botswana.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après l’entrée.",
+   "quote": "Le passeport doit être valable au moins six mois après l’entrée au Botswana."
+  },
+  {
+   "text": "Pas de visa. Séjour de 3 mois au plus, fixé à la frontière.",
+   "quote": "Une autorisation de séjour dont la validité ne peut excéder trois mois est délivrée aux postes frontières"
+  },
+  {
+   "text": "Avec un mineur : acte de naissance complet obligatoire.",
+   "quote": "Toute personne voyageant au Botswana avec un enfant mineur doit être en mesure de fournir une copie intégrale et certifiée"
+  },
+  {
+   "text": "Enfant avec un seul parent : autorisation signée de l’autre parent.",
+   "quote": "Si l’enfant voyage avec un seul de ses parents, celui-ci devra présenter une autorisation de voyage signée par le parent absent."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

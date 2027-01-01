@@ -1,0 +1,39 @@
+{
+ "city": "Hanovre",
+ "aliases": [
+  "hanovre",
+  "hannover"
+ ],
+ "country": "DE",
+ "at": [
+  52.371,
+  9.733
+ ],
+ "networks": [
+  {
+   "name": "ÜSTRA - Hannover",
+   "operator": "ÜSTRA Hannoversche Verkehrsbetriebe",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://gvh.de/",
+   "fr": "Réseau de tramways (Stadtbahn) et de bus de Hanovre exploité par ÜSTRA, avec billets en ligne.",
+   "source": "https://gvh.de/?L=1",
+   "proof": "Willkommen bei der ÜSTRA!",
+   "apps": [
+    {
+     "name": "ÜSTRA",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1521719281",
+     "android": "https://play.google.com/store/apps/details?id=de.hafas.android.gvh&hl=en_US",
+     "developer": "Großraum-Verkehr Hannover GmbH"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs non retenus : prix de dates différentes selon les pages"
+ ],
+ "key": "hanovre"
+}

@@ -1,0 +1,38 @@
+{
+ "city": "Macao",
+ "aliases": [
+  "macao",
+  "macau"
+ ],
+ "country": "MO",
+ "at": [
+  22.201,
+  113.546
+ ],
+ "networks": [
+  {
+   "name": "Macao Light Rapid Transit (LRT)",
+   "operator": "Macao Light Rapid Transit Corporation (MLM)",
+   "modes": [
+    "tram"
+   ],
+   "url": "https://www.mlm.com.mo/en/route.html",
+   "fr": "Métro léger de Macao exploité par MLM : lignes Taipa, Seac Pai Van et Hengqin, tarifs et horaires.",
+   "source": "https://www.mlm.com.mo/en/route.html",
+   "proof": "LRT Lines",
+   "apps": [
+    {
+     "name": "Macao Smart Go",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1599029366",
+     "android": "https://play.google.com/store/apps/details?id=mo.gov.dsat.dis.travel&hl=en_SG",
+     "developer": "Transport Bureau (DSAT)"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas d'application officielle de l'exploitant MLM trouvée ; l'app de l'autorité Macao Smart Go (DSAT) couvre le LRT. Le réseau de bus n'a pas été traité."
+ ],
+ "key": "macao"
+}

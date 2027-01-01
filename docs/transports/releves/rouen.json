@@ -1,0 +1,30 @@
+{
+ "city": "Rouen",
+ "aliases": [
+  "rouen"
+ ],
+ "country": "FR",
+ "at": [
+  49.443,
+  1.103
+ ],
+ "networks": [
+  {
+   "name": "Astuce (Métropole Rouen Normandie)",
+   "operator": null,
+   "modes": [
+    "metro",
+    "bus"
+   ],
+   "url": "https://www.myastuce.fr/",
+   "fr": "Réseau de métro, de lignes TEOR et de bus de la Métropole Rouen Normandie, avec horaires par ligne et par arrêt.",
+   "source": "https://www.myastuce.fr/fr/transport-public-horaire?context=ScheduleLine&lineId=24099",
+   "proof": "Transport Public Horaire",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Applications : My Astuce (iOS id550492144, Android fr.cityway.android.creaastuce) trouvées, mais aucun développeur nommé dans les résultats ; non retenues."
+ ],
+ "key": "rouen"
+}

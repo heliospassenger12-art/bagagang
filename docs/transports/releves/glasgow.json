@@ -1,0 +1,31 @@
+{
+ "city": "Glasgow",
+ "aliases": [
+  "glasgow"
+ ],
+ "country": "GB",
+ "at": [
+  55.865,
+  -4.258
+ ],
+ "networks": [
+  {
+   "name": "SPT - Glasgow Subway",
+   "operator": "Strathclyde Partnership for Transport (SPT)",
+   "modes": [
+    "metro",
+    "bus"
+   ],
+   "url": "https://www.spt.co.uk/travel-with-spt/",
+   "fr": "Métro de Glasgow (Subway) exploité par SPT, avec bus subventionnés et titres de transport communs.",
+   "source": "https://www.spt.co.uk/travel-with-spt/",
+   "proof": "Travel With SPT",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle SPT retenue : la fiche ZoneCard n'indique pas de développeur confirmé",
+  "Tarifs non retenus : les pages SPT donnent des prix différents"
+ ],
+ "key": "glasgow"
+}

@@ -1,0 +1,37 @@
+{
+ "city": "Santander",
+ "aliases": [
+  "santander"
+ ],
+ "country": "ES",
+ "at": [
+  43.466,
+  -3.805
+ ],
+ "networks": [
+  {
+   "name": "TUS - Transporte Urbano de Santander",
+   "operator": "Servicio Municipal de Transportes Urbanos de Santander (Ayuntamiento de Santander)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://tus.santander.es/",
+   "fr": "Réseau de bus urbains de Santander, géré par le service municipal TUS.",
+   "source": "https://tus.santander.es/informacion-linea",
+   "proof": "Información línea",
+   "apps": [
+    {
+     "name": "TUSantander",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1520435318",
+     "android": "https://play.google.com/store/apps/details?id=es.santander.tusantander&hl=en_US",
+     "developer": "Ayuntamiento de Santander"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs non retenus : page de prix non détaillée dans les résultats"
+ ],
+ "key": "santander"
+}

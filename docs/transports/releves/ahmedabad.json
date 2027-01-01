@@ -1,0 +1,31 @@
+{
+ "key": "ahmedabad",
+ "city": "Ahmedabad",
+ "aliases": [
+  "ahmedabad",
+  "amdavad"
+ ],
+ "country": "IN",
+ "at": [
+  23.026,
+  72.587
+ ],
+ "networks": [
+  {
+   "name": "BRTS Janmarg",
+   "operator": "Ahmedabad Janmarg Limited (filiale de la municipalité)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.ahmedabadbrts.org/about-us/",
+   "fr": "Réseau BRTS Janmarg d’Ahmedabad, géré par Ahmedabad Janmarg Limited.",
+   "source": "https://www.ahmedabadbrts.org/about-us/",
+   "proof": "about us",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "AMTS : aucune URL officielle confirmée (amts.co.in cité seulement par un agrégateur)",
+  "Aucune app officielle trouvée"
+ ]
+}

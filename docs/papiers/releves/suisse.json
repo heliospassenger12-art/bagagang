@@ -1,0 +1,21 @@
+{
+ "slug": "suisse",
+ "document": "id-or-passport",
+ "documentQuote": "les ressortissants français doivent être munis d’une carte nationale d’identité ou d’un passeport en cours de validité ou périmé depuis moins de 5 ans.",
+ "notes": [
+  {
+   "text": "Carte d’identité ou passeport valide, ou périmé depuis moins de 5 ans.",
+   "quote": "doivent être munis d’une carte nationale d’identité ou d’un passeport en cours de validité ou périmé depuis moins de 5 ans."
+  },
+  {
+   "text": "Correspondance vers un pays hors Schengen : passeport obligatoire.",
+   "quote": "La présentation du passeport est indispensable en cas d’escale aéroportuaire pour une destination finale située hors de l’espace Schengen."
+  },
+  {
+   "text": "Mineur seul : ajoutez une autorisation de sortie du territoire signée.",
+   "quote": "Ces documents doivent être accompagnés d’une autorisation de sortie du territoire signée par un titulaire de l’autorité parentale."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

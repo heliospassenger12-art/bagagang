@@ -1,0 +1,26 @@
+{
+ "slug": "birmanie",
+ "document": "passport",
+ "documentQuote": "Il convient de s’assurer que son passeport a une durée de validité d’au moins 6 mois après la date d’arrivée dans le pays.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la date d’arrivée.",
+   "quote": "son passeport a une durée de validité d’au moins 6 mois après la date d’arrivée dans le pays."
+  },
+  {
+   "text": "Entrée uniquement par les aéroports de Mandalay et de Rangoun.",
+   "quote": "Les étrangers peuvent entrer uniquement via les aéroports internationaux de Mandalay et de Rangoun."
+  },
+  {
+   "text": "Frontières terrestres fermées, sauf trois passages à la journée.",
+   "quote": "Les frontières terrestres (entrées et sorties) sont fermées pour tous les étrangers même disposant de visa"
+  }
+ ],
+ "authorization": {
+  "name": "e-Visa",
+  "note": "Visa obligatoire avant le départ, à demander en ligne. Aucun visa n’est délivré sur place.",
+  "quote": "L’entrée sur le territoire birman est soumise à l’obtention préalable d’un visa.",
+  "url": "https://evisa.moip.gov.mm/"
+ },
+ "doubt": ""
+}

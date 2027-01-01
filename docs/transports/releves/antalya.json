@@ -1,0 +1,38 @@
+{
+ "city": "Antalya",
+ "aliases": [
+  "antalya"
+ ],
+ "country": "TR",
+ "at": [
+  36.908,
+  30.696
+ ],
+ "networks": [
+  {
+   "name": "Antalya Ulaşım",
+   "operator": "Antalya Büyükşehir Belediyesi (Antalya Ulaşım A.Ş.)",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://ulasim.antalya.bel.tr/",
+   "fr": "Transports urbains d’Antalya (bus et tramway) gérés par la municipalité métropolitaine : tarifs et horaires.",
+   "source": "https://ulasim.antalya.bel.tr/Home/TarifeListesi",
+   "proof": "Tarifeler",
+   "apps": [
+    {
+     "name": "Antalyakart Mobil",
+     "role": "les deux",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=kentkart.mobile.antalyakart",
+     "developer": "ANTALYA ULAŞIM A.Ş."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas d'app iOS officielle identifiée pour Antalyakart Mobil."
+ ],
+ "key": "antalya"
+}

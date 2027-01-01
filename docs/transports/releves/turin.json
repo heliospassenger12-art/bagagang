@@ -1,0 +1,40 @@
+{
+ "city": "Turin",
+ "aliases": [
+  "turin",
+  "torino"
+ ],
+ "country": "IT",
+ "at": [
+  45.07,
+  7.687
+ ],
+ "networks": [
+  {
+   "name": "GTT - Gruppo Torinese Trasporti",
+   "operator": "Gruppo Torinese Trasporti S.p.A.",
+   "modes": [
+    "metro",
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.gtt.to.it/cms/linee-e-orari/torino-e-cintura/urbana",
+   "fr": "Réseau urbain et suburbain de Turin : bus, tramways et métro automatique sans conducteur.",
+   "source": "https://www.gtt.to.it/cms/linee-e-orari/torino-e-cintura/urbana",
+   "proof": "RETE URBANA E SUBURBANA (TORINO E CINTURA)",
+   "apps": [
+    {
+     "name": "TO Move",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1403883785",
+     "android": "https://play.google.com/store/apps/details?id=it.to.gtt.tomove&hl=en_US",
+     "developer": "Gruppo Torinese Trasporti S.p.A."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs et horaires non vérifiés : les pages GTT trouvées sont de dates différentes"
+ ],
+ "key": "turin"
+}

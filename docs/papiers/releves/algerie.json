@@ -1,0 +1,22 @@
+{
+ "slug": "algerie",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Dans le Grand Sud, visa à l’arrivée possible en groupe avec une agence agréée.",
+   "quote": "Des facilitations de délivrance de visas de régularisation sont par ailleurs accordées au profit de touristes souhaitant se rendre"
+  },
+  {
+   "text": "Grosses sommes en devises : à déclarer en douane à l’entrée et à la sortie.",
+   "quote": "Les voyageurs sont soumis à l’obligation de déclarer auprès du bureau des douanes, à l’entrée et à la sortie du territoire national"
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa obligatoire, à demander au consulat d’Algérie de votre lieu de résidence.",
+  "quote": "L’entrée sur le territoire algérien est soumise à une obligation de visa, qui peut être obtenu au consulat algérien de son lieu de résidence.",
+  "url": ""
+ },
+ "doubt": "La fiche ne dit rien du passeport ni de sa durée de validité."
+}

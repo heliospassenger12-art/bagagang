@@ -1,0 +1,29 @@
+{
+ "key": "lahore",
+ "city": "Lahore",
+ "aliases": [
+  "lahore"
+ ],
+ "country": "PK",
+ "at": [
+  31.583,
+  74.323
+ ],
+ "networks": [
+  {
+   "name": "Lahore Metrobus",
+   "operator": "Punjab Masstransit Authority (PMA)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://pma.punjab.gov.pk/node/12",
+   "fr": "Metrobus de Lahore (BRT), exploité par la Punjab Masstransit Authority.",
+   "source": "https://pma.punjab.gov.pk/node/12",
+   "proof": "Lahore Metrobus System",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app officielle PMA trouvée"
+ ]
+}

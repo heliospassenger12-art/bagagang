@@ -1,0 +1,30 @@
+{
+ "slug": "philippines",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Pas de visa préalable : 30 jours accordés à l’arrivée.",
+   "quote": "autorise un séjour n’excédant pas 30 jours, à partir de la date d’arrivée aux Philippines"
+  },
+  {
+   "text": "Billet retour ou vers un autre pays obligatoire.",
+   "quote": "sous réserve de présenter un billet d’avion de retour ou de continuation de son voyage vers un pays tiers."
+  },
+  {
+   "text": "Remplissez aussi l’eTravel avant de quitter les Philippines.",
+   "quote": "Ce formulaire doit également être renseigné avant tout départ du territoire philippin."
+  },
+  {
+   "text": "Une taxe de voyage peut être demandée au départ.",
+   "quote": "À leur départ à l’aéroport, une taxe de voyage peut être exigée"
+  }
+ ],
+ "authorization": {
+  "name": "eTravel",
+  "note": "Formulaire en ligne obligatoire, à remplir de préférence 72 heures avant. QR code exigé à l’embarquement.",
+  "quote": "Toute personne arrivant aux Philippines doit remplir une « eTravel Card",
+  "url": "https://etravel.gov.ph/"
+ },
+ "doubt": "Aucune règle de validité du passeport."
+}

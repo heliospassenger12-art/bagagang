@@ -1,0 +1,30 @@
+{
+ "city": "Leeds",
+ "aliases": [
+  "leeds"
+ ],
+ "country": "GB",
+ "at": [
+  53.796,
+  -1.548
+ ],
+ "networks": [
+  {
+   "name": "West Yorkshire Metro",
+   "operator": "West Yorkshire Metro (autorité de transport de West Yorkshire)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.wymetro.com/buses/bus-timetables/",
+   "fr": "Réseau de bus de Leeds coordonné par West Yorkshire Metro, avec horaires et plan de voyage en ligne.",
+   "source": "https://www.wymetro.com/buses/bus-timetables/",
+   "proof": "Bus Timetables",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle de West Yorkshire Metro trouvée dans les résultats",
+  "Billetterie non vérifiée : pages tarifaires non retrouvées"
+ ],
+ "key": "leeds"
+}

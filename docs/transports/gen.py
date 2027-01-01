@@ -1,7 +1,7 @@
 """Écrit src/data/transport/cityTransit.ts à partir des fiches JSON relevées (une par ville).
 Usage : python3 -I gen.py <dossier des fiches JSON> <fichier .ts de sortie>
 Ne garde que des liens https ; App Store et Google Play seulement sous leur forme officielle."""
-import json, os, re, sys
+import json, os, re, sys, unicodedata
 SRC, OUT = sys.argv[1], sys.argv[2]
 IOS = re.compile(r'^https://apps\.apple\.com/[a-z]{2}(?:-[a-z]{2,4})?/app/(?:[^/?#\s]+/)?id\d+$|^https://apps\.apple\.com/app/(?:[^/?#\s]+/)?id\d+$')
 AND = re.compile(r'^https://play\.google\.com/store/apps/details\?id=[A-Za-z0-9_.]+$')
@@ -48,6 +48,10 @@ for f in sorted(os.listdir(SRC)):
     for n in nets:
         n['apps'] = [a for a in n['apps'] if not (a['role'] == 'tickets' and (a.get('ios'), a.get('android')) in seen) and not seen.add((a.get('ios'), a.get('android')))]
     aliases = sorted({a.strip().lower() for a in (d.get('aliases') or []) if a and a.strip()} - BAD_ALIASES)
+    # « saint malo » et « saint-malo » sont le même nom pour l'app : un seul est gardé.
+    once = {}
+    for a in aliases: once.setdefault(re.sub(r'[^a-z0-9]+', ' ', ''.join(c for c in unicodedata.normalize('NFD', a) if not unicodedata.combining(c))).strip() or a, a)
+    aliases = sorted(once.values())
     if not nets or not aliases: report.append(f'{key}: rien de gardé'); continue
     # Hors d'Europe (relevé du 1er janvier 2027) : le pays et le point de la ville, pour ne jamais la confondre avec un homonyme (Córdoba, Mérida, Portland).
     where = {'country': d['country'], 'at': d['at']} if d.get('country') and d.get('at') else {}
@@ -58,7 +62,7 @@ open(OUT, 'w', encoding='utf-8').write(
     "/**\n * Réseaux de transport en commun des villes hors guide détaillé : site officiel et apps officielles.\n"
     " * GÉNÉRÉ par `docs/transports/gen.py` depuis les relevés de `docs/transports/` : ne pas éditer à la main.\n"
     " * Chaque lien vient d'un résultat de recherche sur le site de l'exploitant, l'App Store ou Google Play\n"
-    " * (relevés du 16 décembre 2026, et du 1er janvier 2027 pour l'Amérique). Aucun prix ici.\n */\n"
+    " * (relevés du 16 décembre 2026, et du 1er janvier 2027 pour les autres continents et 90 villes d'Europe). Aucun prix ici.\n */\n"
     "import type { CityTransit } from '@/domain/transport';\n\n"
     f"export const CITY_TRANSIT: readonly CityTransit[] = {body};\n")
 print('\n'.join(report)); print(len(cities), 'villes')

@@ -1,0 +1,38 @@
+{
+ "city": "Taipei",
+ "aliases": [
+  "taipei",
+  "taibei"
+ ],
+ "country": "TW",
+ "at": [
+  25.053,
+  121.526
+ ],
+ "networks": [
+  {
+   "name": "Taipei Metro (Taipei MRT)",
+   "operator": "Taipei Rapid Transit Corporation",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://english.dorts.gov.taipei/",
+   "fr": "Métro de Taipei, géré par le Département des systèmes de transport rapide de la ville de Taipei.",
+   "source": "https://english.dorts.gov.taipei/",
+   "proof": "Jump to the content zone at the center",
+   "apps": [
+    {
+     "name": "台北捷運Go (Go! Taipei Metro)",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id997212021",
+     "android": "https://play.google.com/store/apps/details?id=tw.com.trtc.is.android05",
+     "developer": "Taipei Rapid Transit Corporation"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Le site de l'exploitant metro.taipei n'apparaît pas dans les résultats ; le lien retenu est celui du Département des systèmes de transport rapide de la ville."
+ ],
+ "key": "taipei"
+}

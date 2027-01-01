@@ -1,0 +1,37 @@
+{
+ "key": "kochi",
+ "city": "Kochi",
+ "aliases": [
+  "kochi",
+  "cochin"
+ ],
+ "country": "IN",
+ "at": [
+  9.94,
+  76.26
+ ],
+ "networks": [
+  {
+   "name": "Kochi Metro (KMRL) et Water Metro",
+   "operator": "Kochi Metro Rail Limited (KMRL)",
+   "modes": [
+    "metro",
+    "ferry"
+   ],
+   "url": "https://corporate.kochimetro.org/",
+   "fr": "Métro de Kochi et ferries Water Metro, exploités par KMRL au Kerala.",
+   "source": "https://corporate.kochimetro.org/",
+   "proof": "Kochi Metro Rail Limited",
+   "apps": [
+    {
+     "name": "Kochi1",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1573540630",
+     "android": "https://play.google.com/store/apps/details?id=com.transitfe&hl=en_IN",
+     "developer": "KMRL & Axis Bank (titre de l'app)"
+    }
+   ]
+  }
+ ],
+ "failures": []
+}

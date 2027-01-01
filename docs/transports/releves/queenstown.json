@@ -1,0 +1,29 @@
+{
+ "city": "Queenstown",
+ "aliases": [
+  "queenstown"
+ ],
+ "country": "NZ",
+ "at": [
+  -45.03,
+  168.663
+ ],
+ "networks": [
+  {
+   "name": "Orbus Queenstown",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.orc.govt.nz/public-transport/queenstown-buses",
+   "fr": "Réseau de bus Orbus de Queenstown, horaires publiés par l’Otago Regional Council.",
+   "source": "https://www.orc.govt.nz/public-transport/queenstown-buses",
+   "proof": "queenstown buses",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Application officielle de suivi non confirmée (ORC Transit app mentionnée sans lien)"
+ ],
+ "key": "queenstown"
+}

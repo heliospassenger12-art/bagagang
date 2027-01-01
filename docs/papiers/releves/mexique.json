@@ -1,0 +1,25 @@
+{
+ "slug": "mexique",
+ "document": "passport",
+ "documentQuote": "toujours se déplacer en possession de son passeport en cours de validité",
+ "notes": [
+  {
+   "text": "Pas de visa pour le tourisme, jusqu’à 180 jours.",
+   "quote": "pour entrer au Mexique dans le cadre d’un voyage touristique, dans la limite de 180 jours."
+  },
+  {
+   "text": "Gardez sur vous passeport et preuve d’entrée originaux.",
+   "quote": "de présenter leur passeport et la preuve de la régularité de leur séjour sur le territoire mexicain"
+  },
+  {
+   "text": "Quintana Roo : taxe de séjour obligatoire, justificatif demandé à la sortie.",
+   "quote": "Le Gouvernement du Quintana Roo applique une taxe de séjour obligatoire pour les touristes étrangers séjournant dans l’Etat."
+  },
+  {
+   "text": "Avec des mineurs, l’hôtel peut demander la preuve du lien de parenté.",
+   "quote": "les établissements touristiques mexicains pourront exiger des touristes accompagnés de mineurs qu'ils justifient de leur lien de parenté"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

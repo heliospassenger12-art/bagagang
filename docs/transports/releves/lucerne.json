@@ -1,0 +1,38 @@
+{
+ "city": "Lucerne",
+ "aliases": [
+  "lucerne",
+  "luzern"
+ ],
+ "country": "CH",
+ "at": [
+  47.05,
+  8.306
+ ],
+ "networks": [
+  {
+   "name": "VBL - Verkehrsbetriebe Luzern",
+   "operator": "Verkehrsbetriebe Luzern AG",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.vbl.ch/",
+   "fr": "Réseau de bus urbains de Lucerne (Luzern), exploité par les VBL, avec horaires par arrêt et plan des zones.",
+   "source": "https://www.vbl.ch/fahrplaene/fahrplan-nach-haltestellen-ab-13122026/",
+   "proof": "Fahrplan nach Haltestellen ab 13.12.2026",
+   "apps": [
+    {
+     "name": "öV-LIVE",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id913073904",
+     "android": "https://play.google.com/store/apps/details?hl=da&id=com.mdv.vblCompanion",
+     "developer": "Verkehrsbetriebe Luzern AG"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "App öV-TICKET non retenue faute de lien vérifié."
+ ],
+ "key": "lucerne"
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "equateur",
+ "document": "passport",
+ "documentQuote": "Le voyageur doit être en possession d’un passeport en parfait état",
+ "notes": [
+  {
+   "text": "Passeport en parfait état, valable 6 mois après la sortie prévue.",
+   "quote": "un passeport en parfait état dont la validité est de plus de 6 mois après la date prévue de sortie du pays"
+  },
+  {
+   "text": "Pas de visa jusqu’à 90 jours.",
+   "quote": "Le visa n’est pas nécessaire pour un séjour touristique d’une durée égale ou inférieure à 90 jours"
+  },
+  {
+   "text": "Billet de retour ou de sortie du pays demandé.",
+   "quote": "Le voyageur doit être muni d’un billet de retour ou d’un billet de sortie du territoire équatorien."
+  },
+  {
+   "text": "Assurance ou assistance couvrant les frais médicaux impérative.",
+   "quote": "il est impératif de disposer d’un contrat d’assistance ou d’une assurance permettant de couvrir tous les frais médicaux"
+  },
+  {
+   "text": "Mineur seul ou sans parent : permis d’entrée et de sortie obligatoire.",
+   "quote": "Les mineurs voyageant seuls ou en compagnie d’une personne n’étant pas un parent doivent être en possession d’un permis"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

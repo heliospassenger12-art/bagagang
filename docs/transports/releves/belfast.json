@@ -1,0 +1,38 @@
+{
+ "city": "Belfast",
+ "aliases": [
+  "belfast"
+ ],
+ "country": "GB",
+ "at": [
+  54.597,
+  -5.925
+ ],
+ "networks": [
+  {
+   "name": "Translink Metro - Belfast",
+   "operator": "Translink",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.translink.co.uk/",
+   "fr": "Réseau de bus Metro de Belfast exploité par Translink, avec horaires et services de nuit.",
+   "source": "https://www.translink.co.uk/using-translink/late-night-services",
+   "proof": "Late Night Services",
+   "apps": [
+    {
+     "name": "Translink Planner",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id648823280",
+     "android": "https://play.google.com/store/apps/details?id=com.mdv.TranslinkCompanion&hl=en",
+     "developer": "Translink NI, selon la fiche de l'app"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Page d'accueil translink.co.uk non trouvée dans les résultats",
+  "Tarifs non retenus : plusieurs dates différentes"
+ ],
+ "key": "belfast"
+}

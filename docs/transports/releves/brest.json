@@ -1,0 +1,38 @@
+{
+ "city": "Brest",
+ "aliases": [
+  "brest"
+ ],
+ "country": "FR",
+ "at": [
+  48.39,
+  -4.486
+ ],
+ "networks": [
+  {
+   "name": "Bibus (Brest métropole)",
+   "operator": "RD Brest",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.bibus.fr/",
+   "fr": "Réseau de tramways, de bus et de BHNS de Brest métropole (Bibus), avec horaires et plans par ligne.",
+   "source": "https://www.bibus.fr/se-deplacer/horaires-et-plans-des-lignes/lignes/ligne-tramway-a",
+   "proof": "Ligne A",
+   "apps": [
+    {
+     "name": "Bibus",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1469372029",
+     "android": null,
+     "developer": "RD BREST"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Google Play : fiche Bibus (fr.bibus.android) trouvée sans développeur nommé dans le résultat ; non retenue."
+ ],
+ "key": "brest"
+}

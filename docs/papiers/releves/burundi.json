@@ -1,0 +1,18 @@
+{
+ "slug": "burundi",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Visa d’un mois maximum.",
+   "quote": "La durée maximale du visa est d’un mois."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Demande à remplir en ligne avant le départ. Le visa est délivré à l’aéroport.",
+  "quote": "Il convient, à partir du site des autorités burundaises [http://www.migration.gov.bi/] de faire une demande de visa d’entrée",
+  "url": "http://www.migration.gov.bi/"
+ },
+ "doubt": "Visa « à l’arrivée » mais demande en ligne à faire à partir du site officiel : le moment exact de la demande n’est pas dit."
+}

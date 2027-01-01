@@ -1,0 +1,30 @@
+{
+ "city": "Jeju",
+ "aliases": [
+  "jeju",
+  "cheju"
+ ],
+ "country": "KR",
+ "at": [
+  33.51,
+  126.522
+ ],
+ "networks": [
+  {
+   "name": "Jeju Bus",
+   "operator": "Jeju Special Self-Governing Province",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://bus.jeju.go.kr/",
+   "fr": "Réseau de bus de l’île de Jeju, géré par la province et son système d’information sur les bus.",
+   "source": "https://www.data.go.kr/en/data/15010850/fileData.do",
+   "proof": "Jeju Special Self-Governing Province_Status of bus stops",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle de la province trouvée dans les résultats ; les applications 제주버스 sont de tiers et citent bus.jeju.go.kr comme source."
+ ],
+ "key": "jeju"
+}

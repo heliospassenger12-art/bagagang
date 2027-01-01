@@ -1,0 +1,32 @@
+{
+ "key": "almaty",
+ "city": "Almaty",
+ "aliases": [
+  "almaty",
+  "alma-ata",
+  "alma ata"
+ ],
+ "country": "KZ",
+ "at": [
+  43.252,
+  76.912
+ ],
+ "networks": [
+  {
+   "name": "Transports publics d'Almaty (département des transports)",
+   "operator": null,
+   "modes": [
+    "metro",
+    "bus"
+   ],
+   "url": "https://www.gov.kz/org/transport-almaty?lang=en",
+   "fr": "Métro et bus d’Almaty, suivis par le département des transports de la ville.",
+   "source": "https://www.gov.kz/org/transport-almaty?lang=en",
+   "proof": "transport almaty",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Horaires détaillés non publiés sur la page officielle trouvée ; applications City Bus et Onay non attribuées à l'exploitant dans les résultats."
+ ]
+}

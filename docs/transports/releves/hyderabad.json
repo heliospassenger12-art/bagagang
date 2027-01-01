@@ -1,0 +1,37 @@
+{
+ "key": "hyderabad",
+ "city": "Hyderabad",
+ "aliases": [
+  "hyderabad"
+ ],
+ "country": "IN",
+ "at": [
+  17.384,
+  78.456
+ ],
+ "networks": [
+  {
+   "name": "Hyderabad Metro (HMRL)",
+   "operator": "Hyderabad Metro Rail Limited (HMRL)",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://hmrl.co.in/",
+   "fr": "Métro de Hyderabad (lignes Rouge, Verte et Bleue) : horaires, tarifs et services.",
+   "source": "https://hmrl.co.in/",
+   "proof": "HMRL",
+   "apps": [
+    {
+     "name": "TSavaari",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1315061836",
+     "android": "https://play.google.com/store/apps/details?id=com.minfy.tsavaari&hl=en_IN",
+     "developer": "L&T Metro Rail (Hyderabad) Ltd"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Bus urbains de Hyderabad non couverts"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "city": "Nankin",
+ "aliases": [
+  "nankin",
+  "nanjing"
+ ],
+ "country": "CN",
+ "at": [
+  32.062,
+  118.778
+ ],
+ "networks": [
+  {
+   "name": "Nanjing Metro",
+   "operator": "Nanjing Metro Group Co., Ltd.",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://english.nanjing.gov.cn/LivinginNanjing/Transportation/202405/t20240508_4660988.html",
+   "fr": "Métro de Nankin (Nanjing), exploité par Nanjing Metro Group, présenté sur le portail officiel de la municipalité.",
+   "source": "https://english.nanjing.gov.cn/LivinginNanjing/Transportation/202405/t20240508_4660988.html",
+   "proof": "t20240508 4660988",
+   "apps": [
+    {
+     "name": "与宁同行",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1600886078",
+     "android": null,
+     "developer": "Nanjing Metro Group Co., Ltd."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Le site de l'exploitant njmetro.com.cn n'apparaît pas dans les résultats ; aucune application Android officielle trouvée."
+ ],
+ "key": "nankin"
+}

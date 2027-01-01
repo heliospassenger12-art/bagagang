@@ -1,0 +1,21 @@
+{
+ "slug": "portugal",
+ "document": "id-or-passport",
+ "documentQuote": "mineurs inclus, peuvent y entrer librement, munis d’un passeport ou d’une carte nationale d’identité en cours de validité.",
+ "notes": [
+  {
+   "text": "Chaque mineur doit avoir sa carte d’identité ou son passeport.",
+   "quote": "Tout mineur doit pouvoir justifier d’une carte nationale d’identité ou d’un passeport pour se rendre au Portugal"
+  },
+  {
+   "text": "Avec une CNI à date dépassée mais prolongée, le passeport est conseillé.",
+   "quote": "il est fortement recommandé de privilégier l’utilisation d’un passeport valide à celle d’une carte nationale d’identité présentant une date de fin de validité dépassée"
+  },
+  {
+   "text": "Bombes lacrymogènes et couteaux à lame de plus de 10 cm interdits.",
+   "quote": "La possession d’aérosols de défense (bombe lacrymogène, à poivre), de bâtons de défense, d’un pistolet électrique, ou d’un couteau avec une lame de plus de 10 cm est interdite."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

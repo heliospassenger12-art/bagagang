@@ -1,0 +1,35 @@
+{
+ "city": "Metz",
+ "aliases": [
+  "metz"
+ ],
+ "country": "FR",
+ "at": [
+  49.12,
+  6.177
+ ],
+ "networks": [
+  {
+   "name": "LE MET' (Eurométropole de Metz)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.lemet.fr/horaires/",
+   "fr": "Réseau de bus de Metz Métropole (lignes Mettis, Lianes, Citeis, Proxis), avec fiches horaires par ligne.",
+   "source": "https://www.lemet.fr/horaires/",
+   "proof": "Horaires - LE MET'",
+   "apps": [
+    {
+     "name": "LE MET' mobilités",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id918150045",
+     "android": null,
+     "developer": "Transports de l'agglomération de Metz Métropole"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "metz"
+}

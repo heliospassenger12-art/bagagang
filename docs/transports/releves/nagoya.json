@@ -1,0 +1,36 @@
+{
+ "city": "Nagoya",
+ "aliases": [
+  "nagoya"
+ ],
+ "country": "JP",
+ "at": [
+  35.181,
+  136.906
+ ],
+ "networks": [
+  {
+   "name": "Nagoya City Subway and Bus",
+   "operator": "Transportation Bureau City of Nagoya",
+   "modes": [
+    "metro",
+    "bus"
+   ],
+   "url": "https://www.kotsu.city.nagoya.jp/en/",
+   "fr": "Métro et bus municipaux de Nagoya, exploités par le Bureau des transports de la ville de Nagoya.",
+   "source": "https://www.kotsu.city.nagoya.jp/en/pc/TICKET/TRP0001071.htm",
+   "proof": "www.kotsu.city.nagoya.jp",
+   "apps": [
+    {
+     "name": "Nagoya Transfer Navi (なごや乗換ナビ)",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1086491492",
+     "android": "https://play.google.com/store/apps/details?id=jp.city.nagoya.jds_ngk",
+     "developer": "Transportation Bureau City of Nagoya"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "nagoya"
+}

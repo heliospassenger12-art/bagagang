@@ -1,0 +1,39 @@
+{
+ "city": "Tbilissi",
+ "aliases": [
+  "tbilissi",
+  "tbilisi"
+ ],
+ "country": "GE",
+ "at": [
+  41.691,
+  44.834
+ ],
+ "networks": [
+  {
+   "name": "Tbilisi Transport Company (métro et bus)",
+   "operator": "Tbilisi Transport Company (TTC)",
+   "modes": [
+    "metro",
+    "bus"
+   ],
+   "url": "https://ttc.com.ge/",
+   "fr": "Métro et bus de Tbilissi, exploités par la Tbilisi Transport Company : tarifs et cartes Metromoney.",
+   "source": "https://ttc.com.ge/index.php/en/tariff/10",
+   "proof": "Standard tariff",
+   "apps": [
+    {
+     "name": "Tbilisi Public Transport",
+     "role": "les deux",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=ge.com.ttc.transit",
+     "developer": "Tbilisi Transport Company (TTC)"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Aucune app iOS officielle identifiée (l'app App Store du nom Tbilisi Transport Company est publiée par JSC ITDC, non retenue)."
+ ],
+ "key": "tbilissi"
+}

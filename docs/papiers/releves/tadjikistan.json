@@ -1,0 +1,25 @@
+{
+ "slug": "tadjikistan",
+ "document": "passport",
+ "documentQuote": "Le passeport doit être encore valable pour une période de 6 mois après la date de dépôt de la demande de visa.",
+ "notes": [
+  {
+   "text": "Avec visa : passeport valable 6 mois après le dépôt de la demande.",
+   "quote": "Le passeport doit être encore valable pour une période de 6 mois après la date de dépôt de la demande de visa."
+  },
+  {
+   "text": "Pas de visa pour un séjour touristique jusqu’à 30 jours.",
+   "quote": "Aucun visa n’est exigé pour les ressortissants français si leur séjour touristique n’excède pas une durée de 30 jours."
+  },
+  {
+   "text": "Sans visa, dès 10 jours ouvrés sur place : enregistrez-vous à l’OVIR.",
+   "quote": "doivent impérativement se faire enregistrer dans les dix jours ouvrés suivant leur arrivée auprès du Ministère de l’Intérieur (OVIR)"
+  },
+  {
+   "text": "Haut-Badakhchan (GBAO) : une autorisation spéciale est obligatoire.",
+   "quote": "qui souhaitent se rendre dans la région autonome du Haut-Badakhchan (GBAO) doivent obtenir une autorisation spéciale."
+  }
+ ],
+ "authorization": null,
+ "doubt": "La validité de 6 mois n’est donnée que pour la demande de visa ; rien pour l’entrée sans visa."
+}

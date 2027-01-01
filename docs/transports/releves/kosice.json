@@ -1,0 +1,29 @@
+{
+ "city": "Košice",
+ "aliases": [
+  "kosice"
+ ],
+ "country": "SK",
+ "at": [
+  48.714,
+  21.258
+ ],
+ "networks": [
+  {
+   "name": "DPMK Košice",
+   "operator": "Dopravný podnik mesta Košice, a.s.",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.dpmk.sk/",
+   "fr": "Réseau de bus et trolleybus urbains de Košice (MHD), exploité par le DPMK, avec horaires par ligne.",
+   "source": "https://www.dpmk.sk/cp",
+   "proof": "Cestovné poriadky",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Apps MHD Košice (nolimit), Ubian et URBI non retenues : éditeurs tiers, pas l'exploitant."
+ ],
+ "key": "kosice"
+}

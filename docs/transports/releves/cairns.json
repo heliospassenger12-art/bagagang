@@ -1,0 +1,37 @@
+{
+ "city": "Cairns",
+ "aliases": [
+  "cairns"
+ ],
+ "country": "AU",
+ "at": [
+  -16.924,
+  145.766
+ ],
+ "networks": [
+  {
+   "name": "Sunbus (réseau TransLink)",
+   "operator": "Sunbus",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://translink.com.au/",
+   "fr": "Réseau de bus de Cairns opéré par Sunbus, intégré à TransLink.",
+   "source": "https://cairns.qld.gov.au/water-waste-roads/roads/public-transport",
+   "proof": "Transport & bus services",
+   "apps": [
+    {
+     "name": "MyTranslink",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id927289966",
+     "android": "https://play.google.com/store/apps/details?id=au.com.translink.mytranslink",
+     "developer": "Department of Transport and Main Roads"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Sunbus : site propre non trouvé, l'application MyTranslink couvre le réseau du Queensland (couverture Sunbus non confirmée)"
+ ],
+ "key": "cairns"
+}

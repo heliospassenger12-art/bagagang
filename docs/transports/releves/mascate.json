@@ -1,0 +1,32 @@
+{
+ "key": "mascate",
+ "city": "Mascate",
+ "aliases": [
+  "mascate",
+  "muscat",
+  "masqat"
+ ],
+ "country": "OM",
+ "at": [
+  23.584,
+  58.408
+ ],
+ "networks": [
+  {
+   "name": "Mwasalat",
+   "operator": "Mwasalat",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://mwasalat.om/",
+   "fr": "Réseau de bus de Mascate et d’Oman exploité par Mwasalat, avec horaires et billets en ligne.",
+   "source": "https://mwasalat.om/profile",
+   "proof": "mwasalat.om",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Application Mwasalat (iOS id1562970593) : développeur non lu dans le résultat, non écrite.",
+  "Application Android non confirmée."
+ ]
+}

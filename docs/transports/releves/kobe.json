@@ -1,0 +1,38 @@
+{
+ "city": "Kobe",
+ "aliases": [
+  "kobe"
+ ],
+ "country": "JP",
+ "at": [
+  34.691,
+  135.183
+ ],
+ "networks": [
+  {
+   "name": "Kobe City Subway and Bus",
+   "operator": "Kobe City Transportation Bureau",
+   "modes": [
+    "metro",
+    "bus"
+   ],
+   "url": "https://kotsu.city.kobe.lg.jp/english/en-subway/",
+   "fr": "Métro et bus municipaux de Kobe, exploités par le Bureau des transports de la ville de Kobe.",
+   "source": "https://kotsu.city.kobe.lg.jp/english/en-subway/",
+   "proof": "How to Ride the City Subway",
+   "apps": [
+    {
+     "name": "KOBE Transit Search",
+     "role": "itineraires",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=jp.kobe.kotsu.kobenoritsugi",
+     "developer": "神戸市"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Aucune application iOS officielle trouvée pour le métro et le bus de Kobe."
+ ],
+ "key": "kobe"
+}

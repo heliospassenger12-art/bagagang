@@ -1,0 +1,22 @@
+{
+ "slug": "canada",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Passeport valable pendant toute la durée du séjour.",
+   "quote": "il doit être valide durant la totalité du séjour sur place"
+  },
+  {
+   "text": "Pas de visa pour un séjour touristique de moins de six mois.",
+   "quote": "Pour un séjour touristique ou d’affaires de moins de six mois, il n’y a pas d’obligation de visa"
+  }
+ ],
+ "authorization": {
+  "name": "AVE",
+  "note": "En avion, demandez l’autorisation de voyage électronique assez longtemps à l’avance.",
+  "quote": "toute personne exemptée de visa doit demander, suffisamment à l’avance, une autorisation de voyage électronique (AVE)",
+  "url": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/visiter-canada/ave/demande.html"
+ },
+ "doubt": "AVE non exigée par voie terrestre ou maritime."
+}

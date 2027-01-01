@@ -1,0 +1,30 @@
+{
+ "city": "Gdańsk",
+ "aliases": [
+  "gdansk"
+ ],
+ "country": "PL",
+ "at": [
+  54.352,
+  18.649
+ ],
+ "networks": [
+  {
+   "name": "ZTM Gdańsk",
+   "operator": "ZTM w Gdańsku",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://ztm.gda.pl/rozklady",
+   "fr": "Tramways et bus urbains de Gdańsk, avec horaires par ligne et par arrêt, publiés par le ZTM.",
+   "source": "https://ztm.gda.pl/rozklady",
+   "proof": "ZTM w Gdańsku:",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app officielle du ZTM Gdańsk trouvée dans les résultats : zBiletem, Jakdojade et Gdańskie Autobusy Online ne sont pas des apps de l'exploitant ou de l'autorité, donc non retenues."
+ ],
+ "key": "gdansk"
+}

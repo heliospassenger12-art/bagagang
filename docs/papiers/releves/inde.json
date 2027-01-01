@@ -1,0 +1,26 @@
+{
+ "slug": "inde",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois après la fin du visa, avec deux pages vierges.",
+   "quote": "la date d’expiration du passeport doit être postérieure d’au moins 6 mois à la date de fin de validité du visa et le passeport doit comporter au moins deux pages vierges."
+  },
+  {
+   "text": "Sans visa ou e-visa valide, vous êtes refoulé.",
+   "quote": "Les personnes qui arrivent en Inde sans visa ou « e-visa » valide sont refoulées par les autorités indiennes."
+  },
+  {
+   "text": "Certaines régions exigent un permis spécial.",
+   "quote": "nécessite l’obtention de permis spéciaux"
+  }
+ ],
+ "authorization": {
+  "name": "e-Visa et e-Arrival Card",
+  "note": "e-Visa à demander en ligne avant le départ. Formulaire d’arrivée à remplir dès 72 heures avant le vol.",
+  "quote": "les Français sont soumis à visa pour séjourner en Inde",
+  "url": "https://indianvisaonline.gov.in/"
+ },
+ "doubt": "La fiche mentionne encore une vaccination Covid obligatoire ; deux adresses distinctes (e-visa et e-Arrival : https://indianvisaonline.gov.in/earrival/)."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "mauritanie",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Entrez seulement par un point de passage dit « international ».",
+   "quote": "L’entrée sur le territoire mauritanien pour les ressortissants français doit se faire par les 21 points de passage"
+  },
+  {
+   "text": "Visa délivré à l’arrivée après l’autorisation : 30 jours, une entrée.",
+   "quote": "pour un visa de 30 jours et une seule entrée."
+  },
+  {
+   "text": "Alcool interdit à l’entrée.",
+   "quote": "L'introduction en Mauritanie de boissons alcoolisées est interdite."
+  }
+ ],
+ "authorization": {
+  "name": "e-Visa",
+  "note": "Autorisation de visa en ligne à obtenir avant l’embarquement. Le visa est ensuite délivré à l’arrivée.",
+  "quote": "Obtention préalable d’une autorisation de visa électronique à l’adresse suivante : anrpts.gov.mr",
+  "url": "http://anrpts.gov.mr/fr"
+ },
+ "doubt": "Aucune règle de validité du passeport. Autorisation à présenter avant embarquement « ou obtenu avant l’arrivée »."
+}

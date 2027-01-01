@@ -1,0 +1,38 @@
+{
+ "city": "Braga",
+ "aliases": [
+  "braga"
+ ],
+ "country": "PT",
+ "at": [
+  41.551,
+  -8.423
+ ],
+ "networks": [
+  {
+   "name": "TUB - Transportes Urbanos de Braga",
+   "operator": "Transportes Urbanos de Braga E.M.",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://tub.pt/",
+   "fr": "Réseau de bus urbains de Braga exploité par la régie TUB, avec horaires par ligne et par arrêt.",
+   "source": "https://tub.pt/percurso/87/",
+   "proof": "Horários e Percursos - Braga",
+   "apps": [
+    {
+     "name": "TUB App",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1280499795",
+     "android": "https://play.google.com/store/apps/details?id=pt.tub.smartapp&hl=en_US",
+     "developer": "Transportes Urbanos de Braga E.M."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Page d'accueil tub.pt non trouvée dans les résultats : lien vers la page d'horaires de la ligne 87",
+  "Tarifs non retenus : tarifaires de 2012 et 2015 seulement"
+ ],
+ "key": "braga"
+}

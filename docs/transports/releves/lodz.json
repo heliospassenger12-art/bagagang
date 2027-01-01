@@ -1,0 +1,37 @@
+{
+ "city": "Łódź",
+ "aliases": [
+  "lodz",
+  "łódź"
+ ],
+ "country": "PL",
+ "at": [
+  51.771,
+  19.474
+ ],
+ "networks": [
+  {
+   "name": "MPK-Łódź",
+   "operator": "MPK-Łódź Spółka z o.o.",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.mpk.lodz.pl/",
+   "fr": "Tramways et bus urbains de Łódź, exploités par MPK-Łódź, avec recherche d’horaires par jour et par heure.",
+   "source": "https://www.mpk.lodz.pl/",
+   "proof": "Strona startowa PL - MPK-Łódź Spółka z o.o.",
+   "apps": [
+    {
+     "name": "MigAppka",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id6752897190",
+     "android": "https://play.google.com/store/apps/details?id=pl.lodz.mpk.migappka&hl=en_US",
+     "developer": "MPK-Łódź"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "lodz"
+}

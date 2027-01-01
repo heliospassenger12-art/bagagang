@@ -1,0 +1,29 @@
+{
+ "city": "Plovdiv",
+ "aliases": [
+  "plovdiv"
+ ],
+ "country": "BG",
+ "at": [
+  42.154,
+  24.75
+ ],
+ "networks": [
+  {
+   "name": "Bus de Plovdiv",
+   "operator": "Община Пловдив (Municipality of Plovdiv)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.plovdiv.bg/",
+   "fr": "Réseau de bus urbains de Plovdiv, géré par la municipalité, avec lignes, horaires, plans et arrêts.",
+   "source": "https://www.plovdiv.bg/en/item/transport/mass-public-transport/",
+   "proof": "Mass public transport - routes, timetables, maps, busstops - Municipality of Plovdiv",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app officielle de la municipalité confirmée ; Градски транспорт Пловдив (MODESHIFT EUROPE AD) et Plovdiv Transport (indépendante) non retenues."
+ ],
+ "key": "plovdiv"
+}

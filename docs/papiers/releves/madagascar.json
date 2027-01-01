@@ -1,0 +1,25 @@
+{
+ "slug": "madagascar",
+ "document": "passport",
+ "documentQuote": "le visa ne peut être apposé que sur un passeport valide au moins 6 mois après la date d’arrivée sur le territoire malgache.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après l’arrivée.",
+   "quote": "le visa ne peut être apposé que sur un passeport valide au moins 6 mois après la date d’arrivée sur le territoire malgache."
+  },
+  {
+   "text": "Visa à l’arrivée à l’aéroport, jusqu’à 60 jours.",
+   "quote": "(durée maximum du visa pouvant être obtenu à l’aéroport – Visa 30 jours : 35 euros ; visa 60 jours : 40 euros)"
+  },
+  {
+   "text": "Entrée interdite après un passage en RD Congo dans les 21 derniers jours.",
+   "quote": "en provenance de République Démocratique du Congo (RDC) ou ayant transité dans ce pays au cours des 21 derniers jours."
+  },
+  {
+   "text": "Via le Kenya ou le Nigeria : lettre d’engagement sanitaire à signer.",
+   "quote": "Les voyageurs arrivant du Kenya ou du Nigeria ou y ayant transité devront remplir et signer une lettre d'engagement"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

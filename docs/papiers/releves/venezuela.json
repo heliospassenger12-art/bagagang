@@ -1,0 +1,21 @@
+{
+ "slug": "venezuela",
+ "document": "passport",
+ "documentQuote": "Celui-ci devra avoir une durée de validité de plus de 6 mois à partir de la date d’entrée sur le territoire vénézuélien.",
+ "notes": [
+  {
+   "text": "Passeport valable plus de 6 mois à partir de la date d’entrée.",
+   "quote": "Celui-ci devra avoir une durée de validité de plus de 6 mois à partir de la date d’entrée sur le territoire vénézuélien."
+  },
+  {
+   "text": "Tourisme jusqu’à 90 jours avec votre passeport.",
+   "quote": "dans le cadre d’un séjour touristique n’excédant pas 90 jours doit être muni d’un passeport en cours de validité."
+  },
+  {
+   "text": "Mineur seul ou avec un seul parent : autorisation notariée vénézuélienne.",
+   "quote": "Les autorités vénézuéliennes exigent un « pouvoir » pris auprès d’une officine notariale vénézuélienne."
+  }
+ ],
+ "authorization": null,
+ "doubt": "La fiche ne dit pas explicitement que le touriste est dispensé de visa (elle l’exige seulement pour les autres séjours)."
+}

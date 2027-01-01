@@ -1,0 +1,38 @@
+{
+ "city": "Pékin",
+ "aliases": [
+  "pekin",
+  "beijing"
+ ],
+ "country": "CN",
+ "at": [
+  39.907,
+  116.397
+ ],
+ "networks": [
+  {
+   "name": "Beijing Subway",
+   "operator": "Beijing Mass Transit Railway Operation Corp. Ltd.",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://www.bjsubway.com/en/",
+   "fr": "Métro de Pékin exploité par la Beijing MTR Operation Corp. : lignes, plans, tarifs et service voyageurs.",
+   "source": "https://www.bjsubway.com/en/",
+   "proof": "Beijing Subway",
+   "apps": [
+    {
+     "name": "北京地铁-官方APP (Beijing Subway Official APP)",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id739919563",
+     "android": null,
+     "developer": "Beijing Mass Transit Railway Operation Corp. Ltd."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas d'application Android officielle identifiée dans les résultats Google Play (apps tierces seulement)."
+ ],
+ "key": "pekin"
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "namibie",
+ "document": "passport",
+ "documentQuote": "La validité du passeport doit être d’au moins 6 mois à compter de la date de fin de séjour en Namibie",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois après la fin du séjour.",
+   "quote": "La validité du passeport doit être d’au moins 6 mois à compter de la date de fin de séjour en Namibie"
+  },
+  {
+   "text": "Au moins 3 pages vierges dans le passeport.",
+   "quote": "et il doit comporter au moins trois pages vierges."
+  },
+  {
+   "text": "Visa obligatoire, à l’arrivée (certains postes) ou en ligne.",
+   "quote": "Ce visa peut être délivré à l’arrivée sur le territoire namibien (\"visa on arrival\") aux points d’entrée suivants"
+  },
+  {
+   "text": "Mineurs : acte de naissance traduit ou plurilingue obligatoire.",
+   "quote": "Le mineur doit être en possession d’une copie intégrale de son acte de naissance traduite par un traducteur assermenté"
+  },
+  {
+   "text": "Mineur avec un seul parent : autorisation de l’autre, en anglais.",
+   "quote": "Si le mineur voyage avec un seul de ses parents : une attestation de l’autre parent autorisant le mineur à voyager en anglais"
+  }
+ ],
+ "authorization": null,
+ "doubt": "Visa obligatoire mais possible à l’arrivée (pas à tous les postes) : authorization null."
+}

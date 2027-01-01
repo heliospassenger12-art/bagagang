@@ -1,0 +1,26 @@
+{
+ "slug": "niger",
+ "document": "passport",
+ "documentQuote": "Le passeport doit être valable plus de 6 mois après la date de retour du Niger.",
+ "notes": [
+  {
+   "text": "Tout voyage au Niger est formellement déconseillé.",
+   "quote": "Tout déplacement au Niger est formellement déconseillé."
+  },
+  {
+   "text": "Passeport valable plus de 6 mois après la date de retour.",
+   "quote": "Le passeport doit être valable plus de 6 mois après la date de retour du Niger."
+  },
+  {
+   "text": "Aucun visa à l’arrivée à l’aéroport.",
+   "quote": "Aucun visa n’est délivré à l’arrivée à l’aéroport."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa à obtenir avant le départ, avec invitation, hôtel réservé ou circuit d’agence.",
+  "quote": "L’entrée sur le territoire requiert l’obtention préalable d’un visa.",
+  "url": ""
+ },
+ "doubt": "Rubrique Covid (test PCR si non vacciné) peut-être périmée."
+}

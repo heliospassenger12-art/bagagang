@@ -1,0 +1,37 @@
+{
+ "city": "Kanazawa",
+ "aliases": [
+  "kanazawa"
+ ],
+ "country": "JP",
+ "at": [
+  36.564,
+  136.659
+ ],
+ "networks": [
+  {
+   "name": "Hokutetsu (Hokuriku Railroad) bus",
+   "operator": "北陸鉄道株式会社",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.hokutetsu.co.jp/en/highway/",
+   "fr": "Réseau de bus de Kanazawa exploité par Hokutetsu (北鉄), avec la navette Loop Bus et les lignes vers l’aéroport.",
+   "source": "https://www.hokutetsu.co.jp/en/highway/",
+   "proof": "HOKURIKU RAIL ROAD",
+   "apps": [
+    {
+     "name": "のりまっし金沢 (Norimasshi Kanazawa)",
+     "role": "les deux",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=jp.ishikawa.kanazawa.city.norimasshi",
+     "developer": "HOKURIKU COM.,LTD."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "App iOS non trouvée pour のりまっし Kanazawa ; aucune app Hokutetsu iOS trouvée. Le développeur HOKURIKU COM.,LTD. est présenté dans le résultat comme app du réseau Hokutetsu : lien à confirmer."
+ ],
+ "key": "kanazawa"
+}

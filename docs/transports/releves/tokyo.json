@@ -1,0 +1,50 @@
+{
+ "city": "Tokyo",
+ "aliases": [
+  "tokyo",
+  "tokio"
+ ],
+ "country": "JP",
+ "at": [
+  35.69,
+  139.692
+ ],
+ "networks": [
+  {
+   "name": "Tokyo Metro",
+   "operator": "Tokyo Metro Co., Ltd.",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://www.tokyometro.jp/",
+   "fr": "Neuf lignes de métro de Tokyo, exploitées par Tokyo Metro, avec recherche de stations et d’itinéraires.",
+   "source": "https://www.tokyometro.jp/lang_en/station/index.html",
+   "proof": "Top of the page",
+   "apps": [
+    {
+     "name": "東京メトロmy!アプリ",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id439646577",
+     "android": "https://play.google.com/store/apps/details?id=com.tokyometro",
+     "developer": "Tokyo Metro Co."
+    }
+   ]
+  },
+  {
+   "name": "Toei Subway",
+   "operator": "Toei Transportation (Tokyo Metropolitan Government Bureau of Transportation)",
+   "modes": [
+    "metro",
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.kotsu.metro.tokyo.jp/",
+   "fr": "Réseau de métro Toei, tramway Toden et bus de la ville de Tokyo, exploités par le Bureau des transports métropolitain.",
+   "source": "https://www.kotsu.metro.tokyo.jp/eng/routes/",
+   "proof": "TOEI TRANSPORTATION",
+   "apps": []
+  }
+ ],
+ "failures": [],
+ "key": "tokyo"
+}

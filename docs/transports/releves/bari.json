@@ -1,0 +1,37 @@
+{
+ "city": "Bari",
+ "aliases": [
+  "bari"
+ ],
+ "country": "IT",
+ "at": [
+  41.121,
+  16.87
+ ],
+ "networks": [
+  {
+   "name": "AMTAB Bari",
+   "operator": "AMTAB",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.amtab.it/",
+   "fr": "Réseau urbain de bus de Bari, géré par AMTAB, société en régie du Comune di Bari.",
+   "source": "https://www.amtab.it/en",
+   "proof": "la città in movimento",
+   "apps": [
+    {
+     "name": "MUVT",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1456106022",
+     "android": "https://play.google.com/store/apps/details?id=net.pluservice.muvt&hl=en_US",
+     "developer": "Comune di Bari et AMTAB, selon la fiche de l'app"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs non retenus : les prix trouvés varient selon les sources"
+ ],
+ "key": "bari"
+}

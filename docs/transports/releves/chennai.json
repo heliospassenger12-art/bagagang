@@ -1,0 +1,38 @@
+{
+ "key": "chennai",
+ "city": "Chennai",
+ "aliases": [
+  "chennai",
+  "madras"
+ ],
+ "country": "IN",
+ "at": [
+  13.088,
+  80.278
+ ],
+ "networks": [
+  {
+   "name": "MTC (bus urbains)",
+   "operator": "Metropolitan Transport Corporation (Chennai) Ltd",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://mtcbus.tn.gov.in/",
+   "fr": "Bus urbains de Chennai exploités par la MTC, société d’État du Tamil Nadu.",
+   "source": "https://mtcbus.tn.gov.in/",
+   "proof": "mtcbus.tn.gov.in",
+   "apps": [
+    {
+     "name": "MTC Chennai",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6590614996",
+     "android": null,
+     "developer": "Metropolitan Transport Corporation (Chennai) Ltd"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Métro de Chennai (CMRL) : aucune URL officielle confirmée"
+ ]
+}

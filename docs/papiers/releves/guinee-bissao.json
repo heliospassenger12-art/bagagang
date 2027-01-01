@@ -1,0 +1,13 @@
+{
+ "slug": "guinee-bissao",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa obligatoire, à demander à l’ambassade de Guinée-Bissao à Paris.",
+  "quote": "En France, la demande doit être faite auprès de l’ambassade de Guinée-Bissao à Paris.",
+  "url": ""
+ },
+ "doubt": "Visa à l’aéroport possible seulement dans des cas particuliers ; validité du passeport non précisée."
+}

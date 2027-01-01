@@ -1,0 +1,30 @@
+{
+ "slug": "turkmenistan",
+ "document": "passport",
+ "documentQuote": "L’accès au territoire turkmène se fait sur présentation d’un passeport dont la durée de validité doit être d’au moins six mois à compter de la date de retour prévue.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la date de retour.",
+   "quote": "L’accès au territoire turkmène se fait sur présentation d’un passeport dont la durée de validité doit être d’au moins six mois à compter de la date de retour prévue."
+  },
+  {
+   "text": "Pas de visa pour le tourisme individuel ou le logement chez l’habitant.",
+   "quote": "il n’est pas possible d’obtenir un visa turkmène pour ces types de séjour."
+  },
+  {
+   "text": "Test Covid-19 payant obligatoire à l’arrivée.",
+   "quote": "les voyageurs à leur arrivée au Turkménistan sont toujours tenus d’effectuer un test antigénique Covid-19 payant"
+  },
+  {
+   "text": "Après 3 jours ouvrés, enregistrement obligatoire auprès des autorités.",
+   "quote": "Tout étranger séjournant au-delà de trois jours ouvrés doit, dans un délai de trois jours suivant son arrivée, se faire enregistrer"
+  }
+ ],
+ "authorization": {
+  "name": "Visa et lettre d’invitation",
+  "note": "Lettre d’invitation à obtenir avant le départ (3 à 4 semaines). Visa à l’ambassade ou à l’arrivée.",
+  "quote": "Le visa peut également être obtenu à l’aéroport d’Achgabat et au port maritime de Turkmenbachy sur présentation de la lettre d’invitation",
+  "url": ""
+ },
+ "doubt": "Visa possible à l’arrivée mais seulement avec lettre d’invitation préalable. Test Covid à l’arrivée encore mentionné, peut-être périmé."
+}

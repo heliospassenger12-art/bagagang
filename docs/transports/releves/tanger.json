@@ -1,0 +1,30 @@
+{
+ "city": "Tanger",
+ "aliases": [
+  "tanger",
+  "tangier"
+ ],
+ "country": "MA",
+ "at": [
+  35.767,
+  -5.8
+ ],
+ "networks": [
+  {
+   "name": "Bus urbains de Tanger (ALSA Tanger)",
+   "operator": "ALSA Maroc (ALSA Tanger)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.alsa.ma/",
+   "fr": "Bus urbains de Tanger exploités par Alsa Maroc sous contrat de gestion déléguée : lignes, arrêts et cartes.",
+   "source": "https://www.alsa.ma/en/tanger/lines",
+   "proof": "Lignes des bus urbaines de Tanger/Alsa Maroc - www.alsa.ma",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app officielle Alsa Tanger trouvée (Alsa Mobi4U ne couvre pas Tanger selon sa fiche). Le site tanger.city-tour.com est un bus touristique, non retenu."
+ ],
+ "key": "tanger"
+}

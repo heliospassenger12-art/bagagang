@@ -1,0 +1,34 @@
+{
+ "slug": "indonesie",
+ "document": "passport",
+ "documentQuote": "Les voyageurs doivent impérativement disposer d’un passeport ayant une validité supérieure à 6 mois à la date d’entrée en Indonésie",
+ "notes": [
+  {
+   "text": "Valable plus de 6 mois à l’entrée, avec des pages vierges.",
+   "quote": "d’un passeport ayant une validité supérieure à 6 mois à la date d’entrée en Indonésie et de pages vierges en nombre suffisant"
+  },
+  {
+   "text": "Un passeport abîmé entraîne un refus d’entrée.",
+   "quote": "de nombreux ressortissants français se voient refuser l’accès au territoire indonésien à cause d’un passeport abîmé"
+  },
+  {
+   "text": "Visa à l’arrivée, 30 jours, pour un séjour de moins de 30 jours.",
+   "quote": "Les ressortissants français souhaitant séjourner moins de 30 jours en Indonésie sont exemptés de l’obligation préalable de solliciter un visa"
+  },
+  {
+   "text": "Billet retour ou preuve de sortie du pays exigé.",
+   "quote": "Un billet retour ou autre justificatif de sortie de territoire est exigé par les autorités indonésiennes."
+  },
+  {
+   "text": "Bali : taxe touristique à payer à chaque entrée.",
+   "quote": "les personnes désireuses de se rendre à Bali dans le cadre d’un séjour touristique doivent s’acquitter d’une taxe"
+  }
+ ],
+ "authorization": {
+  "name": "All Indonesia",
+  "note": "Formulaire à remplir en ligne dans les 72 h avant l’arrivée. Présentez le QR code.",
+  "quote": "Pour entrer en Indonésie, il est nécessaire de renseigner le formulaire électronique en ligne All Indonesia",
+  "url": "https://allindonesia.imigrasi.go.id/arrival-card-submission/personal-information"
+ },
+ "doubt": ""
+}

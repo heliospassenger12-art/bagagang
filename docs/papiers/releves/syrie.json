@@ -1,0 +1,25 @@
+{
+ "slug": "syrie",
+ "document": "passport",
+ "documentQuote": "L’entrée en Syrie n’est autorisée qu’avec un passeport en cours de validité et un visa délivré par une représentation diplomatique ou consulaire syrienne.",
+ "notes": [
+  {
+   "text": "Tout déplacement en Syrie est formellement déconseillé.",
+   "quote": "Tout déplacement en Syrie est formellement déconseillé."
+  },
+  {
+   "text": "Passeport en cours de validité et visa obligatoires.",
+   "quote": "L’entrée en Syrie n’est autorisée qu’avec un passeport en cours de validité et un visa"
+  },
+  {
+   "text": "Visa possible aux frontières terrestres et aux aéroports.",
+   "quote": "Le visa peut désormais être obtenu aux points de passages frontaliers terrestres et aéroportuaires"
+  },
+  {
+   "text": "Visa ou tampon israélien sur le passeport : entrée refusée.",
+   "quote": "s’il est détenteur d’un passeport revêtu de visa(s) ou de tampon(s) israélien(s)."
+  }
+ ],
+ "authorization": null,
+ "doubt": "Visa « délivré par une représentation syrienne » puis « peut désormais être obtenu aux frontières » : authorization null."
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "belgique",
+ "document": "id-or-passport",
+ "documentQuote": "il suffit d’une carte nationale d’identité ou d’un passeport en cours de validité pour s’y rendre",
+ "notes": [
+  {
+   "text": "La Belgique refuse la carte d’identité prolongée dont la date est dépassée.",
+   "quote": "la Belgique ne reconnaît pas la prorogation automatique des cartes d’identité sans modification de leur validité faciale."
+  },
+  {
+   "text": "Carte ou passeport périmé : risque d’amende.",
+   "quote": "la présentation d’une carte d’identité expirée ou d’un passeport périmé est susceptible d’entraîner une sanction financière"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

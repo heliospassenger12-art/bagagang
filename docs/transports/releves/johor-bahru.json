@@ -1,0 +1,29 @@
+{
+ "key": "johor-bahru",
+ "city": "Johor Bahru",
+ "aliases": [
+  "johor bahru"
+ ],
+ "country": "MY",
+ "at": [
+  1.466,
+  103.758
+ ],
+ "networks": [
+  {
+   "name": "BAS.MY Johor Bahru",
+   "operator": "Handal Indah Sdn Bhd (Causeway Link)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.causewaylink.com.my/routes-schedules/bas-my-johor-bahru/",
+   "fr": "Réseau de bus urbains BAS.MY à Johor Bahru, exploité par Causeway Link.",
+   "source": "https://www.causewaylink.com.my/routes-schedules/bas-my-johor-bahru/",
+   "proof": "BAS.MY JB",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app officielle BAS.MY confirmée ; MyJohor Transport (État de Johor) ne couvre pas clairement ce réseau"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "somalie",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Visa obligatoire, à l’ambassade de Somalie en France.",
+   "quote": "L’obtention d’un visa est nécessaire afin d’entrer sur le territoire somalien. Celui-ci peut être obtenu auprès de l’ambassade de Somalie en France."
+  },
+  {
+   "text": "Visa d’un mois possible à l’arrivée à l’aéroport de Mogadiscio.",
+   "quote": "Un visa à entrée unique, d’une validité d’un mois, peut être demandé à l’arrivée à l’aéroport international de Mogadiscio"
+  },
+  {
+   "text": "Somaliland : une procédure de visa à l’arrivée existe.",
+   "quote": "Une procédure de visa à l’arrivée spécifique est également ouverte pour les ressortissants français lors de leur entrée sur le territoire du Somaliland."
+  }
+ ],
+ "authorization": null,
+ "doubt": "Fiche très courte : aucune règle de passeport ; visa à l’ambassade ou à l’arrivée, donc authorization null."
+}

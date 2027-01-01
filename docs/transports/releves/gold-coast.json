@@ -1,0 +1,38 @@
+{
+ "city": "Gold Coast",
+ "aliases": [
+  "gold coast"
+ ],
+ "country": "AU",
+ "at": [
+  -28.0,
+  153.431
+ ],
+ "networks": [
+  {
+   "name": "TransLink (Gold Coast : bus et G:link)",
+   "operator": "Kinetic Gold Coast (bus) ; G:link exploité par Keolis Downer",
+   "modes": [
+    "bus",
+    "tram"
+   ],
+   "url": "https://translink.com.au/",
+   "fr": "Réseau de bus et du tramway G:link de la Gold Coast, intégré au réseau TransLink du Queensland.",
+   "source": "https://translink.com.au/travel-with-us/around-queensland/southport",
+   "proof": "Getting around Southport",
+   "apps": [
+    {
+     "name": "Translink",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6504676908",
+     "android": null,
+     "developer": "Department of Transport and Main Roads"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Exploitant de G:link : source secondaire seulement, à vérifier"
+ ],
+ "key": "gold-coast"
+}

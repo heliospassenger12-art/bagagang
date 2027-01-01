@@ -1,0 +1,39 @@
+{
+ "city": "Vérone",
+ "aliases": [
+  "verone",
+  "verona"
+ ],
+ "country": "IT",
+ "at": [
+  45.439,
+  10.994
+ ],
+ "networks": [
+  {
+   "name": "ATV Verona",
+   "operator": "ATV Srl (Azienda Trasporti Verona)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.atv.verona.it/",
+   "fr": "Réseau de bus urbains et suburbains de Vérone, exploité par ATV, avec navette vers l’aéroport.",
+   "source": "https://www.atv.verona.it/tickets/verona",
+   "proof": "Tickets and passes - Verona - ATV Verona",
+   "apps": [
+    {
+     "name": "Ticket Bus Verona",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id1504712303",
+     "android": "https://play.google.com/store/apps/details?id=net.pluservice.ticketbv&hl=en_US",
+     "developer": "Pluservice.net, prestataire de l'appli présentée par ATV Verona"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs non retenus : les pages ATV donnent des prix différents",
+  "Application Verona Bus non retenue : plusieurs fiches la disent non officielles"
+ ],
+ "key": "verone"
+}

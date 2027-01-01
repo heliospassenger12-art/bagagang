@@ -1,0 +1,38 @@
+{
+ "key": "delhi",
+ "city": "Delhi",
+ "aliases": [
+  "delhi",
+  "new delhi"
+ ],
+ "country": "IN",
+ "at": [
+  28.652,
+  77.231
+ ],
+ "networks": [
+  {
+   "name": "Delhi Metro (DMRC)",
+   "operator": "Delhi Metro Rail Corporation (DMRC)",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://delhimetrorail.com/",
+   "fr": "Métro de Delhi exploité par DMRC : horaires, tarifs et planificateur d’itinéraire.",
+   "source": "https://delhimetrorail.com/",
+   "proof": "Welcome to Delhi Metro Rail Corporation(DMRC)",
+   "apps": [
+    {
+     "name": "DMRC Travel",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id6449244414",
+     "android": null,
+     "developer": "Delhi Metro Rail Corporation"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "App Delhi Metro Sarthi : éditeur non confirmé comme DMRC dans les résultats, non retenue"
+ ]
+}

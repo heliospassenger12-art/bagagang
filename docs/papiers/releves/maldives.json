@@ -1,0 +1,25 @@
+{
+ "slug": "maldives",
+ "document": "passport",
+ "documentQuote": "sur présentation du passeport dont la durée de validité doit être d’au moins 6 mois après la fin du séjour prévu",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la fin du séjour.",
+   "quote": "sur présentation du passeport dont la durée de validité doit être d’au moins 6 mois après la fin du séjour prévu"
+  },
+  {
+   "text": "Visa gratuit à l’arrivée, pour moins de 30 jours.",
+   "quote": "aucun visa préalable n’est exigé des ressortissants français pour un séjour de moins de 30 jours aux Maldives."
+  },
+  {
+   "text": "Billet de départ des Maldives obligatoire.",
+   "quote": "d’un billet valide au départ des Maldives et d’une confirmation de réservation d’hôtel"
+  },
+  {
+   "text": "Réservation d’hôtel, ou à défaut preuve de ressources suffisantes.",
+   "quote": "d’une confirmation de réservation d’hôtel (ou, à défaut, de justificatifs de ressources suffisantes pour la durée du séjour"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

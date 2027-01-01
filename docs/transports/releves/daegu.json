@@ -1,0 +1,29 @@
+{
+ "city": "Daegu",
+ "aliases": [
+  "daegu"
+ ],
+ "country": "KR",
+ "at": [
+  35.871,
+  128.601
+ ],
+ "networks": [
+  {
+   "name": "Daegu Metro",
+   "operator": "Daegu Transportation Corporation",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://www.dtro.or.kr/eng/index.do",
+   "fr": "Métro de Daegu exploité par la Daegu Transportation Corporation : lignes, horaires par station et tarifs.",
+   "source": "https://www.dtro.or.kr/eng/index.do",
+   "proof": "Daegu Transportation Corporation",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle de la Daegu Transportation Corporation identifiée dans les résultats App Store et Google Play (apps tierces seulement)."
+ ],
+ "key": "daegu"
+}

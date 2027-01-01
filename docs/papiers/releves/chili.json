@@ -1,0 +1,29 @@
+{
+ "slug": "chili",
+ "document": "passport",
+ "documentQuote": "La présentation d’un passeport valable pour l’ensemble du séjour au Chili est demandée.",
+ "notes": [
+  {
+   "text": "Passeport valable pendant tout le séjour.",
+   "quote": "La présentation d’un passeport valable pour l’ensemble du séjour au Chili est demandée."
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de trois mois.",
+   "quote": "Pour un séjour inférieur à trois mois, le visa n’est pas exigé."
+  },
+  {
+   "text": "Un billet de sortie et des ressources peuvent être demandés.",
+   "quote": "Peuvent être exigés le justificatif de sortie du territoire (billet d’avion, de bus, etc) et des justificatifs de ressources."
+  },
+  {
+   "text": "Gardez la Tarjeta Unica Migratoria : elle est exigée à la sortie.",
+   "quote": "La conserver pendant tout le séjour. Elle sera exigée à la sortie du pays."
+  },
+  {
+   "text": "Mineur sans ses deux parents : acte notarié ou consulaire chilien exigé.",
+   "quote": "Pour laisser sortir tout enfant non-accompagné par ses parents ou accompagné d’un seul de ses parents, quels que soient sa nationalité"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

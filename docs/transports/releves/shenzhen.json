@@ -1,0 +1,37 @@
+{
+ "city": "Shenzhen",
+ "aliases": [
+  "shenzhen"
+ ],
+ "country": "CN",
+ "at": [
+  22.546,
+  114.068
+ ],
+ "networks": [
+  {
+   "name": "Shenzhen Metro",
+   "operator": "Shenzhen Metro Group",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
+   "fr": "Métro de Shenzhen, exploité par le groupe Shenzhen Metro, présenté sur le portail officiel du gouvernement municipal.",
+   "source": "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
+   "proof": "Shenzhen Government Online",
+   "apps": [
+    {
+     "name": "深圳地铁-官方APP",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id848926994",
+     "android": null,
+     "developer": "Shenzhen Metro Group Co., Ltd."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Le site de l'exploitant szmc.net n'apparaît pas dans les résultats ; aucune application Android officielle trouvée."
+ ],
+ "key": "shenzhen"
+}

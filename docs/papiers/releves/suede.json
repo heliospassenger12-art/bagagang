@@ -1,0 +1,21 @@
+{
+ "slug": "suede",
+ "document": "id-or-passport",
+ "documentQuote": "les ressortissants français peuvent y entrer librement, munis d’un passeport ou d’une carte nationale d’identité en cours de validité.",
+ "notes": [
+  {
+   "text": "Carte d’identité ou passeport en cours de validité.",
+   "quote": "munis d’un passeport ou d’une carte nationale d’identité en cours de validité."
+  },
+  {
+   "text": "Préférez un passeport à une carte d’identité à date dépassée.",
+   "quote": "il est fortement recommandé de privilégier l’utilisation d’un passeport valide à celle d’une CNI portant une date de fin de validité dépassée"
+  },
+  {
+   "text": "Avec une carte d’identité seule : imprimez la notice sur sa prolongation.",
+   "quote": "il est important de télécharger et d’imprimer la notice multilingue"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

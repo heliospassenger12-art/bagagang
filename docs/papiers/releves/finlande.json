@@ -1,0 +1,25 @@
+{
+ "slug": "finlande",
+ "document": "id-or-passport",
+ "documentQuote": "les ressortissants français peuvent y entrer librement, munis d’un passeport ou d’une carte nationale d’identité en cours de validité",
+ "notes": [
+  {
+   "text": "Carte d’identité ou passeport en cours de validité.",
+   "quote": "munis d’un passeport ou d’une carte nationale d’identité en cours de validité"
+  },
+  {
+   "text": "Carte d’identité prolongée : le passeport est vivement recommandé.",
+   "quote": "il est vivement recommandé de privilégier l’utilisation d’un passeport valide à celle d’une CNI portant une date de fin de validité dépassée"
+  },
+  {
+   "text": "Mineur sans parent : autorisation de sortie et copie d’identité d’un parent.",
+   "quote": "doivent être munis d’une autorisation de sortie du territoire et de la photocopie du titre d’identité de l’un de leurs parents"
+  },
+  {
+   "text": "La frontière avec la Russie est fermée.",
+   "quote": "La totalité des points de passage entre la Finlande et la Russie sont fermés jusqu’à nouvel ordre."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

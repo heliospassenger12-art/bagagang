@@ -1,0 +1,37 @@
+{
+ "city": "La Rochelle",
+ "aliases": [
+  "la rochelle"
+ ],
+ "country": "FR",
+ "at": [
+  46.159,
+  -1.151
+ ],
+ "networks": [
+  {
+   "name": "Yélo (CDA La Rochelle)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.yelo-larochelle.fr/",
+   "fr": "Réseau de bus Yélo de la Communauté d’agglomération de La Rochelle, avec fiches horaires et plans.",
+   "source": "https://www.yelo-larochelle.fr/lignes-et-plans/",
+   "proof": "Lignes, horaires et plans - Yélo",
+   "apps": [
+    {
+     "name": "Yélo",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1266717164",
+     "android": "https://play.google.com/store/apps/details?id=fr.airweb.rochelle&hl=en_US",
+     "developer": "CDA La Rochelle"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "App Store : le développeur n'apparaît pas dans le résultat ; développeur indiqué d'après la fiche Google Play."
+ ],
+ "key": "la-rochelle"
+}

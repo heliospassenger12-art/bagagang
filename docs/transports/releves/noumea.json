@@ -1,0 +1,30 @@
+{
+ "city": "Nouméa",
+ "aliases": [
+  "noumea"
+ ],
+ "country": "NC",
+ "at": [
+  -22.274,
+  166.449
+ ],
+ "networks": [
+  {
+   "name": "Tanéo",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.taneo.nc/",
+   "fr": "Réseau de bus Tanéo de Nouméa : lignes, horaires par arrêt et cartes Pass.",
+   "source": "https://www.taneo.nc/mon-pass-taneo/",
+   "proof": "Mon PASS Tanéo - Le réseau Tanéo",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app Tanéo confirmée pour Nouméa : les fiches e-ticket ne nomment pas la ville.",
+  "Les horaires de certaines pages datent de 2022-2023."
+ ],
+ "key": "noumea"
+}

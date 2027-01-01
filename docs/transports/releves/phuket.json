@@ -1,0 +1,31 @@
+{
+ "city": "Phuket",
+ "aliases": [
+  "phuket"
+ ],
+ "country": "TH",
+ "at": [
+  7.891,
+  98.398
+ ],
+ "networks": [
+  {
+   "name": "SmartBus Phuket",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://smartbus-web.phuket.cloud/",
+   "fr": "Service de bus public intelligent à Phuket : suivi en temps réel, lignes et horaires par arrêt.",
+   "source": "https://smartbus-web.phuket.cloud/",
+   "proof": "SmartBus Phuket - ระบบรถเมล์อัจฉริยะภูเก็ต",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Opérateur non nommé sur le site ; app PPAO Smart Bus développée par un particulier, non retenue.",
+  "Phuket Bus app (Land Transport Office) : aucune adresse officielle confirmée.",
+  "OneMap (onemap.phuket.cloud) : introuvable par recherche directe."
+ ],
+ "key": "phuket"
+}

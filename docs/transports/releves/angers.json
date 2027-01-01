@@ -1,0 +1,36 @@
+{
+ "city": "Angers",
+ "aliases": [
+  "angers"
+ ],
+ "country": "FR",
+ "at": [
+  47.471,
+  -0.552
+ ],
+ "networks": [
+  {
+   "name": "Irigo (Angers Loire Métropole)",
+   "operator": "RD Angers",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.irigo.fr/",
+   "fr": "Réseau de tramways et de bus d’Angers Loire Métropole, avec horaires et fiches par ligne.",
+   "source": "https://www.irigo.fr/horaires",
+   "proof": "Horaires",
+   "apps": [
+    {
+     "name": "Irigo",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id598934011",
+     "android": "https://play.google.com/store/apps/details?id=fr.irigo.mobile&hl=en_US",
+     "developer": "RD ANGERS"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "angers"
+}

@@ -1,0 +1,34 @@
+{
+ "slug": "azerbaidjan",
+ "document": "passport",
+ "documentQuote": "copie scannée de la page d’identité de leur passeport (valide au minimum 3 mois après la fin du séjour envisagée)",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 3 mois après la fin du séjour.",
+   "quote": "copie scannée de la page d’identité de leur passeport (valide au minimum 3 mois après la fin du séjour envisagée)"
+  },
+  {
+   "text": "Entrée par avion seulement : les frontières terrestres sont fermées.",
+   "quote": "seule une entrée par voie aérienne est possible, les frontières terrestres demeurant fermées à tous les voyageurs."
+  },
+  {
+   "text": "Imprimez l’e-Visa et glissez-le dans votre passeport.",
+   "quote": "Celui-ci devra être imprimé au format A4 et glissé dans le passeport."
+  },
+  {
+   "text": "Séjour de plus de quinze jours : enregistrement obligatoire.",
+   "quote": "désirant y séjourner pendant plus de quinze jours doit s’enregistrer dans les quinze jours suivant son arrivée."
+  },
+  {
+   "text": "Le Haut-Karabagh visité sans autorisation peut vous faire refouler.",
+   "quote": "Elles risquent de se voir refoulées à l’entrée du territoire azerbaïdjanais"
+  }
+ ],
+ "authorization": {
+  "name": "e-Visa",
+  "note": "Visa obligatoire avant le départ : en ligne sur ASAN VIZA (30 jours maximum) ou à l’ambassade.",
+  "quote": "doivent être obligatoirement munis, préalablement à leur départ, d’un visa valable pour toute la durée de leur séjour.",
+  "url": ""
+ },
+ "doubt": ""
+}

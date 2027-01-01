@@ -66,6 +66,8 @@ paths:
   donnent le direct d'une ville, sinon son plan. Toucher une ligne, encore pour la suivante au même endroit (`touchedLine`) ; `LiveScreen` et
   `PlanScreen` partagent `TransitFrame` et `useTransitStage`. Carte d'accès `PlanCard` : le vrai réseau dessiné (`networkArt.ts`), pas une photo.
   Les lignes restent visibles derrière les immeubles (`src/earth/trace.ts`, toutes les cartes à trajets).
+- **Réseaux officiels de 386 villes** (1er janvier 2027, `src/data/transport/cityTransit.ts` GÉNÉRÉ par `docs/transports/gen.py`) : site et app du réseau, trouvés
+  sur le domaine de l'exploitant ; rien trouvé, rien d'écrit. Un nom partagé (Córdoba) : `transitNamed` puis `isNetworkOf`, jamais le premier venu.
 - **Guides de Lyon et Strasbourg** (31/12, `src/data/transport/lyonStrasbourg.ts`, sources dans `docs/transports/lyon-strasbourg.md`). `works` : des travaux
   annoncés, avec leurs dates, montrés seulement si le voyage tombe dedans (`worksDuring`) ; deux sources au moins, jamais une rumeur de grève.
 - **En fauteuil** (31/12, seulement si `useNeedsAccess`) : carte `WheelchairCard` (service adapté lu sur sa page officielle, `src/data/transport/adapted.ts` tenu à la main ;

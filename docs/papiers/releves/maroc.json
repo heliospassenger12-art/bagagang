@@ -1,0 +1,29 @@
+{
+ "slug": "maroc",
+ "document": "passport",
+ "documentQuote": "L’admission sur le territoire marocain n’est plus possible sur la présentation de la seule carte nationale d’identité.",
+ "notes": [
+  {
+   "text": "Passeport valable pendant tout le séjour. Carte d’identité refusée.",
+   "quote": "il convient de disposer d’un passeport en cours de validité couvrant la totalité du séjour programmé."
+  },
+  {
+   "text": "Billet retour et moyens de subsistance suffisants demandés.",
+   "quote": "doivent être munies, à leur arrivée au Maroc, de leur billet de retour et des justificatifs de moyens de subsistance suffisants"
+  },
+  {
+   "text": "Vérifiez que la police a bien tamponné votre passeport à l’arrivée.",
+   "quote": "Il convient de vérifier, à l’arrivée, que le passeport a été visé par les autorités de police des frontières"
+  },
+  {
+   "text": "Mineur sans ses parents : autorisation parentale à signature légalisée.",
+   "quote": "Si le mineur voyage seul ou accompagné par une tierce personne, il doit être muni, lui ou la personne qui l’accompagne, d’une autorisation"
+  },
+  {
+   "text": "Drone interdit à l’entrée, sauf autorisation professionnelle.",
+   "quote": "Il est totalement interdit de faire entrer un drone sur le territoire marocain"
+  }
+ ],
+ "authorization": null,
+ "doubt": "La fiche ne dit rien du visa pour un séjour touristique."
+}

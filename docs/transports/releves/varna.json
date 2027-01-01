@@ -1,0 +1,42 @@
+{
+ "city": "Varna",
+ "aliases": [
+  "varna"
+ ],
+ "country": "BG",
+ "at": [
+  43.219,
+  27.91
+ ],
+ "networks": [
+  {
+   "name": "Varna Traffic",
+   "operator": "Градски транспорт ЕАД",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.varnatraffic.com/",
+   "fr": "Bus et trolleybus urbains de Varna, exploités par la régie municipale, avec tracés et horaires par ligne.",
+   "source": "https://www.varnatraffic.com/bg/line/Routes/20",
+   "proof": "Линия - №20 - Варна Трафик",
+   "apps": [
+    {
+     "name": "busVarna",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1527761327",
+     "android": "https://play.google.com/store/apps/details?id=com.busvarna.android&hl=en_IN",
+     "developer": "Municipality of Varna"
+    },
+    {
+     "name": "TTickets Varna",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id6752992856",
+     "android": "https://play.google.com/store/apps/details?id=com.busvarnanew.ticket&hl=en",
+     "developer": "Municipality of Varna"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "varna"
+}

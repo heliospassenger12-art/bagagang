@@ -1,0 +1,30 @@
+{
+ "slug": "burkina-faso",
+ "document": "passport",
+ "documentQuote": "Les voyageurs désirant entrer et séjourner au Burkina Faso doivent être titulaires d’un passeport avec une validité supérieure à six mois à la date de départ.",
+ "notes": [
+  {
+   "text": "Passeport valable plus de 6 mois à la date de départ.",
+   "quote": "doivent être titulaires d’un passeport avec une validité supérieure à six mois à la date de départ."
+  },
+  {
+   "text": "Carnet de vaccination international (jaune) demandé à l’aéroport.",
+   "quote": "Seul le carnet de vaccination « jaune » est demandé à l’aéroport."
+  },
+  {
+   "text": "Fiche voyage en ligne aussi obligatoire avant de quitter le pays.",
+   "quote": "tous les passagers ont l’obligation, avant chaque voyage (entrée et sortie du territoire), d’effectuer les formalités d’immigration en ligne"
+  },
+  {
+   "text": "La France déconseille formellement tout déplacement dans ce pays.",
+   "quote": "tout déplacement au Burkina Faso est formellement déconseillé."
+  }
+ ],
+ "authorization": {
+  "name": "e-Visa et fiche voyage",
+  "note": "Visa obligatoire (en ligne de préférence) et « fiche voyage » en ligne sur fichedevoyage.gov.bf avant le départ.",
+  "quote": "Il est indispensable d’être muni d’un visa en cours de validité avant de se rendre au Burkina Faso",
+  "url": "http://www.visaburkina.bf/"
+ },
+ "doubt": "« Supérieure à six mois à la date de départ » : la fiche ne précise pas s’il s’agit du départ de France ou du Burkina."
+}

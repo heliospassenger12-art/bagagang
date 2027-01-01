@@ -1,0 +1,21 @@
+{
+ "slug": "emirats-arabes-unis",
+ "document": "passport",
+ "documentQuote": "Il convient de disposer d’un passeport en bon état d’une validité minimale de 6 mois",
+ "notes": [
+  {
+   "text": "Passeport en bon état, valable 6 mois à la date d’entrée.",
+   "quote": "un passeport en bon état d’une validité minimale de 6 mois à la date d’entrée sur le territoire émirien"
+  },
+  {
+   "text": "Pas de visa : 90 jours maximum sur une période de 180 jours.",
+   "quote": "autorise un séjour de 90 jours maximum, en une ou plusieurs fois, sur une période de 180 jours"
+  },
+  {
+   "text": "Le passeport d’urgence n’est pas reconnu.",
+   "quote": "le passeport d’urgence (valide 1 an et délivré de manière exceptionnelle) n’est pas reconnu aux Émirats arabes unis"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

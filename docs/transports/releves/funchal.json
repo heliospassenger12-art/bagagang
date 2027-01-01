@@ -1,0 +1,38 @@
+{
+ "city": "Funchal",
+ "aliases": [
+  "funchal"
+ ],
+ "country": "PT",
+ "at": [
+  32.666,
+  -16.925
+ ],
+ "networks": [
+  {
+   "name": "Horários do Funchal (HF)",
+   "operator": "Horários do Funchal - Transportes Públicos S.A.",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.horariosdofunchal.pt/",
+   "fr": "Réseau de bus urbains et interurbains de Funchal, exploité par Horários do Funchal.",
+   "source": "https://www.horariosdofunchal.pt/",
+   "proof": "Home",
+   "apps": [
+    {
+     "name": "GiroBus",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1665166010",
+     "android": null,
+     "developer": "Horários do Funchal, selon la fiche de l'app"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Application Android non retenue : pas de fiche officielle trouvée",
+  "Tarifs non retenus : pages tarifaires de dates différentes"
+ ],
+ "key": "funchal"
+}

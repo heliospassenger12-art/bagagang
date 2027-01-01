@@ -1,0 +1,38 @@
+{
+ "city": "Surabaya",
+ "aliases": [
+  "surabaya"
+ ],
+ "country": "ID",
+ "at": [
+  -7.249,
+  112.751
+ ],
+ "networks": [
+  {
+   "name": "Teman Bus Surabaya",
+   "operator": "Seduluran Bus Suroboyo",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://temanbus.com/surabaya/",
+   "fr": "Service de bus urbain Teman Bus à Surabaya, répartie sur trois corridors.",
+   "source": "https://temanbus.com/surabaya/",
+   "proof": "Surabaya",
+   "apps": [
+    {
+     "name": "GOBIS Suroboyo",
+     "role": "itineraires",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=com.dishub.gobissurabaya",
+     "developer": "Dishub Kota Surabaya"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Suroboyo Bus (ville) : aucun site officiel exploitant trouvé ; Dishub Surabaya cité seulement comme développeur de l'app.",
+  "Pas d'app iOS confirmée par le résultat pour GOBIS Suroboyo."
+ ],
+ "key": "surabaya"
+}

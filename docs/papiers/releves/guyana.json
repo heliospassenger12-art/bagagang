@@ -1,0 +1,26 @@
+{
+ "slug": "guyana",
+ "document": "passport",
+ "documentQuote": "Il est nécessaire pour les voyageurs se rendant au Guyana d’être munis d’un passeport",
+ "notes": [
+  {
+   "text": "Valable au moins 6 mois à la date d’entrée.",
+   "quote": "munis d’un passeport avec une durée de validité restante d’au moins 6 mois à la date d’entrée"
+  },
+  {
+   "text": "Séjour sans formalités limité à 90 jours.",
+   "quote": "La durée du séjour sans formalités est limitée à 90 jours"
+  },
+  {
+   "text": "Fièvre jaune : vaccin obligatoire si vous venez d’un pays à risque, comme le Brésil.",
+   "quote": "en provenance d’un pays où la fièvre jaune est présente (dont le Brésil)"
+  }
+ ],
+ "authorization": {
+  "name": "Formulaire en ligne",
+  "note": "À remplir en ligne avant chaque entrée et chaque sortie du pays.",
+  "quote": "Chaque voyageur est tenu de remplir un formulaire en ligne avant chaque entrée sur le territoire guyanien",
+  "url": "https://ed.gpf.gov.gy/#/"
+ },
+ "doubt": ""
+}

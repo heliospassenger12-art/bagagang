@@ -1,0 +1,22 @@
+{
+ "slug": "sierra-leone",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Visa obligatoire.",
+   "quote": "Les ressortissants français souhaitant séjourner en Sierra Leone sont soumis à une obligation de visa."
+  },
+  {
+   "text": "Un visa reste possible à l’arrivée à l’aéroport de Freetown.",
+   "quote": "il reste possible, pour les ressortissants français, d’obtenir des visas à l’arrivée à l’aéroport de Freetown."
+  }
+ ],
+ "authorization": {
+  "name": "e-Visa",
+  "note": "À demander en ligne avant le départ. Le visa à l’arrivée à Freetown reste possible.",
+  "quote": "Pour un court séjour, une demande doit être formulée avant le départ sur le site de l’immigration de la Sierra Leone",
+  "url": "https://www.evisa.sl/#/home"
+ },
+ "doubt": "La fiche dit que le visa doit être demandé en ligne avant le départ, puis qu’il reste possible de l’obtenir à l’arrivée (dispositif pas au point)."
+}

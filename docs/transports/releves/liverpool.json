@@ -1,0 +1,37 @@
+{
+ "city": "Liverpool",
+ "aliases": [
+  "liverpool"
+ ],
+ "country": "GB",
+ "at": [
+  53.411,
+  -2.978
+ ],
+ "networks": [
+  {
+   "name": "Merseytravel",
+   "operator": "Merseytravel",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.merseytravel.gov.uk/",
+   "fr": "Réseau de bus de Liverpool coordonné par Merseytravel, autorité des transports de Merseyside.",
+   "source": "https://www.merseytravel.gov.uk/timetables/bus/204-liverpool/",
+   "proof": "204",
+   "apps": [
+    {
+     "name": "Merseytravel Journey Planner",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6749371477",
+     "android": "https://play.google.com/store/apps/details?id=com.mentz.mergullivrapp&hl=en_GB",
+     "developer": "Merseytravel, selon la fiche de l'app"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Billetterie non vérifiée : l'application MetroSmart n'est pas confirmée comme appli de billetterie du réseau de bus"
+ ],
+ "key": "liverpool"
+}

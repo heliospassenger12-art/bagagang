@@ -1,0 +1,31 @@
+{
+ "city": "Tunis",
+ "aliases": [
+  "tunis"
+ ],
+ "country": "TN",
+ "at": [
+  36.819,
+  10.166
+ ],
+ "networks": [
+  {
+   "name": "Transtu (métro, TGM et bus du Grand Tunis)",
+   "operator": "Société de Transport de Tunis (TRANSTU)",
+   "modes": [
+    "metro",
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.transtu.tn/",
+   "fr": "Métro, TGM et bus du Grand Tunis exploités par la Transtu : réseaux, tarifs et horaires.",
+   "source": "https://www.transtu.tn/fr/entreprise/0002-reseaux.html",
+   "proof": "Transtu",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle Transtu identifiée avec certitude (l'app Wassalni est citée par le site, mais sa fiche store n'a pas été trouvée ; l'app TRANSTU (Play, map.transtuuu.com) n'a pas de développeur confirmé)."
+ ],
+ "key": "tunis"
+}

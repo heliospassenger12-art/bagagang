@@ -1,0 +1,30 @@
+{
+ "slug": "laos",
+ "document": "passport",
+ "documentQuote": "la durée de validité du passeport doit être supérieure d’au moins 6 mois à la date du départ du Laos.",
+ "notes": [
+  {
+   "text": "Valable au moins 6 mois après le départ du Laos.",
+   "quote": "la durée de validité du passeport doit être supérieure d’au moins 6 mois à la date du départ du Laos."
+  },
+  {
+   "text": "Au moins deux pages vierges si le Laos est la dernière étape.",
+   "quote": "Le passeport doit disposer d’au moins deux pages vierges (une page pour le visa, une page pour les tampons entrée/sortie)"
+  },
+  {
+   "text": "Visa obligatoire : à l’arrivée, en ligne ou auprès d’une ambassade.",
+   "quote": "ou à l’arrivée au poste frontière au Laos ou en effectuant une demande de visa en ligne"
+  },
+  {
+   "text": "Vérifiez que la date d’entrée est tamponnée dans votre passeport.",
+   "quote": "Les voyageurs doivent s’assurer que la date d’entrée est bien apposée sur leur passeport par le service de l’immigration"
+  }
+ ],
+ "authorization": {
+  "name": "Formulaire d’arrivée",
+  "note": "En ligne dans les 3 jours avant l’arrivée, pour quatre points d’entrée. Ne remplace pas le visa.",
+  "quote": "il  suffit désormais de remplir le formulaire d’arrivée en ligne, directement sur le site officiel de l’immigration lao",
+  "url": "https://immigration.gov.la/en/registration/arrival/arrival-info"
+ },
+ "doubt": "Formulaire en ligne limité à quatre points d’entrée (phase pilote) ; visa possible à l’arrivée."
+}

@@ -1,0 +1,42 @@
+{
+ "city": "Tel Aviv",
+ "aliases": [
+  "tel-aviv",
+  "tel aviv"
+ ],
+ "country": "IL",
+ "at": [
+  32.081,
+  34.781
+ ],
+ "networks": [
+  {
+   "name": "Ligne rouge (tramway, Dankal)",
+   "operator": "Tevel Metro (Dankal)",
+   "modes": [
+    "tram"
+   ],
+   "url": "https://www.dankal.co.il/red-line-map/?lang=en",
+   "fr": "Ligne rouge du tramway léger de Tel Aviv, exploitée par Dankal : plan de la ligne, horaires et titres Rav-Kav.",
+   "source": "https://www.dankal.co.il/red-line-map/?lang=en",
+   "proof": "Red line map - Dankal",
+   "apps": []
+  },
+  {
+   "name": "Dan (bus de Tel Aviv)",
+   "operator": "Dan",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.dan.co.il/eng/news/news.aspx?new=6570",
+   "fr": "Réseau de bus de Tel Aviv exploité par Dan : avis de service, modifications de lignes et horaires.",
+   "source": "https://www.dan.co.il/eng/news/news.aspx?new=6570",
+   "proof": "Dan Public Transportation - News & Announcements",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Pas d'application officielle Dan identifiée (Bus Nearby, Bus Realtime et bubble Dan sont des apps tierces ou d'un autre opérateur) ; pas d'app Android trouvée. La page retenue pour Dan est une page d'annonces, pas la page d'accueil."
+ ],
+ "key": "tel-aviv"
+}

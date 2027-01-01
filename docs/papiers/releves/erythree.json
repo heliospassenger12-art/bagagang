@@ -1,0 +1,26 @@
+{
+ "slug": "erythree",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Aucun visa à l’aéroport d’Asmara, sauf accord préalable.",
+   "quote": "Sauf exception et accord préalable des autorités, aucun visa n’est délivré à l’aéroport d’Asmara."
+  },
+  {
+   "text": "Permis obligatoire à plus de 25 km de la capitale ou de votre résidence.",
+   "quote": "Un « Travel Permit » est obligatoire pour sortir à plus de 25 km de la capitale ou du lieu de résidence."
+  },
+  {
+   "text": "Frontières terrestres fermées avec l’Éthiopie et Djibouti.",
+   "quote": "Les frontières terrestres avec l’Éthiopie et Djibouti sont fermées."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "À demander à l’ambassade d’Érythrée à Paris. Comptez deux à trois semaines.",
+  "quote": "L’entrée des Français en Érythrée est soumise à l’obtention d’un visa qui doit être demandé auprès de l’ambassade",
+  "url": ""
+ },
+ "doubt": ""
+}

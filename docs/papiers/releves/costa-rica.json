@@ -1,0 +1,25 @@
+{
+ "slug": "costa-rica",
+ "document": "passport",
+ "documentQuote": "Ils doivent cependant présenter un passeport en parfait état",
+ "notes": [
+  {
+   "text": "Passeport en parfait état, valable un jour après la sortie prévue.",
+   "quote": "Le passeport doit avoir une validité minimale d’un jour au-delà de la date prévue de sortie du Costa Rica."
+  },
+  {
+   "text": "Pas de visa jusqu’à 180 jours.",
+   "quote": "Les ressortissants français n’ont pas besoin de visa pour un séjour jusqu’à 180 jours."
+  },
+  {
+   "text": "Billet retour ou vers une autre destination demandé.",
+   "quote": "d’un billet retour ou d’un billet vers une autre destination,"
+  },
+  {
+   "text": "Preuve d’hébergement et ressources suffisantes demandées.",
+   "quote": "de la preuve d’un hébergement sur place pour la durée du séjour,\net des ressources financières suffisantes"
+  }
+ ],
+ "authorization": null,
+ "doubt": "Certains pays de transit exigent 6 mois de validité après le retour."
+}

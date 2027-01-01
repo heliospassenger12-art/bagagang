@@ -1,0 +1,26 @@
+{
+ "slug": "republique-dominicaine",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Séjour touristique jusqu’à 30 jours.",
+   "quote": "les ressortissants français peuvent séjourner en République dominicaine jusqu’à 30 jours."
+  },
+  {
+   "text": "Le QR code sert aussi pour quitter le pays.",
+   "quote": "génère un QR code qui devra être présenté pour entrer ou quitter le territoire."
+  },
+  {
+   "text": "Frontières avec Haïti fermées.",
+   "quote": "les frontières terrestres, aériennes et maritimes entre Haïti et la République dominicaine sont actuellement fermées."
+  }
+ ],
+ "authorization": {
+  "name": "E-Ticket",
+  "note": "Formulaire en ligne gratuit et obligatoire avant l’arrivée et le départ. Présentez le QR code.",
+  "quote": "Toute entrée ou sortie du territoire dominicain est conditionnée à un formulaire qui doit obligatoirement être rempli",
+  "url": "https://eticket.migracion.gob.do/"
+ },
+ "doubt": "Aucune règle de validité du passeport."
+}

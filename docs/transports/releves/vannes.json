@@ -1,0 +1,35 @@
+{
+ "city": "Vannes",
+ "aliases": [
+  "vannes"
+ ],
+ "country": "FR",
+ "at": [
+  47.655,
+  -2.762
+ ],
+ "networks": [
+  {
+   "name": "Kicéo (Golfe du Morbihan - Vannes Agglomération)",
+   "operator": "Transdev GMVA Mobilités",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.kiceo.fr/",
+   "fr": "Réseau de bus Kicéo du Golfe du Morbihan - Vannes Agglomération, avec horaires par ligne et plan en ligne.",
+   "source": "https://www.kiceo.fr/le-reseau-kiceo-2/",
+   "proof": "Le réseau Kicéo - Kicéo",
+   "apps": [
+    {
+     "name": "Kicéo - Mobilités à Vannes",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1250367235",
+     "android": "https://play.google.com/store/apps/details?id=com.is.android.kiceo&hl=en_US",
+     "developer": "Transdev GMVA Mobilités"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "vannes"
+}

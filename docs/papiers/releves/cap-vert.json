@@ -1,0 +1,22 @@
+{
+ "slug": "cap-vert",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Passeport valable 3 mois après la fin prévue du séjour.",
+   "quote": "ce passeport ait une durée de validité au moins égale à trois mois après la fin prévue du séjour"
+  },
+  {
+   "text": "Pas de visa jusqu’à 30 jours.",
+   "quote": "sont exemptés de visa si la durée de leur séjour n’excède pas 30 jours"
+  }
+ ],
+ "authorization": {
+  "name": "Pré-enregistrement",
+  "note": "Obligatoire en ligne au moins 5 jours avant l’arrivée, avec paiement d’une taxe.",
+  "quote": "doit se soumettre, au moins cinq jours avant son arrivée sur le territoire capverdien, à une formalité préalable de pré-enregistrement",
+  "url": "https://ease.gov.cv/"
+ },
+ "doubt": ""
+}

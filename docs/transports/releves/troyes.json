@@ -1,0 +1,37 @@
+{
+ "city": "Troyes",
+ "aliases": [
+  "troyes"
+ ],
+ "country": "FR",
+ "at": [
+  48.299,
+  4.078
+ ],
+ "networks": [
+  {
+   "name": "TCAT (Troyes Champagne Métropole)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://tcat.fr/",
+   "fr": "Réseau de bus TCAT de Troyes Champagne Métropole, avec fiches horaires par ligne et plans.",
+   "source": "https://tcat.fr/se-deplacer/le-reseau-tcat/horaires-et-plans/",
+   "proof": "Horaires et plans - TCAT",
+   "apps": [
+    {
+     "name": "Mobilités by TCM & TCAT",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1064410903",
+     "android": "https://play.google.com/store/apps/details?id=fr.airweb.tcat&hl=en_US",
+     "developer": "TCAT"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Google Play : développeur non nommé dans le résultat pour la fiche retenue ; développeur indiqué d'après la fiche App Store (créée par l'opérateur)."
+ ],
+ "key": "troyes"
+}

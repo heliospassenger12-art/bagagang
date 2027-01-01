@@ -1,0 +1,40 @@
+{
+ "city": "Saragosse",
+ "aliases": [
+  "saragosse",
+  "zaragoza"
+ ],
+ "country": "ES",
+ "at": [
+  41.656,
+  -0.877
+ ],
+ "networks": [
+  {
+   "name": "Autobuses Urbanos de Zaragoza et tranvía",
+   "operator": "Avanza Zaragoza",
+   "modes": [
+    "bus",
+    "tram"
+   ],
+   "url": "https://www.zaragoza.es/sede/portal/movilidad/tranvia/",
+   "fr": "Réseau de bus urbains et la ligne de tramway de Saragosse, gérés par Avanza Zaragoza pour la mairie.",
+   "source": "https://www.zaragoza.es/sede/portal/movilidad/tranvia/",
+   "proof": "Tranvia. Movilidad. Ayuntamiento de Zaragoza",
+   "apps": [
+    {
+     "name": "Zaragoza Urban Buses",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id546618215",
+     "android": null,
+     "developer": "Avanza Spain, S.A."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Application Android non retenue : développeur non confirmé",
+  "Tarifs non retenus : données 2024"
+ ],
+ "key": "saragosse"
+}

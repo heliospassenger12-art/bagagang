@@ -1,0 +1,29 @@
+{
+ "city": "Christchurch",
+ "aliases": [
+  "christchurch"
+ ],
+ "country": "NZ",
+ "at": [
+  -43.533,
+  172.633
+ ],
+ "networks": [
+  {
+   "name": "Metro Christchurch",
+   "operator": "Environment Canterbury (ECan)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.metroinfo.co.nz/",
+   "fr": "Réseau de bus de Christchurch et de sa région, avec horaires et plans, géré par Environment Canterbury.",
+   "source": "https://www.ecan.govt.nz/your-region/living-here/transport/public-transport-services/greater-christchurch-metro",
+   "proof": "greater christchurch metro",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle Metro trouvée (Catchy, chch live, Christchurch Transit ne sont pas éditées par le conseil)"
+ ],
+ "key": "christchurch"
+}

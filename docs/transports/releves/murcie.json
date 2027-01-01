@@ -1,0 +1,40 @@
+{
+ "city": "Murcie",
+ "aliases": [
+  "murcie",
+  "murcia"
+ ],
+ "country": "ES",
+ "at": [
+  37.987,
+  -1.13
+ ],
+ "networks": [
+  {
+   "name": "Transportes de Murcia (TMurcia)",
+   "operator": "Transportes de Murcia",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://tmurcia.com/",
+   "fr": "Réseau de bus urbains de Murcie exploité par Transportes de Murcia, avec lignes circulaires et radiales.",
+   "source": "https://tmurcia.com/",
+   "proof": "Home - Transportes de Murcia",
+   "apps": [
+    {
+     "name": "TMurciaBus",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id781439907",
+     "android": "https://play.google.com/store/apps/details?id=com.geoactio.tmurcia&hl=en_US",
+     "developer": "GeoActio, app officielle de Transportes de Murcia selon la fiche"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Movibus non retenu : pas d'application de ce nom pour Murcie dans les résultats",
+  "Le réseau municipal MUB (lancé fin 2025) n'a pas été documenté au-delà des communiqués de la mairie",
+  "Tarifs non retenus : plusieurs pages tarifaires différentes"
+ ],
+ "key": "murcie"
+}

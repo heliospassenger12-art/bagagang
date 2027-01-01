@@ -1,0 +1,76 @@
+{
+ "coree-du-sud": {
+  "source": "https://www.korea.net/NewsFocus/policies/view?articleId=303446",
+  "authorization": null,
+  "ajouts": [
+   "K-ETA : dispense prolongée jusqu’au 31 décembre 2027."
+  ]
+ },
+ "bielorussie": {
+  "source": "https://president.gov.by/en/events/prezident-prinal-resenie-o-prodlenii-na-2027-god-bezviza-v-otnosenii-grazdan-38-stran-1795680998",
+  "notes": {
+   "Exemption de visa prévue jusqu’au 31 décembre 2026 : à vérifier avant de partir.": "Dispense de visa prolongée en 2027 : 30 jours au plus, 90 par an."
+  }
+ },
+ "mongolie": {
+  "source": "fiche du ministère : pas de confirmation officielle trouvée pour 2027",
+  "notes": {
+   "Sans visa jusqu’à 30 jours : règle annoncée jusqu’au 31 décembre 2026.": "Dispense de visa (30 jours) annoncée jusqu’au 31 décembre 2026.",
+   "Vérifiez la règle en vigueur avant de partir.": "Pour 2027, demandez à l’ambassade de Mongolie avant de réserver."
+  }
+ },
+ "turkmenistan": {
+  "source": "même fiche",
+  "notes": {
+   "Pas de visa pour le tourisme individuel ou le logement chez l’habitant.": "Visa refusé si vous voyagez seul, sans agence, ou logez chez l’habitant."
+  }
+ },
+ "sainte-lucie": {
+  "source": "même fiche",
+  "ajouts": [
+   "Carte d’identité : seulement depuis la métropole, la Martinique ou la Guadeloupe."
+  ]
+ },
+ "royaume-uni": {
+  "source": "https://www.gov.uk/eta",
+  "authorization": {
+   "url": "https://www.gov.uk/eta"
+  }
+ },
+ "thailande": {
+  "source": "nom court, déjà utilisé par l’app",
+  "authorization": {
+   "name": "TDAC"
+  }
+ },
+ "burkina-faso": {
+  "source": "lien http retiré",
+  "authorization": {
+   "url": null
+  }
+ },
+ "burundi": {
+  "source": "lien http retiré",
+  "authorization": {
+   "url": null
+  }
+ },
+ "mauritanie": {
+  "source": "lien http retiré",
+  "authorization": {
+   "url": null
+  }
+ },
+ "republique-democratique-du-congo": {
+  "source": "lien http retiré",
+  "authorization": {
+   "url": null
+  }
+ },
+ "arabie-saoudite": {
+  "source": "même fiche",
+  "notes": {
+   "Pas de visa si votre passeport porte un visa ou un tampon israélien.": "Visa refusé si votre passeport porte un visa ou un tampon israélien."
+  }
+ }
+}

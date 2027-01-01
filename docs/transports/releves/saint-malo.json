@@ -1,0 +1,30 @@
+{
+ "city": "Saint-Malo",
+ "aliases": [
+  "saint-malo",
+  "saint malo"
+ ],
+ "country": "FR",
+ "at": [
+  48.649,
+  -2.026
+ ],
+ "networks": [
+  {
+   "name": "MAT - Malo Agglo Transports (Saint-Malo Agglomération)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.reseau-mat.fr/",
+   "fr": "Réseau de bus MAT de Saint-Malo Agglomération, avec plan général et fiches horaires par ligne.",
+   "source": "https://www.reseau-mat.fr/fr/plan-du-reseau",
+   "proof": "Plan du réseau - MAT - Les bus de Saint-Malo Agglomération",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Application : une fiche « Réseau MAT Saint Malo Agglo » (App Store) apparaît, mais son éditeur n'est pas nommé dans les résultats ; non retenue. Recherche d'application non faite (limite de 5 recherches atteinte)."
+ ],
+ "key": "saint-malo"
+}

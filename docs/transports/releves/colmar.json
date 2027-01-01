@@ -1,0 +1,35 @@
+{
+ "city": "Colmar",
+ "aliases": [
+  "colmar"
+ ],
+ "country": "FR",
+ "at": [
+  48.081,
+  7.355
+ ],
+ "networks": [
+  {
+   "name": "Trace (Colmar Agglomération)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.trace-colmar.fr/",
+   "fr": "Réseau de bus Trace de Colmar Agglomération, avec fiches horaires PDF par ligne.",
+   "source": "https://www.trace-colmar.fr/se-deplacer/horaires/fiches-horaires-pdf-telechargeables/",
+   "proof": "Fiches horaires (pdf téléchargeables) - Trace Colmar",
+   "apps": [
+    {
+     "name": "Trace Colmar",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1557668936",
+     "android": "https://play.google.com/store/apps/details?id=fr.monkeyfactory.trace&hl=en_US",
+     "developer": "Société de Transports Urbains de Colmar et Environs"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "colmar"
+}

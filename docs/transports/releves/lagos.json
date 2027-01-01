@@ -1,0 +1,30 @@
+{
+ "city": "Lagos",
+ "aliases": [
+  "lagos"
+ ],
+ "country": "NG",
+ "at": [
+  6.454,
+  3.395
+ ],
+ "networks": [
+  {
+   "name": "LAMATA (Lagos Metropolitan Area Transport Authority)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://lamata-ng.com",
+   "fr": "Autorité de l’État de Lagos qui planifie et régule les transports publics, dont le BRT.",
+   "source": "https://lamata-ng.com/company-overview",
+   "proof": "LAMATA Overview",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle LAMATA trouvée (OrnaMap, MyLagosApp et BRT Lagos sont éditées par des sociétés privées)",
+  "Réseau ferroviaire : pas encore en service, non listé"
+ ],
+ "key": "lagos"
+}

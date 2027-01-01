@@ -1,0 +1,38 @@
+{
+ "key": "george-town",
+ "city": "George Town",
+ "aliases": [
+  "george town",
+  "georgetown",
+  "penang",
+  "pulau pinang"
+ ],
+ "country": "MY",
+ "at": [
+  5.411,
+  100.335
+ ],
+ "networks": [
+  {
+   "name": "Rapid Penang",
+   "operator": "Rapid Bus Sdn Bhd (Prasarana)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://myrapid.com.my/bus-train/rapid-penang",
+   "fr": "Bus urbains Rapid Penang à George Town et dans l’île, exploités par Rapid Bus.",
+   "source": "https://myrapid.com.my/bus-train/rapid-penang",
+   "proof": "Rapid Penang",
+   "apps": [
+    {
+     "name": "MyRapid PULSE",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6736607730",
+     "android": "https://play.google.com/store/apps/details?id=com.prasarana.pulse.v4&hl=en_US",
+     "developer": "Prasarana Malaysia Berhad"
+    }
+   ]
+  }
+ ],
+ "failures": []
+}

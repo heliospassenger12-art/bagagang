@@ -1,0 +1,38 @@
+{
+ "city": "Heidelberg",
+ "aliases": [
+  "heidelberg"
+ ],
+ "country": "DE",
+ "at": [
+  49.408,
+  8.691
+ ],
+ "networks": [
+  {
+   "name": "RNV - Heidelberg",
+   "operator": "Rhein-Neckar-Verkehr GmbH",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.rnv-online.de/",
+   "fr": "Réseau de tramways et de bus de Heidelberg exploité par RNV, avec plans et tickets.",
+   "source": "https://www.rnv-online.de/",
+   "proof": "Startseite · rnv Online",
+   "apps": [
+    {
+     "name": "rnv Start.Info",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id421102619",
+     "android": "https://play.google.com/store/apps/details?id=de.taf.rnv&hl=en_US",
+     "developer": "Rhein-Neckar-Verkehr GmbH"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs non retenus : non affichés dans les résultats"
+ ],
+ "key": "heidelberg"
+}

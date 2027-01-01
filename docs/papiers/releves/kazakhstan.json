@@ -1,0 +1,21 @@
+{
+ "slug": "kazakhstan",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Sans visa : 30 jours par visite au plus.",
+   "quote": "peuvent séjourner au Kazakhstan sans visa jusqu’à 30 jours calendaires à chaque visite."
+  },
+  {
+   "text": "Au total, 90 jours au plus sur 180.",
+   "quote": "la durée totale de ces visites ne doit pas dépasser 90 jours calendaires sur une période de 180 jours."
+  },
+  {
+   "text": "Votre hôte ou hôtel doit déclarer votre arrivée à la police.",
+   "quote": "Il appartient à la personne invitante ou à l’hôtel de notifier dans un délai de trois jours ouvrables l’arrivée d’un étranger à la police de l’immigration."
+  }
+ ],
+ "authorization": null,
+ "doubt": "Validité du passeport non précisée."
+}

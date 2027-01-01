@@ -1,0 +1,29 @@
+{
+ "city": "Wuhan",
+ "aliases": [
+  "wuhan"
+ ],
+ "country": "CN",
+ "at": [
+  30.583,
+  114.267
+ ],
+ "networks": [
+  {
+   "name": "Wuhan Metro",
+   "operator": "武汉地铁集团",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://www.wuhanrt.com/",
+   "fr": "Métro de Wuhan exploité par le groupe Wuhan Metro : lignes, plan du réseau et tarifs officiels.",
+   "source": "https://www.wuhanrt.com/",
+   "proof": "武汉地铁集团",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle de Wuhan Metro Group trouvée dans les résultats App Store et Google Play (apps tierces seulement)."
+ ],
+ "key": "wuhan"
+}

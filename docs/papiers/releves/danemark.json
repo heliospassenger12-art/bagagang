@@ -1,0 +1,21 @@
+{
+ "slug": "danemark",
+ "document": "id-or-passport",
+ "documentQuote": "les ressortissants français munis d’un passeport ou d’une carte nationale d’identité en cours de validité peuvent y entrer librement",
+ "notes": [
+  {
+   "text": "Carte d’identité ou passeport en cours de validité.",
+   "quote": "les ressortissants français munis d’un passeport ou d’une carte nationale d’identité en cours de validité peuvent y entrer librement"
+  },
+  {
+   "text": "Pour le Groenland, passeport obligatoire.",
+   "quote": "Pour le Groenland, les voyageurs français doivent disposer d’un passeport en cours de validité."
+  },
+  {
+   "text": "Carte d’identité prolongée : le passeport est fortement recommandé.",
+   "quote": "il est fortement recommandé de privilégier l’utilisation d’un passeport valide à celle d’une CNI portant une date de fin de validité dépassée"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

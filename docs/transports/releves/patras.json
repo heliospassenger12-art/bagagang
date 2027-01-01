@@ -1,0 +1,30 @@
+{
+ "city": "Patras",
+ "aliases": [
+  "patras",
+  "patra"
+ ],
+ "country": "GR",
+ "at": [
+  38.246,
+  21.735
+ ],
+ "networks": [
+  {
+   "name": "Astiko KTEL Patras",
+   "operator": "Αστικό ΚΤΕΛ Πάτρας Α.Ε.",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.astikopatras.gr/",
+   "fr": "Réseau de bus urbains de Patras, exploité par l’ASTIKO KTEL Patras, avec fiches et horaires par ligne.",
+   "source": "https://www.astikopatras.gr/grammes/xeimerina/606-proastio-kastellokampos-porto-rio",
+   "proof": "606 Προάστιο - Καστελλόκαμπος - Porto Rio - Αστικές Συγκοινωνίες Πατρών",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "App Αστικές Συγκοινωνίες Πατρών non retenue : éditeur non confirmé dans les résultats."
+ ],
+ "key": "patras"
+}

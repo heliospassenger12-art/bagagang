@@ -1,0 +1,35 @@
+{
+ "city": "Carcassonne",
+ "aliases": [
+  "carcassonne"
+ ],
+ "country": "FR",
+ "at": [
+  43.216,
+  2.351
+ ],
+ "networks": [
+  {
+   "name": "RTCA (Carcassonne Agglo)",
+   "operator": "Régie des Transports de Carcassonne Agglo",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://rtca.carcassonne-agglo.fr/lignes-horaires/",
+   "fr": "Réseau de bus RTCA de Carcassonne Agglo (lignes urbaines, non urbaines et scolaires), avec fiches horaires.",
+   "source": "https://rtca.carcassonne-agglo.fr/lignes-horaires/",
+   "proof": "Lignes et horaires - RTCA",
+   "apps": [
+    {
+     "name": "RTCA",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1266715566",
+     "android": "https://play.google.com/store/apps/details?id=fr.airweb.carcassone&hl=fr",
+     "developer": "Régie Transports Carcassonne Agglo"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "carcassonne"
+}

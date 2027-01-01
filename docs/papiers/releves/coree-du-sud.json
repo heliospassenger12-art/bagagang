@@ -1,0 +1,26 @@
+{
+ "slug": "coree-du-sud",
+ "document": "passport",
+ "documentQuote": "Un passeport français en cours de validité permet l’entrée en Corée.",
+ "notes": [
+  {
+   "text": "Passeport en cours de validité, sans déchirure ni dégât.",
+   "quote": "que le passeport ne soit pas déchiré, abîmé ou ne comporte pas une anomalie particulière"
+  },
+  {
+   "text": "Pas de visa pour un court séjour de moins de 90 jours.",
+   "quote": "Pour les courts séjours d’une durée inférieure à 90 jours, les ressortissants français sont dispensés de visa."
+  },
+  {
+   "text": "Déclaration d’entrée obligatoire, en ligne ou à l’arrivée.",
+   "quote": "doit soumettre une déclaration d’entrée avec les informations du passeport, les détails du voyage"
+  }
+ ],
+ "authorization": {
+  "name": "K-ETA",
+  "note": "La dispense de K-ETA allait jusqu’au 31 décembre 2026. Vérifiez sur le site officiel avant de partir.",
+  "quote": "L’exemption temporaire de K-ETA a été prolongée jusqu’au 31 décembre 2026.",
+  "url": "https://www.k-eta.go.kr/portal/apply/index.do"
+ },
+ "doubt": "URGENT : la dispense de K-ETA s’arrêtait au 31/12/2026 selon la fiche (date passée) ; prolongation ou non à vérifier."
+}

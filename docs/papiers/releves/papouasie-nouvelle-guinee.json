@@ -1,0 +1,22 @@
+{
+ "slug": "papouasie-nouvelle-guinee",
+ "document": "passport",
+ "documentQuote": "Le passeport doit avoir une validité d’au moins 6 mois à la date de fin de séjour dans le pays.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois à la fin du séjour.",
+   "quote": "Le passeport doit avoir une validité d’au moins 6 mois à la date de fin de séjour dans le pays."
+  },
+  {
+   "text": "Fruits, légumes et produits d’origine animale interdits.",
+   "quote": "Il est rigoureusement interdit d’introduire sur le territoire fruits, légumes et produits d’origine animale."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa obligatoire, en ligne (e-Visa) ou à l’ambassade à Bruxelles.",
+  "quote": "Pour un séjour inférieur à trois mois, un visa de court séjour est nécessaire.",
+  "url": "https://evisa.ica.gov.pg/evisa/account/apply"
+ },
+ "doubt": "Preuve de vaccination Covid encore demandée dans la demande de visa en ligne, bien que l’obligation soit levée."
+}

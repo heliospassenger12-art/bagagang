@@ -1,0 +1,25 @@
+{
+ "slug": "macedoine-du-nord",
+ "document": "id-or-passport",
+ "documentQuote": "Les ressortissants français peuvent entrer en Macédoine du Nord munis d’un passeport dont la validité est d’au moins 6 mois ou d’une carte nationale d’identité en cours de validité.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois, ou carte d’identité en cours de validité.",
+   "quote": "munis d’un passeport dont la validité est d’au moins 6 mois ou d’une carte nationale d’identité en cours de validité."
+  },
+  {
+   "text": "Pas de visa pour un séjour touristique de moins de 3 mois.",
+   "quote": "Le visa n’est pas nécessaire pour un séjour touristique de moins de 3 mois."
+  },
+  {
+   "text": "Chez un particulier, enregistrez-vous à la police sous 48 heures.",
+   "quote": "La procédure d’enregistrement auprès du commissariat le plus proche du lieu de résidence dans les 48 heures suivant l’arrivée"
+  },
+  {
+   "text": "Mineur sans ses parents : autorisation écrite et copie d’identité du signataire.",
+   "quote": "non accompagné de ses parents ou de son représentant légal, doit être muni d’une autorisation écrite, signée par ses parents ou son représentant légal"
+  }
+ ],
+ "authorization": null,
+ "doubt": "La fiche ne précise pas depuis quelle date se comptent les 6 mois du passeport."
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "afrique-du-sud",
+ "document": "passport",
+ "documentQuote": "les titulaires d’un passeport français (ordinaire, diplomatique ou de service) sont dispensés de visa préalable.",
+ "notes": [
+  {
+   "text": "Passeport valable encore 30 jours après la date prévue de sortie du pays.",
+   "quote": "être encore valable 30 jours après la date prévue de sortie du territoire sud-africain."
+  },
+  {
+   "text": "Deux pages vierges obligatoires, sinon vous êtes refoulé à l’arrivée.",
+   "quote": "Le passeport doit impérativement comporter deux pages vierges et être encore valable 30 jours après la date prévue de sortie"
+  },
+  {
+   "text": "Pas de visa pour un séjour touristique de moins de 90 jours.",
+   "quote": "Pour des séjours touristiques en Afrique du Sud inférieurs à 90 jours, les titulaires d’un passeport français"
+  },
+  {
+   "text": "Mineur non accompagné : acte de naissance et accords parentaux, traduits en anglais.",
+   "quote": "Les mineurs étrangers voyageant non accompagnés doivent présenter les documents suivants, traduits en anglais :"
+  }
+ ],
+ "authorization": {
+  "name": "Déclaration douanière",
+  "note": "Déclarez en ligne vos marchandises et devises, à l’entrée comme à la sortie. Conseillé dans les 24 h avant le départ.",
+  "quote": "les voyageurs entrant ou en sortant d’Afrique du Sud, par avion, route, train ou bateau, doivent obligatoirement déclarer en ligne",
+  "url": "https://www.sars.gov.za/travellerdeclaration/"
+ },
+ "doubt": "La déclaration douanière en ligne est obligatoire, mais la fiche ne fait que recommander de la remplir avant le départ."
+}

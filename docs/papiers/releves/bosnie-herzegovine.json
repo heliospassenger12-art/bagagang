@@ -1,0 +1,29 @@
+{
+ "slug": "bosnie-herzegovine",
+ "document": "id-or-passport",
+ "documentQuote": "Il est également possible d’entrer sur le territoire en présentant une carte nationale d’identité en cours de validité suffisante pour la durée du séjour.",
+ "notes": [
+  {
+   "text": "Passeport valable 3 mois après la date de retour prévue.",
+   "quote": "Ils doivent disposer d’un passeport valable 3 mois après la date de retour prévue."
+  },
+  {
+   "text": "Carte d’identité de majeur prolongée (2004-2013) : refusée.",
+   "quote": "les autorités locales n’acceptent pas les cartes d’identité délivrées à des majeurs entre le 1er janvier 2004 et le 31 décembre 2013"
+  },
+  {
+   "text": "Pas de visa jusqu’à 90 jours.",
+   "quote": "sont dispensés de visa pour un séjour ne dépassant pas 90 jours."
+  },
+  {
+   "text": "Plus de 3 jours : inscription à la police sous 48 h (l’hôtel s’en charge).",
+   "quote": "Tous les ressortissants étrangers séjournant plus de trois jours en Bosnie-Herzégovine doivent être inscrits auprès de la police dans les 48 heures"
+  },
+  {
+   "text": "Mineur seul : attestation de sortie du territoire signée des parents.",
+   "quote": "Les mineurs voyageant seuls doivent produire une attestation de sortie du territoire"
+  }
+ ],
+ "authorization": null,
+ "doubt": "La règle « 3 mois après le retour » est écrite pour le passeport ; pour la carte d’identité, elle doit seulement couvrir le séjour."
+}

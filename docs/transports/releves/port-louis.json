@@ -1,0 +1,39 @@
+{
+ "city": "Port-Louis",
+ "aliases": [
+  "port-louis",
+  "port louis"
+ ],
+ "country": "MU",
+ "at": [
+  -20.162,
+  57.499
+ ],
+ "networks": [
+  {
+   "name": "CNT Bus",
+   "operator": "National Transport Corporation (CNT)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://buscnt.mu/",
+   "fr": "Réseau national de bus de Maurice exploité par la CNT, avec départs à Port-Louis.",
+   "source": "https://buscnt.mu/",
+   "proof": "National Transport Corporation Official Website - Homepage",
+   "apps": [
+    {
+     "name": "MoBis",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6459828760",
+     "android": "https://play.google.com/store/apps/details?id=com.softland.mobis",
+     "developer": "Softland India Ltd (App Store) / National Transport Corporation (Google Play)"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "MoBis est le système d'information voyageurs désigné par la CNT sur son site ; le développeur diffère selon la plateforme.",
+  "Grille des lignes de la CNT ancienne ; à confirmer."
+ ],
+ "key": "port-louis"
+}

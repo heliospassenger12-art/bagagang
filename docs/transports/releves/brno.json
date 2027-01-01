@@ -1,0 +1,43 @@
+{
+ "city": "Brno",
+ "aliases": [
+  "brno"
+ ],
+ "country": "CZ",
+ "at": [
+  49.195,
+  16.608
+ ],
+ "networks": [
+  {
+   "name": "DPMB - Dopravní podnik města Brna",
+   "operator": "Dopravní podnik města Brna, a.s.",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.dpmb.cz/en/timetables",
+   "fr": "Tramways, trolleybus et bus urbains de Brno, exploités par le DPMB, avec horaires par ligne.",
+   "source": "https://www.dpmb.cz/en/timetables",
+   "proof": "Timetables",
+   "apps": [
+    {
+     "name": "DPMBinfo",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1269475431",
+     "android": "https://play.google.com/store/apps/details?id=cz.dpmb.dpmbinfo&hl=en_IE",
+     "developer": "Dopravní podnik města Brna"
+    },
+    {
+     "name": "IDS JMK Poseidon",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id871192147",
+     "android": "https://play.google.com/store/apps/details?id=cz.devsoft.poseidon&hl=en_US",
+     "developer": "KORDIS JMK"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "brno"
+}

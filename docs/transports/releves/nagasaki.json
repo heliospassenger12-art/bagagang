@@ -1,0 +1,29 @@
+{
+ "city": "Nagasaki",
+ "aliases": [
+  "nagasaki"
+ ],
+ "country": "JP",
+ "at": [
+  32.75,
+  129.883
+ ],
+ "networks": [
+  {
+   "name": "Nagasaki Electric Tramway",
+   "operator": "長崎電気軌道株式会社",
+   "modes": [
+    "tram"
+   ],
+   "url": "https://www.naga-den.com/pages/9/",
+   "fr": "Tramway de Nagasaki exploité par Naga-den : lignes, horaires par arrêt, tarifs et cartes journalières.",
+   "source": "https://www.naga-den.com/pages/9/",
+   "proof": "路線・時刻",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Bus : la 県営バスナビ (App Store, Nagasaki Prefectural Transportation Bureau) est officielle mais aucune URL de site officiel du réseau de bus n'a été confirmée ; pas de lien d'app pour le tramway (aucune app officielle trouvée)."
+ ],
+ "key": "nagasaki"
+}

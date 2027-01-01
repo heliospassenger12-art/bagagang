@@ -1,0 +1,26 @@
+{
+ "slug": "seychelles",
+ "document": "passport",
+ "documentQuote": "Cette autorisation de voyage s’obtient en présentant un passeport valide",
+ "notes": [
+  {
+   "text": "Réservation d’hôtel ou attestation d’hébergement demandée.",
+   "quote": "une réservation d’hôtel ou une attestation d’hébergement pour la durée de son séjour"
+  },
+  {
+   "text": "Billet de retour ou de poursuite du voyage demandé.",
+   "quote": "un billet de retour ou de poursuite de voyage, ainsi que les moyens suffisants pour couvrir les frais de séjour."
+  },
+  {
+   "text": "Visa de court séjour délivré à l’arrivée avec l’autorisation.",
+   "quote": "L’autorisation permet d’obtenir, à l’arrivée, un visa de court séjour délivré par les services de police de l’aéroport"
+  }
+ ],
+ "authorization": {
+  "name": "Autorisation de voyage",
+  "note": "À demander en ligne avant l’embarquement. À présenter au départ et à l’arrivée.",
+  "quote": "Avant embarquement, il convient de solliciter en ligne une « autorisation de voyage",
+  "url": "https://seychelles.govtas.com/"
+ },
+ "doubt": ""
+}

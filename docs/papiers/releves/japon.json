@@ -1,0 +1,21 @@
+{
+ "slug": "japon",
+ "document": "passport",
+ "documentQuote": "Les enfants mineurs doivent disposer d’un passeport individuel.",
+ "notes": [
+  {
+   "text": "Passeport valide obligatoire. La carte d’identité est refusée.",
+   "quote": "L’entrée sur le territoire sera refusée dans tous les autres cas (présentation par exemple d’un passeport périmé ou d’un laissez-passer, d’une carte nationale d’identité"
+  },
+  {
+   "text": "Pas de visa jusqu’à 90 jours.",
+   "quote": "pour un court séjour ne dépassant pas 90 jours ne nécessite pas l’obtention préalable d’un visa"
+  },
+  {
+   "text": "Chaque enfant doit avoir son propre passeport.",
+   "quote": "Les enfants mineurs doivent disposer d’un passeport individuel."
+  }
+ ],
+ "authorization": null,
+ "doubt": "La fiche « invite » à remplir Visit Japan Web avant l’entrée sans dire que c’est obligatoire ; non retenu comme démarche."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "nigeria",
+ "document": "passport",
+ "documentQuote": "Le passeport, ordinaire ou officiel, doit avoir une durée de validité de six mois au minimum après la date de retour.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la date de retour.",
+   "quote": "doit avoir une durée de validité de six mois au minimum après la date de retour."
+  },
+  {
+   "text": "Vaccin contre la fièvre jaune obligatoire, carnet à présenter.",
+   "quote": "exiger la présentation du carnet de vaccinations international (vaccination fièvre jaune obligatoire)"
+  },
+  {
+   "text": "Gardez les documents qui ont servi à obtenir votre visa.",
+   "quote": "la présentation par les citoyens français arrivant au Nigéria de tous les documents leur ayant permis l’obtention d’un visa"
+  }
+ ],
+ "authorization": {
+  "name": "Visa et carte d’arrivée",
+  "note": "Visa à demander en ligne puis à déposer à Paris. Carte d’arrivée en ligne avant l’enregistrement.",
+  "quote": "Les demandeurs doivent remplir leur dossier de demande de visa sur le portail de l’immigration nigérian",
+  "url": "https://portal.immigration.gov.ng/"
+ },
+ "doubt": "Carte d’arrivée/départ : second lien officiel https://lecard.immigration.gov.ng/."
+}

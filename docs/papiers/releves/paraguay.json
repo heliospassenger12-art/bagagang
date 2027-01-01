@@ -1,0 +1,25 @@
+{
+ "slug": "paraguay",
+ "document": "passport",
+ "documentQuote": "Un passeport d’une validité suffisante pour couvrir la durée totale du séjour est requis",
+ "notes": [
+  {
+   "text": "Passeport valable pendant toute la durée du séjour.",
+   "quote": "Un passeport d’une validité suffisante pour couvrir la durée totale du séjour est requis"
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de 90 jours.",
+   "quote": "Aucun visa n’est requis pour un séjour de moins de 90 jours au Paraguay."
+  },
+  {
+   "text": "Après Brésil, Bolivie, Pérou ou Venezuela : vaccin fièvre jaune obligatoire.",
+   "quote": "après un séjour au Brésil, en Bolivie, au Pérou ou au Venezuela doivent impérativement présenter un certificat de vaccination contre la fièvre jaune"
+  },
+  {
+   "text": "Par la route, faites tamponner votre passeport à la frontière.",
+   "quote": "il convient de s’assurer d’un arrêt à la frontière afin de faire apposer sur le passeport les cachets d’entrée ou de sortie"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

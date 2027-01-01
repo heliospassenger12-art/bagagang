@@ -1,0 +1,30 @@
+{
+ "slug": "soudan",
+ "document": "passport",
+ "documentQuote": "Il convient de disposer d’un passeport d’une validité minimale de 6 mois à la date d’entrée sur le territoire soudanais.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois à la date d’entrée.",
+   "quote": "Il convient de disposer d’un passeport d’une validité minimale de 6 mois à la date d’entrée sur le territoire soudanais."
+  },
+  {
+   "text": "Enregistrez-vous auprès des autorités dans les trois jours après l’arrivée.",
+   "quote": "tenu de s’enregistrer auprès des autorités locales (ministère de l’intérieur ou commissariat de police), dans les trois jours suivant son arrivée"
+  },
+  {
+   "text": "Hors de Khartoum, un permis de voyager est exigé.",
+   "quote": "Un « travel permit » (permis de voyager) est exigé pour tout déplacement en dehors de Khartoum"
+  },
+  {
+   "text": "Il est fortement déconseillé de se rendre au Soudan, à cause du conflit.",
+   "quote": "les services de l’État soudanais sont cependant affectés par les combats et il est fortement déconseillé de se rendre dans le pays."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa obligatoire avant le départ.",
+  "quote": "L’accès au territoire du Soudan est soumis à l’obtention préalable d’un visa",
+  "url": ""
+ },
+ "doubt": "La procédure de visa décrite date d’avant le conflit d’avril 2023 ; son fonctionnement actuel n’est pas dit."
+}

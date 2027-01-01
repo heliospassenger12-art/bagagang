@@ -1,0 +1,43 @@
+{
+ "city": "Poznań",
+ "aliases": [
+  "poznan"
+ ],
+ "country": "PL",
+ "at": [
+  52.407,
+  16.93
+ ],
+ "networks": [
+  {
+   "name": "ZTM Poznań / MPK Poznań",
+   "operator": "MPK Poznań Sp. z o.o.",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.ztm.poznan.pl/",
+   "fr": "Tramways et bus urbains de Poznań : l’autorité ZTM publie les lignes et horaires, l’opérateur est MPK Poznań.",
+   "source": "https://www.ztm.poznan.pl/",
+   "proof": "Oficjalna strona Zarządu Transportu Miejskiego w Poznaniu",
+   "apps": [
+    {
+     "name": "PEKA",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id6444045517",
+     "android": "https://play.google.com/store/apps/details?id=pl.poznan.peka.app&hl=en_US",
+     "developer": "Zarząd Transportu Miejskiego w Poznaniu"
+    },
+    {
+     "name": "myMPK",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1469040691",
+     "android": null,
+     "developer": "MPK Poznań"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "poznan"
+}

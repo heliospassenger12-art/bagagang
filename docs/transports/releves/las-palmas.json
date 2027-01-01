@@ -1,0 +1,39 @@
+{
+ "city": "Las Palmas de Gran Canaria",
+ "aliases": [
+  "las palmas",
+  "las palmas de gran canaria",
+  "las-palmas"
+ ],
+ "country": "ES",
+ "at": [
+  28.102,
+  -15.416
+ ],
+ "networks": [
+  {
+   "name": "Guaguas Municipales",
+   "operator": "Guaguas Municipales S.A.",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.guaguas.com/",
+   "fr": "Réseau de bus municipal de Las Palmas de Gran Canaria (Guaguas Municipales), avec horaires et arrêts par ligne.",
+   "source": "https://www.guaguas.com/lineas/1",
+   "proof": "Guaguas Municipales",
+   "apps": [
+    {
+     "name": "GuaguasLPA",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id915709667",
+     "android": "https://play.google.com/store/apps/details?id=com.desicsl.milinea&hl=en_US",
+     "developer": "GUAGUAS MUNICIPALES SOCIEDAD ANONIMA"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "App MyGuagua et TGC Guaguas LPA non retenues : éditeurs tiers selon leurs fiches."
+ ],
+ "key": "las-palmas"
+}

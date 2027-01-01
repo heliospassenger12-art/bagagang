@@ -1,0 +1,33 @@
+{
+ "key": "erevan",
+ "city": "Erevan",
+ "aliases": [
+  "erevan",
+  "yerevan",
+  "erivan"
+ ],
+ "country": "AM",
+ "at": [
+  40.178,
+  44.513
+ ],
+ "networks": [
+  {
+   "name": "Transports publics d'Erevan (municipalité)",
+   "operator": "Mairie d'Erevan (Yerevan Municipality)",
+   "modes": [
+    "metro",
+    "bus"
+   ],
+   "url": "https://www.yerevan.am/en/transport-department/",
+   "fr": "Métro, bus et trolleybus d’Erevan, encadrés par la direction des transports de la mairie.",
+   "source": "https://www.yerevan.am/en/transport-department/",
+   "proof": "transport department",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Billetterie unifiée transport.yerevan.am citée seulement dans un texte, non écrite.",
+  "Aucune application officielle vérifiée dans les résultats."
+ ]
+}

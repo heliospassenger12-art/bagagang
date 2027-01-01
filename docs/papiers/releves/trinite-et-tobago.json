@@ -1,0 +1,21 @@
+{
+ "slug": "trinite-et-tobago",
+ "document": "passport",
+ "documentQuote": "Ils doivent être munis d’un passeport d’une validité d’au moins 6 mois, d’un billet retour, d’une réservation d’hôtel",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois.",
+   "quote": "Ils doivent être munis d’un passeport d’une validité d’au moins 6 mois, d’un billet retour, d’une réservation d’hôtel"
+  },
+  {
+   "text": "Pas de visa pour un séjour de 3 mois.",
+   "quote": "Les ressortissants français peuvent séjourner à Trinité-et-Tobago sans visa pour une période de 3 mois."
+  },
+  {
+   "text": "Billet retour et réservation d’hôtel obligatoires.",
+   "quote": "Ils doivent être munis d’un passeport d’une validité d’au moins 6 mois, d’un billet retour, d’une réservation d’hôtel"
+  }
+ ],
+ "authorization": null,
+ "doubt": "Validité de 6 mois sans point de départ précisé (arrivée ou départ). Fièvre jaune exigée seulement en provenance de certains pays d’Amérique latine."
+}

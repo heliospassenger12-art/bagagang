@@ -1,0 +1,36 @@
+{
+ "city": "Dijon",
+ "aliases": [
+  "dijon"
+ ],
+ "country": "FR",
+ "at": [
+  47.323,
+  5.042
+ ],
+ "networks": [
+  {
+   "name": "DiviaMobilités",
+   "operator": "Keolis Dijon Mobilités",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.divia.fr/",
+   "fr": "Réseau de tramway (T1, T2) et de bus Lianes de Dijon Métropole, avec horaires et plan interactif.",
+   "source": "https://www.divia.fr/",
+   "proof": "Divia mobilités - ACCUEIL",
+   "apps": [
+    {
+     "name": "Divia Mobilités",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id488672431",
+     "android": "https://play.google.com/store/apps/details?id=com.dklik.divia&hl=en_US",
+     "developer": "Keolis Dijon Mobilités"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "dijon"
+}

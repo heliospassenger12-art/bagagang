@@ -1,0 +1,21 @@
+{
+ "slug": "liban",
+ "document": "passport",
+ "documentQuote": "sur présentation d’un passeport ayant une validité suffisante (au minimum six mois après la date d’entrée).",
+ "notes": [
+  {
+   "text": "Valable au moins 6 mois après la date d’entrée.",
+   "quote": "sur présentation d’un passeport ayant une validité suffisante (au minimum six mois après la date d’entrée)."
+  },
+  {
+   "text": "Visa à l’arrivée, un mois, renouvelable.",
+   "quote": "Un visa de court séjour d’un mois renouvelable est délivré aux Français à leur arrivée dans le pays"
+  },
+  {
+   "text": "Entrée refusée avec un visa ou un tampon d’Israël dans le passeport.",
+   "quote": "Aucun étranger ne sera admis sur le territoire libanais s’il est détenteur d’un passeport revêtu de visas ou de tampons d’entrée ou de sortie d’Israël"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

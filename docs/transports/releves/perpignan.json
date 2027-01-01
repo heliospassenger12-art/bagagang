@@ -1,0 +1,35 @@
+{
+ "city": "Perpignan",
+ "aliases": [
+  "perpignan"
+ ],
+ "country": "FR",
+ "at": [
+  42.697,
+  2.895
+ ],
+ "networks": [
+  {
+   "name": "Sankéo (Perpignan Méditerranée Métropole)",
+   "operator": "Keolis Perpignan Méditerranée",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.sankeo.com/",
+   "fr": "Réseau de bus Sankéo de Perpignan Méditerranée Métropole, avec fiches horaires et plans par ligne.",
+   "source": "https://www.sankeo.com/lignes-horaires-plans/",
+   "proof": "Fiches horaires et plans",
+   "apps": [
+    {
+     "name": "Sankéo",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id6446176616",
+     "android": "https://play.google.com/store/apps/details?id=fr.airweb.perpignan&hl=en_US",
+     "developer": "Keolis Perpignan Méditerranée"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "perpignan"
+}

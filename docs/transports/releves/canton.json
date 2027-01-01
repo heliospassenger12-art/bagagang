@@ -1,0 +1,39 @@
+{
+ "city": "Canton",
+ "aliases": [
+  "canton",
+  "guangzhou",
+  "kanton"
+ ],
+ "country": "CN",
+ "at": [
+  23.117,
+  113.25
+ ],
+ "networks": [
+  {
+   "name": "Guangzhou Metro",
+   "operator": "Guangzhou Metro Corporation",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://gz.gov.cn/guangzhouinternational/visitors/howtogo/howtogetaround/content/post_2998247.html",
+   "fr": "Métro de Canton (Guangzhou), présenté dans les informations officielles de la municipalité pour les visiteurs.",
+   "source": "https://gz.gov.cn/guangzhouinternational/visitors/howtogo/howtogetaround/content/post_2998247.html",
+   "proof": "post 2998247",
+   "apps": [
+    {
+     "name": "广州地铁官方APP",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id580097761",
+     "android": null,
+     "developer": "Guangzhou Metro Corporation"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Le site de l'exploitant gzmtr.com n'apparaît pas dans les résultats ; aucune application Android officielle trouvée."
+ ],
+ "key": "canton"
+}

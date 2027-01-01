@@ -1,0 +1,39 @@
+{
+ "city": "Grenade",
+ "aliases": [
+  "grenade",
+  "granada"
+ ],
+ "country": "ES",
+ "at": [
+  37.188,
+  -3.607
+ ],
+ "networks": [
+  {
+   "name": "Metro de Granada",
+   "operator": "Junta de Andalucía",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://www.juntadeandalucia.es/presidencia/portavoz/122880/especial/metro/granada/horarios",
+   "fr": "Métro léger de Grenade (ligne 1), géré par la Junta de Andalucía.",
+   "source": "https://www.juntadeandalucia.es/presidencia/portavoz/122880/especial/metro/granada/horarios",
+   "proof": "Horarios - Portavoz del Gobierno Andaluz",
+   "apps": [
+    {
+     "name": "Metropolitano de Granada",
+     "role": "itineraires",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=io.metropolitano.granada&hl=en_US",
+     "developer": "SANDETEL (Junta de Andalucía)"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Réseau de bus urbains non retenu : aucun site officiel de l'exploitant trouvé dans les résultats",
+  "Tarifs et horaires non vérifiés : sources de dates différentes"
+ ],
+ "key": "grenade"
+}

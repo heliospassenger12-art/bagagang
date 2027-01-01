@@ -1,0 +1,21 @@
+{
+ "slug": "honduras",
+ "document": "passport",
+ "documentQuote": "Les ressortissants français doivent être munis d’un passeport valable au moins 6 mois à la date d’entrée au Honduras.",
+ "notes": [
+  {
+   "text": "Valable au moins 6 mois à la date d’entrée.",
+   "quote": "munis d’un passeport valable au moins 6 mois à la date d’entrée au Honduras."
+  },
+  {
+   "text": "Sans visa : 90 jours au total avec Guatémala, Nicaragua et Salvador.",
+   "quote": "La durée totale d’un séjour continu sans visa dans les 4 pays ne peut excéder 90 jours."
+  },
+  {
+   "text": "Déclaration douanière à remplir en ligne.",
+   "quote": "La déclaration douanière de valeur doit être remplie en ligne sur le lien suivant"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

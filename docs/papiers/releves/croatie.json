@@ -1,0 +1,21 @@
+{
+ "slug": "croatie",
+ "document": "id-or-passport",
+ "documentQuote": "tous les voyageurs français, mineurs inclus, doivent être en possession d’un passeport ou d’une carte nationale d’identité",
+ "notes": [
+  {
+   "text": "Carte d’identité ou passeport valable pendant tout le séjour.",
+   "quote": "d’un passeport ou d’une carte nationale d’identité présentant une validité couvrant toute la durée du séjour"
+  },
+  {
+   "text": "Carte d’identité prolongée : le passeport est fortement recommandé.",
+   "quote": "il est fortement recommandé de préférer l’utilisation d’un passeport valide à celle d’une CNI portant une date de fin de validité dépassée"
+  },
+  {
+   "text": "Chaque mineur doit avoir son propre passeport ou sa carte d’identité.",
+   "quote": "Tout mineur, quel que soit son âge, doit être muni d’un passeport individuel ou d’une carte nationale d’identité à son nom"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

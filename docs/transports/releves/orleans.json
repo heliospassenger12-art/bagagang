@@ -1,0 +1,36 @@
+{
+ "city": "Orléans",
+ "aliases": [
+  "orleans"
+ ],
+ "country": "FR",
+ "at": [
+  47.902,
+  1.909
+ ],
+ "networks": [
+  {
+   "name": "TAO (Orléans Métropole)",
+   "operator": "Keolis Métropole Orléans",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.orleans-metropole.fr/actions-et-services/mobilite-et-deplacements/tram-/-bus-/-transport-a-la-demande",
+   "fr": "Réseau de deux lignes de tramway et de bus TAO d’Orléans Métropole, avec horaires et plans.",
+   "source": "https://www.orleans-metropole.fr/actions-et-services/mobilite-et-deplacements/tram-/-bus-/-transport-a-la-demande",
+   "proof": "Transports en commun: Métropole d'Orléans",
+   "apps": [
+    {
+     "name": "TAO Orléans",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1029503452",
+     "android": "https://play.google.com/store/apps/details?id=fr.tao.adm&hl=en_US",
+     "developer": "Keolis Métropole Orléans"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "orleans"
+}

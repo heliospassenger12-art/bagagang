@@ -1,0 +1,32 @@
+{
+ "key": "jerusalem",
+ "city": "Jérusalem",
+ "aliases": [
+  "jerusalem",
+  "jérusalem",
+  "yerushalayim",
+  "al-quds"
+ ],
+ "country": "IL",
+ "at": [
+  31.769,
+  35.216
+ ],
+ "networks": [
+  {
+   "name": "Jerusalem Light Rail (ligne rouge)",
+   "operator": null,
+   "modes": [
+    "tram"
+   ],
+   "url": "https://jet.gov.il/en/information",
+   "fr": "Tramway léger de Jérusalem (ligne rouge), avec informations officielles sur les transports de la ville.",
+   "source": "https://jet.gov.il/en/information",
+   "proof": "תוכנית אב לתחבורה logo2",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Exploitant du tram non confirmé par un résultat ; réseau de bus Egged non écrit faute de lien officiel vérifié pour Jérusalem."
+ ]
+}

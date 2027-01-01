@@ -1,0 +1,41 @@
+{
+ "city": "La Haye",
+ "aliases": [
+  "la haye",
+  "la-haye",
+  "den haag",
+  "the hague"
+ ],
+ "country": "NL",
+ "at": [
+  52.077,
+  4.299
+ ],
+ "networks": [
+  {
+   "name": "HTM - La Haye",
+   "operator": "HTM Personenvervoer N.V.",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.htm.nl/",
+   "fr": "Réseau de tramways et de bus de La Haye exploité par HTM, avec planificateur et billets.",
+   "source": "https://www.htm.nl/",
+   "proof": "HTM",
+   "apps": [
+    {
+     "name": "HTM info & tickets",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id977928458",
+     "android": "https://play.google.com/store/apps/details?id=nl.infoplazamob.htm&hl=en",
+     "developer": "HTM Personenvervoer N.V."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs non retenus : 2026 et 2027 affichés selon les pages"
+ ],
+ "key": "la-haye"
+}

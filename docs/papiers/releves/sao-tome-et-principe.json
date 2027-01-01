@@ -1,0 +1,25 @@
+{
+ "slug": "sao-tome-et-principe",
+ "document": "passport",
+ "documentQuote": "Il est néanmoins nécessaire de voyager avec un passeport valable 6 mois après la date de retour.",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois après la date de retour.",
+   "quote": "Il est néanmoins nécessaire de voyager avec un passeport valable 6 mois après la date de retour."
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de 15 jours.",
+   "quote": "Les ressortissants français sont exemptés de visa d’entrée pour un séjour d’une durée inférieure à 15 jours."
+  },
+  {
+   "text": "Au-delà de 15 jours, un visa de tourisme est obligatoire.",
+   "quote": "un passeport valable 6 mois après la date de retour et un visa de tourisme sont obligatoires."
+  },
+  {
+   "text": "Via le Gabon : vérifiez que votre visa gabonais permet deux entrées.",
+   "quote": "sont invités à vérifier qu’ils disposent d’un visa à plusieurs entrées pour le Gabon"
+  }
+ ],
+ "authorization": null,
+ "doubt": "« Moins de 15 jours » sans visa, « plus de 15 jours » avec visa : le cas de 15 jours pile n’est pas dit. Visa requis au-delà seulement, donc authorization null."
+}

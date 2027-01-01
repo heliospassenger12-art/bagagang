@@ -1,0 +1,30 @@
+{
+ "slug": "bangladesh",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Visa à l’arrivée : 30 jours au plus, une seule entrée.",
+   "quote": "est délivré pour une période de 30 jours maximum et une unique entrée"
+  },
+  {
+   "text": "Visa à l’arrivée : billets aller-retour obligatoires.",
+   "quote": "Les visiteurs doivent être en possession de billets aller-retour."
+  },
+  {
+   "text": "Visa à l’arrivée : somme minimale en devises ou carte de crédit exigée.",
+   "quote": "Les visiteurs doivent être en possession d’un minimum de 500 USD ou d’un montant équivalent en devises étrangères"
+  },
+  {
+   "text": "Aucune entrée possible par la mer.",
+   "quote": "Aucune admission sur le territoire n'est possible par voie maritime."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa obligatoire. À l’ambassade à Paris, ou à l’arrivée après une demande en ligne faite avant le départ.",
+  "quote": "Les ressortissants français doivent être titulaires d’un visa pour voyager au Bangladesh.",
+  "url": "https://visa.gov.bd/Home.aspx/"
+ },
+ "doubt": "La fiche ne précise pas la validité du passeport ; elle décrit le visa à l’arrivée mais recommande vivement de le demander à Paris."
+}

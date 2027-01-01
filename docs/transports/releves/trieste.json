@@ -1,0 +1,32 @@
+{
+ "city": "Trieste",
+ "aliases": [
+  "trieste"
+ ],
+ "country": "IT",
+ "at": [
+  45.65,
+  13.777
+ ],
+ "networks": [
+  {
+   "name": "TPL FVG - Trieste",
+   "operator": "TPL FVG",
+   "modes": [
+    "bus",
+    "tram",
+    "ferry"
+   ],
+   "url": "https://tplfvg.it/it/servizi/urbani/urbano-trieste/",
+   "fr": "Réseau urbain de bus de Trieste, tramway vers Opicina et liaison maritime vers Muggia, géré par TPL FVG.",
+   "source": "https://tplfvg.it/it/servizi/urbani/urbano-trieste/",
+   "proof": "Servizio urbano di Trieste",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "App TPLFVG non retenue : développeur non indiqué dans les résultats",
+  "Tarifs non retenus : les prix trouvés sont anciens ou discordants"
+ ],
+ "key": "trieste"
+}

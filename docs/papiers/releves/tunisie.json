@@ -1,0 +1,17 @@
+{
+ "slug": "tunisie",
+ "document": "passport",
+ "documentQuote": "tous les visiteurs sont tenus de présenter un passeport d’une validité minimale de 3 mois à la date d’entrée sur le territoire.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 3 mois à la date d’entrée.",
+   "quote": "tous les visiteurs sont tenus de présenter un passeport d’une validité minimale de 3 mois à la date d’entrée sur le territoire."
+  },
+  {
+   "text": "Pas de visa jusqu’à 3 mois.",
+   "quote": "Le visa n’est pas nécessaire pour un séjour d’une durée inférieure ou égale à trois mois."
+  }
+ ],
+ "authorization": null,
+ "doubt": "La fiche exige un passeport pour tous les visiteurs, mais évoque ensuite des voyageurs circulant avec la seule carte d’identité (notice à imprimer)."
+}

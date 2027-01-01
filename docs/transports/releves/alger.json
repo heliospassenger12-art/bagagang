@@ -1,0 +1,42 @@
+{
+ "city": "Alger",
+ "aliases": [
+  "alger",
+  "algiers"
+ ],
+ "country": "DZ",
+ "at": [
+  36.773,
+  3.059
+ ],
+ "networks": [
+  {
+   "name": "Métro d'Alger",
+   "operator": "SEMA (Métro d'Alger)",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://metro-eldjazair.dz/",
+   "fr": "Métro d’Alger exploité par la SEMA : tarifs, abonnements, cartes à unités et règlement.",
+   "source": "https://metro-eldjazair.dz/",
+   "proof": "SEMA",
+   "apps": []
+  },
+  {
+   "name": "Tramway d'Alger (SETRAM)",
+   "operator": "SETRAM",
+   "modes": [
+    "tram"
+   ],
+   "url": "https://www.setram.dz/",
+   "fr": "Tramway d’Alger exploité par la SETRAM : tarifs, abonnements et points de vente.",
+   "source": "https://www.setram.dz/",
+   "proof": "Espace Client",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle des exploitants trouvée (Wasly et Metro Alger Map sont tierces). Bus ETUSA : aucun site ni résultat exploitable trouvé (etusa.dz non confirmé)."
+ ],
+ "key": "alger"
+}

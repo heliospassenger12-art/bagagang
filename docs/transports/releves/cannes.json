@@ -1,0 +1,29 @@
+{
+ "city": "Cannes",
+ "aliases": [
+  "cannes"
+ ],
+ "country": "FR",
+ "at": [
+  43.553,
+  7.021
+ ],
+ "networks": [
+  {
+   "name": "Palm Bus (Pays de Lérins)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.palmbus.fr/",
+   "fr": "Réseau de bus Palm Bus de l’agglomération Cannes Pays de Lérins, avec fiches horaires par ligne.",
+   "source": "https://www.palmbus.fr/fr/fiches-horaires/79/les-lignes-palm-bus/20",
+   "proof": "Fiches horaires - Les lignes Palm Bus - Palm Bus",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Applications : fiches « Palm Bus - Cap Azur » (iOS) et PALMBUS (Android) trouvées, mais aucun développeur nommé dans les résultats ; non retenues."
+ ],
+ "key": "cannes"
+}

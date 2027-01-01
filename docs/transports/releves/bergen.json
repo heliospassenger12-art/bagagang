@@ -1,0 +1,37 @@
+{
+ "city": "Bergen",
+ "aliases": [
+  "bergen"
+ ],
+ "country": "NO",
+ "at": [
+  60.393,
+  5.324
+ ],
+ "networks": [
+  {
+   "name": "Skyss (Bergen)",
+   "operator": "Skyss (Vestland fylkeskommune)",
+   "modes": [
+    "tram",
+    "bus",
+    "ferry"
+   ],
+   "url": "https://www.skyss.no/",
+   "fr": "Réseau de bus, de tramway léger Bybanen et de ferries de Bergen, géré par Skyss pour le comté de Vestland.",
+   "source": "https://www.skyss.no/",
+   "proof": "Alt om kollektivtilbodet i Vestland",
+   "apps": [
+    {
+     "name": "Skyss",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id740517682",
+     "android": "https://play.google.com/store/apps/details?id=no.skyss.planner",
+     "developer": "Hordaland fylkeskommune"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "bergen"
+}

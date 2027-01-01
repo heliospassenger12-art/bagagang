@@ -1,0 +1,35 @@
+{
+ "city": "Amiens",
+ "aliases": [
+  "amiens"
+ ],
+ "country": "FR",
+ "at": [
+  49.892,
+  2.298
+ ],
+ "networks": [
+  {
+   "name": "Ametis (Amiens Métropole)",
+   "operator": "Keolis Amiens",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.ametis.fr/le-reseau-ametis/",
+   "fr": "Réseau de bus Ametis d’Amiens Métropole, dont la ligne BHNS Nemo, avec horaires par ligne et plan.",
+   "source": "https://www.ametis.fr/le-reseau-ametis/",
+   "proof": "Le réseau Ametis - Ametis",
+   "apps": [
+    {
+     "name": "Ametis",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id970368214",
+     "android": "https://play.google.com/store/apps/details?id=com.canaltp.ametis&hl=en_US",
+     "developer": "Keolis Amiens"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "amiens"
+}

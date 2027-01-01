@@ -1,0 +1,39 @@
+{
+ "city": "Kaohsiung",
+ "aliases": [
+  "kaohsiung",
+  "gaoxiong"
+ ],
+ "country": "TW",
+ "at": [
+  22.616,
+  120.313
+ ],
+ "networks": [
+  {
+   "name": "Kaohsiung MRT",
+   "operator": "Kaohsiung Rapid Transit Corporation",
+   "modes": [
+    "metro",
+    "tram"
+   ],
+   "url": "https://gojet.krtco.com.tw/",
+   "fr": "Métro et tramway léger de Kaohsiung (Kaohsiung Rapid Transit) : cartes, pass et tarifs.",
+   "source": "https://gojet.krtco.com.tw/",
+   "proof": "Gojet krtco 高雄好玩卡-高捷市集",
+   "apps": [
+    {
+     "name": "Kaohsiung GO!",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6757413402",
+     "android": "https://play.google.com/store/apps/details?id=travel.kaohsiung.app",
+     "developer": "Kaohsiung City Government"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Le site krtco.com.tw lui-même n'a pas été ouvert ; la page retenue est le site de cartes et pass de Kaohsiung Rapid Transit (sous-domaine krtco.com.tw)."
+ ],
+ "key": "kaohsiung"
+}

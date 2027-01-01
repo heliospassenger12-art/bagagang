@@ -1,0 +1,17 @@
+{
+ "slug": "saint-marin",
+ "document": "id-or-passport",
+ "documentQuote": "Les voyageurs doivent être munis d’un passeport ou d’une carte d’identité valide.",
+ "notes": [
+  {
+   "text": "Pas de visa jusqu’à 30 jours sur six mois.",
+   "quote": "n’ont pas besoin de visa pour entrer dans le pays et y séjourner jusqu’à 30 jours sur une période de six mois."
+  },
+  {
+   "text": "Mineur sans ses parents : autorisation de sortie du territoire.",
+   "quote": "qu’un enfant mineur qui vit en France et voyage à l’étranger sans être accompagné par l’un de ses parents soit muni d’une autorisation de sortie du territoire"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

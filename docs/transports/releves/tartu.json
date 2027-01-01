@@ -1,0 +1,29 @@
+{
+ "city": "Tartu",
+ "aliases": [
+  "tartu"
+ ],
+ "country": "EE",
+ "at": [
+  58.381,
+  26.725
+ ],
+ "networks": [
+  {
+   "name": "Tartu linnaliinibussid",
+   "operator": "Tartu linnavalitsus",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.tartu.ee/et/buss",
+   "fr": "Lignes de bus urbaines de Tartu, gérées par la ville, avec horaires par arrêt et par ligne et plan des lignes.",
+   "source": "https://www.tartu.ee/et/buss",
+   "proof": "Bussiliiklus",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app officielle de la ville confirmée : Tartu bussiajad n'est pas l'app officielle selon son éditeur ; Tartubus et Mis? Kuhu? non retenues."
+ ],
+ "key": "tartu"
+}

@@ -1,0 +1,22 @@
+{
+ "slug": "guinee",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Attestation de vaccin contre la fièvre jaune exigée.",
+   "quote": "Une attestation de vaccination fièvre jaune (scan du carnet de vaccination)"
+  },
+  {
+   "text": "Réservation d’hôtel ou attestation d’hébergement exigée.",
+   "quote": "Une réservation d’hôtel ou une attestation d’hébergement avec pièce d’identité de l’hébergeant"
+  }
+ ],
+ "authorization": {
+  "name": "Visa en ligne",
+  "note": "À demander en ligne avant le départ. Le visa est délivré à l’arrivée à Conakry.",
+  "quote": "La demande de visa se fait impérativement en ligne depuis le lieu de départ",
+  "url": "https://www.paf.gov.gn/visa"
+ },
+ "doubt": "La fiche exige encore une attestation de vaccination Covid ; validité du passeport non précisée."
+}

@@ -2,11 +2,216 @@
  * Réseaux de transport en commun des villes hors guide détaillé : site officiel et apps officielles.
  * GÉNÉRÉ par `docs/transports/gen.py` depuis les relevés de `docs/transports/` : ne pas éditer à la main.
  * Chaque lien vient d'un résultat de recherche sur le site de l'exploitant, l'App Store ou Google Play
- * (relevés du 16 décembre 2026, et du 1er janvier 2027 pour l'Amérique). Aucun prix ici.
+ * (relevés du 16 décembre 2026, et du 1er janvier 2027 pour les autres continents et 90 villes d'Europe). Aucun prix ici.
  */
 import type { CityTransit } from '@/domain/transport';
 
 export const CITY_TRANSIT: readonly CityTransit[] = [
+  {
+    "key": "aarhus",
+    "city": "Aarhus",
+    "aliases": [
+      "aarhus"
+    ],
+    "country": "DK",
+    "at": [
+      56.157,
+      10.211
+    ],
+    "networks": [
+      {
+        "name": "Midttrafik - Aarhus",
+        "operator": "Midttrafik",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.midttrafik.dk/rejsemuligheder/bybusser/aarhus/",
+        "summary": "Bus urbains et tramway léger (Letbanen L1, L2) d’Aarhus, exploités par Midttrafik, avec horaires et plans.",
+        "apps": [
+          {
+            "name": "Midttrafik",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id1101101559",
+            "android": "https://play.google.com/store/apps/details?id=dk.midttrafik.mobilbillet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "abidjan",
+    "city": "Abidjan",
+    "aliases": [
+      "abidjan"
+    ],
+    "country": "CI",
+    "at": [
+      5.354,
+      -4.002
+    ],
+    "networks": [
+      {
+        "name": "SOTRA",
+        "operator": "SOTRA (Société des Transports Abidjanais)",
+        "modes": [
+          "bus",
+          "ferry"
+        ],
+        "url": "https://enrolement.sotra.ci/",
+        "summary": "Réseau de bus urbains d’Abidjan : monbus, express, monbato et wibus, avec carte MonPass.",
+        "apps": [
+          {
+            "name": "SOTRA MOBILE",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6443695261",
+            "android": "https://play.google.com/store/apps/details?id=com.asis.sotraandroid"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "abou-dabi",
+    "city": "Abou Dabi",
+    "aliases": [
+      "abou dabi",
+      "abou dhabi",
+      "abu dhabi"
+    ],
+    "country": "AE",
+    "at": [
+      24.451,
+      54.397
+    ],
+    "networks": [
+      {
+        "name": "AD Mobility",
+        "operator": "AD Mobility (ex-Integrated Transport Centre)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://admobility.gov.ae/en/about-itc",
+        "summary": "Réseau de bus d’Abou Dhabi et informations de transport gérés par AD Mobility (ex-ITC).",
+        "apps": [
+          {
+            "name": "Darbi",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id840100351"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "adelaide",
+    "city": "Adélaïde",
+    "aliases": [
+      "adelaide"
+    ],
+    "country": "AU",
+    "at": [
+      -34.929,
+      138.599
+    ],
+    "networks": [
+      {
+        "name": "Adelaide Metro",
+        "modes": [
+          "bus",
+          "train",
+          "tram"
+        ],
+        "url": "https://www.adelaidemetro.com.au/",
+        "summary": "Réseau de bus, trains et tramways d’Adélaïde, géré par le gouvernement de l’Australie-Méridionale.",
+        "apps": [
+          {
+            "name": "Adelaide Metro Buy & Go",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id1624406203",
+            "android": "https://play.google.com/store/apps/details?id=au.gov.sa.adelaidemetroapp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "agadir",
+    "city": "Agadir",
+    "aliases": [
+      "agadir"
+    ],
+    "country": "MA",
+    "at": [
+      30.42,
+      -9.598
+    ],
+    "networks": [
+      {
+        "name": "Bus urbains d'Agadir (Amal Way BHNS)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://agadir.ma/en/sustainable-agadir/transportation-and-roads/",
+        "summary": "Bus urbains d’Agadir, dont la ligne de bus à haut niveau Amal Way, présentés par le portail de la commune.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "ahmedabad",
+    "city": "Ahmedabad",
+    "aliases": [
+      "ahmedabad",
+      "amdavad"
+    ],
+    "country": "IN",
+    "at": [
+      23.026,
+      72.587
+    ],
+    "networks": [
+      {
+        "name": "BRTS Janmarg",
+        "operator": "Ahmedabad Janmarg Limited (filiale de la municipalité)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.ahmedabadbrts.org/about-us/",
+        "summary": "Réseau BRTS Janmarg d’Ahmedabad, géré par Ahmedabad Janmarg Limited.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "aix-en-provence",
+    "city": "Aix-en-Provence",
+    "aliases": [
+      "aix en provence"
+    ],
+    "country": "FR",
+    "at": [
+      43.528,
+      5.446
+    ],
+    "networks": [
+      {
+        "name": "Aix en Bus (Pays d'Aix)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.lepilote.com/",
+        "summary": "Réseau de bus urbain Aix en Bus, avec fiches horaires par ligne en téléchargement.",
+        "apps": [
+          {
+            "name": "Aix-en-Bus",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id848907035"
+          }
+        ]
+      }
+    ]
+  },
   {
     "key": "ajaccio",
     "city": "Ajaccio",
@@ -24,6 +229,67 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
         ],
         "url": "https://www.capamove.corsica/",
         "summary": "Réseau du Pays Ajaccien : bus urbains Muvistrada, lignes des villages, navettes, transport à la demande, navette maritime Muvimare et téléphérique urbain Angelo.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "alexandrie",
+    "city": "Alexandrie",
+    "aliases": [
+      "alexandria",
+      "alexandrie"
+    ],
+    "country": "EG",
+    "at": [
+      31.202,
+      29.916
+    ],
+    "networks": [
+      {
+        "name": "Tramway et bus d’Alexandrie (APTA)",
+        "operator": "Alexandria Passengers Transportation Authority (APTA)",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://alexapta.org/",
+        "summary": "Autorité des transports de voyageurs d’Alexandrie : tramway Raml, lignes de bus.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "alger",
+    "city": "Alger",
+    "aliases": [
+      "alger",
+      "algiers"
+    ],
+    "country": "DZ",
+    "at": [
+      36.773,
+      3.059
+    ],
+    "networks": [
+      {
+        "name": "Métro d'Alger",
+        "operator": "SEMA (Métro d'Alger)",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://metro-eldjazair.dz/",
+        "summary": "Métro d’Alger exploité par la SEMA : tarifs, abonnements, cartes à unités et règlement.",
+        "apps": []
+      },
+      {
+        "name": "Tramway d'Alger (SETRAM)",
+        "operator": "SETRAM",
+        "modes": [
+          "tram"
+        ],
+        "url": "https://www.setram.dz/",
+        "summary": "Tramway d’Alger exploité par la SETRAM : tarifs, abonnements et points de vente.",
         "apps": []
       }
     ]
@@ -68,6 +334,299 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/es/app/tram-dalacant/id1323984276",
             "android": "https://play.google.com/store/apps/details?id=com.fgv.tram"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "almaty",
+    "city": "Almaty",
+    "aliases": [
+      "alma ata",
+      "almaty"
+    ],
+    "country": "KZ",
+    "at": [
+      43.252,
+      76.912
+    ],
+    "networks": [
+      {
+        "name": "Transports publics d'Almaty (département des transports)",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://www.gov.kz/org/transport-almaty?lang=en",
+        "summary": "Métro et bus d’Almaty, suivis par le département des transports de la ville.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "amiens",
+    "city": "Amiens",
+    "aliases": [
+      "amiens"
+    ],
+    "country": "FR",
+    "at": [
+      49.892,
+      2.298
+    ],
+    "networks": [
+      {
+        "name": "Ametis (Amiens Métropole)",
+        "operator": "Keolis Amiens",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.ametis.fr/le-reseau-ametis/",
+        "summary": "Réseau de bus Ametis d’Amiens Métropole, dont la ligne BHNS Nemo, avec horaires par ligne et plan.",
+        "apps": [
+          {
+            "name": "Ametis",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id970368214",
+            "android": "https://play.google.com/store/apps/details?id=com.canaltp.ametis"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "amman",
+    "city": "Amman",
+    "aliases": [
+      "amman"
+    ],
+    "country": "JO",
+    "at": [
+      31.955,
+      35.945
+    ],
+    "networks": [
+      {
+        "name": "Amman Bus",
+        "operator": "Amman Bus (Ray'a)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.ammanbus.jo/",
+        "summary": "Réseau de bus d’Amman (BRT et lignes urbaines) : tracés, cartes et tarifs officiels.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "angers",
+    "city": "Angers",
+    "aliases": [
+      "angers"
+    ],
+    "country": "FR",
+    "at": [
+      47.471,
+      -0.552
+    ],
+    "networks": [
+      {
+        "name": "Irigo (Angers Loire Métropole)",
+        "operator": "RD Angers",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.irigo.fr/",
+        "summary": "Réseau de tramways et de bus d’Angers Loire Métropole, avec horaires et fiches par ligne.",
+        "apps": [
+          {
+            "name": "Irigo",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id598934011",
+            "android": "https://play.google.com/store/apps/details?id=fr.irigo.mobile"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "ankara",
+    "city": "Ankara",
+    "aliases": [
+      "ankara"
+    ],
+    "country": "TR",
+    "at": [
+      39.92,
+      32.854
+    ],
+    "networks": [
+      {
+        "name": "EGO Genel Müdürlüğü (métro, Ankaray, bus)",
+        "operator": "EGO Genel Müdürlüğü",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://ego.gov.tr/",
+        "summary": "Bus, métro et Ankaray d’Ankara, exploités par EGO Genel Müdürlüğü (direction générale).",
+        "apps": [
+          {
+            "name": "EGO CEP'TE",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id501322549"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "annecy",
+    "city": "Annecy",
+    "aliases": [
+      "annecy"
+    ],
+    "country": "FR",
+    "at": [
+      45.899,
+      6.129
+    ],
+    "networks": [
+      {
+        "name": "Sibra (Grand Annecy)",
+        "operator": "SIBRA (Société intercommunale des bus de la région annécienne)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.sibra.fr/",
+        "summary": "Réseau de bus urbains, complémentaires et interurbains du Grand Annecy, avec horaires et plans.",
+        "apps": [
+          {
+            "name": "Sibra",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1047139539",
+            "android": "https://play.google.com/store/apps/details?id=com.is.android.instantannecy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "antalya",
+    "city": "Antalya",
+    "aliases": [
+      "antalya"
+    ],
+    "country": "TR",
+    "at": [
+      36.908,
+      30.696
+    ],
+    "networks": [
+      {
+        "name": "Antalya Ulaşım",
+        "operator": "Antalya Büyükşehir Belediyesi (Antalya Ulaşım A.Ş.)",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://ulasim.antalya.bel.tr/",
+        "summary": "Transports urbains d’Antalya (bus et tramway) gérés par la municipalité métropolitaine : tarifs et horaires.",
+        "apps": [
+          {
+            "name": "Antalyakart Mobil",
+            "role": "both",
+            "android": "https://play.google.com/store/apps/details?id=kentkart.mobile.antalyakart"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "antibes",
+    "city": "Antibes",
+    "aliases": [
+      "antibes"
+    ],
+    "country": "FR",
+    "at": [
+      43.58,
+      7.123
+    ],
+    "networks": [
+      {
+        "name": "Envibus (Communauté d'agglomération Sophia Antipolis)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.envibus.fr/",
+        "summary": "Réseau de bus Envibus d’Antibes et de Sophia Antipolis, avec horaires par ligne et plans.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "anvers",
+    "city": "Anvers",
+    "aliases": [
+      "antwerp",
+      "antwerpen",
+      "anvers"
+    ],
+    "country": "BE",
+    "at": [
+      51.22,
+      4.4
+    ],
+    "networks": [
+      {
+        "name": "De Lijn - Anvers",
+        "operator": "De Lijn",
+        "modes": [
+          "tram",
+          "bus",
+          "metro"
+        ],
+        "url": "https://www.delijn.be/",
+        "summary": "Réseau de bus, tramways et prémétro d’Anvers exploité par De Lijn, avec billets et horaires en ligne.",
+        "apps": [
+          {
+            "name": "De Lijn",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id456910787",
+            "android": "https://play.google.com/store/apps/details?id=com.themobilecompany.delijn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "arles",
+    "city": "Arles",
+    "aliases": [
+      "arles"
+    ],
+    "country": "FR",
+    "at": [
+      43.677,
+      4.629
+    ],
+    "networks": [
+      {
+        "name": "Envia (Arles) - réseau ZOU! Région Sud",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://zou.maregionsud.fr/",
+        "summary": "Réseau de bus Envia d’Arles, lignes gérées via le portail régional ZOU!, avec fiches horaires.",
+        "apps": [
+          {
+            "name": "ENVIA",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6612028427",
+            "android": "https://play.google.com/store/apps/details?id=fr.transdev.envia"
           }
         ]
       }
@@ -177,6 +736,38 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "auckland",
+    "city": "Auckland",
+    "aliases": [
+      "auckland"
+    ],
+    "country": "NZ",
+    "at": [
+      -36.849,
+      174.763
+    ],
+    "networks": [
+      {
+        "name": "AT Metro (Auckland Transport)",
+        "modes": [
+          "bus",
+          "train",
+          "ferry"
+        ],
+        "url": "https://at.govt.nz/",
+        "summary": "Bus, trains et ferries de Auckland, sous la marque AT Metro d’Auckland Transport.",
+        "apps": [
+          {
+            "name": "AT Mobile",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1207704356",
+            "android": "https://play.google.com/store/apps/details?id=nz.govt.at.atmobile"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "austin",
     "city": "Austin",
     "aliases": [
@@ -205,6 +796,62 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "android": "https://play.google.com/store/apps/details?id=com.cubic.ctp.app"
           }
         ]
+      }
+    ]
+  },
+  {
+    "key": "avignon",
+    "city": "Avignon",
+    "aliases": [
+      "avignon"
+    ],
+    "country": "FR",
+    "at": [
+      43.949,
+      4.808
+    ],
+    "networks": [
+      {
+        "name": "Orizo (Grand Avignon)",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://itineraires.orizo.fr/",
+        "summary": "Réseau de bus Orizo du Grand Avignon, avec horaires par ligne et recherche d’itinéraire.",
+        "apps": [
+          {
+            "name": "ORIZO",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1484926018"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bakou",
+    "city": "Bakou",
+    "aliases": [
+      "bakou",
+      "baku",
+      "bakı"
+    ],
+    "country": "AZ",
+    "at": [
+      40.378,
+      49.892
+    ],
+    "networks": [
+      {
+        "name": "Métro de Bakou",
+        "operator": "Baku Metropoliten (Bakı metropoliteni)",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://metro.gov.az/en",
+        "summary": "Métro de Bakou, exploité par la société Baku Metropoliten, avec informations officielles en anglais.",
+        "apps": []
       }
     ]
   },
@@ -265,6 +912,106 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "bangalore",
+    "city": "Bangalore",
+    "aliases": [
+      "bangalore",
+      "bengaluru"
+    ],
+    "country": "IN",
+    "at": [
+      12.972,
+      77.594
+    ],
+    "networks": [
+      {
+        "name": "BMTC (bus urbains)",
+        "operator": "Bengaluru Metropolitan Transport Corporation",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://mybmtc.karnataka.gov.in/",
+        "summary": "Bus urbains de Bangalore (BMTC) : stations, lignes et services feeder du métro.",
+        "apps": [
+          {
+            "name": "Namma BMTC 2.0",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id6808674938",
+            "android": "https://play.google.com/store/apps/details?id=com.bmtc.bmtcavls.two"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bangkok",
+    "city": "Bangkok",
+    "aliases": [
+      "bangkok",
+      "krung thep"
+    ],
+    "country": "TH",
+    "at": [
+      13.754,
+      100.501
+    ],
+    "networks": [
+      {
+        "name": "BTS Skytrain",
+        "operator": "Bangkok Mass Transit System Public Company Limited",
+        "modes": [
+          "train",
+          "metro"
+        ],
+        "url": "https://www.bts.co.th/",
+        "summary": "Réseau ferré aérien BTS de Bangkok : lignes Sukhumvit et Silom, avec extensions.",
+        "apps": [
+          {
+            "name": "THE SKYTRAINs",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6446191311"
+          },
+          {
+            "name": "BTS SkyTrain",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=com.bts.skytrain"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bari",
+    "city": "Bari",
+    "aliases": [
+      "bari"
+    ],
+    "country": "IT",
+    "at": [
+      41.121,
+      16.87
+    ],
+    "networks": [
+      {
+        "name": "AMTAB Bari",
+        "operator": "AMTAB",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.amtab.it/",
+        "summary": "Réseau urbain de bus de Bari, géré par AMTAB, société en régie du Comune di Bari.",
+        "apps": [
+          {
+            "name": "MUVT",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1456106022",
+            "android": "https://play.google.com/store/apps/details?id=net.pluservice.muvt"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "bariloche",
     "city": "Bariloche",
     "aliases": [
@@ -305,6 +1052,93 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
         "url": "https://bastia-agglomeration.corsica/viabastia-cab",
         "summary": "Réseau de bus de la Communauté d'Agglomération de Bastia : lignes régulières, ligne de nuit et navettes, avec horaires par arrêt et par ligne et carte en temps réel.",
         "apps": []
+      }
+    ]
+  },
+  {
+    "key": "batoumi",
+    "city": "Batoumi",
+    "aliases": [
+      "batoumi",
+      "batumi"
+    ],
+    "country": "GE",
+    "at": [
+      41.641,
+      41.631
+    ],
+    "networks": [
+      {
+        "name": "Bus de Batoumi",
+        "operator": "Batumi Avtotransporti (municipal)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://batauto.ge/index.php?lang=ka",
+        "summary": "Bus municipaux de Batoumi exploités par Batumi Avtotransporti : lignes et informations de la régie.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "bayonne",
+    "city": "Bayonne",
+    "aliases": [
+      "bayonne"
+    ],
+    "country": "FR",
+    "at": [
+      43.493,
+      -1.475
+    ],
+    "networks": [
+      {
+        "name": "Txik Txak",
+        "operator": "Syndicat des Mobilités Pays Basque-Adour",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.txiktxak.fr/",
+        "summary": "Réseau de bus Txik Txak du Pays basque (lignes tram-bus T1 et T2, urbaines, navettes), avec fiches horaires.",
+        "apps": [
+          {
+            "name": "TXIK TXAK",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1669454925",
+            "android": "https://play.google.com/store/apps/details?id=fr.txiktxak.paysbasque"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "belfast",
+    "city": "Belfast",
+    "aliases": [
+      "belfast"
+    ],
+    "country": "GB",
+    "at": [
+      54.597,
+      -5.925
+    ],
+    "networks": [
+      {
+        "name": "Translink Metro - Belfast",
+        "operator": "Translink",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.translink.co.uk/",
+        "summary": "Réseau de bus Metro de Belfast exploité par Translink, avec horaires et services de nuit.",
+        "apps": [
+          {
+            "name": "Translink Planner",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id648823280",
+            "android": "https://play.google.com/store/apps/details?id=com.mdv.TranslinkCompanion"
+          }
+        ]
       }
     ]
   },
@@ -350,6 +1184,39 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
         "url": "https://www.metrobh.com.br/",
         "summary": "La ligne 1 du métro, entre Belo Horizonte et Contagem.",
         "apps": []
+      }
+    ]
+  },
+  {
+    "key": "bergen",
+    "city": "Bergen",
+    "aliases": [
+      "bergen"
+    ],
+    "country": "NO",
+    "at": [
+      60.393,
+      5.324
+    ],
+    "networks": [
+      {
+        "name": "Skyss (Bergen)",
+        "operator": "Skyss (Vestland fylkeskommune)",
+        "modes": [
+          "tram",
+          "bus",
+          "ferry"
+        ],
+        "url": "https://www.skyss.no/",
+        "summary": "Réseau de bus, de tramway léger Bybanen et de ferries de Bergen, géré par Skyss pour le comté de Vestland.",
+        "apps": [
+          {
+            "name": "Skyss",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id740517682",
+            "android": "https://play.google.com/store/apps/details?id=no.skyss.planner"
+          }
+        ]
       }
     ]
   },
@@ -413,6 +1280,62 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "android": "https://play.google.com/store/apps/details?id=ch.glue.android.mezi"
           }
         ]
+      }
+    ]
+  },
+  {
+    "key": "besancon",
+    "city": "Besançon",
+    "aliases": [
+      "besancon"
+    ],
+    "country": "FR",
+    "at": [
+      47.242,
+      6.021
+    ],
+    "networks": [
+      {
+        "name": "Ginko (Grand Besançon)",
+        "operator": "Keolis Besançon Mobilités",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.ginko.voyage/",
+        "summary": "Réseau de tramway et de bus du Grand Besançon (Ginko), avec horaires et calendrier voyageurs.",
+        "apps": [
+          {
+            "name": "Ginko Mobilités",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1399493025",
+            "android": "https://play.google.com/store/apps/details?id=voyage.ginko.app"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bichkek",
+    "city": "Bichkek",
+    "aliases": [
+      "bichkek",
+      "bishkek"
+    ],
+    "country": "KG",
+    "at": [
+      42.87,
+      74.59
+    ],
+    "networks": [
+      {
+        "name": "Transports urbains de Bichkek (mairie)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://bishkek.gov.kg/en/post/21328",
+        "summary": "Bus, trolleybus et minibus de Bichkek ; la mairie publie les informations et contacts des transports urbains.",
+        "apps": []
       }
     ]
   },
@@ -539,6 +1462,38 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "bombay",
+    "city": "Bombay",
+    "aliases": [
+      "bombay",
+      "mumbai"
+    ],
+    "country": "IN",
+    "at": [
+      18.94,
+      72.835
+    ],
+    "networks": [
+      {
+        "name": "BEST (bus)",
+        "operator": "BEST Undertaking",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.bestundertaking.com/",
+        "summary": "Bus municipaux de Mumbai (BEST), avec lignes en ville et dans les zones urbaines voisines.",
+        "apps": [
+          {
+            "name": "BEST Prawas",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1479505664",
+            "android": "https://play.google.com/store/apps/details?id=com.dimts.best.bestapplication"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "bordeaux",
     "city": "Bordeaux",
     "aliases": [
@@ -601,6 +1556,37 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "braga",
+    "city": "Braga",
+    "aliases": [
+      "braga"
+    ],
+    "country": "PT",
+    "at": [
+      41.551,
+      -8.423
+    ],
+    "networks": [
+      {
+        "name": "TUB - Transportes Urbanos de Braga",
+        "operator": "Transportes Urbanos de Braga E.M.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://tub.pt/",
+        "summary": "Réseau de bus urbains de Braga exploité par la régie TUB, avec horaires par ligne et par arrêt.",
+        "apps": [
+          {
+            "name": "TUB App",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1280499795",
+            "android": "https://play.google.com/store/apps/details?id=pt.tub.smartapp"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "brasilia",
     "city": "Brasília",
     "aliases": [
@@ -632,6 +1618,30 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "brasov",
+    "city": "Brașov",
+    "aliases": [
+      "brasov"
+    ],
+    "country": "RO",
+    "at": [
+      45.649,
+      25.606
+    ],
+    "networks": [
+      {
+        "name": "RATBV Brașov",
+        "operator": "RATBV S.A.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.ratbv.ro/",
+        "summary": "Réseau de bus urbains et métropolitains de Brașov, exploité par la RATBV, avec tracés et horaires.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "bratislava",
     "city": "Bratislava",
     "aliases": [
@@ -655,6 +1665,202 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "tickets",
             "ios": "https://apps.apple.com/sk/app/ids-bk-cestujeme-jednoduch%C5%A1ie/id1360894243",
             "android": "https://play.google.com/store/apps/details?id=com.casperise.urbi.online.bid"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "breme",
+    "city": "Brême",
+    "aliases": [
+      "breme",
+      "bremen"
+    ],
+    "country": "DE",
+    "at": [
+      53.076,
+      8.807
+    ],
+    "networks": [
+      {
+        "name": "BSAG - Bremen",
+        "operator": "Bremer Strassenbahn AG (BSAG)",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.bsag.de/",
+        "summary": "Réseau de tramways et de bus de Brême exploité par BSAG, avec billets et abonnements.",
+        "apps": [
+          {
+            "name": "ABOS IM VBN",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id1671807047",
+            "android": "https://play.google.com/store/apps/details?id=de.hansecom.bsag"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "brest",
+    "city": "Brest",
+    "aliases": [
+      "brest"
+    ],
+    "country": "FR",
+    "at": [
+      48.39,
+      -4.486
+    ],
+    "networks": [
+      {
+        "name": "Bibus (Brest métropole)",
+        "operator": "RD Brest",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.bibus.fr/",
+        "summary": "Réseau de tramways, de bus et de BHNS de Brest métropole (Bibus), avec horaires et plans par ligne.",
+        "apps": [
+          {
+            "name": "Bibus",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1469372029"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "brisbane",
+    "city": "Brisbane",
+    "aliases": [
+      "brisbane"
+    ],
+    "country": "AU",
+    "at": [
+      -27.468,
+      153.028
+    ],
+    "networks": [
+      {
+        "name": "TransLink (Queensland Government)",
+        "modes": [
+          "bus",
+          "train",
+          "ferry",
+          "tram"
+        ],
+        "url": "https://translink.com.au/travel-with-us/bus-train-ferry-tram",
+        "summary": "Réseau de bus, trains, ferries et tramways du Queensland, géré par TransLink (gouvernement du Queensland).",
+        "apps": [
+          {
+            "name": "Translink",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6504676908"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bristol",
+    "city": "Bristol",
+    "aliases": [
+      "bristol"
+    ],
+    "country": "GB",
+    "at": [
+      51.455,
+      -2.597
+    ],
+    "networks": [
+      {
+        "name": "First Bus (Bristol)",
+        "operator": "First Bus",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.westofengland-ca.gov.uk/what-we-do/transport/bus/",
+        "summary": "Réseau de bus de Bristol, exploité par First Bus, décrit par l’autorité des transports West of England.",
+        "apps": [
+          {
+            "name": "First Bus",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id566586379"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "brno",
+    "city": "Brno",
+    "aliases": [
+      "brno"
+    ],
+    "country": "CZ",
+    "at": [
+      49.195,
+      16.608
+    ],
+    "networks": [
+      {
+        "name": "DPMB - Dopravní podnik města Brna",
+        "operator": "Dopravní podnik města Brna, a.s.",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.dpmb.cz/en/timetables",
+        "summary": "Tramways, trolleybus et bus urbains de Brno, exploités par le DPMB, avec horaires par ligne.",
+        "apps": [
+          {
+            "name": "DPMBinfo",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1269475431",
+            "android": "https://play.google.com/store/apps/details?id=cz.dpmb.dpmbinfo"
+          },
+          {
+            "name": "IDS JMK Poseidon",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id871192147",
+            "android": "https://play.google.com/store/apps/details?id=cz.devsoft.poseidon"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bruges",
+    "city": "Bruges",
+    "aliases": [
+      "bruges",
+      "brugge"
+    ],
+    "country": "BE",
+    "at": [
+      51.209,
+      3.224
+    ],
+    "networks": [
+      {
+        "name": "De Lijn - Bruges",
+        "operator": "De Lijn",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.delijn.be/",
+        "summary": "Réseau de bus de Bruges et de sa région exploité par De Lijn, avec lignes urbaines et soirée.",
+        "apps": [
+          {
+            "name": "De Lijn",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id456910787",
+            "android": "https://play.google.com/store/apps/details?id=com.themobilecompany.delijn"
           }
         ]
       }
@@ -795,6 +2001,158 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "busan",
+    "city": "Busan",
+    "aliases": [
+      "busan",
+      "pusan"
+    ],
+    "country": "KR",
+    "at": [
+      35.102,
+      129.03
+    ],
+    "networks": [
+      {
+        "name": "Busan Metro",
+        "operator": "Busan Transportation Corporation",
+        "modes": [
+          "metro",
+          "tram"
+        ],
+        "url": "https://www.busan.go.kr/eng/public-transportation",
+        "summary": "Métro de Busan (lignes 1 à 4) et tramway léger de Gimhae, exploités par la Busan Transportation Corporation.",
+        "apps": [
+          {
+            "name": "부산도시철도 - Busan Subway",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id6451433140",
+            "android": "https://play.google.com/store/apps/details?id=kr.busan.humetro"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "caen",
+    "city": "Caen",
+    "aliases": [
+      "caen"
+    ],
+    "country": "FR",
+    "at": [
+      49.181,
+      -0.364
+    ],
+    "networks": [
+      {
+        "name": "Twisto (Caen la mer)",
+        "operator": "RATP Dev Caen La Mer",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.twisto.fr/",
+        "summary": "Réseau de tramway et de bus de Caen la mer, avec fiches horaires par ligne et plans.",
+        "apps": [
+          {
+            "name": "Twisto",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id592996452",
+            "android": "https://play.google.com/store/apps/details?id=com.actigraph.twisto.tabbarapp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "cagliari",
+    "city": "Cagliari",
+    "aliases": [
+      "cagliari"
+    ],
+    "country": "IT",
+    "at": [
+      39.231,
+      9.119
+    ],
+    "networks": [
+      {
+        "name": "CTM Cagliari",
+        "operator": "CTM S.p.A.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.ctmcagliari.it/",
+        "summary": "Réseau de bus urbains de Cagliari exploité par CTM S.p.A., avec points de vente et application CTM BusFinder.",
+        "apps": [
+          {
+            "name": "CTM BusFinder",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id537254928",
+            "android": "https://play.google.com/store/apps/details?id=biz.zetesis.busfinderdroid"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "cairns",
+    "city": "Cairns",
+    "aliases": [
+      "cairns"
+    ],
+    "country": "AU",
+    "at": [
+      -16.924,
+      145.766
+    ],
+    "networks": [
+      {
+        "name": "Sunbus (réseau TransLink)",
+        "operator": "Sunbus",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://translink.com.au/",
+        "summary": "Réseau de bus de Cairns opéré par Sunbus, intégré à TransLink.",
+        "apps": [
+          {
+            "name": "MyTranslink",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id927289966",
+            "android": "https://play.google.com/store/apps/details?id=au.com.translink.mytranslink"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "calcutta",
+    "city": "Calcutta",
+    "aliases": [
+      "calcutta",
+      "kolkata"
+    ],
+    "country": "IN",
+    "at": [
+      22.563,
+      88.363
+    ],
+    "networks": [
+      {
+        "name": "Kolkata Metro (Metro Railway Kolkata)",
+        "operator": "Metro Railway, Kolkata (Indian Railways)",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://mtp.indianrailways.gov.in/",
+        "summary": "Métro de Kolkata, exploité par Metro Railway Kolkata : horaires et grille tarifaire.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "calgary",
     "city": "Calgary",
     "aliases": [
@@ -857,6 +2215,37 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "canberra",
+    "city": "Canberra",
+    "aliases": [
+      "canberra"
+    ],
+    "country": "AU",
+    "at": [
+      -35.283,
+      149.128
+    ],
+    "networks": [
+      {
+        "name": "Transport Canberra",
+        "operator": "Transport Canberra and City Services",
+        "modes": [
+          "bus",
+          "tram"
+        ],
+        "url": "https://transport.act.gov.au/",
+        "summary": "Réseau de bus et de tramway léger de Canberra, géré par Transport Canberra.",
+        "apps": [
+          {
+            "name": "MyWay+",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id6737500620"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "cancun",
     "city": "Cancún",
     "aliases": [
@@ -882,6 +2271,123 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/mx/app/mobi-app/id6773121475",
             "android": "https://play.google.com/store/apps/details?id=mx.org.movilidaddelbienestar"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "cannes",
+    "city": "Cannes",
+    "aliases": [
+      "cannes"
+    ],
+    "country": "FR",
+    "at": [
+      43.553,
+      7.021
+    ],
+    "networks": [
+      {
+        "name": "Palm Bus (Pays de Lérins)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.palmbus.fr/",
+        "summary": "Réseau de bus Palm Bus de l’agglomération Cannes Pays de Lérins, avec fiches horaires par ligne.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "canton",
+    "city": "Canton",
+    "aliases": [
+      "canton",
+      "guangzhou",
+      "kanton"
+    ],
+    "country": "CN",
+    "at": [
+      23.117,
+      113.25
+    ],
+    "networks": [
+      {
+        "name": "Guangzhou Metro",
+        "operator": "Guangzhou Metro Corporation",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://gz.gov.cn/guangzhouinternational/visitors/howtogo/howtogetaround/content/post_2998247.html",
+        "summary": "Métro de Canton (Guangzhou), présenté dans les informations officielles de la municipalité pour les visiteurs.",
+        "apps": [
+          {
+            "name": "广州地铁官方APP",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id580097761"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "carcassonne",
+    "city": "Carcassonne",
+    "aliases": [
+      "carcassonne"
+    ],
+    "country": "FR",
+    "at": [
+      43.216,
+      2.351
+    ],
+    "networks": [
+      {
+        "name": "RTCA (Carcassonne Agglo)",
+        "operator": "Régie des Transports de Carcassonne Agglo",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://rtca.carcassonne-agglo.fr/lignes-horaires/",
+        "summary": "Réseau de bus RTCA de Carcassonne Agglo (lignes urbaines, non urbaines et scolaires), avec fiches horaires.",
+        "apps": [
+          {
+            "name": "RTCA",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1266715566",
+            "android": "https://play.google.com/store/apps/details?id=fr.airweb.carcassone"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "cardiff",
+    "city": "Cardiff",
+    "aliases": [
+      "cardiff"
+    ],
+    "country": "GB",
+    "at": [
+      51.48,
+      -3.18
+    ],
+    "networks": [
+      {
+        "name": "Cardiff Bus",
+        "operator": "Cardiff City Transport Services Ltd",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.cardiffbus.com/",
+        "summary": "Réseau de bus de Cardiff exploité par Cardiff Bus, avec billets mobiles et horaires par ligne.",
+        "apps": [
+          {
+            "name": "Cardiff Bus",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id670910962",
+            "android": "https://play.google.com/store/apps/details?id=com.buscms.cardiffbus.iphone"
           }
         ]
       }
@@ -918,6 +2424,31 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "android": "https://play.google.com/store/apps/details?id=br.com.m2m.meuonibus.transcaribe"
           }
         ]
+      }
+    ]
+  },
+  {
+    "key": "casablanca",
+    "city": "Casablanca",
+    "aliases": [
+      "casablanca",
+      "dar al-baida"
+    ],
+    "country": "MA",
+    "at": [
+      33.588,
+      -7.611
+    ],
+    "networks": [
+      {
+        "name": "Casabus (Alsa)",
+        "operator": "Alsa (Al Baida)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.casabus.ma/en/casabus-operated-by-alsa/",
+        "summary": "Réseau de bus Casabus de Casablanca, exploité par Alsa pour le territoire Al Baida.",
+        "apps": []
       }
     ]
   },
@@ -1003,6 +2534,37 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "chambery",
+    "city": "Chambéry",
+    "aliases": [
+      "chambery"
+    ],
+    "country": "FR",
+    "at": [
+      45.566,
+      5.921
+    ],
+    "networks": [
+      {
+        "name": "Synchro mobilités (Grand Chambéry)",
+        "operator": "Transdev",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://synchro.grandchambery.fr/",
+        "summary": "Réseau de bus du Grand Chambéry (Synchro mobilités) : lignes Chronos, complémentaires, locales et montagne.",
+        "apps": [
+          {
+            "name": "Synchro Chambéry",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1459356697",
+            "android": "https://play.google.com/store/apps/details?id=fr.stac.chambery"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "charleroi",
     "city": "Charleroi",
     "aliases": [
@@ -1024,6 +2586,37 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/us/app/tec/id1438618535",
             "android": "https://play.google.com/store/apps/details?id=be.otw.tecmobile"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "chennai",
+    "city": "Chennai",
+    "aliases": [
+      "chennai",
+      "madras"
+    ],
+    "country": "IN",
+    "at": [
+      13.088,
+      80.278
+    ],
+    "networks": [
+      {
+        "name": "MTC (bus urbains)",
+        "operator": "Metropolitan Transport Corporation (Chennai) Ltd",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://mtcbus.tn.gov.in/",
+        "summary": "Bus urbains de Chennai exploités par la MTC, société d’État du Tamil Nadu.",
+        "apps": [
+          {
+            "name": "MTC Chennai",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6590614996"
           }
         ]
       }
@@ -1093,6 +2686,60 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "chongqing",
+    "city": "Chongqing",
+    "aliases": [
+      "chongqing"
+    ],
+    "country": "CN",
+    "at": [
+      29.56,
+      106.558
+    ],
+    "networks": [
+      {
+        "name": "Chongqing Rail Transit",
+        "operator": "重庆市轨道交通(集团)有限公司",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.cqmetro.cn/",
+        "summary": "Métro de Chongqing (Chongqing Rail Transit) : plan des lignes, premiers et derniers trains, tarifs.",
+        "apps": [
+          {
+            "name": "渝畅行 (Yuchangxing)",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1491110313"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "christchurch",
+    "city": "Christchurch",
+    "aliases": [
+      "christchurch"
+    ],
+    "country": "NZ",
+    "at": [
+      -43.533,
+      172.633
+    ],
+    "networks": [
+      {
+        "name": "Metro Christchurch",
+        "operator": "Environment Canterbury (ECan)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.metroinfo.co.nz/",
+        "summary": "Réseau de bus de Christchurch et de sa région, avec horaires et plans, géré par Environment Canterbury.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "ciudad-de-panama",
     "city": "Ciudad de Panamá",
     "aliases": [
@@ -1131,6 +2778,130 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "planner",
             "ios": "https://apps.apple.com/do/app/mibus-maps-panam%C3%A1/id1389808925",
             "android": "https://play.google.com/store/apps/details?id=com.mibus.bis"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "clermont-ferrand",
+    "city": "Clermont-Ferrand",
+    "aliases": [
+      "clermont ferrand"
+    ],
+    "country": "FR",
+    "at": [
+      45.78,
+      3.087
+    ],
+    "networks": [
+      {
+        "name": "T2C (SMTC de l'agglomération clermontoise)",
+        "operator": "Régie T2C",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.t2c.fr/",
+        "summary": "Réseau de tramway (ligne A) et de bus de l’agglomération clermontoise, avec horaires et plans.",
+        "apps": [
+          {
+            "name": "T2C",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=fr.t2c.t2c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "cluj-napoca",
+    "city": "Cluj-Napoca",
+    "aliases": [
+      "cluj",
+      "cluj-napoca"
+    ],
+    "country": "RO",
+    "at": [
+      46.767,
+      23.6
+    ],
+    "networks": [
+      {
+        "name": "CTP Cluj-Napoca",
+        "operator": "Compania de Transport Public Cluj-Napoca SA",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://ctpcj.ro/index.php/ro/orare-linii/linii-urbane",
+        "summary": "Tramway, trolleybus et bus urbains de Cluj-Napoca, exploités par la CTP, avec horaires par ligne et lignes de nuit.",
+        "apps": [
+          {
+            "name": "CTP Online",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id6761008999"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "coimbra",
+    "city": "Coimbra",
+    "aliases": [
+      "coimbra"
+    ],
+    "country": "PT",
+    "at": [
+      40.207,
+      -8.42
+    ],
+    "networks": [
+      {
+        "name": "SMTUC - Coimbra",
+        "operator": "Serviços Municipalizados de Transportes Urbanos de Coimbra (SMTUC)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.smtuc.pt/",
+        "summary": "Réseau de bus urbains de Coimbra exploité par la régie SMTUC, avec la Linha Azul du centre.",
+        "apps": [
+          {
+            "name": "SMTUC",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id6630385756",
+            "android": "https://play.google.com/store/apps/details?id=pt.smtuc.move_me3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "colmar",
+    "city": "Colmar",
+    "aliases": [
+      "colmar"
+    ],
+    "country": "FR",
+    "at": [
+      48.081,
+      7.355
+    ],
+    "networks": [
+      {
+        "name": "Trace (Colmar Agglomération)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.trace-colmar.fr/",
+        "summary": "Réseau de bus Trace de Colmar Agglomération, avec fiches horaires PDF par ligne.",
+        "apps": [
+          {
+            "name": "Trace Colmar",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1557668936",
+            "android": "https://play.google.com/store/apps/details?id=fr.monkeyfactory.trace"
           }
         ]
       }
@@ -1268,6 +3039,68 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "cordoue",
+    "city": "Cordoue",
+    "aliases": [
+      "cordoba",
+      "cordoue"
+    ],
+    "country": "ES",
+    "at": [
+      37.892,
+      -4.773
+    ],
+    "networks": [
+      {
+        "name": "Aucorsa - Córdoba",
+        "operator": "Autobuses de Córdoba, S.A. (AUCORSA)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://aucorsa.es/",
+        "summary": "Réseau de bus urbains de Cordoue exploité par AUCORSA, avec horaires par ligne.",
+        "apps": [
+          {
+            "name": "AUCORSA",
+            "role": "both",
+            "android": "https://play.google.com/store/apps/details?id=es.aucorsa.pwa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "cork",
+    "city": "Cork",
+    "aliases": [
+      "cork"
+    ],
+    "country": "IE",
+    "at": [
+      51.898,
+      -8.471
+    ],
+    "networks": [
+      {
+        "name": "Bus Éireann (Cork)",
+        "operator": "Bus Éireann",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.buseireann.ie/",
+        "summary": "Lignes de bus de Cork, exploitées par Bus Éireann, avec horaires par ligne.",
+        "apps": [
+          {
+            "name": "TFI Live",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1581820088",
+            "android": "https://play.google.com/store/apps/details?id=com.trapezegroup.TFILive.nta"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "cracovie",
     "city": "Cracovie",
     "aliases": [
@@ -1321,6 +3154,116 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "da-nang",
+    "city": "Da Nang",
+    "aliases": [
+      "da nang",
+      "danang"
+    ],
+    "country": "VN",
+    "at": [
+      16.068,
+      108.221
+    ],
+    "networks": [
+      {
+        "name": "DanaBus (bus urbains de Da Nang)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.danangbus.vn/home.html",
+        "summary": "Réseau de bus urbains et interurbains de Da Nang, avec lignes et horaires.",
+        "apps": [
+          {
+            "name": "DanaBus",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1213733363",
+            "android": "https://play.google.com/store/apps/details?id=asia.vietnam.danabus.danang"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "dacca",
+    "city": "Dacca",
+    "aliases": [
+      "dacca",
+      "dhaka"
+    ],
+    "country": "BD",
+    "at": [
+      23.71,
+      90.407
+    ],
+    "networks": [
+      {
+        "name": "Réseau de bus de Dhaka (DTCA)",
+        "operator": "Dhaka Transport Coordination Authority (DTCA)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://dtca.portal.gov.bd/site/page/0244ed27-aa00-4ea3-98f0-557ede5d4102/List-of-Maps-",
+        "summary": "Autorité de coordination des transports de Dhaka : cartes des lignes de bus de la ville.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "daegu",
+    "city": "Daegu",
+    "aliases": [
+      "daegu"
+    ],
+    "country": "KR",
+    "at": [
+      35.871,
+      128.601
+    ],
+    "networks": [
+      {
+        "name": "Daegu Metro",
+        "operator": "Daegu Transportation Corporation",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.dtro.or.kr/eng/index.do",
+        "summary": "Métro de Daegu exploité par la Daegu Transportation Corporation : lignes, horaires par station et tarifs.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "dakar",
+    "city": "Dakar",
+    "aliases": [
+      "dakar"
+    ],
+    "country": "SN",
+    "at": [
+      14.694,
+      -17.444
+    ],
+    "networks": [
+      {
+        "name": "CETUD (Conseil exécutif des transports urbains de Dakar)",
+        "modes": [
+          "bus",
+          "train"
+        ],
+        "url": "https://cetud.sn/",
+        "summary": "Autorité des transports urbains de Dakar : TER, BRT et bus.",
+        "apps": [
+          {
+            "name": "CETUD Mobilités",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=sn.cetud.move"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "dallas",
     "city": "Dallas",
     "aliases": [
@@ -1352,6 +3295,116 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "dar-es-salam",
+    "city": "Dar es Salam",
+    "aliases": [
+      "dar es salaam",
+      "dar es salam"
+    ],
+    "country": "TZ",
+    "at": [
+      -6.823,
+      39.27
+    ],
+    "networks": [
+      {
+        "name": "DART",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.dart.go.tz/",
+        "summary": "Système de bus à haut niveau de service de Dar es Salaam : lignes troncales et express.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "darwin",
+    "city": "Darwin",
+    "aliases": [
+      "darwin"
+    ],
+    "country": "AU",
+    "at": [
+      -12.461,
+      130.842
+    ],
+    "networks": [
+      {
+        "name": "Darwin et Palmerston (bus publics)",
+        "operator": "CDC Northern Territory",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://nt.gov.au/public-transport",
+        "summary": "Réseau de bus publics de Darwin et Palmerston, horaires et plans publiés par le gouvernement du NT.",
+        "apps": [
+          {
+            "name": "NT Bus Tracker",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6747743057"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "delhi",
+    "city": "Delhi",
+    "aliases": [
+      "delhi",
+      "new delhi"
+    ],
+    "country": "IN",
+    "at": [
+      28.652,
+      77.231
+    ],
+    "networks": [
+      {
+        "name": "Delhi Metro (DMRC)",
+        "operator": "Delhi Metro Rail Corporation (DMRC)",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://delhimetrorail.com/",
+        "summary": "Métro de Delhi exploité par DMRC : horaires, tarifs et planificateur d’itinéraire.",
+        "apps": [
+          {
+            "name": "DMRC Travel",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id6449244414"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "denpasar",
+    "city": "Denpasar",
+    "aliases": [
+      "bali",
+      "denpasar"
+    ],
+    "country": "ID",
+    "at": [
+      -8.65,
+      115.217
+    ],
+    "networks": [
+      {
+        "name": "Trans Metro Dewata (Sarbagita)",
+        "operator": "Dinas Perhubungan Provinsi Bali (autorité)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://dishub.baliprov.go.id/?cat=5",
+        "summary": "Bus Trans Metro Dewata, réseau BRT de l’agglomération de Denpasar (Sarbagita).",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "denver",
     "city": "Denver",
     "aliases": [
@@ -1378,6 +3431,162 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "tickets",
             "ios": "https://apps.apple.com/us/app/rtd-myride/id1302195466",
             "android": "https://play.google.com/store/apps/details?id=com.justride.rtddenver"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "dijon",
+    "city": "Dijon",
+    "aliases": [
+      "dijon"
+    ],
+    "country": "FR",
+    "at": [
+      47.323,
+      5.042
+    ],
+    "networks": [
+      {
+        "name": "DiviaMobilités",
+        "operator": "Keolis Dijon Mobilités",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.divia.fr/",
+        "summary": "Réseau de tramway (T1, T2) et de bus Lianes de Dijon Métropole, avec horaires et plan interactif.",
+        "apps": [
+          {
+            "name": "Divia Mobilités",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id488672431",
+            "android": "https://play.google.com/store/apps/details?id=com.dklik.divia"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "djeddah",
+    "city": "Djeddah",
+    "aliases": [
+      "djeddah",
+      "jeddah"
+    ],
+    "country": "SA",
+    "at": [
+      21.49,
+      39.186
+    ],
+    "networks": [
+      {
+        "name": "SAPTCO",
+        "operator": "Saudi Public Transport Company (SAPTCO)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://saptco.com.sa/en/public-transport",
+        "summary": "Réseau de bus urbains de Djeddah exploité par SAPTCO, en plusieurs lignes couvrant la ville.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "doha",
+    "city": "Doha",
+    "aliases": [
+      "ad-dawha",
+      "al-dawha",
+      "doha"
+    ],
+    "country": "QA",
+    "at": [
+      25.285,
+      51.531
+    ],
+    "networks": [
+      {
+        "name": "Karwa (Mowasalat)",
+        "operator": "Mowasalat",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://mowasalat.com/",
+        "summary": "Bus publics de Doha et du Qatar (marque Karwa) exploités par Mowasalat.",
+        "apps": [
+          {
+            "name": "Karwa Journey Planner",
+            "role": "both",
+            "android": "https://play.google.com/store/apps/details?id=com.mowasalat.karwabus"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "dresde",
+    "city": "Dresde",
+    "aliases": [
+      "dresde",
+      "dresden"
+    ],
+    "country": "DE",
+    "at": [
+      51.051,
+      13.738
+    ],
+    "networks": [
+      {
+        "name": "DVB - Dresden",
+        "operator": "Dresdner Verkehrsbetriebe AG",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://dvb.de/",
+        "summary": "Réseau de tramways et de bus de Dresde exploité par DVB, avec horaires par ligne et billets.",
+        "apps": [
+          {
+            "name": "DVB mobil",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1174905421",
+            "android": "https://play.google.com/store/apps/details?id=de.dvb.dvbmobil"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "dubai",
+    "city": "Dubaï",
+    "aliases": [
+      "dubai",
+      "dubayy"
+    ],
+    "country": "AE",
+    "at": [
+      25.2,
+      55.28
+    ],
+    "networks": [
+      {
+        "name": "Roads and Transport Authority (RTA)",
+        "operator": "Roads and Transport Authority (RTA)",
+        "modes": [
+          "metro",
+          "tram",
+          "bus",
+          "ferry"
+        ],
+        "url": "https://rta.ae/wps/portal/rta/ae/public-transport",
+        "summary": "Métro, tram, bus et transport maritime de Dubaï, gérés par la RTA.",
+        "apps": [
+          {
+            "name": "RTA Dubai",
+            "role": "tickets",
+            "android": "https://play.google.com/store/apps/details?id=com.rta.rtadubai"
           }
         ]
       }
@@ -1437,6 +3646,83 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "android": "https://play.google.com/store/apps/details?id=com.enumsoftware.libertasapp"
           }
         ]
+      }
+    ]
+  },
+  {
+    "key": "dunedin",
+    "city": "Dunedin",
+    "aliases": [
+      "dunedin"
+    ],
+    "country": "NZ",
+    "at": [
+      -45.874,
+      170.504
+    ],
+    "networks": [
+      {
+        "name": "Orbus Dunedin",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.orc.govt.nz/orbus/dunedin-bus-timetables",
+        "summary": "Réseau de bus Orbus de Dunedin, horaires et plan publiés par l’Otago Regional Council.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "dunkerque",
+    "city": "Dunkerque",
+    "aliases": [
+      "dunkerque",
+      "dunkirk"
+    ],
+    "country": "FR",
+    "at": [
+      51.038,
+      2.376
+    ],
+    "networks": [
+      {
+        "name": "Dk'Bus (Communauté urbaine de Dunkerque)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.dkbus.com/",
+        "summary": "Réseau de bus Dk’Bus de la Communauté urbaine de Dunkerque, avec horaires par ligne et temps réel.",
+        "apps": [
+          {
+            "name": "DKBUS",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=com.transdev.dkbuslive"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "durban",
+    "city": "Durban",
+    "aliases": [
+      "durban"
+    ],
+    "country": "ZA",
+    "at": [
+      -29.858,
+      31.029
+    ],
+    "networks": [
+      {
+        "name": "GO!Durban",
+        "operator": "GO!Durban",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://godurban.co.za/",
+        "summary": "Réseau de bus de Durban : People Mover en centre-ville, lignes Umlazi, Newlands et autres.",
+        "apps": []
       }
     ]
   },
@@ -1545,6 +3831,33 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "android": "https://play.google.com/store/apps/details?id=com.equatior.hermes"
           }
         ]
+      }
+    ]
+  },
+  {
+    "key": "erevan",
+    "city": "Erevan",
+    "aliases": [
+      "erevan",
+      "erivan",
+      "yerevan"
+    ],
+    "country": "AM",
+    "at": [
+      40.178,
+      44.513
+    ],
+    "networks": [
+      {
+        "name": "Transports publics d'Erevan (municipalité)",
+        "operator": "Mairie d'Erevan (Yerevan Municipality)",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://www.yerevan.am/en/transport-department/",
+        "summary": "Métro, bus et trolleybus d’Erevan, encadrés par la direction des transports de la mairie.",
+        "apps": []
       }
     ]
   },
@@ -1729,6 +4042,186 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "fukuoka",
+    "city": "Fukuoka",
+    "aliases": [
+      "fukuoka"
+    ],
+    "country": "JP",
+    "at": [
+      33.6,
+      130.417
+    ],
+    "networks": [
+      {
+        "name": "Fukuoka City Subway",
+        "operator": "Fukuoka City Transportation Bureau",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://subway.city.fukuoka.lg.jp/eng/how/",
+        "summary": "Métro municipal de Fukuoka, trois lignes (aéroport, Hakozaki, Nanakuma), exploité par le Bureau des transports de la ville.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "funchal",
+    "city": "Funchal",
+    "aliases": [
+      "funchal"
+    ],
+    "country": "PT",
+    "at": [
+      32.666,
+      -16.925
+    ],
+    "networks": [
+      {
+        "name": "Horários do Funchal (HF)",
+        "operator": "Horários do Funchal - Transportes Públicos S.A.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.horariosdofunchal.pt/",
+        "summary": "Réseau de bus urbains et interurbains de Funchal, exploité par Horários do Funchal.",
+        "apps": [
+          {
+            "name": "GiroBus",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1665166010"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "galway",
+    "city": "Galway",
+    "aliases": [
+      "galway"
+    ],
+    "country": "IE",
+    "at": [
+      53.272,
+      -9.051
+    ],
+    "networks": [
+      {
+        "name": "Bus Éireann (Galway)",
+        "operator": "Bus Éireann",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.buseireann.ie/",
+        "summary": "Lignes de bus de Galway, exploitées par Bus Éireann, avec horaires par ligne.",
+        "apps": [
+          {
+            "name": "TFI Live",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1581820088",
+            "android": "https://play.google.com/store/apps/details?id=com.trapezegroup.TFILive.nta"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "gand",
+    "city": "Gand",
+    "aliases": [
+      "gand",
+      "gent",
+      "ghent"
+    ],
+    "country": "BE",
+    "at": [
+      51.05,
+      3.717
+    ],
+    "networks": [
+      {
+        "name": "De Lijn - Gand",
+        "operator": "De Lijn",
+        "modes": [
+          "bus",
+          "tram"
+        ],
+        "url": "https://www.delijn.be/",
+        "summary": "Réseau de bus et de tramways de Gand exploité par De Lijn, avec billets et lignes en ligne.",
+        "apps": [
+          {
+            "name": "De Lijn",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id456910787",
+            "android": "https://play.google.com/store/apps/details?id=com.themobilecompany.delijn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "gdansk",
+    "city": "Gdańsk",
+    "aliases": [
+      "gdansk"
+    ],
+    "country": "PL",
+    "at": [
+      54.352,
+      18.649
+    ],
+    "networks": [
+      {
+        "name": "ZTM Gdańsk",
+        "operator": "ZTM w Gdańsku",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://ztm.gda.pl/rozklady",
+        "summary": "Tramways et bus urbains de Gdańsk, avec horaires par ligne et par arrêt, publiés par le ZTM.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "genes",
+    "city": "Gênes",
+    "aliases": [
+      "genes",
+      "genova"
+    ],
+    "country": "IT",
+    "at": [
+      44.405,
+      8.944
+    ],
+    "networks": [
+      {
+        "name": "AMT Genova",
+        "operator": "AMT Genova S.p.A.",
+        "modes": [
+          "bus",
+          "metro",
+          "funicular",
+          "ferry",
+          "train"
+        ],
+        "url": "https://www.amt.genova.it/amt/",
+        "summary": "Réseau de bus, métro, funiculaires et navette maritime Navebus de Gênes, exploité par AMT.",
+        "apps": [
+          {
+            "name": "AMT Genova",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1460252262",
+            "android": "https://play.google.com/store/apps/details?id=it.genova.amt.app"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "geneve",
     "city": "Genève",
     "aliases": [
@@ -1764,6 +4257,96 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "george-town",
+    "city": "George Town",
+    "aliases": [
+      "george town",
+      "georgetown",
+      "penang",
+      "pulau pinang"
+    ],
+    "country": "MY",
+    "at": [
+      5.411,
+      100.335
+    ],
+    "networks": [
+      {
+        "name": "Rapid Penang",
+        "operator": "Rapid Bus Sdn Bhd (Prasarana)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://myrapid.com.my/bus-train/rapid-penang",
+        "summary": "Bus urbains Rapid Penang à George Town et dans l’île, exploités par Rapid Bus.",
+        "apps": [
+          {
+            "name": "MyRapid PULSE",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6736607730",
+            "android": "https://play.google.com/store/apps/details?id=com.prasarana.pulse.v4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "glasgow",
+    "city": "Glasgow",
+    "aliases": [
+      "glasgow"
+    ],
+    "country": "GB",
+    "at": [
+      55.865,
+      -4.258
+    ],
+    "networks": [
+      {
+        "name": "SPT - Glasgow Subway",
+        "operator": "Strathclyde Partnership for Transport (SPT)",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://www.spt.co.uk/travel-with-spt/",
+        "summary": "Métro de Glasgow (Subway) exploité par SPT, avec bus subventionnés et titres de transport communs.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "gold-coast",
+    "city": "Gold Coast",
+    "aliases": [
+      "gold coast"
+    ],
+    "country": "AU",
+    "at": [
+      -28.0,
+      153.431
+    ],
+    "networks": [
+      {
+        "name": "TransLink (Gold Coast : bus et G:link)",
+        "operator": "Kinetic Gold Coast (bus) ; G:link exploité par Keolis Downer",
+        "modes": [
+          "bus",
+          "tram"
+        ],
+        "url": "https://translink.com.au/",
+        "summary": "Réseau de bus et du tramway G:link de la Gold Coast, intégré au réseau TransLink du Queensland.",
+        "apps": [
+          {
+            "name": "Translink",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6504676908"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "goteborg",
     "city": "Göteborg",
     "aliases": [
@@ -1788,6 +4371,100 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/se/app/v%C3%A4sttrafik-to-go/id424903083",
             "android": "https://play.google.com/store/apps/details?id=com.vaesttrafik.vaesttrafik"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "graz",
+    "city": "Graz",
+    "aliases": [
+      "graz"
+    ],
+    "country": "AT",
+    "at": [
+      47.067,
+      15.442
+    ],
+    "networks": [
+      {
+        "name": "Graz Linien (Holding Graz)",
+        "operator": "Holding Graz - Kommunale Dienstleistungen GmbH",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.holding-graz.at/de/mobilitaet/linien/",
+        "summary": "Tramways et bus urbains de Graz, exploités par Holding Graz (Graz Linien), avec fiches et horaires par ligne.",
+        "apps": [
+          {
+            "name": "GrazMobil",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1368430213",
+            "android": "https://play.google.com/store/apps/details?id=at.upstream.grazmobil"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "grenade",
+    "city": "Grenade",
+    "aliases": [
+      "granada",
+      "grenade"
+    ],
+    "country": "ES",
+    "at": [
+      37.188,
+      -3.607
+    ],
+    "networks": [
+      {
+        "name": "Metro de Granada",
+        "operator": "Junta de Andalucía",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.juntadeandalucia.es/presidencia/portavoz/122880/especial/metro/granada/horarios",
+        "summary": "Métro léger de Grenade (ligne 1), géré par la Junta de Andalucía.",
+        "apps": [
+          {
+            "name": "Metropolitano de Granada",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=io.metropolitano.granada"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "grenoble",
+    "city": "Grenoble",
+    "aliases": [
+      "grenoble"
+    ],
+    "country": "FR",
+    "at": [
+      45.187,
+      5.726
+    ],
+    "networks": [
+      {
+        "name": "M Réso (TAG)",
+        "operator": "SPL M TAG",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.tag.fr/",
+        "summary": "Réseau de tramways et de bus de l’agglomération grenobloise, avec plans et fiches horaires.",
+        "apps": [
+          {
+            "name": "L'Appli M",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id966169282"
           }
         ]
       }
@@ -1876,6 +4553,40 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "haifa",
+    "city": "Haïfa",
+    "aliases": [
+      "haifa"
+    ],
+    "country": "IL",
+    "at": [
+      32.813,
+      34.999
+    ],
+    "networks": [
+      {
+        "name": "Carmelit (métro de Haïfa)",
+        "operator": "Carmelit",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.carmelithaifa.co.il/",
+        "summary": "Carmelit, le seul métro souterrain d’Israël, à Haïfa : horaires, tarifs et informations voyageurs.",
+        "apps": []
+      },
+      {
+        "name": "Metronit (bus à haut niveau de service de Haïfa)",
+        "operator": "Superbus",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://metronit.co.il/en/",
+        "summary": "Metronit, réseau de bus à haut niveau de service de l’agglomération de Haïfa : lignes, horaires et accès.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "halifax",
     "city": "Halifax",
     "aliases": [
@@ -1936,6 +4647,125 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "hangzhou",
+    "city": "Hangzhou",
+    "aliases": [
+      "hangzhou"
+    ],
+    "country": "CN",
+    "at": [
+      30.242,
+      120.164
+    ],
+    "networks": [
+      {
+        "name": "Hangzhou Metro",
+        "operator": "Hangzhou Metro Group Co., Ltd.",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://wx.hzmetro.com/index/index/details.html?id=12",
+        "summary": "Métro de Hangzhou exploité par Hangzhou Metro Group : plan des lignes et informations voyageurs.",
+        "apps": [
+          {
+            "name": "杭州地铁-官方APP (Hangzhou Metro Official APP)",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1131121104"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "hanoi",
+    "city": "Hanoï",
+    "aliases": [
+      "ha noi",
+      "hanoi"
+    ],
+    "country": "VN",
+    "at": [
+      21.024,
+      105.841
+    ],
+    "networks": [
+      {
+        "name": "Metro Hanoi",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://metrohanoi.vn/",
+        "summary": "Métro urbain de Hanoï : billets à l’unité et passes journaliers, hebdomadaires ou mensuels.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "hanovre",
+    "city": "Hanovre",
+    "aliases": [
+      "hannover",
+      "hanovre"
+    ],
+    "country": "DE",
+    "at": [
+      52.371,
+      9.733
+    ],
+    "networks": [
+      {
+        "name": "ÜSTRA - Hannover",
+        "operator": "ÜSTRA Hannoversche Verkehrsbetriebe",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://gvh.de/",
+        "summary": "Réseau de tramways (Stadtbahn) et de bus de Hanovre exploité par ÜSTRA, avec billets en ligne.",
+        "apps": [
+          {
+            "name": "ÜSTRA",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1521719281",
+            "android": "https://play.google.com/store/apps/details?id=de.hafas.android.gvh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "heidelberg",
+    "city": "Heidelberg",
+    "aliases": [
+      "heidelberg"
+    ],
+    "country": "DE",
+    "at": [
+      49.408,
+      8.691
+    ],
+    "networks": [
+      {
+        "name": "RNV - Heidelberg",
+        "operator": "Rhein-Neckar-Verkehr GmbH",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.rnv-online.de/",
+        "summary": "Réseau de tramways et de bus de Heidelberg exploité par RNV, avec plans et tickets.",
+        "apps": [
+          {
+            "name": "rnv Start.Info",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id421102619",
+            "android": "https://play.google.com/store/apps/details?id=de.taf.rnv"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "helsinki",
     "city": "Helsinki",
     "aliases": [
@@ -1961,6 +4791,150 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/us/app/hsl/id1340229182",
             "android": "https://play.google.com/store/apps/details?id=fi.hsl.app"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "heraklion",
+    "city": "Héraklion",
+    "aliases": [
+      "heraklion",
+      "irakleio",
+      "iraklio"
+    ],
+    "country": "GR",
+    "at": [
+      35.328,
+      25.143
+    ],
+    "networks": [
+      {
+        "name": "CityBus Heraklion",
+        "operator": "Δήμος Ηρακλείου (Municipality of Heraklion)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.heraklion.gr/ourplace/citybus/citybus.html",
+        "summary": "Réseau de bus urbain CityBus de Héraklion, géré par la municipalité, avec lignes et horaires.",
+        "apps": [
+          {
+            "name": "Heraklion Go",
+            "role": "both",
+            "android": "https://play.google.com/store/apps/details?id=com.ktel.goheraklion.android"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "hiroshima",
+    "city": "Hiroshima",
+    "aliases": [
+      "hiroshima"
+    ],
+    "country": "JP",
+    "at": [
+      34.4,
+      132.45
+    ],
+    "networks": [
+      {
+        "name": "Hiroden (Hiroshima Electric Railway)",
+        "operator": "Hiroshima Electric Railway Co., Ltd.",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.hiroden.co.jp/",
+        "summary": "Tramway de Hiroshima et réseau de bus de Hiroden, exploités par la compagnie Hiroshima Electric Railway.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "ho-chi-minh-ville",
+    "city": "Hô Chi Minh-Ville",
+    "aliases": [
+      "ho chi minh",
+      "ho chi minh city",
+      "ho chi minh-ville",
+      "saigon"
+    ],
+    "country": "VN",
+    "at": [
+      10.777,
+      106.701
+    ],
+    "networks": [
+      {
+        "name": "Bus de Hô Chi Minh-Ville (MCPT)",
+        "operator": "Ho Chi Minh City Management Centre of Public Transport (MCPT)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://buyttphcm.com.vn/",
+        "summary": "Bus urbains de Hô Chi Minh-Ville, publiés par le centre de gestion des transports publics (MCPT).",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "hobart",
+    "city": "Hobart",
+    "aliases": [
+      "hobart"
+    ],
+    "country": "AU",
+    "at": [
+      -42.879,
+      147.329
+    ],
+    "networks": [
+      {
+        "name": "Metro Tasmania",
+        "operator": "Metro Tasmania",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.metrotas.com.au/",
+        "summary": "Réseau de bus de Hobart exploité par Metro Tasmania, avec horaires et planificateur de trajets.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "hong-kong",
+    "city": "Hong Kong",
+    "aliases": [
+      "hong kong",
+      "hongkong",
+      "xianggang"
+    ],
+    "country": "HK",
+    "at": [
+      22.278,
+      114.175
+    ],
+    "networks": [
+      {
+        "name": "MTR (Hong Kong)",
+        "operator": "MTR Corporation Limited",
+        "modes": [
+          "metro",
+          "tram",
+          "bus",
+          "train"
+        ],
+        "url": "https://www.mtr.com.hk/en/customer/services/our_network_introduction.html",
+        "summary": "Réseau ferroviaire MTR de Hong Kong : métro, Light Rail, Airport Express et réseau de bus de rabattement.",
+        "apps": [
+          {
+            "name": "MTR Mobile",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id369295276",
+            "android": "https://play.google.com/store/apps/details?id=com.mtr.mtrmobile"
           }
         ]
       }
@@ -2041,6 +5015,115 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "hyderabad",
+    "city": "Hyderabad",
+    "aliases": [
+      "hyderabad"
+    ],
+    "country": "IN",
+    "at": [
+      17.384,
+      78.456
+    ],
+    "networks": [
+      {
+        "name": "Hyderabad Metro (HMRL)",
+        "operator": "Hyderabad Metro Rail Limited (HMRL)",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://hmrl.co.in/",
+        "summary": "Métro de Hyderabad (lignes Rouge, Verte et Bleue) : horaires, tarifs et services.",
+        "apps": [
+          {
+            "name": "TSavaari",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1315061836",
+            "android": "https://play.google.com/store/apps/details?id=com.minfy.tsavaari"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "innsbruck",
+    "city": "Innsbruck",
+    "aliases": [
+      "innsbruck"
+    ],
+    "country": "AT",
+    "at": [
+      47.263,
+      11.395
+    ],
+    "networks": [
+      {
+        "name": "IVB Innsbrucker Verkehrsbetriebe",
+        "operator": "Innsbrucker Verkehrsbetriebe und Stubaitalbahn GmbH",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.ivb.at/fahrgast/linien/linienuebersicht/",
+        "summary": "Tramways et bus urbains d’Innsbruck, ainsi que lignes régionales, exploités par l’IVB et la Stubaitalbahn.",
+        "apps": [
+          {
+            "name": "IVB Tickets",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id1396488878",
+            "android": "https://play.google.com/store/apps/details?id=at.ivb.tickets"
+          },
+          {
+            "name": "IVB-Scout",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=at.ivb.scout"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "islamabad",
+    "city": "Islamabad",
+    "aliases": [
+      "islamabad"
+    ],
+    "country": "PK",
+    "at": [
+      33.721,
+      73.043
+    ],
+    "networks": [
+      {
+        "name": "Pakistan Metrobus",
+        "operator": "Punjab Mass Transit Authority (PMA)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://pma.punjab.gov.pk/",
+        "summary": "Metrobus Islamabad-Rawalpindi, bus à haut niveau de service, exploité par la PMA.",
+        "apps": []
+      },
+      {
+        "name": "Réseau de bus CDA Islamabad",
+        "operator": "Capital Development Authority (CDA)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.cda.gov.pk/cdaTransitMap",
+        "summary": "Lignes de bus de la CDA à Islamabad (FR, ST), avec plan de transit officiel.",
+        "apps": [
+          {
+            "name": "CDA Metro App",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6748020370",
+            "android": "https://play.google.com/store/apps/details?id=com.kentkart.cdamobile"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "istanbul",
     "city": "Istanbul",
     "aliases": [
@@ -2092,6 +5175,460 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "izmir",
+    "city": "Izmir",
+    "aliases": [
+      "izmir",
+      "smyrna",
+      "smyrne"
+    ],
+    "country": "TR",
+    "at": [
+      38.413,
+      27.138
+    ],
+    "networks": [
+      {
+        "name": "ESHOT et métro d'Izmir (municipalité)",
+        "operator": "Izmir Metropolitan Municipality",
+        "modes": [
+          "bus",
+          "metro"
+        ],
+        "url": "https://www.izmir.bel.tr/en/transportation-guide/494/17",
+        "summary": "Bus ESHOT et métro d’Izmir, transports urbains gérés par la municipalité métropolitaine.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "jakarta",
+    "city": "Jakarta",
+    "aliases": [
+      "djakarta",
+      "jakarta"
+    ],
+    "country": "ID",
+    "at": [
+      -6.215,
+      106.845
+    ],
+    "networks": [
+      {
+        "name": "Transjakarta",
+        "operator": "PT Transportasi Jakarta",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://transjakarta.co.id/",
+        "summary": "Bus à haut niveau de service (BRT) de Jakarta, avec lignes Feeder et Mikrotrans.",
+        "apps": [
+          {
+            "name": "TJ:Transjakarta",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id6502437836",
+            "android": "https://play.google.com/store/apps/details?id=com.transjakmobile"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "jeju",
+    "city": "Jeju",
+    "aliases": [
+      "cheju",
+      "jeju"
+    ],
+    "country": "KR",
+    "at": [
+      33.51,
+      126.522
+    ],
+    "networks": [
+      {
+        "name": "Jeju Bus",
+        "operator": "Jeju Special Self-Governing Province",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://bus.jeju.go.kr/",
+        "summary": "Réseau de bus de l’île de Jeju, géré par la province et son système d’information sur les bus.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "jerusalem",
+    "city": "Jérusalem",
+    "aliases": [
+      "al-quds",
+      "jerusalem",
+      "yerushalayim"
+    ],
+    "country": "IL",
+    "at": [
+      31.769,
+      35.216
+    ],
+    "networks": [
+      {
+        "name": "Jerusalem Light Rail (ligne rouge)",
+        "modes": [
+          "tram"
+        ],
+        "url": "https://jet.gov.il/en/information",
+        "summary": "Tramway léger de Jérusalem (ligne rouge), avec informations officielles sur les transports de la ville.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "johannesburg",
+    "city": "Johannesburg",
+    "aliases": [
+      "joburg",
+      "johannesburg"
+    ],
+    "country": "ZA",
+    "at": [
+      -26.202,
+      28.044
+    ],
+    "networks": [
+      {
+        "name": "Rea Vaya",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://reavaya.org.za/",
+        "summary": "Réseau de bus à haut niveau de service de Johannesburg : lignes troncales, complémentaires et feeder.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "johor-bahru",
+    "city": "Johor Bahru",
+    "aliases": [
+      "johor bahru"
+    ],
+    "country": "MY",
+    "at": [
+      1.466,
+      103.758
+    ],
+    "networks": [
+      {
+        "name": "BAS.MY Johor Bahru",
+        "operator": "Handal Indah Sdn Bhd (Causeway Link)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.causewaylink.com.my/routes-schedules/bas-my-johor-bahru/",
+        "summary": "Réseau de bus urbains BAS.MY à Johor Bahru, exploité par Causeway Link.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "kanazawa",
+    "city": "Kanazawa",
+    "aliases": [
+      "kanazawa"
+    ],
+    "country": "JP",
+    "at": [
+      36.564,
+      136.659
+    ],
+    "networks": [
+      {
+        "name": "Hokutetsu (Hokuriku Railroad) bus",
+        "operator": "北陸鉄道株式会社",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.hokutetsu.co.jp/en/highway/",
+        "summary": "Réseau de bus de Kanazawa exploité par Hokutetsu (北鉄), avec la navette Loop Bus et les lignes vers l’aéroport.",
+        "apps": [
+          {
+            "name": "のりまっし金沢 (Norimasshi Kanazawa)",
+            "role": "both",
+            "android": "https://play.google.com/store/apps/details?id=jp.ishikawa.kanazawa.city.norimasshi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "kaohsiung",
+    "city": "Kaohsiung",
+    "aliases": [
+      "gaoxiong",
+      "kaohsiung"
+    ],
+    "country": "TW",
+    "at": [
+      22.616,
+      120.313
+    ],
+    "networks": [
+      {
+        "name": "Kaohsiung MRT",
+        "operator": "Kaohsiung Rapid Transit Corporation",
+        "modes": [
+          "metro",
+          "tram"
+        ],
+        "url": "https://gojet.krtco.com.tw/",
+        "summary": "Métro et tramway léger de Kaohsiung (Kaohsiung Rapid Transit) : cartes, pass et tarifs.",
+        "apps": [
+          {
+            "name": "Kaohsiung GO!",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6757413402",
+            "android": "https://play.google.com/store/apps/details?id=travel.kaohsiung.app"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "katmandou",
+    "city": "Katmandou",
+    "aliases": [
+      "kathmandou",
+      "kathmandu",
+      "katmandou"
+    ],
+    "country": "NP",
+    "at": [
+      27.702,
+      85.321
+    ],
+    "networks": [
+      {
+        "name": "Sajha Yatayat",
+        "operator": "Sajha Yatayat (coopérative)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://sajhayatayat.com.np/",
+        "summary": "Coopérative de bus Sajha Yatayat : lignes de la vallée de Katmandou et longue distance.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "kaunas",
+    "city": "Kaunas",
+    "aliases": [
+      "kaunas"
+    ],
+    "country": "LT",
+    "at": [
+      54.902,
+      23.909
+    ],
+    "networks": [
+      {
+        "name": "Kauno viešasis transportas (KVT)",
+        "operator": "Kauno autobusai",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.kaunas.lt/kvt/",
+        "summary": "Réseau de bus et trolleybus urbains de Kaunas, géré par la municipalité, avec horaires publiés sur stops.lt.",
+        "apps": [
+          {
+            "name": "Žiogas",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id1435882547",
+            "android": "https://play.google.com/store/apps/details?id=com.kvt.ziogas"
+          },
+          {
+            "name": "Transport Voice",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=com.kvt.voice.app"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "kobe",
+    "city": "Kobe",
+    "aliases": [
+      "kobe"
+    ],
+    "country": "JP",
+    "at": [
+      34.691,
+      135.183
+    ],
+    "networks": [
+      {
+        "name": "Kobe City Subway and Bus",
+        "operator": "Kobe City Transportation Bureau",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://kotsu.city.kobe.lg.jp/english/en-subway/",
+        "summary": "Métro et bus municipaux de Kobe, exploités par le Bureau des transports de la ville de Kobe.",
+        "apps": [
+          {
+            "name": "KOBE Transit Search",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=jp.kobe.kotsu.kobenoritsugi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "kochi",
+    "city": "Kochi",
+    "aliases": [
+      "cochin",
+      "kochi"
+    ],
+    "country": "IN",
+    "at": [
+      9.94,
+      76.26
+    ],
+    "networks": [
+      {
+        "name": "Kochi Metro (KMRL) et Water Metro",
+        "operator": "Kochi Metro Rail Limited (KMRL)",
+        "modes": [
+          "metro",
+          "ferry"
+        ],
+        "url": "https://corporate.kochimetro.org/",
+        "summary": "Métro de Kochi et ferries Water Metro, exploités par KMRL au Kerala.",
+        "apps": [
+          {
+            "name": "Kochi1",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1573540630",
+            "android": "https://play.google.com/store/apps/details?id=com.transitfe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "kosice",
+    "city": "Košice",
+    "aliases": [
+      "kosice"
+    ],
+    "country": "SK",
+    "at": [
+      48.714,
+      21.258
+    ],
+    "networks": [
+      {
+        "name": "DPMK Košice",
+        "operator": "Dopravný podnik mesta Košice, a.s.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.dpmk.sk/",
+        "summary": "Réseau de bus et trolleybus urbains de Košice (MHD), exploité par le DPMK, avec horaires par ligne.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "koweit",
+    "city": "Koweït",
+    "aliases": [
+      "al-kuwait",
+      "koweit",
+      "kuwait"
+    ],
+    "country": "KW",
+    "at": [
+      29.367,
+      47.974
+    ],
+    "networks": [
+      {
+        "name": "Kuwait Public Transport Company (KPTC)",
+        "operator": "Kuwait Public Transport Company (KPTC)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.kptc.com.kw",
+        "summary": "Réseau de bus publics du Koweït exploité par la KPTC, société publique de transport.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "kuala-lumpur",
+    "city": "Kuala Lumpur",
+    "aliases": [
+      "kuala lumpur"
+    ],
+    "country": "MY",
+    "at": [
+      3.141,
+      101.687
+    ],
+    "networks": [
+      {
+        "name": "Rapid KL",
+        "operator": "Prasarana Malaysia Berhad",
+        "modes": [
+          "metro",
+          "train",
+          "bus"
+        ],
+        "url": "https://myrapid.com.my/bus-train/rapid-kl",
+        "summary": "Réseau Rapid KL de Kuala Lumpur : bus, rail et monorail, exploités par Prasarana.",
+        "apps": [
+          {
+            "name": "MyRapid PULSE",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6736607730",
+            "android": "https://play.google.com/store/apps/details?id=com.prasarana.pulse.v4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "kyoto",
+    "city": "Kyoto",
+    "aliases": [
+      "kyoto"
+    ],
+    "country": "JP",
+    "at": [
+      35.021,
+      135.754
+    ],
+    "networks": [
+      {
+        "name": "Kyoto City Bus & Subway",
+        "operator": "Kyoto Municipal Transportation Bureau",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://www2.city.kyoto.lg.jp/kotsu/webguide/en/",
+        "summary": "Bus et métro municipaux de Kyoto, avec plans, horaires et guide d’utilisation du Bureau des transports de la ville.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "la-havane",
     "city": "La Havane",
     "aliases": [
@@ -2114,6 +5651,40 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
         "url": "https://www.lahabana.gob.cu/entity_detalles/es/24/empresa-provinicial-del-transporte-de-la-habana",
         "summary": "Les bus urbains de La Havane.",
         "apps": []
+      }
+    ]
+  },
+  {
+    "key": "la-haye",
+    "city": "La Haye",
+    "aliases": [
+      "den haag",
+      "la haye",
+      "the hague"
+    ],
+    "country": "NL",
+    "at": [
+      52.077,
+      4.299
+    ],
+    "networks": [
+      {
+        "name": "HTM - La Haye",
+        "operator": "HTM Personenvervoer N.V.",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.htm.nl/",
+        "summary": "Réseau de tramways et de bus de La Haye exploité par HTM, avec planificateur et billets.",
+        "apps": [
+          {
+            "name": "HTM info & tickets",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id977928458",
+            "android": "https://play.google.com/store/apps/details?id=nl.infoplazamob.htm"
+          }
+        ]
       }
     ]
   },
@@ -2189,6 +5760,83 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "la-rochelle",
+    "city": "La Rochelle",
+    "aliases": [
+      "la rochelle"
+    ],
+    "country": "FR",
+    "at": [
+      46.159,
+      -1.151
+    ],
+    "networks": [
+      {
+        "name": "Yélo (CDA La Rochelle)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.yelo-larochelle.fr/",
+        "summary": "Réseau de bus Yélo de la Communauté d’agglomération de La Rochelle, avec fiches horaires et plans.",
+        "apps": [
+          {
+            "name": "Yélo",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1266717164",
+            "android": "https://play.google.com/store/apps/details?id=fr.airweb.rochelle"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "lagos",
+    "city": "Lagos",
+    "aliases": [
+      "lagos"
+    ],
+    "country": "NG",
+    "at": [
+      6.454,
+      3.395
+    ],
+    "networks": [
+      {
+        "name": "LAMATA (Lagos Metropolitan Area Transport Authority)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://lamata-ng.com",
+        "summary": "Autorité de l’État de Lagos qui planifie et régule les transports publics, dont le BRT.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "lahore",
+    "city": "Lahore",
+    "aliases": [
+      "lahore"
+    ],
+    "country": "PK",
+    "at": [
+      31.583,
+      74.323
+    ],
+    "networks": [
+      {
+        "name": "Lahore Metrobus",
+        "operator": "Punjab Masstransit Authority (PMA)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://pma.punjab.gov.pk/node/12",
+        "summary": "Metrobus de Lahore (BRT), exploité par la Punjab Masstransit Authority.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "larnaca",
     "city": "Larnaca",
     "aliases": [
@@ -2222,6 +5870,38 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "las-palmas",
+    "city": "Las Palmas de Gran Canaria",
+    "aliases": [
+      "las palmas",
+      "las palmas de gran canaria"
+    ],
+    "country": "ES",
+    "at": [
+      28.102,
+      -15.416
+    ],
+    "networks": [
+      {
+        "name": "Guaguas Municipales",
+        "operator": "Guaguas Municipales S.A.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.guaguas.com/",
+        "summary": "Réseau de bus municipal de Las Palmas de Gran Canaria (Guaguas Municipales), avec horaires et arrêts par ligne.",
+        "apps": [
+          {
+            "name": "GuaguasLPA",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id915709667",
+            "android": "https://play.google.com/store/apps/details?id=com.desicsl.milinea"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "las-vegas",
     "city": "Las Vegas",
     "aliases": [
@@ -2248,6 +5928,247 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/us/app/ridertc/id909691507",
             "android": "https://play.google.com/store/apps/details?id=com.rtcsnv.rideRTC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "lausanne",
+    "city": "Lausanne",
+    "aliases": [
+      "lausanne"
+    ],
+    "country": "CH",
+    "at": [
+      46.516,
+      6.633
+    ],
+    "networks": [
+      {
+        "name": "tl - Transports publics lausannois",
+        "operator": "Transports publics de la région lausannoise SA (tl)",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://www.t-l.ch/",
+        "summary": "Métro m2 et bus urbains de Lausanne, exploités par les tl, avec horaires imprimables par ligne et par arrêt.",
+        "apps": [
+          {
+            "name": "tl",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1470402943",
+            "android": "https://play.google.com/store/apps/details?id=ch.tl.tl"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "le-caire",
+    "city": "Le Caire",
+    "aliases": [
+      "al-qahira",
+      "caire",
+      "cairo",
+      "le caire"
+    ],
+    "country": "EG",
+    "at": [
+      30.063,
+      31.25
+    ],
+    "networks": [
+      {
+        "name": "Métro du Caire",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://cairo.gov.eg/en/governorate-services/transportation-services/metro/",
+        "summary": "Métro du Caire, lignes et stations présentées par le gouvernorat du Caire.",
+        "apps": [
+          {
+            "name": "مترو القاهرة ECM (Cairo Metro ECM)",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=com.cairo.metro.app"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "le-cap",
+    "city": "Le Cap",
+    "aliases": [
+      "cape town",
+      "kaapstad",
+      "le cap"
+    ],
+    "country": "ZA",
+    "at": [
+      -33.926,
+      18.423
+    ],
+    "networks": [
+      {
+        "name": "MyCiTi",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.myciti.org.za/en/timetables/",
+        "summary": "Réseau de bus à haut niveau de service de la ville du Cap, exploité par la municipalité.",
+        "apps": [
+          {
+            "name": "MyCiTi Cape Town Official App",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1437907875",
+            "android": "https://play.google.com/store/apps/details?id=com.myciti.app.myciti"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "le-havre",
+    "city": "Le Havre",
+    "aliases": [
+      "le havre"
+    ],
+    "country": "FR",
+    "at": [
+      49.494,
+      0.108
+    ],
+    "networks": [
+      {
+        "name": "LiA (Le Havre Seine Métropole)",
+        "operator": "Transdev Le Havre",
+        "modes": [
+          "tram",
+          "bus",
+          "funicular"
+        ],
+        "url": "https://www.transports-lia.fr/",
+        "summary": "Réseau de deux lignes de tramway, de bus et d’un funiculaire de la Métropole Le Havre Seine, avec horaires.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "le-mans",
+    "city": "Le Mans",
+    "aliases": [
+      "le mans"
+    ],
+    "country": "FR",
+    "at": [
+      48.004,
+      0.197
+    ],
+    "networks": [
+      {
+        "name": "SETRAM (Le Mans Métropole)",
+        "operator": "SETRAM",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.setram.fr/",
+        "summary": "Réseau de deux lignes de tramway et de bus de Le Mans Métropole, avec horaires et plans.",
+        "apps": [
+          {
+            "name": "Setram",
+            "role": "both",
+            "android": "https://play.google.com/store/apps/details?id=com.kisiodigital.setram"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "leeds",
+    "city": "Leeds",
+    "aliases": [
+      "leeds"
+    ],
+    "country": "GB",
+    "at": [
+      53.796,
+      -1.548
+    ],
+    "networks": [
+      {
+        "name": "West Yorkshire Metro",
+        "operator": "West Yorkshire Metro (autorité de transport de West Yorkshire)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.wymetro.com/buses/bus-timetables/",
+        "summary": "Réseau de bus de Leeds coordonné par West Yorkshire Metro, avec horaires et plan de voyage en ligne.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "leipzig",
+    "city": "Leipzig",
+    "aliases": [
+      "leipzig"
+    ],
+    "country": "DE",
+    "at": [
+      51.34,
+      12.371
+    ],
+    "networks": [
+      {
+        "name": "LVB (Leipzig)",
+        "operator": "Leipziger Verkehrsbetriebe (LVB) GmbH",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://lvb.de/",
+        "summary": "Réseau de tramways et de bus de Leipzig exploité par LVB, avec horaires et plans du réseau.",
+        "apps": [
+          {
+            "name": "LeipzigMOVE",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1513894104",
+            "android": "https://play.google.com/store/apps/details?id=de.tafmobile.mobility.leipzigmove"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "liege",
+    "city": "Liège",
+    "aliases": [
+      "liege"
+    ],
+    "country": "BE",
+    "at": [
+      50.634,
+      5.567
+    ],
+    "networks": [
+      {
+        "name": "TEC Liège-Verviers",
+        "operator": "Opérateur de Transport de Wallonie (OTW)",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.letec.be/",
+        "summary": "Réseau de bus et de tram (T1) de Liège, avec lignes BUSWAY et Connect, exploité par le TEC.",
+        "apps": [
+          {
+            "name": "TEC",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1438618535",
+            "android": "https://play.google.com/store/apps/details?id=be.otw.tecmobile"
           }
         ]
       }
@@ -2340,6 +6261,98 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "limoges",
+    "city": "Limoges",
+    "aliases": [
+      "limoges"
+    ],
+    "country": "FR",
+    "at": [
+      45.834,
+      1.262
+    ],
+    "networks": [
+      {
+        "name": "TCL (Limoges Métropole)",
+        "operator": "Société des Transports en Commun de Limoges Métropole (STCL)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.stcl.fr/",
+        "summary": "Réseau de bus TCL de Limoges Métropole, avec fiches horaires par ligne à télécharger.",
+        "apps": [
+          {
+            "name": "MyTCL App'",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6755533827"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "linz",
+    "city": "Linz",
+    "aliases": [
+      "linz"
+    ],
+    "country": "AT",
+    "at": [
+      48.306,
+      14.286
+    ],
+    "networks": [
+      {
+        "name": "LINZ AG LINIEN",
+        "operator": "LINZ LINIEN GmbH",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.linzag.at/portal/de/privatkunden/unterwegs/fahrplan___netz/liniennetzplan",
+        "summary": "Réseau de bus urbains de Linz, exploité par LINZ AG LINIEN, avec plan du réseau et horaires par ligne.",
+        "apps": [
+          {
+            "name": "LinzMobil",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1499833574",
+            "android": "https://play.google.com/store/apps/details?id=at.upstream.linzmobil"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "liverpool",
+    "city": "Liverpool",
+    "aliases": [
+      "liverpool"
+    ],
+    "country": "GB",
+    "at": [
+      53.411,
+      -2.978
+    ],
+    "networks": [
+      {
+        "name": "Merseytravel",
+        "operator": "Merseytravel",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.merseytravel.gov.uk/",
+        "summary": "Réseau de bus de Liverpool coordonné par Merseytravel, autorité des transports de Merseyside.",
+        "apps": [
+          {
+            "name": "Merseytravel Journey Planner",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6749371477",
+            "android": "https://play.google.com/store/apps/details?id=com.mentz.mergullivrapp"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "ljubljana",
     "city": "Ljubljana",
     "aliases": [
@@ -2361,6 +6374,71 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/si/app/urbana/id1608543324",
             "android": "https://play.google.com/store/apps/details?id=com.margento.urbanaplus"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "lodz",
+    "city": "Łódź",
+    "aliases": [
+      "lodz",
+      "łódź"
+    ],
+    "country": "PL",
+    "at": [
+      51.771,
+      19.474
+    ],
+    "networks": [
+      {
+        "name": "MPK-Łódź",
+        "operator": "MPK-Łódź Spółka z o.o.",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.mpk.lodz.pl/",
+        "summary": "Tramways et bus urbains de Łódź, exploités par MPK-Łódź, avec recherche d’horaires par jour et par heure.",
+        "apps": [
+          {
+            "name": "MigAppka",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id6752897190",
+            "android": "https://play.google.com/store/apps/details?id=pl.lodz.mpk.migappka"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "lorient",
+    "city": "Lorient",
+    "aliases": [
+      "lorient"
+    ],
+    "country": "FR",
+    "at": [
+      47.746,
+      -3.366
+    ],
+    "networks": [
+      {
+        "name": "IZILO (Lorient Agglomération)",
+        "operator": "RD Lorient Agglomération",
+        "modes": [
+          "bus",
+          "ferry"
+        ],
+        "url": "https://www.izilo.bzh/",
+        "summary": "Réseau de bus et de bateaux-bus de Lorient Agglomération (IZILO), avec fiches horaires et plan interactif.",
+        "apps": [
+          {
+            "name": "Izilo",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1409695018",
+            "android": "https://play.google.com/store/apps/details?id=com.is.android.lorient"
           }
         ]
       }
@@ -2398,6 +6476,38 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "tickets",
             "ios": "https://apps.apple.com/us/app/tap-la/id1505839730",
             "android": "https://play.google.com/store/apps/details?id=net.metro.taprider"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "lucerne",
+    "city": "Lucerne",
+    "aliases": [
+      "lucerne",
+      "luzern"
+    ],
+    "country": "CH",
+    "at": [
+      47.05,
+      8.306
+    ],
+    "networks": [
+      {
+        "name": "VBL - Verkehrsbetriebe Luzern",
+        "operator": "Verkehrsbetriebe Luzern AG",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.vbl.ch/",
+        "summary": "Réseau de bus urbains de Lucerne (Luzern), exploité par les VBL, avec horaires par arrêt et plan des zones.",
+        "apps": [
+          {
+            "name": "öV-LIVE",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id913073904",
+            "android": "https://play.google.com/store/apps/details?id=com.mdv.vblCompanion"
           }
         ]
       }
@@ -2443,6 +6553,38 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "planner",
             "ios": "https://apps.apple.com/lu/app/mobiliteit-lu/id434829995",
             "android": "https://play.google.com/store/apps/details?id=de.hafas.android.cdt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "macao",
+    "city": "Macao",
+    "aliases": [
+      "macao",
+      "macau"
+    ],
+    "country": "MO",
+    "at": [
+      22.201,
+      113.546
+    ],
+    "networks": [
+      {
+        "name": "Macao Light Rapid Transit (LRT)",
+        "operator": "Macao Light Rapid Transit Corporation (MLM)",
+        "modes": [
+          "tram"
+        ],
+        "url": "https://www.mlm.com.mo/en/route.html",
+        "summary": "Métro léger de Macao exploité par MLM : lignes Taipa, Seac Pai Van et Hengqin, tarifs et horaires.",
+        "apps": [
+          {
+            "name": "Macao Smart Go",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1599029366",
+            "android": "https://play.google.com/store/apps/details?id=mo.gov.dsat.dis.travel"
           }
         ]
       }
@@ -2542,6 +6684,37 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "malmo",
+    "city": "Malmö",
+    "aliases": [
+      "malmo"
+    ],
+    "country": "SE",
+    "at": [
+      55.606,
+      13.001
+    ],
+    "networks": [
+      {
+        "name": "Skånetrafiken (Malmö)",
+        "operator": "Skånetrafiken (Region Skåne)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.skanetrafiken.se/",
+        "summary": "Réseau de bus urbains de Malmö, exploité par Skånetrafiken (Région de Scanie), avec horaires et plans de ligne.",
+        "apps": [
+          {
+            "name": "Skånetrafiken",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1180539331",
+            "android": "https://play.google.com/store/apps/details?id=se.skanetrafiken.washington"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "malte",
     "city": "Malte",
     "aliases": [
@@ -2565,6 +6738,32 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "android": "https://play.google.com/store/apps/details?id=com.mpt.tallinjaapp"
           }
         ]
+      }
+    ]
+  },
+  {
+    "key": "manama",
+    "city": "Manama",
+    "aliases": [
+      "al-manama",
+      "bahrain",
+      "bahrein",
+      "manama"
+    ],
+    "country": "BH",
+    "at": [
+      26.228,
+      50.586
+    ],
+    "networks": [
+      {
+        "name": "Bus publics de Bahreïn (ministère des Transports)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.mtt.gov.bh/bus",
+        "summary": "Bus publics de Bahreïn, réseau présenté par le ministère des Transports et des Télécommunications.",
+        "apps": []
       }
     ]
   },
@@ -2627,6 +6826,32 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "manille",
+    "city": "Manille",
+    "aliases": [
+      "manila",
+      "manille",
+      "maynila"
+    ],
+    "country": "PH",
+    "at": [
+      14.604,
+      120.982
+    ],
+    "networks": [
+      {
+        "name": "LRTA (LRT-1 et LRT-2)",
+        "operator": "Light Rail Transit Authority",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.lrta.gov.ph/",
+        "summary": "Autorité du métro léger LRT-1 et LRT-2 de Manille : services et tarifs.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "marseille",
     "city": "Marseille",
     "aliases": [
@@ -2661,6 +6886,32 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "mascate",
+    "city": "Mascate",
+    "aliases": [
+      "mascate",
+      "masqat",
+      "muscat"
+    ],
+    "country": "OM",
+    "at": [
+      23.584,
+      58.408
+    ],
+    "networks": [
+      {
+        "name": "Mwasalat",
+        "operator": "Mwasalat",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://mwasalat.om/",
+        "summary": "Réseau de bus de Mascate et d’Oman exploité par Mwasalat, avec horaires et billets en ligne.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "medellin",
     "city": "Medellín",
     "aliases": [
@@ -2689,6 +6940,37 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "planner",
             "ios": "https://apps.apple.com/co/app/metro-de-medell%C3%ADn/id853477965",
             "android": "https://play.google.com/store/apps/details?id=co.gov.metrodemedellin"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "melbourne",
+    "city": "Melbourne",
+    "aliases": [
+      "melbourne"
+    ],
+    "country": "AU",
+    "at": [
+      -37.814,
+      144.963
+    ],
+    "networks": [
+      {
+        "name": "PTV (Public Transport Victoria)",
+        "modes": [
+          "tram",
+          "train",
+          "bus"
+        ],
+        "url": "https://ptv.vic.gov.au/more/travelling-on-the-network",
+        "summary": "Transports publics de Melbourne et de Victoria : trams, trains et bus, avec horaires et planificateur.",
+        "apps": [
+          {
+            "name": "PTV app",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id318696180"
           }
         ]
       }
@@ -2752,6 +7034,35 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/ca/app/va-y-ven/id1578026677",
             "android": "https://play.google.com/store/apps/details?id=gob.yucatan.vayven"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "metz",
+    "city": "Metz",
+    "aliases": [
+      "metz"
+    ],
+    "country": "FR",
+    "at": [
+      49.12,
+      6.177
+    ],
+    "networks": [
+      {
+        "name": "LE MET' (Eurométropole de Metz)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.lemet.fr/horaires/",
+        "summary": "Réseau de bus de Metz Métropole (lignes Mettis, Lianes, Citeis, Proxis), avec fiches horaires par ligne.",
+        "apps": [
+          {
+            "name": "LE MET' mobilités",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id918150045"
           }
         ]
       }
@@ -3025,6 +7336,181 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "murcie",
+    "city": "Murcie",
+    "aliases": [
+      "murcia",
+      "murcie"
+    ],
+    "country": "ES",
+    "at": [
+      37.987,
+      -1.13
+    ],
+    "networks": [
+      {
+        "name": "Transportes de Murcia (TMurcia)",
+        "operator": "Transportes de Murcia",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://tmurcia.com/",
+        "summary": "Réseau de bus urbains de Murcie exploité par Transportes de Murcia, avec lignes circulaires et radiales.",
+        "apps": [
+          {
+            "name": "TMurciaBus",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id781439907",
+            "android": "https://play.google.com/store/apps/details?id=com.geoactio.tmurcia"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "nagasaki",
+    "city": "Nagasaki",
+    "aliases": [
+      "nagasaki"
+    ],
+    "country": "JP",
+    "at": [
+      32.75,
+      129.883
+    ],
+    "networks": [
+      {
+        "name": "Nagasaki Electric Tramway",
+        "operator": "長崎電気軌道株式会社",
+        "modes": [
+          "tram"
+        ],
+        "url": "https://www.naga-den.com/pages/9/",
+        "summary": "Tramway de Nagasaki exploité par Naga-den : lignes, horaires par arrêt, tarifs et cartes journalières.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "nagoya",
+    "city": "Nagoya",
+    "aliases": [
+      "nagoya"
+    ],
+    "country": "JP",
+    "at": [
+      35.181,
+      136.906
+    ],
+    "networks": [
+      {
+        "name": "Nagoya City Subway and Bus",
+        "operator": "Transportation Bureau City of Nagoya",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://www.kotsu.city.nagoya.jp/en/",
+        "summary": "Métro et bus municipaux de Nagoya, exploités par le Bureau des transports de la ville de Nagoya.",
+        "apps": [
+          {
+            "name": "Nagoya Transfer Navi (なごや乗換ナビ)",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1086491492",
+            "android": "https://play.google.com/store/apps/details?id=jp.city.nagoya.jds_ngk"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "nairobi",
+    "city": "Nairobi",
+    "aliases": [
+      "nairobi"
+    ],
+    "country": "KE",
+    "at": [
+      -1.283,
+      36.817
+    ],
+    "networks": [
+      {
+        "name": "Nairobi Commuter Rail",
+        "operator": "Kenya Railways",
+        "modes": [
+          "train"
+        ],
+        "url": "https://krc.co.ke/nairobi-commuter-rail-service/",
+        "summary": "Train de banlieue de Nairobi, exploité par Kenya Railways.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "nancy",
+    "city": "Nancy",
+    "aliases": [
+      "nancy"
+    ],
+    "country": "FR",
+    "at": [
+      48.693,
+      6.184
+    ],
+    "networks": [
+      {
+        "name": "STAN (Métropole du Grand Nancy)",
+        "operator": "Keolis Grand Nancy",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.reseau-stan.com/",
+        "summary": "Réseau de tramway et de bus de la Métropole du Grand Nancy, avec plans et fiches horaires.",
+        "apps": [
+          {
+            "name": "STAN",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id521182500",
+            "android": "https://play.google.com/store/apps/details?id=fr.cityway.android.stan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "nankin",
+    "city": "Nankin",
+    "aliases": [
+      "nanjing",
+      "nankin"
+    ],
+    "country": "CN",
+    "at": [
+      32.062,
+      118.778
+    ],
+    "networks": [
+      {
+        "name": "Nanjing Metro",
+        "operator": "Nanjing Metro Group Co., Ltd.",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://english.nanjing.gov.cn/LivinginNanjing/Transportation/202405/t20240508_4660988.html",
+        "summary": "Métro de Nankin (Nanjing), exploité par Nanjing Metro Group, présenté sur le portail officiel de la municipalité.",
+        "apps": [
+          {
+            "name": "与宁同行",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1600886078"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "nantes",
     "city": "Nantes",
     "aliases": [
@@ -3114,6 +7600,31 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "newcastle",
+    "city": "Newcastle",
+    "aliases": [
+      "newcastle"
+    ],
+    "country": "AU",
+    "at": [
+      -32.93,
+      151.78
+    ],
+    "networks": [
+      {
+        "name": "Newcastle Transport",
+        "operator": "Newcastle Transport",
+        "modes": [
+          "bus",
+          "ferry"
+        ],
+        "url": "https://newcastletransport.info/",
+        "summary": "Réseau de bus et ferries de Newcastle, exploité par Newcastle Transport pour Transport for NSW.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "nice",
     "city": "Nice",
     "aliases": [
@@ -3148,6 +7659,143 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "nicosie",
+    "city": "Nicosie",
+    "aliases": [
+      "lefkosa",
+      "lefkosia",
+      "nicosia",
+      "nicosie"
+    ],
+    "country": "CY",
+    "at": [
+      35.173,
+      33.354
+    ],
+    "networks": [
+      {
+        "name": "Cyprus Public Transport (CPT)",
+        "operator": "Cyprus Public Transport (CPT)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://publictransport.com.cy/",
+        "summary": "Bus urbains de Nicosie et Larnaca exploités par Cyprus Public Transport.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "nimes",
+    "city": "Nîmes",
+    "aliases": [
+      "nimes"
+    ],
+    "country": "FR",
+    "at": [
+      43.838,
+      4.36
+    ],
+    "networks": [
+      {
+        "name": "Tango Bus (Nîmes Métropole)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.tangobus.fr/",
+        "summary": "Réseau de bus Tango de Nîmes Métropole (lignes Tram’bus T, urbaines, périurbaines), avec guides horaires.",
+        "apps": [
+          {
+            "name": "TangoBus",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1512996891"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "noumea",
+    "city": "Nouméa",
+    "aliases": [
+      "noumea"
+    ],
+    "country": "NC",
+    "at": [
+      -22.274,
+      166.449
+    ],
+    "networks": [
+      {
+        "name": "Tanéo",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.taneo.nc/",
+        "summary": "Réseau de bus Tanéo de Nouméa : lignes, horaires par arrêt et cartes Pass.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "nuremberg",
+    "city": "Nuremberg",
+    "aliases": [
+      "nuremberg",
+      "nurnberg"
+    ],
+    "country": "DE",
+    "at": [
+      49.454,
+      11.078
+    ],
+    "networks": [
+      {
+        "name": "VAG Nürnberg",
+        "operator": "VAG Verkehrs-Aktiengesellschaft",
+        "modes": [
+          "metro",
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.vag.de/",
+        "summary": "Réseau de métro, tramways et bus de Nuremberg exploité par VAG, avec plans et horaires par ligne.",
+        "apps": [
+          {
+            "name": "NürnbergMOBIL",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1537763475",
+            "android": "https://play.google.com/store/apps/details?id=de.nuernbergmobil"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "oran",
+    "city": "Oran",
+    "aliases": [
+      "oran"
+    ],
+    "country": "DZ",
+    "at": [
+      35.699,
+      -0.636
+    ],
+    "networks": [
+      {
+        "name": "Tramway d'Oran (SETRAM)",
+        "operator": "SETRAM",
+        "modes": [
+          "tram"
+        ],
+        "url": "https://www.setram.dz/nos-reseaux/ORN",
+        "summary": "Tramway d’Oran exploité par la SETRAM : page du réseau, tarifs et points de vente.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "orlando",
     "city": "Orlando",
     "aliases": [
@@ -3173,6 +7821,71 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "tickets",
             "ios": "https://apps.apple.com/us/app/lynx-paw-pass/id6479250050",
             "android": "https://play.google.com/store/apps/details?id=com.genfare.mobile2.golynx"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "orleans",
+    "city": "Orléans",
+    "aliases": [
+      "orleans"
+    ],
+    "country": "FR",
+    "at": [
+      47.902,
+      1.909
+    ],
+    "networks": [
+      {
+        "name": "TAO (Orléans Métropole)",
+        "operator": "Keolis Métropole Orléans",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.orleans-metropole.fr/actions-et-services/mobilite-et-deplacements/tram-/-bus-/-transport-a-la-demande",
+        "summary": "Réseau de deux lignes de tramway et de bus TAO d’Orléans Métropole, avec horaires et plans.",
+        "apps": [
+          {
+            "name": "TAO Orléans",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1029503452",
+            "android": "https://play.google.com/store/apps/details?id=fr.tao.adm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "osaka",
+    "city": "Osaka",
+    "aliases": [
+      "osaka"
+    ],
+    "country": "JP",
+    "at": [
+      34.694,
+      135.501
+    ],
+    "networks": [
+      {
+        "name": "Osaka Metro",
+        "operator": "OSAKA METRO CO.,LTD.",
+        "modes": [
+          "metro",
+          "tram",
+          "bus"
+        ],
+        "url": "https://subway.osakametro.co.jp/en/guide/routemap.php",
+        "summary": "Métro, New Tram et bus d’Osaka exploités par Osaka Metro : plans, tarifs et informations de service.",
+        "apps": [
+          {
+            "name": "e METRO",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1645752142",
+            "android": "https://play.google.com/store/apps/details?id=jp.co.osakametro.maas.emetro.app"
           }
         ]
       }
@@ -3239,6 +7952,99 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "oulan-bator",
+    "city": "Oulan-Bator",
+    "aliases": [
+      "oulan-bator",
+      "ulaanbaatar",
+      "ulan bator"
+    ],
+    "country": "MN",
+    "at": [
+      47.908,
+      106.883
+    ],
+    "networks": [
+      {
+        "name": "Bus d’Oulan-Bator",
+        "operator": "Ulaanbaatar municipality, Public Transport Department",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.transport.ub.gov.mn/p/96",
+        "summary": "Réseau de bus public d’Oulan-Bator, géré par la municipalité : lignes, horaires et service de l’aéroport.",
+        "apps": [
+          {
+            "name": "UBCARD",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id6480404534",
+            "android": "https://play.google.com/store/apps/details?id=com.publictransport.bus_passenger"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "padoue",
+    "city": "Padoue",
+    "aliases": [
+      "padoue",
+      "padova",
+      "padua"
+    ],
+    "country": "IT",
+    "at": [
+      45.408,
+      11.886
+    ],
+    "networks": [
+      {
+        "name": "Busitalia Veneto - Padova",
+        "operator": "Busitalia Veneto S.p.A.",
+        "modes": [
+          "bus",
+          "tram"
+        ],
+        "url": "https://www.fsbusitalia.it/it/veneto/orari-e-linee.html",
+        "summary": "Réseau urbain de Padoue : bus et tramway, exploités par Busitalia Veneto (groupe FS).",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "palerme",
+    "city": "Palerme",
+    "aliases": [
+      "palerme",
+      "palermo"
+    ],
+    "country": "IT",
+    "at": [
+      38.117,
+      13.364
+    ],
+    "networks": [
+      {
+        "name": "AMAT Palermo",
+        "operator": "AMAT Palermo S.p.A.",
+        "modes": [
+          "bus",
+          "tram"
+        ],
+        "url": "https://www.amat.pa.it/",
+        "summary": "Réseau de bus et de tramways de Palerme exploité par AMAT, avec 4 lignes de tram.",
+        "apps": [
+          {
+            "name": "MyAMAT",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id6478278474",
+            "android": "https://play.google.com/store/apps/details?id=net.pluservice.amatpalermo"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "palma",
     "city": "Palma de Majorque",
     "aliases": [
@@ -3261,6 +8067,186 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "planner",
             "ios": "https://apps.apple.com/es/app/emt-palma-app/id6739418294",
             "android": "https://play.google.com/store/apps/details?id=es.emtpalma.app"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "papeete",
+    "city": "Papeete",
+    "aliases": [
+      "papeete"
+    ],
+    "country": "PF",
+    "at": [
+      -17.535,
+      -149.568
+    ],
+    "networks": [
+      {
+        "name": "Tere Tahiti (RTCT)",
+        "operator": "Réseau de Transport en Commun de Tahiti (RTCT)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.service-public.pf/dtt/les-transports-en-commun",
+        "summary": "Réseau de bus Tere Tahiti, 21 lignes régulières exploitées par la RTCT à Tahiti.",
+        "apps": [
+          {
+            "name": "Tere Tahiti Mobilités",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6737310055",
+            "android": "https://play.google.com/store/apps/details?id=pf.rtct.teretahitimobilites"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "patras",
+    "city": "Patras",
+    "aliases": [
+      "patra",
+      "patras"
+    ],
+    "country": "GR",
+    "at": [
+      38.246,
+      21.735
+    ],
+    "networks": [
+      {
+        "name": "Astiko KTEL Patras",
+        "operator": "Αστικό ΚΤΕΛ Πάτρας Α.Ε.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.astikopatras.gr/",
+        "summary": "Réseau de bus urbains de Patras, exploité par l’ASTIKO KTEL Patras, avec fiches et horaires par ligne.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "pau",
+    "city": "Pau",
+    "aliases": [
+      "pau"
+    ],
+    "country": "FR",
+    "at": [
+      43.301,
+      -0.37
+    ],
+    "networks": [
+      {
+        "name": "Idelis (Pau Béarn Pyrénées)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.idelis.fr/",
+        "summary": "Réseau de bus Idelis de l’agglomération paloise, avec fiches horaires par ligne.",
+        "apps": [
+          {
+            "name": "Idelis",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=com.actigraph.idelis.tabbarapp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pekin",
+    "city": "Pékin",
+    "aliases": [
+      "beijing",
+      "pekin"
+    ],
+    "country": "CN",
+    "at": [
+      39.907,
+      116.397
+    ],
+    "networks": [
+      {
+        "name": "Beijing Subway",
+        "operator": "Beijing Mass Transit Railway Operation Corp. Ltd.",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.bjsubway.com/en/",
+        "summary": "Métro de Pékin exploité par la Beijing MTR Operation Corp. : lignes, plans, tarifs et service voyageurs.",
+        "apps": [
+          {
+            "name": "北京地铁-官方APP (Beijing Subway Official APP)",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id739919563"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "perpignan",
+    "city": "Perpignan",
+    "aliases": [
+      "perpignan"
+    ],
+    "country": "FR",
+    "at": [
+      42.697,
+      2.895
+    ],
+    "networks": [
+      {
+        "name": "Sankéo (Perpignan Méditerranée Métropole)",
+        "operator": "Keolis Perpignan Méditerranée",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.sankeo.com/",
+        "summary": "Réseau de bus Sankéo de Perpignan Méditerranée Métropole, avec fiches horaires et plans par ligne.",
+        "apps": [
+          {
+            "name": "Sankéo",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id6446176616",
+            "android": "https://play.google.com/store/apps/details?id=fr.airweb.perpignan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "perth",
+    "city": "Perth",
+    "aliases": [
+      "perth"
+    ],
+    "country": "AU",
+    "at": [
+      -31.952,
+      115.861
+    ],
+    "networks": [
+      {
+        "name": "Transperth",
+        "operator": "Public Transport Authority (PTA) de Western Australia",
+        "modes": [
+          "bus",
+          "train",
+          "ferry"
+        ],
+        "url": "https://transperth.wa.gov.au/",
+        "summary": "Réseau de bus, trains et ferries de Perth, géré par la Public Transport Authority d’Australie-Occidentale.",
+        "apps": [
+          {
+            "name": "Transperth",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id786024974",
+            "android": "https://play.google.com/store/apps/details?id=au.gov.wa.pta.transperth"
           }
         ]
       }
@@ -3302,6 +8288,37 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "phnom-penh",
+    "city": "Phnom Penh",
+    "aliases": [
+      "phnom penh"
+    ],
+    "country": "KH",
+    "at": [
+      11.562,
+      104.916
+    ],
+    "networks": [
+      {
+        "name": "Phnom Penh City Bus",
+        "operator": "Phnom Penh City Bus Authority",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://citybus.phnompenh.gov.kh/en",
+        "summary": "Réseau de bus public de Phnom Penh : 13 lignes régulières et une ligne aéroport.",
+        "apps": [
+          {
+            "name": "City Bus Official App",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1608841286",
+            "android": "https://play.google.com/store/apps/details?id=kh.gov.ppcba.citybus"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "phoenix",
     "city": "Phoenix",
     "aliases": [
@@ -3330,6 +8347,29 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "android": "https://play.google.com/store/apps/details?id=org.valleymetro.app"
           }
         ]
+      }
+    ]
+  },
+  {
+    "key": "phuket",
+    "city": "Phuket",
+    "aliases": [
+      "phuket"
+    ],
+    "country": "TH",
+    "at": [
+      7.891,
+      98.398
+    ],
+    "networks": [
+      {
+        "name": "SmartBus Phuket",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://smartbus-web.phuket.cloud/",
+        "summary": "Service de bus public intelligent à Phuket : suivi en temps réel, lignes et horaires par arrêt.",
+        "apps": []
       }
     ]
   },
@@ -3366,6 +8406,30 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
         ],
         "url": "https://m.pisa-mover.com/en/about-us/",
         "summary": "Navette automatique (people mover) entre l'aéroport Galileo Galilei et la gare centrale de Pise.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "plovdiv",
+    "city": "Plovdiv",
+    "aliases": [
+      "plovdiv"
+    ],
+    "country": "BG",
+    "at": [
+      42.154,
+      24.75
+    ],
+    "networks": [
+      {
+        "name": "Bus de Plovdiv",
+        "operator": "Община Пловдив (Municipality of Plovdiv)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.plovdiv.bg/",
+        "summary": "Réseau de bus urbains de Plovdiv, géré par la municipalité, avec lignes, horaires, plans et arrêts.",
         "apps": []
       }
     ]
@@ -3415,6 +8479,68 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/fr/app/karulis/id1509009176",
             "android": "https://play.google.com/store/apps/details?id=sg.emsystem.eM_USR_Android_KARULIS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "poitiers",
+    "city": "Poitiers",
+    "aliases": [
+      "poitiers"
+    ],
+    "country": "FR",
+    "at": [
+      46.581,
+      0.335
+    ],
+    "networks": [
+      {
+        "name": "Vitalis (Grand Poitiers)",
+        "operator": "Régie des Transports Poitevins",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.vitalis-poitiers.fr/",
+        "summary": "Réseau de bus Vitalis du Grand Poitiers, avec fiches horaires par ligne et plans interactifs.",
+        "apps": [
+          {
+            "name": "Vitalis",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id828954126",
+            "android": "https://play.google.com/store/apps/details?id=fr.catp.airweb.vitalis"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "port-louis",
+    "city": "Port-Louis",
+    "aliases": [
+      "port louis"
+    ],
+    "country": "MU",
+    "at": [
+      -20.162,
+      57.499
+    ],
+    "networks": [
+      {
+        "name": "CNT Bus",
+        "operator": "National Transport Corporation (CNT)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://buscnt.mu/",
+        "summary": "Réseau national de bus de Maurice exploité par la CNT, avec départs à Port-Louis.",
+        "apps": [
+          {
+            "name": "MoBis",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6459828760",
+            "android": "https://play.google.com/store/apps/details?id=com.softland.mobis"
           }
         ]
       }
@@ -3524,6 +8650,43 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "poznan",
+    "city": "Poznań",
+    "aliases": [
+      "poznan"
+    ],
+    "country": "PL",
+    "at": [
+      52.407,
+      16.93
+    ],
+    "networks": [
+      {
+        "name": "ZTM Poznań / MPK Poznań",
+        "operator": "MPK Poznań Sp. z o.o.",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.ztm.poznan.pl/",
+        "summary": "Tramways et bus urbains de Poznań : l’autorité ZTM publie les lignes et horaires, l’opérateur est MPK Poznań.",
+        "apps": [
+          {
+            "name": "PEKA",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id6444045517",
+            "android": "https://play.google.com/store/apps/details?id=pl.poznan.peka.app"
+          },
+          {
+            "name": "myMPK",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1469040691"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "prague",
     "city": "Prague",
     "aliases": [
@@ -3602,6 +8765,37 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "pune",
+    "city": "Pune",
+    "aliases": [
+      "poona",
+      "pune"
+    ],
+    "country": "IN",
+    "at": [
+      18.52,
+      73.855
+    ],
+    "networks": [
+      {
+        "name": "PMPML (bus urbains)",
+        "operator": "Pune Mahanagar Parivahan Mahamandal Ltd (PMPML)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.pmpml.org/en/services/regular-buses/",
+        "summary": "Bus urbains de Pune (PMPML) : lignes régulières, Rainbow BRT, nuit et aéroport.",
+        "apps": [
+          {
+            "name": "PMP E-Connect",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=com.pmp.econnect"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "quebec",
     "city": "Québec",
     "aliases": [
@@ -3633,6 +8827,59 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "name": "RTC Nomade paiement",
             "role": "tickets",
             "ios": "https://apps.apple.com/us/app/rtc-nomade-paiement/id1515533599"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "queenstown",
+    "city": "Queenstown",
+    "aliases": [
+      "queenstown"
+    ],
+    "country": "NZ",
+    "at": [
+      -45.03,
+      168.663
+    ],
+    "networks": [
+      {
+        "name": "Orbus Queenstown",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.orc.govt.nz/public-transport/queenstown-buses",
+        "summary": "Réseau de bus Orbus de Queenstown, horaires publiés par l’Otago Regional Council.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "quimper",
+    "city": "Quimper",
+    "aliases": [
+      "quimper"
+    ],
+    "country": "FR",
+    "at": [
+      47.996,
+      -4.098
+    ],
+    "networks": [
+      {
+        "name": "QUB (Quimper Bretagne Occidentale)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.qub.fr/",
+        "summary": "Réseau de bus QUB de Quimper Bretagne Occidentale, avec lignes, horaires et plans interactifs.",
+        "apps": [
+          {
+            "name": "QUB l'appli",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1046521320",
+            "android": "https://play.google.com/store/apps/details?id=fr.qub.adm"
           }
         ]
       }
@@ -3676,6 +8923,37 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "rabat",
+    "city": "Rabat",
+    "aliases": [
+      "rabat"
+    ],
+    "country": "MA",
+    "at": [
+      34.013,
+      -6.833
+    ],
+    "networks": [
+      {
+        "name": "Tramway Rabat-Salé",
+        "operator": "Transdev Rabat Salé",
+        "modes": [
+          "tram"
+        ],
+        "url": "https://www.tram-way.ma/en/timetable/",
+        "summary": "Tramway de Rabat-Salé, exploité par Transdev : horaires, billets et abonnements.",
+        "apps": [
+          {
+            "name": "Tram Mobile",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id1588746412",
+            "android": "https://play.google.com/store/apps/details?id=fr.airweb.rabat"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "recife",
     "city": "Recife",
     "aliases": [
@@ -3707,6 +8985,70 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
         "url": "https://www.granderecife.pe.gov.br/transporte/sistema-estrutural-integrado/terminais/",
         "summary": "Les bus de la métropole de Recife et leurs terminaux intégrés.",
         "apps": []
+      }
+    ]
+  },
+  {
+    "key": "reims",
+    "city": "Reims",
+    "aliases": [
+      "reims"
+    ],
+    "country": "FR",
+    "at": [
+      49.265,
+      4.029
+    ],
+    "networks": [
+      {
+        "name": "Grand Reims Mobilités (Citura)",
+        "operator": "Transdev Grand Reims",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.grandreims.fr/",
+        "summary": "Réseau de tramway et de bus du Grand Reims (Citura), avec lignes et horaires.",
+        "apps": [
+          {
+            "name": "Grand Reims Mobilités",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1182300033",
+            "android": "https://play.google.com/store/apps/details?id=fr.cityway.android_v2.citura"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "rennes",
+    "city": "Rennes",
+    "aliases": [
+      "rennes"
+    ],
+    "country": "FR",
+    "at": [
+      48.114,
+      -1.681
+    ],
+    "networks": [
+      {
+        "name": "STAR (Rennes Métropole)",
+        "operator": "Keolis Rennes",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://www.star.fr/",
+        "summary": "Réseau de bus et de métro (deux lignes) de Rennes Métropole, avec horaires et plans.",
+        "apps": [
+          {
+            "name": "STAR : bus, métro à Rennes",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1237675720",
+            "android": "https://play.google.com/store/apps/details?id=com.keolisrennes.starmobilites"
+          }
+        ]
       }
     ]
   },
@@ -3764,6 +9106,30 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "rijeka",
+    "city": "Rijeka",
+    "aliases": [
+      "rijeka"
+    ],
+    "country": "HR",
+    "at": [
+      45.327,
+      14.442
+    ],
+    "networks": [
+      {
+        "name": "Autotrolej Rijeka",
+        "operator": "Autotrolej d.o.o.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.autotrolej.hr/",
+        "summary": "Réseau de bus urbains et interurbains de Rijeka, exploité par Autotrolej, avec horaires par ligne.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "rio-de-janeiro",
     "city": "Rio de Janeiro",
     "aliases": [
@@ -3811,6 +9177,38 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "riyad",
+    "city": "Riyad",
+    "aliases": [
+      "riyad",
+      "riyadh"
+    ],
+    "country": "SA",
+    "at": [
+      24.631,
+      46.713
+    ],
+    "networks": [
+      {
+        "name": "Riyadh Metro et bus",
+        "operator": "Royal Commission for Riyadh City",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://www.rpt.sa/",
+        "summary": "Métro et bus de Riyad gérés par la Royal Commission for Riyadh City : billets, passes et réseau.",
+        "apps": [
+          {
+            "name": "Darb",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1549817739"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "rosario",
     "city": "Rosario",
     "aliases": [
@@ -3836,6 +9234,143 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "planner",
             "ios": "https://apps.apple.com/ar/app/movi-rosario/id1340406528",
             "android": "https://play.google.com/store/apps/details?id=com.emr.movirosario"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "rotorua",
+    "city": "Rotorua",
+    "aliases": [
+      "rotorua"
+    ],
+    "country": "NZ",
+    "at": [
+      -38.139,
+      176.245
+    ],
+    "networks": [
+      {
+        "name": "Rotorua CityRide (Bay Bus)",
+        "operator": "Bay of Plenty Regional Council",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://baybus.co.nz/",
+        "summary": "Réseau de bus urbain CityRide de Rotorua, horaires publiés sur le site Bay Bus du conseil régional.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "rotterdam",
+    "city": "Rotterdam",
+    "aliases": [
+      "rotterdam"
+    ],
+    "country": "NL",
+    "at": [
+      51.922,
+      4.479
+    ],
+    "networks": [
+      {
+        "name": "RET - Rotterdam",
+        "operator": "RET (Rotterdamse Elektrische Tram)",
+        "modes": [
+          "metro",
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.ret.nl/",
+        "summary": "Réseau de métro, tramways et bus de Rotterdam exploité par RET, avec billets mobiles et titres de voyage.",
+        "apps": [
+          {
+            "name": "RET",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1619325571",
+            "android": "https://play.google.com/store/apps/details?id=nl.infoplazamob.ret"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "rouen",
+    "city": "Rouen",
+    "aliases": [
+      "rouen"
+    ],
+    "country": "FR",
+    "at": [
+      49.443,
+      1.103
+    ],
+    "networks": [
+      {
+        "name": "Astuce (Métropole Rouen Normandie)",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://www.myastuce.fr/",
+        "summary": "Réseau de métro, de lignes TEOR et de bus de la Métropole Rouen Normandie, avec horaires par ligne et par arrêt.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "rovaniemi",
+    "city": "Rovaniemi",
+    "aliases": [
+      "rovaniemi"
+    ],
+    "country": "FI",
+    "at": [
+      66.499,
+      25.689
+    ],
+    "networks": [
+      {
+        "name": "Linkkari (Rovaniemi)",
+        "operator": "Rovaniemen kaupunki",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://international.rovaniemi.fi/Arctic-Hometown/Living/Transportation-and-Parking",
+        "summary": "Réseau de bus urbain Linkkari de Rovaniemi, organisé par la ville, avec horaires et plans.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "saint-denis-reunion",
+    "city": "Saint-Denis de La Réunion",
+    "aliases": [
+      "saint denis",
+      "saint-denis de la reunion"
+    ],
+    "country": "RE",
+    "at": [
+      -20.879,
+      55.448
+    ],
+    "networks": [
+      {
+        "name": "Car Jaune",
+        "operator": "Cap Run (délégataire depuis septembre 2025)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.carjaune.re",
+        "summary": "Réseau régional de bus Car Jaune de La Réunion, géré par la Région Réunion.",
+        "apps": [
+          {
+            "name": "Car Jaune",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1053560123",
+            "android": "https://play.google.com/store/apps/details?id=fr.cityway.android_v2.carjaune"
           }
         ]
       }
@@ -3874,6 +9409,126 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "saint-etienne",
+    "city": "Saint-Étienne",
+    "aliases": [
+      "saint etienne"
+    ],
+    "country": "FR",
+    "at": [
+      45.434,
+      4.39
+    ],
+    "networks": [
+      {
+        "name": "STAS (Saint-Étienne Métropole)",
+        "operator": "Saint-Étienne Métropole (réseau STAS)",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.reseau-stas.fr/",
+        "summary": "Réseau de tramways et de bus de Saint-Étienne Métropole, avec horaires par ligne et par arrêt.",
+        "apps": [
+          {
+            "name": "Moovizy Saint-Etienne",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id944230356",
+            "android": "https://play.google.com/store/apps/details?id=fr.cityway.android_v2.stas"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "saint-malo",
+    "city": "Saint-Malo",
+    "aliases": [
+      "saint malo"
+    ],
+    "country": "FR",
+    "at": [
+      48.649,
+      -2.026
+    ],
+    "networks": [
+      {
+        "name": "MAT - Malo Agglo Transports (Saint-Malo Agglomération)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.reseau-mat.fr/",
+        "summary": "Réseau de bus MAT de Saint-Malo Agglomération, avec plan général et fiches horaires par ligne.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "saint-pierre-reunion",
+    "city": "Saint-Pierre de La Réunion",
+    "aliases": [
+      "saint pierre",
+      "saint-pierre de la reunion"
+    ],
+    "country": "RE",
+    "at": [
+      -21.342,
+      55.478
+    ],
+    "networks": [
+      {
+        "name": "Car Jaune",
+        "operator": "Cap Run (délégataire depuis septembre 2025)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.carjaune.re",
+        "summary": "Réseau régional de bus Car Jaune de La Réunion, géré par la Région Réunion.",
+        "apps": [
+          {
+            "name": "Car Jaune",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1053560123",
+            "android": "https://play.google.com/store/apps/details?id=fr.cityway.android_v2.carjaune"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "saint-sebastien",
+    "city": "Saint-Sébastien",
+    "aliases": [
+      "donostia",
+      "saint-sebastien",
+      "san sebastian"
+    ],
+    "country": "ES",
+    "at": [
+      43.313,
+      -1.975
+    ],
+    "networks": [
+      {
+        "name": "Dbus - Donostia / Saint-Sébastien",
+        "operator": "Compañía del Tranvía de San Sebastián, S.A.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://dbus.eus/en/",
+        "summary": "Réseau de bus urbains de Saint-Sébastien (Donostia) exploité par Dbus, avec billets QR et horaires par ligne.",
+        "apps": [
+          {
+            "name": "App oficial de Dbus",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id948750176",
+            "android": "https://play.google.com/store/apps/details?id=com.indra.dbus"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "salvador-de-bahia",
     "city": "Salvador de Bahia",
     "aliases": [
@@ -3900,6 +9555,39 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "tickets",
             "ios": "https://apps.apple.com/pt/app/motiva-trilhos/id1596353450",
             "android": "https://play.google.com/store/apps/details?id=br.com.grupoccr.viamobilidade"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "salzbourg",
+    "city": "Salzbourg",
+    "aliases": [
+      "salzbourg",
+      "salzburg"
+    ],
+    "country": "AT",
+    "at": [
+      47.799,
+      13.044
+    ],
+    "networks": [
+      {
+        "name": "Salzburger Verkehrsverbund",
+        "operator": "Salzburger Verkehrsverbund GmbH",
+        "modes": [
+          "bus",
+          "train"
+        ],
+        "url": "https://salzburg-verkehr.at/linienfahrplaene-downloadliste/",
+        "summary": "Réseau régional de bus et de trains S-Bahn de Salzbourg et ses environs, géré par le Salzburger Verkehrsverbund.",
+        "apps": [
+          {
+            "name": "Salzburg Verkehr",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id484532993",
+            "android": "https://play.google.com/store/apps/details?id=de.hafas.android.svv"
           }
         ]
       }
@@ -4089,6 +9777,68 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "santa-cruz-de-tenerife",
+    "city": "Santa Cruz de Ténérife",
+    "aliases": [
+      "santa cruz de tenerife"
+    ],
+    "country": "ES",
+    "at": [
+      28.468,
+      -16.255
+    ],
+    "networks": [
+      {
+        "name": "TITSA",
+        "operator": "Transportes Interurbanos de Tenerife S.A.U.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.titsa.com/index.php",
+        "summary": "Réseau de bus de Ténérife, dont les lignes urbaines de Santa Cruz, exploité par TITSA.",
+        "apps": [
+          {
+            "name": "Titsa",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1501531096",
+            "android": "https://play.google.com/store/apps/details?id=com.titsa.app.android"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "santander",
+    "city": "Santander",
+    "aliases": [
+      "santander"
+    ],
+    "country": "ES",
+    "at": [
+      43.466,
+      -3.805
+    ],
+    "networks": [
+      {
+        "name": "TUS - Transporte Urbano de Santander",
+        "operator": "Servicio Municipal de Transportes Urbanos de Santander (Ayuntamiento de Santander)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://tus.santander.es/",
+        "summary": "Réseau de bus urbains de Santander, géré par le service municipal TUS.",
+        "apps": [
+          {
+            "name": "TUSantander",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1520435318",
+            "android": "https://play.google.com/store/apps/details?id=es.santander.tusantander"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "santiago-du-chili",
     "city": "Santiago du Chili",
     "aliases": [
@@ -4166,6 +9916,68 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "sapporo",
+    "city": "Sapporo",
+    "aliases": [
+      "sapporo"
+    ],
+    "country": "JP",
+    "at": [
+      43.067,
+      141.35
+    ],
+    "networks": [
+      {
+        "name": "Sapporo Municipal Subway",
+        "operator": "Sapporo City Transportation Bureau",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.city.sapporo.jp/st/subway/gaiyo/gaiyo.html",
+        "summary": "Métro municipal de Sapporo, trois lignes à pneus, exploité par le Bureau des transports de la ville de Sapporo.",
+        "apps": [
+          {
+            "name": "さっぽろえきバスnavi",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=jp.sapporo.city.ekibus.app"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "saragosse",
+    "city": "Saragosse",
+    "aliases": [
+      "saragosse",
+      "zaragoza"
+    ],
+    "country": "ES",
+    "at": [
+      41.656,
+      -0.877
+    ],
+    "networks": [
+      {
+        "name": "Autobuses Urbanos de Zaragoza et tranvía",
+        "operator": "Avanza Zaragoza",
+        "modes": [
+          "bus",
+          "tram"
+        ],
+        "url": "https://www.zaragoza.es/sede/portal/movilidad/tranvia/",
+        "summary": "Réseau de bus urbains et la ligne de tramway de Saragosse, gérés par Avanza Zaragoza pour la mairie.",
+        "apps": [
+          {
+            "name": "Zaragoza Urban Buses",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id546618215"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "sarajevo",
     "city": "Sarajevo",
     "aliases": [
@@ -4235,6 +10047,39 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "seoul",
+    "city": "Séoul",
+    "aliases": [
+      "seoul",
+      "seoul-si"
+    ],
+    "country": "KR",
+    "at": [
+      37.566,
+      126.978
+    ],
+    "networks": [
+      {
+        "name": "Seoul Metropolitan Subway (TOPIS)",
+        "operator": "Seoul Metropolitan Government",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://topis.seoul.go.kr/openEngSubway.do",
+        "summary": "Métro de Séoul : informations officielles sur les lignes et les correspondances publiées par le gouvernement métropolitain.",
+        "apps": [
+          {
+            "name": "Seoul Subway - Official App (또타지하철)",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1174757125",
+            "android": "https://play.google.com/store/apps/details?id=com.seoulmetro.safety_keeper"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "seville",
     "city": "Séville",
     "aliases": [
@@ -4274,6 +10119,126 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/es/app/metro-de-sevilla/id1524252691",
             "android": "https://play.google.com/store/apps/details?id=com.opinno.metrosevilla"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "shanghai",
+    "city": "Shanghai",
+    "aliases": [
+      "shanghai"
+    ],
+    "country": "CN",
+    "at": [
+      31.222,
+      121.458
+    ],
+    "networks": [
+      {
+        "name": "Shanghai Metro",
+        "operator": "Shentong Metro Group",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://english.shanghai.gov.cn/en-Transportation/index.html",
+        "summary": "Métro de Shanghai, exploité par le groupe Shentong Metro, avec informations officielles sur les transports de la municipalité.",
+        "apps": [
+          {
+            "name": "Shanghai Metro DADUHUI",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1202750238"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "shenzhen",
+    "city": "Shenzhen",
+    "aliases": [
+      "shenzhen"
+    ],
+    "country": "CN",
+    "at": [
+      22.546,
+      114.068
+    ],
+    "networks": [
+      {
+        "name": "Shenzhen Metro",
+        "operator": "Shenzhen Metro Group",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
+        "summary": "Métro de Shenzhen, exploité par le groupe Shenzhen Metro, présenté sur le portail officiel du gouvernement municipal.",
+        "apps": [
+          {
+            "name": "深圳地铁-官方APP",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id848926994"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "sienne",
+    "city": "Sienne",
+    "aliases": [
+      "siena",
+      "sienne"
+    ],
+    "country": "IT",
+    "at": [
+      43.318,
+      11.331
+    ],
+    "networks": [
+      {
+        "name": "Tiemme - Siena",
+        "operator": "Tiemme S.p.A.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.tiemmespa.it/i-nostri-servizi/buxi-siena/",
+        "summary": "Réseau de bus urbains de Sienne exploité par Tiemme, avec le service à réservation BUXI.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "singapour",
+    "city": "Singapour",
+    "aliases": [
+      "singapore",
+      "singapour",
+      "singapura"
+    ],
+    "country": "SG",
+    "at": [
+      1.29,
+      103.85
+    ],
+    "networks": [
+      {
+        "name": "LTA (MRT, LRT et bus)",
+        "operator": "Land Transport Authority (LTA)",
+        "modes": [
+          "metro",
+          "train",
+          "bus"
+        ],
+        "url": "https://www.lta.gov.sg/",
+        "summary": "Autorité des transports de Singapour : réseau MRT, LRT et bus, planification et services.",
+        "apps": [
+          {
+            "name": "MyTransport.SG",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1306661188",
+            "android": "https://play.google.com/store/apps/details?id=sg.gov.lta.mytransportsg"
           }
         ]
       }
@@ -4420,6 +10385,222 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "surabaya",
+    "city": "Surabaya",
+    "aliases": [
+      "surabaya"
+    ],
+    "country": "ID",
+    "at": [
+      -7.249,
+      112.751
+    ],
+    "networks": [
+      {
+        "name": "Teman Bus Surabaya",
+        "operator": "Seduluran Bus Suroboyo",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://temanbus.com/surabaya/",
+        "summary": "Service de bus urbain Teman Bus à Surabaya, répartie sur trois corridors.",
+        "apps": [
+          {
+            "name": "GOBIS Suroboyo",
+            "role": "planner",
+            "android": "https://play.google.com/store/apps/details?id=com.dishub.gobissurabaya"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "suzhou",
+    "city": "Suzhou",
+    "aliases": [
+      "suzhou"
+    ],
+    "country": "CN",
+    "at": [
+      31.304,
+      120.595
+    ],
+    "networks": [
+      {
+        "name": "Suzhou Rail Transit (Suzhou Metro)",
+        "operator": "Suzhou Rail Transit Group Co., Ltd.",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.sz-mtr.com/service/guide/map/index_en.html?line=8",
+        "summary": "Métro de Suzhou exploité par Suzhou Rail Transit : plan des lignes, tarifs et titres de transport.",
+        "apps": [
+          {
+            "name": "苏e行 (Suzhou Metro Official APP)",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1444380764"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "sydney",
+    "city": "Sydney",
+    "aliases": [
+      "sydney"
+    ],
+    "country": "AU",
+    "at": [
+      -33.868,
+      151.207
+    ],
+    "networks": [
+      {
+        "name": "Transport for NSW",
+        "operator": "Transport for NSW",
+        "modes": [
+          "metro",
+          "tram",
+          "bus",
+          "train",
+          "ferry"
+        ],
+        "url": "https://transportnsw.info/",
+        "summary": "Réseau de transport public de Sydney : trains, métro, tramway, bus et ferries, géré par Transport for NSW.",
+        "apps": [
+          {
+            "name": "Opal Travel",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id941006607",
+            "android": "https://play.google.com/store/apps/details?id=au.com.opal.travel"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "tachkent",
+    "city": "Tachkent",
+    "aliases": [
+      "tachkent",
+      "tashkent",
+      "toshkent"
+    ],
+    "country": "UZ",
+    "at": [
+      41.311,
+      69.279
+    ],
+    "networks": [
+      {
+        "name": "Métro de Tachkent",
+        "operator": "ГУП \"TOSHKENT METROPOLITENI\"",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://tashmetro.uz/",
+        "summary": "Métro de Tachkent (Toshkent Metropoliteni) : plan interactif, tarifs, moyens de paiement et lignes.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "taichung",
+    "city": "Taichung",
+    "aliases": [
+      "taichung",
+      "taizhong"
+    ],
+    "country": "TW",
+    "at": [
+      24.147,
+      120.684
+    ],
+    "networks": [
+      {
+        "name": "Taichung MRT",
+        "operator": "Taichung Mass Rapid Transit Corporation",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://english.taichung.gov.tw/1752139/post",
+        "summary": "Métro de Taichung (ligne verte), exploité par la société Taichung MRT, présenté sur le portail officiel de la ville.",
+        "apps": [
+          {
+            "name": "台中捷運 - Taichung MRT",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1532866812",
+            "android": "https://play.google.com/store/apps/details?id=tw.com.tmrt.app"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "tainan",
+    "city": "Tainan",
+    "aliases": [
+      "tainan"
+    ],
+    "country": "TW",
+    "at": [
+      22.993,
+      120.205
+    ],
+    "networks": [
+      {
+        "name": "Tainan City Bus",
+        "operator": "Tainan City Government",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://2384.tainan.gov.tw/NewTNBusWeb/othersInfoSiteLink.html",
+        "summary": "Bus urbains de Tainan : portail officiel de la ville avec horaires, itinéraires et informations temps réel.",
+        "apps": [
+          {
+            "name": "Tainan City Bus",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id492634854",
+            "android": "https://play.google.com/store/apps/details?id=tms.tw.governmentcase.TainanBus"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "taipei",
+    "city": "Taipei",
+    "aliases": [
+      "taibei",
+      "taipei"
+    ],
+    "country": "TW",
+    "at": [
+      25.053,
+      121.526
+    ],
+    "networks": [
+      {
+        "name": "Taipei Metro (Taipei MRT)",
+        "operator": "Taipei Rapid Transit Corporation",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://english.dorts.gov.taipei/",
+        "summary": "Métro de Taipei, géré par le Département des systèmes de transport rapide de la ville de Taipei.",
+        "apps": [
+          {
+            "name": "台北捷運Go (Go! Taipei Metro)",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id997212021",
+            "android": "https://play.google.com/store/apps/details?id=tw.com.trtc.is.android05"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "tallinn",
     "city": "Tallinn",
     "aliases": [
@@ -4443,6 +10624,177 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "android": "https://play.google.com/store/apps/details?id=com.pilet.ee.live"
           }
         ]
+      }
+    ]
+  },
+  {
+    "key": "tampere",
+    "city": "Tampere",
+    "aliases": [
+      "tampere"
+    ],
+    "country": "FI",
+    "at": [
+      61.499,
+      23.787
+    ],
+    "networks": [
+      {
+        "name": "Nysse (Tampereen seudun joukkoliikenne)",
+        "operator": "Tampereen seudun joukkoliikenne (TVV Oy)",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.nysse.fi/",
+        "summary": "Réseau de bus et de tramway de Tampere (Nysse), géré par le TVV, avec horaires et tracés par ligne.",
+        "apps": [
+          {
+            "name": "Nysse Mobiili",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id1447099214",
+            "android": "https://play.google.com/store/apps/details?id=nysse.fi.mobiili"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "tanger",
+    "city": "Tanger",
+    "aliases": [
+      "tanger",
+      "tangier"
+    ],
+    "country": "MA",
+    "at": [
+      35.767,
+      -5.8
+    ],
+    "networks": [
+      {
+        "name": "Bus urbains de Tanger (ALSA Tanger)",
+        "operator": "ALSA Maroc (ALSA Tanger)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.alsa.ma/",
+        "summary": "Bus urbains de Tanger exploités par Alsa Maroc sous contrat de gestion déléguée : lignes, arrêts et cartes.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "tartu",
+    "city": "Tartu",
+    "aliases": [
+      "tartu"
+    ],
+    "country": "EE",
+    "at": [
+      58.381,
+      26.725
+    ],
+    "networks": [
+      {
+        "name": "Tartu linnaliinibussid",
+        "operator": "Tartu linnavalitsus",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.tartu.ee/et/buss",
+        "summary": "Lignes de bus urbaines de Tartu, gérées par la ville, avec horaires par arrêt et par ligne et plan des lignes.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "tauranga",
+    "city": "Tauranga",
+    "aliases": [
+      "tauranga"
+    ],
+    "country": "NZ",
+    "at": [
+      -37.686,
+      176.167
+    ],
+    "networks": [
+      {
+        "name": "Bayhopper (Bay Bus)",
+        "operator": "Bay of Plenty Regional Council",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://baybus.co.nz/",
+        "summary": "Réseau de bus de Tauranga et Te Puke sous la marque Bayhopper, géré par le conseil régional.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "tbilissi",
+    "city": "Tbilissi",
+    "aliases": [
+      "tbilisi",
+      "tbilissi"
+    ],
+    "country": "GE",
+    "at": [
+      41.691,
+      44.834
+    ],
+    "networks": [
+      {
+        "name": "Tbilisi Transport Company (métro et bus)",
+        "operator": "Tbilisi Transport Company (TTC)",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://ttc.com.ge/",
+        "summary": "Métro et bus de Tbilissi, exploités par la Tbilisi Transport Company : tarifs et cartes Metromoney.",
+        "apps": [
+          {
+            "name": "Tbilisi Public Transport",
+            "role": "both",
+            "android": "https://play.google.com/store/apps/details?id=ge.com.ttc.transit"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "tel-aviv",
+    "city": "Tel Aviv",
+    "aliases": [
+      "tel aviv"
+    ],
+    "country": "IL",
+    "at": [
+      32.081,
+      34.781
+    ],
+    "networks": [
+      {
+        "name": "Ligne rouge (tramway, Dankal)",
+        "operator": "Tevel Metro (Dankal)",
+        "modes": [
+          "tram"
+        ],
+        "url": "https://www.dankal.co.il/red-line-map/?lang=en",
+        "summary": "Ligne rouge du tramway léger de Tel Aviv, exploitée par Dankal : plan de la ligne, horaires et titres Rav-Kav.",
+        "apps": []
+      },
+      {
+        "name": "Dan (bus de Tel Aviv)",
+        "operator": "Dan",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.dan.co.il/eng/news/news.aspx?new=6570",
+        "summary": "Réseau de bus de Tel Aviv exploité par Dan : avis de service, modifications de lignes et horaires.",
+        "apps": []
       }
     ]
   },
@@ -4479,6 +10831,82 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
         ],
         "url": "https://www.thessmetro.gr/en/?p=416",
         "summary": "Le métro de Thessalonique compte 18 stations souterraines : 13 sur la ligne 1 et 5 sur l'extension vers Kalamaria.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "timisoara",
+    "city": "Timișoara",
+    "aliases": [
+      "timisoara"
+    ],
+    "country": "RO",
+    "at": [
+      45.754,
+      21.226
+    ],
+    "networks": [
+      {
+        "name": "STPT Timișoara",
+        "operator": "Societatea de Transport Public Timișoara S.A.",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://stpt.ro/",
+        "summary": "Tramways, trolleybus et bus urbains de Timișoara, exploités par la STPT, avec horaires par ligne.",
+        "apps": [
+          {
+            "name": "Timișoara CityApp",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6819596194",
+            "android": "https://play.google.com/store/apps/details?id=ro.primariatm.cityapp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "tokyo",
+    "city": "Tokyo",
+    "aliases": [
+      "tokio",
+      "tokyo"
+    ],
+    "country": "JP",
+    "at": [
+      35.69,
+      139.692
+    ],
+    "networks": [
+      {
+        "name": "Tokyo Metro",
+        "operator": "Tokyo Metro Co., Ltd.",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.tokyometro.jp/",
+        "summary": "Neuf lignes de métro de Tokyo, exploitées par Tokyo Metro, avec recherche de stations et d’itinéraires.",
+        "apps": [
+          {
+            "name": "東京メトロmy!アプリ",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id439646577",
+            "android": "https://play.google.com/store/apps/details?id=com.tokyometro"
+          }
+        ]
+      },
+      {
+        "name": "Toei Subway",
+        "operator": "Toei Transportation (Tokyo Metropolitan Government Bureau of Transportation)",
+        "modes": [
+          "metro",
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.kotsu.metro.tokyo.jp/",
+        "summary": "Réseau de métro Toei, tramway Toden et bus de la ville de Tokyo, exploités par le Bureau des transports métropolitain.",
         "apps": []
       }
     ]
@@ -4566,6 +10994,287 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/fr/app/tiss%C3%A9o-m%C3%A9tro-tram-bus/id818553522",
             "android": "https://play.google.com/store/apps/details?id=fr.tisseo.android"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "tours",
+    "city": "Tours",
+    "aliases": [
+      "tours"
+    ],
+    "country": "FR",
+    "at": [
+      47.393,
+      0.688
+    ],
+    "networks": [
+      {
+        "name": "Fil Bleu",
+        "operator": "Keolis Tours",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.filbleu.fr/",
+        "summary": "Réseau de tramway et de bus de Tours Métropole, avec plans, lignes et horaires.",
+        "apps": [
+          {
+            "name": "Fil Bleu",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1055138264",
+            "android": "https://play.google.com/store/apps/details?id=com.codetroopers.transport.tours"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "trieste",
+    "city": "Trieste",
+    "aliases": [
+      "trieste"
+    ],
+    "country": "IT",
+    "at": [
+      45.65,
+      13.777
+    ],
+    "networks": [
+      {
+        "name": "TPL FVG - Trieste",
+        "operator": "TPL FVG",
+        "modes": [
+          "bus",
+          "tram",
+          "ferry"
+        ],
+        "url": "https://tplfvg.it/it/servizi/urbani/urbano-trieste/",
+        "summary": "Réseau urbain de bus de Trieste, tramway vers Opicina et liaison maritime vers Muggia, géré par TPL FVG.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "tromso",
+    "city": "Tromsø",
+    "aliases": [
+      "tromso",
+      "tromsø"
+    ],
+    "country": "NO",
+    "at": [
+      69.649,
+      18.955
+    ],
+    "networks": [
+      {
+        "name": "Troms Fylkestrafikk - Tromsø",
+        "operator": "Troms Fylkestrafikk",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://fylkestrafikk.no/menu/plan-your-journey/routes-and-travel-search/timetables/bus/",
+        "summary": "Réseau de bus urbains de Tromsø, géré par Troms Fylkestrafikk, avec recherche d’horaires de bus en ligne.",
+        "apps": [
+          {
+            "name": "Svipper",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id6502283055",
+            "android": "https://play.google.com/store/apps/details?id=no.trfylke.svipper.production"
+          },
+          {
+            "name": "Troms Billett",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id1451183907",
+            "android": "https://play.google.com/store/apps/details?id=no.fylkestrafikk.tromsbillett"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "trondheim",
+    "city": "Trondheim",
+    "aliases": [
+      "trondheim"
+    ],
+    "country": "NO",
+    "at": [
+      63.43,
+      10.395
+    ],
+    "networks": [
+      {
+        "name": "AtB Trondheimsområdet",
+        "operator": "AtB AS",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.atb.no/",
+        "summary": "Réseau de bus urbains et du tramway de Gråkallbanen à Trondheim, exploité par AtB, avec lignes et horaires par ligne.",
+        "apps": [
+          {
+            "name": "AtB",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1502395251",
+            "android": "https://play.google.com/store/apps/details?id=no.mittatb.store"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "troyes",
+    "city": "Troyes",
+    "aliases": [
+      "troyes"
+    ],
+    "country": "FR",
+    "at": [
+      48.299,
+      4.078
+    ],
+    "networks": [
+      {
+        "name": "TCAT (Troyes Champagne Métropole)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://tcat.fr/",
+        "summary": "Réseau de bus TCAT de Troyes Champagne Métropole, avec fiches horaires par ligne et plans.",
+        "apps": [
+          {
+            "name": "Mobilités by TCM & TCAT",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1064410903",
+            "android": "https://play.google.com/store/apps/details?id=fr.airweb.tcat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "tunis",
+    "city": "Tunis",
+    "aliases": [
+      "tunis"
+    ],
+    "country": "TN",
+    "at": [
+      36.819,
+      10.166
+    ],
+    "networks": [
+      {
+        "name": "Transtu (métro, TGM et bus du Grand Tunis)",
+        "operator": "Société de Transport de Tunis (TRANSTU)",
+        "modes": [
+          "metro",
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.transtu.tn/",
+        "summary": "Métro, TGM et bus du Grand Tunis exploités par la Transtu : réseaux, tarifs et horaires.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "turin",
+    "city": "Turin",
+    "aliases": [
+      "torino",
+      "turin"
+    ],
+    "country": "IT",
+    "at": [
+      45.07,
+      7.687
+    ],
+    "networks": [
+      {
+        "name": "GTT - Gruppo Torinese Trasporti",
+        "operator": "Gruppo Torinese Trasporti S.p.A.",
+        "modes": [
+          "metro",
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.gtt.to.it/cms/linee-e-orari/torino-e-cintura/urbana",
+        "summary": "Réseau urbain et suburbain de Turin : bus, tramways et métro automatique sans conducteur.",
+        "apps": [
+          {
+            "name": "TO Move",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1403883785",
+            "android": "https://play.google.com/store/apps/details?id=it.to.gtt.tomove"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "turku",
+    "city": "Turku",
+    "aliases": [
+      "turku"
+    ],
+    "country": "FI",
+    "at": [
+      60.451,
+      22.269
+    ],
+    "networks": [
+      {
+        "name": "Föli (Turku)",
+        "operator": "Föli (Turun joukkoliikenne)",
+        "modes": [
+          "bus",
+          "ferry"
+        ],
+        "url": "https://www.foli.fi/",
+        "summary": "Réseau de bus et bateaux-bus de Turku (Föli), avec horaires par ligne et planificateur de trajets.",
+        "apps": [
+          {
+            "name": "Föli",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id853235899",
+            "android": "https://play.google.com/store/apps/details?id=net.iqpai.turunjoukkoliikenne"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "utrecht",
+    "city": "Utrecht",
+    "aliases": [
+      "utrecht"
+    ],
+    "country": "NL",
+    "at": [
+      52.091,
+      5.122
+    ],
+    "networks": [
+      {
+        "name": "U-OV - Utrecht",
+        "operator": "U-OV (Transdev)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.u-ov.nl/",
+        "summary": "Réseau de bus de la ville et de la province d’Utrecht, exploité par U-OV, avec horaires par ligne.",
+        "apps": [
+          {
+            "name": "U-OV",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id6744519527",
+            "android": "https://play.google.com/store/apps/details?id=nl.infoplazamobility.app.uov"
           }
         ]
       }
@@ -4675,6 +11384,74 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "vannes",
+    "city": "Vannes",
+    "aliases": [
+      "vannes"
+    ],
+    "country": "FR",
+    "at": [
+      47.655,
+      -2.762
+    ],
+    "networks": [
+      {
+        "name": "Kicéo (Golfe du Morbihan - Vannes Agglomération)",
+        "operator": "Transdev GMVA Mobilités",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.kiceo.fr/",
+        "summary": "Réseau de bus Kicéo du Golfe du Morbihan - Vannes Agglomération, avec horaires par ligne et plan en ligne.",
+        "apps": [
+          {
+            "name": "Kicéo - Mobilités à Vannes",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1250367235",
+            "android": "https://play.google.com/store/apps/details?id=com.is.android.kiceo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "varna",
+    "city": "Varna",
+    "aliases": [
+      "varna"
+    ],
+    "country": "BG",
+    "at": [
+      43.219,
+      27.91
+    ],
+    "networks": [
+      {
+        "name": "Varna Traffic",
+        "operator": "Градски транспорт ЕАД",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.varnatraffic.com/",
+        "summary": "Bus et trolleybus urbains de Varna, exploités par la régie municipale, avec tracés et horaires par ligne.",
+        "apps": [
+          {
+            "name": "busVarna",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1527761327",
+            "android": "https://play.google.com/store/apps/details?id=com.busvarna.android"
+          },
+          {
+            "name": "TTickets Varna",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id6752992856",
+            "android": "https://play.google.com/store/apps/details?id=com.busvarnanew.ticket"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "varsovie",
     "city": "Varsovie",
     "aliases": [
@@ -4729,6 +11506,38 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/us/app/avm-venezia-official-app/id1051672947",
             "android": "https://play.google.com/store/apps/details?id=net.pluservice.Actv"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "verone",
+    "city": "Vérone",
+    "aliases": [
+      "verona",
+      "verone"
+    ],
+    "country": "IT",
+    "at": [
+      45.439,
+      10.994
+    ],
+    "networks": [
+      {
+        "name": "ATV Verona",
+        "operator": "ATV Srl (Azienda Trasporti Verona)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.atv.verona.it/",
+        "summary": "Réseau de bus urbains et suburbains de Vérone, exploité par ATV, avec navette vers l’aéroport.",
+        "apps": [
+          {
+            "name": "Ticket Bus Verona",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/app/id1504712303",
+            "android": "https://play.google.com/store/apps/details?id=net.pluservice.ticketbv"
           }
         ]
       }
@@ -4831,6 +11640,39 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "wellington",
+    "city": "Wellington",
+    "aliases": [
+      "wellington"
+    ],
+    "country": "NZ",
+    "at": [
+      -41.287,
+      174.776
+    ],
+    "networks": [
+      {
+        "name": "Metlink",
+        "operator": "Greater Wellington Regional Council",
+        "modes": [
+          "bus",
+          "train",
+          "ferry"
+        ],
+        "url": "https://www.metlink.org.nz/",
+        "summary": "Bus, trains et ferries de la région de Wellington, sous la marque Metlink du conseil régional.",
+        "apps": [
+          {
+            "name": "Metlink",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id1538375632",
+            "android": "https://play.google.com/store/apps/details?id=nz.org.metlink.app"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "winnipeg",
     "city": "Winnipeg",
     "aliases": [
@@ -4858,6 +11700,169 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "android": "https://play.google.com/store/apps/details?id=com.winnipegtransit.busguide"
           }
         ]
+      }
+    ]
+  },
+  {
+    "key": "wroclaw",
+    "city": "Wrocław",
+    "aliases": [
+      "wroclaw",
+      "wrocław"
+    ],
+    "country": "PL",
+    "at": [
+      51.103,
+      17.03
+    ],
+    "networks": [
+      {
+        "name": "MPK Wrocław",
+        "operator": "Miejskie Przedsiębiorstwo Komunikacyjne Sp. z o.o.",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://mpk.wroc.pl/",
+        "summary": "Tramways et bus urbains de Wrocław, exploités par MPK Wrocław, avec service d’information aux voyageurs.",
+        "apps": [
+          {
+            "name": "iMPK",
+            "role": "planner",
+            "ios": "https://apps.apple.com/app/id921367425"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "wuhan",
+    "city": "Wuhan",
+    "aliases": [
+      "wuhan"
+    ],
+    "country": "CN",
+    "at": [
+      30.583,
+      114.267
+    ],
+    "networks": [
+      {
+        "name": "Wuhan Metro",
+        "operator": "武汉地铁集团",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.wuhanrt.com/",
+        "summary": "Métro de Wuhan exploité par le groupe Wuhan Metro : lignes, plan du réseau et tarifs officiels.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "xian",
+    "city": "Xi'an",
+    "aliases": [
+      "xi'an",
+      "xian"
+    ],
+    "country": "CN",
+    "at": [
+      34.258,
+      108.929
+    ],
+    "networks": [
+      {
+        "name": "Xi'an Metro",
+        "operator": "Xi'an Rail Transit Group",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.xianrail.com/",
+        "summary": "Métro de Xi’an exploité par Xi’an Rail Transit Group : lignes, tarifs et informations d’exploitation.",
+        "apps": [
+          {
+            "name": "西安地铁-官方App (Xi'an Metro Official App)",
+            "role": "both",
+            "ios": "https://apps.apple.com/app/id1325483350"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "yogyakarta",
+    "city": "Yogyakarta",
+    "aliases": [
+      "jogja",
+      "jogjakarta",
+      "yogya",
+      "yogyakarta"
+    ],
+    "country": "ID",
+    "at": [
+      -7.801,
+      110.365
+    ],
+    "networks": [
+      {
+        "name": "Trans Jogja",
+        "operator": "Dinas Perhubungan DIY (autorité)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://dishub.jogjaprov.go.id/trans-jogja",
+        "summary": "Réseau de bus Trans Jogja (BRT) de Yogyakarta, géré par l’agence provinciale des transports.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "yokohama",
+    "city": "Yokohama",
+    "aliases": [
+      "yokohama"
+    ],
+    "country": "JP",
+    "at": [
+      35.433,
+      139.65
+    ],
+    "networks": [
+      {
+        "name": "Yokohama Municipal Subway and Bus",
+        "operator": "Yokohama City Transportation Bureau",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://www.city.yokohama.lg.jp/lang/residents/en/bus-subway/subway/index.html",
+        "summary": "Métro et bus municipaux de Yokohama, exploités par le Bureau des transports de la ville de Yokohama.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "zadar",
+    "city": "Zadar",
+    "aliases": [
+      "zadar"
+    ],
+    "country": "HR",
+    "at": [
+      44.116,
+      15.225
+    ],
+    "networks": [
+      {
+        "name": "Liburnija Zadar - gradske linije",
+        "operator": "Liburnija d.o.o.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://liburnija-zadar.hr/",
+        "summary": "Lignes de bus urbains de Zadar, exploitées par Liburnija, avec liste des lignes et horaires par ligne.",
+        "apps": []
       }
     ]
   },

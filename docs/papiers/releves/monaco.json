@@ -1,0 +1,17 @@
+{
+ "slug": "monaco",
+ "document": "id-or-passport",
+ "documentQuote": "En cas de voyage uniquement avec une carte nationale d’identité, il est important de télécharger et d’imprimer la notice multilingue",
+ "notes": [
+  {
+   "text": "Pas de visa pour entrer à Monaco.",
+   "quote": "Pour les ressortissants français, l’entrée en Principauté ne nécessite aucun visa."
+  },
+  {
+   "text": "Avec une CNI à date dépassée mais prolongée, le passeport est conseillé.",
+   "quote": "il est fortement recommandé de préférer l’utilisation d’un passeport valide à celle d’une CNI portant une date de fin de validité dépassée"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

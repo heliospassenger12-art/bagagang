@@ -1,0 +1,30 @@
+{
+ "city": "Durban",
+ "aliases": [
+  "durban"
+ ],
+ "country": "ZA",
+ "at": [
+  -29.858,
+  31.029
+ ],
+ "networks": [
+  {
+   "name": "GO!Durban",
+   "operator": "GO!Durban",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://godurban.co.za/",
+   "fr": "Réseau de bus de Durban : People Mover en centre-ville, lignes Umlazi, Newlands et autres.",
+   "source": "https://godurban.co.za/services-and-timetables/",
+   "proof": "Services and Timetables - GO!DurbanGO!Durban",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app GO!Durban trouvée sur l'App Store ni Google Play.",
+  "Page des services datée ; noms de lignes non concordants entre sources."
+ ],
+ "key": "durban"
+}

@@ -1,0 +1,38 @@
+{
+ "key": "da-nang",
+ "city": "Da Nang",
+ "aliases": [
+  "da nang",
+  "danang"
+ ],
+ "country": "VN",
+ "at": [
+  16.068,
+  108.221
+ ],
+ "networks": [
+  {
+   "name": "DanaBus (bus urbains de Da Nang)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.danangbus.vn/home.html",
+   "fr": "Réseau de bus urbains et interurbains de Da Nang, avec lignes et horaires.",
+   "source": "https://www.danangbus.vn/home.html",
+   "proof": "home",
+   "apps": [
+    {
+     "name": "DanaBus",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1213733363",
+     "android": "https://play.google.com/store/apps/details?id=asia.vietnam.danabus.danang&hl=en_US",
+     "developer": "Danang City (iOS) ; Da Nang Department of Science and Technology (Android)"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Opérateur des bus non confirmé dans les résultats"
+ ]
+}

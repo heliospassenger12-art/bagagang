@@ -1,0 +1,35 @@
+{
+ "city": "Linz",
+ "aliases": [
+  "linz"
+ ],
+ "country": "AT",
+ "at": [
+  48.306,
+  14.286
+ ],
+ "networks": [
+  {
+   "name": "LINZ AG LINIEN",
+   "operator": "LINZ LINIEN GmbH",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.linzag.at/portal/de/privatkunden/unterwegs/fahrplan___netz/liniennetzplan",
+   "fr": "Réseau de bus urbains de Linz, exploité par LINZ AG LINIEN, avec plan du réseau et horaires par ligne.",
+   "source": "https://www.linzag.at/portal/de/privatkunden/unterwegs/fahrplan___netz/liniennetzplan",
+   "proof": "Liniennetzplan der LINZ AG LINIEN",
+   "apps": [
+    {
+     "name": "LinzMobil",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1499833574",
+     "android": "https://play.google.com/store/apps/details?id=at.upstream.linzmobil&hl=en_US",
+     "developer": "LINZ LINIEN GmbH"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "linz"
+}

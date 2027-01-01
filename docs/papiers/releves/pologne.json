@@ -1,0 +1,17 @@
+{
+ "slug": "pologne",
+ "document": "id-or-passport",
+ "documentQuote": "les ressortissants français peuvent y entrer librement munis d’un passeport ou d’une carte nationale d’identité en cours de validité.",
+ "notes": [
+  {
+   "text": "Avec une CNI à date dépassée mais prolongée, le passeport est conseillé.",
+   "quote": "il est fortement recommandé de privilégier l’utilisation d’un passeport valide plutôt qu’une CNIS portant une date de fin de validité dépassée"
+  },
+  {
+   "text": "Un justificatif de ressources peut être demandé à l’entrée.",
+   "quote": "Un justificatif des ressources nécessaires au séjour peut être demandé à l’entrée du territoire."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

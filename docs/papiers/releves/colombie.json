@@ -1,0 +1,22 @@
+{
+ "slug": "colombie",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Pas de visa jusqu’à 90 jours.",
+   "quote": "peuvent entrer sans visa en Colombie et y séjourner pour une durée maximale de 90 jours"
+  },
+  {
+   "text": "Billet aller-retour demandé.",
+   "quote": "pour une durée maximale de 90 jours, sur présentation d’un billet aller-retour"
+  }
+ ],
+ "authorization": {
+  "name": "Formulaire Check-Mig",
+  "note": "En avion ou bateau, à remplir en ligne avant l’arrivée et avant la sortie du pays.",
+  "quote": "Les voyageurs internationaux arrivant en Colombie par voie aérienne ou maritime doivent obligatoirement remplir le formulaire migratoire Check-Mig",
+  "url": "https://apps.migracioncolombia.gov.co/pre-registro/"
+ },
+ "doubt": "La fiche ne dit rien de la durée de validité du passeport."
+}

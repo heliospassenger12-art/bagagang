@@ -1,0 +1,22 @@
+{
+ "slug": "iran",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Visa à l’arrivée possible dans certains aéroports, avec pré-enregistrement.",
+   "quote": "Elle nécessite un pré-enregistrement en ligne"
+  },
+  {
+   "text": "Gardez la fiche d’entrée dans votre passeport : elle est demandée à la sortie.",
+   "quote": "Il est impératif de bien conserver dans son passeport la fiche d’entrée remplie au moment du franchissement de la frontière"
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Demandez-le plusieurs semaines à l’avance à l’ambassade d’Iran à Paris.",
+  "quote": "Il est fortement recommandé d’entamer les formalités d’obtention du visa plusieurs semaines à l’avance auprès de l’ambassade d’Iran à Paris.",
+  "url": ""
+ },
+ "doubt": "Fiche évoquant des suspensions liées à la crise sanitaire ; visa possible aussi à l’arrivée ; validité du passeport non précisée."
+}

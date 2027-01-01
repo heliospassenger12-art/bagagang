@@ -1,0 +1,21 @@
+{
+ "slug": "estonie",
+ "document": "id-or-passport",
+ "documentQuote": "peuvent se rendre en Estonie munis d’une carte nationale d’identité ou d’un passeport en cours de validité",
+ "notes": [
+  {
+   "text": "Carte d’identité ou passeport valable pendant tout le séjour.",
+   "quote": "d’une carte nationale d’identité ou d’un passeport en cours de validité pour la durée du séjour"
+  },
+  {
+   "text": "Carte d’identité prolongée : le passeport est fortement recommandé.",
+   "quote": "il est fortement recommandé de préférer l’utilisation d’un passeport valide à celle d’une CNI portant une date de fin de validité dépassée"
+  },
+  {
+   "text": "La frontière avec la Russie est fermée.",
+   "quote": "la frontière entre l’Estonie et la Russie est fermée à compter du 1er décembre pour une durée indéterminée"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

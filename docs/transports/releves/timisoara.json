@@ -1,0 +1,38 @@
+{
+ "city": "Timișoara",
+ "aliases": [
+  "timisoara"
+ ],
+ "country": "RO",
+ "at": [
+  45.754,
+  21.226
+ ],
+ "networks": [
+  {
+   "name": "STPT Timișoara",
+   "operator": "Societatea de Transport Public Timișoara S.A.",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://stpt.ro/",
+   "fr": "Tramways, trolleybus et bus urbains de Timișoara, exploités par la STPT, avec horaires par ligne.",
+   "source": "https://stpt.ro/en/orare-de-circulatie/",
+   "proof": "Orare de circulatie",
+   "apps": [
+    {
+     "name": "Timișoara CityApp",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6819596194",
+     "android": "https://play.google.com/store/apps/details?id=ro.primariatm.cityapp&hl=ro",
+     "developer": "Primăria Municipiului Timișoara"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas d'app STPT officielle clairement confirmée ; infoTrafic TPT et TransTIM non retenues faute de lien d'App Store vérifié avec développeur."
+ ],
+ "key": "timisoara"
+}

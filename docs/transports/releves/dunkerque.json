@@ -1,0 +1,38 @@
+{
+ "city": "Dunkerque",
+ "aliases": [
+  "dunkerque",
+  "dunkirk"
+ ],
+ "country": "FR",
+ "at": [
+  51.038,
+  2.376
+ ],
+ "networks": [
+  {
+   "name": "Dk'Bus (Communauté urbaine de Dunkerque)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.dkbus.com/",
+   "fr": "Réseau de bus Dk’Bus de la Communauté urbaine de Dunkerque, avec horaires par ligne et temps réel.",
+   "source": "https://www.dkbus.com/horaires.php",
+   "proof": "Dk'BUS",
+   "apps": [
+    {
+     "name": "DKBUS",
+     "role": "itineraires",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=com.transdev.dkbuslive&hl=en_US",
+     "developer": "Transdev"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "App Store : l'application DKBUS officielle n'est pas identifiée sans ambiguïté (DKBUS Live iOS d'un autre éditeur) ; iOS non retenu."
+ ],
+ "key": "dunkerque"
+}

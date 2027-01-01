@@ -1,0 +1,29 @@
+{
+ "slug": "chine",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois après la date de sortie de Chine.",
+   "quote": "Le passeport doit être valide au moins six mois après la date de sortie du territoire."
+  },
+  {
+   "text": "Pas de visa jusqu’à 30 jours, jusqu’au 31 décembre 2028.",
+   "quote": "Jusqu’au 31 décembre 2028, les titulaires de passeports ordinaires français se rendant en Chine pour une durée maximale de 30 jours"
+  },
+  {
+   "text": "Assurance ou assistance frais médicaux et rapatriement impérative.",
+   "quote": "il est impératif de disposer d’un contrat d’assistance ou d’assurance (y compris pour Hong Kong et Macao)"
+  },
+  {
+   "text": "Enregistrement à la police sous 24 heures. L’hôtel s’en charge.",
+   "quote": "Les étrangers sont tenus de s’enregistrer dans les 24 heures suivant leur arrivée"
+  },
+  {
+   "text": "Hong Kong et Macao : pas de visa.",
+   "quote": "Les ressortissants français n’ont pas besoin de visa pour accéder à Hong Kong et Macao."
+  }
+ ],
+ "authorization": null,
+ "doubt": "Passeport : règle différente pour Hong Kong (1 mois) et Macao (3 mois). Tibet soumis à une réglementation particulière."
+}

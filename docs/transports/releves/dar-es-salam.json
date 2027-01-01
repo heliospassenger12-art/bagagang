@@ -1,0 +1,32 @@
+{
+ "city": "Dar es Salam",
+ "aliases": [
+  "dar es salam",
+  "dar es salaam",
+  "dar-es-salam"
+ ],
+ "country": "TZ",
+ "at": [
+  -6.823,
+  39.27
+ ],
+ "networks": [
+  {
+   "name": "DART",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.dart.go.tz/",
+   "fr": "Système de bus à haut niveau de service de Dar es Salaam : lignes troncales et express.",
+   "source": "https://www.dart.go.tz/index.php",
+   "proof": "DART",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app DART trouvée sur l'App Store ; les résultats concernent d'autres services homonymes.",
+  "Phases 3 à 6 : dates variables selon les documents, non retenues."
+ ],
+ "key": "dar-es-salam"
+}

@@ -1,0 +1,35 @@
+{
+ "city": "Annecy",
+ "aliases": [
+  "annecy"
+ ],
+ "country": "FR",
+ "at": [
+  45.899,
+  6.129
+ ],
+ "networks": [
+  {
+   "name": "Sibra (Grand Annecy)",
+   "operator": "SIBRA (Société intercommunale des bus de la région annécienne)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.sibra.fr/",
+   "fr": "Réseau de bus urbains, complémentaires et interurbains du Grand Annecy, avec horaires et plans.",
+   "source": "https://www.sibra.fr/lignes-principales/",
+   "proof": "Lignes principales - SIBRA",
+   "apps": [
+    {
+     "name": "Sibra",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1047139539",
+     "android": "https://play.google.com/store/apps/details?id=com.is.android.instantannecy&hl=en_US",
+     "developer": "SOCIETE INTERCOMMUNALE DES BUS DE LA REGION ANNECIENNE"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "annecy"
+}

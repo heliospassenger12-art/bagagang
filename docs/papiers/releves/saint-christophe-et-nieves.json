@@ -1,0 +1,22 @@
+{
+ "slug": "saint-christophe-et-nieves",
+ "document": "passport",
+ "documentQuote": "La possession d’un passeport en cours de validité est indispensable pour entrer sur le territoire de Saint-Christophe-et-Niévès.",
+ "notes": [
+  {
+   "text": "Passeport obligatoire, la carte d’identité ne suffit pas.",
+   "quote": "La carte nationale d’identité ne suffit pas. Aucune dérogation n’est accordée par les autorités."
+  },
+  {
+   "text": "Séjour limité à 90 jours avec l’AVE.",
+   "quote": "La durée de séjour avec AVE est limitée à 90 jours."
+  }
+ ],
+ "authorization": {
+  "name": "AVE",
+  "note": "Autorisation en ligne obligatoire, au plus tard 48 heures avant l’arrivée (sauf escale de croisière d’un jour).",
+  "quote": "les voyageurs arrivant par avion ou passant au moins une nuit sur l’ile doivent obtenir une Autorisation Electronique de Voyage (AVE).",
+  "url": "https://www.knatravelform.kn/fr"
+ },
+ "doubt": ""
+}

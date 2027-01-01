@@ -1,0 +1,18 @@
+{
+ "slug": "irak",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Kurdistan seul : visa de 30 jours possible à l’arrivée, prépayé en ligne.",
+   "quote": "en provenance de Turquie, un visa valable 30 jours, pour cette seule région, et pour un montant de 103 000 IQD, prépayés en ligne."
+  }
+ ],
+ "authorization": {
+  "name": "e-Visa",
+  "note": "À demander en ligne avant le départ. Plus de visa touristique à l’arrivée à Bagdad.",
+  "quote": "Préalablement au voyage vers l’Irak, la demande d’un visa électronique doit être faite via le lien",
+  "url": "https://eservice.evisa.iq/"
+ },
+ "doubt": "Validité du passeport non précisée ; le Kurdistan a un régime distinct."
+}

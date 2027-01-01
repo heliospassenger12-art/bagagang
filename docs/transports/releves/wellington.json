@@ -1,0 +1,37 @@
+{
+ "city": "Wellington",
+ "aliases": [
+  "wellington"
+ ],
+ "country": "NZ",
+ "at": [
+  -41.287,
+  174.776
+ ],
+ "networks": [
+  {
+   "name": "Metlink",
+   "operator": "Greater Wellington Regional Council",
+   "modes": [
+    "bus",
+    "train",
+    "ferry"
+   ],
+   "url": "https://www.metlink.org.nz/",
+   "fr": "Bus, trains et ferries de la région de Wellington, sous la marque Metlink du conseil régional.",
+   "source": "https://www.metlink.org.nz/getting-around/",
+   "proof": "Using Public Transport",
+   "apps": [
+    {
+     "name": "Metlink",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1538375632",
+     "android": "https://play.google.com/store/apps/details?id=nz.org.metlink.app",
+     "developer": "Greater Wellington Regional Council"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "wellington"
+}

@@ -1,0 +1,38 @@
+{
+ "city": "Bruges",
+ "aliases": [
+  "bruges",
+  "brugge"
+ ],
+ "country": "BE",
+ "at": [
+  51.209,
+  3.224
+ ],
+ "networks": [
+  {
+   "name": "De Lijn - Bruges",
+   "operator": "De Lijn",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.delijn.be/",
+   "fr": "Réseau de bus de Bruges et de sa région exploité par De Lijn, avec lignes urbaines et soirée.",
+   "source": "https://www.delijn.be/nl/content/jouw-dienstregeling-raadplegen/",
+   "proof": "Jouw dienstregeling online bekijken of printen - De Lijn",
+   "apps": [
+    {
+     "name": "De Lijn",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id456910787",
+     "android": "https://play.google.com/store/apps/details?id=com.themobilecompany.delijn&hl=en_US",
+     "developer": "De Lijn, selon la fiche de l'app"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs non retenus : prix non détaillés dans les résultats"
+ ],
+ "key": "bruges"
+}

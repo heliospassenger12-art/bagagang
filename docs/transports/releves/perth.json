@@ -1,0 +1,39 @@
+{
+ "city": "Perth",
+ "aliases": [
+  "perth"
+ ],
+ "country": "AU",
+ "at": [
+  -31.952,
+  115.861
+ ],
+ "networks": [
+  {
+   "name": "Transperth",
+   "operator": "Public Transport Authority (PTA) de Western Australia",
+   "modes": [
+    "bus",
+    "train",
+    "ferry"
+   ],
+   "url": "https://transperth.wa.gov.au/",
+   "fr": "Réseau de bus, trains et ferries de Perth, géré par la Public Transport Authority d’Australie-Occidentale.",
+   "source": "https://transperth.wa.gov.au/about",
+   "proof": "About Transperth",
+   "apps": [
+    {
+     "name": "Transperth",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id786024974",
+     "android": "https://play.google.com/store/apps/details?id=au.gov.wa.pta.transperth",
+     "developer": "Public Transport Authority"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Transperth Assist (Busport) non retenue comme app principale"
+ ],
+ "key": "perth"
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "dominique",
+ "document": "passport",
+ "documentQuote": "Sur présentation d’un passeport en cours de validité et d’un billet de retour",
+ "notes": [
+  {
+   "text": "Passeport en cours de validité.",
+   "quote": "Sur présentation d’un passeport en cours de validité et d’un billet de retour"
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de 3 mois.",
+   "quote": "souhaitant séjourner moins de 3 mois à la Dominique ne sont pas soumis à une obligation de visa"
+  },
+  {
+   "text": "Billet retour demandé.",
+   "quote": "Sur présentation d’un passeport en cours de validité et d’un billet de retour"
+  },
+  {
+   "text": "Carte d’identité admise seulement depuis la Martinique ou la Guadeloupe.",
+   "quote": "uniquement pour les voyageurs en provenance de Martinique ou de Guadeloupe"
+  }
+ ],
+ "authorization": null,
+ "doubt": "Carte d’identité acceptée seulement en venant de Martinique ou de Guadeloupe (document mis à passport)."
+}

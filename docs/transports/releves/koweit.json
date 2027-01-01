@@ -1,0 +1,31 @@
+{
+ "key": "koweit",
+ "city": "Koweït",
+ "aliases": [
+  "koweit",
+  "kuwait",
+  "al-kuwait"
+ ],
+ "country": "KW",
+ "at": [
+  29.367,
+  47.974
+ ],
+ "networks": [
+  {
+   "name": "Kuwait Public Transport Company (KPTC)",
+   "operator": "Kuwait Public Transport Company (KPTC)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.kptc.com.kw",
+   "fr": "Réseau de bus publics du Koweït exploité par la KPTC, société publique de transport.",
+   "source": "https://www.kptc.com.kw/en",
+   "proof": "www.kptc.com.kw",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle KPTC trouvée dans les résultats (Citybuskw non attribuée)."
+ ]
+}

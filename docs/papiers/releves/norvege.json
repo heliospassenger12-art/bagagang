@@ -1,0 +1,17 @@
+{
+ "slug": "norvege",
+ "document": "id-or-passport",
+ "documentQuote": "un passeport ou une carte nationale d’identité en cours de validité sont exigés pour l’entrée et le séjour sur le territoire.",
+ "notes": [
+  {
+   "text": "Carte d’identité à date dépassée refusée : prenez un passeport.",
+   "quote": "en cas de dépassement de la durée de validité de la CNI, il est impératif de se munir d’un passeport en cours de validité"
+  },
+  {
+   "text": "Svalbard : carte d’identité valide obligatoire, passeport conseillé.",
+   "quote": "Pour s’y rendre, la présentation d’une carte nationale d’identité en cours de validité est obligatoire."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

@@ -1,0 +1,30 @@
+{
+ "city": "Newcastle",
+ "aliases": [
+  "newcastle"
+ ],
+ "country": "AU",
+ "at": [
+  -32.93,
+  151.78
+ ],
+ "networks": [
+  {
+   "name": "Newcastle Transport",
+   "operator": "Newcastle Transport",
+   "modes": [
+    "bus",
+    "ferry"
+   ],
+   "url": "https://newcastletransport.info/",
+   "fr": "Réseau de bus et ferries de Newcastle, exploité par Newcastle Transport pour Transport for NSW.",
+   "source": "https://newcastletransport.info/?p=105",
+   "proof": "Using public transport",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Application officielle de planification non trouvée : Newcastle Transport On Demand est un service à la demande, éditeur non confirmé"
+ ],
+ "key": "newcastle"
+}

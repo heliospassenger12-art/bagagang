@@ -1,0 +1,18 @@
+{
+ "slug": "tchad",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Aucun visa n’est délivré à la frontière.",
+   "quote": "Aucun visa tchadien ne peut être délivré à la frontière."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "À obtenir avant le départ auprès d’une ambassade ou d’un consulat du Tchad.",
+  "quote": "L’accès au territoire tchadien est subordonné à l’apposition d’un visa qui est obtenu auprès d’une représentation diplomatique ou consulaire",
+  "url": ""
+ },
+ "doubt": ""
+}

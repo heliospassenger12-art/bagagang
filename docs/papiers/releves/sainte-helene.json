@@ -1,0 +1,29 @@
+{
+ "slug": "sainte-helene",
+ "document": "passport",
+ "documentQuote": "Le passeport doit être valide pour au moins six mois à compter de la date d’expiration du visa d’entrée sur l’île.",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois après l’expiration du visa.",
+   "quote": "Le passeport doit être valide pour au moins six mois à compter de la date d’expiration du visa d’entrée sur l’île."
+  },
+  {
+   "text": "Visa à l’arrivée, jusqu’à 183 jours.",
+   "quote": "Pour les courts séjours (jusqu’à 183 jours) un visa est délivré à l’arrivée"
+  },
+  {
+   "text": "Billet retour obligatoire, par avion ou bateau.",
+   "quote": "d’un billet retour (par voie aérienne ou maritime) ;"
+  },
+  {
+   "text": "Assurance médicale avec rapatriement obligatoire, certificat en anglais.",
+   "quote": "d’une assurance médicale. Le certificat d’assurance doit être rédigé en anglais."
+  },
+  {
+   "text": "Preuve de ressources suffisantes demandée.",
+   "quote": "de ressources suffisantes (notamment justificatif de paiement d’activités touristiques planifiées ou d’hébergement"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "ouzbekistan",
+ "document": "passport",
+ "documentQuote": "Le passeport doit avoir une durée de validité d’au moins 6 mois à compter de la date de retour prévue.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la date de retour prévue.",
+   "quote": "Le passeport doit avoir une durée de validité d’au moins 6 mois à compter de la date de retour prévue."
+  },
+  {
+   "text": "Pas de visa jusqu’à 30 jours.",
+   "quote": "aucun visa n’est exigé pour un séjour d’une durée ne dépassant pas 30 jours."
+  },
+  {
+   "text": "Passeport d’urgence et laissez-passer refusés à l’entrée.",
+   "quote": "Les autorités locales ne reconnaissent pas ces titres de voyage pour l’entrée ou le transit en Ouzbékistan."
+  },
+  {
+   "text": "Au-delà de 72 heures, votre séjour doit être enregistré (l’hôtel le fait).",
+   "quote": "Pour tout séjour supérieur à 72 heures, il convient de se faire enregistrer auprès de l’OVIR"
+  },
+  {
+   "text": "Drones et cigarettes électroniques interdits.",
+   "quote": "L’introduction et l’usage de drones sont formellement interdits en Ouzbékistan"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

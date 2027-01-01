@@ -1,0 +1,22 @@
+{
+ "slug": "ethiopie",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Emportez une copie papier de votre e-Visa.",
+   "quote": "Les voyageurs doivent être en possession d’une copie papier de leur e-Visa pour entrer sur le territoire éthiopien."
+  },
+  {
+   "text": "Visa à l’arrivée aléatoire et fortement déconseillé.",
+   "quote": "L’obtention d’un visa à l’arrivée est aléatoire et est fortement déconseillée."
+  }
+ ],
+ "authorization": {
+  "name": "e-Visa",
+  "note": "Obligatoire, à obtenir en ligne avant le départ.",
+  "quote": "Avant de partir, les visas doivent impérativement être obtenus par Internet avec la procédure d’e-Visa",
+  "url": "https://www.evisa.gov.et/fr/application-fr"
+ },
+ "doubt": "La fiche ne dit rien de la validité du passeport."
+}

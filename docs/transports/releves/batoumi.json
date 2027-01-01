@@ -1,0 +1,30 @@
+{
+ "city": "Batoumi",
+ "aliases": [
+  "batoumi",
+  "batumi"
+ ],
+ "country": "GE",
+ "at": [
+  41.641,
+  41.631
+ ],
+ "networks": [
+  {
+   "name": "Bus de Batoumi",
+   "operator": "Batumi Avtotransporti (municipal)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://batauto.ge/index.php?lang=ka",
+   "fr": "Bus municipaux de Batoumi exploités par Batumi Avtotransporti : lignes et informations de la régie.",
+   "source": "https://batauto.ge/index.php?lang=ka",
+   "proof": "მთავარი",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app officielle identifiée : les apps batauto (Play, com.companyname.batumitransportmobile) et Batumi Auto (App Store, développeur individuel) ne sont pas confirmées comme officielles, non retenues."
+ ],
+ "key": "batoumi"
+}

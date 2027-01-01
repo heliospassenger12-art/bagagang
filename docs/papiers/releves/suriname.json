@@ -1,0 +1,18 @@
+{
+ "slug": "suriname",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Payez le droit d’entrée avant le départ : il est contrôlé à l’embarquement.",
+   "quote": "tout passager doit justifier de ce droit d’entrée avant de commencer son voyage vers le Suriname"
+  }
+ ],
+ "authorization": {
+  "name": "Droit d’entrée",
+  "note": "À payer avant le départ et à présenter à l’embarquement.",
+  "quote": "Depuis cette date, tout passager doit justifier de ce droit d’entrée avant de commencer son voyage vers le Suriname",
+  "url": "https://suriname.vfsevisa.com/suriname/online/home/index"
+ },
+ "doubt": "La fiche parle d’un « droit d’entrée », sans dire si un visa est nécessaire ; aucune règle de passeport."
+}

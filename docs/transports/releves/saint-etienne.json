@@ -1,0 +1,37 @@
+{
+ "city": "Saint-Étienne",
+ "aliases": [
+  "saint-etienne",
+  "saint etienne"
+ ],
+ "country": "FR",
+ "at": [
+  45.434,
+  4.39
+ ],
+ "networks": [
+  {
+   "name": "STAS (Saint-Étienne Métropole)",
+   "operator": "Saint-Étienne Métropole (réseau STAS)",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.reseau-stas.fr/",
+   "fr": "Réseau de tramways et de bus de Saint-Étienne Métropole, avec horaires par ligne et par arrêt.",
+   "source": "https://www.reseau-stas.fr/",
+   "proof": "Transports Urbains Saint-Étienne Métropole - STAS Transports Urbains de Saint-Etienne Métropole",
+   "apps": [
+    {
+     "name": "Moovizy Saint-Etienne",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id944230356",
+     "android": "https://play.google.com/store/apps/details?id=fr.cityway.android_v2.stas&hl=en_US",
+     "developer": "Transdev Saint-Etienne"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "saint-etienne"
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "singapour",
+ "document": "passport",
+ "documentQuote": "doivent présenter un passeport valable six mois après la date prévue de leur départ de Singapour",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois après la date prévue de départ de Singapour.",
+   "quote": "doivent présenter un passeport valable six mois après la date prévue de leur départ de Singapour"
+  },
+  {
+   "text": "Passeport abîmé, même écorné : l’entrée peut être refusée.",
+   "quote": "les autorités locales pouvant refuser l’entrée sur le territoire à un voyageur présentant un passeport avec la page d’identité déchirée, voire simplement écornée."
+  },
+  {
+   "text": "Séjour touristique de 90 jours au maximum.",
+   "quote": "Le séjour touristique maximum autorisé à Singapour est de 90 jours"
+  },
+  {
+   "text": "Billet de retour ou de poursuite du voyage obligatoire.",
+   "quote": "un passeport valable six mois après la date prévue de leur départ de Singapour et un billet retour ou de poursuite du voyage."
+  }
+ ],
+ "authorization": {
+  "name": "SG Arrival Card",
+  "note": "Déclaration en ligne à remplir au plus tôt 3 jours avant l’arrivée.",
+  "quote": "Tous les voyageurs souhaitant séjourner à Singapour doivent remplir une déclaration de santé électronique",
+  "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/sg-arrival-card"
+ },
+ "doubt": ""
+}

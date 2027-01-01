@@ -1,0 +1,21 @@
+{
+ "slug": "salvador",
+ "document": "passport",
+ "documentQuote": "Le passeport doit avoir au moins six mois de validité à l’entrée dans le pays.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois à l’entrée dans le pays.",
+   "quote": "Le passeport doit avoir au moins six mois de validité à l’entrée dans le pays."
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de 90 jours.",
+   "quote": "Les ressortissants français n’ont pas besoin de visa pour un séjour inférieur à 90 jours."
+  },
+  {
+   "text": "Les 90 jours comptent pour Salvador, Honduras, Guatemala et Nicaragua réunis.",
+   "quote": "la durée totale d’un séjour continu dans les 4 pays ne peut donc excéder 90 jours."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

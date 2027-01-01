@@ -1,0 +1,37 @@
+{
+ "city": "Auckland",
+ "aliases": [
+  "auckland"
+ ],
+ "country": "NZ",
+ "at": [
+  -36.849,
+  174.763
+ ],
+ "networks": [
+  {
+   "name": "AT Metro (Auckland Transport)",
+   "operator": null,
+   "modes": [
+    "bus",
+    "train",
+    "ferry"
+   ],
+   "url": "https://at.govt.nz/",
+   "fr": "Bus, trains et ferries de Auckland, sous la marque AT Metro d’Auckland Transport.",
+   "source": "https://at.govt.nz/bus-train-ferry/travel-guide",
+   "proof": "Visitor's guide to public transport in Auckland",
+   "apps": [
+    {
+     "name": "AT Mobile",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1207704356",
+     "android": "https://play.google.com/store/apps/details?id=nz.govt.at.atmobile",
+     "developer": "Auckland Transport"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "auckland"
+}

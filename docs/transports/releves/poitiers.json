@@ -1,0 +1,35 @@
+{
+ "city": "Poitiers",
+ "aliases": [
+  "poitiers"
+ ],
+ "country": "FR",
+ "at": [
+  46.581,
+  0.335
+ ],
+ "networks": [
+  {
+   "name": "Vitalis (Grand Poitiers)",
+   "operator": "Régie des Transports Poitevins",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.vitalis-poitiers.fr/",
+   "fr": "Réseau de bus Vitalis du Grand Poitiers, avec fiches horaires par ligne et plans interactifs.",
+   "source": "https://www.vitalis-poitiers.fr/lignes-et-horaires/",
+   "proof": "Lignes et horaires - Vitalis",
+   "apps": [
+    {
+     "name": "Vitalis",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id828954126",
+     "android": "https://play.google.com/store/apps/details?id=fr.catp.airweb.vitalis&hl=en_US",
+     "developer": "Régie des Transports Poitevins"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "poitiers"
+}

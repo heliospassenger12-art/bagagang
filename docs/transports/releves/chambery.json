@@ -1,0 +1,35 @@
+{
+ "city": "Chambéry",
+ "aliases": [
+  "chambery"
+ ],
+ "country": "FR",
+ "at": [
+  45.566,
+  5.921
+ ],
+ "networks": [
+  {
+   "name": "Synchro mobilités (Grand Chambéry)",
+   "operator": "Transdev",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://synchro.grandchambery.fr/",
+   "fr": "Réseau de bus du Grand Chambéry (Synchro mobilités) : lignes Chronos, complémentaires, locales et montagne.",
+   "source": "https://synchro.grandchambery.fr/bus/horaires-bus/",
+   "proof": "Horaires bus - Synchro mobilités - Grand Chambéry",
+   "apps": [
+    {
+     "name": "Synchro Chambéry",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1459356697",
+     "android": "https://play.google.com/store/apps/details?id=fr.stac.chambery&hl=en_US",
+     "developer": "Transdev France"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "chambery"
+}

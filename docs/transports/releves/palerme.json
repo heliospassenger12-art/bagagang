@@ -1,0 +1,40 @@
+{
+ "city": "Palerme",
+ "aliases": [
+  "palerme",
+  "palermo"
+ ],
+ "country": "IT",
+ "at": [
+  38.117,
+  13.364
+ ],
+ "networks": [
+  {
+   "name": "AMAT Palermo",
+   "operator": "AMAT Palermo S.p.A.",
+   "modes": [
+    "bus",
+    "tram"
+   ],
+   "url": "https://www.amat.pa.it/",
+   "fr": "Réseau de bus et de tramways de Palerme exploité par AMAT, avec 4 lignes de tram.",
+   "source": "https://www.amat.pa.it/",
+   "proof": "AMAT Palermo SpA",
+   "apps": [
+    {
+     "name": "MyAMAT",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id6478278474",
+     "android": "https://play.google.com/store/apps/details?id=net.pluservice.amatpalermo&hl=en_US",
+     "developer": "AMAT, selon la fiche de l'app"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "PalerMobilità (développeur Sispi) non retenue : pas de lien démontré avec l'exploitant",
+  "Tarifs et horaires non vérifiés : pages AMAT anciennes"
+ ],
+ "key": "palerme"
+}

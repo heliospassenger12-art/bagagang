@@ -1,0 +1,39 @@
+{
+ "city": "Salzbourg",
+ "aliases": [
+  "salzbourg",
+  "salzburg"
+ ],
+ "country": "AT",
+ "at": [
+  47.799,
+  13.044
+ ],
+ "networks": [
+  {
+   "name": "Salzburger Verkehrsverbund",
+   "operator": "Salzburger Verkehrsverbund GmbH",
+   "modes": [
+    "bus",
+    "train"
+   ],
+   "url": "https://salzburg-verkehr.at/linienfahrplaene-downloadliste/",
+   "fr": "Réseau régional de bus et de trains S-Bahn de Salzbourg et ses environs, géré par le Salzburger Verkehrsverbund.",
+   "source": "https://salzburg-verkehr.at/linienfahrplaene-downloadliste/",
+   "proof": "Linienfahrpläne Downloadliste - Salzburger Verkehrsverbund GmbH",
+   "apps": [
+    {
+     "name": "Salzburg Verkehr",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id484532993",
+     "android": "https://play.google.com/store/apps/details?id=de.hafas.android.svv&hl=en_US",
+     "developer": "Salzburger Verkehrsverbund"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas de lien de billetterie officiel retenu pour Salzbourg."
+ ],
+ "key": "salzbourg"
+}

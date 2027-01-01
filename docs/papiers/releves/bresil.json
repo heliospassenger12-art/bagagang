@@ -1,0 +1,25 @@
+{
+ "slug": "bresil",
+ "document": "passport",
+ "documentQuote": "Le passeport doit avoir une validité de six mois au minimum à partir de la date de retour du voyage.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la date de retour.",
+   "quote": "Le passeport doit avoir une validité de six mois au minimum à partir de la date de retour du voyage."
+  },
+  {
+   "text": "Pas de visa jusqu’à 90 jours, sur une période de 180 jours.",
+   "quote": "séjourner au Brésil au maximum 90 jours sur une période de 180 jours"
+  },
+  {
+   "text": "Billet de retour ou de sortie du Brésil obligatoire.",
+   "quote": "Tout voyageur doit être muni d’un billet de retour ou de sortie du territoire brésilien."
+  },
+  {
+   "text": "Franco-Brésiliens : passeport brésilien obligatoire.",
+   "quote": "Ils doivent à ce titre entrer et ressortir du territoire munis d’un passeport brésilien."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

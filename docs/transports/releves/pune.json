@@ -1,0 +1,39 @@
+{
+ "key": "pune",
+ "city": "Pune",
+ "aliases": [
+  "pune",
+  "poona"
+ ],
+ "country": "IN",
+ "at": [
+  18.52,
+  73.855
+ ],
+ "networks": [
+  {
+   "name": "PMPML (bus urbains)",
+   "operator": "Pune Mahanagar Parivahan Mahamandal Ltd (PMPML)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.pmpml.org/en/services/regular-buses/",
+   "fr": "Bus urbains de Pune (PMPML) : lignes régulières, Rainbow BRT, nuit et aéroport.",
+   "source": "https://www.pmpml.org/en/services/regular-buses/",
+   "proof": "Regular Buses",
+   "apps": [
+    {
+     "name": "PMP E-Connect",
+     "role": "itineraires",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=com.pmp.econnect&hl=hi&gl=US",
+     "developer": "PMPML Transport"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Apli PMPML (iOS) : éditeur Anamar Technologies, non retenue faute de rôle confirmé",
+  "Métro de Pune non couvert"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "slug": "coree-du-nord",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Assurez-vous que votre visa porte bien une date de validité.",
+   "quote": "Il convient de s’assurer que ce visa comporte bien une date de validité."
+  },
+  {
+   "text": "Séjour de plus de 24 heures : enregistrement obligatoire sur place.",
+   "quote": "les étrangers dont le séjour est supérieur à 24 heures doivent s’enregistrer auprès du ministère des Affaires étrangères local"
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "À obtenir avant le départ auprès de la Délégation générale de Corée du Nord à Paris.",
+  "quote": "Un visa est exigé pour l’entrée sur le territoire de la Corée du Nord. Il peut être obtenu auprès de la Délégation générale",
+  "url": ""
+ },
+ "doubt": "La fiche ne dit rien du passeport ni de l’ouverture actuelle des frontières."
+}

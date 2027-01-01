@@ -1,0 +1,41 @@
+{
+ "city": "Haïfa",
+ "aliases": [
+  "haifa"
+ ],
+ "country": "IL",
+ "at": [
+  32.813,
+  34.999
+ ],
+ "networks": [
+  {
+   "name": "Carmelit (métro de Haïfa)",
+   "operator": "Carmelit",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://www.carmelithaifa.co.il/",
+   "fr": "Carmelit, le seul métro souterrain d’Israël, à Haïfa : horaires, tarifs et informations voyageurs.",
+   "source": "https://www.carmelithaifa.co.il/",
+   "proof": "כרמלית חיפה - הרכבת התחתית בחיפה. ממרכז הכרמל לעיר",
+   "apps": []
+  },
+  {
+   "name": "Metronit (bus à haut niveau de service de Haïfa)",
+   "operator": "Superbus",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://metronit.co.il/en/",
+   "fr": "Metronit, réseau de bus à haut niveau de service de l’agglomération de Haïfa : lignes, horaires et accès.",
+   "source": "https://metronit.co.il/en/",
+   "proof": "מטרונית",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle Carmelit ou Metronit identifiée dans les résultats App Store ; Google Play non recherché pour ces deux réseaux."
+ ],
+ "key": "haifa"
+}

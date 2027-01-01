@@ -1,0 +1,31 @@
+{
+ "key": "djeddah",
+ "city": "Djeddah",
+ "aliases": [
+  "djeddah",
+  "jeddah"
+ ],
+ "country": "SA",
+ "at": [
+  21.49,
+  39.186
+ ],
+ "networks": [
+  {
+   "name": "SAPTCO",
+   "operator": "Saudi Public Transport Company (SAPTCO)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://saptco.com.sa/en/public-transport",
+   "fr": "Réseau de bus urbains de Djeddah exploité par SAPTCO, en plusieurs lignes couvrant la ville.",
+   "source": "https://saptco.com.sa/en/public-transport",
+   "proof": "Urban Transport",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Métro de Djeddah : aucun site officiel confirmé dans les résultats, projet non en service.",
+  "Aucune application officielle vérifiée dans les résultats (app SAPTCO id1074204412 non attribuée)."
+ ]
+}

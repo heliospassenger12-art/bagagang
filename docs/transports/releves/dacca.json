@@ -1,0 +1,31 @@
+{
+ "city": "Dacca",
+ "aliases": [
+  "dacca",
+  "dhaka"
+ ],
+ "country": "BD",
+ "at": [
+  23.71,
+  90.407
+ ],
+ "networks": [
+  {
+   "name": "Réseau de bus de Dhaka (DTCA)",
+   "operator": "Dhaka Transport Coordination Authority (DTCA)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://dtca.portal.gov.bd/site/page/0244ed27-aa00-4ea3-98f0-557ede5d4102/List-of-Maps-",
+   "fr": "Autorité de coordination des transports de Dhaka : cartes des lignes de bus de la ville.",
+   "source": "https://dtca.portal.gov.bd/site/page/0244ed27-aa00-4ea3-98f0-557ede5d4102/List-of-Maps-",
+   "proof": "List-of-Maps- - ঢাকা পরিবহন সমন্বয় কর্তৃপক্ষ-",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app officielle DTCA trouvée ; les apps Jaatra et Dhaka all routes ne sont pas présentées comme officielles.",
+  "Liste des lignes de la carte peu lisible dans les résultats ; à vérifier sur le portail."
+ ],
+ "key": "dacca"
+}

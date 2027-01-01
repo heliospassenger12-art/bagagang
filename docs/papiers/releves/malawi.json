@@ -1,0 +1,21 @@
+{
+ "slug": "malawi",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Visa obligatoire pour les Français.",
+   "quote": "impose un visa d’entrée aux ressortissants français se rendant au Malawi."
+  },
+  {
+   "text": "Visa possible à l’arrivée à l’aéroport, mêmes documents que l’e-Visa.",
+   "quote": "sont néanmoins autorisés à et à embarquer sans visa et obtenir un visa à l’arrivée à l’aéroport, en présentant les mêmes documents"
+  },
+  {
+   "text": "Séjour de 30 jours, extensible à 3 mois auprès de l’immigration.",
+   "quote": "le voyageur peut rester 30 jours sur place, et une fois sur place, peut étendre son séjour à 3 mois"
+  }
+ ],
+ "authorization": null,
+ "doubt": "Visa obligatoire mais délivrable à l’arrivée depuis février 2026 : authorization null. Aucune règle de validité du passeport."
+}

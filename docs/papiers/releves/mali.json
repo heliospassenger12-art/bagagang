@@ -1,0 +1,26 @@
+{
+ "slug": "mali",
+ "document": "passport",
+ "documentQuote": "Les voyageurs doivent disposer d’un passeport en cours de validité, d’un carnet de vaccination attestant du vaccin contre la fièvre jaune.",
+ "notes": [
+  {
+   "text": "Tout voyage au Mali est formellement déconseillé.",
+   "quote": "tout déplacement au Mali est formellement déconseillé."
+  },
+  {
+   "text": "Pas de visa à l’arrivée à Bamako : sans visa, vous êtes refoulé.",
+   "quote": "Il n’est pas possible d’obtenir un visa à l’arrivée à l’aéroport de Bamako."
+  },
+  {
+   "text": "Vaccin contre la fièvre jaune obligatoire.",
+   "quote": "d’un carnet de vaccination attestant du vaccin contre la fièvre jaune."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa de 30 jours à obtenir avant le départ au consulat du Mali à Paris ou Lyon, sur rendez-vous.",
+  "quote": "Le visa est délivré par les consulats généraux du Mali à Paris ou à Lyon, pour une durée de trente jours",
+  "url": ""
+ },
+ "doubt": ""
+}

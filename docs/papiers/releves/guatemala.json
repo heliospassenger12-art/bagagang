@@ -1,0 +1,21 @@
+{
+ "slug": "guatemala",
+ "document": "passport",
+ "documentQuote": "Les ressortissants français doivent être en possession d’un passeport (ordinaire, de service ou diplomatique) en cours de validité.",
+ "notes": [
+  {
+   "text": "Passeport en cours de validité.",
+   "quote": "Les ressortissants français doivent être en possession d’un passeport (ordinaire, de service ou diplomatique) en cours de validité."
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de trois mois.",
+   "quote": "Aucun visa d’entrée n’est requis pour des séjours inférieurs à trois mois."
+  },
+  {
+   "text": "Déclaration de douane en ligne obligatoire à l’entrée et à la sortie.",
+   "quote": "Tout voyageur entrant et sortant du pays doit obligatoirement remplir en ligne la déclaration de douanes"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

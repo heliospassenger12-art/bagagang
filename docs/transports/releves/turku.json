@@ -1,0 +1,36 @@
+{
+ "city": "Turku",
+ "aliases": [
+  "turku"
+ ],
+ "country": "FI",
+ "at": [
+  60.451,
+  22.269
+ ],
+ "networks": [
+  {
+   "name": "Föli (Turku)",
+   "operator": "Föli (Turun joukkoliikenne)",
+   "modes": [
+    "bus",
+    "ferry"
+   ],
+   "url": "https://www.foli.fi/",
+   "fr": "Réseau de bus et bateaux-bus de Turku (Föli), avec horaires par ligne et planificateur de trajets.",
+   "source": "https://www.foli.fi/en/regular-timetables-10-august-2026-%E2%80%93-6-june-2027",
+   "proof": "Regular timetables 10 August 2026",
+   "apps": [
+    {
+     "name": "Föli",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id853235899",
+     "android": "https://play.google.com/store/apps/details?id=net.iqpai.turunjoukkoliikenne",
+     "developer": "iQ Payments Oy"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "turku"
+}

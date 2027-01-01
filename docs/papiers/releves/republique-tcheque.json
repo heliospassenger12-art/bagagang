@@ -1,0 +1,17 @@
+{
+ "slug": "republique-tcheque",
+ "document": "id-or-passport",
+ "documentQuote": "uniquement s’ils sont en possession d’une carte nationale d’identité ou d’un passeport en cours de validité.",
+ "notes": [
+  {
+   "text": "Pas de visa pour un séjour de moins de 3 mois.",
+   "quote": "ne sont pas soumis à l’obligation de visa pour les séjours de moins de 3 mois."
+  },
+  {
+   "text": "Papier déclaré perdu ou volé : interdit, il sera confisqué.",
+   "quote": "Il est strictement interdit de voyager avec un passeport ou une carte nationale d’identité qui a été déclaré perdu ou volé"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

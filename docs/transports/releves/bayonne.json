@@ -1,0 +1,35 @@
+{
+ "city": "Bayonne",
+ "aliases": [
+  "bayonne"
+ ],
+ "country": "FR",
+ "at": [
+  43.493,
+  -1.475
+ ],
+ "networks": [
+  {
+   "name": "Txik Txak",
+   "operator": "Syndicat des Mobilités Pays Basque-Adour",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.txiktxak.fr/",
+   "fr": "Réseau de bus Txik Txak du Pays basque (lignes tram-bus T1 et T2, urbaines, navettes), avec fiches horaires.",
+   "source": "https://www.txiktxak.fr/preparez-votre-trajet/fiches-horaires-ete-a-telecharger/",
+   "proof": "Fiches horaires été des lignes Txik Txak à télécharger",
+   "apps": [
+    {
+     "name": "TXIK TXAK",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1669454925",
+     "android": "https://play.google.com/store/apps/details?id=fr.txiktxak.paysbasque&hl=en_US",
+     "developer": "Syndicat des Mobilités Pays Basque-Adour"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "bayonne"
+}

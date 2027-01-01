@@ -1,0 +1,38 @@
+{
+ "city": "Aix-en-Provence",
+ "aliases": [
+  "aix-en-provence",
+  "aix en provence"
+ ],
+ "country": "FR",
+ "at": [
+  43.528,
+  5.446
+ ],
+ "networks": [
+  {
+   "name": "Aix en Bus (Pays d'Aix)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.lepilote.com/",
+   "fr": "Réseau de bus urbain Aix en Bus, avec fiches horaires par ligne en téléchargement.",
+   "source": "https://www.lepilote.com/fr/part5/infostelechargements/1098",
+   "proof": "Infos/Téléchargement - Aix en Bus - lepilote",
+   "apps": [
+    {
+     "name": "Aix-en-Bus",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id848907035",
+     "android": null,
+     "developer": "Kisio Digital"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Application Android officielle du réseau non trouvée (la fiche trouvée concerne le service à la demande)."
+ ],
+ "key": "aix-en-provence"
+}

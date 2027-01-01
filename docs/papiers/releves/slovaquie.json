@@ -1,0 +1,21 @@
+{
+ "slug": "slovaquie",
+ "document": "id-or-passport",
+ "documentQuote": "munis d’un passeport (sans visa) ou d’une carte nationale d’identité dont la validité couvre au moins la durée du séjour.",
+ "notes": [
+  {
+   "text": "Carte d’identité ou passeport, valable pendant tout le séjour.",
+   "quote": "ou d’une carte nationale d’identité dont la validité couvre au moins la durée du séjour."
+  },
+  {
+   "text": "Carte d’identité à date dépassée : la prolongation n’est pas reconnue.",
+   "quote": "Cette extension n’étant pas officiellement reconnue par la Slovaquie, il est recommandé de privilégier l’utilisation d’un passeport valide"
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de 90 jours.",
+   "quote": "Les citoyens de l’Union européenne peuvent se rendre en Slovaquie pour des séjours inférieurs à 90 jours"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

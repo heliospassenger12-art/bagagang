@@ -19,6 +19,7 @@ export function EntryDocsContent({ info, size = 'sheet' }: EntryDocsContentProps
   const toast = useToast();
   const { rule } = info;
   const big = size === 'page';
+  const applyUrl = rule.authorization?.url;
 
   const open = async (url: string) => {
     if (!(await openOfficialLink(url))) toast.show(t('entry.linkFailed'), { tone: 'danger' });
@@ -65,13 +66,15 @@ export function EntryDocsContent({ info, size = 'sheet' }: EntryDocsContentProps
           <Text variant={big ? 'body' : 'footnote'} style={{ color: colors.text }}>
             {rule.authorization.note}
           </Text>
-          <Button
-            title={t('entry.apply')}
-            icon="open-outline"
-            onPress={() => open(rule.authorization!.url)}
-            accessibilityLabel={t('entry.applyA11y', { name: rule.authorization.name })}
-            testID="entry-apply"
-          />
+          {applyUrl ? (
+            <Button
+              title={t('entry.apply')}
+              icon="open-outline"
+              onPress={() => open(applyUrl)}
+              accessibilityLabel={t('entry.applyA11y', { name: rule.authorization.name })}
+              testID="entry-apply"
+            />
+          ) : null}
         </View>
       ) : null}
 

@@ -1,0 +1,32 @@
+{
+ "key": "bakou",
+ "city": "Bakou",
+ "aliases": [
+  "bakou",
+  "baku",
+  "bakı"
+ ],
+ "country": "AZ",
+ "at": [
+  40.378,
+  49.892
+ ],
+ "networks": [
+  {
+   "name": "Métro de Bakou",
+   "operator": "Baku Metropoliten (Bakı metropoliteni)",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://metro.gov.az/en",
+   "fr": "Métro de Bakou, exploité par la société Baku Metropoliten, avec informations officielles en anglais.",
+   "source": "https://metro.gov.az/en",
+   "proof": "metro.gov.az",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Réseau de bus de Bakou non couvert par un site officiel trouvé dans les résultats.",
+  "Aucune application officielle vérifiée."
+ ]
+}

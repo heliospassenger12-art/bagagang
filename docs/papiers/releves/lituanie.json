@@ -1,0 +1,21 @@
+{
+ "slug": "lituanie",
+ "document": "id-or-passport",
+ "documentQuote": "les ressortissants français munis d’un passeport ou d’une carte nationale d’identité en cours de validité peuvent y entrer librement, pour tout séjour inférieur à 3 mois.",
+ "notes": [
+  {
+   "text": "Entrée libre pour un séjour de moins de 3 mois.",
+   "quote": "les ressortissants français munis d’un passeport ou d’une carte nationale d’identité en cours de validité peuvent y entrer librement, pour tout séjour inférieur à 3 mois."
+  },
+  {
+   "text": "Carte d’identité à date dépassée : non acceptée, même prolongée.",
+   "quote": "Les autorités lituaniennes n’ont toutefois pas reconnu cette prolongation."
+  },
+  {
+   "text": "Chaque enfant doit avoir sa carte d’identité ou son passeport.",
+   "quote": "s’assurer que ces derniers disposent d’une carte d’identité ou d’un passeport valide."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

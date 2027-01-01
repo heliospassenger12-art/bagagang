@@ -1,0 +1,37 @@
+{
+ "city": "Sapporo",
+ "aliases": [
+  "sapporo"
+ ],
+ "country": "JP",
+ "at": [
+  43.067,
+  141.35
+ ],
+ "networks": [
+  {
+   "name": "Sapporo Municipal Subway",
+   "operator": "Sapporo City Transportation Bureau",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://www.city.sapporo.jp/st/subway/gaiyo/gaiyo.html",
+   "fr": "Métro municipal de Sapporo, trois lignes à pneus, exploité par le Bureau des transports de la ville de Sapporo.",
+   "source": "https://www.city.sapporo.jp/st/subway/gaiyo/gaiyo.html",
+   "proof": "市営交通 > 交通局の取組み > 地下鉄について > 地下鉄(高速電車)の概要",
+   "apps": [
+    {
+     "name": "さっぽろえきバスnavi",
+     "role": "itineraires",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=jp.sapporo.city.ekibus.app",
+     "developer": "札幌市"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas d'application iOS officielle du Bureau des transports trouvée ; SatsuChika et Sapporo Info ne sont pas confirmés comme officiels."
+ ],
+ "key": "sapporo"
+}

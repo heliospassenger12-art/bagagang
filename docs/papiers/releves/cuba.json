@@ -1,0 +1,30 @@
+{
+ "slug": "cuba",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois après la date d’arrivée.",
+   "quote": "d’un passeport d’une durée de validité d’au moins 6 mois au-delà de sa date d’arrivée à Cuba"
+  },
+  {
+   "text": "Billet retour ou de sortie de Cuba demandé.",
+   "quote": "d’un billet de retour/de sortie de Cuba, et d’un visa de tourisme pour Cuba"
+  },
+  {
+   "text": "Assurance médicale obligatoire, valable à Cuba.",
+   "quote": "Une assurance voyage/médicale est exigée par les autorités cubaines pour les voyageurs se rendant à Cuba."
+  },
+  {
+   "text": "Après Cuba, l’ESTA ne marche plus : visa exigé pour les États-Unis.",
+   "quote": "les voyageurs qui se sont rendus à Cuba depuis le 12 janvier 2021 et qui désirent se rendre aux États-Unis ne peuvent pas bénéficier du régime de l’ESTA"
+  }
+ ],
+ "authorization": {
+  "name": "Visa et D’viajeros",
+  "note": "Visa à demander en ligne. Formulaire D’viajeros à remplir dans les 72 heures avant le voyage.",
+  "quote": "La demande de visa de tourisme se fait en ligne, à l’adresse suivante : https://evisacuba.cu/en/inicio",
+  "url": "https://evisacuba.cu/en/inicio"
+ },
+ "doubt": ""
+}

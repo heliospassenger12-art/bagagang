@@ -1,0 +1,39 @@
+{
+ "city": "Riyad",
+ "aliases": [
+  "riyad",
+  "riyadh"
+ ],
+ "country": "SA",
+ "at": [
+  24.631,
+  46.713
+ ],
+ "networks": [
+  {
+   "name": "Riyadh Metro et bus",
+   "operator": "Royal Commission for Riyadh City",
+   "modes": [
+    "metro",
+    "bus"
+   ],
+   "url": "https://www.rpt.sa/",
+   "fr": "Métro et bus de Riyad gérés par la Royal Commission for Riyadh City : billets, passes et réseau.",
+   "source": "https://www.rpt.sa/en/web/guest/tickets",
+   "proof": "Explore Public Transport Ticket in Riyadh - Riyadh Public Transportation",
+   "apps": [
+    {
+     "name": "Darb",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1549817739",
+     "android": null,
+     "developer": "Royal Commission for Riyadh City"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Aucune application Android officielle (Darb) trouvée dans les résultats Google Play."
+ ],
+ "key": "riyad"
+}

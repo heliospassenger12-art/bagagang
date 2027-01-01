@@ -1,0 +1,39 @@
+{
+ "city": "Rotterdam",
+ "aliases": [
+  "rotterdam"
+ ],
+ "country": "NL",
+ "at": [
+  51.922,
+  4.479
+ ],
+ "networks": [
+  {
+   "name": "RET - Rotterdam",
+   "operator": "RET (Rotterdamse Elektrische Tram)",
+   "modes": [
+    "metro",
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.ret.nl/",
+   "fr": "Réseau de métro, tramways et bus de Rotterdam exploité par RET, avec billets mobiles et titres de voyage.",
+   "source": "https://www.ret.nl/en/home/travel-products/fares.html",
+   "proof": "Fares",
+   "apps": [
+    {
+     "name": "RET",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1619325571",
+     "android": "https://play.google.com/store/apps/details?id=nl.infoplazamob.ret&hl=en_US",
+     "developer": "RET, selon la fiche de l'app"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs non retenus : page de dates différentes"
+ ],
+ "key": "rotterdam"
+}

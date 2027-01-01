@@ -1,0 +1,29 @@
+{
+ "city": "Antibes",
+ "aliases": [
+  "antibes"
+ ],
+ "country": "FR",
+ "at": [
+  43.58,
+  7.123
+ ],
+ "networks": [
+  {
+   "name": "Envibus (Communauté d'agglomération Sophia Antipolis)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.envibus.fr/",
+   "fr": "Réseau de bus Envibus d’Antibes et de Sophia Antipolis, avec horaires par ligne et plans.",
+   "source": "https://www.envibus.fr/le-reseau/lignes-urbaines",
+   "proof": "Lignes Urbaines - Réseau de Bus Envibus à Sophia Antipolis - Envibus",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Applications : « Envibus - Cap Azur » et « Envibus Ticket » trouvées, mais le développeur n'est pas nommé de façon certaine dans les résultats ; non retenues."
+ ],
+ "key": "antibes"
+}

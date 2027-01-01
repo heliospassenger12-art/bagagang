@@ -1,0 +1,21 @@
+{
+ "slug": "chypre",
+ "document": "id-or-passport",
+ "documentQuote": "un passeport français ou une carte d’identité, toujours en cours de validité (voir ci-dessus), suffisent pour entrer sur le territoire",
+ "notes": [
+  {
+   "text": "Carte d’identité ou passeport en cours de validité.",
+   "quote": "un passeport français ou une carte d’identité, toujours en cours de validité (voir ci-dessus), suffisent pour entrer sur le territoire"
+  },
+  {
+   "text": "Carte d’identité prolongée : le passeport est fortement recommandé.",
+   "quote": "il est fortement recommandé de préférer l’utilisation d’un passeport valide à celle d’une CNI portant une date de fin de validité dépassée"
+  },
+  {
+   "text": "Mineur sans ses parents : autorisation de sortie du territoire.",
+   "quote": "Les mineurs non accompagnés de leurs parents doivent être munis d’une autorisation de sortie du territoire."
+  }
+ ],
+ "authorization": null,
+ "doubt": "Partie nord : arrivée par l’aéroport d’Ercan source de difficultés."
+}

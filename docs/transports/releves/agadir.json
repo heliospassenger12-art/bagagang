@@ -1,0 +1,30 @@
+{
+ "key": "agadir",
+ "city": "Agadir",
+ "aliases": [
+  "agadir"
+ ],
+ "country": "MA",
+ "at": [
+  30.42,
+  -9.598
+ ],
+ "networks": [
+  {
+   "name": "Bus urbains d'Agadir (Amal Way BHNS)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://agadir.ma/en/sustainable-agadir/transportation-and-roads/",
+   "fr": "Bus urbains d’Agadir, dont la ligne de bus à haut niveau Amal Way, présentés par le portail de la commune.",
+   "source": "https://agadir.ma/en/sustainable-agadir/transportation-and-roads/",
+   "proof": "Transportation and roads",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Exploitant (ALSA ou société de mobilité de Grand Agadir) non confirmé par une source officielle de l'exploitant.",
+  "Site officiel d'Amal Way non trouvé dans les résultats."
+ ]
+}

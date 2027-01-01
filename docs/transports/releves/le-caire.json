@@ -1,0 +1,41 @@
+{
+ "key": "le-caire",
+ "city": "Le Caire",
+ "aliases": [
+  "le caire",
+  "caire",
+  "cairo",
+  "al-qahira"
+ ],
+ "country": "EG",
+ "at": [
+  30.063,
+  31.25
+ ],
+ "networks": [
+  {
+   "name": "Métro du Caire",
+   "operator": null,
+   "modes": [
+    "metro"
+   ],
+   "url": "https://cairo.gov.eg/en/governorate-services/transportation-services/metro/",
+   "fr": "Métro du Caire, lignes et stations présentées par le gouvernorat du Caire.",
+   "source": "https://cairo.gov.eg/en/governorate-services/transportation-services/metro/",
+   "proof": "cairo.gov.eg",
+   "apps": [
+    {
+     "name": "مترو القاهرة ECM (Cairo Metro ECM)",
+     "role": "itineraires",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=com.cairo.metro.app",
+     "developer": "Egyptian Company for Metro Management and Operation"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Bus du Caire (Cairo Transport Authority) : aucun site officiel trouvé dans un résultat.",
+  "Site enr.gov.eg (trains) et cairometro.gov.eg cités seulement dans des textes, non écrits."
+ ]
+}

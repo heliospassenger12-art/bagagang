@@ -1,0 +1,36 @@
+{
+ "city": "Nancy",
+ "aliases": [
+  "nancy"
+ ],
+ "country": "FR",
+ "at": [
+  48.693,
+  6.184
+ ],
+ "networks": [
+  {
+   "name": "STAN (Métropole du Grand Nancy)",
+   "operator": "Keolis Grand Nancy",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.reseau-stan.com/",
+   "fr": "Réseau de tramway et de bus de la Métropole du Grand Nancy, avec plans et fiches horaires.",
+   "source": "https://www.reseau-stan.com/",
+   "proof": "STAN, réseau de transport de l'agglomération nancéienne. - Stan",
+   "apps": [
+    {
+     "name": "STAN",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id521182500",
+     "android": "https://play.google.com/store/apps/details?id=fr.cityway.android.stan&hl=en_US",
+     "developer": "KEOLIS GRAND NANCY"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "nancy"
+}

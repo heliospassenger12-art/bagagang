@@ -1,0 +1,33 @@
+{
+ "key": "izmir",
+ "city": "Izmir",
+ "aliases": [
+  "izmir",
+  "smyrne",
+  "smyrna"
+ ],
+ "country": "TR",
+ "at": [
+  38.413,
+  27.138
+ ],
+ "networks": [
+  {
+   "name": "ESHOT et métro d'Izmir (municipalité)",
+   "operator": "Izmir Metropolitan Municipality",
+   "modes": [
+    "bus",
+    "metro"
+   ],
+   "url": "https://www.izmir.bel.tr/en/transportation-guide/494/17",
+   "fr": "Bus ESHOT et métro d’Izmir, transports urbains gérés par la municipalité métropolitaine.",
+   "source": "https://www.izmir.bel.tr/en/transportation-guide/494/17",
+   "proof": "- Offer, Complaints and Contact",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Application officielle de la municipalité citée dans un texte seulement, développeur non lu : non écrite.",
+  "Site de la société du métro (izmirmetro.com.tr) non confirmé."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "slug": "ghana",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Le tampon d’entrée permet 60 jours maximum.",
+   "quote": "Le tampon d’entrée au Ghana permet un séjour de 60 jours maximum"
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "À obtenir avant l’arrivée auprès de l’ambassade du Ghana à Paris, sur rendez-vous.",
+  "quote": "Il est impératif d’avoir obtenu son visa avant l’arrivée au Ghana",
+  "url": "https://paris.mfa.gov.gh/"
+ },
+ "doubt": "La fiche ne dit rien du passeport ni d’un vaccin obligatoire."
+}

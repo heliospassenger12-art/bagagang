@@ -1,0 +1,29 @@
+{
+ "city": "Amman",
+ "aliases": [
+  "amman"
+ ],
+ "country": "JO",
+ "at": [
+  31.955,
+  35.945
+ ],
+ "networks": [
+  {
+   "name": "Amman Bus",
+   "operator": "Amman Bus (Ray'a)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.ammanbus.jo/",
+   "fr": "Réseau de bus d’Amman (BRT et lignes urbaines) : tracés, cartes et tarifs officiels.",
+   "source": "https://www.ammanbus.jo/ar/routes",
+   "proof": "المسارات والخرائط",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "App officielle non retenue : l'app Vision City Bus (iOS, développeur KENT KART) et l'app Amman Bus (Android, développeur Munich Telecommunication Service Company) ne sont pas liées à l'exploitant dans les résultats : lien non retenu, à confirmer sur ammanbus.jo."
+ ],
+ "key": "amman"
+}

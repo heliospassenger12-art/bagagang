@@ -1,0 +1,36 @@
+{
+ "city": "Lorient",
+ "aliases": [
+  "lorient"
+ ],
+ "country": "FR",
+ "at": [
+  47.746,
+  -3.366
+ ],
+ "networks": [
+  {
+   "name": "IZILO (Lorient Agglomération)",
+   "operator": "RD Lorient Agglomération",
+   "modes": [
+    "bus",
+    "ferry"
+   ],
+   "url": "https://www.izilo.bzh/",
+   "fr": "Réseau de bus et de bateaux-bus de Lorient Agglomération (IZILO), avec fiches horaires et plan interactif.",
+   "source": "https://www.izilo.bzh/se-deplacer/lignes-et-horaires",
+   "proof": "Lignes et horaires",
+   "apps": [
+    {
+     "name": "Izilo",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1409695018",
+     "android": "https://play.google.com/store/apps/details?id=com.is.android.lorient&hl=en_US",
+     "developer": "RD Lorient Agglomération"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "lorient"
+}

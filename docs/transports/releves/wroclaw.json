@@ -1,0 +1,39 @@
+{
+ "city": "Wrocław",
+ "aliases": [
+  "wroclaw",
+  "wrocław"
+ ],
+ "country": "PL",
+ "at": [
+  51.103,
+  17.03
+ ],
+ "networks": [
+  {
+   "name": "MPK Wrocław",
+   "operator": "Miejskie Przedsiębiorstwo Komunikacyjne Sp. z o.o.",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://mpk.wroc.pl/",
+   "fr": "Tramways et bus urbains de Wrocław, exploités par MPK Wrocław, avec service d’information aux voyageurs.",
+   "source": "https://mpk.wroc.pl/swiateczny-rozklad-jazdy",
+   "proof": "Serwis Obsługi Pasażera MPK Wrocław",
+   "apps": [
+    {
+     "name": "iMPK",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id921367425",
+     "android": null,
+     "developer": "MPK Wrocław"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Aucune app Android de MPK Wrocław confirmée par un développeur dans les résultats."
+ ],
+ "key": "wroclaw"
+}

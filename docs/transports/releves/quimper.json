@@ -1,0 +1,37 @@
+{
+ "city": "Quimper",
+ "aliases": [
+  "quimper"
+ ],
+ "country": "FR",
+ "at": [
+  47.996,
+  -4.098
+ ],
+ "networks": [
+  {
+   "name": "QUB (Quimper Bretagne Occidentale)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.qub.fr/",
+   "fr": "Réseau de bus QUB de Quimper Bretagne Occidentale, avec lignes, horaires et plans interactifs.",
+   "source": "https://www.qub.fr/toutes-les-horaires/",
+   "proof": "Lignes & horaires",
+   "apps": [
+    {
+     "name": "QUB l'appli",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1046521320",
+     "android": "https://play.google.com/store/apps/details?id=fr.qub.adm&hl=en_US",
+     "developer": "Keolis Quimper"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "App Store : le développeur n'apparaît pas dans le résultat ; iOS non retenu pour le nom du développeur (lien conservé, développeur non vérifié)."
+ ],
+ "key": "quimper"
+}

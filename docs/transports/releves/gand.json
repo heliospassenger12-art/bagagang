@@ -1,0 +1,40 @@
+{
+ "city": "Gand",
+ "aliases": [
+  "gand",
+  "gent",
+  "ghent"
+ ],
+ "country": "BE",
+ "at": [
+  51.05,
+  3.717
+ ],
+ "networks": [
+  {
+   "name": "De Lijn - Gand",
+   "operator": "De Lijn",
+   "modes": [
+    "bus",
+    "tram"
+   ],
+   "url": "https://www.delijn.be/",
+   "fr": "Réseau de bus et de tramways de Gand exploité par De Lijn, avec billets et lignes en ligne.",
+   "source": "https://www.delijn.be/en/content/tickets/ticket/",
+   "proof": "Single ticket - De Lijn",
+   "apps": [
+    {
+     "name": "De Lijn",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id456910787",
+     "android": "https://play.google.com/store/apps/details?id=com.themobilecompany.delijn&hl=en_US",
+     "developer": "De Lijn, selon la fiche de l'app"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Horaires de lignes précis non vérifiés : pages De Lijn de juillet et août 2026 à confirmer"
+ ],
+ "key": "gand"
+}

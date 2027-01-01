@@ -1,0 +1,29 @@
+{
+ "slug": "moldavie",
+ "document": "id-or-passport",
+ "documentQuote": "Les voyageurs munis d’une carte nationale d’identité ou d’un passeport individuel français en cours de validité sont dispensés de visa",
+ "notes": [
+  {
+   "text": "Passeport ou carte d’identité valable 6 mois à compter de l’entrée.",
+   "quote": "Le titre de voyage doit être valable 6 mois à compter de la date d’entrée en République de Moldavie."
+  },
+  {
+   "text": "Pas de visa jusqu’à 90 jours sur un semestre.",
+   "quote": "sont dispensés de visa pour un séjour d’une durée maximale de 90 jours sur un semestre."
+  },
+  {
+   "text": "Carte d’identité à date dépassée refusée, même prolongée de 5 ans.",
+   "quote": "Les autorités moldaves ne reconnaissent pas la prolongation de 5 ans de la carte nationale d’identité."
+  },
+  {
+   "text": "Gardez un justificatif de votre date d’entrée.",
+   "quote": "La date d’entrée sur le territoire moldave doit être attestée par un justificatif d’entrée, lors du passage à la frontière."
+  },
+  {
+   "text": "Chaque mineur doit avoir sa propre carte d’identité ou son passeport.",
+   "quote": "Tout mineur, lors du passage aux frontières, doit être muni d’une carte nationale d’identité ou d’un passeport individuel"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

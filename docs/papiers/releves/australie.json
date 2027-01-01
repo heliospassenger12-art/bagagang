@@ -1,0 +1,26 @@
+{
+ "slug": "australie",
+ "document": "passport",
+ "documentQuote": "le détenteur d’un passeport français doit être en possession d’une autorisation électronique de voyage (eVisitor).",
+ "notes": [
+  {
+   "text": "Chaque membre de la famille, enfant compris, doit avoir son eVisitor.",
+   "quote": "Une demande d’eVisitor doit être formulée pour chaque membre d’une famille, y compris les enfants"
+  },
+  {
+   "text": "Voyagez avec le passeport déclaré dans votre demande.",
+   "quote": "L’intéressé doit voyager avec le passeport déclaré lors de la demande d’eVisitor"
+  },
+  {
+   "text": "Carte passager à remplir à l’arrivée.",
+   "quote": "tout passager doit renseigner la « carte passager » à l’arrivée (Incoming passenger card)."
+  }
+ ],
+ "authorization": {
+  "name": "eVisitor",
+  "note": "Autorisation électronique obligatoire pour 3 mois maximum, à demander en ligne avant le départ.",
+  "quote": "Pour un séjour d’une durée maximale de 3 mois (tourisme, voyage d’affaires, visite privée ou familiale)",
+  "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651"
+ },
+ "doubt": "La fiche ne dit rien de la durée de validité du passeport."
+}

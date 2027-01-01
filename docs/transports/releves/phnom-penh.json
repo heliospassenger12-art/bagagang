@@ -1,0 +1,38 @@
+{
+ "city": "Phnom Penh",
+ "aliases": [
+  "phnom penh",
+  "phnom-penh"
+ ],
+ "country": "KH",
+ "at": [
+  11.562,
+  104.916
+ ],
+ "networks": [
+  {
+   "name": "Phnom Penh City Bus",
+   "operator": "Phnom Penh City Bus Authority",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://citybus.phnompenh.gov.kh/en",
+   "fr": "Réseau de bus public de Phnom Penh : 13 lignes régulières et une ligne aéroport.",
+   "source": "https://citybus.phnompenh.gov.kh/en",
+   "proof": "Phnom Penh City Bus Authority",
+   "apps": [
+    {
+     "name": "City Bus Official App",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1608841286",
+     "android": "https://play.google.com/store/apps/details?id=kh.gov.ppcba.citybus",
+     "developer": "Phnom Penh City Bus Authority"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Google Play : deux fiches « City Bus Official App » existent ; seule celle de l'autorité (kh.gov.ppcba.citybus) est retenue."
+ ],
+ "key": "phnom-penh"
+}

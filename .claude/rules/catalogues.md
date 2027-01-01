@@ -127,8 +127,8 @@ paths:
   (pastille « Ski ») ; un voyage vers une station (ou de type Ski) ajoute au catalogue du séjour les lieux
   « neige » d'OpenStreetMap (loueurs, écoles de ski, luge). Ne jamais écrire « toutes les stations » : c'est ce que
   Wikidata et Wikipédia référencent, et l'app le dit. Fiche fausse → `REJECTED` dans `gen.py` (on écarte, on ne corrige pas).
-  Pays d'une station : dans `DESTINATION_COUNTRIES` ; sans relevé de papiers, dans `ENTRY_RULES_PENDING` (l'app dit
-  « pas encore de relevé » et renvoie au site officiel). Test : `src/data/ski/resorts.test.ts`.
+  Pays d'une station : dans `DESTINATION_COUNTRIES` ; sans relevé de papiers (`docs/papiers/`), l'app dit
+  « pas encore de relevé » et renvoie au site officiel. Test : `src/data/ski/resorts.test.ts`.
   Sud de l'équateur : la saison va de juin à septembre (`skiSeason(day, latitude)`). Fuseau : `src/data/timezones.ts`, GÉNÉRÉ par `docs/ski/fuseaux.mjs` (les
   grands pays en ont plusieurs), à relancer après `gen.py` ou `inspiration.py`.
   Noms de tous les jours (« Chamonix », « Les 2 Alpes », « Orcières ») : `SPOKEN` dans `src/data/ski/index.ts`, écrit à la main, par identifiant.

@@ -1,0 +1,36 @@
+{
+ "city": "Trondheim",
+ "aliases": [
+  "trondheim"
+ ],
+ "country": "NO",
+ "at": [
+  63.43,
+  10.395
+ ],
+ "networks": [
+  {
+   "name": "AtB Trondheimsområdet",
+   "operator": "AtB AS",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.atb.no/",
+   "fr": "Réseau de bus urbains et du tramway de Gråkallbanen à Trondheim, exploité par AtB, avec lignes et horaires par ligne.",
+   "source": "https://www.atb.no/trondheimsomradet/",
+   "proof": "Trondheimsområdet - AtB",
+   "apps": [
+    {
+     "name": "AtB",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1502395251",
+     "android": "https://play.google.com/store/apps/details?id=no.mittatb.store&hl=en_US",
+     "developer": "AtB AS"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "trondheim"
+}

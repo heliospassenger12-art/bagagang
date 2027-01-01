@@ -1,0 +1,29 @@
+{
+ "slug": "belize",
+ "document": "passport",
+ "documentQuote": "Les voyageurs doivent être munis d’un passeport valide six mois après l’arrivée au Belize.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après l’arrivée.",
+   "quote": "Les voyageurs doivent être munis d’un passeport valide six mois après l’arrivée au Belize."
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de 30 jours.",
+   "quote": "Il n’est pas nécessaire de solliciter un visa pour les séjours inférieurs à 30 jours."
+  },
+  {
+   "text": "Billet de retour ou pour une autre destination obligatoire.",
+   "quote": "Ils doivent présenter un billet d’avion pour le retour ou pour une autre destination."
+  },
+  {
+   "text": "Réservation dans un hôtel homologué à présenter à l’arrivée.",
+   "quote": "l’exigence de séjourner dans certains établissements hôteliers, homologués par les autorités (Gold Standard Hotels)"
+  },
+  {
+   "text": "Mineur sans ses deux parents : autorisation parentale exigée.",
+   "quote": "Une autorisation parentale est nécessaire pour les enfants de moins de 18 ans qui voyagent sans leurs parents"
+  }
+ ],
+ "authorization": null,
+ "doubt": "L’obligation d’hôtel « Gold Standard » figure dans la partie Covid alors que les mesures Covid sont levées : probablement périmée, à vérifier."
+}

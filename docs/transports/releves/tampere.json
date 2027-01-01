@@ -1,0 +1,38 @@
+{
+ "city": "Tampere",
+ "aliases": [
+  "tampere"
+ ],
+ "country": "FI",
+ "at": [
+  61.499,
+  23.787
+ ],
+ "networks": [
+  {
+   "name": "Nysse (Tampereen seudun joukkoliikenne)",
+   "operator": "Tampereen seudun joukkoliikenne (TVV Oy)",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.nysse.fi/",
+   "fr": "Réseau de bus et de tramway de Tampere (Nysse), géré par le TVV, avec horaires et tracés par ligne.",
+   "source": "https://www.nysse.fi/aikataulut-ja-reitit",
+   "proof": "Aikataulut ja reitit - Nysse, Tampereen seudun joukkoliikenne",
+   "apps": [
+    {
+     "name": "Nysse Mobiili",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id1447099214",
+     "android": "https://play.google.com/store/apps/details?id=nysse.fi.mobiili&hl=en_US",
+     "developer": "TVV Oy"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Applications de suivi en temps réel (Nysse tulee!, NysseNyt, Nysse Journey planner) non retenues : éditeurs tiers."
+ ],
+ "key": "tampere"
+}

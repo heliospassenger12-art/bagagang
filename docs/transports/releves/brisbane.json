@@ -1,0 +1,41 @@
+{
+ "city": "Brisbane",
+ "aliases": [
+  "brisbane"
+ ],
+ "country": "AU",
+ "at": [
+  -27.468,
+  153.028
+ ],
+ "networks": [
+  {
+   "name": "TransLink (Queensland Government)",
+   "operator": null,
+   "modes": [
+    "bus",
+    "train",
+    "ferry",
+    "tram"
+   ],
+   "url": "https://translink.com.au/travel-with-us/bus-train-ferry-tram",
+   "fr": "Réseau de bus, trains, ferries et tramways du Queensland, géré par TransLink (gouvernement du Queensland).",
+   "source": "https://translink.com.au/travel-with-us/bus-train-ferry-tram",
+   "proof": "When travelling with us, you can use:",
+   "apps": [
+    {
+     "name": "Translink",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6504676908",
+     "android": null,
+     "developer": "Department of Transport and Main Roads"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Application Android Translink : éditeur non confirmé dans les résultats",
+  "Transit QLD et Brisbane Transport Live non retenues (non affiliées)"
+ ],
+ "key": "brisbane"
+}

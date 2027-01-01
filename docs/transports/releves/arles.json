@@ -1,0 +1,37 @@
+{
+ "city": "Arles",
+ "aliases": [
+  "arles"
+ ],
+ "country": "FR",
+ "at": [
+  43.677,
+  4.629
+ ],
+ "networks": [
+  {
+   "name": "Envia (Arles) - réseau ZOU! Région Sud",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://zou.maregionsud.fr/",
+   "fr": "Réseau de bus Envia d’Arles, lignes gérées via le portail régional ZOU!, avec fiches horaires.",
+   "source": "https://zou.maregionsud.fr/en/sales-points",
+   "proof": "Sales points",
+   "apps": [
+    {
+     "name": "ENVIA",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6612028427",
+     "android": "https://play.google.com/store/apps/details?id=fr.transdev.envia&hl=en_US",
+     "developer": "Transdev Arles"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Lien officiel peu spécifique : la page retenue est celle des points de vente du portail ZOU!, faute de page d'accueil Envia dans les résultats."
+ ],
+ "key": "arles"
+}

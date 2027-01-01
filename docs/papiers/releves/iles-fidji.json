@@ -1,0 +1,21 @@
+{
+ "slug": "iles-fidji",
+ "document": "passport",
+ "documentQuote": "un passeport (dont la validité doit être d’au moins six mois supérieure à la fin de validité du visa délivré)",
+ "notes": [
+  {
+   "text": "Valable au moins 6 mois après la fin de validité du visa.",
+   "quote": "un passeport (dont la validité doit être d’au moins six mois supérieure à la fin de validité du visa délivré)"
+  },
+  {
+   "text": "Visa gratuit à l’arrivée, jusqu’à quatre mois.",
+   "quote": "Le visa de tourisme est délivré gratuitement, à l’arrivée, pour une durée maximum de quatre mois."
+  },
+  {
+   "text": "Billet retour et justificatifs d’hébergement obligatoires.",
+   "quote": "des justificatifs du séjour (hébergement, tour-opérateur) et d’un billet d’avion retour."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

@@ -1,0 +1,33 @@
+{
+ "key": "nicosie",
+ "city": "Nicosie",
+ "aliases": [
+  "nicosie",
+  "nicosia",
+  "lefkosia",
+  "lefkosa"
+ ],
+ "country": "CY",
+ "at": [
+  35.173,
+  33.354
+ ],
+ "networks": [
+  {
+   "name": "Cyprus Public Transport (CPT)",
+   "operator": "Cyprus Public Transport (CPT)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://publictransport.com.cy/",
+   "fr": "Bus urbains de Nicosie et Larnaca exploités par Cyprus Public Transport.",
+   "source": "https://publictransport.com.cy/whoweare/page/who-we-are",
+   "proof": "Cyprus Public Transport",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Application CPT (Pame) et appli Cyprus Bus : développeurs non lus dans les résultats, non écrites.",
+  "Un résultat attribue les bus à OSEL : conflit non tranché."
+ ]
+}

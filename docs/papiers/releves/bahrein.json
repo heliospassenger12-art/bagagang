@@ -1,0 +1,17 @@
+{
+ "slug": "bahrein",
+ "document": "passport",
+ "documentQuote": "Les Français se rendant au Bahreïn doivent être en possession d’un passeport dont la validité dépasse de six mois la date de l’entrée dans le pays.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la date d’entrée.",
+   "quote": "un passeport dont la validité dépasse de six mois la date de l’entrée dans le pays."
+  },
+  {
+   "text": "Visa à l’arrivée à l’aéroport, 15 ou 30 jours, payé par carte.",
+   "quote": "Le séjour est soumis à la délivrance d’un visa qui peut être obtenu directement à l’arrivée à l’aéroport."
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

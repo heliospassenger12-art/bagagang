@@ -1,0 +1,37 @@
+{
+ "city": "Tainan",
+ "aliases": [
+  "tainan"
+ ],
+ "country": "TW",
+ "at": [
+  22.993,
+  120.205
+ ],
+ "networks": [
+  {
+   "name": "Tainan City Bus",
+   "operator": "Tainan City Government",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://2384.tainan.gov.tw/NewTNBusWeb/othersInfoSiteLink.html",
+   "fr": "Bus urbains de Tainan : portail officiel de la ville avec horaires, itinéraires et informations temps réel.",
+   "source": "https://2384.tainan.gov.tw/NewTNBusWeb/othersInfoSiteLink.html",
+   "proof": "2384.tainan.gov.tw",
+   "apps": [
+    {
+     "name": "Tainan City Bus",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id492634854",
+     "android": "https://play.google.com/store/apps/details?id=tms.tw.governmentcase.TainanBus",
+     "developer": "Tainan City Government"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas de métro ni de tramway à Tainan."
+ ],
+ "key": "tainan"
+}

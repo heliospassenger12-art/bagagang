@@ -1,0 +1,31 @@
+{
+ "city": "Hanoï",
+ "aliases": [
+  "hanoi",
+  "ha noi"
+ ],
+ "country": "VN",
+ "at": [
+  21.024,
+  105.841
+ ],
+ "networks": [
+  {
+   "name": "Metro Hanoi",
+   "operator": null,
+   "modes": [
+    "metro"
+   ],
+   "url": "https://metrohanoi.vn/",
+   "fr": "Métro urbain de Hanoï : billets à l’unité et passes journaliers, hebdomadaires ou mensuels.",
+   "source": "https://metrohanoi.vn/",
+   "proof": "Hanoi Metro",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Réseau de bus : aucun site officiel de l'exploitant trouvé (Transerco) ; seul le métro est couvert.",
+  "Apps : « Hà Nội Metro » et « Metro Hanoi Go » non retenues, développeur ou nom non concordants dans les résultats."
+ ],
+ "key": "hanoi"
+}

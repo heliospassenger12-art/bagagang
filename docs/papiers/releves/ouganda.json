@@ -1,0 +1,26 @@
+{
+ "slug": "ouganda",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Visa obligatoire, e-visa à obtenir avant d’arriver (pas de visa à l’arrivée).",
+   "quote": "dès lors tout passager doit obligatoirement arriver dans le pays avec l’accord du visa obtenu en ligne (e-visa)"
+  },
+  {
+   "text": "Certificat de vaccination contre la fièvre jaune obligatoire.",
+   "quote": "La présentation d’un certificat de vaccination contre la fièvre jaune reste obligatoire pour l’entrée sur le territoire ougandais."
+  },
+  {
+   "text": "Méfiez-vous des faux sites de visa : utilisez seulement le site officiel.",
+   "quote": "l’existence de sites frauduleux qui proposent le dépôt et le paiement d’une demande de visa en ligne"
+  }
+ ],
+ "authorization": {
+  "name": "e-Visa",
+  "note": "À demander en ligne avant le départ. Imprimez la réponse et présentez-la à l’arrivée.",
+  "quote": "Après avoir rempli et envoyé en ligne le formulaire de demande de visa, le demandeur recevra une réponse des services de l’immigration.",
+  "url": "https://visas.immigration.go.ug/"
+ },
+ "doubt": "Aucune règle de validité du passeport."
+}

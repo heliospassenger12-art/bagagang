@@ -1,0 +1,30 @@
+{
+ "slug": "arabie-saoudite",
+ "document": "passport",
+ "documentQuote": "tout voyageur doit impérativement disposer d’un passeport dont la durée de validité dépasse d’au moins six mois la fin du séjour.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la fin du séjour.",
+   "quote": "tout voyageur doit impérativement disposer d’un passeport dont la durée de validité dépasse d’au moins six mois la fin du séjour."
+  },
+  {
+   "text": "Pas de visa si votre passeport porte un visa ou un tampon israélien.",
+   "quote": "Les autorités saoudiennes ne délivrent pas de visas aux détenteurs de passeports sur lesquels figurent des visas ou des tampons israéliens."
+  },
+  {
+   "text": "Assurance médicale obligatoire, à présenter à l’arrivée.",
+   "quote": "Tous les voyageurs titulaires de visas de court séjour doivent impérativement souscrire une assurance médicale"
+  },
+  {
+   "text": "Pèlerins (Oumra, Hajj) : vaccin contre le méningocoque ACWY obligatoire.",
+   "quote": "la vaccination contre les infections invasives à méningocoques avec un vaccin quadrivalent (ACWY) est obligatoire pour tous les pèlerins"
+  }
+ ],
+ "authorization": {
+  "name": "e-Visa",
+  "note": "Visa touristique à obtenir en ligne sur Visit Saudi, de préférence avant le départ.",
+  "quote": "d’obtenir en ligne, avant leur déplacement, un visa électronique via le site Visit Saudi",
+  "url": "https://www.visitsaudi.com/fr/plan-your-trip/visa-regulations"
+ },
+ "doubt": "La fiche « recommande » seulement l’e-visa avant le départ, sans dire clairement si un visa à l’arrivée est possible pour le tourisme."
+}

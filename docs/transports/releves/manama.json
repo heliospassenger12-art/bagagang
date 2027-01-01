@@ -1,0 +1,32 @@
+{
+ "key": "manama",
+ "city": "Manama",
+ "aliases": [
+  "manama",
+  "al-manama",
+  "bahrein",
+  "bahrain"
+ ],
+ "country": "BH",
+ "at": [
+  26.228,
+  50.586
+ ],
+ "networks": [
+  {
+   "name": "Bus publics de Bahreïn (ministère des Transports)",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.mtt.gov.bh/bus",
+   "fr": "Bus publics de Bahreïn, réseau présenté par le ministère des Transports et des Télécommunications.",
+   "source": "https://www.mtt.gov.bh/bus",
+   "proof": "Explore this Section",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Opérateur quotidien et app officielle non confirmés par un résultat de l'exploitant (bahrainbus.bh cité seulement dans un texte)."
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "sainte-lucie",
+ "document": "id-or-passport",
+ "documentQuote": "peuvent être exemptés de l’obligation de présenter un passeport lors de leur entrée à Sainte-Lucie, pour autant qu’ils soient en mesure de présenter une carte d’identité en cours de validité.",
+ "notes": [
+  {
+   "text": "Carte d’identité d’apparence périmée : l’entrée peut être refusée.",
+   "quote": "les douaniers luciens sont susceptibles de refuser l’entrée à toute personne porteuse d’une carte d’identité apparemment expirée"
+  },
+  {
+   "text": "Pas d’autre formalité jusqu’à 42 jours.",
+   "quote": "La durée de séjour, sans autre formalité, est limitée à 42 jours."
+  },
+  {
+   "text": "En avion, remplissez le formulaire d’entrée en ligne avant l’arrivée.",
+   "quote": "sont invités à compléter, préalablement à leur arrivée, le formulaire électronique d’entrée disponible ici"
+  }
+ ],
+ "authorization": null,
+ "doubt": "Carte d’identité admise seulement en provenance de métropole, Martinique et Guadeloupe. Formulaire en ligne : « invités à compléter », caractère obligatoire non dit (authorization null)."
+}

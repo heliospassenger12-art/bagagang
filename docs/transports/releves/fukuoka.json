@@ -1,0 +1,29 @@
+{
+ "city": "Fukuoka",
+ "aliases": [
+  "fukuoka"
+ ],
+ "country": "JP",
+ "at": [
+  33.6,
+  130.417
+ ],
+ "networks": [
+  {
+   "name": "Fukuoka City Subway",
+   "operator": "Fukuoka City Transportation Bureau",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://subway.city.fukuoka.lg.jp/eng/how/",
+   "fr": "Métro municipal de Fukuoka, trois lignes (aéroport, Hakozaki, Nanakuma), exploité par le Bureau des transports de la ville.",
+   "source": "https://subway.city.fukuoka.lg.jp/eng/how/",
+   "proof": "subway.city.fukuoka.lg.jp",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle du Bureau des transports de Fukuoka trouvée dans les résultats App Store et Google Play."
+ ],
+ "key": "fukuoka"
+}

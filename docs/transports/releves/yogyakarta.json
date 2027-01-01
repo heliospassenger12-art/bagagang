@@ -1,0 +1,32 @@
+{
+ "key": "yogyakarta",
+ "city": "Yogyakarta",
+ "aliases": [
+  "yogyakarta",
+  "jogjakarta",
+  "yogya",
+  "jogja"
+ ],
+ "country": "ID",
+ "at": [
+  -7.801,
+  110.365
+ ],
+ "networks": [
+  {
+   "name": "Trans Jogja",
+   "operator": "Dinas Perhubungan DIY (autorité)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://dishub.jogjaprov.go.id/trans-jogja",
+   "fr": "Réseau de bus Trans Jogja (BRT) de Yogyakarta, géré par l’agence provinciale des transports.",
+   "source": "https://dishub.jogjaprov.go.id/trans-jogja",
+   "proof": "Trans Jogja",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "App Trans Jogja (éditeur PT Nusantara Global Inovasi) non retenue : rôle par rapport à l'autorité non confirmé"
+ ]
+}

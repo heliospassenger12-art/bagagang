@@ -1,0 +1,31 @@
+{
+ "city": "Le Havre",
+ "aliases": [
+  "le havre"
+ ],
+ "country": "FR",
+ "at": [
+  49.494,
+  0.108
+ ],
+ "networks": [
+  {
+   "name": "LiA (Le Havre Seine Métropole)",
+   "operator": "Transdev Le Havre",
+   "modes": [
+    "tram",
+    "bus",
+    "funicular"
+   ],
+   "url": "https://www.transports-lia.fr/",
+   "fr": "Réseau de deux lignes de tramway, de bus et d’un funiculaire de la Métropole Le Havre Seine, avec horaires.",
+   "source": "https://www.transports-lia.fr/",
+   "proof": "LiA : réseau transport en commun - Le Havre Seine Métropole - LiA",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Applications non recherchées : limite de 5 recherches par ville atteinte (3 domaines devinés sans résultat avant de trouver le site officiel)."
+ ],
+ "key": "le-havre"
+}

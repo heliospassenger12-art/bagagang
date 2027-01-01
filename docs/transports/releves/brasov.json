@@ -1,0 +1,29 @@
+{
+ "city": "Brașov",
+ "aliases": [
+  "brasov"
+ ],
+ "country": "RO",
+ "at": [
+  45.649,
+  25.606
+ ],
+ "networks": [
+  {
+   "name": "RATBV Brașov",
+   "operator": "RATBV S.A.",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.ratbv.ro/",
+   "fr": "Réseau de bus urbains et métropolitains de Brașov, exploité par la RATBV, avec tracés et horaires.",
+   "source": "https://www.ratbv.ro/index.php?section_permalink=trasee-si-orare",
+   "proof": "Brasov Programe orare Ghid Trasee informatii ore autobuze turist info planificari calatorii trasee",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app officielle de la RATBV trouvée : 24pay est un prestataire de paiement tiers, non retenu."
+ ],
+ "key": "brasov"
+}

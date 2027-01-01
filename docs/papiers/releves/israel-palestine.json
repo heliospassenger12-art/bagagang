@@ -1,0 +1,30 @@
+{
+ "slug": "israel-palestine",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois à la date de la demande d’ETA-IL.",
+   "quote": "Le passeport doit avoir une validité minimale de 6 mois à la date de demande de l’ETA-IL."
+  },
+  {
+   "text": "Pas de visa jusqu’à trois mois pour le tourisme.",
+   "quote": "Le visa n’est nécessaire ni en Israël ni en Palestine, pour un séjour touristique inférieur ou égal à trois mois"
+  },
+  {
+   "text": "Gardez la vignette bleue remise à la frontière pendant le séjour.",
+   "quote": "la police des frontières israélienne délivre au voyageur une vignette papier de couleur bleue qu’il convient de conserver pendant son séjour."
+  },
+  {
+   "text": "Les déplacements à Gaza sont impossibles.",
+   "quote": "Les déplacements à Gaza sont impossibles, et il convient de se reporter à la rubrique Sécurité de cette fiche."
+  }
+ ],
+ "authorization": {
+  "name": "ETA-IL",
+  "note": "Autorisation électronique à demander en ligne avant le départ.",
+  "quote": "le ressortissant français qui se rend en Israël doit obligatoirement solliciter, via Internet, une autorisation électronique de voyage avant le départ",
+  "url": ""
+ },
+ "doubt": "La fiche ne donne pas le lien du site officiel de demande de l’ETA-IL."
+}

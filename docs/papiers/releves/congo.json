@@ -1,0 +1,30 @@
+{
+ "slug": "congo",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois à partir de la date du voyage.",
+   "quote": "passeport d’une durée de validité d’au moins 6 mois à partir de la date du voyage"
+  },
+  {
+   "text": "Vaccin contre la fièvre jaune obligatoire.",
+   "quote": "La vaccination contre la fièvre jaune étant obligatoire pour entrer au Congo"
+  },
+  {
+   "text": "Billet aller-retour et assurance rapatriement demandés.",
+   "quote": "titre de transport aller-retour ;\nattestation d’assurance rapatriement ;"
+  },
+  {
+   "text": "Hôtel payé ou certificat d’hébergement demandé.",
+   "quote": "certifié par la Direction Départementale de la Surveillance du Territoire (DDST) au Congo ou réservation d’hôtel confirmée et payée"
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Obligatoire avant le départ, demande et paiement en ligne. Comptez au moins une semaine.",
+  "quote": "L’obtention d’un visa avant le départ est obligatoire pour se rendre en République du Congo",
+  "url": "https://ambacongofr.org/site/services?cat=visas"
+ },
+ "doubt": ""
+}

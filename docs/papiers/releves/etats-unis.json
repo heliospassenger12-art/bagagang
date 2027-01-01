@@ -1,0 +1,34 @@
+{
+ "slug": "etats-unis",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Passeport électronique valable pendant tout le séjour.",
+   "quote": "doivent uniquement présenter un passeport valide couvrant la durée de leur séjour aux États-Unis"
+  },
+  {
+   "text": "Pas de visa jusqu’à 90 jours, avec une autorisation ESTA.",
+   "quote": "mais avec une autorisation électronique de voyage (ESTA), soit en transit, soit pour un séjour touristique ou d’affaires de 90 jours maximum"
+  },
+  {
+   "text": "Le passeport d’urgence oblige à demander un visa.",
+   "quote": "le passeport d’urgence ne permet pas d’entrer aux États-Unis sans visa"
+  },
+  {
+   "text": "Cuba depuis le 12 janvier 2021 : pas d’ESTA, visa obligatoire.",
+   "quote": "Les voyageurs qui se sont rendus à Cuba depuis le 12 janvier 2021 ou qui désirent y voyager avant un séjour aux États-Unis"
+  },
+  {
+   "text": "Iran, Irak, Syrie, Yémen… depuis mars 2011 : visa exigé en général.",
+   "quote": "Les voyageurs qui se sont rendus en Iran, Irak, Syrie, Libye, Somalie, Yémen ou au Soudan depuis le 1er mars 2011"
+  }
+ ],
+ "authorization": {
+  "name": "ESTA",
+  "note": "À demander en ligne avant le départ, au moins 72 heures avant de préférence.",
+  "quote": "doit obligatoirement solliciter, via Internet, une autorisation électronique de voyage avant le départ",
+  "url": "https://esta.cbp.dhs.gov/"
+ },
+ "doubt": "Passeport : durée du séjour suffit, mais 6 mois conseillés par précaution. Avion ou bateau privé : visa obligatoire."
+}

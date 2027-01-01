@@ -1,0 +1,37 @@
+{
+ "city": "Papeete",
+ "aliases": [
+  "papeete"
+ ],
+ "country": "PF",
+ "at": [
+  -17.535,
+  -149.568
+ ],
+ "networks": [
+  {
+   "name": "Tere Tahiti (RTCT)",
+   "operator": "Réseau de Transport en Commun de Tahiti (RTCT)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.service-public.pf/dtt/les-transports-en-commun",
+   "fr": "Réseau de bus Tere Tahiti, 21 lignes régulières exploitées par la RTCT à Tahiti.",
+   "source": "https://www.service-public.pf/dtt/les-transports-en-commun",
+   "proof": "les transports en commun",
+   "apps": [
+    {
+     "name": "Tere Tahiti Mobilités",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6737310055",
+     "android": "https://play.google.com/store/apps/details?id=pf.rtct.teretahitimobilites",
+     "developer": "RTCT"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Site propre de la RTCT non trouvé dans les résultats"
+ ],
+ "key": "papeete"
+}

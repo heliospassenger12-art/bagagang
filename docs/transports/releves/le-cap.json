@@ -1,0 +1,39 @@
+{
+ "city": "Le Cap",
+ "aliases": [
+  "le cap",
+  "cape town",
+  "kaapstad"
+ ],
+ "country": "ZA",
+ "at": [
+  -33.926,
+  18.423
+ ],
+ "networks": [
+  {
+   "name": "MyCiTi",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.myciti.org.za/en/timetables/",
+   "fr": "Réseau de bus à haut niveau de service de la ville du Cap, exploité par la municipalité.",
+   "source": "https://www.myciti.org.za/en/timetables/",
+   "proof": "Journey Planner",
+   "apps": [
+    {
+     "name": "MyCiTi Cape Town Official App",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1437907875",
+     "android": "https://play.google.com/store/apps/details?id=com.myciti.app.myciti",
+     "developer": "VCTR (Pty) Ltd pour la City of Cape Town (iOS : World Wide Creative (Pty) Ltd)"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Réseau de trains et minibus taxis non couverts"
+ ],
+ "key": "le-cap"
+}

@@ -1,0 +1,36 @@
+{
+ "city": "Caen",
+ "aliases": [
+  "caen"
+ ],
+ "country": "FR",
+ "at": [
+  49.181,
+  -0.364
+ ],
+ "networks": [
+  {
+   "name": "Twisto (Caen la mer)",
+   "operator": "RATP Dev Caen La Mer",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.twisto.fr/",
+   "fr": "Réseau de tramway et de bus de Caen la mer, avec fiches horaires par ligne et plans.",
+   "source": "https://www.twisto.fr/fiches-horaires",
+   "proof": "Fiches horaires",
+   "apps": [
+    {
+     "name": "Twisto",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id592996452",
+     "android": "https://play.google.com/store/apps/details?id=com.actigraph.twisto.tabbarapp&hl=en_US",
+     "developer": "RATP Dev Caen La Mer"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "caen"
+}

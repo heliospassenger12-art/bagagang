@@ -1,0 +1,30 @@
+{
+ "city": "Rotorua",
+ "aliases": [
+  "rotorua"
+ ],
+ "country": "NZ",
+ "at": [
+  -38.139,
+  176.245
+ ],
+ "networks": [
+  {
+   "name": "Rotorua CityRide (Bay Bus)",
+   "operator": "Bay of Plenty Regional Council",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://baybus.co.nz/",
+   "fr": "Réseau de bus urbain CityRide de Rotorua, horaires publiés sur le site Bay Bus du conseil régional.",
+   "source": "https://baybus.co.nz/assets/Timetables/Accessible/Rotorua-Accessible-Timetable.pdf",
+   "proof": "Rotorua Accessible Timetable",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Dernière grille trouvée datée de juillet 2023 : à vérifier",
+  "Aucune application officielle trouvée"
+ ],
+ "key": "rotorua"
+}

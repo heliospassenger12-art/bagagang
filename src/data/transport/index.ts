@@ -16,8 +16,7 @@ import {
   NEW_YORK_TRANSPORT,
   PARIS_TRANSPORT,
 } from './cities';
-import { CITY_TRANSIT } from './cityTransit';
-import { cityTransitFor, genericTransportCity } from './generic';
+import { genericTransportCity, transitNamed } from './generic';
 import { LYON_TRANSPORT, STRASBOURG_TRANSPORT } from './lyonStrasbourg';
 import { ROME_TRANSPORT } from './rome';
 
@@ -37,9 +36,9 @@ export { genericTransportCity };
 
 /** La ville d'une étape hors guide. Son réseau n'est pas celui d'un homonyme : « Valence (Drôme) » n'a pas celui de Valence, en Espagne. */
 export function stopTransportCity(name: string, place: string): TransportCity {
-  const network = cityTransitFor(name);
   const known = knownDestination(place);
-  return genericTransportCity(name, !network || isNetworkOf(network, known, townPoint(place)) ? CITY_TRANSIT : [], known?.country === 'FR');
+  const network = transitNamed(name).find((one) => isNetworkOf(one, known, townPoint(place)));
+  return genericTransportCity(name, network ? [network] : [], known?.country === 'FR');
 }
 
 /** Une agglomération ; plus loin, c'est une autre ville du même pays (Portland, Oregon et Portland, Maine). */

@@ -1,0 +1,26 @@
+{
+ "slug": "taiwan",
+ "document": "passport",
+ "documentQuote": "la durée restante de la validité du passeport doit être supérieure à 6 mois à la date d’entrée sur le territoire",
+ "notes": [
+  {
+   "text": "Passeport valable plus de 6 mois à la date d’entrée.",
+   "quote": "la durée restante de la validité du passeport doit être supérieure à 6 mois à la date d’entrée sur le territoire"
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de 90 jours.",
+   "quote": "Le visa n’est pas obligatoire pour un séjour de moins de 90 jours de ressortissant français."
+  },
+  {
+   "text": "Billet retour ou vers un pays tiers obligatoire, sinon refus d’entrée.",
+   "quote": "il faut pouvoir justifier d’un billet retour (ou vers un pays tiers avec visa valide), faute de quoi l’interdiction d’entrée"
+  }
+ ],
+ "authorization": {
+  "name": "Carte d’arrivée TWAC",
+  "note": "Formulaire gratuit à remplir en ligne dans les 3 jours avant votre arrivée.",
+  "quote": "Les voyageurs non-taïwanais peuvent remplir le formulaire en ligne sur le site officiel de la TWAC",
+  "url": "https://twac.immigration.gov.tw"
+ },
+ "doubt": ""
+}

@@ -1,0 +1,31 @@
+{
+ "city": "Alexandrie",
+ "aliases": [
+  "alexandrie",
+  "alexandria"
+ ],
+ "country": "EG",
+ "at": [
+  31.202,
+  29.916
+ ],
+ "networks": [
+  {
+   "name": "Tramway et bus d’Alexandrie (APTA)",
+   "operator": "Alexandria Passengers Transportation Authority (APTA)",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://alexapta.org/",
+   "fr": "Autorité des transports de voyageurs d’Alexandrie : tramway Raml, lignes de bus.",
+   "source": "https://alexapta.org/en/lines_details.php?ID=2",
+   "proof": "ALEXANDRIA PASSENGER TRANSPORTATION AUTHORITY",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle de l'autorité trouvée dans les résultats App Store et Google Play (apps tierces seulement : Mr.Road, Alexandria Tram, Sikka & Bahr). Pas de tarifs officiels trouvés."
+ ],
+ "key": "alexandrie"
+}

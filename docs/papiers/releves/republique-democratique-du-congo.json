@@ -1,0 +1,26 @@
+{
+ "slug": "republique-democratique-du-congo",
+ "document": "passport",
+ "documentQuote": "Les demandeurs doivent disposer d’un passeport valide au moins six mois à compter de la date d’entrée sur le territoire",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois à compter de l’entrée.",
+   "quote": "Les demandeurs doivent disposer d’un passeport valide au moins six mois à compter de la date d’entrée sur le territoire"
+  },
+  {
+   "text": "Vaccin contre la fièvre jaune obligatoire, carnet contrôlé à l’arrivée.",
+   "quote": "d’un carnet de vaccination attestant du vaccin contre la fièvre jaune"
+  },
+  {
+   "text": "Taxes obligatoires au départ : gardez les justificatifs de paiement.",
+   "quote": "À la sortie du territoire, les justificatifs de paiement des taxes suivantes sont exigés"
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa obligatoire, à demander bien avant le départ, en ligne ou à l’ambassade à Paris.",
+  "quote": "Les ressortissants français souhaitant se rendre en RDC sont soumis à une obligation de visa.",
+  "url": "http://www.ambardcparis.com/"
+ },
+ "doubt": ""
+}

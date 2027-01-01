@@ -1,0 +1,25 @@
+{
+ "slug": "oman",
+ "document": "passport",
+ "documentQuote": "Les autorités omanaises exigent que la validité du passeport excède de 6 mois la date de sortie du territoire.",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois après la date de sortie du pays.",
+   "quote": "que la validité du passeport excède de 6 mois la date de sortie du territoire."
+  },
+  {
+   "text": "Visa obligatoire, gratuit à l’arrivée jusqu’à 14 jours.",
+   "quote": "Celui-ci est obtenu gratuitement à l’arrivée uniquement pour les séjours inférieurs ou égaux à 14 jours."
+  },
+  {
+   "text": "Au-delà, visa jusqu’à 30 jours, en ligne ou à l’arrivée à Mascate.",
+   "quote": "de 21 rials pour les séjours jusqu’à 30 jours."
+  },
+  {
+   "text": "Drone confisqué à l’entrée sans licence.",
+   "quote": "les drones sont confisqués à l’entrée dans le pays."
+  }
+ ],
+ "authorization": null,
+ "doubt": "Visa gratuit « jusqu’à 14 jours inclus » puis « inférieurs à 14 jours » : contradiction. Visa à l’arrivée, donc authorization null."
+}

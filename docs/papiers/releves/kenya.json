@@ -1,0 +1,18 @@
+{
+ "slug": "kenya",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Assurance médicale kényane obligatoire, souscrite avec la demande d’eTA.",
+   "quote": "La souscription en ligne d’une assurance médicale de voyage kényane est obligatoire lors de la demande d’eTA."
+  }
+ ],
+ "authorization": {
+  "name": "eTA",
+  "note": "À demander en ligne avant le départ et à présenter à l’embarquement.",
+  "quote": "L’entrée au Kénya est soumise à l’obtention d’une autorisation électronique de voyage (eTA)",
+  "url": "https://etakenya.go.ke/"
+ },
+ "doubt": "Validité du passeport non précisée ; la fiche évoque aussi un « visa de tourisme » à côté de l’eTA."
+}

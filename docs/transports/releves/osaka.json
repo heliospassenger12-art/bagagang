@@ -1,0 +1,37 @@
+{
+ "city": "Osaka",
+ "aliases": [
+  "osaka"
+ ],
+ "country": "JP",
+ "at": [
+  34.694,
+  135.501
+ ],
+ "networks": [
+  {
+   "name": "Osaka Metro",
+   "operator": "OSAKA METRO CO.,LTD.",
+   "modes": [
+    "metro",
+    "tram",
+    "bus"
+   ],
+   "url": "https://subway.osakametro.co.jp/en/guide/routemap.php",
+   "fr": "Métro, New Tram et bus d’Osaka exploités par Osaka Metro : plans, tarifs et informations de service.",
+   "source": "https://subway.osakametro.co.jp/en/guide/routemap.php",
+   "proof": "Route map｜Osaka Metro",
+   "apps": [
+    {
+     "name": "e METRO",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1645752142",
+     "android": "https://play.google.com/store/apps/details?id=jp.co.osakametro.maas.emetro.app",
+     "developer": "Osaka Metro"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "osaka"
+}

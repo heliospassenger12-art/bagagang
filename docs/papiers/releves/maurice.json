@@ -1,0 +1,29 @@
+{
+ "slug": "maurice",
+ "document": "passport",
+ "documentQuote": "Les voyageurs doivent être en possession d’un passeport valide pour toute la durée du séjour et d’un billet retour.",
+ "notes": [
+  {
+   "text": "Passeport valable pendant toute la durée du séjour.",
+   "quote": "Les voyageurs doivent être en possession d’un passeport valide pour toute la durée du séjour et d’un billet retour."
+  },
+  {
+   "text": "Pas de visa pour un séjour de moins de 3 mois.",
+   "quote": "souhaitant séjourner moins de 3 mois à Maurice ne sont pas soumis à une obligation de visa."
+  },
+  {
+   "text": "Billet retour obligatoire.",
+   "quote": "un passeport valide pour toute la durée du séjour et d’un billet retour."
+  },
+  {
+   "text": "Preuve d’hébergement et de ressources parfois demandée.",
+   "quote": "Des justificatifs attestant du lieu de séjour et de la capacité financière (100 USD par jour) peuvent aussi être exigés."
+  },
+  {
+   "text": "Avant le départ, remplissez le Mauritius All in One Travel Form en ligne.",
+   "quote": "Les voyageurs à destination de Maurice sont invités à remplir le formulaire numérique de voyage"
+  }
+ ],
+ "authorization": null,
+ "doubt": "Formulaire All in One : la fiche dit « invités à remplir », caractère obligatoire non affirmé (authorization null). Carte d’identité acceptée seulement pour les résidents de La Réunion."
+}

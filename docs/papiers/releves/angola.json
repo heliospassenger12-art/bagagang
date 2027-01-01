@@ -1,0 +1,25 @@
+{
+ "slug": "angola",
+ "document": "passport",
+ "documentQuote": "Les Français doivent présenter à la frontière un passeport dont la validité est supérieure à la durée du séjour prévu.",
+ "notes": [
+  {
+   "text": "Passeport valable plus longtemps que le séjour prévu.",
+   "quote": "Les Français doivent présenter à la frontière un passeport dont la validité est supérieure à la durée du séjour prévu."
+  },
+  {
+   "text": "Pas de visa de tourisme jusqu’à 30 jours par entrée, 90 jours par an.",
+   "quote": "Cette exemption permet de rester en Angola jusqu’à 30 jours par entrée, et ce pour un total cumulé de 90 jours par an."
+  },
+  {
+   "text": "Plus de 30 jours d’affilée : visa à demander en ligne avant l’arrivée.",
+   "quote": "Les touristes désirant rester plus de 30 jours d’affilée devront demander un visa de tourisme en ligne avant d’arriver"
+  },
+  {
+   "text": "Venant d’un pays à risque : vaccin contre la fièvre jaune obligatoire.",
+   "quote": "Les autres voyageurs doivent avoir leur carnet de vaccination antiamarile, autrement ils ne seront pas autorisés à entrer en Angola"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

@@ -1,0 +1,21 @@
+{
+ "slug": "pays-bas",
+ "document": "id-or-passport",
+ "documentQuote": "les ressortissants français peuvent y entrer librement munis d’un passeport ou d’une carte nationale d’identité en cours de validité.",
+ "notes": [
+  {
+   "text": "Une CNI à date dépassée ne sera pas acceptée en cas de contrôle.",
+   "quote": "une CNI portant une date de fin de validité dépassée ne sera pas acceptée."
+  },
+  {
+   "text": "Gardez sur vous une pièce d’identité valide, sous peine d’amende.",
+   "quote": "Le fait de ne pas avoir, sur soi, une pièce d’identité en cours de validité est passible d’une amende."
+  },
+  {
+   "text": "Curaçao, Aruba, Sint Maarten, Bonaire… : passeport obligatoire.",
+   "quote": "Le passeport est obligatoire pour l’accès aux îles néerlandaises de Curaçao, Sint Maarten, Aruba"
+  }
+ ],
+ "authorization": null,
+ "doubt": "Territoires d’outre-mer : formalités en ligne seulement « conseillées »."
+}

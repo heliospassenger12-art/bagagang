@@ -1,0 +1,26 @@
+{
+ "slug": "guinee-equatoriale",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois à la date de la demande de visa.",
+   "quote": "Un passeport ayant une validité d’au moins 6 mois à la date de la demande"
+  },
+  {
+   "text": "Billet aller-retour et hôtel ou adresse demandés pour le visa.",
+   "quote": "un billet d’avion aller/retour et une réservation d’hôtel ou une adresse de résidence."
+  },
+  {
+   "text": "Vaccin contre la fièvre jaune obligatoire.",
+   "quote": "un carnet international de vaccinations (vaccin contre la fièvre jaune obligatoire)"
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "À obtenir avant le départ, en ligne ou à l’ambassade. Pas de visa à l’arrivée.",
+  "quote": "Il n’est pas possible d’obtenir le visa à l’arrivée en Guinée équatoriale.",
+  "url": "https://equatorialguinea-evisa.com/"
+ },
+ "doubt": "La fiche donne un site e-visa au nom non gouvernemental (equatorialguinea-evisa.com)."
+}

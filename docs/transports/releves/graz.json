@@ -1,0 +1,36 @@
+{
+ "city": "Graz",
+ "aliases": [
+  "graz"
+ ],
+ "country": "AT",
+ "at": [
+  47.067,
+  15.442
+ ],
+ "networks": [
+  {
+   "name": "Graz Linien (Holding Graz)",
+   "operator": "Holding Graz - Kommunale Dienstleistungen GmbH",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.holding-graz.at/de/mobilitaet/linien/",
+   "fr": "Tramways et bus urbains de Graz, exploités par Holding Graz (Graz Linien), avec fiches et horaires par ligne.",
+   "source": "https://www.holding-graz.at/de/mobilitaet/linien/",
+   "proof": "Unsere Linien - Holding Graz",
+   "apps": [
+    {
+     "name": "GrazMobil",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1368430213",
+     "android": "https://play.google.com/store/apps/details?id=at.upstream.grazmobil&hl=en_US",
+     "developer": "ITG Informationstechnik Graz GmbH"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "graz"
+}

@@ -1,0 +1,40 @@
+{
+ "city": "Brême",
+ "aliases": [
+  "breme",
+  "bremen"
+ ],
+ "country": "DE",
+ "at": [
+  53.076,
+  8.807
+ ],
+ "networks": [
+  {
+   "name": "BSAG - Bremen",
+   "operator": "Bremer Strassenbahn AG (BSAG)",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.bsag.de/",
+   "fr": "Réseau de tramways et de bus de Brême exploité par BSAG, avec billets et abonnements.",
+   "source": "https://www.bsag.de/tickets",
+   "proof": "BSAG-Tickets im Überblick: BSAG",
+   "apps": [
+    {
+     "name": "ABOS IM VBN",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id1671807047",
+     "android": "https://play.google.com/store/apps/details?id=de.hansecom.bsag&hl=en_US",
+     "developer": "Bremer Strassenbahn AG"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas d'application de planification officielle BSAG retenue : la FahrPlaner est du VBN, non BSAG",
+  "Tarifs non retenus : prix divergents selon les pages"
+ ],
+ "key": "breme"
+}

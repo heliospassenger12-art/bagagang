@@ -1,0 +1,31 @@
+{
+ "city": "Tachkent",
+ "aliases": [
+  "tachkent",
+  "tashkent",
+  "toshkent"
+ ],
+ "country": "UZ",
+ "at": [
+  41.311,
+  69.279
+ ],
+ "networks": [
+  {
+   "name": "Métro de Tachkent",
+   "operator": "ГУП \"TOSHKENT METROPOLITENI\"",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://tashmetro.uz/",
+   "fr": "Métro de Tachkent (Toshkent Metropoliteni) : plan interactif, tarifs, moyens de paiement et lignes.",
+   "source": "https://tashmetro.uz/%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C-%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%D0%B0/",
+   "proof": "стоимость проезда",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle du Toshkent Metropoliteni trouvée dans les résultats App Store et Google Play (apps tierces seulement)."
+ ],
+ "key": "tachkent"
+}

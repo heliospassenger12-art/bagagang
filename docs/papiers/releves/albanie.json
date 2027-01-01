@@ -1,0 +1,29 @@
+{
+ "slug": "albanie",
+ "document": "id-or-passport",
+ "documentQuote": "Les voyageurs munis d’une carte nationale d’identité ou d’un passeport individuel français en cours de validité sont dispensés de visa",
+ "notes": [
+  {
+   "text": "Carte d’identité ou passeport valable 3 mois après la date de retour prévue.",
+   "quote": "Ils doivent disposer d’un passeport ou d’une carte nationale d’identité valables 3 mois après la date de retour prévue."
+  },
+  {
+   "text": "Pas de visa jusqu’à 90 jours.",
+   "quote": "sont dispensés de visa pour un séjour ne dépassant pas 90 jours."
+  },
+  {
+   "text": "Carte d’identité : la date inscrite fait foi, sans les 5 ans de plus.",
+   "quote": "un allongement de 5 ans de la validité de la CNIS n’est pas reconnu par tous les pays. Pour les autorités albanaises, la validité de la CNIS française s’arrête"
+  },
+  {
+   "text": "Un document déjà déclaré perdu ou volé est refusé à l’entrée.",
+   "quote": "Il est impossible d’entrer en Albanie avec un passeport ou une carte d’identité précédemment signalé(e) volé(e) ou perdu(e)."
+  },
+  {
+   "text": "Mineur non accompagné : autorisation parentale obligatoire.",
+   "quote": "ils doivent en outre être en possession d’une autorisation parentale ou d’une autorisation du tuteur légal."
+  }
+ ],
+ "authorization": null,
+ "doubt": "Règle des 3 mois après le retour pour la validité, mais la fiche dit aussi « en cours de validité »."
+}

@@ -1,0 +1,18 @@
+{
+ "slug": "libye",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Entrée refusée avec un visa ou un tampon d’Israël dans le passeport.",
+   "quote": "Aucun étranger ne sera admis sur le territoire libyen s’il est détenteur d’un passeport revêtu de visas ou de tampons d’entrée ou de sortie d’Israël."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa à obtenir avant l’arrivée. Renseignez-vous auprès de l’ambassade de Libye à Paris.",
+  "quote": "Les Français se rendant en Libye doivent obtenir un visa d’entrée préalablement à leur arrivée.",
+  "url": ""
+ },
+ "doubt": "La fiche ne dit rien sur la délivrance des visas de tourisme ni sur la validité du passeport."
+}

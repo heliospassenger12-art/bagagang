@@ -1,0 +1,26 @@
+{
+ "slug": "pakistan",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Visa à demander avant le départ, généralement accordé pour 3 mois.",
+   "quote": "Un visa est généralement accordé pour trois mois."
+  },
+  {
+   "text": "Certaines régions demandent une autorisation préalable.",
+   "quote": "Le visa ne permet pas l’accès à certaines régions soumises à autorisation préalable."
+  },
+  {
+   "text": "Importation d’alcool interdite.",
+   "quote": "L’importation d’alcool est interdite."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "À demander avant le départ auprès de l’ambassade du Pakistan.",
+  "quote": "il convient d’être muni d’un visa, qui doit être sollicité auprès d’une représentation diplomatique pakistanaise",
+  "url": "https://mofa.gov.pk/paris"
+ },
+ "doubt": "Visa à l’arrivée seulement pour les groupes avec agence agréée. Aucune règle de validité du passeport."
+}

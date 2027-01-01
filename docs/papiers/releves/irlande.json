@@ -1,0 +1,25 @@
+{
+ "slug": "irlande",
+ "document": "id-or-passport",
+ "documentQuote": "sont admis sur le territoire irlandais sur présentation d’une carte nationale d’identité ou d’un passeport en cours de validité.",
+ "notes": [
+  {
+   "text": "Pas de visa ; document valable pendant tout le séjour.",
+   "quote": "Il convient de vérifier que le document sera valide pour toute la durée du séjour"
+  },
+  {
+   "text": "Évitez la carte d’identité à date dépassée, même prolongée.",
+   "quote": "il vous est vivement recommandé de privilégier l’utilisation d’un passeport valide"
+  },
+  {
+   "text": "Irlande du Nord : passeport obligatoire, la carte d’identité est refusée.",
+   "quote": "il est nécessaire de disposer d’un passeport valide : la carte nationale d’identité française n’est plus acceptée"
+  },
+  {
+   "text": "Irlande du Nord : autorisation électronique (ETA) obligatoire.",
+   "quote": "les citoyens français doivent obtenir une Autorisation électronique de voyage (ETA) pour pouvoir se rendre au Royaume-Uni"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

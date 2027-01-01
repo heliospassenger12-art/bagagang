@@ -1,0 +1,39 @@
+{
+ "city": "Taichung",
+ "aliases": [
+  "taichung",
+  "taizhong",
+  "taïchung"
+ ],
+ "country": "TW",
+ "at": [
+  24.147,
+  120.684
+ ],
+ "networks": [
+  {
+   "name": "Taichung MRT",
+   "operator": "Taichung Mass Rapid Transit Corporation",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://english.taichung.gov.tw/1752139/post",
+   "fr": "Métro de Taichung (ligne verte), exploité par la société Taichung MRT, présenté sur le portail officiel de la ville.",
+   "source": "https://english.taichung.gov.tw/1752139/post",
+   "proof": "english.taichung.gov.tw",
+   "apps": [
+    {
+     "name": "台中捷運 - Taichung MRT",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1532866812",
+     "android": "https://play.google.com/store/apps/details?id=tw.com.tmrt.app",
+     "developer": "臺中捷運股份有限公司"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Le site de l'exploitant tmrt.com.tw n'apparaît pas dans les résultats ; le lien retenu est celui de la ville de Taichung."
+ ],
+ "key": "taichung"
+}

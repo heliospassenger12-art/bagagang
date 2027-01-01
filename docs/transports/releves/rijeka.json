@@ -1,0 +1,29 @@
+{
+ "city": "Rijeka",
+ "aliases": [
+  "rijeka"
+ ],
+ "country": "HR",
+ "at": [
+  45.327,
+  14.442
+ ],
+ "networks": [
+  {
+   "name": "Autotrolej Rijeka",
+   "operator": "Autotrolej d.o.o.",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.autotrolej.hr/",
+   "fr": "Réseau de bus urbains et interurbains de Rijeka, exploité par Autotrolej, avec horaires par ligne.",
+   "source": "https://www.autotrolej.hr/novosti-i-obavijesti/vozni-red-linije/",
+   "proof": "Vozni red i linije • Autotrolej",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "App RijekaBus non retenue : éditeur non officiel (Walletap d.o.o.) selon sa propre description."
+ ],
+ "key": "rijeka"
+}

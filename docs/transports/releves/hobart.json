@@ -1,0 +1,30 @@
+{
+ "city": "Hobart",
+ "aliases": [
+  "hobart"
+ ],
+ "country": "AU",
+ "at": [
+  -42.879,
+  147.329
+ ],
+ "networks": [
+  {
+   "name": "Metro Tasmania",
+   "operator": "Metro Tasmania",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.metrotas.com.au/",
+   "fr": "Réseau de bus de Hobart exploité par Metro Tasmania, avec horaires et planificateur de trajets.",
+   "source": "https://www.metrotas.com.au/timetables/hobart/",
+   "proof": "Hobart Timetable Updates - 3 May 2026",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Application officielle Metro Tas : éditeur non confirmé dans les résultats, non retenue",
+  "Réseau réorganisé par le gouvernement de Tasmanie, plusieurs opérateurs (Tassielink, Kinetic)"
+ ],
+ "key": "hobart"
+}

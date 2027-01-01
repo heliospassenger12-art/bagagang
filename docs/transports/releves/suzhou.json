@@ -1,0 +1,37 @@
+{
+ "city": "Suzhou",
+ "aliases": [
+  "suzhou"
+ ],
+ "country": "CN",
+ "at": [
+  31.304,
+  120.595
+ ],
+ "networks": [
+  {
+   "name": "Suzhou Rail Transit (Suzhou Metro)",
+   "operator": "Suzhou Rail Transit Group Co., Ltd.",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://www.sz-mtr.com/service/guide/map/index_en.html?line=8",
+   "fr": "Métro de Suzhou exploité par Suzhou Rail Transit : plan des lignes, tarifs et titres de transport.",
+   "source": "https://www.sz-mtr.com/service/guide/map/index_en.html?line=8",
+   "proof": "Map - 苏州轨道交通- Suzhou Rail Transit",
+   "apps": [
+    {
+     "name": "苏e行 (Suzhou Metro Official APP)",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1444380764",
+     "android": null,
+     "developer": "Suzhou Rail Transit Group Co., Ltd."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas d'application Android officielle identifiée dans les résultats Google Play."
+ ],
+ "key": "suzhou"
+}

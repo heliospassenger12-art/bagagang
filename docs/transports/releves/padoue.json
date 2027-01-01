@@ -1,0 +1,33 @@
+{
+ "city": "Padoue",
+ "aliases": [
+  "padoue",
+  "padova",
+  "padua"
+ ],
+ "country": "IT",
+ "at": [
+  45.408,
+  11.886
+ ],
+ "networks": [
+  {
+   "name": "Busitalia Veneto - Padova",
+   "operator": "Busitalia Veneto S.p.A.",
+   "modes": [
+    "bus",
+    "tram"
+   ],
+   "url": "https://www.fsbusitalia.it/it/veneto/orari-e-linee.html",
+   "fr": "Réseau urbain de Padoue : bus et tramway, exploités par Busitalia Veneto (groupe FS).",
+   "source": "https://www.fsbusitalia.it/it/veneto/orari-e-linee.html",
+   "proof": "Orari e linee",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "App Busitalia Veneto non retenue : développeur différent selon les fiches (Pluservice.net ou myCicero Srl)",
+  "Tarifs non retenus : page à vérifier à la date du voyage"
+ ],
+ "key": "padoue"
+}

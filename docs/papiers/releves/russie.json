@@ -1,0 +1,34 @@
+{
+ "slug": "russie",
+ "document": "passport",
+ "documentQuote": "La date d’expiration du passeport doit être postérieure d’au moins 6 mois à la date de validité du visa demandé.",
+ "notes": [
+  {
+   "text": "Passeport valable 6 mois après la fin de validité du visa.",
+   "quote": "La date d’expiration du passeport doit être postérieure d’au moins 6 mois à la date de validité du visa demandé."
+  },
+  {
+   "text": "Au moins deux pages vierges côte à côte dans le passeport.",
+   "quote": "comportant au moins deux pages vierges accolées, est nécessaire pour se rendre en Russie."
+  },
+  {
+   "text": "Carte de migration obligatoire à l’arrivée : gardez-la jusqu’au départ.",
+   "quote": "Tous les étrangers arrivant en Russie doivent obligatoirement remplir une carte de migration."
+  },
+  {
+   "text": "Même pour un simple transit, un visa est obligatoire.",
+   "quote": "Les ressortissants français doivent être munis d’un visa pour transiter par la Fédération de Russie ou pour y séjourner."
+  },
+  {
+   "text": "Gardez sur vous une copie du passeport et du visa.",
+   "quote": "Le voyageur doit toujours être en possession d’une copie de son passeport et de son visa en cours de validité."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa obligatoire, à demander avant le départ au consulat de Russie.",
+  "quote": "Les demandes de visa doivent être présentées aux autorités consulaires russes du pays de résidence.",
+  "url": "https://france.mid.ru/fr/"
+ },
+ "doubt": "La fiche ne donne aucun avertissement de sécurité dans cette partie ; biométrie annoncée jusqu’au 30 juin 2026 (date passée)."
+}

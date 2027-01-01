@@ -1,0 +1,43 @@
+{
+ "city": "Innsbruck",
+ "aliases": [
+  "innsbruck"
+ ],
+ "country": "AT",
+ "at": [
+  47.263,
+  11.395
+ ],
+ "networks": [
+  {
+   "name": "IVB Innsbrucker Verkehrsbetriebe",
+   "operator": "Innsbrucker Verkehrsbetriebe und Stubaitalbahn GmbH",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.ivb.at/fahrgast/linien/linienuebersicht/",
+   "fr": "Tramways et bus urbains d’Innsbruck, ainsi que lignes régionales, exploités par l’IVB et la Stubaitalbahn.",
+   "source": "https://www.ivb.at/fahrgast/linien/linienuebersicht/",
+   "proof": "Linienübersicht der Bus- und Tramlinien rund um Innsbruck",
+   "apps": [
+    {
+     "name": "IVB Tickets",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id1396488878",
+     "android": "https://play.google.com/store/apps/details?id=at.ivb.tickets&hl=en_US",
+     "developer": "Innsbrucker Verkehrsbetriebe und Stubaitalbahn GmbH"
+    },
+    {
+     "name": "IVB-Scout",
+     "role": "itineraires",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=at.ivb.scout&hl=en_IE",
+     "developer": "IVB und Stubaitalbahn GmbH"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "innsbruck"
+}

@@ -1,0 +1,38 @@
+{
+ "city": "Bristol",
+ "aliases": [
+  "bristol"
+ ],
+ "country": "GB",
+ "at": [
+  51.455,
+  -2.597
+ ],
+ "networks": [
+  {
+   "name": "First Bus (Bristol)",
+   "operator": "First Bus",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.westofengland-ca.gov.uk/what-we-do/transport/bus/",
+   "fr": "Réseau de bus de Bristol, exploité par First Bus, décrit par l’autorité des transports West of England.",
+   "source": "https://www.westofengland-ca.gov.uk/what-we-do/transport/bus/",
+   "proof": "Bus - West of England Combined Authority",
+   "apps": [
+    {
+     "name": "First Bus",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id566586379",
+     "android": null,
+     "developer": "First Bus, selon la fiche de l'app"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Application Android non retenue : aucune fiche confirmée",
+  "Tarifs non retenus : résultats de dates différentes"
+ ],
+ "key": "bristol"
+}

@@ -1,0 +1,39 @@
+{
+ "city": "Saint-Sébastien",
+ "aliases": [
+  "saint-sebastien",
+  "donostia",
+  "san sebastian"
+ ],
+ "country": "ES",
+ "at": [
+  43.313,
+  -1.975
+ ],
+ "networks": [
+  {
+   "name": "Dbus - Donostia / Saint-Sébastien",
+   "operator": "Compañía del Tranvía de San Sebastián, S.A.",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://dbus.eus/en/",
+   "fr": "Réseau de bus urbains de Saint-Sébastien (Donostia) exploité par Dbus, avec billets QR et horaires par ligne.",
+   "source": "https://dbus.eus/en/",
+   "proof": "DBUS DONOSTIA",
+   "apps": [
+    {
+     "name": "App oficial de Dbus",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id948750176",
+     "android": "https://play.google.com/store/apps/details?id=com.indra.dbus&hl=en_US",
+     "developer": "Compañía del Tranvía de San Sebastián, S.A."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Application Donostia Transport (ville) non retenue : il s'agit d'une appli municipale multimodale, non confirmée comme appli Dbus"
+ ],
+ "key": "saint-sebastien"
+}

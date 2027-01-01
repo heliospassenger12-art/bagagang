@@ -1,0 +1,31 @@
+{
+ "city": "Johannesburg",
+ "aliases": [
+  "johannesburg",
+  "joburg"
+ ],
+ "country": "ZA",
+ "at": [
+  -26.202,
+  28.044
+ ],
+ "networks": [
+  {
+   "name": "Rea Vaya",
+   "operator": null,
+   "modes": [
+    "bus"
+   ],
+   "url": "https://reavaya.org.za/",
+   "fr": "Réseau de bus à haut niveau de service de Johannesburg : lignes troncales, complémentaires et feeder.",
+   "source": "https://reavaya.org.za/",
+   "proof": "reavaya.org.za",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "App Rea Vaya (Calmex Telecommunications, App Store et Google Play) non retenue : rôle d'exploitant ou de prestataire désigné non confirmé.",
+  "Dates des pages de phases variables."
+ ],
+ "key": "johannesburg"
+}

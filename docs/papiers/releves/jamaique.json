@@ -1,0 +1,22 @@
+{
+ "slug": "jamaique",
+ "document": "passport",
+ "documentQuote": "Le passeport doit être valide pendant toute la durée du séjour.",
+ "notes": [
+  {
+   "text": "Passeport valide pendant toute la durée du séjour.",
+   "quote": "Le passeport doit être valide pendant toute la durée du séjour."
+  },
+  {
+   "text": "Pas de visa pour un séjour touristique jusqu’à 30 jours.",
+   "quote": "Les séjours touristiques jusqu’à 30 jours"
+  }
+ ],
+ "authorization": {
+  "name": "Formulaire C5",
+  "note": "Formulaire gratuit d’immigration et de douane à remplir en ligne avant le départ.",
+  "quote": "sont soumis à l’obligation de remplir le formulaire d’immigration et de douanes C5",
+  "url": "https://enterjamaica.com/"
+ },
+ "doubt": ""
+}

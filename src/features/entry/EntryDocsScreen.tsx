@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { ALL_COUNTRIES, DESTINATION_COUNTRIES } from '@/data/destinations';
-import { ENTRY_ADVICE_SITE, ENTRY_RULES, ENTRY_RULES_PENDING } from '@/data/entryRules';
+import { ALL_COUNTRIES } from '@/data/destinations';
+import { ENTRY_ADVICE_SITE, ENTRY_RULES } from '@/data/entryRules';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { entryInfoForCountry } from '@/domain/entryRules';
 import { goBackOr } from '@/features/planning/planDisplay';
@@ -10,11 +10,11 @@ import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { OptionSheet, type SheetOption } from '@/features/trip/OptionSheet';
 import { t } from '@/i18n';
 import { openOfficialLink } from '@/services/officialLinks';
-import { useDestination } from '@/services/towns';
 import { Button, Card, IconTile, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
 import { EntryDocsContent } from './EntryDocsContent';
 import { PapersCard } from './PapersCard';
+import { useEntryCountry } from './useEntryInfo';
 
 /** « Papiers » : les papiers à montrer pour entrer dans le pays du voyage (ou un autre pays). */
 export default function EntryDocsScreen() {
@@ -29,7 +29,7 @@ function EntryDocsBody({ ctx }: { ctx: TripContext }) {
   const { trip, tripId, me } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
-  const tripCountry = useDestination(trip.destination)?.country ?? null;
+  const tripCountry = useEntryCountry(trip.destination);
   // Pays affiché : celui du voyage, ou celui choisi à la main pour vérifier une autre destination.
   const [chosen, setChosen] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
@@ -39,7 +39,7 @@ function EntryDocsBody({ ctx }: { ctx: TripContext }) {
 
   const options = useMemo<SheetOption[]>(
     () =>
-      Object.entries(DESTINATION_COUNTRIES)
+      Object.entries(ALL_COUNTRIES)
         .map(([code, c]) => ({ value: code, label: c.name }))
         .sort((a, b) => a.label.localeCompare(b.label, 'fr')),
     [],
@@ -75,7 +75,7 @@ function EntryDocsBody({ ctx }: { ctx: TripContext }) {
           <Text variant="body" testID="entry-france">
             {t('entry.france')}
           </Text>
-        ) : country && ENTRY_RULES_PENDING.includes(country) ? (
+        ) : country && ALL_COUNTRIES[country] ? (
           // Pays connu, papiers pas encore relevés : rien d'écrit de mémoire, le site officiel répond.
           <View style={{ gap: spacing.md }}>
             <Text variant="body" testID="entry-pending">

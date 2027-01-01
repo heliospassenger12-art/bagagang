@@ -1,0 +1,37 @@
+{
+ "city": "Hangzhou",
+ "aliases": [
+  "hangzhou"
+ ],
+ "country": "CN",
+ "at": [
+  30.242,
+  120.164
+ ],
+ "networks": [
+  {
+   "name": "Hangzhou Metro",
+   "operator": "Hangzhou Metro Group Co., Ltd.",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://wx.hzmetro.com/index/index/details.html?id=12",
+   "fr": "Métro de Hangzhou exploité par Hangzhou Metro Group : plan des lignes et informations voyageurs.",
+   "source": "https://wx.hzmetro.com/index/index/details.html?id=12",
+   "proof": "站点详情",
+   "apps": [
+    {
+     "name": "杭州地铁-官方APP (Hangzhou Metro Official APP)",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1131121104",
+     "android": null,
+     "developer": "Hangzhou Metro Group Co., Ltd"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "La page retenue est une page de station du site officiel (hzmetro.com), pas la page d'accueil ; l'URL http de la page d'accueil du résultat n'a pas pu être retenue (non https). Pas d'app Android officielle trouvée."
+ ],
+ "key": "hangzhou"
+}

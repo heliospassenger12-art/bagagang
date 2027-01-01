@@ -1,0 +1,37 @@
+{
+ "key": "kuala-lumpur",
+ "city": "Kuala Lumpur",
+ "aliases": [
+  "kuala lumpur"
+ ],
+ "country": "MY",
+ "at": [
+  3.141,
+  101.687
+ ],
+ "networks": [
+  {
+   "name": "Rapid KL",
+   "operator": "Prasarana Malaysia Berhad",
+   "modes": [
+    "metro",
+    "train",
+    "bus"
+   ],
+   "url": "https://myrapid.com.my/bus-train/rapid-kl",
+   "fr": "Réseau Rapid KL de Kuala Lumpur : bus, rail et monorail, exploités par Prasarana.",
+   "source": "https://myrapid.com.my/bus-train/rapid-kl",
+   "proof": "rapid kl",
+   "apps": [
+    {
+     "name": "MyRapid PULSE",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6736607730",
+     "android": "https://play.google.com/store/apps/details?id=com.prasarana.pulse.v4&hl=en_US",
+     "developer": "Prasarana Malaysia Berhad"
+    }
+   ]
+  }
+ ],
+ "failures": []
+}

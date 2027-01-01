@@ -1,0 +1,22 @@
+{
+ "slug": "republique-centrafricaine",
+ "document": "passport",
+ "documentQuote": "Le passeport doit être valide pendant au moins 6 mois après la date prévue du départ de la République centrafricaine.",
+ "notes": [
+  {
+   "text": "Passeport valable au moins 6 mois après la date prévue de départ.",
+   "quote": "Le passeport doit être valide pendant au moins 6 mois après la date prévue du départ de la République centrafricaine."
+  },
+  {
+   "text": "Carnet de vaccination à présenter, notamment contre la fièvre jaune.",
+   "quote": "Le certificat de vaccinations internationales (notamment contre la fièvre jaune) doit pouvoir être présenté à l’entrée."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa obligatoire, à demander avant le départ à l’ambassade à Paris.",
+  "quote": "Le passeport en cours de validité et le visa sont obligatoires.",
+  "url": ""
+ },
+ "doubt": "La fiche ne dit pas explicitement que le visa s’obtient avant le départ."
+}

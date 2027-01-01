@@ -1,0 +1,37 @@
+{
+ "city": "Darwin",
+ "aliases": [
+  "darwin"
+ ],
+ "country": "AU",
+ "at": [
+  -12.461,
+  130.842
+ ],
+ "networks": [
+  {
+   "name": "Darwin et Palmerston (bus publics)",
+   "operator": "CDC Northern Territory",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://nt.gov.au/public-transport",
+   "fr": "Réseau de bus publics de Darwin et Palmerston, horaires et plans publiés par le gouvernement du NT.",
+   "source": "https://transport.nt.gov.au/public/bus/darwin",
+   "proof": "Darwin and Palmerston public bus timetables and maps",
+   "apps": [
+    {
+     "name": "NT Bus Tracker",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id6747743057",
+     "android": null,
+     "developer": "Northern Territory of Australia"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Application Android NT Bus Tracker : éditeur non confirmé dans les résultats"
+ ],
+ "key": "darwin"
+}

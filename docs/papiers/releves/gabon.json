@@ -1,0 +1,22 @@
+{
+ "slug": "gabon",
+ "document": "passport",
+ "documentQuote": "Tous les voyageurs doivent être munis d’un passeport d’une validité supérieure à 6 mois",
+ "notes": [
+  {
+   "text": "Passeport valable plus de 6 mois.",
+   "quote": "Tous les voyageurs doivent être munis d’un passeport d’une validité supérieure à 6 mois"
+  },
+  {
+   "text": "Carnet de vaccination avec la fièvre jaune indispensable.",
+   "quote": "Il est indispensable de se munir de son carnet de vaccinations portant mention du vaccin contre la fièvre jaune."
+  }
+ ],
+ "authorization": {
+  "name": "Visa",
+  "note": "Visa obligatoire. Demandez-le sur le site de l’immigration gabonaise.",
+  "quote": "d’un visa qui peut être sollicité sur le site de la Direction générale de la documentation et de l’immigration",
+  "url": "https://edgdi.dgdi.ga/#/home"
+ },
+ "doubt": ""
+}

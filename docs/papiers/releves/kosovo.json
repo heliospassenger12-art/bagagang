@@ -1,0 +1,25 @@
+{
+ "slug": "kosovo",
+ "document": "id-or-passport",
+ "documentQuote": "sont autorisés à entrer au Kosovo sur présentation d’une carte nationale d’identité (CNI) ou d’un passeport français en cours de validité.",
+ "notes": [
+  {
+   "text": "Carte d’identité à date dépassée : non acceptée, même prolongée.",
+   "quote": "Pour les autorités locales, la validité de la CNIS s’arrête à la date indiquée sur la carte."
+  },
+  {
+   "text": "Pas de visa : 90 jours sur 6 mois.",
+   "quote": "Ils peuvent ainsi séjourner 90 jours sur une période de 6 mois sans autres formalités."
+  },
+  {
+   "text": "Déclarez votre lieu de résidence dans les 3 jours après l’arrivée.",
+   "quote": "une déclaration du lieu de résidence est obligatoire dans les trois (3) jours suivant l’entrée dans le pays."
+  },
+  {
+   "text": "Pour aller aussi en Serbie, prenez votre carte d’identité.",
+   "quote": "Les voyageurs qui souhaiteraient se rendre au Kosovo et en Serbie sont donc invités à détenir une CNIS"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

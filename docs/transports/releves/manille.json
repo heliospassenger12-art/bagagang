@@ -1,0 +1,32 @@
+{
+ "key": "manille",
+ "city": "Manille",
+ "aliases": [
+  "manille",
+  "manila",
+  "maynila"
+ ],
+ "country": "PH",
+ "at": [
+  14.604,
+  120.982
+ ],
+ "networks": [
+  {
+   "name": "LRTA (LRT-1 et LRT-2)",
+   "operator": "Light Rail Transit Authority",
+   "modes": [
+    "metro"
+   ],
+   "url": "https://www.lrta.gov.ph/",
+   "fr": "Autorité du métro léger LRT-1 et LRT-2 de Manille : services et tarifs.",
+   "source": "https://www.lrta.gov.ph/",
+   "proof": "Light Rail Transit Authority - Serbisyong Ayos!",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "MRT-3 : site officiel (dotrmrt3.gov.ph) cité seulement dans un texte, non trouvé comme résultat",
+  "Aucune app officielle LRTA trouvée"
+ ]
+}

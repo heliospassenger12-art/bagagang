@@ -1,0 +1,42 @@
+{
+ "city": "Kaunas",
+ "aliases": [
+  "kaunas"
+ ],
+ "country": "LT",
+ "at": [
+  54.902,
+  23.909
+ ],
+ "networks": [
+  {
+   "name": "Kauno viešasis transportas (KVT)",
+   "operator": "Kauno autobusai",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.kaunas.lt/kvt/",
+   "fr": "Réseau de bus et trolleybus urbains de Kaunas, géré par la municipalité, avec horaires publiés sur stops.lt.",
+   "source": "https://www.kaunas.lt/kvt/",
+   "proof": "Kauno miesto savivaldybė Transportas",
+   "apps": [
+    {
+     "name": "Žiogas",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id1435882547",
+     "android": "https://play.google.com/store/apps/details?id=com.kvt.ziogas",
+     "developer": "Kauno autobusai"
+    },
+    {
+     "name": "Transport Voice",
+     "role": "itineraires",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=com.kvt.voice.app&hl=en_US",
+     "developer": "Kauno autobusai"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "kaunas"
+}

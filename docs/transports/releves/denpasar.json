@@ -1,0 +1,30 @@
+{
+ "key": "denpasar",
+ "city": "Denpasar",
+ "aliases": [
+  "denpasar",
+  "bali"
+ ],
+ "country": "ID",
+ "at": [
+  -8.65,
+  115.217
+ ],
+ "networks": [
+  {
+   "name": "Trans Metro Dewata (Sarbagita)",
+   "operator": "Dinas Perhubungan Provinsi Bali (autorité)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://dishub.baliprov.go.id/?cat=5",
+   "fr": "Bus Trans Metro Dewata, réseau BRT de l’agglomération de Denpasar (Sarbagita).",
+   "source": "https://dishub.baliprov.go.id/?cat=5",
+   "proof": "Informasi",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "App Trans Metro Dewata (éditeur PT Nusantara Global Inovasi) non retenue : rôle par rapport à l'exploitant non confirmé"
+ ]
+}

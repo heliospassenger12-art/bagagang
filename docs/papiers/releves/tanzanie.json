@@ -1,0 +1,25 @@
+{
+ "slug": "tanzanie",
+ "document": "passport",
+ "documentQuote": "Les autorités tanzaniennes exigent un passeport dont la validité est supérieure à 6 mois à compter de la date d’arrivée en Tanzanie.",
+ "notes": [
+  {
+   "text": "Passeport valable plus de 6 mois après l’arrivée.",
+   "quote": "Les autorités tanzaniennes exigent un passeport dont la validité est supérieure à 6 mois à compter de la date d’arrivée en Tanzanie."
+  },
+  {
+   "text": "Visa obligatoire, en ligne avant le départ.",
+   "quote": "Les demandes de visas s’effectuent en ligne sur le site du gouvernement"
+  },
+  {
+   "text": "Visa aussi possible à l’arrivée dans certains aéroports et ports.",
+   "quote": "Il est possible de prendre son visa à l’arrivée dans les aéroports internationaux de Dar-Es-Salam, Zanzibar et Kilimandjaro"
+  },
+  {
+   "text": "Assurance voyage locale obligatoire, même si vous êtes déjà assuré.",
+   "quote": "Elle est obligatoire, même pour les voyageurs bénéficiant déjà d'une assurance voyage privée ou liée à leur carte bancaire."
+  }
+ ],
+ "authorization": null,
+ "doubt": "Visa : demande en ligne, mais aussi possible à l’arrivée (authorization laissée à null). Assurance locale obligatoire, souscription en ligne avant départ seulement recommandée."
+}

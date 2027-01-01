@@ -1,0 +1,25 @@
+{
+ "slug": "turquie",
+ "document": "id-or-passport",
+ "documentQuote": "Ils doivent toutefois être munis d’une carte nationale d’identité en cours de validité ou d’un passeport individuel dont la durée de validité dépasse d’au moins 150 jours la date de l’entrée en Turquie.",
+ "notes": [
+  {
+   "text": "Carte d’identité ou passeport valable au moins 150 jours après l’entrée.",
+   "quote": "Ils doivent toutefois être munis d’une carte nationale d’identité en cours de validité ou d’un passeport individuel dont la durée de validité dépasse d’au moins 150 jours la date de l’entrée en Turquie."
+  },
+  {
+   "text": "Pas de visa jusqu’à 90 jours sur une période de 180 jours.",
+   "quote": "Les ressortissants français sont dispensés de visa pour un séjour touristique en Turquie ne dépassant pas 90 jours sur une période de 180 jours"
+  },
+  {
+   "text": "Votre document doit être en bon état.",
+   "quote": "Le document d’identité doit impérativement être en bon état sous peine de se voir refuser l’accès au territoire turc"
+  },
+  {
+   "text": "Mineur sans l’un de ses parents : autorisation de voyage signée obligatoire.",
+   "quote": "doivent être munis d’une autorisation de voyage (pour l’aller et le retour) établie et signée par le(s) parent(s)."
+  }
+ ],
+ "authorization": null,
+ "doubt": "Autorisation pour mineur « voyageant sans l’un de leurs parents » : ambigu (sans un des deux, ou sans aucun). CNI prolongée acceptée mais passeport recommandé."
+}

@@ -1,0 +1,35 @@
+{
+ "city": "Malmö",
+ "aliases": [
+  "malmo"
+ ],
+ "country": "SE",
+ "at": [
+  55.606,
+  13.001
+ ],
+ "networks": [
+  {
+   "name": "Skånetrafiken (Malmö)",
+   "operator": "Skånetrafiken (Region Skåne)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.skanetrafiken.se/",
+   "fr": "Réseau de bus urbains de Malmö, exploité par Skånetrafiken (Région de Scanie), avec horaires et plans de ligne.",
+   "source": "https://www.skanetrafiken.se/aktuellt/nytidtabell/sydvastra-skane/stadsbuss/",
+   "proof": "Stadsbuss-Skånetrafiken",
+   "apps": [
+    {
+     "name": "Skånetrafiken",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id1180539331",
+     "android": "https://play.google.com/store/apps/details?id=se.skanetrafiken.washington&hl=pl&gl=US",
+     "developer": "Region Skåne"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "malmo"
+}

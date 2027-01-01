@@ -1,0 +1,37 @@
+{
+ "city": "Coimbra",
+ "aliases": [
+  "coimbra"
+ ],
+ "country": "PT",
+ "at": [
+  40.207,
+  -8.42
+ ],
+ "networks": [
+  {
+   "name": "SMTUC - Coimbra",
+   "operator": "Serviços Municipalizados de Transportes Urbanos de Coimbra (SMTUC)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.smtuc.pt/",
+   "fr": "Réseau de bus urbains de Coimbra exploité par la régie SMTUC, avec la Linha Azul du centre.",
+   "source": "https://www.smtuc.pt/",
+   "proof": "SMTUC",
+   "apps": [
+    {
+     "name": "SMTUC",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id6630385756",
+     "android": "https://play.google.com/store/apps/details?id=pt.smtuc.move_me3",
+     "developer": "SMTUC, selon la fiche de l'app"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Tarifs non retenus : les PDF d'avril et d'octobre 2026 divergent sur certains titres"
+ ],
+ "key": "coimbra"
+}

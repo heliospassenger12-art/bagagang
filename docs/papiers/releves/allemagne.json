@@ -1,0 +1,17 @@
+{
+ "slug": "allemagne",
+ "document": "id-or-passport",
+ "documentQuote": "les ressortissants français peuvent y entrer librement munis d’un passeport, d’une nouvelle carte nationale d’identité",
+ "notes": [
+  {
+   "text": "Des contrôles d’identité ont lieu à toutes les frontières.",
+   "quote": "les autorités allemandes ont décidé de renforcer les contrôles à toutes les frontières du pays."
+  },
+  {
+   "text": "Un document déclaré perdu ou volé, puis retrouvé, est confisqué.",
+   "quote": "Les autorités allemandes confisquent systématiquement les passeports et cartes d’identité déclarés perdus ou volés"
+  }
+ ],
+ "authorization": null,
+ "doubt": ""
+}

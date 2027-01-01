@@ -1,0 +1,41 @@
+{
+ "key": "abou-dabi",
+ "city": "Abou Dabi",
+ "aliases": [
+  "abou dabi",
+  "abu dhabi",
+  "abu-dhabi",
+  "abou dhabi"
+ ],
+ "country": "AE",
+ "at": [
+  24.451,
+  54.397
+ ],
+ "networks": [
+  {
+   "name": "AD Mobility",
+   "operator": "AD Mobility (ex-Integrated Transport Centre)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://admobility.gov.ae/en/about-itc",
+   "fr": "Réseau de bus d’Abou Dhabi et informations de transport gérés par AD Mobility (ex-ITC).",
+   "source": "https://admobility.gov.ae/en/about-itc",
+   "proof": "About AD Mobility",
+   "apps": [
+    {
+     "name": "Darbi",
+     "role": "les deux",
+     "ios": "https://apps.apple.com/app/id840100351",
+     "android": null,
+     "developer": "Abu Dhabi Integrated Transport Centre"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Pas d'application 'AD Mobility' trouvée dans les résultats App Store ; seule Darbi est retenue.",
+  "Métro ou tram d'Abou Dhabi non confirmés dans les résultats."
+ ]
+}

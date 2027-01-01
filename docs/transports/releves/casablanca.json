@@ -1,0 +1,31 @@
+{
+ "key": "casablanca",
+ "city": "Casablanca",
+ "aliases": [
+  "casablanca",
+  "dar al-baida"
+ ],
+ "country": "MA",
+ "at": [
+  33.588,
+  -7.611
+ ],
+ "networks": [
+  {
+   "name": "Casabus (Alsa)",
+   "operator": "Alsa (Al Baida)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.casabus.ma/en/casabus-operated-by-alsa/",
+   "fr": "Réseau de bus Casabus de Casablanca, exploité par Alsa pour le territoire Al Baida.",
+   "source": "https://www.casabus.ma/en/casabus-operated-by-alsa/",
+   "proof": "Casabus operated by alsa",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Tramway Casatramway : site officiel (casatramway.ma) cité seulement dans un texte, non écrit.",
+  "Aucune application officielle vérifiée."
+ ]
+}

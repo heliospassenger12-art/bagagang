@@ -1,0 +1,13 @@
+{
+ "slug": "zimbabwe",
+ "document": "passport",
+ "documentQuote": "",
+ "notes": [
+  {
+   "text": "Visa obligatoire, en ligne avant le départ ou à l’arrivée.",
+   "quote": "Un visa d’entrée est nécessaire pour les ressortissants français et peut être délivré soit avant le départ sur evisa.gov.zw"
+  }
+ ],
+ "authorization": null,
+ "doubt": "La fiche ne dit rien sur le passeport. Pré-enregistrement en ligne seulement recommandé (authorization à null)."
+}

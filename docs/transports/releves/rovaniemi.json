@@ -1,0 +1,29 @@
+{
+ "city": "Rovaniemi",
+ "aliases": [
+  "rovaniemi"
+ ],
+ "country": "FI",
+ "at": [
+  66.499,
+  25.689
+ ],
+ "networks": [
+  {
+   "name": "Linkkari (Rovaniemi)",
+   "operator": "Rovaniemen kaupunki",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://international.rovaniemi.fi/Arctic-Hometown/Living/Transportation-and-Parking",
+   "fr": "Réseau de bus urbain Linkkari de Rovaniemi, organisé par la ville, avec horaires et plans.",
+   "source": "https://international.rovaniemi.fi/Arctic-Hometown/Living/Transportation-and-Parking",
+   "proof": "Public Transport",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune app officielle confirmée pour Linkkari dans les résultats ; Waltti Mobile et Nysse Journey planner non retenues faute de développeur vérifié."
+ ],
+ "key": "rovaniemi"
+}

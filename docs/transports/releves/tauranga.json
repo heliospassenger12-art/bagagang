@@ -1,0 +1,30 @@
+{
+ "city": "Tauranga",
+ "aliases": [
+  "tauranga"
+ ],
+ "country": "NZ",
+ "at": [
+  -37.686,
+  176.167
+ ],
+ "networks": [
+  {
+   "name": "Bayhopper (Bay Bus)",
+   "operator": "Bay of Plenty Regional Council",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://baybus.co.nz/",
+   "fr": "Réseau de bus de Tauranga et Te Puke sous la marque Bayhopper, géré par le conseil régional.",
+   "source": "https://baybus.co.nz/assets/Timetables/Accessible/Tauranga-and-Te-Puke-Accessible-Timetable.pdf",
+   "proof": "Tauranga and Te Puke Accessible Timetable",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Grilles les plus récentes trouvées datées de 2023-2024 : à vérifier",
+  "Aucune application officielle trouvée"
+ ],
+ "key": "tauranga"
+}

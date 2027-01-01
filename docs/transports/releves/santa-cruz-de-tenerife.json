@@ -1,0 +1,37 @@
+{
+ "city": "Santa Cruz de Ténérife",
+ "aliases": [
+  "santa cruz de tenerife"
+ ],
+ "country": "ES",
+ "at": [
+  28.468,
+  -16.255
+ ],
+ "networks": [
+  {
+   "name": "TITSA",
+   "operator": "Transportes Interurbanos de Tenerife S.A.U.",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.titsa.com/index.php",
+   "fr": "Réseau de bus de Ténérife, dont les lignes urbaines de Santa Cruz, exploité par TITSA.",
+   "source": "https://www.titsa.com/index.php",
+   "proof": "TITSA, Transportes Interurbanos de Tenerife TITSA.",
+   "apps": [
+    {
+     "name": "Titsa",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1501531096",
+     "android": "https://play.google.com/store/apps/details?id=com.titsa.app.android&hl=en_US",
+     "developer": "Transportes Interurbanos de Tenerife S.A.U."
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Lignes et tarifs non vérifiés en détail : pages TITSA de dates variables"
+ ],
+ "key": "santa-cruz-de-tenerife"
+}

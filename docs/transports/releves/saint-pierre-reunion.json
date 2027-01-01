@@ -1,0 +1,40 @@
+{
+ "city": "Saint-Pierre de La Réunion",
+ "aliases": [
+  "saint-pierre",
+  "saint-pierre de la reunion",
+  "saint pierre"
+ ],
+ "country": "RE",
+ "at": [
+  -21.342,
+  55.478
+ ],
+ "networks": [
+  {
+   "name": "Car Jaune",
+   "operator": "Cap Run (délégataire depuis septembre 2025)",
+   "modes": [
+    "bus"
+   ],
+   "url": "https://www.carjaune.re",
+   "fr": "Réseau régional de bus Car Jaune de La Réunion, géré par la Région Réunion.",
+   "source": "https://regionreunion.com/IMG/pdf/cj-dossier_de_presse_131125-1.pdf",
+   "proof": "cj dossier de presse 131125 1",
+   "apps": [
+    {
+     "name": "Car Jaune",
+     "role": "itineraires",
+     "ios": "https://apps.apple.com/app/id1053560123",
+     "android": "https://play.google.com/store/apps/details?id=fr.cityway.android_v2.carjaune",
+     "developer": "Transdev Services Reunion"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Réseau urbain Cirtam non confirmé, seul le réseau Car Jaune est listé",
+  "Éditeur de l'app Car Jaune (Transdev) à vérifier face au délégataire actuel (Cap Run)"
+ ],
+ "key": "saint-pierre-reunion"
+}

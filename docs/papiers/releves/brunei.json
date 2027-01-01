@@ -1,0 +1,26 @@
+{
+ "slug": "brunei",
+ "document": "passport",
+ "documentQuote": "il doit impérativement être en excellent état et avoir une validité d'au moins 6 mois à partir de la date de départ prévue du Brunei Darussalam",
+ "notes": [
+  {
+   "text": "Passeport en excellent état, valable 6 mois après le départ du Brunei.",
+   "quote": "avoir une validité d'au moins 6 mois à partir de la date de départ prévue du Brunei Darussalam"
+  },
+  {
+   "text": "Pas de visa jusqu’à 90 jours.",
+   "quote": "Les Français sont dispensés de visa d’entrée pour un séjour limité à 90 jours."
+  },
+  {
+   "text": "Passeport d’urgence : demandez un visa avant le départ.",
+   "quote": "les autorités brunéiennes exigent que les personnes titulaires d'un passeport d'urgence français procèdent obligatoirement"
+  }
+ ],
+ "authorization": {
+  "name": "E-Arrival card",
+  "note": "Inscription en ligne obligatoire avant l’arrivée, au plus tôt 3 jours avant le départ.",
+  "quote": "toute personne doit impérativement s’inscrire sur le portail en ligne \"Brunei INRS portal\"",
+  "url": "https://www.imm.gov.bn/ords/r/dl_portal/public_portal/home"
+ },
+ "doubt": ""
+}

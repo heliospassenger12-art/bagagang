@@ -1,0 +1,30 @@
+{
+ "city": "Yokohama",
+ "aliases": [
+  "yokohama"
+ ],
+ "country": "JP",
+ "at": [
+  35.433,
+  139.65
+ ],
+ "networks": [
+  {
+   "name": "Yokohama Municipal Subway and Bus",
+   "operator": "Yokohama City Transportation Bureau",
+   "modes": [
+    "metro",
+    "bus"
+   ],
+   "url": "https://www.city.yokohama.lg.jp/lang/residents/en/bus-subway/subway/index.html",
+   "fr": "Métro et bus municipaux de Yokohama, exploités par le Bureau des transports de la ville de Yokohama.",
+   "source": "https://www.city.yokohama.lg.jp/lang/residents/en/bus-subway/subway/index.html",
+   "proof": "www.city.yokohama.lg.jp",
+   "apps": []
+  }
+ ],
+ "failures": [
+  "Aucune application officielle du Bureau des transports de Yokohama trouvée (iOS ni Android) ; Yokohama Bus Navi est indiqué comme non officiel."
+ ],
+ "key": "yokohama"
+}

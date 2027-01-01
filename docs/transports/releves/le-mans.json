@@ -1,0 +1,36 @@
+{
+ "city": "Le Mans",
+ "aliases": [
+  "le mans"
+ ],
+ "country": "FR",
+ "at": [
+  48.004,
+  0.197
+ ],
+ "networks": [
+  {
+   "name": "SETRAM (Le Mans Métropole)",
+   "operator": "SETRAM",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.setram.fr/",
+   "fr": "Réseau de deux lignes de tramway et de bus de Le Mans Métropole, avec horaires et plans.",
+   "source": "https://www.setram.fr/fr/oNzR-Horaires-et-plans-lignes-regulieres.html",
+   "proof": "SETRAM - Horaires et plans lignes régulières",
+   "apps": [
+    {
+     "name": "Setram",
+     "role": "les deux",
+     "ios": null,
+     "android": "https://play.google.com/store/apps/details?id=com.kisiodigital.setram&hl=en_US",
+     "developer": "SETRAM Le Mans Métropole"
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "key": "le-mans"
+}

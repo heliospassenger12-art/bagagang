@@ -1,0 +1,38 @@
+{
+ "city": "Aarhus",
+ "aliases": [
+  "aarhus"
+ ],
+ "country": "DK",
+ "at": [
+  56.157,
+  10.211
+ ],
+ "networks": [
+  {
+   "name": "Midttrafik - Aarhus",
+   "operator": "Midttrafik",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "url": "https://www.midttrafik.dk/rejsemuligheder/bybusser/aarhus/",
+   "fr": "Bus urbains et tramway léger (Letbanen L1, L2) d’Aarhus, exploités par Midttrafik, avec horaires et plans.",
+   "source": "https://www.midttrafik.dk/rejsemuligheder/bybusser/aarhus/",
+   "proof": "Bybusser i Aarhus",
+   "apps": [
+    {
+     "name": "Midttrafik",
+     "role": "billets",
+     "ios": "https://apps.apple.com/app/id1101101559",
+     "android": "https://play.google.com/store/apps/details?id=dk.midttrafik.mobilbillet&hl=da&gl=US",
+     "developer": "Midttrafik"
+    }
+   ]
+  }
+ ],
+ "failures": [
+  "Vente de billets dans l'app Midttrafik arrêtée selon sa fiche (billets à acheter ailleurs, par exemple Rejsebillet)."
+ ],
+ "key": "aarhus"
+}
