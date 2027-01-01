@@ -3,5 +3,5 @@ import type { AroundRow } from '@/domain/aroundPlaces';
 
 // prettier-ignore
 export const ROWS: readonly AroundRow[] = [
-  ["city","Q30990","Plymouth","Montserrat","MS",16.7064,-62.2158,66,["Plymouth Montserrat Heli.jpg","97","Xb-70 at English Wikipedia","CC BY-SA 3.0",960,638],"fr:Plymouth (Montserrat)",0],
+  ["city","Q30990","Plymouth","Montserrat","MS",16.7064,-62.2158,34,["Plymouth Montserrat Heli.jpg","97","Xb-70 at English Wikipedia","CC BY-SA 3.0",960,638],"fr:Plymouth (Montserrat)",0],
 ];
