@@ -54,7 +54,7 @@ export const partners = {
       'Les lieux sont classés selon quatre critères, toujours les mêmes : les goûts PARTAGÉS du groupe (la plus grande part), le coup de cœur de la rédaction (1 à 5 étoiles) ou la renommée du lieu, la distance par rapport au point choisi, et les envies déjà notées par le groupe. Seuls les lieux dans le rayon choisi sont proposés. Si un budget est réglé, les lieux plus chers que ce budget sont mis de côté (« Tout voir » les remontre) : c’est le même repère pour tous les lieux.',
     starsTitle: 'Les étoiles',
     stars:
-      'Les étoiles sont un choix de la rédaction BagaGang, pas des avis de clients. Un lieu ne peut pas les acheter. Les lieux trouvés sur OpenStreetMap n’ont pas d’étoiles. « Très connu » et « Connu » disent seulement que beaucoup de langues en parlent sur Wikipédia.',
+      'Les étoiles sont un choix de la rédaction BagaGang, pas des avis de clients. Un lieu ne peut pas les acheter. Les lieux trouvés sur OpenStreetMap n’ont pas d’étoiles. « Très connu » et « Connu » disent seulement qu’on les lit beaucoup sur Wikipédia et que les guides de voyage les citent.',
     paidTitle: 'Ce qui ne s’achète pas',
     paid:
       'Aucun lieu ni aucune entreprise ne peut payer pour être mieux classé dans les suggestions, ni pour obtenir des étoiles.',

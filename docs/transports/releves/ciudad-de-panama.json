@@ -1,0 +1,49 @@
+{
+  "city": "Ciudad de Panamá",
+  "aliases": [
+    "ciudad de panama",
+    "panama",
+    "ville de panama",
+    "panama city"
+  ],
+  "networks": [
+    {
+      "name": "Metro de Panamá",
+      "operator": "Metro de Panamá S.A.",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://elmetrodepanama.com/todo-listo-para-la-puesta-en-operacion-del-ramal-linea-2/",
+      "fr": "Le métro de Panama, avec un embranchement de la ligne 2 jusqu'à l'aéroport de Tocumen.",
+      "source": "https://elmetrodepanama.com/todo-listo-para-la-puesta-en-operacion-del-ramal-linea-2/",
+      "apps": []
+    },
+    {
+      "name": "MiBus",
+      "operator": "Transporte Masivo de Panamá S.A.",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.mibus.com.pa/",
+      "fr": "Les bus urbains de Panama.",
+      "source": "https://www.mibus.com.pa/noticia/mibus-maps-panama/",
+      "apps": [
+        {
+          "name": "MiBus Maps Panamá",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/do/app/mibus-maps-panam%C3%A1/id1389808925",
+          "android": "https://play.google.com/store/apps/details?id=com.mibus.bis",
+          "developer": "Transporte Masivo de Panamá S.A."
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "App « Metro de Panamá Oficial » éditée par Sílice : lien avec l'exploitant non confirmé, non retenue"
+  ],
+  "country": "PA",
+  "at": [
+    8.994,
+    -79.52
+  ]
+}

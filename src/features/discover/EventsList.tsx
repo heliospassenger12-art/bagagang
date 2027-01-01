@@ -26,6 +26,8 @@ const ART: Record<LiveSearch, string> = { concerts: 'concert', matches: 'stadium
 export function EventsList({ ctx, explorer }: { ctx: TripContext; explorer: Explorer }) {
   const { tripId, me } = ctx;
   const { city, seasonal, stay, placeName } = explorer.data;
+  // Partout, pas seulement dans les villes du catalogue : Mexico, Rio, Calgary…
+  const where = city?.name ?? placeName;
   const toast = useToast();
   const keep = useWishShare(ctx);
   const when = stay ? stayMonthLabel(stay.start) : '';
@@ -41,7 +43,7 @@ export function EventsList({ ctx, explorer }: { ctx: TripContext; explorer: Expl
 
   return (
     <>
-      {city ? <SeasonalEventsBlock mode="during" items={seasonal.during} cityName={city.name} tripId={tripId} meId={me.id} onWished={keep.wished} /> : null}
+      {where ? <SeasonalEventsBlock mode="during" items={seasonal.during} cityName={where} tripId={tripId} meId={me.id} onWished={keep.wished} /> : null}
       <PictureGrid testID="discover-live">
         {kinds.map((kind) => {
           const what = t(`discover.seasonal.live.${kind}`);
@@ -65,7 +67,7 @@ export function EventsList({ ctx, explorer }: { ctx: TripContext; explorer: Expl
           {t('discover.seasonal.live.hint')}
         </Text>
       ) : null}
-      {city ? <SeasonalEventsBlock mode="later" items={seasonal.later} cityName={city.name} tripId={tripId} meId={me.id} onWished={keep.wished} /> : null}
+      {where ? <SeasonalEventsBlock mode="later" items={seasonal.later} cityName={where} tripId={tripId} meId={me.id} onWished={keep.wished} /> : null}
       {keep.sheet}
     </>
   );

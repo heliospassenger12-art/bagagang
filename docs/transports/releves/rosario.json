@@ -1,0 +1,33 @@
+{
+  "city": "Rosario",
+  "aliases": [
+    "rosario"
+  ],
+  "networks": [
+    {
+      "name": "Movi",
+      "operator": "Ente de la Movilidad de Rosario",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.rosario.gob.ar/inicio/transporte-urbano-de-pasajeros",
+      "fr": "Les bus de Rosario.",
+      "source": "https://www.rosario.gob.ar/inicio/transporte-urbano-de-pasajeros",
+      "apps": [
+        {
+          "name": "MOVI Rosario",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/ar/app/movi-rosario/id1340406528",
+          "android": "https://play.google.com/store/apps/details?id=com.emr.movirosario",
+          "developer": "Ente de la Movilidad de Rosario"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "AR",
+  "at": [
+    -32.947,
+    -60.639
+  ]
+}

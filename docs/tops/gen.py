@@ -7,7 +7,7 @@
   - docs/tops/releves/plage-*.json : toutes les plages d'un pays, avec leur région (relever.py) ;
   - docs/parcs/releve.json : les parcs célèbres d'Europe.
 Ordre : monde.py, gen.py (choisit les lieux), photos.py, puis gen.py de nouveau (range les photos).
-    MONDE_CACHE=… python3 -I docs/tops/gen.py
+    MONDE_CACHE=… VILLES_CACHE=… python3 -I docs/tops/gen.py      (VILLES_CACHE/popularite.json : docs/popularite)
 """
 import json
 import math
@@ -21,6 +21,7 @@ DOCS = HERE.parent
 CATALOG = DOCS.parent / 'src' / 'data' / 'catalog'
 OUT = CATALOG / 'tops'
 CACHE = Path(os.environ.get('MONDE_CACHE', '/tmp/monde-cache'))
+POPULAR = Path(os.environ.get('VILLES_CACHE', '/tmp/villes-cache')) / 'popularite.json'
 MAX = 100
 # Les 3 échanges validés avec la liste (25/12/2026) : accès interdit, fermée, homonyme moins connue.
 ECHANGES = {'Spiaggia Rosa': 'Ses Illetes', 'Navagio': 'Plage des Lapins', 'Traigh Mhòr': 'Rhossili Bay'}
@@ -261,13 +262,17 @@ def main():
     regions = {q: cap(REGIONS.get(r['nom'], r['nom'])) for q, r in monde['regions'].items()}
     region_code = {q: r['code'][:2] for q, r in monde['regions'].items()}
     world = monde['lieux']
+    # Renommée : la popularité mesurée (docs/popularite), sur la même échelle que le nombre d'articles.
+    popular = load(POPULAR) if POPULAR.exists() else {}
+    for q, place in world.items():
+        place['liens'] = popular.get(q, place['liens'])
     by_code = {r['code']: q for q, r in monde['regions'].items()}
     for q, found in load(HERE / 'releves' / 'regions-fr.json').items():
         if q in world and not world[q]['regions']:
             world[q]['regions'] = [by_code[c] for c in found if c in by_code]
     for q, name in NOMS.items():
         world[q]['nom'] = name
-    for beach in beaches:  # même mesure pour toutes : les articles écrits par des humains
+    for beach in beaches:  # même mesure pour toutes
         if world.get(beach[0], {}).get('liens'):
             beach[7] = world[beach[0]]['liens']
 

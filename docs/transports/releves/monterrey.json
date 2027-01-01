@@ -1,0 +1,27 @@
+{
+  "city": "Monterrey",
+  "aliases": [
+    "monterrey"
+  ],
+  "networks": [
+    {
+      "name": "Metrorrey",
+      "operator": "Gobierno de Nuevo León",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://www.nl.gob.mx/metrorrey",
+      "fr": "Le métro de Monterrey (lignes 1, 2 et 3).",
+      "source": "https://www.nl.gob.mx/metrorrey",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "App « Metrorrey Oficial » sur Google Play : éditeur non confirmé, non retenue"
+  ],
+  "country": "MX",
+  "at": [
+    25.684,
+    -100.317
+  ]
+}

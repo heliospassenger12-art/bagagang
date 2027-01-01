@@ -1,0 +1,37 @@
+{
+  "city": "Austin",
+  "aliases": [
+    "austin"
+  ],
+  "networks": [
+    {
+      "name": "CapMetro",
+      "operator": "CapMetro",
+      "modes": [
+        "bus",
+        "train"
+      ],
+      "url": "https://www.capmetro.org/airport",
+      "fr": "Bus et trains d'Austin ; la ligne 20 dessert l'aéroport.",
+      "source": "https://www.capmetro.org/airport",
+      "apps": [
+        {
+          "name": "Umo Mobility",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/umo-mobility/id1540611257",
+          "android": "https://play.google.com/store/apps/details?id=com.cubic.ctp.app",
+          "developer": "Delerrok Inc. / Cubic (prestataire désigné par capmetro.org)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "L'ancienne app CapMetro est remplacée par Umo (paiement) et Transit (itinéraires, app tierce non reprise)",
+    "Scission de la ligne 20 annoncée en 2026 : à vérifier"
+  ],
+  "country": "US",
+  "at": [
+    30.267,
+    -97.743
+  ]
+}

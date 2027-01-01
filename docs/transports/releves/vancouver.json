@@ -1,0 +1,29 @@
+{
+  "city": "Vancouver",
+  "aliases": [
+    "vancouver"
+  ],
+  "networks": [
+    {
+      "name": "TransLink",
+      "operator": "TransLink",
+      "modes": [
+        "metro",
+        "bus",
+        "ferry"
+      ],
+      "url": "https://www.translink.ca/rider-guide/visiting-vancouver",
+      "fr": "SkyTrain, bus et SeaBus de Vancouver.",
+      "source": "https://www.translink.ca/rider-guide/visiting-vancouver",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "TransLink recommande l'app tierce Transit ; pas d'app propre retenue"
+  ],
+  "country": "CA",
+  "at": [
+    49.25,
+    -123.119
+  ]
+}

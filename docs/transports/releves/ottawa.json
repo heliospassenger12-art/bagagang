@@ -1,0 +1,36 @@
+{
+  "city": "Ottawa",
+  "aliases": [
+    "ottawa"
+  ],
+  "networks": [
+    {
+      "name": "OC Transpo",
+      "operator": "OC Transpo",
+      "modes": [
+        "tram",
+        "bus"
+      ],
+      "url": "https://www.octranspo.com/en/o-train-extension/ride/how-it-works/",
+      "fr": "L'O-Train et les bus d'Ottawa.",
+      "source": "https://www.octranspo.com/en/o-train-extension/ride/how-it-works/",
+      "apps": [
+        {
+          "name": "Ottawa Transit (OC Transpo)",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/us/app/ottawa-transit-oc-transpo/id1436639405",
+          "android": null,
+          "developer": "OC Transpo Corporation (fiche datée)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "App OC Transpo : fiche ancienne, à vérifier avant publication"
+  ],
+  "country": "CA",
+  "at": [
+    45.411,
+    -75.698
+  ]
+}

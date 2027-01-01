@@ -102,7 +102,7 @@ export function useStayCatalog(ctx: TripContext, options: { auto?: boolean } = {
       const heart = city?.heart && haversineMeters(center, city.center) < 5000 ? city.heart : null;
       const spot = dailySpotFor(center, visible, heart);
       // L'hiver aussi : à Annecy en janvier, on cherche une piste de luge ou des raquettes.
-      const snow = trip.type === 'ski' || skiResortFor(name) !== null || inSnowMonths(trip.startDate);
+      const snow = trip.type === 'ski' || skiResortFor(name) !== null || inSnowMonths(trip.startDate, center.latitude);
       return { name, center, spot, target: { center: catalogPoint(center), daily: spot.search, snow } };
     });
   }, [names, points, events, me.id, trip]);

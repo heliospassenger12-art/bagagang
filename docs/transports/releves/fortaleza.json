@@ -1,0 +1,37 @@
+{
+  "city": "Fortaleza",
+  "aliases": [
+    "fortaleza"
+  ],
+  "networks": [
+    {
+      "name": "Metrofor",
+      "operator": "Companhia Cearense de Transportes Metropolitanos",
+      "modes": [
+        "metro",
+        "tram"
+      ],
+      "url": "https://www.metrofor.ce.gov.br/sistema-metroviario/",
+      "fr": "Le métro et les VLT (trains légers) de Fortaleza.",
+      "source": "https://www.metrofor.ce.gov.br/sistema-metroviario/",
+      "apps": [
+        {
+          "name": "Metrofor App",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/br/app/metrofor-app/id1660096571",
+          "android": "https://play.google.com/store/apps/details?id=br.gov.ce.metrofor.app",
+          "developer": "Companhia Cearense de Transportes Metropolitanos"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Bus urbains non couverts",
+    "Horaires du ramal limités à l'ouverture (7h-17h), à vérifier"
+  ],
+  "country": "BR",
+  "at": [
+    -3.717,
+    -38.543
+  ]
+}

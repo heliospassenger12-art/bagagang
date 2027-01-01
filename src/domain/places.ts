@@ -145,7 +145,7 @@ export interface Place extends GeoPoint {
   capacity?: number | null;
   /** Coup de cœur Escale (sélection éditoriale), `null` pour OpenStreetMap. */
   escaleStars: 1 | 2 | 3 | 4 | 5 | null;
-  /** Nombre d'articles Wikipédia (ou Wikimedia) sur le lieu, quand on l'a relevé : départage deux lieux. */
+  /** Popularité mesurée (docs/popularite), sur l'échelle du nombre d'articles Wikipédia : départage deux lieux. */
   fame?: number;
   /** Réservation conseillée. */
   bookingAdvised: boolean;
@@ -337,6 +337,8 @@ export function rankPlaces(places: readonly Place[], options: RankOptions): Rank
   return ranked.sort(
     (a, b) =>
       b.score - a.score ||
+      // À note égale, le plus connu (à New York, tout ce qui est très célèbre a la même note), puis le plus proche.
+      (b.place.fame ?? 0) - (a.place.fame ?? 0) ||
       (a.distanceMeters ?? 0) - (b.distanceMeters ?? 0) ||
       a.place.name.localeCompare(b.place.name, 'fr'),
   );

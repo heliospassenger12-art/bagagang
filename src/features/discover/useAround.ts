@@ -45,7 +45,8 @@ export function useAround(destination: string): Around | null {
   const city = catalogCityFor(destination);
   const full = city !== null && catalogPlacesOf(city.key).length >= THIN;
   const point = city ? (city.heart ?? city.center) : found && found !== 'searching' ? found : null;
-  const area = useMemo(() => (city ? null : areaFor(destination)), [city, destination]);
+  // Pas avant d'avoir lu la ville : « Québec » n'est pas la province.
+  const area = useMemo(() => (city || found === 'searching' ? null : areaFor(destination)), [city, destination, found]);
   const wide = !city && isWide(destination);
   const countries = useMemo(() => (city ? [] : area ? [area.country] : point ? countriesAround(point) : []), [city, area, point]);
   const tiles = useMemo(() => (point && !area && !full ? tilesAround(point) : NO_TILES), [point, area, full]);

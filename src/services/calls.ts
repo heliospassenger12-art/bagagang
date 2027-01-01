@@ -108,11 +108,11 @@ export async function openWhatsAppChat(phone: string): Promise<CallResult> {
 }
 
 /**
- * Un numéro d'urgence (l'écran ne propose que ceux du pays : `emergencyNumbers`) ; le 114 s'écrit par SMS. Seuls appels qui partent
+ * Un numéro d'urgence (l'écran ne propose que ceux du pays : `emergencyNumbers`) ; le 114 français s'écrit par SMS. Seuls appels qui partent
  * aussi du site : sur un téléphone, le navigateur sait les composer.
  */
-export async function callEmergency(number: EmergencyNumber): Promise<CallResult> {
-  const link = number === '114' ? ('sms:114' as const) : (`tel:${number}` as const);
+export async function callEmergency({ number, who }: EmergencyNumber): Promise<CallResult> {
+  const link = who === 'text' ? (`sms:${number}` as const) : (`tel:${number}` as const);
   if (Platform.OS === 'web') return dialFromSite(link) ? 'opened' : 'unavailable';
   return open(link);
 }

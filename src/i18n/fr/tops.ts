@@ -63,7 +63,7 @@ export const tops = {
   count: { one: '{count} lieu', other: '{count} lieux' },
   rowA11y: 'Numéro {rank}, {name}, {place}',
   others: 'Aussi à découvrir',
-  info: 'Les plus connus d’abord : ceux dont parlent le plus de Wikipédia. À égalité, par ordre alphabétique. Ce n’est ni une note ni un avis.',
+  info: 'Les plus connus d’abord : ceux qu’on lit le plus sur Wikipédia et que citent les guides de voyage. Ce n’est ni une note ni un avis.',
   infoOthers: '« Aussi à découvrir » : des lieux sans article, donc sans numéro.',
   infoEurope: 'Le top d’Europe est une liste choisie par BagaGang.',
   infoSites: 'Montagnes, lacs et gorges à découvrir à pied n’apparaissent qu’en Europe : ailleurs et dans le top du monde, ce sont des sentiers.',

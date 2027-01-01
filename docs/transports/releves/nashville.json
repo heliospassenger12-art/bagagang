@@ -1,0 +1,33 @@
+{
+  "city": "Nashville",
+  "aliases": [
+    "nashville"
+  ],
+  "networks": [
+    {
+      "name": "WeGo Public Transit",
+      "operator": "WeGo Public Transit",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.wegotransit.com/ride/transit-services/airport/",
+      "fr": "Les bus de Nashville.",
+      "source": "https://www.wegotransit.com/ride/transit-services/airport/",
+      "apps": [
+        {
+          "name": "QuickTicket by WeGo",
+          "role": "billets",
+          "ios": "https://apps.apple.com/au/app/quickticket-by-wego/id1514822198",
+          "android": "https://play.google.com/store/apps/details?id=co.bytemark.nash",
+          "developer": "Bytemark, Inc."
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    36.166,
+    -86.784
+  ]
+}

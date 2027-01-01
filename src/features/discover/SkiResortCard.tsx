@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { DESTINATION_COUNTRIES } from '@/data/destinations';
+import { ALL_COUNTRIES } from '@/data/destinations';
 import { SKI_RESORTS_DATE } from '@/data/ski';
 import { webSearchUrl } from '@/data/transport/build';
 import { formatMonthYear } from '@/domain/dates';
@@ -33,7 +33,7 @@ export function SkiResortCard({ resort, stayStart }: { resort: SkiResort; staySt
   const toast = useToast();
   const photo = catalogPhoto(`ski-${resort.id}`);
   const [photoFailed, setPhotoFailed] = useState(false);
-  const facts = [DESTINATION_COUNTRIES[resort.country]?.name, skiAltitudeLabel(resort)].filter(Boolean).join(' · ');
+  const facts = [ALL_COUNTRIES[resort.country]?.name, skiAltitudeLabel(resort)].filter(Boolean).join(' · ');
 
   const fail = () => toast.show(t('wishes.events.cannotOpen'), { tone: 'danger' });
   const search = async (kind: SkiSearch) => {

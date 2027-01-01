@@ -1,0 +1,39 @@
+{
+  "city": "Recife",
+  "aliases": [
+    "recife"
+  ],
+  "networks": [
+    {
+      "name": "Metrô do Recife",
+      "operator": "CBTU",
+      "modes": [
+        "metro",
+        "train"
+      ],
+      "url": "https://www.cbtu.gov.br/index.php/pt/recife/244",
+      "fr": "Le métro de Recife, dont la ligne Sud avec une station Aeroporto.",
+      "source": "https://www.cbtu.gov.br/index.php/pt/recife/244",
+      "apps": []
+    },
+    {
+      "name": "Grande Recife",
+      "operator": "Grande Recife Consórcio de Transporte",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.granderecife.pe.gov.br/transporte/sistema-estrutural-integrado/terminais/",
+      "fr": "Les bus de la métropole de Recife et leurs terminaux intégrés.",
+      "source": "https://www.granderecife.pe.gov.br/transporte/sistema-estrutural-integrado/terminais/",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Aucune app officielle trouvée"
+  ],
+  "country": "BR",
+  "at": [
+    -8.054,
+    -34.881
+  ]
+}

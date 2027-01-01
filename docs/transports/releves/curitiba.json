@@ -1,0 +1,27 @@
+{
+  "city": "Curitiba",
+  "aliases": [
+    "curitiba"
+  ],
+  "networks": [
+    {
+      "name": "Rede Integrada de Transporte (URBS)",
+      "operator": "URBS",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.urbs.curitiba.pr.gov.br/portal/horario-de-onibus/",
+      "fr": "Les bus de Curitiba : lignes et horaires sur le site de l'URBS.",
+      "source": "https://www.urbs.curitiba.pr.gov.br/portal/horario-de-onibus/",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Aucune app officielle URBS confirmée (Metrocard, métropolitaine, non retenue : développeur non lu)"
+  ],
+  "country": "BR",
+  "at": [
+    -25.428,
+    -49.273
+  ]
+}

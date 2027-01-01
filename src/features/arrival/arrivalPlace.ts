@@ -1,7 +1,7 @@
 import { AIRPORTS } from '@/data/airports';
 import { DESTINATION_COUNTRIES } from '@/data/destinations';
 import type { Airport } from '@/domain/airportAccess';
-import { arrivalAirportOf, emergencyNumbers, has112, type EmergencyNumber } from '@/domain/arrival';
+import { arrivalAirportOf, emergencyNumbers, sharedEmergencyNumbers, type EmergencyNumber } from '@/domain/arrival';
 import type { GeoPoint } from '@/domain/itinerary';
 import { draftJourney } from '@/domain/journeyPlan';
 import type { PlanEvent, Trip } from '@/domain/types';
@@ -26,7 +26,7 @@ export function arrivalPlaceOf(event: PlanEvent, trip: Pick<Trip, 'destination' 
   if (airport) return { airport, name: airport.name, point: airport.point, country: airport.country, numbers: emergencyNumbers(airport.country) };
   const to = draftJourney(event, readingBook(trip, { rails: null, world: null }))?.to ?? null;
   const country = to && countryOfZone(to.timezone);
-  // Lieu non reconnu : le 112 seulement, qui répond dans toute l'Europe ; les numéros d'un pays demandent d'en être sûr.
-  const numbers = country ? emergencyNumbers(country) : tripCountries.length > 0 && tripCountries.every(has112) ? (['112'] as const) : [];
+  // Lieu non reconnu : le numéro unique seulement (112 en Europe, 911 souvent en Amérique) ; les autres demandent d'être sûr du pays.
+  const numbers = country ? emergencyNumbers(country) : sharedEmergencyNumbers(tripCountries);
   return { airport: null, name: to?.name ?? '', point: to && { latitude: to.latitude, longitude: to.longitude }, country, numbers };
 }

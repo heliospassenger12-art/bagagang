@@ -5,6 +5,7 @@
 import { isCompanionFilter, type CompanionFilter } from './companions';
 import { SNOW_KINDS, type Place, type PlaceKind, type RankedPlace } from './places';
 import { fitsShelf, type ShelfKey } from './shelves';
+import { isSkiSeason } from './skiResorts';
 import type { FunTrade } from './trades';
 import type { TripStyle } from './themeGroups';
 
@@ -82,13 +83,13 @@ const FIRST: Readonly<Partial<Record<TripStyle, FamilyKey>>> = { beach: 'nature'
 /** La neige dans ce voyage : ce qu'on vient y faire, une idée parmi d'autres, ou rien. */
 export type Snowy = 'first' | 'some' | 'none';
 
-/** De décembre à avril : la neige peut faire partie du voyage. */
-export const inSnowMonths = (startDate: string): boolean => [12, 1, 2, 3, 4].includes(Number(startDate.slice(5, 7)));
+/** De décembre à avril, de juin à septembre au sud de l'équateur : la neige peut faire partie du voyage. */
+export const inSnowMonths = isSkiSeason;
 
-/** Ski ou station : devant. Ailleurs : de décembre à avril, là où il y a des pistes et des traîneaux (pas pour une seule patinoire). */
+/** Ski ou station : devant. Ailleurs : en hiver, là où il y a des pistes et des traîneaux (pas pour une seule patinoire). */
 export function snowyFor(style: TripStyle, resort: boolean, startDate: string, ranked: readonly RankedPlace[]): Snowy {
   if (style === 'ski' || resort) return 'first';
-  return inSnowMonths(startDate) && ranked.filter(({ place }) => SNOW_KINDS.includes(place.kind) && place.kind !== 'iceRink').length >= 5 ? 'some' : 'none';
+  return inSnowMonths(startDate, ranked[0]?.place.latitude) && ranked.filter(({ place }) => SNOW_KINDS.includes(place.kind) && place.kind !== 'iceRink').length >= 5 ? 'some' : 'none';
 }
 
 /** Les familles qui ont vraiment des lieux ici, la plus utile à ce voyage devant. */

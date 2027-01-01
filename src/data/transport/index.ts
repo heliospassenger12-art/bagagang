@@ -3,8 +3,10 @@
  * Amsterdam, New York, et des options génériques pour toute autre ville.
  */
 import { DESTINATIONS, knownDestination } from '@/data/destinations';
-import { findDestination } from '@/domain/destinations';
-import type { TransportCity } from '@/domain/transport';
+import { townPoint } from '@/data/townPoints';
+import { findDestination, sameCountry, type Destination } from '@/domain/destinations';
+import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
+import type { CityTransit, TransportCity } from '@/domain/transport';
 
 import {
   AMSTERDAM_TRANSPORT,
@@ -36,12 +38,18 @@ export { genericTransportCity };
 /** La ville d'une étape hors guide. Son réseau n'est pas celui d'un homonyme : « Valence (Drôme) » n'a pas celui de Valence, en Espagne. */
 export function stopTransportCity(name: string, place: string): TransportCity {
   const network = cityTransitFor(name);
-  const same = !network || isThatNetwork(network.city, place);
-  return genericTransportCity(name, same ? CITY_TRANSIT : [], knownDestination(place)?.country === 'FR');
+  const known = knownDestination(place);
+  return genericTransportCity(name, !network || isNetworkOf(network, known, townPoint(place)) ? CITY_TRANSIT : [], known?.country === 'FR');
 }
 
-function isThatNetwork(city: string, place: string): boolean {
-  const [ours, theirs] = [findDestination(city, DESTINATIONS), knownDestination(place)];
+/** Une agglomération ; plus loin, c'est une autre ville du même pays (Portland, Oregon et Portland, Maine). */
+const SAME_TOWN_M = 40_000;
+
+/** Ce réseau est-il celui de cette ville ? `theirs` vide : elle n'est pas encore lue. */
+export function isNetworkOf({ city, country, at }: Pick<CityTransit, 'city' | 'country' | 'at'>, theirs: Destination | null, point: GeoPoint | null): boolean {
+  // Córdoba peut être en Espagne : on attend de savoir.
+  if (country && at) return theirs !== null && sameCountry(theirs.country, country) && (!point || haversineMeters(point, { latitude: at[0], longitude: at[1] }) <= SAME_TOWN_M);
+  const ours = findDestination(city, DESTINATIONS);
   // Pas encore lue : seul, un nom partagé est la ville de France.
   if (!theirs) return !ours?.frenchFirst;
   return !ours || ours.key === theirs.key;

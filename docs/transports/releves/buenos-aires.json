@@ -1,0 +1,37 @@
+{
+  "city": "Buenos Aires",
+  "aliases": [
+    "buenos aires"
+  ],
+  "networks": [
+    {
+      "name": "Subte",
+      "operator": "Gobierno de la Ciudad de Buenos Aires",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://buenosaires.gob.ar/jefaturadegabinete/innovacion/aplicacionesmoviles/ba-subte",
+      "fr": "Le métro (subte) de Buenos Aires.",
+      "source": "https://buenosaires.gob.ar/jefaturadegabinete/innovacion/aplicacionesmoviles/ba-subte",
+      "apps": [
+        {
+          "name": "BA Subte",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/ar/app/ba-subte/id702871385",
+          "android": "https://play.google.com/store/apps/details?id=com.iphoideas.subte",
+          "developer": "Gobierno de la Ciudad de Buenos Aires (fiche datée)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "App BA Subte ancienne, à vérifier",
+    "Ligne 8 en cours de réorganisation en branches : à revérifier",
+    "Colectivos : pas de réseau ni d'app officielle ajoutés"
+  ],
+  "country": "AR",
+  "at": [
+    -34.613,
+    -58.377
+  ]
+}

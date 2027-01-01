@@ -1,0 +1,35 @@
+{
+  "city": "Brasília",
+  "aliases": [
+    "brasilia"
+  ],
+  "networks": [
+    {
+      "name": "Metrô-DF",
+      "operator": "Companhia do Metropolitano do Distrito Federal",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://www.metro.df.gov.br/enderecos",
+      "fr": "Le métro de Brasília, en Y vers Samambaia et Ceilândia.",
+      "source": "https://www.metro.df.gov.br/enderecos",
+      "apps": [
+        {
+          "name": "Metrô DF",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/br/app/metr%C3%B4-df/id1451328757",
+          "android": "https://play.google.com/store/apps/details?id=br.gov.df.metroapp",
+          "developer": "Metrô-DF (app annoncée sur metro.df.gov.br)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Bus (Semob) non ajoutés comme réseau"
+  ],
+  "country": "BR",
+  "at": [
+    -15.78,
+    -47.93
+  ]
+}

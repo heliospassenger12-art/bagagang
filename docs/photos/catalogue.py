@@ -24,6 +24,40 @@ ECARTEES = {
     'event-strasbourg-nuit-europeenne-des-musees',  # musée Rodin, à Paris
     'event-toulouse-fete-de-la-musique',  # logo
     'event-strasbourg-soldes-d-hiver',  # ville inconnue
+    'event-washington-fete-nationale-du-4-juillet',  # mont Rushmore
+    'event-new-york-parade-de-la-saint-patrick',  # Chicago
+    'event-port-au-prince-carnaval-d-haiti',  # Jacmel
+    'event-salvador-de-bahia-carnaval-de-salvador',  # Rio
+    'event-lafayette-festival-international-de-louisiane',  # un artiste, à Washington
+    'event-aparecida-fete-de-notre-dame-d-aparecida',  # une église de Salvador
+}
+# Regardées une à une : l'article français n'a pas de photo, celle-ci (fiche Wikidata) ou celle de l'article anglais montre la fête.
+CHOISIES = {
+    'event-quebec-carnaval-de-quebec': {'image': 'Carnival 1.jpg'},
+    'event-san-diego-comic-con-de-san-diego': {'image': 'San Diego Convention Center (7584114534).jpg'},
+    'event-toronto-festival-international-du-film-de-toronto': {'image': 'Lightbox 2010-09-11 I.JPG'},
+    'event-montreal-festival-international-de-jazz-de-montreal': {'image': 'Festival International de Jazz de Montréal 2.jpg'},
+    'event-buenos-aires-bafici': {'image': 'BAFICI-2008.JPG'},
+    'event-montreal-osheaga': {'image': '2012-08-03 Osheaga Festival Parc Jean-Drapeau Montreal.jpg'},
+    'event-telluride-festival-du-film-de-telluride': {'image': 'Telluride Film Festival in Colorado (5614319836).jpg'},
+    'event-quebec-fete-nationale-du-quebec-saint-jean': {'image': 'Fête nationale du Quebec.jpg'},
+    'event-carthagene-des-indes-festival-du-film-de-carthagene': {'image': 'Statue India Catalina FICCI.JPG'},
+    'event-aguascalientes-feria-de-san-marcos': {'image': 'Feria Nacional de San Marcos 2012 5.jpg'},
+    'event-punxsutawney-jour-de-la-marmotte': {'image': 'Groundhog Day, Punxsutawney, 2013-1.jpg'},
+    'event-stratford-festival-de-stratford': {'image': 'Festival theatre, Stratford.jpg'},
+    'event-gramado-festival-du-film-de-gramado': {'image': 'Kikito Bronze e Imbuia.jpg'},
+    'event-pointe-a-pitre-carnaval-de-guadeloupe': {'image': 'Carnaval de Saint-François 2013 01.JPG'},
+    'event-montevideo-defile-des-llamadas': {'image': 'Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay 200214-1020478-jikatu (49538047998).jpg'},
+    'event-grand-bourg-terre-de-blues-marie-galante': {'image': 'Vue latérale de la scène à Terre de Blues 2014.jpg'},
+    'event-mexico-fete-de-la-vierge-de-guadalupe': {'image': 'Virgen de guadalupe1.jpg'},
+    'event-calgary-stampede-de-calgary': {'en': 'Calgary Stampede'},
+    'event-anchorage-depart-de-l-iditarod': {'en': 'Iditarod Trail Sled Dog Race'},
+    'event-indianapolis-500-miles-d-indianapolis': {'en': 'Indianapolis 500'},
+    'event-miami-ultra-music-festival': {'en': 'Ultra Music Festival'},
+    'event-la-havane-festival-du-nouveau-cinema-latino-americain': {'en': 'Havana Film Festival'},
+    'event-montreal-francos-de-montreal': {'en': 'Les Francos de Montréal'},
+    'event-saint-tite-festival-western-de-saint-tite': {'en': 'Festival Western de Saint-Tite'},
+    'event-fort-de-france-tour-des-yoles-rondes': {'en': 'Le Tour de Yoles Rondes de Martinique'},
 }
 
 
@@ -39,20 +73,25 @@ def prepare():
                 wanted[f'{city}-{row[1].lower()}'] = {'image': file, 'fr': article}
     events = (DATA / 'catalog' / 'seasonalEvents.ts').read_text(encoding='utf-8')
     for event in json.loads(events[events.index('= [') + 2:events.rindex(']') + 1]):
-        wanted['event-' + event['id']] = {'fr': event['wikipedia']}
-    for line in (DATA / 'ski' / 'resorts.ts').read_text(encoding='utf-8').splitlines():
-        if line.startswith('  ["Q'):
-            row = json.loads(line.rstrip().rstrip(','))
-            if row[9]:
-                wanted['ski-' + row[0]] = {'fr': row[9]}
+        wanted['event-' + event['id']] = CHOISIES.get('event-' + event['id'], {'fr': event['wikipedia']})
+    for name in ('resorts.ts', 'resortsAmerica.ts'):
+        for line in (DATA / 'ski' / name).read_text(encoding='utf-8').splitlines():
+            if line.startswith('  ["Q'):
+                row = json.loads(line.rstrip().rstrip(','))
+                if row[9]:
+                    wanted['ski-' + row[0]] = {'fr': row[9]}
     (CACHE / 'cat-in.json').write_text(json.dumps(wanted, ensure_ascii=False), encoding='utf-8')
     print(len(wanted), 'lieux')
 
 
 def write():
-    photos = json.loads((CACHE / 'cat-photos.json').read_text(encoding='utf-8'))
-    rows = [f'  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(",", ":"))},\n' for k, v in sorted(photos.items()) if k not in ECARTEES]
     out = DATA / 'catalog' / 'photoCredits.ts'
+    photos = json.loads((CACHE / 'cat-photos.json').read_text(encoding='utf-8'))
+    # Un lieu retiré du catalogue perd sa photo.
+    wanted = json.loads((CACHE / 'cat-in.json').read_text(encoding='utf-8'))
+    places = ''.join(path.read_text(encoding='utf-8') for path in (DATA / 'catalog').glob('*.ts') if path != out and not path.name.endswith('.test.ts'))
+    known = lambda k: k in wanted or re.search(rf"'{k.rsplit('-', 1)[-1]}'", places, re.I) is not None
+    rows = [f'  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(",", ":"))},\n' for k, v in sorted(photos.items()) if known(k) and k not in ECARTEES]
     out.write_text('// GÉNÉRÉ par docs/photos/catalogue.py depuis Wikimedia Commons : ne pas modifier à la main.\n'
                    "import type { CommonsPhoto } from '@/domain/placePhotos';\n\n"
                    '/** Photo, auteur et licence : lieux du catalogue (leur identifiant), fêtes (« event-… »), stations (« ski-Q… »). */\n'

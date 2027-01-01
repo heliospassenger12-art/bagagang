@@ -1,0 +1,37 @@
+{
+  "city": "La Nouvelle-Orléans",
+  "aliases": [
+    "la nouvelle orleans",
+    "nouvelle orleans",
+    "new orleans"
+  ],
+  "networks": [
+    {
+      "name": "RTA",
+      "operator": "New Orleans Regional Transit Authority",
+      "modes": [
+        "bus",
+        "tram",
+        "ferry"
+      ],
+      "url": "https://www.norta.com/servicechange",
+      "fr": "Bus, tramways et ferries de La Nouvelle-Orléans.",
+      "source": "https://www.norta.com/servicechange",
+      "apps": [
+        {
+          "name": "Le Pass",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/rta-le-pass/id1628335040",
+          "android": "https://play.google.com/store/apps/details?id=com.norta.lepass",
+          "developer": "New Orleans Regional Transit Authority"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    29.955,
+    -90.075
+  ]
+}

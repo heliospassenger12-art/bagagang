@@ -1,0 +1,39 @@
+{
+  "city": "Porto Alegre",
+  "aliases": [
+    "porto alegre"
+  ],
+  "networks": [
+    {
+      "name": "Trensurb",
+      "operator": "Trensurb",
+      "modes": [
+        "train"
+      ],
+      "url": "https://www.trensurb.gov.br/acesso-a-informacao/perguntas-frequentes",
+      "fr": "Le train urbain Trensurb, avec une station Aeroporto.",
+      "source": "https://www.trensurb.gov.br/acesso-a-informacao/perguntas-frequentes",
+      "apps": []
+    },
+    {
+      "name": "EPTC (bus)",
+      "operator": "EPTC",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://prefeitura.poa.br/eptc/transporte",
+      "fr": "Les bus de Porto Alegre.",
+      "source": "https://prefeitura.poa.br/eptc/transporte",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Apps TRI POA / TRI GPS citées par la mairie, aucun lien de store confirmé",
+    "POA : état de l'aéromobile à revérifier"
+  ],
+  "country": "BR",
+  "at": [
+    -30.033,
+    -51.23
+  ]
+}

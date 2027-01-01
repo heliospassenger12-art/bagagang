@@ -1,0 +1,34 @@
+{
+  "city": "Miami",
+  "aliases": [
+    "miami"
+  ],
+  "networks": [
+    {
+      "name": "Miami-Dade Transit",
+      "operator": "Miami-Dade County",
+      "modes": [
+        "metro",
+        "bus"
+      ],
+      "url": "https://www.miamidade.gov/transit/Metrorail.asp",
+      "fr": "Metrorail, Metrobus et le Metromover du centre de Miami.",
+      "source": "https://www.miamidade.gov/transit/Metrorail.asp",
+      "apps": [
+        {
+          "name": "GO Miami-Dade Transit",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/go-miami-dade-transit/id464426407",
+          "android": "https://play.google.com/store/apps/details?id=gov.miamidade.MDTTracker",
+          "developer": "Miami-Dade County"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    25.774,
+    -80.194
+  ]
+}

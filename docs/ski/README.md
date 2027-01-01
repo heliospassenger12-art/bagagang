@@ -1,9 +1,9 @@
-# Stations de ski d'Europe
+# Stations de ski d'Europe et d'Amérique
 
-Ce dossier fabrique `src/data/ski/resorts.ts`, la liste des stations que l'app propose dans « Où allez-vous ? »,
+Ce dossier fabrique `src/data/ski/resorts.ts` (Europe) et `resortsAmerica.ts` (Amérique), la liste des stations que l'app propose dans « Où allez-vous ? »,
 sur le globe (pastille « Ski ») et dans Activités (carte « Station de ski »).
 
-**Le fichier `resorts.ts` est GÉNÉRÉ : on ne le modifie jamais à la main.** Tout se corrige dans `gen.py`,
+**Ces deux fichiers sont GÉNÉRÉS : on ne les modifie jamais à la main.** Tout se corrige dans `gen.py`,
 puis on relance.
 
 ## D'où viennent les stations
@@ -26,6 +26,9 @@ mairie), ni quand l'adresse est l'accueil d'un site de mairie : l'app propose al
 Relevé du 22/12/2026 : **1 670 stations, 40 pays** — 836 fiches « station » de Wikidata et 834 lieux rangés
 parmi les stations dans les catégories de Wikipédia (fr et en) : villages-stations (Zermatt, Saint-Moritz,
 Cortina, Ischgl…), montagnes et cols où l'on skie (Zugspitze, Kitzsteinhorn, Uludağ…).
+
+Amérique, relevé du 01/01/2027 : **553 stations, 5 pays** (États-Unis, Canada, Chili, Argentine, Mexique), mêmes règles, détail dans
+`releve-amerique.json`. Au sud de l'équateur, la saison va de juin à septembre (`skiSeason`).
 
 Règles du relevé complet (toutes dans `gen.py`, chacune avec sa raison dans `releve.json`) :
 
@@ -64,6 +67,10 @@ vérifiées (Wikipédia en allemand injoignable d'ici) et sont restées.
 ```bash
 # relevé complet (long) — depuis la racine du projet
 DEST_CACHE=<dossier de cache> python3 -I docs/ski/gen.py
+# l'Amérique
+SKI_ZONE=amerique DEST_CACHE=<dossier de cache> python3 -I docs/ski/gen.py
+# puis les fuseaux (sans Internet)
+node docs/ski/fuseaux.mjs
 # relevé rapide : seulement les fiches « station » de Wikidata
 DEST_CACHE=<dossier de cache> SKI_SOURCES=classes python3 -I docs/ski/gen.py
 ```
@@ -78,7 +85,7 @@ Le programme écrit `src/data/ski/resorts.ts` et `docs/ski/releve.json` (ce qui 
    de `gen.py`, avec la raison. **On ne corrige pas un fait à la place de Wikidata** : on écarte la fiche.
 3. Ne jamais écrire un numéro de fiche (« Q… ») de mémoire : le copier depuis le relevé.
 4. `npm test` : `src/data/ski/resorts.test.ts` vérifie que chaque pays d'une station est connu de l'app
-   (`DESTINATION_COUNTRIES`), que les points sont en Europe et que les liens sont en https.
+   (`ALL_COUNTRIES`), que les points sont en Europe ou en Amérique et que les liens sont en https.
    Un pays nouveau s'ajoute dans `src/data/destinations.ts` ; sans relevé officiel de ses papiers d'entrée,
    il va dans `ENTRY_RULES_PENDING` (`src/data/entryRules.ts`) : l'app dit alors « pas encore relevé »
    et renvoie au site officiel, sans rien affirmer.

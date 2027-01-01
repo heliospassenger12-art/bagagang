@@ -1,0 +1,32 @@
+{
+  "city": "La Havane",
+  "aliases": [
+    "la havane",
+    "la habana",
+    "havana"
+  ],
+  "networks": [
+    {
+      "name": "Empresa Provincial de Transporte de La Habana",
+      "operator": "Empresa Provincial de Transporte de La Habana",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.lahabana.gob.cu/entity_detalles/es/24/empresa-provinicial-del-transporte-de-la-habana",
+      "fr": "Les bus urbains de La Havane.",
+      "source": "https://www.lahabana.gob.cu/post_detalles/es/27057/nota-informativa-de-la-empresa-provincial-de-transporte-de-la-habana",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Seule présence officielle : le portail de la province (pas de site propre)",
+    "Aucune app officielle identifiée (une app bêta est annoncée, nom non lu)",
+    "HAV : aucune liaison confirmée par une page officielle",
+    "« Service irrégulier » vient de sources non officielles : phrase à relire"
+  ],
+  "country": "CU",
+  "at": [
+    23.133,
+    -82.383
+  ]
+}

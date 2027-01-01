@@ -2,9 +2,10 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { ALL_COUNTRIES, knownDestination } from '@/data/destinations';
+import { skiResortByKey } from '@/data/ski';
 import { destinationDefaults, type Destination } from '@/domain/destinations';
 import { isRoadTrip, mainDestination } from '@/domain/roadTrip';
-import { isSkiDestinationKey, isSkiSeason } from '@/domain/skiResorts';
+import { isSkiSeason } from '@/domain/skiResorts';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { settledDestination } from '@/services/towns';
@@ -65,9 +66,10 @@ export function NewTripForm({ initialValues, onClose, autoFocus = false, extra, 
   };
 
   const isSki = useMemo(() => {
-    if (road || !values.startDate || !isSkiSeason(values.startDate)) return false;
+    if (road || !values.startDate) return false;
     const known = knownDestination(values.destination);
-    return known !== null && isSkiDestinationKey(known.key);
+    const resort = known && skiResortByKey(known.key);
+    return !!resort && isSkiSeason(values.startDate, resort.latitude);
   }, [road, values.startDate, values.destination]);
 
   const submit = async () => {

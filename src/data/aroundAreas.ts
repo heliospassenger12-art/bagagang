@@ -5,11 +5,24 @@ import type { GeoPoint } from '@/domain/itinerary';
 import { AREA_CENTERS } from './catalog/tops/around/centers';
 import { TOP_ATLAS } from './catalog/tops/atlas';
 import { knownPlace } from './destinations';
+import { townInBook } from './townBook';
 
 const found = new Map<string, AroundArea | null>();
 
-/** Pays ou région que l'app connaît (« Laponie », « Islande », « Toscane »), sans réseau : son relevé de lieux, autour de son point. */
+/** Une ville d'un autre pays qui porte le nom d'une région doit être grande pour passer devant : Canterbury oui, le village de Hesse non. */
+const CITY = 50_000;
+
+/**
+ * Pays ou région que l'app connaît (« Laponie », « Islande », « Toscane »), sans réseau : son relevé de lieux, autour de son point.
+ * Une ville qui s'appelle comme sa région est une ville : sinon Québec montrait Montréal, et Washington Seattle (essai du 01/01/2027).
+ */
 export function areaFor(name: string): AroundArea | null {
+  const area = areaNamed(name);
+  const town = area && townInBook(name);
+  return town && !knownPlace(name) && (town.country === area.country || town.population >= CITY) ? null : area;
+}
+
+function areaNamed(name: string): AroundArea | null {
   const key = normalizeDestination(name);
   const known = found.get(key);
   if (known !== undefined) return known;

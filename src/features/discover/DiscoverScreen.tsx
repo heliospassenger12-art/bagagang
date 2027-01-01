@@ -61,7 +61,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
 
   const { at } = data;
   const title = at && at.length <= 24 ? t('discover.explore.question', { at }) : t('discover.explore.questionHere');
-  const eventCount = data.city ? data.seasonal.during.length : 0;
+  const eventCount = data.seasonal.during.length;
 
   const surprise = (
       <PressableScale

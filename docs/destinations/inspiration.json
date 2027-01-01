@@ -13,11 +13,25 @@
      "pitch": "Maisons à colombages et canaux."
     },
     {
+     "id": "quebec",
+     "name": "Québec",
+     "country": "CA",
+     "wiki": "Québec (ville)",
+     "pitch": "Vieille ville fortifiée au-dessus du Saint-Laurent."
+    },
+    {
      "id": "annecy",
      "name": "Annecy",
      "country": "FR",
      "wiki": "Annecy",
      "pitch": "Vieille ville au bord d’un lac de montagne."
+    },
+    {
+     "id": "lunenburg",
+     "name": "Lunenburg",
+     "country": "CA",
+     "wiki": "Lunenburg (Nouvelle-Écosse)",
+     "pitch": "Port de pêche aux maisons de bois colorées."
     },
     {
      "id": "gand",
@@ -28,11 +42,25 @@
      "file": "Graslei Ghent.jpg"
     },
     {
+     "id": "savannah",
+     "name": "Savannah",
+     "country": "US",
+     "wiki": "Savannah (Géorgie)",
+     "pitch": "Places ombragées et vieilles demeures du Sud."
+    },
+    {
      "id": "cesky-krumlov",
      "name": "Český Krumlov",
      "country": "CZ",
      "wiki": "Český Krumlov",
      "pitch": "Bourg médiéval dans une boucle de rivière."
+    },
+    {
+     "id": "san-miguel-de-allende",
+     "name": "San Miguel de Allende",
+     "country": "MX",
+     "wiki": "San Miguel de Allende",
+     "pitch": "Rues pavées et façades ocre."
     },
     {
      "id": "hallstatt",
@@ -42,11 +70,25 @@
      "pitch": "Village au bord d’un lac alpin."
     },
     {
+     "id": "guanajuato",
+     "name": "Guanajuato",
+     "country": "MX",
+     "wiki": "Guanajuato",
+     "pitch": "Maisons de toutes les couleurs dans un vallon."
+    },
+    {
      "id": "sintra",
      "name": "Sintra",
      "country": "PT",
      "wiki": "Sintra",
      "pitch": "Palais colorés dans la forêt."
+    },
+    {
+     "id": "antigua-guatemala",
+     "name": "Antigua Guatemala",
+     "country": "GT",
+     "wiki": "Antigua Guatemala",
+     "pitch": "Ruelles pavées au pied des volcans."
     },
     {
      "id": "obidos",
@@ -57,11 +99,25 @@
      "file": "Óbidos view592.jpg"
     },
     {
+     "id": "villa-de-leyva",
+     "name": "Villa de Leyva",
+     "country": "CO",
+     "wiki": "Villa de Leyva",
+     "pitch": "Immense place pavée et maisons blanches."
+    },
+    {
      "id": "ronda",
      "name": "Ronda",
      "country": "ES",
      "wiki": "Ronda (Espagne)",
      "pitch": "Ville perchée de part et d’autre d’une gorge."
+    },
+    {
+     "id": "paraty",
+     "name": "Paraty",
+     "country": "BR",
+     "wiki": "Paraty",
+     "pitch": "Port colonial entre la mer et la forêt."
     },
     {
      "id": "rothenburg-ob-der-tauber",
@@ -71,11 +127,25 @@
      "pitch": "Cité médiévale intacte."
     },
     {
+     "id": "ouro-preto",
+     "name": "Ouro Preto",
+     "country": "BR",
+     "wiki": "Ouro Preto",
+     "pitch": "Églises baroques et ruelles en pente."
+    },
+    {
      "id": "giethoorn",
      "name": "Giethoorn",
      "country": "NL",
      "wiki": "Giethoorn",
      "pitch": "Village de canaux, sans routes au centre."
+    },
+    {
+     "id": "colonia-del-sacramento",
+     "name": "Colonia del Sacramento",
+     "country": "UY",
+     "wiki": "Colonia del Sacramento",
+     "pitch": "Vieux quartier portugais au bord du Río de la Plata."
     }
    ]
   },
@@ -93,11 +163,25 @@
      "file": "Ksamil - Flickr - ImogenX (2).jpg"
     },
     {
+     "id": "tulum",
+     "name": "Tulum",
+     "country": "MX",
+     "wiki": "Tulum",
+     "pitch": "Ruines mayas au-dessus d’une plage des Caraïbes."
+    },
+    {
      "id": "vis",
      "name": "Île de Vis",
      "country": "HR",
      "wiki": "Vis (île)",
      "pitch": "Île tranquille, criques et villages de pêcheurs."
+    },
+    {
+     "id": "holbox",
+     "name": "Holbox",
+     "country": "MX",
+     "wiki": "Holbox",
+     "pitch": "Petite île aux rues de sable."
     },
     {
      "id": "comporta",
@@ -107,11 +191,25 @@
      "pitch": "Longues plages et rizières."
     },
     {
+     "id": "bocas-del-toro",
+     "name": "Bocas del Toro",
+     "country": "PA",
+     "wiki": "Archipel de Bocas del Toro",
+     "pitch": "Archipel, plages et mangroves."
+    },
+    {
      "id": "cadaques",
      "name": "Cadaqués",
      "country": "ES",
      "wiki": "Cadaqués",
      "pitch": "Village blanc de la Costa Brava."
+    },
+    {
+     "id": "manuel-antonio",
+     "name": "Manuel Antonio",
+     "country": "CR",
+     "wiki": "Parc national Manuel Antonio",
+     "pitch": "Plages bordées de forêt, singes et paresseux."
     },
     {
      "id": "iles-cies",
@@ -122,11 +220,25 @@
      "file": "Las Islas Cíes.jpg"
     },
     {
+     "id": "jericoacoara",
+     "name": "Jericoacoara",
+     "country": "BR",
+     "wiki": "Jericoacoara",
+     "pitch": "Village entre dunes et lagunes."
+    },
+    {
      "id": "milos",
      "name": "Milos",
      "country": "GR",
      "wiki": "Milos",
      "pitch": "Île volcanique aux falaises blanches."
+    },
+    {
+     "id": "fernando-de-noronha",
+     "name": "Fernando de Noronha",
+     "country": "BR",
+     "wiki": "Fernando de Noronha (archipel)",
+     "pitch": "Archipel protégé, dauphins et tortues."
     },
     {
      "id": "naxos",
@@ -136,11 +248,26 @@
      "pitch": "Grandes plages et villages de montagne."
     },
     {
+     "id": "anses-d-arlet",
+     "name": "Les Anses-d’Arlet",
+     "country": "MQ",
+     "wiki": "Les Anses-d'Arlet",
+     "pitch": "Village et criques du sud de la Martinique.",
+     "file": "Les Anses d'Arlet au pied du morne Champagne.jpg"
+    },
+    {
      "id": "polignano-a-mare",
      "name": "Polignano a Mare",
      "country": "IT",
      "wiki": "Polignano a Mare",
      "pitch": "Ville sur les falaises des Pouilles."
+    },
+    {
+     "id": "outer-banks",
+     "name": "Outer Banks",
+     "country": "US",
+     "wiki": "Outer Banks",
+     "pitch": "Longues îles de sable et phares.", "file": "Cape Hatteras lighthouse North Carolina (improved).jpg"
     },
     {
      "id": "bonifacio",
@@ -150,11 +277,25 @@
      "pitch": "Citadelle sur des falaises de calcaire, en Corse."
     },
     {
+     "id": "eleuthera",
+     "name": "Eleuthera",
+     "country": "BS",
+     "wiki": "Eleuthera",
+     "pitch": "Île étroite des Bahamas, longues plages."
+    },
+    {
      "id": "formentera",
      "name": "Formentera",
      "country": "ES",
      "wiki": "Formentera",
      "pitch": "Petite île voisine d’Ibiza, plages et vélo."
+    },
+    {
+     "id": "punta-del-diablo",
+     "name": "Punta del Diablo",
+     "country": "UY",
+     "wiki": "Punta del Diablo",
+     "pitch": "Village de pêcheurs face à l’Atlantique."
     }
    ]
   },
@@ -171,11 +312,26 @@
      "pitch": "Sommets découpés, randonnée et ski."
     },
     {
+     "id": "banff",
+     "name": "Banff",
+     "country": "CA",
+     "wiki": "Parc national Banff",
+     "pitch": "Sommets, glaciers et lacs turquoise des Rocheuses.",
+     "file": "Moraine Lake 17092005.jpg"
+    },
+    {
      "id": "chamonix-mont-blanc",
      "name": "Chamonix-Mont-Blanc",
      "country": "FR",
      "wiki": "Chamonix-Mont-Blanc",
      "pitch": "Au pied du mont Blanc."
+    },
+    {
+     "id": "jasper",
+     "name": "Jasper",
+     "country": "CA",
+     "wiki": "Parc national Jasper",
+     "pitch": "Champ de glace, canyons et animaux sauvages."
     },
     {
      "id": "zermatt",
@@ -185,11 +341,25 @@
      "pitch": "Village sans voitures face au Cervin."
     },
     {
+     "id": "yosemite",
+     "name": "Yosemite",
+     "country": "US",
+     "wiki": "Parc national de Yosemite",
+     "pitch": "Parois de granite et grandes cascades."
+    },
+    {
      "id": "interlaken",
      "name": "Interlaken et la Jungfrau",
      "country": "CH",
      "wiki": "Interlaken",
      "pitch": "Lacs, trains de montagne et glaciers."
+    },
+    {
+     "id": "grand-teton",
+     "name": "Grand Teton",
+     "country": "US",
+     "wiki": "Parc national de Grand Teton",
+     "pitch": "Montagnes dressées au-dessus des lacs."
     },
     {
      "id": "lac-de-bled",
@@ -199,11 +369,25 @@
      "pitch": "Lac avec une île et un château."
     },
     {
+     "id": "glacier-montana",
+     "name": "Parc national de Glacier",
+     "country": "US",
+     "wiki": "Parc national de Glacier",
+     "pitch": "Lacs, glaciers et route de montagne du Montana."
+    },
+    {
      "id": "zakopane",
      "name": "Zakopane et les Tatras",
      "country": "PL",
      "wiki": "Zakopane",
      "pitch": "Montagne et chalets en bois."
+    },
+    {
+     "id": "torres-del-paine",
+     "name": "Torres del Paine",
+     "country": "CL",
+     "wiki": "Parc national Torres del Paine",
+     "pitch": "Tours de granite, glaciers et lacs."
     },
     {
      "id": "pics-d-europe",
@@ -213,11 +397,25 @@
      "pitch": "Massif calcaire du nord de l’Espagne."
     },
     {
+     "id": "el-chalten",
+     "name": "El Chaltén",
+     "country": "AR",
+     "wiki": "El Chaltén",
+     "pitch": "Village de randonneurs au pied du Fitz Roy.", "file": "Monte Fitz Roy.jpg"
+    },
+    {
      "id": "durmitor",
      "name": "Durmitor",
      "country": "ME",
      "wiki": "Durmitor",
      "pitch": "Parc national, lacs et canyon de la Tara."
+    },
+    {
+     "id": "bariloche",
+     "name": "San Carlos de Bariloche",
+     "country": "AR",
+     "wiki": "San Carlos de Bariloche",
+     "pitch": "Lacs, forêts et sommets des Andes.", "file": "View from the Golf course at Llao Llao.jpg"
     },
     {
      "id": "parc-national-des-lacs-de-plitvice",
@@ -227,11 +425,25 @@
      "pitch": "Lacs en terrasses et cascades."
     },
     {
+     "id": "huaraz",
+     "name": "Huaraz",
+     "country": "PE",
+     "wiki": "Huaraz",
+     "pitch": "Au pied de la cordillère Blanche."
+    },
+    {
      "id": "lac-de-come",
      "name": "Lac de Côme",
      "country": "IT",
      "wiki": "Lac de Côme",
      "pitch": "Villages et villas au bord du lac."
+    },
+    {
+     "id": "salar-d-uyuni",
+     "name": "Salar d’Uyuni",
+     "country": "BO",
+     "wiki": "Salar d'Uyuni",
+     "pitch": "Immense désert de sel, à plus de 3 600 mètres."
     }
    ]
   },
@@ -248,11 +460,25 @@
      "pitch": "Aurores boréales en hiver, soleil de minuit en été."
     },
     {
+     "id": "ilulissat",
+     "name": "Ilulissat",
+     "country": "GL",
+     "wiki": "Ilulissat",
+     "pitch": "Icebergs géants à la sortie d’un fjord."
+    },
+    {
      "id": "iles-lofoten",
      "name": "Îles Lofoten",
      "country": "NO",
      "wiki": "Îles Lofoten",
      "pitch": "Villages de pêcheurs au pied des montagnes."
+    },
+    {
+     "id": "nuuk",
+     "name": "Nuuk",
+     "country": "GL",
+     "wiki": "Nuuk",
+     "pitch": "Capitale du Groenland, au bord d’un grand fjord."
     },
     {
      "id": "rovaniemi",
@@ -262,11 +488,25 @@
      "pitch": "Neige, rennes et cercle polaire."
     },
     {
+     "id": "tasiilaq",
+     "name": "Tasiilaq",
+     "country": "GL",
+     "wiki": "Tasiilaq",
+     "pitch": "Petite ville isolée de l’est du Groenland."
+    },
+    {
      "id": "iles-feroe",
      "name": "Îles Féroé",
      "country": "FO",
      "wiki": "Îles Féroé",
      "pitch": "Falaises, moutons et villages isolés."
+    },
+    {
+     "id": "fairbanks",
+     "name": "Fairbanks",
+     "country": "US",
+     "wiki": "Fairbanks (Alaska)",
+     "pitch": "Aurores boréales au cœur de l’Alaska."
     },
     {
      "id": "alesund",
@@ -276,11 +516,27 @@
      "pitch": "Ville Art nouveau à l’entrée des fjords."
     },
     {
+     "id": "denali",
+     "name": "Parc national de Denali",
+     "country": "US",
+     "wiki": "Parc national et réserve du Denali",
+     "pitch": "Toundra, ours et plus haut sommet d’Amérique du Nord.",
+     "file": "Wonder Lake, Denali2.jpg"
+    },
+    {
      "id": "geirangerfjord",
      "name": "Geirangerfjord",
      "country": "NO",
      "wiki": "Geirangerfjord",
      "pitch": "Fjord classé et cascades."
+    },
+    {
+     "id": "juneau",
+     "name": "Juneau",
+     "country": "US",
+     "wiki": "Juneau",
+     "pitch": "Capitale de l’Alaska, entre mer et glaciers.",
+     "file": "Nugget Falls near Mendenhall Glacier, Aug 2016.jpg"
     },
     {
      "id": "preikestolen",
@@ -290,11 +546,25 @@
      "pitch": "Falaise plate au-dessus du Lysefjord."
     },
     {
+     "id": "churchill",
+     "name": "Churchill",
+     "country": "CA",
+     "wiki": "Churchill (Manitoba)",
+     "pitch": "Ours polaires au bord de la baie d’Hudson.", "file": "Prince of Wales Fort, Churchill, MB.jpg"
+    },
+    {
      "id": "parc-national-d-abisko",
      "name": "Abisko",
      "country": "SE",
      "wiki": "Parc national d'Abisko",
      "pitch": "Parc national, réputé pour les aurores boréales."
+    },
+    {
+     "id": "yellowknife",
+     "name": "Yellowknife",
+     "country": "CA",
+     "wiki": "Yellowknife",
+     "pitch": "Aurores au bord du Grand lac des Esclaves.", "file": "Yellowknife River Territorial Park 1.jpg"
     },
     {
      "id": "akureyri",
@@ -304,11 +574,25 @@
      "pitch": "Ville du nord, porte du lac Mývatn."
     },
     {
+     "id": "whitehorse",
+     "name": "Whitehorse",
+     "country": "CA",
+     "wiki": "Whitehorse",
+     "pitch": "Capitale du Yukon, au bord du fleuve."
+    },
+    {
      "id": "svalbard",
      "name": "Svalbard",
      "country": "NO",
      "wiki": "Svalbard",
      "pitch": "Archipel arctique, glaciers et faune polaire."
+    },
+    {
+     "id": "dawson",
+     "name": "Dawson",
+     "country": "CA",
+     "wiki": "Cité de Dawson",
+     "pitch": "Ville de la ruée vers l’or du Klondike."
     }
    ]
   },
@@ -325,11 +609,25 @@
      "pitch": "Musique, culture et vie de quartier."
     },
     {
+     "id": "halifax",
+     "name": "Halifax",
+     "country": "CA",
+     "wiki": "Halifax (Nouvelle-Écosse)",
+     "pitch": "Port atlantique et citadelle."
+    },
+    {
      "id": "wrocaw",
      "name": "Wrocław",
      "country": "PL",
      "wiki": "Wrocław",
      "pitch": "Grande place colorée et îles sur l’Oder."
+    },
+    {
+     "id": "pittsburgh",
+     "name": "Pittsburgh",
+     "country": "US",
+     "wiki": "Pittsburgh",
+     "pitch": "Ponts, collines et funiculaires."
     },
     {
      "id": "brno",
@@ -339,11 +637,26 @@
      "pitch": "Ville étudiante, cafés et architecture moderne."
     },
     {
+     "id": "santa-fe",
+     "name": "Santa Fe",
+     "country": "US",
+     "wiki": "Santa Fe (Nouveau-Mexique)",
+     "pitch": "Maisons d’adobe et galeries d’art.",
+     "file": "Santa Fe Plaza.jpg"
+    },
+    {
      "id": "plovdiv",
      "name": "Plovdiv",
      "country": "BG",
      "wiki": "Plovdiv",
      "pitch": "Vieille ville et théâtre romain."
+    },
+    {
+     "id": "oaxaca",
+     "name": "Oaxaca",
+     "country": "MX",
+     "wiki": "Oaxaca de Juárez",
+     "pitch": "Marchés, artisanat et ruines zapotèques."
     },
     {
      "id": "sibiu",
@@ -353,11 +666,25 @@
      "pitch": "Cité saxonne de Transylvanie."
     },
     {
+     "id": "merida-yucatan",
+     "name": "Mérida",
+     "country": "MX",
+     "wiki": "Mérida (Mexique)",
+     "pitch": "Capitale du Yucatán, demeures et places."
+    },
+    {
      "id": "brasov",
      "name": "Brașov",
      "country": "RO",
      "wiki": "Brașov",
      "pitch": "Ville médiévale au pied des Carpates."
+    },
+    {
+     "id": "medellin",
+     "name": "Medellín",
+     "country": "CO",
+     "wiki": "Medellín",
+     "pitch": "Ville dans une vallée, téléphériques et places."
     },
     {
      "id": "tartu",
@@ -367,11 +694,26 @@
      "pitch": "Ville universitaire."
     },
     {
+     "id": "salvador",
+     "name": "Salvador",
+     "country": "BR",
+     "wiki": "Salvador (Bahia)",
+     "pitch": "Églises baroques et quartier du Pelourinho.",
+     "file": "Largo do Pelourinho, Salvador 20150719-DSC05452.JPG"
+    },
+    {
      "id": "graz",
      "name": "Graz",
      "country": "AT",
      "wiki": "Graz",
      "pitch": "Vieille ville et colline du château."
+    },
+    {
+     "id": "valparaiso",
+     "name": "Valparaíso",
+     "country": "CL",
+     "wiki": "Valparaíso",
+     "pitch": "Collines colorées et ascenseurs face au Pacifique."
     },
     {
      "id": "trieste",
@@ -381,11 +723,25 @@
      "pitch": "Port à la croisée de l’Italie et de l’Europe centrale."
     },
     {
+     "id": "cordoba-argentine",
+     "name": "Córdoba",
+     "country": "AR",
+     "wiki": "Córdoba (Argentine)",
+     "pitch": "Ville étudiante et quartier des Jésuites.", "file": "Sagrado Corazon de Jesús de los Capuchinos, Cordoba.jpg"
+    },
+    {
      "id": "sarajevo",
      "name": "Sarajevo",
      "country": "BA",
      "wiki": "Sarajevo",
      "pitch": "Bazar ottoman et quartiers austro-hongrois."
+    },
+    {
+     "id": "montevideo",
+     "name": "Montevideo",
+     "country": "UY",
+     "wiki": "Montevideo",
+     "pitch": "Longue promenade au bord du Río de la Plata."
     }
    ]
   },
@@ -402,11 +758,25 @@
      "pitch": "Lacs de cratère et sources chaudes."
     },
     {
+     "id": "iles-de-la-madeleine",
+     "name": "Îles de la Madeleine",
+     "country": "CA",
+     "wiki": "Îles de la Madeleine",
+     "pitch": "Dunes et falaises rouges du golfe du Saint-Laurent."
+    },
+    {
      "id": "iles-eoliennes",
      "name": "Îles Éoliennes",
      "country": "IT",
      "wiki": "Îles Éoliennes",
      "pitch": "Îles volcaniques, dont Stromboli."
+    },
+    {
+     "id": "cap-breton",
+     "name": "Île du Cap-Breton",
+     "country": "CA",
+     "wiki": "Île du Cap-Breton",
+     "pitch": "Falaises, forêts et route côtière."
     },
     {
      "id": "hvar",
@@ -417,12 +787,27 @@
      "file": "Aerial image of Hvar (view from the south).jpg"
     },
     {
+     "id": "kauai",
+     "name": "Kauai",
+     "country": "US",
+     "wiki": "Kauai",
+     "pitch": "Falaises vertes et grand canyon, à Hawaï.",
+     "file": "Napali Coast view.jpg"
+    },
+    {
      "id": "korcula",
      "name": "Korčula",
      "country": "HR",
      "wiki": "Korčula",
      "pitch": "Vieille ville fortifiée sur la mer.",
      "file": "Korčula Old Town, Croatia (2024).jpg"
+    },
+    {
+     "id": "les-saintes",
+     "name": "Îles des Saintes",
+     "country": "GP",
+     "wiki": "Îles des Saintes",
+     "pitch": "Petit archipel de Guadeloupe."
     },
     {
      "id": "ile-de-skye",
@@ -433,11 +818,27 @@
      "file": "The Old Man of Storr - geograph.org.uk - 88057.jpg"
     },
     {
+     "id": "dominique",
+     "name": "La Dominique",
+     "country": "DM",
+     "wiki": "Dominique (pays)",
+     "pitch": "Forêt, cascades et sources chaudes.",
+     "file": "Scotts Head Dominica.JPG"
+    },
+    {
      "id": "belle-ile-en-mer",
      "name": "Belle-Île-en-Mer",
      "country": "FR",
      "wiki": "Belle-Île-en-Mer",
      "pitch": "Côte sauvage de Bretagne."
+    },
+    {
+     "id": "sainte-lucie",
+     "name": "Sainte-Lucie",
+     "country": "LC",
+     "wiki": "Sainte-Lucie",
+     "pitch": "Deux pitons au-dessus de la mer.",
+     "file": "GrosPiton.JPG"
     },
     {
      "id": "la-palma",
@@ -448,11 +849,26 @@
      "file": "Caldera de Taburiente MichaD.jpg"
     },
     {
+     "id": "curacao",
+     "name": "Curaçao",
+     "country": "CW",
+     "wiki": "Curaçao",
+     "pitch": "Façades colorées et récifs."
+    },
+    {
      "id": "gotland",
      "name": "Gotland",
      "country": "SE",
      "wiki": "Gotland",
      "pitch": "Île de la Baltique, ville médiévale de Visby."
+    },
+    {
+     "id": "galapagos",
+     "name": "Îles Galápagos",
+     "country": "EC",
+     "wiki": "Îles Galápagos",
+     "pitch": "Tortues géantes, iguanes et volcans.",
+     "file": "Amblyrhynchus cristatus (3838137696).jpg"
     },
     {
      "id": "bornholm",
@@ -462,11 +878,26 @@
      "pitch": "Île de la Baltique, falaises et églises rondes."
     },
     {
+     "id": "chiloe",
+     "name": "Chiloé",
+     "country": "CL",
+     "wiki": "Île de Chiloé",
+     "pitch": "Églises en bois et maisons sur pilotis.",
+     "file": "Iglesia de Achao-fachada.jpg"
+    },
+    {
      "id": "procida",
      "name": "Procida",
      "country": "IT",
      "wiki": "Procida",
      "pitch": "Petite île colorée de la baie de Naples."
+    },
+    {
+     "id": "ile-de-paques",
+     "name": "Île de Pâques",
+     "country": "CL",
+     "wiki": "Île de Pâques",
+     "pitch": "Statues géantes au milieu du Pacifique."
     }
    ]
   },
@@ -484,11 +915,25 @@
      "file": "Matera boenisch nov 2005.jpg"
     },
     {
+     "id": "machu-picchu",
+     "name": "Machu Picchu",
+     "country": "PE",
+     "wiki": "Machu Picchu",
+     "pitch": "Cité inca perchée dans la montagne."
+    },
+    {
      "id": "meteores",
      "name": "Météores",
      "country": "GR",
      "wiki": "Météores",
      "pitch": "Monastères perchés sur des pitons rocheux."
+    },
+    {
+     "id": "cusco",
+     "name": "Cusco",
+     "country": "PE",
+     "wiki": "Cuzco",
+     "pitch": "Ancienne capitale des Incas."
     },
     {
      "id": "delphes",
@@ -498,11 +943,25 @@
      "pitch": "Sanctuaire antique dans la montagne."
     },
     {
+     "id": "nazca",
+     "name": "Nazca",
+     "country": "PE",
+     "wiki": "Géoglyphes de Nazca",
+     "pitch": "Dessins géants tracés dans le désert."
+    },
+    {
      "id": "cite-de-carcassonne",
      "name": "Carcassonne",
      "country": "FR",
      "wiki": "Cité de Carcassonne",
      "pitch": "Cité médiévale fortifiée."
+    },
+    {
+     "id": "potosi",
+     "name": "Potosí",
+     "country": "BO",
+     "wiki": "Potosí",
+     "pitch": "Ville minière de haute altitude."
     },
     {
      "id": "le-mont-saint-michel",
@@ -512,11 +971,25 @@
      "pitch": "Abbaye sur un îlot, au rythme des marées."
     },
     {
+     "id": "tikal",
+     "name": "Tikal",
+     "country": "GT",
+     "wiki": "Tikal",
+     "pitch": "Pyramides mayas dans la jungle."
+    },
+    {
      "id": "tolede",
      "name": "Tolède",
      "country": "ES",
      "wiki": "Tolède",
      "pitch": "Ville aux trois cultures, sur un rocher."
+    },
+    {
+     "id": "chichen-itza",
+     "name": "Chichén Itzá",
+     "country": "MX",
+     "wiki": "Chichén Itzá",
+     "pitch": "Grande cité maya du Yucatán."
     },
     {
      "id": "segovie",
@@ -526,11 +999,25 @@
      "pitch": "Aqueduc romain et château."
     },
     {
+     "id": "teotihuacan",
+     "name": "Teotihuacán",
+     "country": "MX",
+     "wiki": "Teotihuacan",
+     "pitch": "Pyramides du Soleil et de la Lune."
+    },
+    {
      "id": "evora",
      "name": "Évora",
      "country": "PT",
      "wiki": "Évora",
      "pitch": "Temple romain et ville blanche de l’Alentejo."
+    },
+    {
+     "id": "mesa-verde",
+     "name": "Mesa Verde",
+     "country": "US",
+     "wiki": "Parc national de Mesa Verde",
+     "pitch": "Villages bâtis sous la falaise."
     },
     {
      "id": "bath",
@@ -540,11 +1027,25 @@
      "pitch": "Thermes romains et architecture géorgienne."
     },
     {
+     "id": "boston",
+     "name": "Boston",
+     "country": "US",
+     "wiki": "Boston",
+     "pitch": "Rues et places de la révolution américaine."
+    },
+    {
      "id": "berat",
      "name": "Berat et Gjirokastër",
      "country": "AL",
      "wiki": "Berat",
      "pitch": "Villes ottomanes classées."
+    },
+    {
+     "id": "anse-aux-meadows",
+     "name": "L’Anse aux Meadows",
+     "country": "CA",
+     "wiki": "L'Anse aux Meadows",
+     "pitch": "Site viking de Terre-Neuve."
     }
    ]
   },
@@ -561,11 +1062,25 @@
      "pitch": "Lochs, vallées et châteaux d’Écosse."
     },
     {
+     "id": "gaspesie",
+     "name": "Gaspésie",
+     "country": "CA",
+     "wiki": "Gaspésie",
+     "pitch": "Falaises, villages de pêche et rocher Percé."
+    },
+    {
      "id": "connemara",
      "name": "Connemara",
      "country": "IE",
      "wiki": "Connemara",
      "pitch": "Lacs, tourbières et côte atlantique."
+    },
+    {
+     "id": "grand-canyon",
+     "name": "Grand Canyon",
+     "country": "US",
+     "wiki": "Parc national du Grand Canyon",
+     "pitch": "Gorge géante creusée par le Colorado."
     },
     {
      "id": "anneau-du-kerry",
@@ -576,12 +1091,26 @@
      "file": "Ladies View in Summer Kerry Ireland.jpg"
     },
     {
+     "id": "yellowstone",
+     "name": "Yellowstone",
+     "country": "US",
+     "wiki": "Parc national de Yellowstone",
+     "pitch": "Geysers, sources colorées et bisons."
+    },
+    {
      "id": "chaussee-des-geants",
      "name": "Chaussée des Géants",
      "country": "GB",
      "wiki": "Chaussée des Géants",
      "pitch": "Colonnes de basalte en Irlande du Nord.",
      "file": "Giant's Causeway (36834542085).jpg"
+    },
+    {
+     "id": "monument-valley",
+     "name": "Monument Valley",
+     "country": "US",
+     "wiki": "Monument Valley",
+     "pitch": "Buttes rouges en terre navajo."
     },
     {
      "id": "snowdonia",
@@ -591,11 +1120,25 @@
      "pitch": "Montagnes du pays de Galles."
     },
     {
+     "id": "big-sur",
+     "name": "Big Sur",
+     "country": "US",
+     "wiki": "Big Sur",
+     "pitch": "Route entre falaises et Pacifique, en Californie."
+    },
+    {
      "id": "cornouailles",
      "name": "Cornouailles",
      "country": "GB",
      "wiki": "Cornouailles",
      "pitch": "Falaises, criques et ports de pêche."
+    },
+    {
+     "id": "monteverde",
+     "name": "Monteverde",
+     "country": "CR",
+     "wiki": "Réserve biologique de Monteverde",
+     "pitch": "Forêt dans les nuages, oiseaux et orchidées."
     },
     {
      "id": "foret-noire",
@@ -605,11 +1148,25 @@
      "pitch": "Forêts, lacs et villages."
     },
     {
+     "id": "chapada-diamantina",
+     "name": "Chapada Diamantina",
+     "country": "BR",
+     "wiki": "Parc national de la Chapada Diamantina",
+     "pitch": "Plateaux, grottes et cascades."
+    },
+    {
      "id": "suisse-saxonne",
      "name": "Suisse saxonne",
      "country": "DE",
      "wiki": "Suisse saxonne",
      "pitch": "Rochers de grès au-dessus de l’Elbe."
+    },
+    {
+     "id": "iguazu",
+     "name": "Chutes d’Iguazú",
+     "country": "AR",
+     "wiki": "Chutes d'Iguazú",
+     "pitch": "Des centaines de cascades dans la forêt."
     },
     {
      "id": "gorges-du-verdon",
@@ -619,6 +1176,13 @@
      "pitch": "Canyon et eau turquoise."
     },
     {
+     "id": "atacama",
+     "name": "San Pedro de Atacama",
+     "country": "CL",
+     "wiki": "San Pedro de Atacama",
+     "pitch": "Désert, lagunes et volcans."
+    },
+    {
      "id": "soca",
      "name": "Vallée de la Soča",
      "country": "SI",
@@ -626,6 +1190,13 @@
      "pitch": "Rivière émeraude, sports d’eau vive.",
      "pointFrom": "Bovec",
      "file": "Bovec Bavški Grintavec Obere Soča 17072018 3957.jpg"
+    },
+    {
+     "id": "carretera-austral",
+     "name": "Carretera Austral",
+     "country": "CL",
+     "wiki": "Carretera Austral",
+     "pitch": "Route de Patagonie, entre fjords et glaciers."
     }
    ]
   },
@@ -642,6 +1213,13 @@
      "pitch": "Vignobles et hospices."
     },
     {
+     "id": "napa",
+     "name": "Napa Valley",
+     "country": "US",
+     "wiki": "Napa Valley",
+     "pitch": "Vignobles réputés de Californie."
+    },
+    {
      "id": "saint-emilion",
      "name": "Saint-Émilion",
      "country": "FR",
@@ -649,11 +1227,26 @@
      "pitch": "Village viticole classé."
     },
     {
+     "id": "finger-lakes",
+     "name": "Finger Lakes",
+     "country": "US",
+     "wiki": "Finger Lakes",
+     "pitch": "Lacs étroits, vignes et cascades.",
+     "file": "Taughannock Falls.JPG"
+    },
+    {
      "id": "reims",
      "name": "Reims et Épernay",
      "country": "FR",
      "wiki": "Reims",
      "pitch": "Cathédrale et caves de champagne."
+    },
+    {
+     "id": "nouvelle-orleans",
+     "name": "La Nouvelle-Orléans",
+     "country": "US",
+     "wiki": "La Nouvelle-Orléans",
+     "pitch": "Cuisine créole et jazz."
     },
     {
      "id": "region-viticole-du-haut-douro",
@@ -665,11 +1258,26 @@
      "pointFrom": "Peso da Régua"
     },
     {
+     "id": "niagara-on-the-lake",
+     "name": "Niagara-on-the-Lake",
+     "country": "CA",
+     "wiki": "Niagara-on-the-Lake",
+     "pitch": "Petite ville entre vignes et lac Ontario."
+    },
+    {
      "id": "langhe",
      "name": "Langhe et Alba",
      "country": "IT",
      "wiki": "Langhe",
      "pitch": "Collines du Piémont, vin et truffe."
+    },
+    {
+     "id": "okanagan",
+     "name": "Vallée de l’Okanagan",
+     "country": "CA",
+     "wiki": "Okanagan",
+     "pitch": "Lacs, vergers et vignobles.",
+     "file": "Okanagan Valley (7631693050).jpg"
     },
     {
      "id": "assise",
@@ -680,11 +1288,25 @@
      "file": "Assisi panorama.jpg"
     },
     {
+     "id": "tequila",
+     "name": "Tequila",
+     "country": "MX",
+     "wiki": "Tequila (Jalisco)",
+     "pitch": "Champs d’agave bleu et distilleries."
+    },
+    {
      "id": "alberobello",
      "name": "Lecce et Alberobello",
      "country": "IT",
      "wiki": "Alberobello",
      "pitch": "Baroque et trulli des Pouilles."
+    },
+    {
+     "id": "salento-quindio",
+     "name": "Salento",
+     "country": "CO",
+     "wiki": "Salento (Quindío)",
+     "pitch": "Village du café et palmiers géants."
     },
     {
      "id": "la-rioja",
@@ -694,6 +1316,13 @@
      "pitch": "Région viticole du nord."
     },
     {
+     "id": "mendoza",
+     "name": "Mendoza",
+     "country": "AR",
+     "wiki": "Mendoza (Argentine)",
+     "pitch": "Vignobles au pied des Andes."
+    },
+    {
      "id": "sarlat-la-caneda",
      "name": "Sarlat et le Périgord",
      "country": "FR",
@@ -701,11 +1330,26 @@
      "pitch": "Villages, châteaux et marchés."
     },
     {
+     "id": "cafayate",
+     "name": "Cafayate",
+     "country": "AR",
+     "wiki": "Cafayate",
+     "pitch": "Vignes d’altitude et gorges rouges."
+    },
+    {
      "id": "wachau",
      "name": "Wachau",
      "country": "AT",
      "wiki": "Wachau",
      "pitch": "Vallée du Danube, vignes et abbayes."
+    },
+    {
+     "id": "tarija",
+     "name": "Tarija",
+     "country": "BO",
+     "wiki": "Tarija",
+     "pitch": "Vignobles d’altitude du sud de la Bolivie.",
+     "file": "Catedral de San Bernardo (Catedral Metropolitana).jpg"
     }
    ]
   },
@@ -722,11 +1366,26 @@
      "pitch": "Vieux pont au-dessus de la Neretva."
     },
     {
+     "id": "haida-gwaii",
+     "name": "Haida Gwaii",
+     "country": "CA",
+     "wiki": "Haïda Gwaïi",
+     "pitch": "Îles du peuple haïda, forêts et totems.",
+     "file": "Skedans, Haida Gwaii (K'uuna Llnaagay).jpg"
+    },
+    {
      "id": "ohrid",
      "name": "Ohrid",
      "country": "MK",
      "wiki": "Ohrid",
      "pitch": "Lac et églises anciennes."
+    },
+    {
+     "id": "marfa",
+     "name": "Marfa",
+     "country": "US",
+     "wiki": "Marfa (Texas)",
+     "pitch": "Petite ville d’artistes dans le désert."
     },
     {
      "id": "theth",
@@ -736,11 +1395,25 @@
      "pitch": "Vallée de montagne isolée."
     },
     {
+     "id": "corcovado",
+     "name": "Parc national Corcovado",
+     "country": "CR",
+     "wiki": "Parc national Corcovado (Costa Rica)",
+     "pitch": "Forêt sauvage de la péninsule d’Osa."
+    },
+    {
      "id": "prizren",
      "name": "Prizren",
      "country": "XK",
      "wiki": "Prizren",
      "pitch": "Vieille ville ottomane."
+    },
+    {
+     "id": "chachapoyas",
+     "name": "Chachapoyas",
+     "country": "PE",
+     "wiki": "Chachapoyas (ville)",
+     "pitch": "Forteresse de Kuélap et vallées vertes."
     },
     {
      "id": "piran",
@@ -750,11 +1423,25 @@
      "pitch": "Petit port vénitien sur l’Adriatique."
     },
     {
+     "id": "sucre",
+     "name": "Sucre",
+     "country": "BO",
+     "wiki": "Sucre (Bolivie)",
+     "pitch": "Capitale aux façades blanches."
+    },
+    {
      "id": "rovinj",
      "name": "Rovinj",
      "country": "HR",
      "wiki": "Rovinj",
      "pitch": "Presqu’île colorée d’Istrie."
+    },
+    {
+     "id": "lencois-maranhenses",
+     "name": "Lençóis Maranhenses",
+     "country": "BR",
+     "wiki": "Parc national des Lençóis Maranhenses",
+     "pitch": "Dunes blanches et lagunes."
     },
     {
      "id": "isthme-de-courlande",
@@ -764,11 +1451,25 @@
      "pitch": "Dunes entre lagune et Baltique."
     },
     {
+     "id": "pantanal",
+     "name": "Pantanal",
+     "country": "BR",
+     "wiki": "Pantanal",
+     "pitch": "Immense zone humide, jaguars et oiseaux."
+    },
+    {
      "id": "delta-du-danube",
      "name": "Delta du Danube",
      "country": "RO",
      "wiki": "Delta du Danube",
      "pitch": "Canaux, roseaux et oiseaux."
+    },
+    {
+     "id": "iles-du-salut",
+     "name": "Îles du Salut",
+     "country": "GF",
+     "wiki": "Îles du Salut",
+     "pitch": "Ancien bagne au large de Kourou."
     },
     {
      "id": "civita-di-bagnoregio",
@@ -778,11 +1479,25 @@
      "pitch": "Village perché, accessible par une passerelle."
     },
     {
+     "id": "kaieteur",
+     "name": "Chutes Kaieteur",
+     "country": "GY",
+     "wiki": "Chutes de Kaieteur",
+     "pitch": "Haute cascade au milieu de la forêt."
+    },
+    {
      "id": "saint-marin",
      "name": "Saint-Marin",
      "country": "SM",
      "wiki": "Saint-Marin",
      "pitch": "Petite république perchée sur un mont."
+    },
+    {
+     "id": "ushuaia",
+     "name": "Ushuaïa",
+     "country": "AR",
+     "wiki": "Ushuaïa",
+     "pitch": "Ville du bout du monde, en Terre de Feu."
     }
    ]
   }

@@ -1,0 +1,36 @@
+{
+  "city": "San José",
+  "aliases": [
+    "san jose"
+  ],
+  "networks": [
+    {
+      "name": "INCOFER (train urbain)",
+      "operator": "Instituto Costarricense de Ferrocarriles",
+      "modes": [
+        "train"
+      ],
+      "url": "https://www.incofer.go.cr/transporte-de-personas/",
+      "fr": "Le train urbain vers Cartago, Heredia, Alajuela, Pavas et Belén.",
+      "source": "https://www.incofer.go.cr/transporte-de-personas/",
+      "apps": [
+        {
+          "name": "Incofer CR",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/cr/app/incofer-cr/id1632487842",
+          "android": "https://play.google.com/store/apps/details?id=app.incofer.tren",
+          "developer": "Instituto Costarricense de Ferrocarriles"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Bus urbains : exploitants privés, aucun réseau officiel unique en ligne",
+    "SJO : aucune page officielle décrivant le bus vers le centre ; le train ne dessert pas l'aéroport"
+  ],
+  "country": "CR",
+  "at": [
+    9.934,
+    -84.085
+  ]
+}

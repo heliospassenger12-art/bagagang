@@ -1,5 +1,5 @@
 /**
- * Stations de ski d'Europe : liste relevée sur Wikidata (fichier généré `src/data/ski/resorts.ts`).
+ * Stations de ski d'Europe et d'Amérique : liste relevée sur Wikidata (fichiers générés `src/data/ski/resorts*.ts`).
  * Partie PURE (testée dans skiResorts.test.ts) : décodage, recherche par nom, recherches web.
  *
  * L'app ne connaît d'une station que des faits stables : nom, pays, point GPS, altitude et site
@@ -8,7 +8,7 @@
  * station ou vers une recherche web neutre.
  */
 import { destinationCityPart, normalizeDestination, type Destination } from './destinations';
-import type { ISODate } from './types';
+import type { ISODate, TimeZone } from './types';
 
 /**
  * Une ligne du fichier généré, écrite court pour ne pas alourdir l'app :
@@ -48,6 +48,8 @@ export interface SkiResort {
   /** Article Wikipédia en français, s'il existe. */
   wikipedia: string | null;
   aliases: readonly string[];
+  /** Son fuseau, quand ce n'est pas celui que l'app donne au pays (États-Unis, Canada). */
+  timezone?: TimeZone;
 }
 
 const HTTPS = /^https:\/\/[^\s"'<>]+$/;
@@ -81,7 +83,8 @@ export function isSkiDestinationKey(key: string): boolean {
 
 /** Une station vue comme une destination de voyage : son pays règle fuseau, devise et papiers. */
 export function skiResortAsDestination(resort: SkiResort): Destination {
-  return { key: skiDestinationKey(resort), name: resort.name, country: resort.country, aliases: resort.aliases };
+  const { name, country, aliases, timezone } = resort;
+  return { key: skiDestinationKey(resort), name, country, aliases, ...(timezone ? { timezone } : null) };
 }
 
 function namesOf(resort: SkiResort): string[] {
@@ -129,22 +132,25 @@ export function topSkiResorts(resorts: readonly SkiResort[], limit: number): Ski
 
 /**
  * Saison de ski d'un jour : « 2026-2027 » de juillet 2026 à juin 2027 (les tarifs d'un hiver sont
- * publiés à l'automne). Sert aux recherches web, jamais à annoncer une date d'ouverture.
+ * publiés à l'automne). Au sud de l'équateur (Chili, Argentine), l'hiver tient dans une année : « 2027 ».
+ * Sert aux recherches web, jamais à annoncer une date d'ouverture.
  */
-export function skiSeason(day: ISODate): string {
+export function skiSeason(day: ISODate, latitude = 45): string {
   const year = Number(day.slice(0, 4));
   const month = Number(day.slice(5, 7));
   if (!Number.isFinite(year) || !Number.isFinite(month)) return '';
+  if (latitude < 0) return String(month >= 11 ? year + 1 : year);
   const start = month >= 7 ? year : year - 1;
   return `${start}-${start + 1}`;
 }
 
 /**
  * Repère BagaGang (pas un fait sur la station) : un séjour en station qui commence entre décembre
- * et avril est sans doute un séjour au ski. Sert seulement à proposer le type de voyage « Ski ».
+ * et avril (entre juin et septembre au sud) est sans doute un séjour au ski. Sert seulement à proposer le type de voyage « Ski ».
  */
-export function isSkiSeason(day: ISODate): boolean {
+export function isSkiSeason(day: ISODate, latitude = 45): boolean {
   const month = Number(day.slice(5, 7));
+  if (latitude < 0) return month >= 6 && month <= 9;
   return month === 12 || (month >= 1 && month <= 4);
 }
 
@@ -163,8 +169,8 @@ const SEARCH_WORDS: Record<SkiSearch, string> = {
  * Recherche web neutre : le sujet, le nom de la station et, pour les prix, la saison.
  * Rien sur la personne ni sur le groupe.
  */
-export function skiSearchQuery(kind: SkiSearch, resort: Pick<SkiResort, 'name'>, day: ISODate | null): string {
-  const season = day && (kind === 'passes' || kind === 'lodging') ? skiSeason(day) : '';
+export function skiSearchQuery(kind: SkiSearch, resort: Pick<SkiResort, 'name' | 'latitude'>, day: ISODate | null): string {
+  const season = day && (kind === 'passes' || kind === 'lodging') ? skiSeason(day, resort.latitude) : '';
   return `${SEARCH_WORDS[kind]} ${resort.name} ${season}`.replace(/\s+/g, ' ').trim();
 }
 

@@ -9,6 +9,7 @@
  * Logique PURE, testée dans seasonalEvents.test.ts.
  */
 import { addDays, isValidISODate, parseISODate } from './dates';
+import { haversineMeters, type GeoPoint } from './itinerary';
 import type { InterestTheme, ISODate } from './types';
 
 /** Grandes familles : fête ou tradition, festival (musique, cinéma, arts), marché ou foire, sport, animation de saison. */
@@ -37,8 +38,10 @@ export type SeasonalWindow =
 export interface SeasonalEvent {
   /** `munich-oktoberfest`. */
   id: string;
-  /** Ville du catalogue (`munich`). */
+  /** Ville du catalogue (`munich`), ou simple clé quand le rendez-vous a son point (`at`). */
   city: string;
+  /** Où, hors des villes du catalogue (Amérique, 01/01/2027) : latitude, longitude. Se montre à moins de `EVENT_KM`. */
+  at?: readonly [number, number];
   name: string;
   kind: SeasonalKind;
   themes: InterestTheme[];
@@ -180,12 +183,20 @@ export function nextOccurrence(event: Pick<SeasonalEvent, 'window' | 'years'>, t
   return null;
 }
 
-/** Les rendez-vous d'une ville, dans l'ordre du calendrier à partir d'aujourd'hui. */
-export function upcomingEvents(events: readonly SeasonalEvent[], cityKey: string | null | undefined, today: ISODate): StayEvent[] {
-  if (!cityKey) return [];
+/** Une fête vaut le détour depuis les environs : Pasadena depuis Los Angeles, Marie-Galante depuis Pointe-à-Pitre. */
+export const EVENT_KM = 40;
+
+/** Les rendez-vous du lieu de séjour : ceux de sa ville du catalogue, et ceux dont le point est tout près. */
+export function eventsNear(events: readonly SeasonalEvent[], cityKey: string | null | undefined, center: GeoPoint | null): SeasonalEvent[] {
+  return events.filter((event) =>
+    event.at ? center !== null && haversineMeters(center, { latitude: event.at[0], longitude: event.at[1] }) <= EVENT_KM * 1000 : Boolean(cityKey) && event.city === cityKey,
+  );
+}
+
+/** Les rendez-vous donnés, dans l'ordre du calendrier à partir d'aujourd'hui. */
+export function upcomingEvents(events: readonly SeasonalEvent[], today: ISODate): StayEvent[] {
   const found: StayEvent[] = [];
   for (const event of events) {
-    if (event.city !== cityKey) continue;
     const occurrence = nextOccurrence(event, today);
     if (occurrence) found.push({ event, occurrence });
   }
@@ -198,14 +209,11 @@ export function upcomingEvents(events: readonly SeasonalEvent[], cityKey: string
  */
 export function splitByStay(
   events: readonly SeasonalEvent[],
-  cityKey: string | null | undefined,
   stay: { start: ISODate; end: ISODate } | null,
   today: ISODate,
 ): { during: StayEvent[]; later: StayEvent[] } {
-  if (!cityKey) return { during: [], later: [] };
-  const ofCity = events.filter((event) => event.city === cityKey);
-  const during = stay ? eventsDuringStay(ofCity, stay.start, stay.end) : [];
+  const during = stay ? eventsDuringStay(events, stay.start, stay.end) : [];
   const taken = new Set(during.map((item) => item.event.id));
-  const later = upcomingEvents(ofCity.filter((event) => !taken.has(event.id)), cityKey, today);
+  const later = upcomingEvents(events.filter((event) => !taken.has(event.id)), today);
   return { during, later };
 }

@@ -1,0 +1,36 @@
+{
+  "city": "Boston",
+  "aliases": [
+    "boston"
+  ],
+  "networks": [
+    {
+      "name": "MBTA",
+      "operator": "Massachusetts Bay Transportation Authority",
+      "modes": [
+        "metro",
+        "bus",
+        "train",
+        "ferry"
+      ],
+      "url": "https://www.mbta.com/destinations/logan-airport",
+      "fr": "Métro, bus, trains de banlieue et ferries de Boston.",
+      "source": "https://www.mbta.com/destinations/logan-airport",
+      "apps": [
+        {
+          "name": "MBTA mTicket",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/mbta-mticket/id560487958",
+          "android": "https://play.google.com/store/apps/details?id=com.mbta.mobileapp",
+          "developer": "Massachusetts Bay Transportation Authority"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    42.358,
+    -71.06
+  ]
+}

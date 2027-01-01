@@ -1,0 +1,42 @@
+{
+  "city": "La Paz",
+  "aliases": [
+    "la paz"
+  ],
+  "networks": [
+    {
+      "name": "Mi Teleférico",
+      "operator": "Empresa Estatal de Transporte por Cable Mi Teleférico",
+      "modes": [
+        "funicular"
+      ],
+      "url": "https://www.miteleferico.bo/",
+      "fr": "Le réseau de téléphériques urbains de La Paz et El Alto : dix lignes.",
+      "source": "https://www.miteleferico.bo/nuestras-lineas/",
+      "apps": [
+        {
+          "name": "Mi Teleférico",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/bo/app/mi-telef%C3%A9rico/id1322097850",
+          "android": null,
+          "developer": "Empresa Estatal de Transporte por Cable Mi Teleférico"
+        },
+        {
+          "name": "Yala Mi Teleférico",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/yala-mi-telef%C3%A9rico/id1557459355",
+          "android": "https://play.google.com/store/apps/details?id=bo.miteleferico.mobiletelefericovirtual",
+          "developer": "Empresa Estatal de Transporte por Cable Mi Teleférico"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "App Mi Teleférico datée de 2022"
+  ],
+  "country": "BO",
+  "at": [
+    -16.5,
+    -68.15
+  ]
+}

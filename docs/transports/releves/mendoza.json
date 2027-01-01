@@ -1,0 +1,36 @@
+{
+  "city": "Mendoza",
+  "aliases": [
+    "mendoza"
+  ],
+  "networks": [
+    {
+      "name": "MendoTran",
+      "operator": "Gobierno de Mendoza",
+      "modes": [
+        "bus",
+        "tram"
+      ],
+      "url": "https://mendotran.mendoza.gov.ar/site/mendotran",
+      "fr": "Les bus et le métrotranvía de Mendoza.",
+      "source": "https://mendotran.mendoza.gov.ar/site/mendotran",
+      "apps": [
+        {
+          "name": "MendoTran",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/ar/app/mendotran/id1554868168",
+          "android": "https://play.google.com/store/apps/details?id=com.ar.mendotran.MendoTran",
+          "developer": "BLO Bienestar, Logistica y Organizacion S.A. (fiche « officielle » Google Play)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "App : développeur BLO non désigné explicitement par le site officiel lu"
+  ],
+  "country": "AR",
+  "at": [
+    -32.889,
+    -68.846
+  ]
+}

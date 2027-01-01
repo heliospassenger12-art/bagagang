@@ -96,7 +96,8 @@ export const TOP_AS_PLACE: Partial<Record<TopKind, readonly [PlaceKind, readonly
   spa: ['spa', ['wellness']],
   theatre: ['theatre', ['localCulture', 'art']],
   lighthouse: ['viewpoint', ['viewpoints', 'photo']],
-  tower: ['viewpoint', ['viewpoints', 'photo']],
+  // Un gratte-ciel se range dans « À voir », pas dans « Nature » (essai à Mexico, 01/01/2027).
+  tower: ['monument', ['monuments', 'viewpoints', 'photo']],
 };
 
 /** Notoriété → étoiles : mêmes seuils que la sélection des villes (`stars_of` de docs/destinations/gen.py). */

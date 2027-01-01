@@ -1,0 +1,35 @@
+{
+  "city": "Manaus",
+  "aliases": [
+    "manaus"
+  ],
+  "networks": [
+    {
+      "name": "Transporte coletivo de Manaus",
+      "operator": "Prefeitura de Manaus / Sinetram",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.manaus.am.gov.br/transporte/",
+      "fr": "Les bus urbains de Manaus.",
+      "source": "https://www.manaus.am.gov.br/transporte/",
+      "apps": [
+        {
+          "name": "Cadê Meu Ônibus - Manaus",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/br/app/cad%C3%AA-meu-%C3%B4nibus-manaus/id1146645203",
+          "android": "https://play.google.com/store/apps/details?id=solucoes.zeno.sinetram",
+          "developer": "Sinetram sur Google Play ; Mobilibus sur iOS"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "MAO : seuls des articles anciens citent la ligne 306, liaison actuelle non confirmée"
+  ],
+  "country": "BR",
+  "at": [
+    -3.102,
+    -60.025
+  ]
+}

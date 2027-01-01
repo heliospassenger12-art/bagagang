@@ -87,11 +87,16 @@ export const PHRASE_LANGUAGES: readonly PhraseLanguage[] = [
 
 const LANGUAGE_OF_COUNTRY: Readonly<Record<string, PhraseLanguage>> = {
   GB: 'en', IE: 'en', US: 'en', CA: 'en', AU: 'en', MT: 'en',
+  // Amérique anglophone : Bahamas, Jamaïque, Petites Antilles, Belize, Guyana, Bermudes, Malouines.
+  BS: 'en', BB: 'en', BZ: 'en', GY: 'en', JM: 'en', TT: 'en', AG: 'en', DM: 'en', GD: 'en', KN: 'en', LC: 'en', VC: 'en',
+  TC: 'en', KY: 'en', VG: 'en', VI: 'en', AI: 'en', MS: 'en', BM: 'en', FK: 'en',
   ES: 'es', MX: 'es', AR: 'es',
+  BO: 'es', CL: 'es', CO: 'es', CR: 'es', CU: 'es', DO: 'es', EC: 'es', SV: 'es', GT: 'es', HN: 'es', NI: 'es', PA: 'es', PY: 'es', PE: 'es',
+  PR: 'es', UY: 'es', VE: 'es',
   IT: 'it', SM: 'it',
   PT: 'pt', BR: 'pt',
   DE: 'de', AT: 'de', LI: 'de',
-  NL: 'nl',
+  NL: 'nl', SR: 'nl', AW: 'nl', CW: 'nl', BQ: 'nl', SX: 'nl',
   PL: 'pl',
   CZ: 'cs', SK: 'cs', // le slovaque et le tchèque se comprennent
   HU: 'hu',
@@ -99,7 +104,7 @@ const LANGUAGE_OF_COUNTRY: Readonly<Record<string, PhraseLanguage>> = {
   HR: 'hr', BA: 'hr', ME: 'hr', RS: 'hr', // langues très proches, écrites en alphabet latin
   GR: 'el', CY: 'el',
   TR: 'tr',
-  SE: 'sv', DK: 'da', NO: 'nb', FI: 'fi',
+  SE: 'sv', DK: 'da', NO: 'nb', FI: 'fi', GL: 'da',
 };
 
 /**
@@ -112,7 +117,7 @@ export function phraseLanguageFor(country: string | null | undefined): PhraseLan
 
 /** Vrai si l'on parle français sur place : les phrases sont alors facultatives. */
 export function speaksFrench(country: string | null | undefined): boolean {
-  return ['FR', 'BE', 'CH', 'LU', 'MC'].includes((country ?? '').toUpperCase());
+  return ['FR', 'BE', 'CH', 'LU', 'MC', 'GP', 'MQ', 'GF', 'BL', 'MF', 'PM', 'HT'].includes((country ?? '').toUpperCase());
 }
 
 // ---------------------------------------------------------------------------
@@ -132,13 +137,54 @@ export function has112(country: string | null | undefined): boolean {
   return EMERGENCY_112.has((country ?? '').toUpperCase());
 }
 
-/** 112 : toutes les urgences ; en France : 15 Samu, 17 police, 18 pompiers, et 114 par SMS pour qui ne peut pas parler ou entendre. */
-export type EmergencyNumber = '112' | '15' | '17' | '18' | '114';
+/** Un numéro et qui répond. 112 et 911 : toutes les urgences ; `text` : s'écrit par SMS, pour qui ne peut pas parler ou entendre. */
+export interface EmergencyNumber {
+  number: string;
+  who: 'all' | 'ambulance' | 'samu' | 'police' | 'fire' | 'rescue' | 'text';
+}
+
+const ONLY_112: readonly EmergencyNumber[] = [{ number: '112', who: 'all' }];
+const ONLY_911: readonly EmergencyNumber[] = [{ number: '911', who: 'all' }];
+const FRENCH: readonly EmergencyNumber[] = [
+  ...ONLY_112,
+  { number: '15', who: 'samu' },
+  { number: '17', who: 'police' },
+  { number: '18', who: 'fire' },
+  { number: '114', who: 'text' },
+];
+const three = (ambulance: string, police: string, fire: string): readonly EmergencyNumber[] => [
+  { number: ambulance, who: 'ambulance' },
+  { number: police, who: 'police' },
+  { number: fire, who: 'fire' },
+];
+
+/**
+ * Amérique : seulement là où deux sources indépendantes donnent le même numéro (liste des numéros d'urgence de Wikipédia et guide du pays sur
+ * Wikivoyage, lus le 01/01/2027). Ailleurs, rien : un mauvais numéro serait pire que pas de numéro.
+ */
+const AMERICA: Readonly<Record<string, readonly EmergencyNumber[]>> = {
+  US: ONLY_911, PR: ONLY_911, VI: ONLY_911, CA: ONLY_911, MX: ONLY_911, CR: ONLY_911, PE: ONLY_911, UY: ONLY_911, KY: ONLY_911, TC: ONLY_911,
+  BR: three('192', '190', '193'),
+  CL: three('131', '133', '132'),
+  CU: three('104', '106', '105'),
+  TT: three('811', '999', '990'),
+  JM: [{ number: '110', who: 'rescue' }, { number: '119', who: 'police' }],
+};
+
+/** La France d'outre-mer d'Amérique : les numéros de la France. */
+const FRENCH_LANDS: ReadonlySet<string> = new Set(['FR', 'GP', 'MQ', 'GF', 'PM', 'BL', 'MF']);
 
 /** Numéros d'urgence à montrer dans ce pays (France : service-public.gouv.fr et masecurite.interieur.gouv.fr, lus le 30/12/2026). */
 export function emergencyNumbers(country: string | null | undefined): readonly EmergencyNumber[] {
-  if ((country ?? '').toUpperCase() === 'FR') return ['112', '15', '17', '18', '114'];
-  return has112(country) ? ['112'] : [];
+  const code = (country ?? '').toUpperCase();
+  if (FRENCH_LANDS.has(code)) return FRENCH;
+  return AMERICA[code] ?? (has112(code) ? ONLY_112 : []);
+}
+
+/** Les numéros d'un voyage dont on ne sait pas précisément où l'on est : seulement s'ils sont les mêmes dans tous ses pays. */
+export function sharedEmergencyNumbers(countries: readonly string[]): readonly EmergencyNumber[] {
+  const [first = [], ...others] = countries.map(emergencyNumbers);
+  return first.filter(({ number, who }) => who === 'all' && others.every((list) => list.some((item) => item.number === number)));
 }
 
 // ---------------------------------------------------------------------------

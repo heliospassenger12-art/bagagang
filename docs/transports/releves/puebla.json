@@ -1,0 +1,28 @@
+{
+  "city": "Puebla",
+  "aliases": [
+    "puebla"
+  ],
+  "networks": [
+    {
+      "name": "RUTA",
+      "operator": "Gouvernement de l'État de Puebla (Carreteras de Cuota-Puebla)",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://ruta.puebla.gob.mx/nosotros",
+      "fr": "Les bus en site propre RUTA de Puebla (4 lignes).",
+      "source": "https://ruta.puebla.gob.mx/linea-4",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Aucune app officielle RUTA trouvée",
+    "PBC : pas de liaison publique confirmée par une source officielle récente"
+  ],
+  "country": "MX",
+  "at": [
+    19.048,
+    -98.207
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "city": "Guayaquil",
+  "aliases": [
+    "guayaquil"
+  ],
+  "networks": [
+    {
+      "name": "Metrovía",
+      "operator": "ATM Guayaquil (autorité)",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://atm.gob.ec/wp-content/uploads/2026/09/Metrovia-Mapa-Actualizado-Semi-Geografico-del-Sistema-Metrovia-2026_G.pdf",
+      "fr": "Les bus en site propre de la Metrovía (plan officiel 2026).",
+      "source": "https://atm.gob.ec/wp-content/uploads/2026/09/Metrovia-Mapa-Actualizado-Semi-Geografico-del-Sistema-Metrovia-2026_G.pdf",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Aucune app officielle trouvée",
+    "GYE : la parada Aeropuerto a été signalée fermée pour travaux, état actuel non confirmé",
+    "Pas de page d'accueil officielle Metrovía (url = plan PDF de l'ATM)"
+  ],
+  "country": "EC",
+  "at": [
+    -2.196,
+    -79.886
+  ]
+}

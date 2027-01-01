@@ -4,7 +4,7 @@ Pages « pays » de « Je cherche des idées » : public/pays/<code>.json, un r�
     VILLES_CACHE=… GEONAMES=… python3 -Iu docs/villes/pays.py choisir   écrit pays-photos.json (les photos à créditer d'abord)
     VILLES_CACHE=… python3 -Iu docs/villes/ranger.py photos             lit leurs auteurs et licences
     VILLES_CACHE=… GEONAMES=… python3 -Iu docs/villes/pays.py           écrit les fichiers
-Incontournables : les lieux qui ont le plus d'articles (relevés des « tops », puis lieux.py), en variant les genres. Insolites : insolites.py.
+Incontournables : les lieux les plus courus (docs/popularite ; relevés des « tops », lieux.py et guides.py), en variant les genres. Insolites : insolites.py.
 Villes et dessins : grandes.py et planches.py. « Connu » n'est jamais une note. Sans photo créditée, un lieu n'entre pas.
 """
 import importlib.util
@@ -135,8 +135,11 @@ def varied(rows, cap, count):
 def main(only_choose):
     known, count = tops()
     all_places = {}
-    for zone in ('france', 'europe', 'monde'):
+    for zone in (*ranger.ZONES, 'guides'):
+        if not (CACHE / f'lieux-{zone}.json').exists():
+            continue
         for q, p in json.loads((CACHE / f'lieux-{zone}.json').read_text(encoding='utf-8')).items():
+            p = {**p, 'n': ranger.popular(q, p['n'])}
             if p['n'] >= 2 and q not in known and q not in lieux.FERMES:
                 all_places.setdefault(q, p)
     near = nearest(all_places)
@@ -167,7 +170,12 @@ def main(only_choose):
         return kind not in ('unesco', 'ruins', 'island', 'sacred', 'castle') or not any(abs(t[3] - lat) < 0.2 and abs(t[4] - lon) < 0.3 and t[5] > (3_000 if kind == 'unesco' else 15_000) for t in towns_named[plain(name)])
     named = ranger.names({**{q: 0 for q in candidates}, **odd})
     credited = json.loads((CACHE / 'credits.json').read_text(encoding='utf-8'))
-    photo = lambda file: 0 if ranger.photos.NOT_PHOTO.search(file) else ranger.without_mail(credited.get(file, None if only_choose else 0))
+    others = json.loads((CACHE / 'autres-photos.json').read_text(encoding='utf-8')) if (CACHE / 'autres-photos.json').exists() else {}
+
+    def photo(q, file):
+        """La photo de la fiche, sinon celle de l'article (ranger.other_pictures) ; 0 : aucune de montrable, None : pas encore demandé."""
+        mine = 0 if not file or ranger.photos.NOT_PHOTO.search(file) else credited.get(file, None if only_choose else 0)
+        return ranger.without_mail(mine if mine is None else mine or credited.get(others.get(q)) or 0)
 
     famous, strange = defaultdict(list), defaultdict(list)
     for q, (kind, name, where, lat, lon, fame, shot) in known.items():
@@ -181,7 +189,7 @@ def main(only_choose):
         p = all_places[q]
         if q in named and visited(q, p['k'], named[q], p['lat'], p['lon']):
             for land in {near[q]} if near[q] in TERRITORIES else set(lands.get(q) or [near[q]]):
-                famous[land].append([p['k'], q, named[q], p['lat'], p['lon'], p['n'], photo(p['img'])])
+                famous[land].append([p['k'], q, named[q], p['lat'], p['lon'], p['n'], photo(q, p['img'])])
     for rows in famous.values():
         for row in rows:
             row[5] = min(row[5], 30) if row[1] in INFLATED else row[5]
@@ -189,7 +197,7 @@ def main(only_choose):
     for q, p in odd.items():
         if q in named and p['n'] <= (45 if p['k'] in ODD_FIRST else 18):
             for land in [away[q]] if away[q] in TERRITORIES else p['cc'] or [away[q]]:
-                strange[land].append([p['k'], q, named[q], p['lat'], p['lon'], p['n'], photo(p['img']), p.get('d', '')])
+                strange[land].append([p['k'], q, named[q], p['lat'], p['lon'], p['n'], photo(q, p['img']), p.get('d', '')])
 
     big = json.loads((CACHE / 'grandes.json').read_text(encoding='utf-8'))
     info = {r[0]: r[8] for r in (line.split('\t') for line in (GEONAMES / 'countryInfo.txt').read_text(encoding='utf-8').splitlines() if not line.startswith('#'))}

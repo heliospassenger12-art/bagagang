@@ -1,0 +1,35 @@
+{
+  "city": "Orlando",
+  "aliases": [
+    "orlando"
+  ],
+  "networks": [
+    {
+      "name": "LYNX",
+      "operator": "Central Florida Regional Transportation Authority",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.golynx.com/tripapps/",
+      "fr": "Les bus de la région d'Orlando.",
+      "source": "https://www.golynx.com/news-events/new-and-improved-paw-pass-mobile-pay-application.stml",
+      "apps": [
+        {
+          "name": "LYNX Paw Pass",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/lynx-paw-pass/id6479250050",
+          "android": "https://play.google.com/store/apps/details?id=com.genfare.mobile2.golynx",
+          "developer": "SPX Technologies (App Store) / Genfare (Google Play)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "LYNX désigne l'app tierce Transit comme planificateur officiel (non reprise, app tierce)"
+  ],
+  "country": "US",
+  "at": [
+    28.538,
+    -81.379
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "city": "Houston",
+  "aliases": [
+    "houston"
+  ],
+  "networks": [
+    {
+      "name": "METRO",
+      "operator": "Metropolitan Transit Authority of Harris County",
+      "modes": [
+        "bus",
+        "tram"
+      ],
+      "url": "https://www.ridemetro.org/riding-metro/transit-services/overview",
+      "fr": "Les bus et trains de Houston.",
+      "source": "https://www.ridemetro.org/riding-metro/transit-services/metrorail",
+      "apps": [
+        {
+          "name": "RideMETRO",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/ridemetro/id532621754",
+          "android": "https://play.google.com/store/apps/details?id=com.ridemetro.houstontrip",
+          "developer": "Metropolitan Transit Authority of Harris County"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    29.763,
+    -95.363
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "city": "Winnipeg",
+  "aliases": [
+    "winnipeg"
+  ],
+  "networks": [
+    {
+      "name": "Winnipeg Transit",
+      "operator": "City of Winnipeg",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://info.winnipegtransit.com/en/schedules-maps-tools/transittools/app",
+      "fr": "Les bus de Winnipeg.",
+      "source": "https://info.winnipegtransit.com/en/service/airport-service/",
+      "apps": [
+        {
+          "name": "Winnipeg Transit",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/ca/app/winnipeg-transit/id1546897937",
+          "android": "https://play.google.com/store/apps/details?id=com.winnipegtransit.busguide",
+          "developer": "City of Winnipeg"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "CA",
+  "at": [
+    49.884,
+    -97.147
+  ]
+}

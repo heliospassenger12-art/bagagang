@@ -1,0 +1,36 @@
+{
+  "city": "Cancún",
+  "aliases": [
+    "cancun"
+  ],
+  "networks": [
+    {
+      "name": "MOBI",
+      "operator": "IMOVEQROO (Gouvernement du Quintana Roo)",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://movilidaddelbienestar.org.mx/",
+      "fr": "Les bus publics MOBI, sur une partie des lignes de Cancún.",
+      "source": "https://cgc.qroo.gob.mx/mobi-llego-para-transformar-la-forma-de-moverse-en-quintana-roo-casi-3-9-millones-de-viajes-y-mas-de-20-mil-personas-que-ya-ahorran-en-su-pasaje/",
+      "apps": [
+        {
+          "name": "MOBI App",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/mx/app/mobi-app/id6773121475",
+          "android": "https://play.google.com/store/apps/details?id=mx.org.movilidaddelbienestar",
+          "developer": "MOBI / Movilidad del Bienestar (IMOVEQROO) — développeur non lu sur la fiche, identifiant et contact sur le domaine officiel"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "MOBI ne couvre qu'une partie des lignes urbaines",
+    "Aucune page ASUR trouvée ; ADO est l'exploitant privé de la navette aéroport"
+  ],
+  "country": "MX",
+  "at": [
+    21.174,
+    -86.847
+  ]
+}

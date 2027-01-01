@@ -16,7 +16,7 @@ import { withProfileThemes } from '@/domain/profile';
 import { centerOf, normalizeRadiusKm } from '@/domain/places';
 import { resortAt, withoutResorts } from '@/domain/resortStay';
 import { stayAt } from '@/domain/roadTrip';
-import { splitByStay } from '@/domain/seasonalEvents';
+import { eventsNear, splitByStay } from '@/domain/seasonalEvents';
 import { swipeKey } from '@/domain/swipe';
 import type { PlanEvent } from '@/domain/types';
 import { useMyProfile } from '@/features/profile/useMyProfile';
@@ -74,7 +74,7 @@ export function useDiscoverData(ctx: TripContext) {
     const places = resort ? withoutResorts(near, skiResorts()) : near;
     // Road trip : les jours de l'étape regardée quand ils sont connus, sinon tout le voyage.
     const stay = stayAt(trip.destination, trip.startDate, trip.endDate, focus);
-    const seasonal = splitByStay(SEASONAL_EVENTS, city?.key, stay, todayISO(new Date(), trip.timezone));
+    const seasonal = splitByStay(eventsNear(SEASONAL_EVENTS, city?.key, center), stay, todayISO(new Date(), trip.timezone));
     // Le nom à dire et à chercher sur le web (« Faro », même si ses lieux sont rangés sous l'Algarve), et sa phrase (« en Corse »).
     const placeName = placeLabel(focus, city?.name);
     const at = placeName ? atPlace(placeName === city?.name ? placeName : focus) : '';

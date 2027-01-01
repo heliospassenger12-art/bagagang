@@ -1,0 +1,42 @@
+{
+  "city": "Quito",
+  "aliases": [
+    "quito"
+  ],
+  "networks": [
+    {
+      "name": "Metro de Quito",
+      "operator": "Empresa Pública Metropolitana Metro de Quito",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://metrodequito.gob.ec/estaciones/",
+      "fr": "Le métro de Quito, de Quitumbe à El Labrador.",
+      "source": "https://metrodequito.gob.ec/estaciones/",
+      "apps": [
+        {
+          "name": "Metro de Quito",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/metro-de-quito/id6467857949",
+          "android": "https://play.google.com/store/apps/details?id=com.quitoapp",
+          "developer": "Empresa Pública Metropolitana Metro de Quito"
+        },
+        {
+          "name": "Quito Nos Mueve",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/quito-nos-mueve/id6760207210",
+          "android": "https://play.google.com/store/apps/details?id=com.busmatick.busapp_quito",
+          "developer": "Application du Municipio de Quito (paiement Métro, Trolebús, Ecovía)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "UIO : un avis de mai 2026 suspendait temporairement le tronçon Río Coca - El Labrador, à revérifier"
+  ],
+  "country": "EC",
+  "at": [
+    -0.23,
+    -78.525
+  ]
+}

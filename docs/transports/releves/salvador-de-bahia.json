@@ -1,0 +1,36 @@
+{
+  "city": "Salvador de Bahia",
+  "aliases": [
+    "salvador de bahia",
+    "salvador"
+  ],
+  "networks": [
+    {
+      "name": "Metrô Bahia",
+      "operator": "CCR Metrô Bahia (Motiva)",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://trilhos.motiva.com.br/metrobahia/",
+      "fr": "Le métro de Salvador : deux lignes, dont la ligne 2 jusqu'à la station Aeroporto.",
+      "source": "https://trilhos.motiva.com.br/metrobahia/",
+      "apps": [
+        {
+          "name": "Motiva Trilhos",
+          "role": "billets",
+          "ios": "https://apps.apple.com/pt/app/motiva-trilhos/id1596353450",
+          "android": "https://play.google.com/store/apps/details?id=br.com.grupoccr.viamobilidade",
+          "developer": "Motiva Infraestrutura de Mobilidade S/A"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Bus urbains non couverts"
+  ],
+  "country": "BR",
+  "at": [
+    -12.976,
+    -38.491
+  ]
+}

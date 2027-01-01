@@ -1,0 +1,54 @@
+{
+  "city": "Seattle",
+  "aliases": [
+    "seattle"
+  ],
+  "networks": [
+    {
+      "name": "Sound Transit",
+      "operator": "Sound Transit",
+      "modes": [
+        "tram",
+        "train",
+        "bus"
+      ],
+      "url": "https://www.soundtransit.org/ride-with-us/popular-destinations/sea-tac-airport",
+      "fr": "Le métro léger Link relie l'aéroport SeaTac au centre de Seattle.",
+      "source": "https://www.soundtransit.org/ride-with-us/popular-destinations/sea-tac-airport",
+      "apps": [
+        {
+          "name": "Transit GO Ticket",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/transit-go-ticket/id1131345078",
+          "android": "https://play.google.com/store/apps/details?id=co.bytemark.tgt",
+          "developer": "Application de billets King County Metro / Sound Transit (désignée par kingcounty.gov selon la fiche App Store)"
+        }
+      ]
+    },
+    {
+      "name": "King County Metro",
+      "operator": "King County",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://kingcounty.gov/en/dept/metro",
+      "fr": "Les bus de Seattle et du comté de King.",
+      "source": "https://kingcounty.gov/en/dept/metro/rider-tools/",
+      "apps": [
+        {
+          "name": "Transit GO Ticket",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/transit-go-ticket/id1131345078",
+          "android": "https://play.google.com/store/apps/details?id=co.bytemark.tgt",
+          "developer": "Application de billets King County Metro / Sound Transit (désignée par kingcounty.gov selon la fiche App Store)"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    47.606,
+    -122.332
+  ]
+}

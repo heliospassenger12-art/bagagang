@@ -20,8 +20,10 @@ Période (`window`), écrite à la main d'après la citation :
     usual:09-mid/10-early    période habituelle, sans jour précis (early = début, mid = mi-, late = fin)
     usual:08                 tout un mois, sans jour précis
 `years` : "even" / "odd" si le rendez-vous n'a lieu qu'une année sur deux.
+`place` : { nom, pays, lat, lon } pour une ville hors du catalogue d'Europe (Amérique) ; le rendez-vous se montre à moins de 40 km de ce point.
 `cities` (à la place de `city`) : le même rendez-vous dans plusieurs villes (Fête de la musique).
 `quotes` (à la place de `quote`) : plusieurs phrases du même article, toutes vérifiées (début ET fin d'une période).
+`phrase` : true quand l'article parle d'un sujet plus large que la fête (un genre musical, une divinité) ; on montre alors la phrase citée, pas le début.
 `join` : true pour une compétition sportive où le public peut s'inscrire (marathon) ; l'article doit le dire.
 Genres (`kind`) : celebration (fête, tradition, carnaval), festival, market (marché, foire), sport, season (animation de saison).
 Une période que l'article ne donne pas clairement = pas de ligne : on n'arrondit pas de mémoire.
@@ -77,6 +79,7 @@ def summary(text, limit=300):
     text = re.sub(r'\s*\([^()]*(?:prononc|API|\/|écouter|litt\.)[^()]*\)', '', flat(text))
     text = re.sub(r',?\s*\[[^\]]{0,40}\]', '', text)  # prononciation entre crochets
     text = re.sub(r'\s+([,.])', r'\1', text)
+    text = text.replace('culTURELannuel', 'culturel annuel')  # coquille de l'article sur Oruro
     parts = re.split(r'(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Þ«])', text)
     out = ''
     for part in parts:
@@ -89,6 +92,12 @@ def summary(text, limit=300):
         cut = cut[:comma] if comma > 120 else cut.rsplit(' ', 1)[0]
         out = cut.rstrip(' ,;:') + '…'
     return out if len(out) >= 25 else ''
+
+
+def sentence_of(text, quotes):
+    """Les phrases entières de l'article qui portent les citations, dans l'ordre de l'article."""
+    found = [flat(raw) for raw in re.split(r'(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Þ«])|\n+', text) if any(quote in plain(raw) for quote in quotes)]
+    return summary(' '.join(found), 420)
 
 
 def grep(title, pattern):
@@ -186,7 +195,8 @@ def build():
     rows = [{**row, 'city': city} for row in rows for city in (row.get('cities') or [row['city']])]
     for row in rows:
         what = f"{row['city']} / {row['title']}"
-        if f"key: '{row['city']}'" not in catalog and f"key: '{row['city']}'" not in hand:
+        place = row.get('place')
+        if not place and f"key: '{row['city']}'" not in catalog and f"key: '{row['city']}'" not in hand:
             problems.append(f'{what} : ville inconnue du catalogue')
             continue
         if row['kind'] not in KINDS or not set(row['themes']) <= THEMES or not row['themes']:
@@ -203,7 +213,7 @@ def build():
             problems.append(f'{what} : citation introuvable dans l\'article : « {(missing or [""])[0][:60]} »')
             continue
         name = row.get('name') or page['title']
-        description = summary(intro(page['text']))
+        description = sentence_of(page['text'], quotes) if row.get('phrase') else summary(intro(page['text']))
         if not description:
             problems.append(f'{what} : début d\'article trop court')
             continue
@@ -214,6 +224,8 @@ def build():
         ids.add(event_id)
         entry = {'id': event_id, 'city': row['city'], 'name': name, 'kind': row['kind'], 'themes': row['themes'],
                  'window': parse_window(row['window'], what), 'description': description, 'wikipedia': page['title']}
+        if place:
+            entry['at'] = [round(place['lat'], 4), round(place['lon'], 4)]
         if row.get('years'):
             if row['years'] not in ('even', 'odd'):
                 raise SystemExit(f'{what} : years = even ou odd')

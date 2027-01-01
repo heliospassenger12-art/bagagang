@@ -165,6 +165,9 @@ export interface CityTransit {
   city: string;
   /** Noms simplifiés (minuscules, sans accents). */
   aliases: string[];
+  /** Hors d'Europe : son pays et son point, pour ne jamais la confondre avec un homonyme (Córdoba, Mérida, Portland). */
+  country?: string;
+  at?: readonly number[];
   networks: CityTransitNetwork[];
 }
 

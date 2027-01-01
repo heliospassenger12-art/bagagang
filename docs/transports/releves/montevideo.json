@@ -1,0 +1,40 @@
+{
+  "city": "Montevideo",
+  "aliases": [
+    "montevideo"
+  ],
+  "networks": [
+    {
+      "name": "STM",
+      "operator": "Intendencia de Montevideo",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://montevideo.gub.uy/tipo/area-tematica/sistema-de-transporte-metropolitano/como-ir",
+      "fr": "Les bus de Montevideo.",
+      "source": "https://montevideo.gub.uy/tipo/area-tematica/sistema-de-transporte-metropolitano/como-ir",
+      "apps": [
+        {
+          "name": "Cómo ir",
+          "role": "itineraires",
+          "ios": null,
+          "android": "https://play.google.com/store/apps/details?id=uy.gub.imm.stm.mobile.comoir",
+          "developer": "Intendencia de Montevideo"
+        },
+        {
+          "name": "Intendencia de Montevideo",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/uy/app/intendencia-de-montevideo/id1130550991",
+          "android": "https://play.google.com/store/apps/details?id=uy.gub.imm.mobile.mimvd",
+          "developer": "Intendencia de Montevideo"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "UY",
+  "at": [
+    -34.903,
+    -56.188
+  ]
+}

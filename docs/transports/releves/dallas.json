@@ -1,0 +1,34 @@
+{
+  "city": "Dallas",
+  "aliases": [
+    "dallas"
+  ],
+  "networks": [
+    {
+      "name": "DART",
+      "operator": "Dallas Area Rapid Transit",
+      "modes": [
+        "tram",
+        "bus"
+      ],
+      "url": "https://www.dart.org/Airports",
+      "fr": "Le métro léger et les bus de Dallas.",
+      "source": "https://www.dart.org/Airports",
+      "apps": [
+        {
+          "name": "GoPass",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/gopass/id673970506",
+          "android": null,
+          "developer": "DART"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    32.783,
+    -96.807
+  ]
+}

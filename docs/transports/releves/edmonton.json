@@ -1,0 +1,28 @@
+{
+  "city": "Edmonton",
+  "aliases": [
+    "edmonton"
+  ],
+  "networks": [
+    {
+      "name": "Edmonton Transit Service",
+      "operator": "City of Edmonton",
+      "modes": [
+        "tram",
+        "bus"
+      ],
+      "url": "https://www.edmonton.ca/ets/edmonton-international-airport",
+      "fr": "Le LRT et les bus d'Edmonton.",
+      "source": "https://www.edmonton.ca/ets/edmonton-international-airport",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Aucune app ETS propre : ETS renvoie à l'app tierce Transit (non reprise)"
+  ],
+  "country": "CA",
+  "at": [
+    53.55,
+    -113.469
+  ]
+}

@@ -71,7 +71,8 @@ paths:
   l'étage : `mapAddress`), options de
   « Comment se déplacer ici ? » (`?arrival=`), Google Traduction, phrases utiles EMBARQUÉES (marchent sans réseau,
   langue du pays d'arrivée). TOUT EN HAUT (30/12, `EmergencyCard`) : les numéros d'urgence du pays d'arrivée (`emergencyNumbers` : 112, 15, 17, 18 et 114 en
-  France, le 112 là où il répond, `has112`, sinon rien), puis « Médecin », « Pharmacie », « Hôpital » cherchés dans Plans ou Google Maps avec le nom de la
+  France, le 112 là où il répond, `has112` ; toute l'Amérique depuis le 01/01/2027, table `AMERICA` de `src/domain/arrival.ts` : le numéro ET qui répond, recoupés un par un ;
+  sinon rien), puis « Médecin », « Pharmacie », « Hôpital » cherchés dans Plans ou Google Maps avec le nom de la
   VILLE reconnue (`arrivalPlaceOf`, jamais l'adresse écrite) : nos catalogues n'ont ni médecin ni hôpital. Lieu inconnu : seulement le 112, et si tous les pays
   du voyage l'ont. Sur le site, un téléphone compose le numéro aussi (`callEmergency`). Aucun numéro ni lien inventé.
 

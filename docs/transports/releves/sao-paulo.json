@@ -1,0 +1,46 @@
+{
+  "city": "São Paulo",
+  "aliases": [
+    "sao paulo"
+  ],
+  "networks": [
+    {
+      "name": "Metrô de São Paulo",
+      "operator": "Companhia do Metropolitano de São Paulo",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://www.metro.sp.gov.br/sua-viagem/linhas-estacoes/",
+      "fr": "Le métro de São Paulo : lignes, stations et plan du réseau.",
+      "source": "https://www.metro.sp.gov.br/sua-viagem/linhas-estacoes/",
+      "apps": [
+        {
+          "name": "Metrô de São Paulo Oficial",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/BR/app/id712303110",
+          "android": null,
+          "developer": "Companhia do Metropolitano de São Paulo"
+        }
+      ]
+    },
+    {
+      "name": "CPTM",
+      "operator": "Companhia Paulista de Trens Metropolitanos",
+      "modes": [
+        "train"
+      ],
+      "url": "https://www.cptm.sp.gov.br/cptm/sua-viagem/linhas-e-estacoes/linha-11-coral",
+      "fr": "Les trains de banlieue de São Paulo, dont la ligne 13-Jade vers l'aéroport de Guarulhos.",
+      "source": "https://www.cptm.sp.gov.br/cptm/sua-viagem/linhas-e-estacoes/linha-11-coral",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "App Android du Metrô non confirmée"
+  ],
+  "country": "BR",
+  "at": [
+    -23.547,
+    -46.636
+  ]
+}

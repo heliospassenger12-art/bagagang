@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Stations de ski d'Europe, relevées sur Wikidata (licence CC0) → src/data/ski/resorts.ts (GÉNÉRÉ).
+Stations de ski d'Europe et d'Amérique, relevées sur Wikidata (licence CC0) → src/data/ski/resorts.ts et resortsAmerica.ts (GÉNÉRÉS).
 
 RIEN N'EST ÉCRIT DE MÉMOIRE. Pour chaque station, Wikidata donne : le nom, le pays, le point GPS,
 l'altitude, le site officiel et les articles Wikipédia. Ce programme ne garde que cela.
@@ -8,6 +8,7 @@ Ni prix (forfait, logement), ni enneigement, ni nombre de pistes : Wikidata ne l
 changent chaque saison. L'app renvoie vers le site officiel ou une recherche web.
 
     DEST_CACHE=<dossier> python3 -I docs/ski/gen.py
+    SKI_ZONE=amerique … : l'Amérique (sans rien toucher à l'Europe)
     SKI_SOURCES=classes … : seulement les fiches « station » de Wikidata (sans parcourir les catégories de Wikipédia)
 
 Ce qui est gardé : nature de l'élément (P31) = une des CLASSES ci-dessous, un point GPS (P625), un pays
@@ -32,8 +33,9 @@ sys.path.insert(0, str(HERE.parent / 'destinations'))
 from gen import FERMES, get, norm, wikidata  # noqa: E402  (mêmes pauses, même cache, même nom d'outil générique)
 
 ROOT = HERE.parent.parent
-OUT = ROOT / 'src' / 'data' / 'ski' / 'resorts.ts'
-REPORT = HERE / 'releve.json'
+AMERICA = os.environ.get('SKI_ZONE') == 'amerique'
+OUT = ROOT / 'src' / 'data' / 'ski' / ('resortsAmerica.ts' if AMERICA else 'resorts.ts')
+REPORT = HERE / ('releve-amerique.json' if AMERICA else 'releve.json')
 WD = 'https://www.wikidata.org/w/api.php'
 
 # Natures d'élément gardées (libellés relus sur Wikidata par ce programme, voir check_classes).
@@ -88,9 +90,10 @@ CATEGORY_CLOSED = ('defunct', 'former', 'ancien', 'disparu', 'fermé')
 # Une ville de plus de 50 000 habitants (P1082) rangée parmi les stations est une ville où l'on skie à côté :
 # elle n'est pas présentée comme une « station » (elle reste une destination comme les autres).
 CITY_POPULATION = 50000
-EUROPE = 'Q46'
+# Continents de la zone : fiche Wikidata → nom français, relu par check_classes.
+CONTINENTS = {'Q49': 'Amérique du Nord', 'Q18': 'Amérique du Sud'} if AMERICA else {'Q46': 'Europe'}
 # Cadre de l'Europe : écarte l'outre-mer et la Russie d'Asie (ouest, sud, est, nord).
-EUROPE_BOX = (-25.0, 34.0, 45.0, 72.0)
+EUROPE_BOX = (-170.0, -56.0, -50.0, 72.0) if AMERICA else (-25.0, 34.0, 45.0, 72.0)
 LANGS = ['fr', 'en', 'de', 'it', 'es']
 # Sans nom dans ces langues : le nom du pays lui-même, s'il s'écrit en lettres latines.
 OTHER_LANGS = ['mul', 'ca', 'pt', 'nb', 'nn', 'sv', 'fi', 'da', 'is', 'nl', 'pl', 'cs', 'sk', 'sl', 'hr', 'bs', 'sr-latn', 'sq', 'ro',
@@ -124,6 +127,22 @@ REJECTED = {
     'Q466628': "massif entier : sa station est sur le mont Olympe, déjà dans la liste",  # Massif du Troodos
     'Q61077697': "montagne : sa station (Yedikuyular) est dans la liste",  # Mount Ahır
     'Q3880397': "réserve naturelle : sa station (Bielmonte) est dans la liste",  # Oasi Zegna
+    # Relecture du relevé d'Amérique (01/01/2027).
+    'Q774941': "plus de station depuis la disparition de son glacier (Wikipédia)",  # Chacaltaya
+    'Q1048225': "volcan : sa station est Pucón, dans la liste",  # Villarrica
+    'Q61236168': "même station que Q841926",  # Grouse Mountain
+    'Q4804209': "parc : sa station (Q4804210) est dans la liste",  # Asessippi
+    'Q1337099': "parc : sa station (Q1950718) est dans la liste",  # Mount Seymour
+    'Q61144644': "même station que Q14874871",  # Mount Norquay
+    'Q115111880': "même station que Q6784644",  # Massif du Sud
+    'Q105883515': "même station que Q4950384",  # Bousquet
+    'Q49562771': "même station que Q3487194",  # Snowbird
+    'Q28128093': "projet d'agrandissement, pas une station",  # Mount Ashland
+    'Q138779994': "même station que Q7622271",  # Stratton
+    'Q7675614': "partie de Q7675610",  # Tahoe Donner
+    'Q7974551': "même station que Q1018140",  # Waterville Valley
+    'Q6415898': "même station que Q2171000",  # Kirkwood
+    'Q49573873': "ancien nom de Q14716653",  # Mad River Mountain
 }
 # Une fiche « station » qui est AUSSI cela n'est pas un endroit où l'on part skier (numéros lus dans le relevé).
 ALSO_NOT_A_RESORT = {
@@ -366,8 +385,9 @@ def europe_countries():
     """Pays dont le continent (P30) est l'Europe sur Wikidata : {fiche: tous ses noms fr et en}."""
     ids = []
     for kind in ('Q6256', 'Q3624078'):  # « pays », « État souverain »
-        found, _ = search_all(f'haswbstatement:P30={EUROPE} haswbstatement:P31={kind}')
-        ids += [qid for qid in found if qid not in ids]
+        for continent in CONTINENTS:
+            found, _ = search_all(f'haswbstatement:P30={continent} haswbstatement:P31={kind}')
+            ids += [qid for qid in found if qid not in ids]
     names = {}
     for qid, entity in read_entities(ids, 'labels|aliases', 'fr|en').items():
         values = [entity.get('labels', {}).get(lang, {}).get('value', '') for lang in ('fr', 'en')]
@@ -428,13 +448,14 @@ def category_pages(lang, root, country_names):
 
 def check_classes():
     """Relit sur Wikidata le libellé de chaque nature gardée et celui du continent : rien de mémoire."""
-    entities = wikidata(list(CLASSES) + [EUROPE], 'labels', 'fr|en')
+    entities = wikidata([*CLASSES, *CONTINENTS], 'labels', 'fr|en')
     for qid, expected in CLASSES.items():
         got = entities[qid]['labels'].get('fr', {}).get('value') or entities[qid]['labels'].get('en', {}).get('value')
         if got != expected:
             raise SystemExit(f'{qid} : Wikidata dit « {got} », le programme attend « {expected} »')
-    if entities[EUROPE]['labels']['fr']['value'] != 'Europe':
-        raise SystemExit('Q46 n\'est pas « Europe »')
+    for qid, name in CONTINENTS.items():
+        if entities[qid]['labels']['fr']['value'] != name:
+            raise SystemExit(f'{qid} n\'est pas « {name} »')
 
 
 def main():
@@ -481,7 +502,7 @@ def main():
     for qid, entity in read_entities(country_ids, 'labels|claims', 'fr|en', size=4).items():
         iso = [value_of(claim) for claim in best_claims(entity, 'P297')]
         continents = {value_of(claim)['id'] for claim in best_claims(entity, 'P30')}
-        countries[qid] = {'iso': iso[0] if iso else '', 'europe': EUROPE in continents,
+        countries[qid] = {'iso': iso[0] if iso else '', 'europe': bool(continents & set(CONTINENTS)),
                           'name': entity.get('labels', {}).get('fr', {}).get('value', qid)}
 
     def nature_labels(entity):
@@ -615,9 +636,9 @@ def main():
         '// Une ligne = fiche Wikidata, nom, pays, latitude, longitude, altitude basse, altitude haute,\n'
         '// notoriété, site officiel, article Wikipédia fr, autres noms. Voir src/domain/skiResorts.ts.\n'
         "import type { SkiResortRow } from '@/domain/skiResorts';\n\n"
-        f"/** Jour du relevé sur Wikidata. */\nexport const SKI_RESORTS_DATE = '{date.today().isoformat()}';\n\n"
+        + ('' if AMERICA else f"/** Jour du relevé sur Wikidata. */\nexport const SKI_RESORTS_DATE = '{date.today().isoformat()}';\n\n") +
         '// prettier-ignore\n'
-        'export const SKI_RESORT_ROWS: readonly SkiResortRow[] = [\n' + ''.join(f'  {line},\n' for line in lines) + '];\n',
+        f'export const SKI_{"AMERICA" if AMERICA else "RESORT"}_ROWS: readonly SkiResortRow[] = [\n' + ''.join(f'  {line},\n' for line in lines) + '];\n',
         encoding='utf-8')
     print(f'{len(unique)} stations dans {len(by_country)} pays → {OUT.relative_to(ROOT)} ; {sources} ; écartées : {reasons}')
     for key, names in sorted(by_country.items(), key=lambda item: -len(item[1])):

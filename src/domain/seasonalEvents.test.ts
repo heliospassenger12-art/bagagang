@@ -1,6 +1,7 @@
 import {
   easterSunday,
   eventsDuringStay,
+  eventsNear,
   nextOccurrence,
   nthWeekday,
   occurrenceIn,
@@ -118,17 +119,25 @@ describe('pendant le séjour ou plus tard dans l’année', () => {
 
   it('range les rendez-vous d’une ville dans l’ordre du calendrier', () => {
     const elsewhere = event('ailleurs', { type: 'dates', from: '01-05', until: '01-06' }, { city: 'autre' });
-    const list = upcomingEvents([...all, elsewhere], 'ville', '2027-06-01');
+    const list = upcomingEvents(eventsNear([...all, elsewhere], 'ville', null), '2027-06-01');
     expect(list.map((item) => item.event.id)).toEqual(['aout', 'dernier-lundi', 'habituel', 'hiver', 'nouvel-an', 'fixe', 'semaine-sainte', 'paires']);
-    expect(upcomingEvents(all, null, '2027-06-01')).toEqual([]);
+    expect(upcomingEvents(eventsNear(all, null, null), '2027-06-01')).toEqual([]);
+  });
+
+  it('montre une fête hors des villes du catalogue à qui loge à moins de 40 km', () => {
+    const parade = event('defile', { type: 'dates', from: '07-04', until: '07-04' }, { city: '', at: [34.15, -118.14] });
+    const near = (latitude: number, longitude: number) => eventsNear([parade], null, { latitude, longitude }).length;
+    expect(near(34.05, -118.24)).toBe(1); // Los Angeles
+    expect(near(32.72, -117.16)).toBe(0); // San Diego
+    expect(eventsNear([parade], 'ville', null)).toEqual([]);
   });
 
   it('sépare « pendant le séjour » du reste de l’année, sans doublon', () => {
-    const { during, later } = splitByStay(all, 'ville', { start: '2027-08-28', end: '2027-09-12' }, '2027-06-01');
+    const { during, later } = splitByStay(all, { start: '2027-08-28', end: '2027-09-12' }, '2027-06-01');
     expect(during.map((item) => item.event.id)).toEqual(['aout', 'dernier-lundi', 'habituel']);
     expect(later.map((item) => item.event.id)).toEqual(['hiver', 'nouvel-an', 'fixe', 'semaine-sainte', 'paires']);
-    expect(splitByStay(all, 'ville', null, '2027-06-01').during).toEqual([]);
-    expect(splitByStay(all, 'ville', null, '2027-06-01').later).toHaveLength(all.length);
-    expect(splitByStay(all, undefined, null, '2027-06-01')).toEqual({ during: [], later: [] });
+    expect(splitByStay(all, null, '2027-06-01').during).toEqual([]);
+    expect(splitByStay(all, null, '2027-06-01').later).toHaveLength(all.length);
+    expect(splitByStay(eventsNear(all, undefined, null), null, '2027-06-01')).toEqual({ during: [], later: [] });
   });
 });

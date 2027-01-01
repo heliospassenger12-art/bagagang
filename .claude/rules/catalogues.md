@@ -90,7 +90,7 @@ paths:
   doigt ou « Décollage ! ») : il traverse les affiches d'« Où partir ? » et se pose sur une destination surprise (`src/domain/landing.ts`,
   `useLandings.ts` : France, Europe ou monde ; jamais au hasard un pays en guerre, un cimetière, une statue ni une image de satellite).
   Dessous, une recherche et cinq grandes tuiles, jamais de rangées ; les continents sont dans les listes. Mouvement réduit : ni vol ni nuages. Page d'un pays (`/ideas/JP`), d'une ville (`/ideas/city`), listes entières ; tout mène à « Nouveau voyage », destination écrite.
-  `public/pays/` est GÉNÉRÉ (`docs/villes/pays.py`). Numéro = nombre d'articles, jamais une note ; l'insolite n'est pas numéroté (`Place.odd`).
+  `public/pays/` est GÉNÉRÉ (`docs/villes/pays.py`). Numéro = popularité mesurée, jamais une note ; l'insolite n'est pas numéroté (`Place.odd`).
 - **Dessins des villes** (`townArt(nom, pays)`, `src/services/townArt.ts`) : celui de l'app, sinon celui du site (`public/villes-dessins/`, vingt
   par pays, et pour la France les 200 plus grandes et 52 villes de vacances : `docs/villes/france.json`) ; « Illustration », jamais une photo. Couverture d'un voyage : `TripCoverImage` (l'image de l'app dessous, donc jamais de trou sans réseau).
 
@@ -107,8 +107,11 @@ paths:
   `liste.json`, images dans `assets/images/destinations/`) : dessins faits par IA à la charte BagaGang, jamais présentés
   comme des photos. `tripCover()` choisit à l'affichage : une illustration choisie à la main est toujours respectée ; un
   lieu non dessiné reçoit une image sans lieu reconnaissable, jamais une autre ville.
+- **Popularité** (`docs/popularite/`, 01/01/2027) : une seule mesure pour le monde (articles, lectures, guides de voyage libres, visiteurs), elle range les tops, les
+  pays et Explorer. Jamais les notes de Google ni une liste publiée recopiée : elles servent de contrôle, hors de l'app. `src/data/catalog/twins.ts` (à la
+  main) : la fiche des lieux écrits à la main, pour ne pas montrer deux fois le même musée.
 - **Stations de ski** (`docs/ski/`, `src/data/ski/resorts.ts` GÉNÉRÉ par `gen.py`, `src/domain/skiResorts.ts`,
-  `src/data/ski/index.ts`) : stations d'Europe lues sur Wikidata (fiches « station de sports d'hiver ») et dans les
+  `src/data/ski/index.ts`) : stations d'Europe (`resorts.ts`) et d'Amérique (`resortsAmerica.ts`, `SKI_ZONE=amerique`, 01/01/2027) lues sur Wikidata (fiches « station de sports d'hiver ») et dans les
   catégories de Wikipédia (villages-stations, montagnes où l'on skie ; règles dans `docs/ski/README.md`). Faits STABLES seulement : nom, pays,
   point GPS, altitude, site officiel (jamais l'accueil d'une mairie). JAMAIS de prix de forfait ou de logement,
   d'enneigement ni de nombre de pistes : la carte « Station de ski » (`SkiResortCard`, Activités) ouvre le site
@@ -118,6 +121,8 @@ paths:
   Wikidata et Wikipédia référencent, et l'app le dit. Fiche fausse → `REJECTED` dans `gen.py` (on écarte, on ne corrige pas).
   Pays d'une station : dans `DESTINATION_COUNTRIES` ; sans relevé de papiers, dans `ENTRY_RULES_PENDING` (l'app dit
   « pas encore de relevé » et renvoie au site officiel). Test : `src/data/ski/resorts.test.ts`.
+  Sud de l'équateur : la saison va de juin à septembre (`skiSeason(day, latitude)`). Fuseau : `src/data/timezones.ts`, GÉNÉRÉ par `docs/ski/fuseaux.mjs` (les
+  grands pays en ont plusieurs), à relancer après `gen.py` ou `inspiration.py`.
   Noms de tous les jours (« Chamonix », « Les 2 Alpes », « Orcières ») : `SPOKEN` dans `src/data/ski/index.ts`, écrit à la main, par identifiant.
 - **Le village de chaque station** (31/12) : `public/neige/<Q…>.json`, GÉNÉRÉ par `scripts/stay/stations.mjs` depuis la planète (marche à suivre : `docs/liens/README.md`) :
   boutiques et activités à moins de 5 km, SANS ce que `sorties/` a déjà ; au plus 60 par métier et 400 par station, les plus proches. Une activité sans nom porte
@@ -175,8 +180,7 @@ paths:
 
 - **« Les tops »** (`src/features/tops/`, `src/domain/tops.ts`, `/tops`, tuile sur l'accueil) : présentés comme « Quelle carte
   postale ? » (demande du propriétaire) : une question, un filtre par famille (`TOP_GROUPS`), « Surprends-moi », puis 32 images encadrées de
-  couleur, deux par ligne (`FramedTile`, `CardPicture`) ; même chose dans `/tops/<genre>` (numéro en pastille, le 1 en grand) : 100 lieux au plus par région, pays, continent et monde, rangés par notoriété (nombre de
-  Wikipédia, sans ceux des robots) ; sans article, pas de numéro. Jamais « meilleurs ». `src/data/catalog/tops/` est GÉNÉRÉ par
+  couleur, deux par ligne (`FramedTile`, `CardPicture`) ; même chose dans `/tops/<genre>` (numéro en pastille, le 1 en grand) : 100 lieux au plus par région, pays, continent et monde, rangés par popularité mesurée (`docs/popularite/`) ; sans article, pas de numéro. Jamais « meilleurs ». `src/data/catalog/tops/` est GÉNÉRÉ par
   `docs/tops/gen.py` (méthode : `docs/tops/README.md`) : ne pas l'éditer. Un fichier par genre, chargé à son ouverture (`loadTopRows`) :
   ne jamais importer `rows/*` directement, l'app deviendrait énorme.
 - **Photos relevées à l'avance** (`CommonsPhoto`, `decodeCommonsPhoto`, `thumbUrl` dans `src/domain/placePhotos.ts`) : tops, lieux générés
@@ -185,7 +189,7 @@ paths:
   Photo venue d'Internet : toujours `RemoteImage` (`src/ui`), jamais `Image` seule (il réessaie quand Wikimedia dit « trop de demandes » : dix secondes d'attente demandées, donc l'icône est dessous dès le début ;
   vignette `thumbUrl` 250 ou 500, et seules les cartes proches de l'écran sont montées).
 - **« Où partir ? »** (`src/features/inspiration/`, `src/domain/inspiration.ts`, `/inspiration`, entrée sur l'accueil) :
-  10 envies, 100 destinations d'Europe hors du « top 100 », une par une en plein écran (« Ça me tente » / « Passer »,
+  10 envies, 200 destinations (100 d'Europe hors du « top 100 », 100 d'Amérique depuis le 01/01/2027, mêlées à tour de rôle), une par une en plein écran (« Ça me tente » / « Passer »,
   geste ET boutons). Refait le 27/12 (« très laide, très peu de couleurs ») : une envie = une AFFICHE plein écran (`EnviePage`), dessinée par IA
   (`assets/images/envies/`, `docs/envies/`), jamais présentée comme une photo ; chaque envie a son monde de couleurs (`envieColors.ts`, contraste testé ;
   `envieLook.ts`), gardé dans ses cartes (`DeckCard`) et dans « Mes idées » (`IdeaCard`). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis
@@ -201,3 +205,5 @@ paths:
 - `fermes.json` écarte aussi les saunas de rencontre réservés aux adultes, que la carte range parmi les spas.
 - **Accès en fauteuil** : après `france.mjs`, `monde.mjs`, `preparer.mjs`, `stations.mjs`, `trajets.mjs` ou `docs/villes/ranger.py`, relancer `ACCES=<dossier> node scripts/stay/acces.mjs`
   (`docs/acces/README.md`), sinon l'accès disparaît des fichiers refaits. `src/data/catalog/placeAccess.ts` est GÉNÉRÉ.
+- **Une ville qui porte le nom de sa région ou de son État est une ville** (01/01/2027) : `areaFor` cède devant la ville lue (`townBook`) ; sinon Québec
+  montrait Montréal, Washington Seattle, Izmir Éphèse. Les petits noms (« Rio », « Vegas », « CDMX ») sont dans `EVERYDAY` (`domain/destinations.ts`).

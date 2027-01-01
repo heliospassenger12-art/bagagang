@@ -81,7 +81,8 @@ describe('liste des villes de l’app', () => {
   });
 
   it('reconnaît toutes les villes qui ont déjà un guide ou des transports', () => {
-    for (const known of [...CATALOG_CITIES.map((c) => c.name), ...CITY_TRANSIT.map((c) => c.city)]) {
+    for (const known of [...CATALOG_CITIES.map((c) => c.name), ...CITY_TRANSIT.filter((c) => !c.at).map((c) => c.city)]) {
+      // Avec un point (hors d'Europe), la ville se lit dans les fichiers de villes.
       // « Bâle-Mulhouse », « Cologne-Bonn » : chaque ville du nom double suffit. L'Algarve est une région.
       const found = Boolean(findDestination(known, PLACES)) || known.split('-').some((part) => findDestination(part, PLACES));
       expect([known, found]).toEqual([known, true]);

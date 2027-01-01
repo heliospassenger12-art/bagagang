@@ -1,0 +1,40 @@
+{
+  "city": "Cayenne",
+  "aliases": [
+    "cayenne"
+  ],
+  "networks": [
+    {
+      "name": "Agglo'bus",
+      "operator": "CACL",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.cacl-guyane.fr/actualites-etiquette/transport-en-commun/",
+      "fr": "Les bus de l'agglomération de Cayenne.",
+      "source": "https://www.cacl-guyane.fr/actualites/de-cayenne-a-laeroport-en-bus/",
+      "apps": [
+        {
+          "name": "SMART MOOV",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/fr/app/smart-moov/id6596763717",
+          "android": "https://play.google.com/store/apps/details?id=prod.maasify.cayenne",
+          "developer": "Communauté d'Agglomération du Centre Littoral"
+        },
+        {
+          "name": "Smart Pass",
+          "role": "billets",
+          "ios": "https://apps.apple.com/fr/app/smart-pass/id1480510789",
+          "android": "https://play.google.com/store/apps/details?id=fr.airweb.guyane",
+          "developer": "Communauté d'Agglomération du Centre Littoral"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "GF",
+  "at": [
+    4.939,
+    -52.335
+  ]
+}

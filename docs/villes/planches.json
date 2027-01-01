@@ -21270,5 +21270,656 @@
    ]
   ],
   "consigne": "A contact sheet of miniature travel-poster illustrations: a perfectly regular grid of exactly 7 columns and 6 rows, 42 rectangular tiles of identical size, separated by thin straight uniform pure white gutters. Same drawing style as the reference image: flat shapes with fine grain texture, clean lines, soft shading, vivid saturated palette of deep teal, warm coral, sunny yellow, sand and navy. Ignore the characters of the reference. Each tile is one separate scene that fills its whole tile: the most recognisable landmark, skyline, old quarter or natural setting of ONE city, true to that place and its climate, a single clear subject, with varied skies (dawn, midday, sunset, starry night) from tile to tile. For a little-known town, its typical local houses and landscape. No people, no flags, no religious ceremonies, no text, no letters, no numbers, no captions anywhere.\nCities, left to right, one per tile, all in France:\nRow 1: Salon-de-Provence: big mushroom-shaped fountain entirely covered with green moss under plane trees; Puteaux: gigantic white hollow cube arch among glass towers on an esplanade; Caluire-et-Cuire: ochre and pink houses on a steep hillside above a calm river with a footbridge; Rezé: former fishing village with small houses painted in bright colours along the river Loire; Mantes-la-Jolie: white gothic church with two slender towers above the river Seine, a broken old bridge; Valenciennes: half-timbered old Spanish-era house with a turret beside a grand carved stone facade; Anglet: long Atlantic surf beach with golden sand, pines and a lighthouse on the cliff at the end.\nRow 2: Bagnolet: two identical dark glass twin towers above small old houses; Bron: old grass-covered fort with a stone gate and big trees; Châlons-en-Champagne: church with several pointed spires reflected in a small canal with a flat boat; Châteauroux: medieval castle with a round tower above river meadows; Arras: arcaded square of Flemish baroque houses with curved gables and a tall gothic belfry; Thionville: medieval round many-sided stone tower beside the river Moselle; Villenave-d'Ornon: small Romanesque church among vineyards.\nRow 3: Castres: colourful old tanners' houses with wooden balconies hanging over a river; Bourg-en-Bresse: white flamboyant gothic church with a roof of glazed tiles in coloured diamonds; Gagny: small lake with ducks and willows between wooded hills; Le Cannet: pastel hillside village with yellow mimosa and a view of the Mediterranean bay; Angoulême: domed Romanesque cathedral with a tall square bell tower on a rampart above a valley; Garges-lès-Gonesse: suburban park with a pond and colourful modern apartment blocks; Villepinte: vast modern exhibition halls with long white steel roofs and a tree-lined plaza.\nRow 4: Stains: 1920s garden city with brick gables, small gates and vegetable gardens; Gap: pastel old town with a cathedral spire of coloured stone under snowy Alps; Poissy: white modernist villa, a box on slender columns with ribbon windows, on a lawn; Colomiers: plain white airliner in front of a large assembly hall at sunset, pink brick church tower far behind; Wattrelos: rows of small red brick terraced houses beside a canal; Draguignan: clock tower with a wrought iron belfry on a rock above ochre roofs; Compiègne: ornate late gothic town hall with a central belfry and turrets.\nRow 5: Montélimar: medieval palace with carved Romanesque windows on a hill, almond trees in blossom; Boulogne-sur-Mer: walled upper town with a very high domed basilica above a fishing harbour; Douai: gothic belfry with a forest of small turrets and golden pinnacles above a canal; Marcq-en-Barœul: small moated brick and stone Flemish chateau in a park; Chartres: gothic cathedral with two different spires, one plain and one lacy, above a small river with old bridges; Bayeux: old water mill on a small river with flowers, cathedral with three towers behind; Évian-les-Bains: Belle Epoque domed casino and flower beds on the shore of a huge lake, a white steamboat.\nRow 6: Le Puy-en-Velay: small chapel on top of a very steep volcanic needle rock above red roofs; Cahors: medieval fortified bridge with three tall square towers over a river; Saumur: white fairy-tale chateau with pointed towers high above the wide river Loire; Concarneau: small walled town on an island in a fishing harbour, clock tower and drawbridge; Porto-Vecchio: white sand beach with red granite rocks, umbrella pines and turquoise sea; Vichy: white iron covered promenade and an oriental-style domed thermal bath in a park; Royan: 1950s concrete church with a soaring ribbed tower above a long sandy beach."
+ },
+ {
+  "colonnes": 7,
+  "villes": [
+   [
+    null,
+    "US",
+    "Boston"
+   ],
+   [
+    null,
+    "US",
+    "Las Vegas"
+   ],
+   [
+    null,
+    "US",
+    "Miami"
+   ],
+   [
+    null,
+    "US",
+    "La Nouvelle-Orléans"
+   ],
+   [
+    null,
+    "US",
+    "Cleveland"
+   ],
+   [
+    null,
+    "US",
+    "Minneapolis"
+   ],
+   [
+    null,
+    "US",
+    "Détroit"
+   ],
+   [
+    null,
+    "US",
+    "Pittsburgh"
+   ],
+   [
+    null,
+    "US",
+    "Saint-Louis"
+   ],
+   [
+    null,
+    "US",
+    "Baltimore"
+   ],
+   [
+    null,
+    "US",
+    "Atlanta"
+   ],
+   [
+    null,
+    "US",
+    "Cincinnati"
+   ],
+   [
+    null,
+    "US",
+    "Honolulu"
+   ],
+   [
+    null,
+    "US",
+    "Santa Fe (Nouveau-Mexique)"
+   ],
+   [
+    null,
+    "US",
+    "Santa Monica"
+   ],
+   [
+    null,
+    "US",
+    "Monterey"
+   ],
+   [
+    null,
+    "US",
+    "St. Augustine"
+   ],
+   [
+    null,
+    "US",
+    "Bar Harbor"
+   ],
+   [
+    null,
+    "US",
+    "Portland"
+   ],
+   [
+    null,
+    "US",
+    "Salt Lake City"
+   ],
+   [
+    null,
+    "US",
+    "Nashville"
+   ],
+   [
+    null,
+    "US",
+    "Milwaukee"
+   ],
+   [
+    null,
+    "US",
+    "Savannah"
+   ],
+   [
+    null,
+    "US",
+    "Charleston"
+   ],
+   [
+    null,
+    "US",
+    "Key West"
+   ],
+   [
+    null,
+    "US",
+    "Aspen"
+   ],
+   [
+    null,
+    "US",
+    "Moab"
+   ],
+   [
+    null,
+    "US",
+    "Sedona"
+   ],
+   [
+    null,
+    "US",
+    "Page"
+   ],
+   [
+    null,
+    "US",
+    "Jackson"
+   ],
+   [
+    null,
+    "US",
+    "Santa Barbara"
+   ],
+   [
+    null,
+    "US",
+    "Palm Springs"
+   ],
+   [
+    null,
+    "US",
+    "Napa"
+   ],
+   [
+    null,
+    "US",
+    "South Lake Tahoe"
+   ],
+   [
+    null,
+    "US",
+    "Asheville"
+   ],
+   [
+    null,
+    "US",
+    "Memphis"
+   ],
+   [
+    null,
+    "US",
+    "Orlando"
+   ],
+   [
+    null,
+    "US",
+    "Miami Beach"
+   ],
+   [
+    null,
+    "US",
+    "Grand Canyon Village"
+   ],
+   [
+    null,
+    "US",
+    "Yosemite Valley"
+   ],
+   [
+    null,
+    "US",
+    "Juneau"
+   ],
+   [
+    null,
+    "US",
+    "Lahaina"
+   ]
+  ],
+  "consigne": "A contact sheet of miniature travel-poster illustrations: a perfectly regular grid of exactly 7 columns and 6 rows, 42 rectangular tiles of identical size, separated by thin straight uniform pure white gutters. Same drawing style as the reference image: flat shapes with fine grain texture, clean lines, soft shading, vivid saturated palette of deep teal, warm coral, sunny yellow, sand and navy. Ignore the characters of the reference. Each tile is one separate scene that fills its whole tile: the most recognisable landmark, skyline, old quarter or natural setting of ONE city, true to that place and its climate, a single clear subject, with varied skies (dawn, midday, sunset, starry night) from tile to tile. For a little-known town, its typical local houses and landscape. No people, no flags, no religious ceremonies, no text, no letters, no numbers, no captions anywhere.\nCities, left to right, one per tile:\nRow 1: Boston (United States): Acorn Street, a cobbled lane with red brick row houses and a gas lamp, skyline behind; Las Vegas (United States): the Strip at night with a replica Eiffel tower, a big observation wheel and dancing fountains, glowing lights; Miami (United States): modern glass skyline on a turquoise bay with palm trees; La Nouvelle-Orléans (United States): French Quarter house with lacy cast-iron balconies full of ferns; Cleveland (United States): a glass pyramid museum on the lakefront with the skyline; Minneapolis (United States): a long curved stone arch railway bridge over the Mississippi with the skyline; Détroit (United States): a cluster of cylindrical glass towers on the river at dusk.\nRow 2: Pittsburgh (United States): three yellow bridges over the river and a red funicular on a hill; Saint-Louis (United States): the tall stainless steel Gateway Arch above the river; Baltimore (United States): the Inner Harbor with an old sailing warship; Atlanta (United States): skyline seen from a leafy park with a lake; Cincinnati (United States): a blue suspension bridge with stone towers over the Ohio river; Honolulu (United States): Diamond Head crater above Waikiki beach with surfboards; Santa Fe (United States): rounded brown adobe buildings with wooden beams and hanging red chillies.\nRow 3: Santa Monica (United States): a wooden pier with a Ferris wheel over the Pacific at sunset; Monterey (United States): a lone cypress on a rocky Pacific headland; St. Augustine (United States): the star-shaped stone Spanish fort by the water; Bar Harbor (United States): lobster boats in a harbour with small pine islands; Portland (United States): rose garden with the white cone of Mount Hood far behind; Salt Lake City (United States): a white state capitol dome under snowy mountains; Nashville (United States): a street of neon guitar-shaped lights at night.\nRow 4: Milwaukee (United States): the white winged art museum on Lake Michigan; Savannah (United States): a white fountain in a park under oaks draped with Spanish moss; Charleston (United States): a row of pastel Georgian houses with palmettos; Key West (United States): white wooden house with verandas, palm trees and turquoise sea; Aspen (United States): golden aspen trees under two bell-shaped red and snowy peaks reflected in a lake; Moab (United States): Delicate Arch, a free-standing red sandstone arch in the desert; Sedona (United States): red sandstone buttes reflected in a creek.\nRow 5: Page (United States): Horseshoe Bend, a river loop deep in a red canyon; Jackson (United States): the jagged snowy Teton range above an old wooden barn; Santa Barbara (United States): a Spanish mission with two bell towers, palm trees; Palm Springs (United States): mid-century modern house with a pool, palms and desert mountains; Napa (United States): vineyard rows with a hot-air balloon; South Lake Tahoe (United States): Emerald Bay with a tiny island, clear blue lake and pines; Asheville (United States): a grand French-style chateau in the Blue Ridge mountains in autumn.\nRow 6: Memphis (United States): a street of blue neon music lights at night; Orlando (United States): a lake with a swan boat, a big fountain and palms; Miami Beach (United States): pastel Art Deco hotels with neon lights along a palm-lined beach road; Grand Canyon Village (United States): the immense layered red Grand Canyon at sunset; Yosemite Valley (United States): granite cliffs El Capitan and Half Dome above a green valley with a waterfall; Juneau (United States): a blue glacier ending in a lake among dark fir mountains; Lahaina (United States): a giant banyan tree and a tropical shore with a volcano behind.",
+  "ajout": true
+ },
+ {
+  "colonnes": 7,
+  "villes": [
+   [
+    null,
+    "CA",
+    "Banff"
+   ],
+   [
+    null,
+    "CA",
+    "Jasper (Alberta)"
+   ],
+   [
+    null,
+    "CA",
+    "Whistler"
+   ],
+   [
+    null,
+    "CA",
+    "Niagara Falls"
+   ],
+   [
+    null,
+    "CA",
+    "Tofino"
+   ],
+   [
+    null,
+    "CA",
+    "Saint-Jean"
+   ],
+   [
+    null,
+    "CA",
+    "Lunenburg"
+   ],
+   [
+    null,
+    "CA",
+    "Perce"
+   ],
+   [
+    null,
+    "CA",
+    "Mont-Tremblant"
+   ],
+   [
+    null,
+    "CA",
+    "Yellowknife"
+   ],
+   [
+    null,
+    "MX",
+    "Tulum"
+   ],
+   [
+    null,
+    "MX",
+    "Playa del Carmen"
+   ],
+   [
+    null,
+    "MX",
+    "San Miguel de Cozumel"
+   ],
+   [
+    null,
+    "MX",
+    "Valladolid (Yucatán)"
+   ],
+   [
+    null,
+    "MX",
+    "San Cristóbal de Las Casas"
+   ],
+   [
+    null,
+    "MX",
+    "Palenque"
+   ],
+   [
+    null,
+    "MX",
+    "Guanajuato"
+   ],
+   [
+    null,
+    "MX",
+    "San Miguel de Allende"
+   ],
+   [
+    null,
+    "MX",
+    "Puerto Vallarta"
+   ],
+   [
+    null,
+    "MX",
+    "Cabo San Lucas"
+   ],
+   [
+    null,
+    "MX",
+    "Taxco"
+   ],
+   [
+    null,
+    "MX",
+    "Oaxaca de Juárez"
+   ],
+   [
+    null,
+    "MX",
+    "Campeche"
+   ],
+   [
+    null,
+    "MX",
+    "Bacalar"
+   ],
+   [
+    null,
+    "MX",
+    "Izamal"
+   ],
+   [
+    null,
+    "MX",
+    "Cholula"
+   ],
+   [
+    null,
+    "CU",
+    "Trinidad (Sancti Spíritus)"
+   ],
+   [
+    null,
+    "CU",
+    "Viñales"
+   ],
+   [
+    null,
+    "CU",
+    "Varadero"
+   ],
+   [
+    null,
+    "DO",
+    "Bávaro"
+   ],
+   [
+    null,
+    "DO",
+    "Samaná (Samaná)"
+   ],
+   [
+    null,
+    "GT",
+    "Antigua Guatemala"
+   ],
+   [
+    null,
+    "GT",
+    "Flores (Petén)"
+   ],
+   [
+    null,
+    "GT",
+    "Panajachel"
+   ],
+   [
+    null,
+    "CR",
+    "La Fortuna"
+   ],
+   [
+    null,
+    "CR",
+    "Tamarindo"
+   ],
+   [
+    null,
+    "CR",
+    "Quepos"
+   ],
+   [
+    null,
+    "PA",
+    "Bocas del Toro"
+   ],
+   [
+    null,
+    "HN",
+    "Copán Ruinas"
+   ],
+   [
+    null,
+    "PR",
+    "Culebra"
+   ],
+   [
+    null,
+    "SX",
+    "Philipsburg (Saint-Martin (partie néerlandaise))"
+   ],
+   [
+    null,
+    "VI",
+    "Cruz Bay"
+   ]
+  ],
+  "consigne": "A contact sheet of miniature travel-poster illustrations: a perfectly regular grid of exactly 7 columns and 6 rows, 42 rectangular tiles of identical size, separated by thin straight uniform pure white gutters. Same drawing style as the reference image: flat shapes with fine grain texture, clean lines, soft shading, vivid saturated palette of deep teal, warm coral, sunny yellow, sand and navy. Ignore the characters of the reference. Each tile is one separate scene that fills its whole tile: the most recognisable landmark, skyline, old quarter or natural setting of ONE city, true to that place and its climate, a single clear subject, with varied skies (dawn, midday, sunset, starry night) from tile to tile. For a little-known town, its typical local houses and landscape. No people, no flags, no religious ceremonies, no text, no letters, no numbers, no captions anywhere.\nCities, left to right, one per tile:\nRow 1: Banff (Canada): turquoise lake under snowy Rocky Mountains peaks with a red canoe; Jasper (Canada): a tiny wooded island on a blue mountain lake; Whistler (Canada): alpine village with a gondola and snowy slopes; Niagara Falls (Canada): the great curved Horseshoe Falls with a boat in the mist; Tofino (Canada): wild Pacific beach with surf waves and rainforest; Saint-Jean (Canada): brightly coloured wooden row houses on a steep street by the harbour; Lunenburg (Canada): red wooden waterfront buildings and a tall two-masted schooner.\nRow 2: Perce (Canada): the huge pierced rock standing in the sea; Mont-Tremblant (Canada): pedestrian village with coloured roofs among red maples; Yellowknife (Canada): green northern lights above a log cabin and frozen lake; Tulum (Mexico): Maya stone temple on a cliff above a turquoise beach; Playa del Carmen (Mexico): white beach with thatched palapas and palm trees; San Miguel de Cozumel (Mexico): coral reef seen underwater with a sea turtle; Valladolid (Mexico): a blue water cenote sinkhole with hanging roots.\nRow 3: San Cristóbal de Las Casas (Mexico): yellow colonial church facade with red and white details, green hills; Palenque (Mexico): Maya stepped temple in the jungle; Guanajuato (Mexico): hillside covered with brightly coloured houses; San Miguel de Allende (Mexico): pink neo-gothic church with pointed towers; Puerto Vallarta (Mexico): church with a crown-shaped tower above red roofs and the bay; Cabo San Lucas (Mexico): the natural rock arch at the end of the land in the sea; Taxco (Mexico): white houses with red tiles on a hill and a pink baroque church.\nRow 4: Oaxaca de Juárez (Mexico): coloured colonial street with agave plants and a baroque church; Campeche (Mexico): pastel colonial street inside fortified walls; Bacalar (Mexico): lagoon with seven shades of blue and a wooden pier; Izamal (Mexico): a town painted entirely in egg-yolk yellow with arcades; Cholula (Mexico): yellow church on a grassy pyramid with a snowy volcano behind; Trinidad (Cuba): cobbled street with pastel houses, a bell tower and a vintage car; Viñales (Cuba): rounded green limestone hills above tobacco fields.\nRow 5: Varadero (Cuba): long white beach with palms and turquoise sea; Bávaro (Dominican Republic): white beach with leaning coconut palms and a small sailboat; Samaná (Dominican Republic): green bay with a whale tail; Antigua Guatemala (Guatemala): yellow arch with a clock over a cobbled street and a volcano behind; Flores (Guatemala): a small round island town with red roofs on a lake; Panajachel (Guatemala): a lake surrounded by three volcanoes with a wooden pier; La Fortuna (Costa Rica): a perfect cone volcano above rainforest and a waterfall.\nRow 6: Tamarindo (Costa Rica): Pacific surf beach at sunset; Quepos (Costa Rica): jungle beach cove with a sloth in a tree; Bocas del Toro (Panama): wooden houses on stilts over turquoise water; Copán Ruinas (Honduras): carved Maya stone stele in a green plaza; Culebra (Puerto Rico): white crescent beach with turquoise water and green hills; Philipsburg (Sint Maarten): Caribbean bay beach with colourful boardwalk houses; Cruz Bay (United States Virgin Islands): white sand cove with sailing boats and green islands.",
+  "ajout": true
+ },
+ {
+  "colonnes": 7,
+  "villes": [
+   [
+    null,
+    "BR",
+    "Paraty"
+   ],
+   [
+    null,
+    "BR",
+    "Ouro Preto"
+   ],
+   [
+    null,
+    "BR",
+    "Armação dos Búzios"
+   ],
+   [
+    null,
+    "BR",
+    "Foz do Iguaçu"
+   ],
+   [
+    null,
+    "BR",
+    "Porto de Galinhas"
+   ],
+   [
+    null,
+    "BR",
+    "Olinda"
+   ],
+   [
+    null,
+    "BR",
+    "Gramado"
+   ],
+   [
+    null,
+    "BR",
+    "Petrópolis"
+   ],
+   [
+    null,
+    "BR",
+    "Lençóis"
+   ],
+   [
+    null,
+    "BR",
+    "Barreirinhas"
+   ],
+   [
+    null,
+    "BR",
+    "Bonito"
+   ],
+   [
+    null,
+    "BR",
+    "Porto Seguro"
+   ],
+   [
+    null,
+    "BR",
+    "Fernando de Noronha (Distrito Estadual)"
+   ],
+   [
+    null,
+    "BR",
+    "Alter do Chão"
+   ],
+   [
+    null,
+    "AR",
+    "San Carlos de Bariloche"
+   ],
+   [
+    null,
+    "AR",
+    "Ushuaïa"
+   ],
+   [
+    null,
+    "AR",
+    "El Calafate"
+   ],
+   [
+    null,
+    "AR",
+    "El Chaltén"
+   ],
+   [
+    null,
+    "AR",
+    "Puerto Iguazú"
+   ],
+   [
+    null,
+    "AR",
+    "Puerto Madryn"
+   ],
+   [
+    null,
+    "AR",
+    "Cafayate"
+   ],
+   [
+    null,
+    "AR",
+    "Purmamarca"
+   ],
+   [
+    null,
+    "AR",
+    "Tigre"
+   ],
+   [
+    null,
+    "CL",
+    "San Pedro de Atacama"
+   ],
+   [
+    null,
+    "CL",
+    "Puerto Natales"
+   ],
+   [
+    null,
+    "CL",
+    "Pucón"
+   ],
+   [
+    null,
+    "CL",
+    "Puerto Varas"
+   ],
+   [
+    null,
+    "CL",
+    "Castro (Région des Lacs)"
+   ],
+   [
+    null,
+    "CL",
+    "Hanga Roa"
+   ],
+   [
+    null,
+    "PE",
+    "Ollantaytambo"
+   ],
+   [
+    null,
+    "PE",
+    "Paracas"
+   ],
+   [
+    null,
+    "PE",
+    "Nazca"
+   ],
+   [
+    null,
+    "CO",
+    "Salento"
+   ],
+   [
+    null,
+    "CO",
+    "Guatapé"
+   ],
+   [
+    null,
+    "CO",
+    "Villa de Leyva"
+   ],
+   [
+    null,
+    "EC",
+    "Baños"
+   ],
+   [
+    null,
+    "EC",
+    "Puerto Ayora"
+   ],
+   [
+    null,
+    "BO",
+    "Uyuni"
+   ],
+   [
+    null,
+    "BO",
+    "Copacabana (La Paz)"
+   ],
+   [
+    null,
+    "UY",
+    "Punta del Este"
+   ],
+   [
+    null,
+    "VE",
+    "Los Roques"
+   ],
+   [
+    null,
+    "VE",
+    "Canaima"
+   ]
+  ],
+  "consigne": "A contact sheet of miniature travel-poster illustrations: a perfectly regular grid of exactly 7 columns and 6 rows, 42 rectangular tiles of identical size, separated by thin straight uniform pure white gutters. Same drawing style as the reference image: flat shapes with fine grain texture, clean lines, soft shading, vivid saturated palette of deep teal, warm coral, sunny yellow, sand and navy. Ignore the characters of the reference. Each tile is one separate scene that fills its whole tile: the most recognisable landmark, skyline, old quarter or natural setting of ONE city, true to that place and its climate, a single clear subject, with varied skies (dawn, midday, sunset, starry night) from tile to tile. For a little-known town, its typical local houses and landscape. No people, no flags, no religious ceremonies, no text, no letters, no numbers, no captions anywhere.\nCities, left to right, one per tile:\nRow 1: Paraty (Brazil): white colonial houses with coloured doors along a cobbled flooded street, sailing boats; Ouro Preto (Brazil): baroque churches and white houses on steep green hills; Armação dos Búzios (Brazil): fishing boats in a small bay with a rocky peninsula; Foz do Iguaçu (Brazil): the immense horseshoe of Iguazu waterfalls in the jungle with a rainbow; Porto de Galinhas (Brazil): natural pools in a reef with sail rafts; Olinda (Brazil): coloured colonial houses on a hill above the sea with palms; Gramado (Brazil): half-timbered alpine style houses with hydrangeas.\nRow 2: Petrópolis (Brazil): a pink imperial palace in gardens; Lençóis (Brazil): flat-topped table mountains above a green valley; Barreirinhas (Brazil): white sand dunes with blue rain lagoons; Bonito (Brazil): crystal clear blue river with fish in the forest; Porto Seguro (Brazil): coloured small houses and tropical beach; Fernando de Noronha (Brazil): twin rocky peaks rising from a turquoise sea; Alter do Chão (Brazil): white sand river beach with thatched huts in the Amazon.\nRow 3: San Carlos de Bariloche (Argentina): a stone and wood alpine hall by a deep blue lake with snowy Andes; Ushuaïa (Argentina): red and white striped lighthouse on a rocky islet with snowy mountains; El Calafate (Argentina): the huge blue front of Perito Moreno glacier falling into a lake; El Chaltén (Argentina): the sharp granite spires of Fitz Roy at dawn; Puerto Iguazú (Argentina): a walkway above roaring jungle waterfalls with a toucan; Puerto Madryn (Argentina): southern right whale tail in front of ochre cliffs; Cafayate (Argentina): vineyards under red rock canyons.\nRow 4: Purmamarca (Argentina): the hill of seven colours behind a small adobe village; Tigre (Argentina): wooden houses on stilts in a green river delta; San Pedro de Atacama (Chile): moon-like desert valley with a volcano and a white adobe church; Puerto Natales (Chile): three granite towers above a turquoise glacial lake; Pucón (Chile): snow-capped smoking volcano above a lake; Puerto Varas (Chile): lake with a red and white wooden church and a perfect snowy volcano; Castro (Chile): colourful wooden houses on stilts at the water edge.\nRow 5: Hanga Roa (Chile): row of moai stone statues on a grassy shore; Ollantaytambo (Peru): great Inca stone terraces above a village; Paracas (Peru): red desert cliffs falling into the sea with pelicans; Nazca (Peru): giant hummingbird line drawing in the desert seen from above; Salento (Colombia): very tall wax palms in a misty green valley; Guatapé (Colombia): a giant granite rock with a zigzag staircase above lake islands; Villa de Leyva (Colombia): a vast cobbled square with white colonial houses.\nRow 6: Baños (Ecuador): a swing above a deep green valley with a volcano; Puerto Ayora (Ecuador): giant tortoise and marine iguana on a volcanic shore; Uyuni (Bolivia): endless white salt flat mirroring the sky; Copacabana (Bolivia): white church with domes by the deep blue Lake Titicaca; Punta del Este (Uruguay): giant concrete fingers emerging from a sandy beach; Los Roques (Venezuela): coral lagoon with pelicans and a small wooden boat; Canaima (Venezuela): the highest waterfall falling from a flat-topped mountain.",
+  "ajout": true
  }
 ]

@@ -57,10 +57,13 @@ Dans un quartier très dense, seuls les lieux les mieux décrits restent (`DENSE
 - **Villes du monde** : [GeoNames](https://www.geonames.org/), CC BY 4.0 (`geonames.py`). Noms français : GeoNames et Wikidata (CC0). Cent villes au moins par pays, ou toutes les siennes (micro-États, îles).
 - **Villes du monde que GeoNames n'a pas** : Wikidata (CC0, `monde/habites.py`) puis © les contributeurs d'OpenStreetMap (ODbL, `places.jsonl`),
   triées et dédoublonnées par `monde/autres.py`, qui écrit `autres.json` pour `villes.py`. Leur région n'est écrite que si les dix villes voisines disent la même.
-- **Lieux** : Wikidata (CC0). Entrent ceux d'un genre connu (`GENRES`), avec un point, une photo, au moins un article, et qui existent encore. « Connu » veut dire « nombre d'articles », jamais « bien noté ».
+- **Lieux** : Wikidata (CC0). Entrent ceux d'un genre connu (`GENRES`), avec un point, une photo, au moins un article, et qui existent encore. « Connu » vient de la popularité mesurée (`docs/popularite/`), jamais « bien noté ».
+- **Lieux des guides de voyage** (`guides.py`) : ce que deux éditions de Wikivoyage citent et que `lieux.py` n'a pas, faute d'une nature dans sa liste (Grand Central, Lombard Street, la Recoleta, le Capitole) ; ils entrent toujours. Une ville entière n'est jamais un lieu, même si sa fiche dit aussi « quartier » ou « station balnéaire » (`VILLES`).
+- **`connus.json`** (tenu à la main) : lieux très connus dont la fiche est mal rangée (`lieux` : nature et nom), et fiches à écarter (`ecartes`, avec la raison).
+- **Deuxième photo** : quand la photo de la fiche n'a pas d'auteur ou de licence, `ranger.py` essaie celle de l'article.
 - **Photos** : Wikimedia Commons, auteur et licence lus un par un. Sans crédit, le lieu n'entre pas.
 - **Insolites** : fiches Wikidata qui portent un identifiant de lieu curieux (P7772, CC0), leur phrase française comprise. Jamais le texte ni les images du site d'où vient l'identifiant.
-- **Dessins** : planches de vingt villes générées avec Higgsfield (deux crédits la planche), découpées par `planches.py`. Toujours marqués « Illustration ».
+- **Dessins** : planches de vingt villes générées avec Higgsfield (deux crédits la planche), découpées par `planches.py`. Toujours marqués « Illustration ». `ajouts.json` : villes ajoutées ensuite, 42 par planche, nouvelles planches toujours à la FIN (`planches.py ajouter`).
 - **Fuseaux** : GeoNames. **Noms français et monnaies des pays** : `fuseaux.js` (paquets npm `tz-lookup` et `country-to-currency`), qui écrit `pays.json`.
 
 Jamais de prix, d'horaires ni d'adresse ; pas de restaurants (ils viennent d'OpenStreetMap, dans le catalogue du séjour).
@@ -71,7 +74,8 @@ Jamais de prix, d'horaires ni d'adresse ; pas de restaurants (ils viennent d'Ope
 export VILLES_CACHE=/chemin/hors/du/projet GEONAMES=/chemin/des/telechargements
 python3 -Iu docs/villes/geonames.py
 python3 -Iu docs/villes/villes.py
-python3 -Iu docs/villes/lieux.py france    # puis europe, puis monde
+python3 -Iu docs/villes/lieux.py france    # puis europe, amerique (le continent ENTIER, case par case), monde
+python3 -Iu docs/villes/guides.py          # puis docs/popularite/popularite.py
 python3 -Iu docs/villes/insolites.py
 python3 -Iu docs/villes/grandes.py
 python3 -Iu docs/villes/pays.py choisir    # les photos à créditer d'abord

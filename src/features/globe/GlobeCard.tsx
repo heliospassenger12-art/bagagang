@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { catalogPlacesOf } from '@/data/catalog';
-import { DESTINATION_COUNTRIES, DESTINATIONS, placeInCountry, writtenPlace } from '@/data/destinations';
+import { ALL_COUNTRIES, DESTINATIONS, placeInCountry, writtenPlace } from '@/data/destinations';
 import type { LiveNetwork } from '@/data/transport/liveNetworks';
 import { cityNetworkAt, cityNetworkOf, isLive, type PlanNetwork } from '@/data/transport/planNetworks';
 import { findDestination } from '@/domain/destinations';
@@ -201,7 +201,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
 
   if (marker.kind === 'resort' && marker.resort) {
     const resort = marker.resort;
-    const facts = [DESTINATION_COUNTRIES[resort.country]?.name, skiAltitudeLabel(resort)].filter(Boolean).join(' · ');
+    const facts = [ALL_COUNTRIES[resort.country]?.name, skiAltitudeLabel(resort)].filter(Boolean).join(' · ');
     return (
       <View style={frame} onLayout={onLayout} testID="globe-card-resort">
         <View style={[styles.row, { gap: spacing.md }]}>

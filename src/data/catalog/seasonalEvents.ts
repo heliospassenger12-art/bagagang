@@ -1,11 +1,39 @@
 /**
  * FICHIER GÉNÉRÉ par `docs/destinations/events.py` depuis `events.json` — ne pas l'éditer à la main.
- * Rendez-vous éphémères : 92 fêtes, festivals et marchés dans 38 villes. Texte : début de l'article
+ * Rendez-vous éphémères : 188 fêtes, festivals et marchés dans 108 villes. Texte : début de l'article
  * Wikipédia (fr), CC BY-SA 4.0. Période : relevée dans le même article, citation vérifiée mot pour mot.
  */
 import type { SeasonalEvent } from '@/domain/seasonalEvents';
 
 export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
+ {
+  "id": "aguascalientes-feria-de-san-marcos",
+  "city": "aguascalientes",
+  "name": "Feria de San Marcos",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife",
+   "family"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 4,
+    "part": "mid"
+   },
+   "until": {
+    "month": 5,
+    "part": "early"
+   }
+  },
+  "description": "La Feria nationale de San Marcos est une fête nationale mexicaine qui a lieu à Aguascalientes, État de Mexique chaque année à partir de la mi-avril. Elle dure généralement trois semaines. C'est la plus ancienne et la plus importante feria du Mexique. Elle est née en 1604.",
+  "wikipedia": "Feria nationale de San Marcos",
+  "at": [
+   21.8808,
+   -102.2961
+  ]
+ },
  {
   "id": "amsterdam-fete-du-roi-koningsdag",
   "city": "amsterdam",
@@ -23,6 +51,51 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "La fête du Roi ou le jour du Roi (en néerlandais : Koningsdag), précédemment la fête de la Reine ou le jour de la Reine (Koninginnedag), est la fête nationale du royaume des Pays-Bas, marquant l'anniversaire du monarque.",
   "wikipedia": "Fête du Roi (Pays-Bas)"
+ },
+ {
+  "id": "anchorage-depart-de-l-iditarod",
+  "city": "anchorage",
+  "name": "Départ de l'Iditarod",
+  "kind": "sport",
+  "themes": [
+   "sport",
+   "nature"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 3,
+   "nth": 1,
+   "weekday": 6,
+   "from": 0,
+   "until": 0
+  },
+  "description": "L'Iditarod Trail Sled Dog Race, souvent raccourci en Iditarod, est une course annuelle de traîneaux à chiens de 1 757 km en Alaska, entre Anchorage et Nome principalement à travers la taïga. Elle commence le premier samedi du mois de mars et dure généralement entre 8 et 15 jours.",
+  "wikipedia": "Iditarod Trail Sled Dog Race",
+  "at": [
+   61.2167,
+   -149.8936
+  ]
+ },
+ {
+  "id": "aparecida-fete-de-notre-dame-d-aparecida",
+  "city": "aparecida",
+  "name": "Fête de Notre-Dame d'Aparecida",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "10-12",
+   "until": "10-12"
+  },
+  "description": "Son sanctuaire se situe à Aparecida, dans l'État de São Paulo, et sa fête est célébrée tous les ans le 12 octobre.",
+  "wikipedia": "Notre-Dame d'Aparecida",
+  "at": [
+   -22.8515,
+   -45.2341
+  ]
  },
  {
   "id": "arezzo-giostra-del-saracino-juin",
@@ -90,6 +163,31 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Festival d'Athènes-Épidaure"
  },
  {
+  "id": "austin-south-by-southwest-sxsw",
+  "city": "austin",
+  "name": "South by Southwest (SXSW)",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 3
+   },
+   "until": {
+    "month": 3
+   }
+  },
+  "description": "South by Southwest (abrégé SXSW) est un ensemble de festivals de musique (SXSW Music), de cinéma (SXSW Film) et de médias interactifs (SXSW Interactive) se tenant chaque année depuis 1987 au mois de mars à Austin (Texas, États-Unis), principalement au Austin Convention Center.",
+  "wikipedia": "South by Southwest",
+  "at": [
+   30.3,
+   -97.7333
+  ]
+ },
+ {
   "id": "barcelona-la-merce",
   "city": "barcelona",
   "name": "La Mercè",
@@ -149,6 +247,27 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Sónar est un festival de musique électronique, organisé annuellement à Barcelone, en Espagne. Il promeut les arts numériques, l'art du mix et la musique électronique.",
   "wikipedia": "Sónar"
+ },
+ {
+  "id": "barranquilla-carnaval-de-barranquilla",
+  "city": "barranquilla",
+  "name": "Carnaval de Barranquilla",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "easter",
+   "from": -50,
+   "until": -47
+  },
+  "description": "Le Carnaval de Barranquilla est la fête folklorique et culturelle la plus importante de Barranquilla et de Colombie. Cette tradition remonte au XIXe siècle. Ce carnaval est le troisième au niveau mondial après ceux de Rio de Janeiro et Venise.",
+  "wikipedia": "Carnaval de Barranquilla",
+  "at": [
+   10.9833,
+   -74.8019
+  ]
  },
  {
   "id": "berlin-berlinale",
@@ -379,6 +498,229 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Sziget Festival"
  },
  {
+  "id": "buenos-aires-bafici",
+  "city": "buenos-aires",
+  "name": "BAFICI",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 4
+   },
+   "until": {
+    "month": 4
+   }
+  },
+  "description": "Le Festival international du cinéma indépendant de Buenos Aires (Buenos Aires Festival Internacional de Cine Independiente, abrégé en BAFICI), est une manifestation culturelle consacrée au cinéma indépendant qui se déroule chaque année au mois d'avril à Buenos Aires, en Argentine, depuis 1999.",
+  "wikipedia": "Festival international du cinéma indépendant de Buenos Aires",
+  "at": [
+   -34.5997,
+   -58.3819
+  ]
+ },
+ {
+  "id": "buenos-aires-fete-du-25-mai",
+  "city": "buenos-aires",
+  "name": "Fête du 25 Mai",
+  "kind": "celebration",
+  "themes": [
+   "history",
+   "localCulture"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "05-25",
+   "until": "05-25"
+  },
+  "description": "Le 25 mai, date de la constitution du premier gouvernement patriote, est commémoré chaque année comme un événement patriotique en Argentine, avec le statut de fête nationale, reconnu par la loi 21.329.",
+  "wikipedia": "Révolution de Mai",
+  "at": [
+   -34.5997,
+   -58.3819
+  ]
+ },
+ {
+  "id": "calgary-stampede-de-calgary",
+  "city": "calgary",
+  "name": "Stampede de Calgary",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "family",
+   "sport"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7
+   },
+   "until": {
+    "month": 7
+   }
+  },
+  "description": "Le Stampede de Calgary, aussi appelé rodéo de Calgary se vante d'être « le plus grand spectacle extérieur du monde » (The Greatest Outdoor show on Earth).",
+  "wikipedia": "Stampede de Calgary",
+  "at": [
+   51.0475,
+   -114.0625
+  ]
+ },
+ {
+  "id": "cali-feria-de-cali",
+  "city": "cali",
+  "name": "Feria de Cali",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "nightlife"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "12-25",
+   "until": "12-30"
+  },
+  "description": "La Feria de Cali, est une fête célébrée depuis 1957 dans la ville de Cali, en Colombie. Elle est considérée par les habitants comme « un des meilleurs festivals musicaux du continent américain ». Elle se déroule annuellement entre le 25 et le 30 décembre.",
+  "wikipedia": "Feria de Cali",
+  "at": [
+   3.44,
+   -76.5197
+  ]
+ },
+ {
+  "id": "caraquet-festival-acadien-de-caraquet",
+  "city": "caraquet",
+  "name": "Festival acadien de Caraquet",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 8
+   },
+   "until": {
+    "month": 8
+   }
+  },
+  "description": "Le Festival acadien de Caraquet a lieu en août depuis 1962 au Nouveau-Brunswick. Il est classé parmi les 100 événements majeurs en Amérique du Nord par le palmarès de l’American Bus Association durant plusieurs années de suite.",
+  "wikipedia": "Festival acadien de Caraquet",
+  "at": [
+   47.7853,
+   -64.9592
+  ]
+ },
+ {
+  "id": "carthagene-des-indes-festival-du-film-de-carthagene",
+  "city": "carthagene-des-indes",
+  "name": "Festival du film de Carthagène",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2,
+    "part": "late"
+   },
+   "until": {
+    "month": 3,
+    "part": "early"
+   }
+  },
+  "description": "Le festival international du film de Carthagène (ou FICCI, pour le nom officiel en espagnol : Festival Internacional de Cine de Cartagena de Indias) est un festival de cinéma international fondé en 1960 et basé à Carthagène des Indes en Colombie.",
+  "wikipedia": "Festival international du film de Carthagène",
+  "at": [
+   10.4236,
+   -75.5253
+  ]
+ },
+ {
+  "id": "cayenne-carnaval-de-guyane",
+  "city": "cayenne",
+  "name": "Carnaval de Guyane",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1
+   },
+   "until": {
+    "month": 3
+   }
+  },
+  "description": "Le carnaval de Guyane est l'un des évènements majeurs de la Guyane. Il se déroule entre l'Épiphanie le premier dimanche de janvier, et le mercredi des Cendres en février ou en mars.",
+  "wikipedia": "Carnaval de Guyane",
+  "at": [
+   4.9386,
+   -52.335
+  ]
+ },
+ {
+  "id": "cheyenne-cheyenne-frontier-days",
+  "city": "cheyenne",
+  "name": "Cheyenne Frontier Days",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "sport",
+   "family"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7,
+    "part": "late"
+   },
+   "until": {
+    "month": 7,
+    "part": "late"
+   }
+  },
+  "description": "Les Cheyenne Frontier Days sont un rodéo organisé, chaque année depuis 1897, à Cheyenne dans le Wyoming (États-Unis). Il prétend être l'un des plus grands rodéos en plein air et de la célébration de l'Ouest dans le monde.",
+  "wikipedia": "Cheyenne Frontier Days",
+  "at": [
+   41.1456,
+   -104.8019
+  ]
+ },
+ {
+  "id": "chicago-lollapalooza",
+  "city": "chicago",
+  "name": "Lollapalooza",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7,
+    "part": "late"
+   },
+   "until": {
+    "month": 8,
+    "part": "early"
+   }
+  },
+  "description": "Lollapalooza est un festival de musique annuel de quatre jours qui se tient au Grant Park de Chicago. Les genres musicaux joués incluent, sans s'y limiter, le rock alternatif, le heavy metal, le punk rock, le hip-hop et la musique électronique. Il accueille environ 400 000 participants chaque année.",
+  "wikipedia": "Lollapalooza",
+  "at": [
+   41.8819,
+   -87.6278
+  ]
+ },
+ {
   "id": "cologne-carnaval-de-cologne",
   "city": "cologne",
   "name": "Carnaval de Cologne",
@@ -395,6 +737,27 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Le carnaval de Cologne est une fête de la ville de Cologne en Allemagne s'inscrivant dans le contexte du carnaval rhénan, considérée par ses participants comme la cinquième saison de l'année et comme la fête la plus importante après Noël.",
   "wikipedia": "Carnaval de Cologne"
+ },
+ {
+  "id": "copacabana-fete-de-la-vierge-de-la-candelaria",
+  "city": "copacabana",
+  "name": "Fête de la Vierge de la Candelaria",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "02-02",
+   "until": "02-02"
+  },
+  "description": "La fête de la Vierge de la Candelaria est célébrée le 2 février.",
+  "wikipedia": "Notre-Dame de Copacabana",
+  "at": [
+   -16.1656,
+   -69.0856
+  ]
  },
  {
   "id": "copenhagen-copenhagen-jazz-festival",
@@ -437,6 +800,76 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "La fête des patios de Cordoue est un concours de cours intérieures célébré à Cordoue (Espagne) pendant la deuxième et troisième semaine du mois de mai. Les habitants ouvrent gratuitement leurs cours à la visite.",
   "wikipedia": "Fête des patios de Cordoue"
+ },
+ {
+  "id": "cuzco-inti-raymi",
+  "city": "cuzco",
+  "name": "Inti Raymi",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "06-24",
+   "until": "06-24"
+  },
+  "description": "Inti Raymi, la fête du soleil (en langue Quechua : Inti–Soleil et Raymi–fête ou cérémonie), est à l’origine, une cérémonie religieuse Inca en l’honneur du solstice d'hiver dans les pays andins de l’hémisphère Sud.",
+  "wikipedia": "Inti Raymi",
+  "at": [
+   -13.5169,
+   -71.9786
+  ]
+ },
+ {
+  "id": "cuzco-pelerinage-de-quyllurit-i",
+  "city": "cuzco",
+  "name": "Pèlerinage de Quyllurit'i",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nature"
+  ],
+  "window": {
+   "type": "easter",
+   "from": 58,
+   "until": 58
+  },
+  "description": "Le Quyllurit’i, qui peut être traduit par « festival des neiges », est un pèlerinage au sanctuaire du «Seigneur de Quyllurit’i» qui regroupe chaque année environ 90 000 personnes de la région de Cuzco, cinquante-huit jours après la célébration du dimanche de Pâques.",
+  "wikipedia": "Quyllurit'i",
+  "at": [
+   -13.5169,
+   -71.9786
+  ]
+ },
+ {
+  "id": "desert-de-black-rock-burning-man",
+  "city": "desert-de-black-rock",
+  "name": "Burning Man",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "photo",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 8,
+    "part": "late"
+   },
+   "until": {
+    "month": 9,
+    "part": "early"
+   }
+  },
+  "description": "Burning Man (ou le Burning Man), aussi abrégé BM, est un grand rassemblement, qui se tient chaque année dans le désert de Black Rock au Nevada (États-Unis) pendant neuf jours. Il a lieu la dernière semaine d'août, le premier lundi de septembre étant férié aux États-Unis (fête du travail).",
+  "wikipedia": "Burning Man",
+  "at": [
+   40.8831,
+   -119.0639
+  ]
  },
  {
   "id": "dublin-bloomsday",
@@ -611,6 +1044,402 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Scoppio del Carro"
  },
  {
+  "id": "fort-de-france-carnaval-de-martinique",
+  "city": "fort-de-france",
+  "name": "Carnaval de Martinique",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife",
+   "photo"
+  ],
+  "window": {
+   "type": "easter",
+   "from": -50,
+   "until": -46
+  },
+  "description": "Le carnaval de Martinique se déroule du samedi au mercredi de la semaine des jours gras précédant le carême ; notamment le dimanche gras (présentation des reines du carnaval), le lundi gras (défilé des mariages burlesques costumés en travestis)…",
+  "wikipedia": "Carnaval de Martinique",
+  "at": [
+   14.6135,
+   -61.0644
+  ]
+ },
+ {
+  "id": "fort-de-france-tour-des-yoles-rondes",
+  "city": "fort-de-france",
+  "name": "Tour des yoles rondes",
+  "kind": "sport",
+  "themes": [
+   "water",
+   "localCulture",
+   "sport"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7,
+    "part": "late"
+   },
+   "until": {
+    "month": 8,
+    "part": "early"
+   }
+  },
+  "description": "Le tour de la Martinique des yoles rondes est une course de yoles rondes de plusieurs jours autour de la Martinique. Il a lieu tous les ans entre la fin du mois de juillet et le début du mois d'août.",
+  "wikipedia": "Tour de la Martinique des yoles rondes",
+  "at": [
+   14.6135,
+   -61.0644
+  ]
+ },
+ {
+  "id": "gramado-festival-du-film-de-gramado",
+  "city": "gramado",
+  "name": "Festival du film de Gramado",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 8
+   },
+   "until": {
+    "month": 8
+   }
+  },
+  "description": "Le Festival du cinéma brésilien et latino-américain de Gramado (Festival de Gramado en portugais) est un festival de cinéma latino-américain du Brésil.",
+  "wikipedia": "Festival du film de Gramado",
+  "at": [
+   -29.3789,
+   -50.8739
+  ]
+ },
+ {
+  "id": "grand-bourg-terre-de-blues-marie-galante",
+  "city": "grand-bourg",
+  "name": "Terre de blues (Marie-Galante)",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife"
+  ],
+  "window": {
+   "type": "easter",
+   "from": 48,
+   "until": 50
+  },
+  "description": "Le festival de Marie-Galante, Terre de blues est un festival de musique français créé en 2000 à Marie-Galante, en Guadeloupe nommé à l'origine Créole Blues. En 2013 il accueillait 13 000 festivaliers.",
+  "wikipedia": "Terre de blues",
+  "at": [
+   15.8833,
+   -61.3167
+  ]
+ },
+ {
+  "id": "hanga-roa-festival-tapati",
+  "city": "hanga-roa",
+  "name": "Festival Tapati",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "sport"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2,
+    "part": "early"
+   },
+   "until": {
+    "month": 2,
+    "part": "early"
+   }
+  },
+  "description": "Le festival tapati (semaine de l'Ile de Pâques en rapa nui) est un festival culturel se tenant depuis 1975 chaque année durant les dix premiers jours de février sur l'Ile de Pâques. Le but de ce festival est de conserver la culture et les traditions rapa nui.",
+  "wikipedia": "Festival tapati",
+  "at": [
+   -27.1492,
+   -109.4323
+  ]
+ },
+ {
+  "id": "indianapolis-500-miles-d-indianapolis",
+  "city": "indianapolis",
+  "name": "500 miles d'Indianapolis",
+  "kind": "sport",
+  "themes": [
+   "sport"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 5,
+    "part": "late"
+   },
+   "until": {
+    "month": 5,
+    "part": "late"
+   }
+  },
+  "description": "Les 500 miles d'Indianapolis — aussi appelés Indianapolis 500 ou Indy 500 — sont une compétition automobile américaine disputée chaque année depuis 1911 sur l'Indianapolis Motor Speedway à Speedway (une petite enclave entièrement entourée par la ville d'Indianapolis), dans l'État de l'Indiana…",
+  "wikipedia": "500 miles d'Indianapolis",
+  "at": [
+   39.7686,
+   -86.1581
+  ]
+ },
+ {
+  "id": "indio-festival-de-coachella",
+  "city": "indio",
+  "name": "Festival de Coachella",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 4,
+    "part": "mid"
+   },
+   "until": {
+    "month": 4,
+    "part": "late"
+   }
+  },
+  "description": "Le Coachella Valley Music and Arts Festival (en français : « Festival de musique et d'arts de la vallée de Coachella », plus communément appelé « Festival de Coachella » ou « Coachella »), est une manifestation lancée par le groupe de musique Pearl Jam et organisée, depuis 1999…",
+  "wikipedia": "Coachella Festival",
+  "at": [
+   33.72,
+   -116.2319
+  ]
+ },
+ {
+  "id": "jacmel-carnaval-de-jacmel",
+  "city": "jacmel",
+  "name": "Carnaval de Jacmel",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "art",
+   "photo"
+  ],
+  "window": {
+   "type": "easter",
+   "from": -56,
+   "until": -56
+  },
+  "description": "Le carnaval de Jacmel est l'une des festivités populaires d'Haïti.",
+  "wikipedia": "Carnaval de Jacmel",
+  "at": [
+   18.2342,
+   -72.5347
+  ]
+ },
+ {
+  "id": "joliette-festival-de-lanaudiere",
+  "city": "joliette",
+  "name": "Festival de Lanaudière",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7
+   },
+   "until": {
+    "month": 8
+   }
+  },
+  "description": "Le Festival de Lanaudière est le plus luxueux et célèbre festival de musique classique au Canada. Il se déroule annuellement au Québec, dans la région de Lanaudière, à une cinquantaine de kilomètres au nord de Montréal.",
+  "wikipedia": "Festival de Lanaudière",
+  "at": [
+   46.0167,
+   -73.45
+  ]
+ },
+ {
+  "id": "la-havane-festival-du-nouveau-cinema-latino-americain",
+  "city": "la-havane",
+  "name": "Festival du nouveau cinéma latino-américain",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 12
+   },
+   "until": {
+    "month": 12
+   }
+  },
+  "description": "Le Festival international du nouveau cinéma latino-américain de La Havane (Festival Internacional del Nuevo Cine Latinoamericano de La Habana) est, depuis sa création en 1979, l'un des plus importants festivals de cinéma latino-américain. Il a lieu en décembre.",
+  "wikipedia": "Festival international du nouveau cinéma latino-américain de La Havane",
+  "at": [
+   23.1388,
+   -82.3573
+  ]
+ },
+ {
+  "id": "la-nouvelle-orleans-mardi-gras-de-la-nouvelle-orleans",
+  "city": "la-nouvelle-orleans",
+  "name": "Mardi gras de La Nouvelle-Orléans",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1
+   },
+   "until": {
+    "month": 3
+   }
+  },
+  "description": "Le carnaval de La Nouvelle-Orléans, aussi connu sous le nom de Mardi gras de la Nouvelle-Orléans, est un carnaval qui a lieu chaque année à La Nouvelle-Orléans, en Louisiane. Le carnaval se déroule avant le Carême.",
+  "wikipedia": "Carnaval de La Nouvelle-Orléans",
+  "at": [
+   29.9761,
+   -90.0783
+  ]
+ },
+ {
+  "id": "la-paz-foire-des-alasitas",
+  "city": "la-paz",
+  "name": "Foire des Alasitas",
+  "kind": "market",
+  "themes": [
+   "markets",
+   "localCulture"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "01-24",
+   "until": "02-23"
+  },
+  "description": "Les Alasitas ou la foire des Alasitas ou Alacita, Alacitas, Alasita (en espagnol : Feria de las Alasitas) est un événement culturel durant un mois et débutant le 24 janvier à La Paz en Bolivie.",
+  "wikipedia": "Alasitas",
+  "at": [
+   -16.4958,
+   -68.1333
+  ]
+ },
+ {
+  "id": "lafayette-festival-international-de-louisiane",
+  "city": "lafayette",
+  "name": "Festival international de Louisiane",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 4
+   },
+   "until": {
+    "month": 4
+   }
+  },
+  "description": "Le Festival international de Louisiane est un festival musical francophone qui se déroule dans la ville de Lafayette dans la région de l'Acadiane en Louisiane aux États-Unis depuis 1986.",
+  "wikipedia": "Festival international de Louisiane",
+  "at": [
+   30.2431,
+   -92.0126
+  ]
+ },
+ {
+  "id": "latacunga-mama-negra-novembre",
+  "city": "latacunga",
+  "name": "Mama Negra (novembre)",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 11,
+    "part": "early"
+   },
+   "until": {
+    "month": 11,
+    "part": "early"
+   }
+  },
+  "description": "Le festival de la Mama Negra est une fête célébrée à Latacunga en Équateur.",
+  "wikipedia": "Mama Negra",
+  "at": [
+   -0.9333,
+   -78.6167
+  ]
+ },
+ {
+  "id": "latacunga-mama-negra-septembre",
+  "city": "latacunga",
+  "name": "Mama Negra (septembre)",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 9,
+    "part": "early"
+   },
+   "until": {
+    "month": 9,
+    "part": "early"
+   }
+  },
+  "description": "Le festival de la Mama Negra est une fête célébrée à Latacunga en Équateur.",
+  "wikipedia": "Mama Negra",
+  "at": [
+   -0.9333,
+   -78.6167
+  ]
+ },
+ {
+  "id": "lima-procession-du-seigneur-des-miracles",
+  "city": "lima",
+  "name": "Procession du Seigneur des Miracles",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 10
+   },
+   "until": {
+    "month": 10
+   }
+  },
+  "description": "En octobre, l'image du Christ crucifié déplace chaque année des millions de fidèles lors d'une extraordinaire procession qui parcourt les rues de Lima depuis 1687, en entraînant des bénédictions d'union, d'espoir, de ferveur catholique et de tradition.",
+  "wikipedia": "Seigneur des Miracles",
+  "at": [
+   -12.06,
+   -77.0375
+  ]
+ },
+ {
   "id": "london-carnaval-de-notting-hill",
   "city": "london",
   "name": "Carnaval de Notting Hill",
@@ -695,6 +1524,30 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Trooping the Colour (« salut aux couleurs » en français, à l'origine « ralliement au drapeau ») est un rassemblement militaire datant de 1748 et visant à célébrer l'anniversaire officiel du souverain britannique.",
   "wikipedia": "Trooping the Colour"
+ },
+ {
+  "id": "louisville-kentucky-derby",
+  "city": "louisville",
+  "name": "Kentucky Derby",
+  "kind": "sport",
+  "themes": [
+   "sport",
+   "localCulture"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 5,
+   "nth": 1,
+   "weekday": 6,
+   "from": 0,
+   "until": 0
+  },
+  "description": "Le Kentucky Derby est une course hippique de chevaux se déroulant au mois de mai sur l'hippodrome de Churchill Downs, à Louisville, dans le Kentucky aux États-Unis. Il s'agit d'une course de groupe I réservée aux chevaux de 3 ans.",
+  "wikipedia": "Kentucky Derby",
+  "at": [
+   38.2561,
+   -85.7514
+  ]
  },
  {
   "id": "lucca-lucca-comics-games",
@@ -1046,6 +1899,32 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Fête de San Isidro (Madrid)"
  },
  {
+  "id": "marigot-carnaval-de-marigot",
+  "city": "marigot",
+  "name": "Carnaval de Marigot",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1
+   },
+   "until": {
+    "month": 3
+   }
+  },
+  "description": "Le carnaval de Saint-Martin regroupe les fêtes de carnaval de l'île de Saint-Martin, dans les Petites Antilles.",
+  "wikipedia": "Carnaval de Saint-Martin",
+  "at": [
+   18.0729,
+   -63.0844
+  ]
+ },
+ {
   "id": "marseille-fete-de-la-musique",
   "city": "marseille",
   "name": "Fête de la musique",
@@ -1061,6 +1940,325 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "La Fête de la musique a lieu à travers le monde le 21 juin (date qui coïncide le plus souvent avec le solstice d'été dans l'hémisphère nord et le jour le plus long), principalement le soir et la nuit jusqu'au lendemain matin.",
   "wikipedia": "Fête de la musique"
+ },
+ {
+  "id": "merida-feria-del-sol",
+  "city": "merida",
+  "name": "Feria del Sol",
+  "kind": "festival",
+  "themes": [
+   "localCulture"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2
+   },
+   "until": {
+    "month": 2
+   }
+  },
+  "description": "La feria del Sol, aussi connue sous le nom de Carnaval Taurino de America, est un festival culturel à vocation internationale qui se déroule dans la ville de Mérida au Venezuela.",
+  "wikipedia": "Feria del Sol (Mérida)",
+  "at": [
+   8.5702,
+   -71.1802
+  ]
+ },
+ {
+  "id": "mexico-fete-de-l-independance-grito",
+  "city": "mexico",
+  "name": "Fête de l'Indépendance (Grito)",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history",
+   "nightlife"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "09-15",
+   "until": "09-16"
+  },
+  "description": "Le Jour de l'Indépendance (en espagnol : Día de la independencia) est la fête nationale en Mexique, célébrée chaque année du 16 septembre, bien que les principales célébrations, comme le Grito de Dolores, aient lieu dans la nuit du 15 septembre…",
+  "wikipedia": "Jour de l'Indépendance (Mexique)",
+  "at": [
+   19.4325,
+   -99.1316
+  ]
+ },
+ {
+  "id": "mexico-fete-de-la-vierge-de-guadalupe",
+  "city": "mexico",
+  "name": "Fête de la Vierge de Guadalupe",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "12-12",
+   "until": "12-12"
+  },
+  "description": "La Vierge de Guadalupe est une figure du catholicisme en Amérique latine ; sa fête, le 12 décembre, rassemble toutes les nations américaines.",
+  "wikipedia": "Notre-Dame de Guadalupe",
+  "at": [
+   19.4325,
+   -99.1316
+  ]
+ },
+ {
+  "id": "mexico-jour-des-morts",
+  "city": "mexico",
+  "name": "Jour des morts",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "10-31",
+   "until": "11-02"
+  },
+  "description": "Le Jour des morts (en espagnol : Día de Muertos), est une forme particulière de fête des morts chrétienne typique de la culture mexicaine actuelle, qui s'observe aussi dans le sud-ouest des États-Unis parmi la communauté hispanique d'origine mexicaine.",
+  "wikipedia": "Jour des morts (Mexique)",
+  "at": [
+   19.4325,
+   -99.1316
+  ]
+ },
+ {
+  "id": "mexico-las-posadas",
+  "city": "mexico",
+  "name": "Las Posadas",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "family"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "12-16",
+   "until": "12-24"
+  },
+  "description": "Las Posadas est une neuvaine (une prière de dévotion de neuf jours) commémorant le pèlerinage de Joseph et Marie de Nazareth à Bethléem. Elle est surtout célèbre en Amérique latine, au Mexique, au Guatemala, à Cuba, en Espagne et dans la communauté hispaniques aux États-Unis.",
+  "wikipedia": "Las Posadas",
+  "at": [
+   19.4325,
+   -99.1316
+  ]
+ },
+ {
+  "id": "miami-ultra-music-festival",
+  "city": "miami",
+  "name": "Ultra Music Festival",
+  "kind": "festival",
+  "themes": [
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 3
+   },
+   "until": {
+    "month": 3
+   }
+  },
+  "description": "L'Ultra Music Festival (également connu sous l'acronyme UMF, souvent simplement dit « Ultra ») est un festival américain de musique électronique annuel de plein air organisé chaque mois de mars à Miami, en Floride par Ultra Worldwide.",
+  "wikipedia": "Ultra Music Festival",
+  "at": [
+   25.7742,
+   -80.1936
+  ]
+ },
+ {
+  "id": "montevideo-defile-des-llamadas",
+  "city": "montevideo",
+  "name": "Défilé des llamadas",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2
+   },
+   "until": {
+    "month": 2
+   }
+  },
+  "description": "Le Défilé des llamadas est une fête populaire qui a lieu tous les ans au mois de février, pendant le carnaval en Uruguay.",
+  "wikipedia": "Défilé des llamadas",
+  "at": [
+   -34.9059,
+   -56.1913
+  ]
+ },
+ {
+  "id": "montevideo-fete-de-iemanja",
+  "city": "montevideo",
+  "name": "Fête de Iemanja",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "beaches"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2,
+    "part": "early"
+   },
+   "until": {
+    "month": 2,
+    "part": "early"
+   }
+  },
+  "description": "Les premiers jours de février sur les plages de Montevideo, en Uruguay, des centaines de milliers de personnes célèbrent Iemanjá, l'Orixá (manifestation divine) la plus populaire de ce pays d'Amérique du Sud.",
+  "wikipedia": "Iemanja",
+  "at": [
+   -34.9059,
+   -56.1913
+  ]
+ },
+ {
+  "id": "montreal-festival-international-de-jazz-de-montreal",
+  "city": "montreal",
+  "name": "Festival international de jazz de Montréal",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6,
+    "part": "late"
+   },
+   "until": {
+    "month": 7,
+    "part": "early"
+   }
+  },
+  "description": "Le Festival international de jazz de Montréal est un festival mettant en vedette des artistes et musiciens surtout issus du jazz, qui se déroule annuellement au mois de juillet à Montréal depuis 1980.",
+  "wikipedia": "Festival international de jazz de Montréal",
+  "at": [
+   45.5033,
+   -73.5868
+  ]
+ },
+ {
+  "id": "montreal-francos-de-montreal",
+  "city": "montreal",
+  "name": "Francos de Montréal",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6
+   },
+   "until": {
+    "month": 6
+   }
+  },
+  "description": "Les Francos de Montréal (appelées FrancoFolies de Montréal jusqu'en 2017), fondées en 1989, sont un festival de la chanson francophone qui se déroule annuellement à Montréal.",
+  "wikipedia": "Francos de Montréal",
+  "at": [
+   45.5033,
+   -73.5868
+  ]
+ },
+ {
+  "id": "montreal-igloofest",
+  "city": "montreal",
+  "name": "Igloofest",
+  "kind": "festival",
+  "themes": [
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1,
+    "part": "mid"
+   },
+   "until": {
+    "month": 1,
+    "part": "late"
+   }
+  },
+  "description": "Igloofest est un festival de musique électronique, qui a lieu annuellement en janvier à Montréal depuis 2007. La caractéristique de ce festival de musique électronique urbain est qu'il propose une programmation hivernale extérieure.",
+  "wikipedia": "Igloofest",
+  "at": [
+   45.5033,
+   -73.5868
+  ]
+ },
+ {
+  "id": "montreal-montreal-en-lumiere",
+  "city": "montreal",
+  "name": "Montréal en lumière",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "localFood",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2,
+    "part": "mid"
+   },
+   "until": {
+    "month": 3,
+    "part": "mid"
+   }
+  },
+  "description": "Montréal en lumière, fondé en 2000, est un festival annuel se tenant l'hiver dans le Quartier des spectacles à Montréal. Il met en valeur la lumière, les arts et les plaisirs de la table. Il est l'un des plus gros festivals d’hiver au monde. Il est organisé par L'Équipe Spectra.",
+  "wikipedia": "Montréal en lumière",
+  "at": [
+   45.5033,
+   -73.5868
+  ]
+ },
+ {
+  "id": "montreal-osheaga",
+  "city": "montreal",
+  "name": "Osheaga",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7,
+    "part": "late"
+   },
+   "until": {
+    "month": 8,
+    "part": "early"
+   }
+  },
+  "description": "Le Festival musique et arts Osheaga est un festival de musique qui a lieu annuellement à Montréal au Québec (Canada) depuis 2006.",
+  "wikipedia": "Osheaga",
+  "at": [
+   45.5033,
+   -73.5868
+  ]
  },
  {
   "id": "munich-oktoberfest",
@@ -1084,6 +2282,173 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "L'Oktoberfest (« fête d'octobre » en allemand, souvent désignée par les Munichois par die Wiesen, en référence au site sur lequel elle a lieu, la Theresienwiese (cf. ci-après)) est une fête populaire connue dans les pays francophones sous le nom de fête de la bière…",
   "wikipedia": "Oktoberfest"
+ },
+ {
+  "id": "new-york-marathon-de-new-york",
+  "city": "new-york",
+  "name": "Marathon de New York",
+  "kind": "sport",
+  "themes": [
+   "sport"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 11,
+   "nth": 1,
+   "weekday": 0,
+   "from": 0,
+   "until": 0
+  },
+  "description": "Le marathon de New York (en anglais : New York City Marathon) est une course pédestre de 42,195 km empruntant chaque année depuis 1970 les rues de New York. Il fait partie du World Marathon Majors, compétition regroupant sept marathons majeurs.",
+  "wikipedia": "Marathon de New York",
+  "at": [
+   40.7128,
+   -74.0061
+  ],
+  "join": true
+ },
+ {
+  "id": "new-york-marche-des-fiertes",
+  "city": "new-york",
+  "name": "Marche des fiertés",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 6,
+   "nth": -1,
+   "weekday": 0,
+   "from": 0,
+   "until": 0
+  },
+  "description": "La Marche des Fiertés de New York est un événement annuel célébrant la communauté LGBTQ+ de la ville.",
+  "wikipedia": "Marche des fiertés de New York",
+  "at": [
+   40.7128,
+   -74.0061
+  ]
+ },
+ {
+  "id": "new-york-mermaid-parade-de-coney-island",
+  "city": "new-york",
+  "name": "Mermaid Parade de Coney Island",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo",
+   "beaches"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6
+   },
+   "until": {
+    "month": 8
+   }
+  },
+  "description": "Le défilé des sirènes de Coney Island, ou Mermaid Parade de Coney Island, est un événement estival qui a lieu chaque année, depuis 1983, à Coney Island, dans l'arrondissement de Brooklyn, à New York, aux États-Unis.",
+  "wikipedia": "Défilé des sirènes de Coney Island",
+  "at": [
+   40.7128,
+   -74.0061
+  ]
+ },
+ {
+  "id": "new-york-nouvel-an-a-times-square",
+  "city": "new-york",
+  "name": "Nouvel An à Times Square",
+  "kind": "celebration",
+  "themes": [
+   "nightlife",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "12-31",
+   "until": "01-01"
+  },
+  "description": "Times Square Ball est une boule horaire lumineuse ayant un diamètre de 3,7 m située à Times Square, symbole de l'événement organisé dans ce célèbre quartier de New York pour le Nouvel An.",
+  "wikipedia": "Times Square Ball",
+  "at": [
+   40.7128,
+   -74.0061
+  ]
+ },
+ {
+  "id": "new-york-parade-de-thanksgiving-macy-s",
+  "city": "new-york",
+  "name": "Parade de Thanksgiving Macy's",
+  "kind": "celebration",
+  "themes": [
+   "family",
+   "photo"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 11,
+   "nth": 4,
+   "weekday": 4,
+   "from": 0,
+   "until": 0
+  },
+  "description": "La Macy's Thanksgiving Day Parade est un cortège annuel créé par la chaîne de magasins américaine Macy's. Le défilé, d'une durée de trois heures, se tient à New York le jour de Thanksgiving, soit le quatrième jeudi de novembre.",
+  "wikipedia": "Macy's Thanksgiving Day Parade",
+  "at": [
+   40.7128,
+   -74.0061
+  ]
+ },
+ {
+  "id": "new-york-parade-de-la-saint-patrick",
+  "city": "new-york",
+  "name": "Parade de la Saint-Patrick",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "03-17",
+   "until": "03-17"
+  },
+  "description": "La fête de la Saint Patrick (parfois appelée Saint-Patrice en français, Patrick étant l'équivalent anglais de Patrice) est une fête chrétienne qui célèbre saint Patrick, le patron de l’Irlande, chaque 17 mars.",
+  "wikipedia": "Fête de la Saint-Patrick",
+  "at": [
+   40.7128,
+   -74.0061
+  ]
+ },
+ {
+  "id": "new-york-sapin-de-noel-du-rockefeller-center",
+  "city": "new-york",
+  "name": "Sapin de Noël du Rockefeller Center",
+  "kind": "season",
+  "themes": [
+   "family",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 11,
+    "part": "late"
+   },
+   "until": {
+    "month": 12,
+    "part": "late"
+   }
+  },
+  "description": "Le sapin de Noël du Rockefeller Center est l'un des arbres de Noël les plus célèbres des États-Unis. Il est mis en place chaque année à la fin du mois de novembre sur l'esplanade du Rockefeller Center de New York.",
+  "wikipedia": "Sapin de Noël du Rockefeller Center",
+  "at": [
+   40.7128,
+   -74.0061
+  ]
  },
  {
   "id": "nice-carnaval-de-nice",
@@ -1125,6 +2490,127 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Fête de la musique"
  },
  {
+  "id": "oruro-carnaval-d-oruro",
+  "city": "oruro",
+  "name": "Carnaval d'Oruro",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "easter",
+   "from": -50,
+   "until": -47
+  },
+  "description": "Le carnaval d'Oruro est le plus grand événement culturel annuel de Bolivie. Carnaval célébré dans la ville de Oruro, la capitale du folklore du pays, il fait partie du festival Ito en l'honneur du peuple Uru.",
+  "wikipedia": "Carnaval d'Oruro",
+  "at": [
+   -17.9667,
+   -67.1167
+  ]
+ },
+ {
+  "id": "oshkosh-meeting-aerien-d-oshkosh",
+  "city": "oshkosh",
+  "name": "Meeting aérien d'Oshkosh",
+  "kind": "festival",
+  "themes": [
+   "family"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7,
+    "part": "late"
+   },
+   "until": {
+    "month": 7,
+    "part": "late"
+   }
+  },
+  "description": "Le meeting aérien d'Oshkosh ou EAA AirVenture Oshkosh est le plus grand meeting aérien annuel des États-Unis. Il a lieu chaque été à l'aéroport régional Wittman à Oshkosh, au Wisconsin. L'événement est géré par l'Experimental Aircraft Association (EAA), un organisme basé à Oshkosh.",
+  "wikipedia": "Meeting aérien d'Oshkosh",
+  "at": [
+   44.0242,
+   -88.5611
+  ]
+ },
+ {
+  "id": "ottawa-bal-de-neige-winterlude",
+  "city": "ottawa",
+  "name": "Bal de neige (Winterlude)",
+  "kind": "celebration",
+  "themes": [
+   "family",
+   "photo",
+   "localCulture"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2,
+    "part": "early"
+   },
+   "until": {
+    "month": 2,
+    "part": "mid"
+   }
+  },
+  "description": "Le Bal de neige (en anglais : Winterlude) est un festival canadien qui se déroule dans la région d'Ottawa/Gatineau en plein cœur de l'hiver, durant les trois premières fin de semaines du mois de février. Ce festival célèbre de diverses façons, la vie hivernale.",
+  "wikipedia": "Bal de neige",
+  "at": [
+   45.4247,
+   -75.695
+  ]
+ },
+ {
+  "id": "ottawa-festival-canadien-des-tulipes",
+  "city": "ottawa",
+  "name": "Festival canadien des tulipes",
+  "kind": "festival",
+  "themes": [
+   "nature",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 5
+   },
+   "until": {
+    "month": 5
+   }
+  },
+  "description": "Le Festival canadien des tulipes (en anglais : Canadian Tulip Festival, en néerlandais : Festival de Canadese van de Tulp ) est un festival des tulipes qui a lieu chaque année en mai à Ottawa, au Canada.",
+  "wikipedia": "Festival canadien des tulipes",
+  "at": [
+   45.4247,
+   -75.695
+  ]
+ },
+ {
+  "id": "ottawa-fete-du-canada",
+  "city": "ottawa",
+  "name": "Fête du Canada",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "family"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "07-01",
+   "until": "07-01"
+  },
+  "description": "La Fête du Canada, anciennement appelée Jour de la Confédération puis Fête du Dominion (jusqu'en 1982), est un jour férié commémorant la date de formation du Canada.",
+  "wikipedia": "Fête du Canada",
+  "at": [
+   45.4247,
+   -75.695
+  ]
+ },
+ {
   "id": "palermo-fete-de-sainte-rosalie",
   "city": "palermo",
   "name": "Fête de Sainte-Rosalie",
@@ -1140,6 +2626,51 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "La fête de Sainte-Rosalie (en italien : Festino di Santa Rosalia ; en sicilien : Fistinu di Santa Rusulia) est une fête religieuse annuelle célébrée à Palerme chaque année du 10 au 15 juillet depuis 1624.",
   "wikipedia": "Fête de Sainte-Rosalie"
+ },
+ {
+  "id": "paramaribo-ketikoti",
+  "city": "paramaribo",
+  "name": "Ketikoti",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "07-01",
+   "until": "07-01"
+  },
+  "description": "Ketikoti (également écrit Keti-koti ou Keti Koti) est une fête du Suriname célébrant l'abolition de l'esclavage dans l'Empire colonial néerlandais. Elle a lieu tous les 1er juillet. Son nom vient du Sranantongo et signifie littéralement « chaînes brisées ».",
+  "wikipedia": "Ketikoti",
+  "at": [
+   5.8667,
+   -55.1667
+  ]
+ },
+ {
+  "id": "parintins-festival-de-parintins",
+  "city": "parintins",
+  "name": "Festival de Parintins",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 6,
+   "nth": -1,
+   "weekday": 0,
+   "from": -1,
+   "until": 0
+  },
+  "description": "Le festival Folklorique de Parintins est une fête populaire annuelle qui se déroule le dernier weekend de juin, à Parintins, en Amazonie, au Brésil.",
+  "wikipedia": "Festival folklorique de Parintins",
+  "at": [
+   -2.6278,
+   -56.7358
+  ]
  },
  {
   "id": "paris-defile-du-14-juillet",
@@ -1265,6 +2796,107 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Internationaux de France de tennis"
  },
  {
+  "id": "pasadena-rose-parade",
+  "city": "pasadena",
+  "name": "Rose Parade",
+  "kind": "celebration",
+  "themes": [
+   "family",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1,
+    "part": "early"
+   },
+   "until": {
+    "month": 1,
+    "part": "early"
+   }
+  },
+  "description": "La parade du Tournoi des Roses (Rose Parade) est un tournoi de chars fleuris organisés annuellement à Pasadena (Californie).",
+  "wikipedia": "Parade du Tournoi des Roses",
+  "at": [
+   34.1634,
+   -118.1269
+  ]
+ },
+ {
+  "id": "pasto-carnaval-des-noirs-et-blancs",
+  "city": "pasto",
+  "name": "Carnaval des Noirs et Blancs",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "12-28",
+   "until": "01-07"
+  },
+  "description": "Le Carnaval des Noirs et Blancs (Carnaval de Negros y Blancos en espagnol) de San Juan de Pasto, la capitale du département de Nariño frontalier avec l'Équateur, est un des plus beaux et plus importants carnavals colombien avec celui de Barranquilla et de Riosucio.",
+  "wikipedia": "Carnaval des Noirs et Blancs",
+  "at": [
+   1.21,
+   -77.2747
+  ]
+ },
+ {
+  "id": "pendleton-pendleton-round-up",
+  "city": "pendleton",
+  "name": "Pendleton Round-Up",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "sport"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 9,
+    "part": "early"
+   },
+   "until": {
+    "month": 9,
+    "part": "mid"
+   }
+  },
+  "description": "Le Pendleton Round-Up est un rodéo tenu à Pendleton (Oregon) aux États-Unis durant la deuxième semaine complète de septembre chaque année depuis 1910. Le rodéo amène approximativement 50 000 personnes chaque année dans la ville.",
+  "wikipedia": "Pendleton Round-Up",
+  "at": [
+   45.6697,
+   -118.7914
+  ]
+ },
+ {
+  "id": "philipsburg-carnaval-de-sint-maarten",
+  "city": "philipsburg",
+  "name": "Carnaval de Sint Maarten",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 4
+   },
+   "until": {
+    "month": 5
+   }
+  },
+  "description": "Le carnaval de Saint-Martin regroupe les fêtes de carnaval de l'île de Saint-Martin, dans les Petites Antilles.",
+  "wikipedia": "Carnaval de Saint-Martin",
+  "at": [
+   18.029,
+   -63.0447
+  ]
+ },
+ {
   "id": "pisa-gioco-del-ponte",
   "city": "pisa",
   "name": "Gioco del Ponte",
@@ -1283,6 +2915,101 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Le Gioco del Ponte (« jeu du pont ») est une fête traditionnelle qui a lieu à Pise (Italie), sur le Ponte di Mezzo, le dernier samedi de juin.",
   "wikipedia": "Gioco del Ponte"
+ },
+ {
+  "id": "pointe-a-pitre-carnaval-de-guadeloupe",
+  "city": "pointe-a-pitre",
+  "name": "Carnaval de Guadeloupe",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1
+   },
+   "until": {
+    "month": 3
+   }
+  },
+  "description": "Le carnaval est un événement festif et culturel annuel qui se déroule sur deux mois environ, du 1er dimanche de janvier (Épiphanie) au mercredi des Cendres. Chaque dimanche, le carnaval se passe dans une ou plusieurs communes.",
+  "wikipedia": "Carnaval de Guadeloupe",
+  "at": [
+   16.2417,
+   -61.5359
+  ]
+ },
+ {
+  "id": "popayan-semaine-sainte",
+  "city": "popayan",
+  "name": "Semaine sainte",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "easter",
+   "from": -7,
+   "until": 0
+  },
+  "description": "La Semaine Sainte à Popayán est un événement religieux catholique qui a lieu durant la semaine sainte à Popayán, en Colombie. Des processions ont lieu durant cette semaine-là qui commémorent la passion et la mort de Jésus-Christ.",
+  "wikipedia": "Semaine sainte à Popayán",
+  "at": [
+   2.4542,
+   -76.6092
+  ]
+ },
+ {
+  "id": "port-au-prince-carnaval-d-haiti",
+  "city": "port-au-prince",
+  "name": "Carnaval d'Haïti",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2
+   },
+   "until": {
+    "month": 2
+   }
+  },
+  "description": "Le Carnaval d'Haïti (appelé « Mardi gras » ou « Kanaval » en Créole) est l'un des évènements les plus attendus dans le pays. Cette manifestation culturelle se déroule généralement durant le mois de février dans la capitale ou dans d'autres villes d'Haïti.",
+  "wikipedia": "Carnaval d'Haïti",
+  "at": [
+   18.54,
+   -72.3399
+  ]
+ },
+ {
+  "id": "port-d-espagne-carnaval-de-trinite-et-tobago",
+  "city": "port-d-espagne",
+  "name": "Carnaval de Trinité-et-Tobago",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife",
+   "photo"
+  ],
+  "window": {
+   "type": "easter",
+   "from": -48,
+   "until": -47
+  },
+  "description": "Le Carnaval de Trinité-et-Tobago, est un événement annuel qui se tient le lundi et le mardi précédant le mercredi des Cendres à Trinité-et-Tobago. Cet événement est réputé pour ses costumes colorés et ses célébrations festives.",
+  "wikipedia": "Carnaval de Trinité-et-Tobago",
+  "at": [
+   10.6555,
+   -61.508
+  ]
  },
  {
   "id": "prague-printemps-de-prague",
@@ -1308,6 +3035,193 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Festival et concours du Printemps de Prague"
  },
  {
+  "id": "puebla-cinco-de-mayo",
+  "city": "puebla",
+  "name": "Cinco de Mayo",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "05-05",
+   "until": "05-05"
+  },
+  "description": "Le Cinco de Mayo (« cinq mai » en espagnol) commémore la bataille de Puebla, le 5 mai 1862, victoire des forces du gouvernement républicain mexicain, menées par le général Ignacio Zaragoza, sur les forces du gouvernement conservateur mexicain et du corps expéditionnaire du Second Empire français.",
+  "wikipedia": "Cinco de Mayo",
+  "at": [
+   19.0514,
+   -98.2178
+  ]
+ },
+ {
+  "id": "punxsutawney-jour-de-la-marmotte",
+  "city": "punxsutawney",
+  "name": "Jour de la marmotte",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "family"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "02-02",
+   "until": "02-02"
+  },
+  "description": "Le jour de la marmotte (en anglais : Groundhog Day) est un événement célébré en Amérique du Nord le jour de la Chandeleur, soit le 2 février. Selon la tradition, ce jour-là, on doit observer l'entrée du terrier d'une marmotte sortant de son hibernation.",
+  "wikipedia": "Jour de la marmotte",
+  "at": [
+   40.9456,
+   -78.9753
+  ]
+ },
+ {
+  "id": "quebec-carnaval-de-quebec",
+  "city": "quebec",
+  "name": "Carnaval de Québec",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "family",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1,
+    "part": "late"
+   },
+   "until": {
+    "month": 2,
+    "part": "mid"
+   }
+  },
+  "description": "Le Carnaval de Québec est un carnaval d'hiver qui se tient chaque année dans la Ville de Québec au Québec.",
+  "wikipedia": "Carnaval de Québec",
+  "at": [
+   46.8161,
+   -71.2242
+  ]
+ },
+ {
+  "id": "quebec-festival-d-ete-de-quebec",
+  "city": "quebec",
+  "name": "Festival d'été de Québec",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7
+   },
+   "until": {
+    "month": 7
+   }
+  },
+  "description": "Le Festival d'été de Québec (FEQ) est un festival musical extérieur majeur présenté depuis 1968 dans la ville de Québec (Canada).",
+  "wikipedia": "Festival d'été de Québec",
+  "at": [
+   46.8161,
+   -71.2242
+  ]
+ },
+ {
+  "id": "quebec-fete-nationale-du-quebec-saint-jean",
+  "city": "quebec",
+  "name": "Fête nationale du Québec (Saint-Jean)",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "06-24",
+   "until": "06-24"
+  },
+  "description": "La Fête nationale du Québec, encore communément appelée la fête de Saint-Jean-Baptiste, la Saint-Jean-Baptiste ou la Saint-Jean, est la fête nationale des Québécois. Elle est célébrée le 24 juin. À l’origine, cette date était celle de la fête religieuse célébrant la naissance de Jean le Baptiste.",
+  "wikipedia": "Fête nationale du Québec",
+  "at": [
+   46.8161,
+   -71.2242
+  ]
+ },
+ {
+  "id": "quebec-fetes-de-la-nouvelle-france",
+  "city": "quebec",
+  "name": "Fêtes de la Nouvelle-France",
+  "kind": "celebration",
+  "themes": [
+   "history",
+   "localCulture",
+   "family"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 8,
+    "part": "early"
+   },
+   "until": {
+    "month": 8,
+    "part": "early"
+   }
+  },
+  "description": "Les Fêtes de la Nouvelle-France est, depuis 1997, un événement annuel de la ville de Québec célébrant la Nouvelle-France, soit l'Amérique des 17e et 18e siècles. Elles ont lieu dans le Vieux-Québec au début du mois d'août.",
+  "wikipedia": "Fêtes de la Nouvelle-France",
+  "at": [
+   46.8161,
+   -71.2242
+  ]
+ },
+ {
+  "id": "rio-de-janeiro-carnaval-de-rio",
+  "city": "rio-de-janeiro",
+  "name": "Carnaval de Rio",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife",
+   "photo"
+  ],
+  "window": {
+   "type": "easter",
+   "from": -60,
+   "until": -47
+  },
+  "description": "Le Carnaval de Rio est l'événement touristique le plus important de la municipalité de Rio et la fête nationale la plus populaire au Brésil, en particulier à Rio de Janeiro. Il est devenu un vrai synonyme de la célébration du carnaval dans le pays et même au monde.",
+  "wikipedia": "Carnaval de Rio",
+  "at": [
+   -22.9111,
+   -43.2056
+  ]
+ },
+ {
+  "id": "rosario-jour-du-drapeau",
+  "city": "rosario",
+  "name": "Jour du drapeau",
+  "kind": "celebration",
+  "themes": [
+   "history",
+   "localCulture"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "06-20",
+   "until": "06-20"
+  },
+  "description": "Le jour du drapeau (en espagnol : día de la Bandera) est une fête nationale argentine commémorant le 20 juin de chaque année le drapeau national. Il s'agit d'un jour férié observé par l'État fédéral (en français : État fédéral).",
+  "wikipedia": "Jour du drapeau (Argentine)",
+  "at": [
+   -32.9575,
+   -60.6394
+  ]
+ },
+ {
   "id": "rotterdam-north-sea-jazz-festival",
   "city": "rotterdam",
   "name": "North Sea Jazz Festival",
@@ -1326,6 +3240,145 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Le North Sea Jazz Festival (« Festival de jazz de la mer du Nord » en français) est un festival de musique annuel qui a lieu le deuxième weekend de juillet à Rotterdam.",
   "wikipedia": "North Sea Jazz Festival"
+ },
+ {
+  "id": "saint-jean-sur-richelieu-international-de-montgolfieres",
+  "city": "saint-jean-sur-richelieu",
+  "name": "International de montgolfières",
+  "kind": "festival",
+  "themes": [
+   "family",
+   "photo",
+   "viewpoints"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 8
+   },
+   "until": {
+    "month": 8
+   }
+  },
+  "description": "L’International des montgolfières de Saint-Jean-sur-Richelieu est un festival à vocation familiale dont le thème central est la montgolfière. L'événement se tient annuellement au mois d'août et dure neuf jours. En 2010, le festival a attiré 400 000 visiteurs.",
+  "wikipedia": "International de montgolfières de Saint-Jean-sur-Richelieu",
+  "at": [
+   45.3056,
+   -73.2536
+  ]
+ },
+ {
+  "id": "saint-tite-festival-western-de-saint-tite",
+  "city": "saint-tite",
+  "name": "Festival western de Saint-Tite",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "family"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 9,
+   "nth": 1,
+   "weekday": 1,
+   "from": 4,
+   "until": 13
+  },
+  "description": "Le festival western de Saint-Tite se déroule à Saint-Tite, au Québec (Canada). Événement touristique majeur en Mauricie, il accueille entre autres des épreuves de rodéo, des spectacles de musique country ainsi qu'un défilé.",
+  "wikipedia": "Festival western de Saint-Tite",
+  "at": [
+   46.7269,
+   -72.5644
+  ]
+ },
+ {
+  "id": "salvador-de-bahia-carnaval-de-salvador",
+  "city": "salvador-de-bahia",
+  "name": "Carnaval de Salvador",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife"
+  ],
+  "window": {
+   "type": "easter",
+   "from": -50,
+   "until": -47
+  },
+  "description": "Il se tient durant les quatre jours précédant le mercredi des Cendres (le début du Carême). Le carnaval de Salvador organise de grandes célébrations, notamment l'axé, une musique typique de l'État de Bahia.",
+  "wikipedia": "Carnaval au Brésil",
+  "at": [
+   -12.9831,
+   -38.4928
+  ]
+ },
+ {
+  "id": "salvador-de-bahia-fete-de-iemanja",
+  "city": "salvador-de-bahia",
+  "name": "Fête de Iemanja",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "beaches"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "02-02",
+   "until": "02-02"
+  },
+  "description": "Le 2 février, fête officielle de Iemanja, la célébration a lieu à Salvador de Bahia, sur la plage du Rio Vermelho.",
+  "wikipedia": "Iemanja",
+  "at": [
+   -12.9831,
+   -38.4928
+  ]
+ },
+ {
+  "id": "san-diego-comic-con-de-san-diego",
+  "city": "san-diego",
+  "name": "Comic-Con de San Diego",
+  "kind": "festival",
+  "themes": [
+   "games",
+   "art",
+   "family"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6
+   },
+   "until": {
+    "month": 8
+   }
+  },
+  "description": "Le San Diego Comic-Con International, également connu sous les noms Comic-Con International: San Diego (comme indiqué sur son site Internet), Comic-Con ou San Diego Comic-Con, est un festival de bande dessinée, fondé en 1970 par Shel Dorf et un groupe d'habitants de San Diego.",
+  "wikipedia": "San Diego Comic-Con",
+  "at": [
+   32.715,
+   -117.1625
+  ]
+ },
+ {
+  "id": "san-francisco-de-yare-diables-danseurs-de-yare",
+  "city": "san-francisco-de-yare",
+  "name": "Diables danseurs de Yare",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "easter",
+   "from": 60,
+   "until": 60
+  },
+  "description": "Les diables danseurs du Corpus Christi est une fête du Venezuela, inscrite au patrimoine culturel immatériel de l'humanité par l'Unesco en 2012. Cette fête est animée par 11 confréries une fois par an, le 9ème jeudi après le Jeudi saint, pour commémorer la fête catholique romaine du Corpus Christi.",
+  "wikipedia": "Diables danseurs du Corpus Christi",
+  "at": [
+   10.1833,
+   -66.75
+  ]
  },
  {
   "id": "san-sebastian-festival-international-du-film-de-saint-sebastien",
@@ -1364,6 +3417,51 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "La tamborrada de Saint-Sébastien, ou danborrada (basque), est une manifestation festive organisée annuellement le 20 janvier lors de la Saint-Sébastien à Saint-Sébastien, en Espagne.",
   "wikipedia": "Tamborrada de Saint-Sébastien"
+ },
+ {
+  "id": "sao-paulo-carnaval-de-sao-paulo",
+  "city": "sao-paulo",
+  "name": "Carnaval de São Paulo",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife"
+  ],
+  "window": {
+   "type": "easter",
+   "from": -51,
+   "until": -50
+  },
+  "description": "Le Carnaval de São Paulo (portugais : Carnaval de São Paulo) est un carnaval brésilien majeur. Il a lieu au Sambadrome Anhembi de São Paulo le vendredi et samedi soir de la semaine du carnaval.",
+  "wikipedia": "Carnaval de São Paulo",
+  "at": [
+   -23.5504,
+   -46.6339
+  ]
+ },
+ {
+  "id": "sao-paulo-festival-international-du-film-de-sao-paulo",
+  "city": "sao-paulo",
+  "name": "Festival international du film de São Paulo",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 9
+   },
+   "until": {
+    "month": 10
+   }
+  },
+  "description": "Le Festival international du film de São Paulo (titre officiel en portugais : Mostra Internacional de Cinema de São Paulo) également connu internationalement sous le nom de Mostra, est un festival de cinéma mondial se déroulant à São Paulo, au Brésil, créé en 1977.",
+  "wikipedia": "Festival international du film de São Paulo",
+  "at": [
+   -23.5504,
+   -46.6339
+  ]
  },
  {
   "id": "seville-semaine-sainte",
@@ -1712,6 +3810,98 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Strasbourg mon amour"
  },
  {
+  "id": "stratford-festival-de-stratford",
+  "city": "stratford",
+  "name": "Festival de Stratford",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6
+   },
+   "until": {
+    "month": 8
+   }
+  },
+  "description": "Le festival de Stratford du Canada est un important festival de théâtre qui a lieu annuellement au cours de l'été dans la ville ontarienne de Stratford.",
+  "wikipedia": "Festival de Stratford",
+  "at": [
+   43.3667,
+   -80.9667
+  ]
+ },
+ {
+  "id": "sumpango-festival-des-cerfs-volants-geants",
+  "city": "sumpango",
+  "name": "Festival des cerfs-volants géants",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "11-01",
+   "until": "11-01"
+  },
+  "description": "Elle est célèbre pour le « festival de barriletes gigantes » (festival de cerfs-volants géants) qui y est organisé pour la Toussaint, chaque 1er novembre.",
+  "wikipedia": "Sumpango",
+  "at": [
+   14.6474,
+   -90.7355
+  ]
+ },
+ {
+  "id": "telluride-festival-du-film-de-telluride",
+  "city": "telluride",
+  "name": "Festival du film de Telluride",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 9
+   },
+   "until": {
+    "month": 9
+   }
+  },
+  "description": "Le festival du film de Telluride (Telluride Film Festival) est un festival de cinéma américain créé en 1974 et qui se déroule chaque année à Telluride (Colorado) au mois de septembre.",
+  "wikipedia": "Festival du film de Telluride",
+  "at": [
+   37.9392,
+   -107.8163
+  ]
+ },
+ {
+  "id": "toronto-festival-international-du-film-de-toronto",
+  "city": "toronto",
+  "name": "Festival international du film de Toronto",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 9,
+   "nth": 1,
+   "weekday": 1,
+   "from": 3,
+   "until": 13
+  },
+  "description": "Le Festival international du film de Toronto (Toronto International Film Festival ou TIFF) est un festival de cinéma annuel non compétitif qui se tient en septembre à Toronto, dans la province d'Ontario au Canada. Son siège est le TIFF Lightbox.",
+  "wikipedia": "Festival international du film de Toronto",
+  "at": [
+   43.6703,
+   -79.3867
+  ]
+ },
+ {
   "id": "toulouse-fete-de-la-musique",
   "city": "toulouse",
   "name": "Fête de la musique",
@@ -1744,6 +3934,33 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Les fallas (en castillan et couramment en français ; en valencien falles) sont une fête populaire célébrée dans les rues et places de Valence (Espagne) et une centaine de villes de la Communauté valencienne, dont l'apogée se situe entre le 15 et le 19 mars, jour de la saint Joseph…",
   "wikipedia": "Fallas"
+ },
+ {
+  "id": "valledupar-festival-de-la-legende-vallenata",
+  "city": "valledupar",
+  "name": "Festival de la légende vallenata",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 4,
+    "part": "late"
+   },
+   "until": {
+    "month": 4,
+    "part": "late"
+   }
+  },
+  "description": "Chaque année, fin avril, dans la ville de Valledupar, est célébré le Festival de la Leyenda Vallenata ( Festival des Légendes du Vallenato ).",
+  "wikipedia": "Vallenato",
+  "at": [
+   10.4603,
+   -73.2597
+  ]
  },
  {
   "id": "venice-carnaval-de-venise",
@@ -1866,5 +4083,104 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Le marché de Noël de Vienne (Christkindlmärkt Vienna en allemand, ou marché de l'Avent, ou marché de l’Enfant Jésus) est un marché de Noël chrétien traditionnel de 1294, de la Saint-Nicolas (fête) et de Noël, à Vienne en Autriche.",
   "wikipedia": "Marché de Noël de Vienne"
+ },
+ {
+  "id": "vina-del-mar-festival-de-la-chanson-de-vina-del-mar",
+  "city": "vina-del-mar",
+  "name": "Festival de la chanson de Viña del Mar",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2,
+    "part": "late"
+   },
+   "until": {
+    "month": 2,
+    "part": "late"
+   }
+  },
+  "description": "Le Festival international de la chanson de Viña del Mar est un festival musical ayant lieu au Chili chaque année en février, habituellement la dernière semaine de celui-ci, pendant une durée de 6 jours. Il existe depuis 1960.",
+  "wikipedia": "Festival de Viña del Mar",
+  "at": [
+   -33.0245,
+   -71.5518
+  ]
+ },
+ {
+  "id": "washington-festival-des-cerisiers-en-fleurs",
+  "city": "washington",
+  "name": "Festival des cerisiers en fleurs",
+  "kind": "festival",
+  "themes": [
+   "nature",
+   "photo",
+   "family"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 3,
+   "nth": -1,
+   "weekday": 6,
+   "from": 0,
+   "until": 14
+  },
+  "description": "Le Festival des cerisiers en fleurs de Washington (National Cherry Blossom Festival) est une célébration de printemps à Washington, D.C., commémorant le 27 mars 1912, quand le maire de la ville de Tokyo Yukio Ozaki fit don de cerisiers japonais à la ville de Washington.",
+  "wikipedia": "Festival des cerisiers en fleurs de Washington",
+  "at": [
+   38.8951,
+   -77.0366
+  ]
+ },
+ {
+  "id": "washington-fete-nationale-du-4-juillet",
+  "city": "washington",
+  "name": "Fête nationale du 4 Juillet",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "family",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "07-04",
+   "until": "07-04"
+  },
+  "description": "Le Jour de l’Indépendance, également appelé 4 juillet (en anglais : Independence Day, July 4 ou Fourth of July), est la fête nationale des États-Unis commémorant la Déclaration d'indépendance du 4 juillet 1776, vis-à-vis de la Grande-Bretagne.",
+  "wikipedia": "Jour de l'Indépendance (États-Unis)",
+  "at": [
+   38.8951,
+   -77.0366
+  ]
+ },
+ {
+  "id": "winnipeg-festival-du-voyageur",
+  "city": "winnipeg",
+  "name": "Festival du Voyageur",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "family"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2
+   },
+   "until": {
+    "month": 2
+   }
+  },
+  "description": "Le Festival du voyageur est un festival hivernal de 10 jours ayant lieu chaque mois de février à Winnipeg, au Manitoba (Canada). Il se tient depuis 1970 dans le quartier francophone de Saint-Boniface.",
+  "wikipedia": "Festival du voyageur",
+  "at": [
+   49.8956,
+   -97.1386
+  ]
  }
 ];

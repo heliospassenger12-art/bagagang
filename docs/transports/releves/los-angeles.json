@@ -1,0 +1,41 @@
+{
+  "city": "Los Angeles",
+  "aliases": [
+    "los angeles"
+  ],
+  "networks": [
+    {
+      "name": "LA Metro",
+      "operator": "Los Angeles County Metropolitan Transportation Authority",
+      "modes": [
+        "metro",
+        "bus"
+      ],
+      "url": "https://www.metro.net/riding/airport-routes/",
+      "fr": "Le métro (lignes ferrées) et les bus du comté de Los Angeles.",
+      "source": "https://www.metro.net/riding/airport-routes/",
+      "apps": [
+        {
+          "name": "LA Metro - Official",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/us/app/la-metro-official/id6759013582",
+          "android": null,
+          "developer": "Los Angeles County Metropolitan Transportation Authority"
+        },
+        {
+          "name": "TAP LA",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/tap-la/id1505839730",
+          "android": "https://play.google.com/store/apps/details?id=net.metro.taprider",
+          "developer": "Los Angeles County Metropolitan Transportation Authority"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    34.052,
+    -118.244
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "city": "Mérida",
+  "aliases": [
+    "merida"
+  ],
+  "networks": [
+    {
+      "name": "Va y Ven",
+      "operator": "Agencia de Transporte de Yucatán",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://transporteyucatan.org.mx/ietram",
+      "fr": "Les bus Va y Ven de Mérida.",
+      "source": "https://transporteyucatan.org.mx/ietram",
+      "apps": [
+        {
+          "name": "Va-y-Ven",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/ca/app/va-y-ven/id1578026677",
+          "android": "https://play.google.com/store/apps/details?id=gob.yucatan.vayven",
+          "developer": "Agencia de Transporte de Yucatán (App Store) / Gobierno Digital Yucatán (Google Play)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "URL aéroport : le résultat de recherche était en http, passée en https"
+  ],
+  "country": "MX",
+  "at": [
+    20.967,
+    -89.623
+  ]
+}

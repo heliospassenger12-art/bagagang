@@ -1,0 +1,41 @@
+{
+  "city": "Québec",
+  "aliases": [
+    "quebec",
+    "quebec city"
+  ],
+  "networks": [
+    {
+      "name": "RTC",
+      "operator": "Réseau de transport de la Capitale",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.rtcquebec.ca/en/schedules-and-routes/bus-schedule/all-routes/7305",
+      "fr": "Les bus de Québec.",
+      "source": "https://www.rtcquebec.ca/en/schedules-and-routes/bus-schedule/all-routes/7305",
+      "apps": [
+        {
+          "name": "RTC Nomade temps réel",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/ca/app/rtcs-real-time-nomade/id1052318118",
+          "android": "https://play.google.com/store/apps/details?id=ca.rtcquebec.nomade",
+          "developer": "Réseau de transport de la Capitale"
+        },
+        {
+          "name": "RTC Nomade paiement",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/rtc-nomade-paiement/id1515533599",
+          "android": null,
+          "developer": "Réseau de transport de la Capitale"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "CA",
+  "at": [
+    46.812,
+    -71.215
+  ]
+}

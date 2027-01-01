@@ -1,0 +1,34 @@
+{
+  "city": "Las Vegas",
+  "aliases": [
+    "las vegas",
+    "vegas"
+  ],
+  "networks": [
+    {
+      "name": "RTC",
+      "operator": "Regional Transportation Commission of Southern Nevada",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.rtcsnv.com/transit/routes/",
+      "fr": "Les bus de Las Vegas, dont les lignes du Strip et du centre.",
+      "source": "https://www.rtcsnv.com/transit/routes/",
+      "apps": [
+        {
+          "name": "rideRTC",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/ridertc/id909691507",
+          "android": "https://play.google.com/store/apps/details?id=com.rtcsnv.rideRTC",
+          "developer": "Regional Transportation Commission of Southern Nevada"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    36.175,
+    -115.137
+  ]
+}

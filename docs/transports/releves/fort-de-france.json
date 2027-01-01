@@ -1,0 +1,38 @@
+{
+  "city": "Fort-de-France",
+  "aliases": [
+    "fort de france"
+  ],
+  "networks": [
+    {
+      "name": "Martinique Transport",
+      "operator": "Martinique Transport",
+      "modes": [
+        "bus",
+        "ferry"
+      ],
+      "url": "https://www.martiniquetransport.mq/",
+      "fr": "Les bus (dont le TCSP, bus en site propre) et les navettes maritimes de Martinique.",
+      "source": "https://www.martiniquetransport.mq/3397-2/",
+      "apps": [
+        {
+          "name": "Martinique Mobilités",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/fr/app/martinique-mobilit%C3%A9s/id1606131591",
+          "android": "https://play.google.com/store/apps/details?id=mq.martinique.rtm",
+          "developer": "MARTINIQUE TRANSPORT"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "FDF : aucune page officielle décrivant la desserte de l'aéroport",
+    "App MT Ticket (Airweb) non retenue : désignation officielle non vérifiée",
+    "Réseau perturbé à l'automne 2026 (presse) : à vérifier"
+  ],
+  "country": "MQ",
+  "at": [
+    14.6,
+    -61.067
+  ]
+}

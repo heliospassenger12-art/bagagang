@@ -1,5 +1,5 @@
 """
-« Où partir ? » : écrit `src/data/inspiration.ts` depuis `inspiration.json` (10 envies, 100 destinations).
+« Où partir ? » : écrit `src/data/inspiration.ts` depuis `inspiration.json` (10 envies, 200 destinations : l'Europe et l'Amérique, une sur deux).
 
 Pour chaque destination, la photo est la photo de la fiche Wikidata de son article Wikipédia en français (ou le
 fichier Commons donné à la main dans `file`, après relecture), avec auteur et licence lus sur Commons.
@@ -54,7 +54,20 @@ COUNTRIES = {
     'PL': 'Pologne', 'ME': 'Monténégro', 'NO': 'Norvège', 'FI': 'Finlande', 'FO': 'Îles Féroé', 'SE': 'Suède', 'IS': 'Islande',
     'BG': 'Bulgarie', 'RO': 'Roumanie', 'EE': 'Estonie', 'BA': 'Bosnie-Herzégovine', 'GB': 'Royaume-Uni', 'DK': 'Danemark',
     'IE': 'Irlande', 'MK': 'Macédoine du Nord', 'XK': 'Kosovo', 'LT': 'Lituanie', 'SM': 'Saint-Marin',
+    'CA': 'Canada', 'US': 'États-Unis', 'MX': 'Mexique', 'GT': 'Guatemala', 'CR': 'Costa Rica', 'PA': 'Panama', 'CO': 'Colombie', 'EC': 'Équateur',
+    'PE': 'Pérou', 'BO': 'Bolivie', 'CL': 'Chili', 'AR': 'Argentine', 'UY': 'Uruguay', 'BR': 'Brésil', 'GY': 'Guyana', 'GL': 'Groenland', 'BS': 'Bahamas',
+    'DM': 'Dominique', 'LC': 'Sainte-Lucie', 'CW': 'Curaçao', 'MQ': 'Martinique', 'GP': 'Guadeloupe', 'GF': 'Guyane',
 }
+
+
+def mixed(rows):
+    """Un continent après l'autre, à tour de rôle : on ne fait pas dix cartes d'Europe avant d'en voir une d'Amérique."""
+    sides = {}
+    for row in rows:
+        west = row['point'] and row['point']['longitude'] < -30
+        sides.setdefault('amerique' if west else 'europe', []).append(row)
+    turns = [side[i] for i in range(max(map(len, sides.values()))) for side in sides.values() if i < len(side)]
+    return turns
 
 
 def main():
@@ -77,12 +90,13 @@ def main():
                 missing.append(d['name'])
             rows.append({'id': d['id'], 'name': d['name'], 'country': COUNTRIES[d['country']], 'pitch': d['pitch'], 'photo': photo,
                          'point': points[d['id']]})
+        rows = mixed(rows)
         cover = credits.get(theme.get('cover', '')) or next((r['photo'] for r in rows if r['photo']), None)
         themes.append({'key': theme['key'], 'title': theme['title'], 'icon': theme['icon'], 'cover': cover, 'destinations': rows})
     body = json.dumps(themes, ensure_ascii=False, indent=1)
     OUT.write_text(
         '/**\n * FICHIER GÉNÉRÉ par `docs/destinations/inspiration.py` depuis `inspiration.json` — ne pas l\'éditer à la main.\n'
-        ' * « Où partir ? » : 10 envies, 100 destinations d\'Europe. Photos : Wikimedia Commons, auteur et licence relevés.\n */\n'
+        ' * « Où partir ? » : 10 envies, 200 destinations d\'Europe et d\'Amérique. Photos : Wikimedia Commons, auteur et licence relevés.\n */\n'
         "import type { InspirationTheme } from '@/domain/inspiration';\n\n"
         f'export const INSPIRATION: readonly InspirationTheme[] = {body};\n')
     print(f"{len(all_dest)} destinations, {len(all_dest) - len(missing)} avec photo")

@@ -392,11 +392,11 @@ export const discover = {
     wikidata: 'Lieu Wikidata · sans note',
   },
 
-  /** Renommée (nombre de langues de Wikipédia) : des mots, jamais des étoiles ni une note. */
+  /** Renommée (docs/popularite : articles et lectures de Wikipédia, guides de voyage) : des mots, jamais des étoiles ni une note. */
   fame: {
     very: 'Très connu',
     known: 'Connu',
-    explain: '« Connu », « Très connu » : beaucoup de langues en parlent sur Wikipédia. Ce n’est pas une note.',
+    explain: '« Connu », « Très connu » : très lu sur Wikipédia et cité par les guides de voyage. Ce n’est pas une note.',
   },
   /** Table reconnue par un label ou un guide (`docs/liens/main.json`), pas une note. */
   labels: {
@@ -424,7 +424,7 @@ export const discover = {
     onMap: 'Chercher sur une carte',
     onMapA11y: 'Chercher « {words} » sur une carte',
     onMapFailed: 'Impossible d’ouvrir la carte.',
-    emergency: 'Une urgence ? Appelez le 112',
+    emergency: 'Une urgence ? Appelez le {number}',
   },
 
   explore: {

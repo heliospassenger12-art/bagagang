@@ -1,0 +1,34 @@
+{
+  "city": "Halifax",
+  "aliases": [
+    "halifax"
+  ],
+  "networks": [
+    {
+      "name": "Halifax Transit",
+      "operator": "Halifax Regional Municipality",
+      "modes": [
+        "bus",
+        "ferry"
+      ],
+      "url": "https://www.halifax.ca/transportation/halifax-transit/routes-schedules",
+      "fr": "Bus et ferries d'Halifax.",
+      "source": "https://www.halifax.ca/transportation/halifax-transit/routes-schedules",
+      "apps": [
+        {
+          "name": "HFXGO Transit Passes",
+          "role": "billets",
+          "ios": "https://apps.apple.com/ca/app/hfxgo-transit-passes/id6467422156",
+          "android": "https://play.google.com/store/apps/details?id=com.justride.halifax",
+          "developer": "Halifax Regional Municipality"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "CA",
+  "at": [
+    44.643,
+    -63.577
+  ]
+}

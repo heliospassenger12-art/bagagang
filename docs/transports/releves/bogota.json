@@ -1,0 +1,33 @@
+{
+  "city": "Bogotá",
+  "aliases": [
+    "bogota"
+  ],
+  "networks": [
+    {
+      "name": "TransMilenio",
+      "operator": "TRANSMILENIO S.A.",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app",
+      "fr": "Les bus rapides et bus de Bogotá.",
+      "source": "https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app",
+      "apps": [
+        {
+          "name": "TransMi App",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/co/app/transmi-app/id1195720094",
+          "android": "https://play.google.com/store/apps/details?id=com.nexura.transmilenio",
+          "developer": "Empresa de Transporte de Tercer Milenio S.A."
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "CO",
+  "at": [
+    4.61,
+    -74.082
+  ]
+}

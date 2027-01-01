@@ -164,6 +164,9 @@ paths:
   mémoire (article flou = pas de ligne ; on peut être moins précis que l'article, jamais plus). L'app ne connaît
   que la RÈGLE (jours fixes, Pâques, « 3e dimanche de juillet », ou « D'habitude : fin septembre » sans jour
   inventé) : elle dit toujours « à vérifier » et « Vérifier les dates » ouvre une recherche web neutre.
+  Hors des villes du catalogue (Amérique), la ligne d'`events.json` porte `place {nom, pays, lat, lon}` : la fête se montre à tout séjour à moins de
+  40 km (`eventsNear`, `EVENT_KM`), et s'affiche même si la ville n'est pas au catalogue (`EventsList` : ne jamais remettre la condition `city ?`).
+  Une tour est un monument (« À voir »), jamais de la nature. Le genre écrit dans `docs/villes/connus.json` l'emporte sur celui de Wikidata.
   Compétition où le public peut s'inscrire : `join` (« À regarder ou à faire »). Ce qui change chaque semaine
   (boutiques éphémères, matchs, courses) n'a pas de source libre : grandes images d'`EventsList` =
   recherches web neutres (sujet, lieu, mois ; rien sur la personne), jamais une boutique ou un match inventé.

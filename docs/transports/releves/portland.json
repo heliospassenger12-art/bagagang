@@ -1,0 +1,36 @@
+{
+  "city": "Portland",
+  "aliases": [
+    "portland"
+  ],
+  "networks": [
+    {
+      "name": "TriMet",
+      "operator": "TriMet",
+      "modes": [
+        "tram",
+        "bus"
+      ],
+      "url": "https://trimet.org/schedules/maxredline",
+      "fr": "Le tramway express MAX et les bus de Portland.",
+      "source": "https://trimet.org/schedules/maxredline",
+      "apps": [
+        {
+          "name": "Hop Fastpass",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/hop-fastpass/id1213574689",
+          "android": "https://play.google.com/store/apps/details?id=org.trimet.mt.accounts",
+          "developer": "TriMet (Tri-County Metropolitan Transportation District of Oregon)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Aucune app officielle TriMet d'itinéraires trouvée"
+  ],
+  "country": "US",
+  "at": [
+    45.523,
+    -122.676
+  ]
+}

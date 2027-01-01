@@ -2,8 +2,8 @@
 
 Écran `/tops` : 32 catégories en tuiles photo ; dans chacune, les lieux les plus connus, 100 au plus, par région, pays, continent et monde.
 
-- **Classement** : nombre de Wikipédia qui ont un article sur le lieu, sans celles des robots (cebuano, suédois…).
-  Ni note, ni avis. À égalité : photo, puis nom.
+- **Classement** : popularité mesurée (`docs/popularite/README.md` : articles, lectures, guides de voyage), depuis le 01/01/2027.
+  Ni note, ni avis. À égalité : photo, puis nom. Entrent les lieux qui ont un vrai article (hors Wikipédia écrites par des robots).
 - **`monde.py`** (query.wikidata.org, environ 45 min) : les lieux du monde de chaque genre qui ont un vrai article, avec
   pays, région (plus grande division à code ISO 3166-2), point et photo → `$MONDE_CACHE/monde.json` (trop lourd pour le
   dépôt ; chaque réponse est gardée dans ce dossier, donc on peut relancer). Les genres très fournis (montagnes, îles, villes…) ne sont lus
@@ -12,7 +12,7 @@
   sur la fiche. **Villes d'eaux de l'UNESCO** : les 11 villes de `docs/spas/README.md`, ni plus ni moins.
 - **`photos.py`** (Wikipédia et Commons, environ 30 min) : pour chaque lieu gardé, la photo de sa fiche, sinon l'image
   libre en tête de son article, avec auteur et licence. Sans auteur ou sans licence libre : pas de photo, une icône.
-- **Ordre** : `monde.py`, `gen.py`, `photos.py`, `gen.py`, avec la même variable `MONDE_CACHE`.
+- **Ordre** : `monde.py`, `gen.py`, `photos.py`, `gen.py`, avec les mêmes variables `MONDE_CACHE` et `VILLES_CACHE`.
 - **`relever.py <genre> <pays>`** : relevé complet d'un pays, même sans article. Fait pour les plages de France.
 - **`regions_fr.py`** : région des randonnées de France quand la fiche ne la dit pas, lue dans les catégories de l'article
   français (une longue randonnée peut donc manquer dans une des régions qu'elle traverse).

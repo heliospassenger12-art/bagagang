@@ -49,14 +49,16 @@ for f in sorted(os.listdir(SRC)):
         n['apps'] = [a for a in n['apps'] if not (a['role'] == 'tickets' and (a.get('ios'), a.get('android')) in seen) and not seen.add((a.get('ios'), a.get('android')))]
     aliases = sorted({a.strip().lower() for a in (d.get('aliases') or []) if a and a.strip()} - BAD_ALIASES)
     if not nets or not aliases: report.append(f'{key}: rien de gardé'); continue
-    cities.append({'key': key, 'city': d.get('city') or key, 'aliases': aliases, 'networks': nets})
+    # Hors d'Europe (relevé du 1er janvier 2027) : le pays et le point de la ville, pour ne jamais la confondre avec un homonyme (Córdoba, Mérida, Portland).
+    where = {'country': d['country'], 'at': d['at']} if d.get('country') and d.get('at') else {}
+    cities.append({'key': key, 'city': d.get('city') or key, 'aliases': aliases, **where, 'networks': nets})
     report.append(f"{key}: {len(nets)} réseau(x), {sum(len(n['apps']) for n in nets)} app(s)")
 body = json.dumps(cities, ensure_ascii=False, indent=2)
 open(OUT, 'w', encoding='utf-8').write(
     "/**\n * Réseaux de transport en commun des villes hors guide détaillé : site officiel et apps officielles.\n"
     " * GÉNÉRÉ par `docs/transports/gen.py` depuis les relevés de `docs/transports/` : ne pas éditer à la main.\n"
     " * Chaque lien vient d'un résultat de recherche sur le site de l'exploitant, l'App Store ou Google Play\n"
-    " * (relevé du 16 décembre 2026). Aucun prix ici.\n */\n"
+    " * (relevés du 16 décembre 2026, et du 1er janvier 2027 pour l'Amérique). Aucun prix ici.\n */\n"
     "import type { CityTransit } from '@/domain/transport';\n\n"
     f"export const CITY_TRANSIT: readonly CityTransit[] = {body};\n")
 print('\n'.join(report)); print(len(cities), 'villes')

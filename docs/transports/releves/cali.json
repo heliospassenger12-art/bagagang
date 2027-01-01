@@ -1,0 +1,35 @@
+{
+  "city": "Cali",
+  "aliases": [
+    "cali"
+  ],
+  "networks": [
+    {
+      "name": "MIO",
+      "operator": "Metro Cali S.A.",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://metrocali.gov.co/busca-rutas-mio/",
+      "fr": "Le réseau de bus MIO de Cali, avec recherche d'itinéraires sur le site officiel.",
+      "source": "https://metrocali.gov.co/busca-rutas-mio/",
+      "apps": [
+        {
+          "name": "Mio App",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/co/app/mio-app/id1437647799",
+          "android": "https://play.google.com/store/apps/details?id=co.gov.metrocalitransporte.mio_app",
+          "developer": "Metro Cali S.A."
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "CLO : sources contradictoires, aucune page officielle actuelle"
+  ],
+  "country": "CO",
+  "at": [
+    3.431,
+    -76.52
+  ]
+}

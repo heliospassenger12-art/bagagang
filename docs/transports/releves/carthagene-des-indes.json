@@ -1,0 +1,39 @@
+{
+  "city": "Carthagène des Indes",
+  "aliases": [
+    "carthagene des indes",
+    "carthagene",
+    "cartagena",
+    "cartagena de indias"
+  ],
+  "networks": [
+    {
+      "name": "Transcaribe",
+      "operator": "Transcaribe S.A.",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://transcaribe.gov.co/",
+      "fr": "Le réseau de bus de Carthagène : lignes principales en site propre et lignes de rabattement.",
+      "source": "https://transcaribe.gov.co/",
+      "apps": [
+        {
+          "name": "MiBus Transcaribe",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/co/app/mibus-transcaribe/id6740913227",
+          "android": "https://play.google.com/store/apps/details?id=br.com.m2m.meuonibus.transcaribe",
+          "developer": "Sonda (contact de support @transcaribe.gov.co)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "CTG : aucune page officielle pour la liaison avec l'aéroport",
+    "App : éditée par Sonda, désignation par le site officiel non lue (à vérifier)"
+  ],
+  "country": "CO",
+  "at": [
+    10.398,
+    -75.493
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "city": "Philadelphie",
+  "aliases": [
+    "philadelphie",
+    "philadelphia"
+  ],
+  "networks": [
+    {
+      "name": "SEPTA",
+      "operator": "Southeastern Pennsylvania Transportation Authority",
+      "modes": [
+        "metro",
+        "bus",
+        "tram",
+        "train"
+      ],
+      "url": "https://www.septa.org/",
+      "fr": "Les transports de Philadelphie, dont le train Airport Line entre l'aéroport et Center City.",
+      "source": "https://www.septa.org/destinations/philadelphia-international-airport/",
+      "apps": [
+        {
+          "name": "SEPTA",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/septa/id724915219",
+          "android": "https://play.google.com/store/apps/details?id=org.septa.android.app",
+          "developer": "Southeastern Pennsylvania Transportation Authority"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Modes métro/tram de SEPTA : non lus explicitement dans les extraits, à vérifier"
+  ],
+  "country": "US",
+  "at": [
+    39.952,
+    -75.164
+  ]
+}

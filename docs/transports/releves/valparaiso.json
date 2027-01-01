@@ -1,0 +1,35 @@
+{
+  "city": "Valparaíso",
+  "aliases": [
+    "valparaiso"
+  ],
+  "networks": [
+    {
+      "name": "EFE Valparaíso",
+      "operator": "Metro Regional de Valparaíso (EFE)",
+      "modes": [
+        "train"
+      ],
+      "url": "https://www.efe.cl/nuestros-servicios/limache-puerto/estaciones/vina-del-mar/",
+      "fr": "Le train urbain Limache-Puerto (Valparaíso, Viña del Mar).",
+      "source": "https://www.efe.cl/nuestros-servicios/limache-puerto/estaciones/vina-del-mar/",
+      "apps": [
+        {
+          "name": "EFE Trenes de Chile",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/cl/app/efe-trenes-de-chile/id1612686997",
+          "android": "https://play.google.com/store/apps/details?id=com.efe_mobile",
+          "developer": "Empresa de los Ferrocarriles del Estado"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Bus urbains de Valparaíso non couverts"
+  ],
+  "country": "CL",
+  "at": [
+    -33.036,
+    -71.63
+  ]
+}

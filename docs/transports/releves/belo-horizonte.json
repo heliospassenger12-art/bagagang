@@ -1,0 +1,28 @@
+{
+  "city": "Belo Horizonte",
+  "aliases": [
+    "belo horizonte"
+  ],
+  "networks": [
+    {
+      "name": "Metrô BH",
+      "operator": "Metrô BH",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://www.metrobh.com.br/",
+      "fr": "La ligne 1 du métro, entre Belo Horizonte et Contagem.",
+      "source": "https://www.metrobh.com.br/",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Bus municipaux (BHTrans) non confirmés",
+    "Aucune app officielle trouvée"
+  ],
+  "country": "BR",
+  "at": [
+    -19.921,
+    -43.938
+  ]
+}

@@ -27,7 +27,7 @@ export interface Surprise extends Landing {
 
 const capital = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
 
-/** Les cent destinations de « Où partir ? » : dans l'app, donc là même sans réseau. */
+/** Les destinations de « Où partir ? » : dans l'app, donc là même sans réseau. */
 const CHOSEN: readonly Surprise[] = INSPIRATION.flatMap((theme) =>
   theme.destinations.flatMap((one): Surprise[] => {
     if (!one.photo) return [];

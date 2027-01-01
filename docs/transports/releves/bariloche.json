@@ -1,0 +1,28 @@
+{
+  "city": "Bariloche",
+  "aliases": [
+    "bariloche",
+    "san carlos de bariloche"
+  ],
+  "networks": [
+    {
+      "name": "TUP",
+      "operator": "Municipalidad de Bariloche",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.bariloche.gov.ar/tup/",
+      "fr": "Les bus de Bariloche ; la ligne 72 dessert l'aéroport.",
+      "source": "https://www.bariloche.gov.ar/tup/",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Aucune app officielle trouvée"
+  ],
+  "country": "AR",
+  "at": [
+    -41.146,
+    -71.308
+  ]
+}

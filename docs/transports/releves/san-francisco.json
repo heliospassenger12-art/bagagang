@@ -1,0 +1,54 @@
+{
+  "city": "San Francisco",
+  "aliases": [
+    "san francisco"
+  ],
+  "networks": [
+    {
+      "name": "Muni",
+      "operator": "SFMTA",
+      "modes": [
+        "bus",
+        "metro",
+        "tram"
+      ],
+      "url": "https://www.sfmta.com/getting-around/muni/routes-stops",
+      "fr": "Bus, Muni Metro, tramway historique F et cable cars de San Francisco.",
+      "source": "https://www.sfmta.com/getting-around/muni/routes-stops",
+      "apps": [
+        {
+          "name": "MuniMobile",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/munimobile/id6466818495",
+          "android": null,
+          "developer": "SFMTA"
+        }
+      ]
+    },
+    {
+      "name": "BART",
+      "operator": "San Francisco Bay Area Rapid Transit District",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://www.bart.gov/guide/airport/sfo",
+      "fr": "Le train métropolitain de la baie, qui dessert les aéroports SFO et Oakland.",
+      "source": "https://www.bart.gov/guide/airport/sfo",
+      "apps": [
+        {
+          "name": "BART Official",
+          "role": "itineraires",
+          "ios": null,
+          "android": "https://play.google.com/store/apps/details?id=com.app.bart",
+          "developer": "San Francisco Bay Area Rapid Transit District"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    37.775,
+    -122.419
+  ]
+}

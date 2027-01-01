@@ -51,7 +51,7 @@ const OSM_MAX_KM = 10;
 /** Tout ce qu'Explorer sait montrer : lieux connus, catalogue du séjour et recherches gardées, rangés selon les goûts. */
 export function useExplorer(ctx: TripContext, { around, allPrices = false, radius = null }: ExplorerChoice = {}) {
   const data = useDiscoverData(ctx);
-  const { city, places, profiles, myRow, steps, center, radiusKm, placeName, wide, resort, centerKnown, seasonal, stay, reachKm: aroundKm } = data;
+  const { places, profiles, myRow, steps, center, radiusKm, placeName, wide, resort, centerKnown, seasonal, stay, reachKm: aroundKm } = data;
   const style = tripStyle(ctx.trip);
   const counts = useCompanions(ctx.tripId, ctx.me.id);
   const noDog = withoutDog(counts);
@@ -126,7 +126,7 @@ export function useExplorer(ctx: TripContext, { around, allPrices = false, radiu
   const gangSize = useGangSize(ctx.trip, ctx.me.id);
   const snowy = snowyFor(style, resort !== null, ctx.trip.startDate, ranked);
   const families = useMemo(() => familiesOf(ranked, style, snowy), [ranked, style, snowy]);
-  const hasEvents = (!!city && seasonal.during.length + seasonal.later.length > 0) || (!!stay && !!placeName) || !!stayCatalog.focus;
+  const hasEvents = seasonal.during.length + seasonal.later.length > 0 || (!!stay && !!placeName) || !!stayCatalog.focus;
 
   // Les grandes images, dans l'ordre : ce qui n'a rien à montrer ici ne s'affiche pas.
   const tiles = useMemo<ExploreKey[]>(() => {

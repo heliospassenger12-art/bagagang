@@ -1,0 +1,29 @@
+{
+  "city": "Guadalajara",
+  "aliases": [
+    "guadalajara"
+  ],
+  "networks": [
+    {
+      "name": "SITEUR (Mi Tren / Mi Macro)",
+      "operator": "Sistema de Tren Eléctrico Urbano (Gouvernement du Jalisco)",
+      "modes": [
+        "tram",
+        "bus"
+      ],
+      "url": "https://www.siteur.gob.mx/index.php/sistemas-de-transporte/mi-transporte-tren-ligero",
+      "fr": "Le train léger (lignes 1 à 4) et les bus en site propre Mi Macro de Guadalajara.",
+      "source": "https://www.siteur.gob.mx/index.php/sistemas-de-transporte/mi-macro",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Aucune app officielle SITEUR trouvée",
+    "Arrêts et horaires de la ligne 5 à revérifier (ouverte en juin 2026)"
+  ],
+  "country": "MX",
+  "at": [
+    20.677,
+    -103.347
+  ]
+}

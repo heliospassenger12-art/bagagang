@@ -130,9 +130,19 @@ export function placeQueries(text: string, countryOf: CountryOf = () => null): P
   return bare === query.name ? queries : [...queries, { ...query, name: bare }];
 }
 
-/** « st malo » → « saint malo » : les abréviations d'une adresse, écrites en entier. */
+/** Comme tout le monde les appelle : « Rio » n'est pas le village de Grèce, ni « Vegas » celui de Cuba (essai du 01/01/2027). */
+const EVERYDAY: Readonly<Record<string, string>> = {
+  rio: 'rio de janeiro',
+  vegas: 'las vegas',
+  cdmx: 'mexico',
+  philly: 'philadelphie',
+  'washington dc': 'washington',
+  'salvador de bahia': 'salvador',
+};
+
+/** « st malo » → « saint malo » : les abréviations d'une adresse et les petits noms, écrits en entier. */
 export const spelledOut = (name: string): string =>
-  name.replace(/(^| )(st|ste|mt)(?= \S)/g, (_, before: string, short: string) => `${before}${{ st: 'saint', ste: 'sainte', mt: 'mont' }[short] ?? short}`);
+  EVERYDAY[name] ?? name.replace(/(^| )(st|ste|mt)(?= \S)/g, (_, before: string, short: string) => `${before}${{ st: 'saint', ste: 'sainte', mt: 'mont' }[short] ?? short}`);
 
 /** `true` : la précision dit bien ce pays ou cette région ; `false` : elle en dit un autre ; `null` : elle ne dit rien de connu. */
 export function agrees(hint: string, country: string, region: string, countryOf: CountryOf): boolean | null {

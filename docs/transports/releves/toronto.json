@@ -1,0 +1,37 @@
+{
+  "city": "Toronto",
+  "aliases": [
+    "toronto"
+  ],
+  "networks": [
+    {
+      "name": "TTC",
+      "operator": "Toronto Transit Commission",
+      "modes": [
+        "metro",
+        "bus",
+        "tram"
+      ],
+      "url": "https://www.ttc.ca/riding-the-ttc/Service-to-the-airport/Toronto-Pearson-International-Airport",
+      "fr": "Métro, bus et tramways de Toronto.",
+      "source": "https://www.ttc.ca/riding-the-ttc/Service-to-the-airport/Toronto-Pearson-International-Airport",
+      "apps": [
+        {
+          "name": "PRESTO",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/presto/id1437927882",
+          "android": "https://play.google.com/store/apps/details?id=com.metrolinx.presto.android.consumerapp",
+          "developer": "Metrolinx"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Aucune app TTC officielle trouvée"
+  ],
+  "country": "CA",
+  "at": [
+    43.653,
+    -79.384
+  ]
+}

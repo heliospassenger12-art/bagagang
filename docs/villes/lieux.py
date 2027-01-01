@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Relevé des lieux connus AVEC PHOTO autour de toutes les villes (Wikidata, CC0), case d'un degré par case d'un degré.
-    VILLES_CACHE=… python3 -Iu docs/villes/lieux.py france|europe|monde      → $VILLES_CACHE/lieux-<zone>.json (relançable)
+    VILLES_CACHE=… python3 -Iu docs/villes/lieux.py france|europe|amerique|asie|afrique|oceanie|monde      → $VILLES_CACHE/lieux-<zone>.json (relançable)
 Une fiche entre si sa nature est dans GENRES, si elle a un point, une photo, au moins un article, et si elle n'a pas disparu.
 Rien n'est écrit de mémoire. Suite : photos.py (auteurs et licences) puis ranger.py (fichiers de l'app).
 """
@@ -30,7 +30,10 @@ GENRES = {
 }
 # Natures trop larges ou hors sujet, avec tout ce qu'elles contiennent.
 DEHORS = 'Q39614 Q575759 Q486972 Q34442 Q5503 Q41176x Q3947'.replace('Q41176x ', '')
-BOITES = {'france': [(-6, 41, 10, 52)], 'europe': [(-25, 27, 45, 72)]}
+BOITES = {'france': [(-6, 41, 10, 52)], 'europe': [(-25, 27, 45, 72)], 'amerique': [(-170, -56, -34, 83), (-34, -10, -28, 0), (-34, 62, -17, 83)],
+          'asie': [(45, -11, 180, 82), (34, 12, 45, 29), (26, 29, 45, 43)],
+          'afrique': [(-26, -36, 52, 27), (-18, 27, 12, 36), (-2, 36, 12, 38), (12, 27, 34, 33)],
+          'oceanie': [(110, -50, 180, -10), (-180, -50, -130, 0)]}
 OUTRE_MER = [(-62, 14, -60, 17), (-64, 17, -62, 19), (-55, 2, -51, 6), (55, -22, 56, -20), (45, -14, 46, -12), (-57, 46, -56, 48), (-153, -19, -148, -15), (163, -23, 169, -20)]
 short = lambda u: u.rsplit('/', 1)[-1]
 # Fermés pour de bon ou pour longtemps, tenus à la main (docs/fermes/) : ranger.py, insolites.py et pays.py ne les montrent pas.

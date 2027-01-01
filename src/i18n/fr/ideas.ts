@@ -44,7 +44,7 @@ export const ideas = {
   emptyCity: 'Peu de lieux connus autour de cette ville.',
   seeCountry: 'Voir : {country}',
   rowA11y: 'Numéro {rank}, {name}, {place}',
-  info: 'Classés par nombre d’articles sur Wikipédia : c’est leur renommée, pas une note.',
+  info: 'Les plus lus sur Wikipédia et les plus cités par les guides de voyage d’abord : c’est leur renommée, pas une note.',
   infoFlight: 'L’avion se pose au hasard parmi les plus belles idées, sauf dans les pays en guerre ou en crise.',
   infoOdd: 'Insolites : lieux repérés par des amateurs de curiosités (données Wikidata).',
   infoAround: 'Restos, loisirs, marchés : données © les contributeurs d’OpenStreetMap, les plus proches d’abord. Sans photo libre, c’est un dessin.',

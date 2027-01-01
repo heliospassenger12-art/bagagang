@@ -1,0 +1,35 @@
+{
+  "city": "Pointe-à-Pitre",
+  "aliases": [
+    "pointe a pitre"
+  ],
+  "networks": [
+    {
+      "name": "Karu'lis",
+      "operator": "Syndicat Mixte des Transports du Petit Cul de Sac Marin",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.karulis.com/vos-lignes/",
+      "fr": "Les bus de Pointe-à-Pitre et des communes voisines (Abymes, Baie-Mahault, Gosier).",
+      "source": "https://www.capexcellence.net/mobilite/le-reseau-karulis",
+      "apps": [
+        {
+          "name": "KARULIS",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/fr/app/karulis/id1509009176",
+          "android": "https://play.google.com/store/apps/details?id=sg.emsystem.eM_USR_Android_KARULIS",
+          "developer": "eMSystem (application présentée par karulis.com)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Horaires des lignes aéroport publiés anciens (2020-2024)"
+  ],
+  "country": "GP",
+  "at": [
+    16.241,
+    -61.533
+  ]
+}

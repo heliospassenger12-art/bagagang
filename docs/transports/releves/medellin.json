@@ -1,0 +1,38 @@
+{
+  "city": "Medellín",
+  "aliases": [
+    "medellin"
+  ],
+  "networks": [
+    {
+      "name": "Metro de Medellín",
+      "operator": "Empresa de Transporte Masivo del Valle de Aburrá",
+      "modes": [
+        "metro",
+        "funicular",
+        "tram",
+        "bus"
+      ],
+      "url": "https://www.metrodemedellin.gov.co/en/users/integrated-system",
+      "fr": "Le système intégré de Medellín : métro, Metrocable (téléphérique), tramway et bus.",
+      "source": "https://www.metrodemedellin.gov.co/en/users/integrated-system",
+      "apps": [
+        {
+          "name": "Metro de Medellín (Oficial)",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/co/app/metro-de-medell%C3%ADn/id853477965",
+          "android": "https://play.google.com/store/apps/details?id=co.gov.metrodemedellin",
+          "developer": "Empresa de Transporte Masivo del Valle de Aburrá Ltda"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "App Play affichée mise à jour en 2023 : à vérifier"
+  ],
+  "country": "CO",
+  "at": [
+    6.245,
+    -75.572
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "city": "Florianópolis",
+  "aliases": [
+    "florianopolis"
+  ],
+  "networks": [
+    {
+      "name": "Consórcio Fênix",
+      "operator": "Consórcio Fênix",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.consorciofenix.com.br/horarios",
+      "fr": "Les bus de Florianópolis : horaires officiels.",
+      "source": "https://www.consorciofenix.com.br/horarios",
+      "apps": [
+        {
+          "name": "Floripa no Ponto 2.0",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/au/app/floripa-no-ponto-2-0/id1659716692",
+          "android": "https://play.google.com/store/apps/details?id=br.mobilibus.floripanoponto",
+          "developer": "Mobilibus (support Consórcio Fênix)"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "BR",
+  "at": [
+    -27.597,
+    -48.549
+  ]
+}

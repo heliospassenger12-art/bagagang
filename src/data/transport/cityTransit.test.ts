@@ -2,7 +2,7 @@ import { isSafeWebUrl, normalizeTransportText, storeLinkFor, type CityTransit } 
 
 import { CITY_TRANSIT } from './cityTransit';
 import { cityTransitFor, genericTransportCity } from './generic';
-import { TRANSPORT_CITIES } from './index';
+import { isNetworkOf, TRANSPORT_CITIES } from './index';
 
 const LYON_TEST: CityTransit = {
   key: 'lyon',
@@ -86,6 +86,16 @@ describe('données relevées (cityTransit.ts)', () => {
     const aliases = CITY_TRANSIT.flatMap((city) => city.aliases.map(normalizeTransportText));
     expect(new Set(aliases).size).toBe(aliases.length);
     for (const alias of aliases) expect(catalogAliases.has(alias)).toBe(false);
+  });
+
+  it('hors d’Europe : jamais le réseau d’un homonyme', () => {
+    const network = cityTransitFor('Córdoba')!;
+    const town = (country: string) => ({ key: 'x', name: 'Córdoba', country });
+    expect(network).toMatchObject({ country: 'AR' });
+    expect(isNetworkOf(network, town('AR'), { latitude: -31.4, longitude: -64.2 })).toBe(true);
+    expect(isNetworkOf(network, town('ES'), { latitude: 37.9, longitude: -4.8 })).toBe(false);
+    expect(isNetworkOf(network, null, null)).toBe(false);
+    expect(isNetworkOf(cityTransitFor('Portland')!, { key: 'x', name: 'Portland', country: 'US' }, { latitude: 43.66, longitude: -70.26 })).toBe(false);
   });
 
   it('chaque ville relevée remplace la recherche par son réseau officiel', () => {

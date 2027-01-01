@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 
+import { TWINS } from '@/data/catalog/twins';
 import type { TripContext } from '@/data/hooks';
 import { canPropose } from '@/domain/access';
 import { isCompanionOnly } from '@/domain/companions';
@@ -19,7 +20,7 @@ import type { DiscoverData } from './useDiscoverData';
 /** Lieux connus, puis ceux du catalogue du séjour qui n'y sont pas déjà. */
 export function withStayPlaces(places: readonly Place[], more: readonly Place[]): Place[] {
   const names = new Set(places.map((place) => normalizeSearch(place.name)));
-  const ids = new Set(places.flatMap((place) => (place.wikidata ? [place.id, place.wikidata] : [place.id])));
+  const ids = new Set(places.flatMap((place) => [place.id, place.wikidata ?? TWINS[place.id] ?? place.id]));
   const extra: Place[] = [];
   for (const place of more) {
     if (names.has(normalizeSearch(place.name)) || ids.has(place.id) || (place.wikidata && ids.has(place.wikidata))) continue;

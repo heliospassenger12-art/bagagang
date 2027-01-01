@@ -1,0 +1,34 @@
+{
+  "city": "San Diego",
+  "aliases": [
+    "san diego"
+  ],
+  "networks": [
+    {
+      "name": "MTS",
+      "operator": "San Diego Metropolitan Transit System",
+      "modes": [
+        "tram",
+        "bus"
+      ],
+      "url": "https://sdmts.com/airport",
+      "fr": "Le trolley (tramway) et les bus de San Diego.",
+      "source": "https://sdmts.com/airport",
+      "apps": [
+        {
+          "name": "Pronto - San Diego",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/pronto-san-diego/id1577230742",
+          "android": "https://play.google.com/store/apps/details?id=org.sdmts.pronto",
+          "developer": "San Diego Metropolitan Transit System"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    32.716,
+    -117.165
+  ]
+}

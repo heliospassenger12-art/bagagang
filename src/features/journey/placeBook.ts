@@ -1,8 +1,9 @@
 import { AIRPORTS } from '@/data/airports';
 import { FRENCH_TWINS } from '@/data/bookingTowns';
-import { DESTINATION_COUNTRIES, DESTINATIONS, writtenPlace } from '@/data/destinations';
+import { ALL_COUNTRIES, DESTINATIONS, writtenPlace } from '@/data/destinations';
 import { INSPIRATION } from '@/data/inspirationThemes';
 import { skiResorts } from '@/data/ski';
+import { TIMEZONES } from '@/data/timezones';
 import type { PlaceBook } from '@/domain/journeyPlan';
 import { shortPlaceName } from '@/domain/placeNames';
 import type { SearchBook, SearchTown } from '@/domain/placeSearch';
@@ -15,7 +16,7 @@ import { knownStopPoint } from '@/features/roadtrip/routePoints';
 
 /** Ce que l'app sait des villes, des aéroports et des gares, pour lire un billet et proposer des lieux. */
 
-const zoneOf = (country: string): TimeZone => DESTINATION_COUNTRIES[country]?.timezone ?? 'Europe/Paris';
+const zoneOf = (country: string): TimeZone => ALL_COUNTRIES[country]?.timezone ?? 'Europe/Paris';
 
 /** Une ville, au kilomètre près. */
 const rounded = (value: number) => Math.round(value * 100) / 100;
@@ -40,20 +41,20 @@ function knownPlaces() {
     const name = writtenPlace(place);
     const french = place.frenchFirst ? FRENCH_TWINS.find((twin) => twin.key === place.key) : undefined;
     const point = knownStopPoint(name);
-    const own = point ? [town(name, point, timezone ?? zoneOf(country), DESTINATION_COUNTRIES[country]?.name ?? '', aliases)] : [];
-    return french ? [town(shortPlaceName(french.name), french.point, zoneOf('FR'), DESTINATION_COUNTRIES.FR?.name ?? ''), ...own] : own;
+    const own = point ? [town(name, point, timezone ?? zoneOf(country), ALL_COUNTRIES[country]?.name ?? '', aliases)] : [];
+    return french ? [town(shortPlaceName(french.name), french.point, zoneOf('FR'), ALL_COUNTRIES.FR?.name ?? ''), ...own] : own;
   });
   const names = new Set(towns.map(({ name }) => name));
-  const countries = Object.values(DESTINATION_COUNTRIES);
+  const countries = Object.values(ALL_COUNTRIES);
   for (const { destinations } of INSPIRATION) {
-    for (const { name, country, point } of destinations) {
-      const zone = countries.find((one) => one.name === country)?.timezone;
+    for (const { id, name, country, point } of destinations) {
+      const zone = TIMEZONES[id] ?? countries.find((one) => one.name === country)?.timezone;
       if (!point || !zone || names.has(name)) continue;
       names.add(name);
       towns.push(town(name, point, zone, country));
     }
   }
-  const resorts = skiResorts().map((resort) => town(resort.name, resort, zoneOf(resort.country), DESTINATION_COUNTRIES[resort.country]?.name ?? '', resort.aliases));
+  const resorts = skiResorts().map((resort) => town(resort.name, resort, resort.timezone ?? zoneOf(resort.country), ALL_COUNTRIES[resort.country]?.name ?? '', resort.aliases));
   known = { towns, resorts, airports: AIRPORTS.map((airport) => ({ ...airport, timezone: zoneOf(airport.country) })) };
   return known;
 }

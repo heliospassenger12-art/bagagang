@@ -1,0 +1,53 @@
+{
+  "city": "Rio de Janeiro",
+  "aliases": [
+    "rio de janeiro",
+    "rio"
+  ],
+  "networks": [
+    {
+      "name": "VLT Carioca",
+      "operator": "VLT Rio",
+      "modes": [
+        "tram"
+      ],
+      "url": "https://www.vltrio.com.br/",
+      "fr": "Le tramway (VLT) du centre de Rio.",
+      "source": "https://www.vltrio.com.br/",
+      "apps": [
+        {
+          "name": "VLT Carioca",
+          "role": "itineraires",
+          "ios": null,
+          "android": "https://play.google.com/store/apps/details?id=br.com.vltrio.vltcarioca",
+          "developer": "VLT Rio (fiche « oficial »)"
+        }
+      ]
+    },
+    {
+      "name": "MetrôRio",
+      "operator": "Concessão Metroviária do Rio de Janeiro S/A",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://www.metrorio.com.br/",
+      "fr": "Le métro de Rio : trois lignes (1, 2 et 4) et 41 stations.",
+      "source": "https://www.metrorio.com.br/",
+      "apps": [
+        {
+          "name": "MetrôRio",
+          "role": "les deux",
+          "ios": null,
+          "android": "https://play.google.com/store/apps/details?id=com.thera.metrofacil",
+          "developer": "CONCESSAO METROVIARIA DO RIO DE JANEIRO S/A"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "BR",
+  "at": [
+    -22.906,
+    -43.182
+  ]
+}

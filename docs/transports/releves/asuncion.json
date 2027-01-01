@@ -1,0 +1,28 @@
+{
+  "city": "Asunción",
+  "aliases": [
+    "asuncion"
+  ],
+  "networks": [
+    {
+      "name": "Buses eléctricos (MOPC)",
+      "operator": "Viceministerio de Transporte (MOPC)",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://mopc.gov.py/te-recordamos-los-itinerarios-de-los-buses-electricos-que-conectan-asuncion-san-lorenzo-y-luque/",
+      "fr": "Les bus électriques reliant Asunción, San Lorenzo et Luque.",
+      "source": "https://mopc.gov.py/te-recordamos-los-itinerarios-de-los-buses-electricos-que-conectan-asuncion-san-lorenzo-y-luque/",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Pas de site de réseau complet (bus privés) : url = actualité officielle du MOPC",
+    "App Buzz PY (Mobilibus) non retenue : lien avec l'autorité non confirmé"
+  ],
+  "country": "PY",
+  "at": [
+    -25.286,
+    -57.647
+  ]
+}

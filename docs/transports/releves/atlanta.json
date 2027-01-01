@@ -1,0 +1,34 @@
+{
+  "city": "Atlanta",
+  "aliases": [
+    "atlanta"
+  ],
+  "networks": [
+    {
+      "name": "MARTA",
+      "operator": "Metropolitan Atlanta Rapid Transit Authority",
+      "modes": [
+        "metro",
+        "bus"
+      ],
+      "url": "https://itsmarta.com/airport",
+      "fr": "Le métro (Red, Gold, Blue, Green) et les bus d'Atlanta.",
+      "source": "https://itsmarta.com/airport",
+      "apps": [
+        {
+          "name": "Breeze Mobile",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/breeze-mobile/id6755238198",
+          "android": "https://play.google.com/store/apps/details?id=com.marta.init",
+          "developer": "MARTA"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    33.749,
+    -84.388
+  ]
+}

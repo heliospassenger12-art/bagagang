@@ -1,6 +1,6 @@
 /**
  * « Les tops » : les lieux les plus connus d'un genre, dans une région, un pays, un continent ou le monde (100 au plus).
- * Logique pure. « Connu » = nombre de Wikipédia qui ont un article, jamais une note ni un avis.
+ * Logique pure. « Connu » = popularité mesurée (docs/popularite), jamais une note ni un avis.
  */
 import { decodeCommonsPhoto, type CommonsPhoto, type PlacePhoto } from './placePhotos';
 

@@ -1,0 +1,65 @@
+{
+  "city": "Lima",
+  "aliases": [
+    "lima"
+  ],
+  "networks": [
+    {
+      "name": "Línea 1 del Metro de Lima",
+      "operator": "Tren Urbano de Lima S.A.",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://www.lineauno.pe/",
+      "fr": "La ligne 1 du métro de Lima.",
+      "source": "https://www.lineauno.pe/",
+      "apps": [
+        {
+          "name": "Línea 1 del Metro de Lima",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/pe/app/l%C3%ADnea-1-del-metro-de-lima/id6743181228",
+          "android": "https://play.google.com/store/apps/details?id=com.lineauno.pe",
+          "developer": "Tren Urbano de Lima S.A."
+        }
+      ]
+    },
+    {
+      "name": "Metropolitano",
+      "operator": "Autoridad de Transporte Urbano para Lima y Callao (ATU)",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.atu.gob.pe/metropolitano/",
+      "fr": "Les bus en site propre Metropolitano.",
+      "source": "https://www.atu.gob.pe/metropolitano/",
+      "apps": [
+        {
+          "name": "ATU Destino",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/pe/app/atu-destino/id6462346173",
+          "android": null,
+          "developer": "Autoridad de Transporte Urbano de Lima y Callao"
+        }
+      ]
+    },
+    {
+      "name": "AeroDirecto",
+      "operator": "Autoridad de Transporte Urbano para Lima y Callao (ATU)",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.gob.pe/institucion/atu/campa%C3%B1as/104650-rutas-del-aerodirecto",
+      "fr": "Les bus AeroDirecto de l'aéroport Jorge Chávez.",
+      "source": "https://www.gob.pe/institucion/atu/campa%C3%B1as/104650-rutas-del-aerodirecto",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Aucune app dédiée au Metropolitano ; ATU Destino sans lien Android confirmé"
+  ],
+  "country": "PE",
+  "at": [
+    -12.043,
+    -77.028
+  ]
+}

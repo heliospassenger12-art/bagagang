@@ -1,0 +1,176 @@
+[
+ {
+  "US": {
+   "Boston": "Acorn Street, a cobbled lane with red brick row houses and a gas lamp, skyline behind",
+   "Las Vegas": "the Strip at night with a replica Eiffel tower, a big observation wheel and dancing fountains, glowing lights",
+   "Miami": "modern glass skyline on a turquoise bay with palm trees",
+   "La Nouvelle-Orléans": "French Quarter house with lacy cast-iron balconies full of ferns",
+   "Cleveland": "a glass pyramid museum on the lakefront with the skyline",
+   "Minneapolis": "a long curved stone arch railway bridge over the Mississippi with the skyline",
+   "Détroit": "a cluster of cylindrical glass towers on the river at dusk",
+   "Pittsburgh": "three yellow bridges over the river and a red funicular on a hill",
+   "Saint-Louis": "the tall stainless steel Gateway Arch above the river",
+   "Baltimore": "the Inner Harbor with an old sailing warship",
+   "Atlanta": "skyline seen from a leafy park with a lake",
+   "Cincinnati": "a blue suspension bridge with stone towers over the Ohio river",
+   "Honolulu": "Diamond Head crater above Waikiki beach with surfboards",
+   "Santa Fe (Nouveau-Mexique)": "rounded brown adobe buildings with wooden beams and hanging red chillies",
+   "Santa Monica": "a wooden pier with a Ferris wheel over the Pacific at sunset",
+   "Monterey": "a lone cypress on a rocky Pacific headland",
+   "St. Augustine": "the star-shaped stone Spanish fort by the water",
+   "Bar Harbor": "lobster boats in a harbour with small pine islands",
+   "Portland": "rose garden with the white cone of Mount Hood far behind",
+   "Salt Lake City": "a white state capitol dome under snowy mountains",
+   "Nashville": "a street of neon guitar-shaped lights at night",
+   "Milwaukee": "the white winged art museum on Lake Michigan",
+   "Savannah": "a white fountain in a park under oaks draped with Spanish moss",
+   "Charleston": "a row of pastel Georgian houses with palmettos",
+   "Key West": "white wooden house with verandas, palm trees and turquoise sea",
+   "Aspen": "golden aspen trees under two bell-shaped red and snowy peaks reflected in a lake",
+   "Moab": "Delicate Arch, a free-standing red sandstone arch in the desert",
+   "Sedona": "red sandstone buttes reflected in a creek",
+   "Page": "Horseshoe Bend, a river loop deep in a red canyon",
+   "Jackson": "the jagged snowy Teton range above an old wooden barn",
+   "Santa Barbara": "a Spanish mission with two bell towers, palm trees",
+   "Palm Springs": "mid-century modern house with a pool, palms and desert mountains",
+   "Napa": "vineyard rows with a hot-air balloon",
+   "South Lake Tahoe": "Emerald Bay with a tiny island, clear blue lake and pines",
+   "Asheville": "a grand French-style chateau in the Blue Ridge mountains in autumn",
+   "Memphis": "a street of blue neon music lights at night",
+   "Orlando": "a lake with a swan boat, a big fountain and palms",
+   "Miami Beach": "pastel Art Deco hotels with neon lights along a palm-lined beach road",
+   "Grand Canyon Village": "the immense layered red Grand Canyon at sunset",
+   "Yosemite Valley": "granite cliffs El Capitan and Half Dome above a green valley with a waterfall",
+   "Juneau": "a blue glacier ending in a lake among dark fir mountains",
+   "Lahaina": "a giant banyan tree and a tropical shore with a volcano behind"
+  }
+ },
+ {
+  "CA": {
+   "Banff": "turquoise lake under snowy Rocky Mountains peaks with a red canoe",
+   "Jasper (Alberta)": "a tiny wooded island on a blue mountain lake",
+   "Whistler": "alpine village with a gondola and snowy slopes",
+   "Niagara Falls": "the great curved Horseshoe Falls with a boat in the mist",
+   "Tofino": "wild Pacific beach with surf waves and rainforest",
+   "Saint-Jean": "brightly coloured wooden row houses on a steep street by the harbour",
+   "Lunenburg": "red wooden waterfront buildings and a tall two-masted schooner",
+   "Perce": "the huge pierced rock standing in the sea",
+   "Mont-Tremblant": "pedestrian village with coloured roofs among red maples",
+   "Yellowknife": "green northern lights above a log cabin and frozen lake"
+  },
+  "MX": {
+   "Tulum": "Maya stone temple on a cliff above a turquoise beach",
+   "Playa del Carmen": "white beach with thatched palapas and palm trees",
+   "San Miguel de Cozumel": "coral reef seen underwater with a sea turtle",
+   "Valladolid (Yucatán)": "a blue water cenote sinkhole with hanging roots",
+   "San Cristóbal de Las Casas": "yellow colonial church facade with red and white details, green hills",
+   "Palenque": "Maya stepped temple in the jungle",
+   "Guanajuato": "hillside covered with brightly coloured houses",
+   "San Miguel de Allende": "pink neo-gothic church with pointed towers",
+   "Puerto Vallarta": "church with a crown-shaped tower above red roofs and the bay",
+   "Cabo San Lucas": "the natural rock arch at the end of the land in the sea",
+   "Taxco": "white houses with red tiles on a hill and a pink baroque church",
+   "Oaxaca de Juárez": "coloured colonial street with agave plants and a baroque church",
+   "Campeche": "pastel colonial street inside fortified walls",
+   "Bacalar": "lagoon with seven shades of blue and a wooden pier",
+   "Izamal": "a town painted entirely in egg-yolk yellow with arcades",
+   "Cholula": "yellow church on a grassy pyramid with a snowy volcano behind"
+  },
+  "CU": {
+   "Trinidad (Sancti Spíritus)": "cobbled street with pastel houses, a bell tower and a vintage car",
+   "Viñales": "rounded green limestone hills above tobacco fields",
+   "Varadero": "long white beach with palms and turquoise sea"
+  },
+  "DO": {
+   "Bávaro": "white beach with leaning coconut palms and a small sailboat",
+   "Samaná (Samaná)": "green bay with a whale tail"
+  },
+  "GT": {
+   "Antigua Guatemala": "yellow arch with a clock over a cobbled street and a volcano behind",
+   "Flores (Petén)": "a small round island town with red roofs on a lake",
+   "Panajachel": "a lake surrounded by three volcanoes with a wooden pier"
+  },
+  "CR": {
+   "La Fortuna": "a perfect cone volcano above rainforest and a waterfall",
+   "Tamarindo": "Pacific surf beach at sunset",
+   "Quepos": "jungle beach cove with a sloth in a tree"
+  },
+  "PA": {
+   "Bocas del Toro": "wooden houses on stilts over turquoise water"
+  },
+  "HN": {
+   "Copán Ruinas": "carved Maya stone stele in a green plaza"
+  },
+  "PR": {
+   "Culebra": "white crescent beach with turquoise water and green hills"
+  },
+  "SX": {
+   "Philipsburg (Saint-Martin (partie néerlandaise))": "Caribbean bay beach with colourful boardwalk houses"
+  },
+  "VI": {
+   "Cruz Bay": "white sand cove with sailing boats and green islands"
+  }
+ },
+ {
+  "BR": {
+   "Paraty": "white colonial houses with coloured doors along a cobbled flooded street, sailing boats",
+   "Ouro Preto": "baroque churches and white houses on steep green hills",
+   "Armação dos Búzios": "fishing boats in a small bay with a rocky peninsula",
+   "Foz do Iguaçu": "the immense horseshoe of Iguazu waterfalls in the jungle with a rainbow",
+   "Porto de Galinhas": "natural pools in a reef with sail rafts",
+   "Olinda": "coloured colonial houses on a hill above the sea with palms",
+   "Gramado": "half-timbered alpine style houses with hydrangeas",
+   "Petrópolis": "a pink imperial palace in gardens",
+   "Lençóis": "flat-topped table mountains above a green valley",
+   "Barreirinhas": "white sand dunes with blue rain lagoons",
+   "Bonito": "crystal clear blue river with fish in the forest",
+   "Porto Seguro": "coloured small houses and tropical beach",
+   "Fernando de Noronha (Distrito Estadual)": "twin rocky peaks rising from a turquoise sea",
+   "Alter do Chão": "white sand river beach with thatched huts in the Amazon"
+  },
+  "AR": {
+   "San Carlos de Bariloche": "a stone and wood alpine hall by a deep blue lake with snowy Andes",
+   "Ushuaïa": "red and white striped lighthouse on a rocky islet with snowy mountains",
+   "El Calafate": "the huge blue front of Perito Moreno glacier falling into a lake",
+   "El Chaltén": "the sharp granite spires of Fitz Roy at dawn",
+   "Puerto Iguazú": "a walkway above roaring jungle waterfalls with a toucan",
+   "Puerto Madryn": "southern right whale tail in front of ochre cliffs",
+   "Cafayate": "vineyards under red rock canyons",
+   "Purmamarca": "the hill of seven colours behind a small adobe village",
+   "Tigre": "wooden houses on stilts in a green river delta"
+  },
+  "CL": {
+   "San Pedro de Atacama": "moon-like desert valley with a volcano and a white adobe church",
+   "Puerto Natales": "three granite towers above a turquoise glacial lake",
+   "Pucón": "snow-capped smoking volcano above a lake",
+   "Puerto Varas": "lake with a red and white wooden church and a perfect snowy volcano",
+   "Castro (Région des Lacs)": "colourful wooden houses on stilts at the water edge",
+   "Hanga Roa": "row of moai stone statues on a grassy shore"
+  },
+  "PE": {
+   "Ollantaytambo": "great Inca stone terraces above a village",
+   "Paracas": "red desert cliffs falling into the sea with pelicans",
+   "Nazca": "giant hummingbird line drawing in the desert seen from above"
+  },
+  "CO": {
+   "Salento": "very tall wax palms in a misty green valley",
+   "Guatapé": "a giant granite rock with a zigzag staircase above lake islands",
+   "Villa de Leyva": "a vast cobbled square with white colonial houses"
+  },
+  "EC": {
+   "Baños": "a swing above a deep green valley with a volcano",
+   "Puerto Ayora": "giant tortoise and marine iguana on a volcanic shore"
+  },
+  "BO": {
+   "Uyuni": "endless white salt flat mirroring the sky",
+   "Copacabana (La Paz)": "white church with domes by the deep blue Lake Titicaca"
+  },
+  "UY": {
+   "Punta del Este": "giant concrete fingers emerging from a sandy beach"
+  },
+  "VE": {
+   "Los Roques": "coral lagoon with pelicans and a small wooden boat",
+   "Canaima": "the highest waterfall falling from a flat-topped mountain"
+  }
+ }
+]

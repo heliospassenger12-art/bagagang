@@ -1,0 +1,46 @@
+{
+  "city": "Santiago du Chili",
+  "aliases": [
+    "santiago du chili",
+    "santiago",
+    "santiago de chile"
+  ],
+  "networks": [
+    {
+      "name": "Metro de Santiago",
+      "operator": "Empresa de Transporte de Pasajeros Metro S.A.",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://www.metro.cl/",
+      "fr": "Le métro de Santiago.",
+      "source": "https://www.metro.cl/",
+      "apps": [
+        {
+          "name": "Metro de Santiago Oficial",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/cl/app/metro-de-santiago-oficial/id719638629",
+          "android": "https://play.google.com/store/apps/details?id=cl.metro.mobile",
+          "developer": "Empresa de Transporte de Pasajeros Metro S.A."
+        }
+      ]
+    },
+    {
+      "name": "Red Metropolitana de Movilidad",
+      "operator": "Red Movilidad",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://red.cl/en/red-communicates/red-movilidad-lanza-nuevo-servicio-al-aeropuerto-de-santiago-desde-estacion-la-cisterna",
+      "fr": "Les bus de Santiago (carte bip!).",
+      "source": "https://red.cl/en/red-communicates/red-movilidad-lanza-nuevo-servicio-al-aeropuerto-de-santiago-desde-estacion-la-cisterna",
+      "apps": []
+    }
+  ],
+  "failures": [],
+  "country": "CL",
+  "at": [
+    -33.457,
+    -70.648
+  ]
+}

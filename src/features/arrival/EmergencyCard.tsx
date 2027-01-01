@@ -28,8 +28,8 @@ export function EmergencyCard({ ctx, place }: { ctx: TripContext; place: Arrival
   // Celles du séjour, si c'est bien là qu'on arrive.
   const pharmacies = !!daily && !!point && haversineMeters(point, daily.point) <= DAILY_RADIUS_KM * 1000 && dailyPlaces(daily, 'pharmacy').length > 0;
 
-  const call = async (number: EmergencyNumber) => {
-    if ((await callEmergency(number)) === 'unavailable') toast.show(t(number === '114' ? 'arrival.emergencyTextFailed' : 'arrival.emergencyFailed', { number }), { tone: 'danger' });
+  const call = async (entry: EmergencyNumber) => {
+    if ((await callEmergency(entry)) === 'unavailable') toast.show(t(entry.who === 'text' ? 'arrival.emergencyTextFailed' : 'arrival.emergencyFailed', { number: entry.number }), { tone: 'danger' });
   };
   const find = async (words: string) => {
     if (await searchOnMap(words, name)) haptics.light();
@@ -50,8 +50,8 @@ export function EmergencyCard({ ctx, place }: { ctx: TripContext; place: Arrival
         <View style={{ gap: spacing.md }}>
           {numbers.length > 0 ? (
             <View style={[styles.row, { gap: spacing.sm }]}>
-              {numbers.map((number) => (
-                <NumberTile key={number} number={number} alone={numbers.length === 1} onPress={() => void call(number)} />
+              {numbers.map((entry) => (
+                <NumberTile key={entry.number} entry={entry} alone={numbers.length === 1} onPress={() => void call(entry)} />
               ))}
             </View>
           ) : null}
@@ -67,25 +67,26 @@ export function EmergencyCard({ ctx, place }: { ctx: TripContext; place: Arrival
 }
 
 /** Le numéro en grand et qui répond : on le lit aussi pour le composer soi-même. */
-function NumberTile({ number, alone, onPress }: { number: EmergencyNumber; alone: boolean; onPress: () => void }) {
+function NumberTile({ entry, alone, onPress }: { entry: EmergencyNumber; alone: boolean; onPress: () => void }) {
+  const { number } = entry;
   const theme = useTheme();
   const palette = tonePalette(theme, 'danger');
-  const main = number === '112';
+  const main = entry.who === 'all';
   const color = main ? palette.onSolid : palette.fg;
-  const who = t(`arrival.numbers.${number}`);
+  const who = t(`arrival.numbers.${entry.who}`);
   return (
     <PressableScale
       onPress={onPress}
       haptic="medium"
       accessibilityRole="button"
-      accessibilityLabel={t(number === '114' ? 'arrival.numbers.textA11y' : 'arrival.numbers.callA11y', { number, who })}
+      accessibilityLabel={t(entry.who === 'text' ? 'arrival.numbers.textA11y' : 'arrival.numbers.callA11y', { number, who })}
       style={[styles.tile, main && styles.main, { borderRadius: theme.radius.md, backgroundColor: main ? palette.solid : palette.soft }]}
       testID={`arrival-${number}`}>
       <Text variant="title2" style={{ color }}>
         {number}
       </Text>
       <Text variant="caption" align="center" style={{ color }}>
-        {alone ? t('arrival.numbers.alone') : who}
+        {alone ? t(number === '112' ? 'arrival.numbers.alone' : 'arrival.numbers.aloneHere') : who}
       </Text>
     </PressableScale>
   );
@@ -95,6 +96,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap' },
   grow: { flexGrow: 1 },
   tile: { flexGrow: 1, flexBasis: 50, minHeight: 60, alignItems: 'center', justifyContent: 'center', paddingVertical: 6 },
-  // Le 112 sur toute la largeur : le premier que l'on cherche, et les mots des autres ont leur place.
+  // Le numéro unique sur toute la largeur : le premier que l'on cherche, et les mots des autres ont leur place.
   main: { flexBasis: '100%' },
 });

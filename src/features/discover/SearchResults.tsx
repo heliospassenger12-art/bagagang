@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
-import { has112 } from '@/domain/arrival';
+import { sharedEmergencyNumbers } from '@/domain/arrival';
 import { normalizeSearch, type RankedPlace } from '@/domain/places';
 import type { SearchAnswer } from '@/domain/explorerSearch';
 import { t } from '@/i18n';
@@ -39,8 +39,9 @@ export function SearchResults({ ctx, explorer, query, answer }: { ctx: TripConte
   const typed = normalizeSearch(words).split(' ').filter((word) => word.length > 2);
   const meetings = [...data.seasonal.during, ...data.seasonal.later].map(({ event }) => event.name).filter((name) => typed.some((word) => normalizeSearch(name).includes(word)));
   const nothing = found.length + near.length === 0;
+  const [urgent] = answer.emergency ? sharedEmergencyNumbers(countries) : [];
   const call = async () => {
-    if ((await callEmergency('112')) === 'unavailable') toast.show(t('arrival.emergencyFailed', { number: '112' }), { tone: 'danger' });
+    if (urgent && (await callEmergency(urgent)) === 'unavailable') toast.show(t('arrival.emergencyFailed', { number: urgent.number }), { tone: 'danger' });
   };
   const tile = (entry: RankedPlace): PlaceTileItem => ({
     key: entry.place.id,
@@ -56,9 +57,9 @@ export function SearchResults({ ctx, explorer, query, answer }: { ctx: TripConte
 
   return (
     <>
-      {answer.emergency && countries.length > 0 && countries.every(has112) ? (
+      {urgent ? (
         <Card padding="none">
-          <ListRow title={t('discover.search.emergency')} left={<Icon name="call-outline" tone="danger" />} onPress={() => void call()} testID="search-112" />
+          <ListRow title={t('discover.search.emergency', { number: urgent.number })} left={<Icon name="call-outline" tone="danger" />} onPress={() => void call()} testID="search-emergency" />
         </Card>
       ) : null}
       {dated ? (

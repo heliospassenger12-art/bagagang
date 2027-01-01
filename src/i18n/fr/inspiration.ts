@@ -1,8 +1,8 @@
 /** Textes de « Où partir ? » : des idées de destinations, rangées par envie. */
 export const inspiration = {
   title: 'Où partir ?',
-  entryHint: '100 idées en Europe',
-  entryA11y: 'Où partir ? 100 idées de destinations en Europe',
+  entryHint: '200 idées, d’Europe en Amérique',
+  entryA11y: 'Où partir ? 200 idées de destinations, d’Europe en Amérique',
   openTheme: { one: 'Voir {count} destination', other: 'Voir les {count} destinations' },
   themeA11y: '{title}, {count} destinations',
   likedBadge: { one: '{count} idée', other: '{count} idées' },

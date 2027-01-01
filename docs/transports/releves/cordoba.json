@@ -1,0 +1,35 @@
+{
+  "city": "Córdoba",
+  "aliases": [
+    "cordoba"
+  ],
+  "networks": [
+    {
+      "name": "Transporte urbano de Córdoba",
+      "operator": "Municipalidad de Córdoba",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://turismo.cordoba.gob.ar/servicios-de-transporte-y-movilidad-en-la-ciudad-de-cordoba/",
+      "fr": "Les bus et trolleybus de Córdoba, dont l'Aerobus de l'aéroport.",
+      "source": "https://turismo.cordoba.gob.ar/servicios-de-transporte-y-movilidad-en-la-ciudad-de-cordoba/",
+      "apps": [
+        {
+          "name": "Tu Bondi Cba",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/ar/app/tu-bondi-cba/id1644625643",
+          "android": "https://play.google.com/store/apps/details?id=com.twa_cbaciudad.app",
+          "developer": "Municipalidad de Córdoba"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "COR : article non daté, horaires à vérifier"
+  ],
+  "country": "AR",
+  "at": [
+    -31.406,
+    -64.189
+  ]
+}

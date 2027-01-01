@@ -3,6 +3,7 @@
 Dessins des vingt plus grandes villes de chaque pays, au moindre coût : quatre-vingts villes par image (dix colonnes, huit rangées), découpées ensuite.
     VILLES_CACHE=… python3 -I docs/villes/planches.py consignes              écrit planches.json (la liste et les consignes)
     Les dernières planches sont à part : les 200 plus grandes villes de France et ses villes de vacances (france.json).
+    python3 -I docs/villes/planches.py ajouter                               ajoute les planches d'ajouts.json (lieux de vacances), sans toucher aux autres
     VILLES_CACHE=… python3 -I docs/villes/planches.py couper <dossier png>   découpe 001.png, 002.png… vers public/villes-dessins/
 Une ville déjà dessinée (docs/couvertures) garde son dessin. Dessins faits par IA (Higgsfield, modèle nano_banana_3) : toujours « Illustration » dans l'app.
 """
@@ -40,6 +41,8 @@ TRIAL = {
 # Les 200 plus grandes villes de France, et les villes de vacances trop petites pour en être : france.json dit, case par case, quoi dessiner.
 FRANCE = json.loads((HERE / 'france.json').read_text(encoding='utf-8'))
 FRANCE_COLUMNS = 7
+# Lieux de vacances du reste du monde, une planche par bloc : ajouts.json, {pays: {ville: quoi dessiner}}. Une planche nouvelle va À LA FIN.
+EXTRA = json.loads((HERE / 'ajouts.json').read_text(encoding='utf-8'))
 
 
 def norm(text):
@@ -96,6 +99,7 @@ def instructions():
             prompt += f'Row {r + 1}: ' + '; '.join(f"{', '.join(found)} ({land})" for land, found in line) + '.\n'
         sheets.append({'colonnes': COLUMNS, 'villes': [[c['id'], c['pays'], c['nom']] for c in group], 'consigne': prompt.strip()})
     sheets.extend(france())
+    sheets.extend(extra())
     SHEETS.write_text(json.dumps(sheets, ensure_ascii=False, indent=1), encoding='utf-8')
     print(len(drawn), 'sur', len(trial), 'dans la planche d\'essai ;', [k for k in trial if k not in drawn])
     print(len(cities), 'villes à dessiner,', skipped, 'déjà dessinées,', len(sheets), 'planches')
@@ -116,6 +120,33 @@ def france():
             group = names[r * FRANCE_COLUMNS:(r + 1) * FRANCE_COLUMNS]
             prompt += f'Row {r + 1}: ' + '; '.join(re.sub(r' [(].*', '', name) + ': ' + hints[name] for name in group) + '.\n'
         yield {'colonnes': FRANCE_COLUMNS, 'villes': [[None, 'FR', name] for name in names], 'consigne': prompt.strip()}
+
+
+def extra():
+    """Les planches de ajouts.json : 42 villes au plus, chacune avec son pays et ce qu'il faut dessiner."""
+    towns = set()
+    for path in (ROOT / 'public/villes').glob('*.json'):
+        towns.update((row[1], row[0]) for row in json.loads(path.read_text(encoding='utf-8')))
+    for block in EXTRA:
+        cities = [(land, name, hint) for land, hints in block.items() for name, hint in hints.items()]
+        lost = [city[:2] for city in cities if city[:2] not in towns]
+        if lost:
+            raise SystemExit(f'Inconnues de public/villes : {lost}')
+        rows = -(-len(cities) // FRANCE_COLUMNS)
+        prompt = STYLE.format(c=FRANCE_COLUMNS, r=rows, n=len(cities))
+        for r in range(rows):
+            group = cities[r * FRANCE_COLUMNS:(r + 1) * FRANCE_COLUMNS]
+            prompt += f'Row {r + 1}: ' + '; '.join(f"{re.sub(r' [(].*', '', name)} ({ENGLISH[land]}): {hint}" for land, name, hint in group) + '.\n'
+        yield {'colonnes': FRANCE_COLUMNS, 'villes': [[None, land, name] for land, name, _ in cities], 'consigne': prompt.strip(), 'ajout': True}
+
+
+def append():
+    """Ajoute les planches d'ajouts.json à la liste, sans refaire les autres (leur ordre dépend de relevés qui bougent)."""
+    sheets = [sheet for sheet in json.loads(SHEETS.read_text(encoding='utf-8')) if not sheet.get('ajout')]
+    first = len(sheets)
+    sheets.extend(extra())
+    SHEETS.write_text(json.dumps(sheets, ensure_ascii=False, indent=1), encoding='utf-8')
+    print('planches', first, 'à', len(sheets) - 1, [len(sheet['villes']) for sheet in sheets[first:]])
 
 
 def bands(white, count):
@@ -182,5 +213,7 @@ def cut(folder):
 if __name__ == '__main__':
     if sys.argv[1] == 'couper':
         cut(sys.argv[2])
+    elif sys.argv[1] == 'ajouter':
+        append()
     else:
         instructions()

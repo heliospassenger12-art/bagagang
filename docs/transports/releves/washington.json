@@ -1,0 +1,42 @@
+{
+  "city": "Washington",
+  "aliases": [
+    "washington",
+    "washington dc"
+  ],
+  "networks": [
+    {
+      "name": "Metro (WMATA)",
+      "operator": "Washington Metropolitan Area Transit Authority",
+      "modes": [
+        "metro",
+        "bus"
+      ],
+      "url": "https://www.wmata.com/ride/guides/airports-and-train-stations.html",
+      "fr": "Le métro de Washington et de sa région, qui dessert les aéroports Reagan National et Dulles.",
+      "source": "https://www.wmata.com/ride/guides/airports-and-train-stations.html",
+      "apps": [
+        {
+          "name": "MetroPulse",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/na/app/metropulse/id6737127867",
+          "android": "https://play.google.com/store/apps/details?id=com.wmata.metropulse",
+          "developer": "Washington Metropolitan Area Transit Authority"
+        },
+        {
+          "name": "SmarTrip",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/smartrip/id1516539463",
+          "android": "https://play.google.com/store/apps/details?id=com.wmata.smartrip",
+          "developer": "Washington Metropolitan Area Transit Authority"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    38.895,
+    -77.036
+  ]
+}

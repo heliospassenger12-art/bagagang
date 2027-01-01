@@ -1,6 +1,6 @@
 /**
  * Lieux connus autour de n'importe quelle ville, avec une photo créditée : une case d'un degré par fichier (docs/villes/ranger.py).
- * Logique PURE. Jamais de prix, d'horaires ni d'adresse ; « connu » = nombre d'articles, pas un avis.
+ * Logique PURE. Jamais de prix, d'horaires ni d'adresse ; « connu » = popularité mesurée (docs/popularite), pas un avis.
  */
 import { decodeAccess } from './access';
 import { AROUND_ID, starsOf, TOP_AS_PLACE } from './aroundPlaces';

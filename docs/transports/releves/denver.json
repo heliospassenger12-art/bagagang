@@ -1,0 +1,34 @@
+{
+  "city": "Denver",
+  "aliases": [
+    "denver"
+  ],
+  "networks": [
+    {
+      "name": "RTD",
+      "operator": "Regional Transportation District",
+      "modes": [
+        "bus",
+        "train"
+      ],
+      "url": "https://www.rtd-denver.com/community/news/2026/rtd-celebrates-10-years-of-a-line-service",
+      "fr": "Bus et trains de la région de Denver.",
+      "source": "https://www.rtd-denver.com/community/news/2026/rtd-celebrates-10-years-of-a-line-service",
+      "apps": [
+        {
+          "name": "RTD MyRide",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/rtd-myride/id1302195466",
+          "android": "https://play.google.com/store/apps/details?id=com.justride.rtddenver",
+          "developer": "Regional Transportation District"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    39.739,
+    -104.985
+  ]
+}

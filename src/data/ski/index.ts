@@ -1,11 +1,13 @@
 /**
- * Stations de ski d'Europe prêtes à l'emploi. Les lignes de `resorts.ts` (fichier GÉNÉRÉ) ne sont
+ * Stations de ski d'Europe et d'Amérique prêtes à l'emploi. Les lignes de `resorts.ts` et `resortsAmerica.ts` (GÉNÉRÉS) ne sont
  * décodées qu'au premier besoin : l'app ne paie rien au démarrage.
  */
+import { TIMEZONES } from '@/data/timezones';
 import { decodeSkiResort, findSkiResort, skiResortAsDestination, type SkiResort } from '@/domain/skiResorts';
 import type { Destination } from '@/domain/destinations';
 
 import { SKI_RESORT_ROWS } from './resorts';
+import { SKI_AMERICA_ROWS } from './resortsAmerica';
 
 export { SKI_RESORTS_DATE } from './resorts';
 
@@ -21,6 +23,8 @@ const SPOKEN: Readonly<Record<string, readonly string[]>> = {
   Q1502252: ['Baqueira'],
   Q911159: ['Cervinia'],
   Q24456: ['Le Pas de la Case'],
+  Q14874871: ['Mount Norquay'],
+  Q3497349: ['Mont-Tremblant'],
 };
 
 let decoded: readonly SkiResort[] | null = null;
@@ -28,7 +32,14 @@ let asDestinations: readonly Destination[] | null = null;
 
 /** Toutes les stations relevées. */
 export function skiResorts(): readonly SkiResort[] {
-  if (!decoded) decoded = SKI_RESORT_ROWS.map(decodeSkiResort).map((resort) => (SPOKEN[resort.id] ? { ...resort, aliases: [...resort.aliases, ...SPOKEN[resort.id]!] } : resort));
+  if (!decoded) {
+    decoded = [...SKI_RESORT_ROWS, ...SKI_AMERICA_ROWS].map((row) => {
+      const resort = decodeSkiResort(row);
+      const spoken = SPOKEN[resort.id];
+      const timezone = TIMEZONES[resort.id];
+      return { ...resort, ...(spoken ? { aliases: [...resort.aliases, ...spoken] } : null), ...(timezone ? { timezone } : null) };
+    });
+  }
   return decoded;
 }
 

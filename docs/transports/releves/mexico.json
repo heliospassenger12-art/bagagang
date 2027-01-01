@@ -1,0 +1,57 @@
+{
+  "city": "Mexico",
+  "aliases": [
+    "mexico",
+    "ciudad de mexico",
+    "mexico city",
+    "cdmx"
+  ],
+  "networks": [
+    {
+      "name": "Metro CDMX",
+      "operator": "Sistema de Transporte Colectivo",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://metro.cdmx.gob.mx/la-red/mapa-de-la-red",
+      "fr": "Le métro de Mexico (lignes 1 à 9, A, B et 12).",
+      "source": "https://metro.cdmx.gob.mx/la-red/mapa-de-la-red",
+      "apps": [
+        {
+          "name": "App CDMX",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/gb/app/app-cdmx/id1457920040",
+          "android": "https://play.google.com/store/apps/details?id=mx.gob.cdmx.adip.apps",
+          "developer": "Agencia Digital de Innovación Pública de la Ciudad de México"
+        }
+      ]
+    },
+    {
+      "name": "Metrobús",
+      "operator": "Metrobús CDMX",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.metrobus.cdmx.gob.mx/mapas-de-sistema/mapa-linea-4/L4-estaciones",
+      "fr": "Les bus en site propre de Mexico ; la ligne 4 dessert les deux terminaux de l'aéroport.",
+      "source": "https://www.metrobus.cdmx.gob.mx/comunicacion/nota/MB-240226",
+      "apps": [
+        {
+          "name": "App CDMX",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/gb/app/app-cdmx/id1457920040",
+          "android": "https://play.google.com/store/apps/details?id=mx.gob.cdmx.adip.apps",
+          "developer": "Agencia Digital de Innovación Pública de la Ciudad de México"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "AIFA non recherché"
+  ],
+  "country": "MX",
+  "at": [
+    19.428,
+    -99.128
+  ]
+}

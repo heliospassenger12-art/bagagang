@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ActivityIndicator, Keyboard, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
-import { DESTINATION_COUNTRIES } from '@/data/destinations';
+import { ALL_COUNTRIES } from '@/data/destinations';
 import { angularDistance } from '@/domain/globe';
 import type { WorldPlace, WorldPlaceKind } from '@/domain/worldPlaces';
 import { t } from '@/i18n';
@@ -31,7 +31,7 @@ interface Hit {
 const WORLD_ICONS: Record<WorldPlaceKind, IconName> = { country: 'flag', region: 'map', city: 'location', nature: 'leaf' };
 
 function markerHit(marker: GlobeMarker): Hit {
-  const country = marker.idea?.country ?? (marker.resort ? DESTINATION_COUNTRIES[marker.resort.country]?.name : undefined);
+  const country = marker.idea?.country ?? (marker.resort ? ALL_COUNTRIES[marker.resort.country]?.name : undefined);
   return { marker, kind: marker.kind === 'resort' ? 'nature' : 'city', icon: marker.icon, detail: country ?? '' };
 }
 const worldHit = (place: WorldPlace): Hit => ({ marker: spotMarker(place), kind: place.kind, icon: WORLD_ICONS[place.kind], detail: place.detail });

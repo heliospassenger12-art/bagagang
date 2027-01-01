@@ -1,0 +1,33 @@
+{
+  "city": "San Antonio",
+  "aliases": [
+    "san antonio"
+  ],
+  "networks": [
+    {
+      "name": "VIA",
+      "operator": "VIA Metropolitan Transit",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://viainfo.net/bus-schedules",
+      "fr": "Les bus de San Antonio.",
+      "source": "https://viainfo.net/bus-schedules",
+      "apps": [
+        {
+          "name": "VIA goMobile+",
+          "role": "billets",
+          "ios": null,
+          "android": "https://play.google.com/store/apps/details?id=com.justride.viatx",
+          "developer": "VIA Metropolitan Transit"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    29.424,
+    -98.494
+  ]
+}

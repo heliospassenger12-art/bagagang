@@ -1,0 +1,34 @@
+{
+  "city": "Calgary",
+  "aliases": [
+    "calgary"
+  ],
+  "networks": [
+    {
+      "name": "Calgary Transit",
+      "operator": "The City of Calgary",
+      "modes": [
+        "tram",
+        "bus"
+      ],
+      "url": "https://www.calgary.ca/content/transit/en/home/fares---passes/my-fare.html",
+      "fr": "Le CTrain et les bus de Calgary.",
+      "source": "https://www.calgary.ca/content/transit/en/home/fares---passes/my-fare.html",
+      "apps": [
+        {
+          "name": "My Fare",
+          "role": "billets",
+          "ios": "https://apps.apple.com/ca/app/my-fare/id1469349669",
+          "android": null,
+          "developer": "The City of Calgary"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "CA",
+  "at": [
+    51.05,
+    -114.085
+  ]
+}

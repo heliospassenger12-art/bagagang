@@ -32,12 +32,16 @@ function ideaPoint(name: string): GeoPoint | undefined {
  * catalogue qu'elle cite, d'une idée de « Où partir ? », d'une station de ski, enfin de la zone des tops.
  */
 export function knownStopPoint(name: string): GeoPoint | null {
+  // Un pays ou une région (« Laponie », « Islande ») : sa ville la plus connue.
+  return ownPoint(name) ?? areaFor(name)?.center ?? null;
+}
+
+/** Sans deviner une région : « Québec » est peut-être la ville, son fichier le dira. */
+function ownPoint(name: string): GeoPoint | null {
   const own = townPoint(name) ?? catalogCityFor(name)?.center ?? ideaPoint(name);
   if (own) return own;
   const resort = skiResortFor(name);
-  if (resort) return { latitude: resort.latitude, longitude: resort.longitude };
-  // Un pays ou une région (« Laponie », « Islande ») : sa ville la plus connue.
-  return areaFor(name)?.center ?? null;
+  return resort ? { latitude: resort.latitude, longitude: resort.longitude } : null;
 }
 
 /** L'app sait déjà de quel endroit il s'agit. Sinon ce n'est qu'une ville citée dans un texte : nos villes ont peut-être la bonne. */
@@ -74,7 +78,7 @@ export function useRoutePoints(names: readonly string[]): StopPoint[] {
   }, [key]);
 
   return useMemo(
-    () => (key === '' ? [] : key.split('\n')).map((name) => knownStopPoint(name) ?? (name in found ? (found[name] ?? null) : 'searching')),
+    () => (key === '' ? [] : key.split('\n')).map((name) => (isSure(name) ? knownStopPoint(name) : ownPoint(name)) ?? (name in found ? (found[name] ?? null) : 'searching')),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [key, found, book],
   );

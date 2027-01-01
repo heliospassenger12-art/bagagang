@@ -69,11 +69,15 @@ describe('stations de ski', () => {
     expect(skiSeason('2027-06-30')).toBe('2026-2027');
     expect(skiSeason('2027-07-01')).toBe('2027-2028');
     expect(skiSeason('pas une date')).toBe('');
+    // Au sud de l'équateur, l'hiver tient dans une année.
+    expect(skiSeason('2027-07-15', -33)).toBe('2027');
+    expect(skiSeason('2026-12-15', -33)).toBe('2027');
   });
 
   it('repère un séjour d’hiver : de décembre à avril', () => {
-    expect(['2026-12-01', '2027-01-15', '2027-04-30'].map(isSkiSeason)).toEqual([true, true, true]);
-    expect(['2027-05-01', '2027-08-10', '2027-11-30', 'pas une date'].map(isSkiSeason)).toEqual([false, false, false, false]);
+    expect(['2026-12-01', '2027-01-15', '2027-04-30'].map((day) => isSkiSeason(day))).toEqual([true, true, true]);
+    expect(['2027-05-01', '2027-08-10', '2027-11-30', 'pas une date'].map((day) => isSkiSeason(day))).toEqual([false, false, false, false]);
+    expect(['2027-07-15', '2027-01-15'].map((day) => isSkiSeason(day, -33))).toEqual([true, false]);
   });
 
   it('prépare des recherches web neutres : sujet, station, saison pour les prix seulement', () => {

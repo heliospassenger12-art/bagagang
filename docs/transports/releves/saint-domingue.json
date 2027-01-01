@@ -1,0 +1,38 @@
+{
+  "city": "Saint-Domingue",
+  "aliases": [
+    "saint domingue",
+    "santo domingo"
+  ],
+  "networks": [
+    {
+      "name": "Metro y Teleférico de Santo Domingo",
+      "operator": "OPRET",
+      "modes": [
+        "metro",
+        "funicular"
+      ],
+      "url": "https://www.opret.gob.do/Servicios/Transportaci%C3%B3n",
+      "fr": "Le métro et le téléphérique de Saint-Domingue.",
+      "source": "https://www.opret.gob.do/PortalInstitucional/PreguntasFrecuentes",
+      "apps": [
+        {
+          "name": "MetroRD",
+          "role": "itineraires",
+          "ios": null,
+          "android": "https://play.google.com/store/apps/details?id=com.opret.metro.metrord",
+          "developer": "OPRET (identifiant com.opret et contact opret.gob.do)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "SDQ : aucune liaison publique confirmée par une page officielle",
+    "MetroRD : pas de version iOS officielle trouvée"
+  ],
+  "country": "DO",
+  "at": [
+    18.472,
+    -69.892
+  ]
+}

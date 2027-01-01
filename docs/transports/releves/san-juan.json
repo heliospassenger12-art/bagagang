@@ -1,0 +1,47 @@
+{
+  "city": "San Juan",
+  "aliases": [
+    "san juan"
+  ],
+  "networks": [
+    {
+      "name": "Tren Urbano / ATI",
+      "operator": "Autoridad de Transporte Integrado",
+      "modes": [
+        "metro",
+        "bus"
+      ],
+      "url": "https://www.ati.pr.gov/transportacion-urbana",
+      "fr": "Le métro Tren Urbano (Sagrado Corazón – Cupey) et les bus de l'agglomération.",
+      "source": "https://www.ati.pr.gov/",
+      "apps": []
+    },
+    {
+      "name": "AMA",
+      "operator": "Autoridad Metropolitana de Autobuses",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.dtop.pr.gov/ama",
+      "fr": "Les bus de San Juan et des communes voisines.",
+      "source": "https://www.dtop.pr.gov/ama",
+      "apps": [
+        {
+          "name": "AMA Móvil",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/us/app/ama-m%C3%B3vil/id6502606261",
+          "android": "https://play.google.com/store/apps/details?id=com.e3ama.amatrack_rider",
+          "developer": "Autoridad Metropolitana de Autobuses (Google Play) / Office of the Governor of Puerto Rico (App Store)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Aucune app officielle Tren Urbano"
+  ],
+  "country": "PR",
+  "at": [
+    18.466,
+    -66.106
+  ]
+}

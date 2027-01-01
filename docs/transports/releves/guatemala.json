@@ -1,0 +1,39 @@
+{
+  "city": "Guatemala Ciudad",
+  "aliases": [
+    "guatemala ciudad",
+    "guatemala",
+    "ciudad de guatemala",
+    "guatemala city"
+  ],
+  "networks": [
+    {
+      "name": "Transmetro",
+      "operator": "Municipalidad de Guatemala",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.muniguate.com/movilidadurbana/linea-1/",
+      "fr": "Les bus en site propre Transmetro de la ville de Guatemala.",
+      "source": "https://rutastransmetro.muniguate.com/?c=Estacion&a=Lineas",
+      "apps": [
+        {
+          "name": "MuniGuate 2.0",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/gt/app/muniguate-2-0/id1458306702",
+          "android": null,
+          "developer": "Municipalidad de Guatemala"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "GUA : aucune liaison publique confirmée par une page officielle",
+    "MuniGuate 2.0 : fiche Google Play non trouvée"
+  ],
+  "country": "GT",
+  "at": [
+    14.641,
+    -90.513
+  ]
+}

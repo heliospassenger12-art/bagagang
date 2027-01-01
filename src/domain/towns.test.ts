@@ -116,6 +116,14 @@ describe('toutes les villes', () => {
     expect(searchTowns('Xyzzyx', world)).toEqual([]);
   });
 
+  it('comprend les petits noms : « Rio » n’est pas le village de Grèce', () => {
+    const named = (text: string, rows: unknown[]) => exactTown(text, readTowns(rows))?.country;
+    const rio = [['Río', 'GR', 'Grèce-Occidentale', 38.296, 21.785, 14219, ''], ['Rio de Janeiro', 'BR', 'Rio de Janeiro', -22.906, -43.182, 6747815, '']];
+    expect(named('Rio', rio)).toBe('BR');
+    expect(named('Vegas', [['Vegas', 'CU', '', 22.7, -81.9, 2942, ''], ['Las Vegas', 'US', 'Nevada', 36.175, -115.137, 641903, '']])).toBe('US');
+    expect(townShards('Vegas')).toEqual(['ve', 'la']);
+  });
+
   it('ne propose que les homonymes où l’on peut vouloir aller', () => {
     expect(homonyms('Lagos', 'NG', world, exactTown('Lagos', world)).map((town) => town.name)).toEqual(['Lagos (Faro)']);
     expect(homonyms('Strasbourg', 'FR', world)).toEqual([]);

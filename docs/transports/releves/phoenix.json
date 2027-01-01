@@ -1,0 +1,34 @@
+{
+  "city": "Phoenix",
+  "aliases": [
+    "phoenix"
+  ],
+  "networks": [
+    {
+      "name": "Valley Metro",
+      "operator": "Valley Metro",
+      "modes": [
+        "tram",
+        "bus"
+      ],
+      "url": "https://www.valleymetro.org/how-to-ride/airports",
+      "fr": "Le métro léger et les bus de l'agglomération de Phoenix.",
+      "source": "https://www.valleymetro.org/about/agency/fact-sheets/rail-system",
+      "apps": [
+        {
+          "name": "Valley Metro",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/valley-metro/id1569217165",
+          "android": "https://play.google.com/store/apps/details?id=org.valleymetro.app",
+          "developer": "Valley Metro"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    33.448,
+    -112.074
+  ]
+}

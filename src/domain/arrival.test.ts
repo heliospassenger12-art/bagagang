@@ -12,9 +12,12 @@ import {
   offersArrivalHelp,
   PHRASE_LANGUAGES,
   phraseLanguageFor,
+  sharedEmergencyNumbers,
   speaksFrench,
 } from './arrival';
 import { makeEvent } from './testing';
+
+const numbers = (country: string | null) => emergencyNumbers(country).map(({ number }) => number);
 
 describe('arrivée', () => {
   it('« Je suis arrivé » : vols, trains et bateaux seulement', () => {
@@ -65,11 +68,24 @@ describe('arrivée', () => {
     expect(has112('ch')).toBe(true);
     expect(has112('US')).toBe(false);
     expect(has112(undefined)).toBe(false);
-    // Les numéros nationaux : seulement ceux de la France, les seuls vérifiés.
-    expect(emergencyNumbers('fr')).toEqual(['112', '15', '17', '18', '114']);
-    expect(emergencyNumbers('CH')).toEqual(['112']);
-    expect(emergencyNumbers('US')).toEqual([]);
-    expect(emergencyNumbers(null)).toEqual([]);
+    expect(numbers('fr')).toEqual(['112', '15', '17', '18', '114']);
+    expect(numbers('CH')).toEqual(['112']);
+    expect(numbers(null)).toEqual([]);
+  });
+
+  it('Amérique : le numéro du pays quand deux sources s’accordent, rien sinon ; la France d’outre-mer comme la France', () => {
+    expect(numbers('US')).toEqual(['911']);
+    expect(numbers('BR')).toEqual(['192', '190', '193']);
+    expect(numbers('MQ')).toEqual(numbers('FR'));
+    expect(numbers('BO')).toEqual([]);
+  });
+
+  it('pays pas sûr : le numéro unique seulement, et le même partout', () => {
+    expect(sharedEmergencyNumbers(['FR', 'CH']).map(({ number }) => number)).toEqual(['112']);
+    expect(sharedEmergencyNumbers(['US', 'CA']).map(({ number }) => number)).toEqual(['911']);
+    expect(sharedEmergencyNumbers(['US', 'FR'])).toEqual([]);
+    expect(sharedEmergencyNumbers(['BR'])).toEqual([]);
+    expect(sharedEmergencyNumbers([])).toEqual([]);
   });
 
   it('logement à rejoindre : celui de la nuit d’arrivée, sinon le prochain', () => {

@@ -9,7 +9,7 @@ describe('relevé des rendez-vous éphémères (fichier généré)', () => {
     const cities = new Set(CATALOG_CITIES.map((city) => city.key));
     const ids = new Set<string>();
     for (const event of SEASONAL_EVENTS) {
-      expect(cities.has(event.city)).toBe(true);
+      expect(event.at !== undefined || cities.has(event.city)).toBe(true);
       expect(ids.has(event.id)).toBe(false);
       ids.add(event.id);
     }

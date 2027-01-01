@@ -1,0 +1,36 @@
+{
+  "city": "Montréal",
+  "aliases": [
+    "montreal"
+  ],
+  "networks": [
+    {
+      "name": "STM",
+      "operator": "Société de transport de Montréal",
+      "modes": [
+        "metro",
+        "bus"
+      ],
+      "url": "https://www.stm.info/fr/infos/conseils/visiteurs",
+      "fr": "Le métro et les bus de Montréal.",
+      "source": "https://www.stm.info/fr/infos/conseils/visiteurs",
+      "apps": [
+        {
+          "name": "Chrono",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/ca/app/chrono-trips-and-fares/id1261397728",
+          "android": "https://play.google.com/store/apps/details?id=quebec.artm.chrono",
+          "developer": "Autorité régionale de transport métropolitain (ARTM)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "REM vers l'aéroport : état d'ouverture non confirmé"
+  ],
+  "country": "CA",
+  "at": [
+    45.509,
+    -73.588
+  ]
+}

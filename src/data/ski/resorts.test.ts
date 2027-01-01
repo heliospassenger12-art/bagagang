@@ -1,12 +1,15 @@
-import { DESTINATION_COUNTRIES } from '@/data/destinations';
+import { ALL_COUNTRIES } from '@/data/destinations';
 
 import { skiDestinations, skiResorts } from './index';
 import { SKI_RESORTS_DATE } from './resorts';
 
 /**
  * Le fichier des stations est GÉNÉRÉ (docs/ski/gen.py). Ces contrôles relisent ce qui en sort :
- * aucune station sans pays connu de l'app, sans point en Europe ou avec un lien qui ne serait pas https.
+ * aucune station sans pays connu de l'app, sans point en Europe ou en Amérique, ou avec un lien qui ne serait pas https.
  */
+const EUROPE = { south: 34, north: 72, west: -25, east: 45 };
+const AMERICA = { south: -56, north: 72, west: -170, east: -34 };
+
 describe('stations de ski relevées', () => {
   const resorts = skiResorts();
 
@@ -17,11 +20,14 @@ describe('stations de ski relevées', () => {
     for (const resort of resorts) expect(resort.id).toMatch(/^Q\d+$/);
   });
 
-  it('chaque station a un nom lisible, un point en Europe et des altitudes cohérentes', () => {
+  it('chaque station a un nom lisible, un point en Europe ou en Amérique, et des altitudes cohérentes', () => {
     for (const resort of resorts) {
       const where = `${resort.id} ${resort.name}`;
       expect([where, resort.name.trim().length >= 2 && resort.name.length <= 40]).toEqual([where, true]);
-      expect([where, resort.latitude >= 34 && resort.latitude <= 72 && resort.longitude >= -25 && resort.longitude <= 45]).toEqual([where, true]);
+      const inside = [EUROPE, AMERICA].some(
+        (box) => resort.latitude >= box.south && resort.latitude <= box.north && resort.longitude >= box.west && resort.longitude <= box.east,
+      );
+      expect([where, inside]).toEqual([where, true]);
       if (resort.low !== null) expect([where, resort.low > -100 && resort.low < 5000]).toEqual([where, true]);
       if (resort.high !== null) expect([where, resort.high > 0 && resort.high < 5700]).toEqual([where, true]);
       if (resort.low !== null && resort.high !== null) expect([where, resort.low <= resort.high]).toEqual([where, true]);
@@ -32,9 +38,7 @@ describe('stations de ski relevées', () => {
   it('chaque pays d’une station est connu de l’app : fuseau, devise et papiers suivent', () => {
     const countries = [...new Set(resorts.map((resort) => resort.country))].sort();
     for (const code of countries) {
-      // Les papiers d'entrée suivent : chaque pays connu a son relevé officiel ou est annoncé
-      // « pas encore relevé » (voir src/domain/entryRules.test.ts).
-      expect([code, Boolean(DESTINATION_COUNTRIES[code])]).toEqual([code, true]);
+      expect([code, Boolean(ALL_COUNTRIES[code])]).toEqual([code, true]);
     }
   });
 

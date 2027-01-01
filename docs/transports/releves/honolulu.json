@@ -1,0 +1,45 @@
+{
+  "city": "Honolulu",
+  "aliases": [
+    "honolulu",
+    "waikiki"
+  ],
+  "networks": [
+    {
+      "name": "TheBus",
+      "operator": "City and County of Honolulu (Oahu Transit Services)",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.thebus.org/Route/Routes.asp",
+      "fr": "Les bus de l'île d'Oahu.",
+      "source": "https://www.thebus.org/Route/Routes.asp",
+      "apps": [
+        {
+          "name": "DaBus2 - The Oahu Bus App",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/mx/app/dabus2-the-oahu-bus-app/id1117179614",
+          "android": "https://play.google.com/store/apps/details?id=gov.honolulu.dabus2",
+          "developer": "City and County of Honolulu"
+        }
+      ]
+    },
+    {
+      "name": "Skyline",
+      "operator": "City and County of Honolulu",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://www.honolulu.gov/dts/skyline/skyline-and-airport/",
+      "fr": "Le train automatique Skyline dessert l'aéroport mais pas encore Waikiki.",
+      "source": "https://www.honolulu.gov/dts/skyline/skyline-and-airport/",
+      "apps": []
+    }
+  ],
+  "failures": [],
+  "country": "US",
+  "at": [
+    21.307,
+    -157.858
+  ]
+}

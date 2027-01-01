@@ -187,19 +187,19 @@ describe('ouverture des apps d’appel', () => {
   });
 
   it('« Je suis arrivé » : les urgences s’appellent telles quelles (sans indicatif), le 114 s’écrit', async () => {
-    await expect(callEmergency('112')).resolves.toBe('opened');
+    await expect(callEmergency({ number: '112', who: 'all' })).resolves.toBe('opened');
     expect(openURL).toHaveBeenLastCalledWith('tel:112');
-    await callEmergency('114');
+    await callEmergency({ number: '114', who: 'text' });
     expect(openURL).toHaveBeenLastCalledWith('sms:114');
   });
 
   it('sur le site : une urgence se compose depuis un téléphone, pas depuis un ordinateur', async () => {
     setPlatform('web');
     dial.mockReturnValueOnce(true);
-    await expect(callEmergency('15')).resolves.toBe('opened');
+    await expect(callEmergency({ number: '15', who: 'samu' })).resolves.toBe('opened');
     expect(dial).toHaveBeenLastCalledWith('tel:15');
     dial.mockReturnValueOnce(false);
-    await expect(callEmergency('112')).resolves.toBe('unavailable');
+    await expect(callEmergency({ number: '112', who: 'all' })).resolves.toBe('unavailable');
     expect(openURL).not.toHaveBeenCalled();
   });
 
