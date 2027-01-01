@@ -33,6 +33,8 @@ paths:
   (`FamilyScreen`, `/discover/family?f=see&around=…`) : pastilles par genre, liste, « Filtres » derrière une icône. En haut à droite : la CARTE (`ExplorerMap`, dans
   l'onglet : la ville en 3D, une famille à la fois, une carte par épingle en bas ; le lieu regardé est corail des deux côtés, bord de sa carte et épingle, demande du 28/12 : faire défiler la bande
   allume l'épingle et y amène la ville, toucher l'épingle amène sa carte ; la carte ne se recadre JAMAIS toute seule une fois déplacée au doigt, `useHeldFrame`) et le CŒUR (`/wishes`, avec l'accord du gang). `useExplorer` donne les lieux aux trois.
+  LA CARTE EST DANS CHAQUE ONGLET (demande du 1er janvier 2027) : « Que faire à… », chaque famille, « Ça se passe » (théâtres, cinémas, salles, stades), matchs et excursions ont le
+  même bouton rond (`familyMapPath`, `&map=`) ; elle montre exactement les lieux de la liste, triés et filtrés pareil (`listed`), et le retour ramène à la liste.
   Les pages de famille (31/12, « refais la DA de ce menu ») : de grandes images encadrées d'une couleur franche, le premier lieu en grand s'il a sa photo, puis deux par ligne
   (`PlaceTiles` / `PlaceTile`, aussi pour la recherche et les goûts du gang) ; genres en grosses pastilles à icône de couleur (`KindPill`). JAMAIS revenir aux cartes blanches en liste.
   Une petite tuile dit le genre (ou la cuisine), la distance et le prix ; la durée et le reste sont sur la fiche. Sans photo : le dessin du genre (« Illustration »), sinon son icône

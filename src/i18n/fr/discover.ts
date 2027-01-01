@@ -439,6 +439,7 @@ export const discover = {
     nothing: 'Rien trouvé avec ces mots.',
     toMap: 'Voir sur la carte',
     toTiles: 'Revenir aux familles',
+    toList: 'Revenir à la liste',
     recenter: 'Recadrer la carte',
     heart: 'Mes envies',
     heartA11y: { one: 'Mes envies, {count} envie', other: 'Mes envies, {count} envies' },

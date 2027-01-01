@@ -36,7 +36,7 @@ import { CurrentUserChip } from './CurrentUserChip';
 import { KeepTripCard } from './KeepTripCard';
 import { NewsCard } from './NewsCard';
 import { NextStepCard } from './NextStepCard';
-import { PrepCard } from './PrepCard';
+import { PrepSection } from './PrepCard';
 import { TripCoverImage } from './TripCoverImage';
 import { TodayCard } from './TodayCard';
 import { TripMenu } from './TripMenu';
@@ -55,7 +55,7 @@ const VISIBILITY_HINTS: Record<Visibility, 'common.visibility.privateHint' | 'co
 
 /**
  * Onglet « Voyage » : la page d'accueil d'un voyage. Couverture (nom, dates, participants), le fil « Préparer le
- * voyage » avant le départ (`PrepCard`), le menu en lignes (`TripMenu`), les lieux à ne pas manquer, puis les infos en une ligne et l'explication privé / partagé derrière un « i ». Modifier = crayon en haut.
+ * voyage » tant qu'il reste une étape (`PrepSection`), le menu en lignes (`TripMenu`), les lieux à ne pas manquer, puis les infos en une ligne et l'explication privé / partagé derrière un « i ». Modifier = crayon en haut.
  */
 export function TripOverviewScreen() {
   const theme = useTheme();
@@ -154,8 +154,8 @@ export function TripOverviewScreen() {
           <PositionTripCard key={`position-${me.id}`} ctx={context} />
           {/* --- Pendant le voyage : ce qui se passe maintenant, et ensuite -- */}
           {status === 'ongoing' ? <TodayCard key={`today-${me.id}`} ctx={context} /> : null}
-          {/* --- Avant le départ : le fil « Préparer le voyage ». Ensuite : les nouvelles, sinon UNE suggestion -- */}
-          {status === 'upcoming' ? <PrepCard key={`prep-${me.id}`} ctx={context} onReveal={reveal} /> : null}
+          {/* --- Le fil « Préparer le voyage », tant qu'il reste une étape. Puis les nouvelles, sinon UNE suggestion -- */}
+          <PrepSection key={`prep-${me.id}`} ctx={context} status={status} onReveal={reveal} />
           <ArrivalsCard tripId={tripId} />
           <NewsCard key={`news-${me.id}`} ctx={context} fallback={<NextStepCard key={me.id} ctx={context} />} />
         </View>

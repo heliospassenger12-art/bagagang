@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { PLACE_PARTNERSHIPS } from '@/data/partners';
@@ -9,7 +9,8 @@ import { todayISO, tripStatus } from '@/domain/dates';
 import { isExploreKey, kindsIn, type ExploreKey } from '@/domain/families';
 import { servesAll } from '@/domain/foodTags';
 import { featuredPartnerPlace } from '@/domain/partners';
-import { balancedPicks, brandsOf, hasBrand, type Place, type RankedPlace } from '@/domain/places';
+import { areaGuides, areaVenues } from '@/domain/tripCatalog';
+import { balancedPicks, brandsOf, hasBrand, type Place, type PlaceKind, type RankedPlace } from '@/domain/places';
 import { RESORT_RINGS_KM } from '@/domain/resortStay';
 import { PartnerMention } from '@/features/partners';
 import { CatalogStatus } from '@/features/stay/CatalogStatus';
@@ -17,7 +18,7 @@ import { closedLabel } from '@/features/stay/stayDisplay';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { knownPlacePhoto } from '@/services/placePhotos';
-import { Badge, Button, EmptyState, IconButton, Screen, ScreenHeader, Text, useTheme } from '@/ui';
+import { Badge, Button, EmptyState, IconButton, Screen, ScreenHeader, Text, useBackCloses, useSafeInsets, useTheme } from '@/ui';
 import { familyColors } from '@/ui/familyColors';
 import type { PictureStickerId } from '@/domain/postcardPictures';
 
@@ -27,6 +28,7 @@ import { dietLabel, kindLabel, placeIcon, placePath, reachLabel } from './discov
 import { starsLegend } from './EscaleStars';
 import { EventsList } from './EventsList';
 import { familyLabel } from './explore';
+import { ExplorerMap } from './ExplorerMap';
 import { FiltersSheet } from './FiltersSheet';
 import { KindPill } from './KindPill';
 import { MapSearchButton } from './MapSearchButton';
@@ -34,12 +36,14 @@ import { OsmCard } from './OsmCard';
 import { useDiets } from './phoneMemory';
 import { PicturePage } from './PicturePage';
 import { PlaceTiles, type PlaceTileItem } from './PlaceTiles';
+import { RoundIcon } from './RoundIcon';
 import { SkiResortCard } from './SkiResortCard';
 import { TrailEntry } from '@/features/trails/TrailEntry';
 import { useSlotTarget } from './slotTarget';
 import { SlotTargetBanner } from './SlotTargetBanner';
 import { useAroundMe } from './useAroundMe';
 import { useExplorer } from './useExplorer';
+import { usePlaceSearch } from './usePlaceSearch';
 
 const PAGE = 15;
 /** En station de ski on reste tout près ; « Voir plus loin » ouvre la vallée. */
@@ -53,16 +57,22 @@ const STICKERS: Readonly<Record<ExploreKey, PictureStickerId>> = {
   snow: 'chalet', gang: 'crew', all: 'beacon', access: 'crew', baby: 'parasol', child: 'cones', pet: 'campfire',
 };
 
-/** Une grande image d'Explorer, ouverte : ses lieux, du plus au moins fait pour le gang. `?f=see&around=<lieu>`. */
+/** « Ça se passe » sur la carte : là où il se passe quelque chose. Les rendez-vous d'une ville, eux, n'ont pas d'adresse. */
+const STAGES: readonly PlaceKind[] = ['theatre', 'opera', 'cinema', 'artsCentre'];
+const bare = ({ place, distanceMeters }: { place: Place; distanceMeters: number }): RankedPlace => ({ place, distanceMeters, score: 0, likedBy: [], matchedThemes: [], wishedBy: [], mustBy: [], maybeBy: [] });
+/** En dessous, l'autocollant laisse sa place au nom de la page. */
+const ROOMY = 375;
+
+/** Une grande image d'Explorer, ouverte : ses lieux, du plus au moins fait pour le gang. `?f=see&around=<lieu>` ; `&map=all` : ouverte sur la carte. */
 export function FamilyScreen() {
   const ctx = useTripContext();
-  const params = useLocalSearchParams<{ f?: string; around?: string }>();
+  const params = useLocalSearchParams<{ f?: string; around?: string; map?: string }>();
   if (!ctx) return <TripUnavailable />;
   const family: ExploreKey = isExploreKey(params.f) ? params.f : 'all';
-  return <FamilyContent key={`${ctx.me.id}-${family}-${params.around ?? ''}`} ctx={ctx} family={family} startAround={params.around} />;
+  return <FamilyContent key={`${ctx.me.id}-${family}-${params.around ?? ''}`} ctx={ctx} family={family} startAround={params.around} startMap={params.map} />;
 }
 
-function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family: ExploreKey; startAround?: string }) {
+function FamilyContent({ ctx, family, startAround, startMap }: { ctx: TripContext; family: ExploreKey; startAround?: string; startMap?: string }) {
   const { tripId, trip, me, usersById } = ctx;
   const { spacing } = useTheme();
   const [around, setAround] = useState(startAround);
@@ -73,6 +83,10 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
   const [filters, setFilters] = useState(false);
   const [radius, setRadius] = useState<number | null>(null);
   const [dieting, setDieting] = useState(false);
+  const [onMap, setOnMap] = useState(startMap !== undefined);
+  const [query, setQuery] = useState('');
+  const { width } = useWindowDimensions();
+  const insets = useSafeInsets();
   const explorer = useExplorer(ctx, { around, allPrices, radius });
   const { anchor, anchors, from, reachKm, usualKm, searchKm, placesOf, peopleWithThemes, gangSize, stayCatalog, candidates, noDog, needsAccess } = explorer;
   const { resort, stay, placeName, at, profiles, wide } = explorer.data;
@@ -95,6 +109,21 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
   const picks = family === 'gang' && !activeKind ? balancedPicks(list, profiles, 4) : [];
   // Encart « Partenaire » : au plus un lieu, pris PARMI ceux de la liste (son ordre ne change pas).
   const featured = featuredPartnerPlace(list, PLACE_PARTNERSHIPS, todayISO(), peopleWithThemes > 0);
+
+  // La carte montre exactement ce que la liste montre, triée et filtrée pareil.
+  const venues = family === 'events' || startMap === 'sport' ? areaVenues(stayCatalog.area).map(bare) : [];
+  const listed: RankedPlace[] =
+    startMap === 'guide' ? areaGuides(stayCatalog.area).map(bare) : startMap === 'sport' ? venues : family === 'events' ? [...explorer.ranked.filter(({ place }) => STAGES.includes(place.kind)), ...venues] : list;
+  const answer = usePlaceSearch(explorer, query);
+  const leaveMap = () => {
+    setOnMap(false);
+    setQuery('');
+    // Ouverte directement sur la carte : la page d'où l'on vient est juste derrière.
+    if (startMap !== undefined && router.canGoBack()) router.back();
+  };
+  useBackCloses(onMap && startMap === undefined, leaveMap);
+  if (onMap && anchor) return <ExplorerMap ctx={ctx} explorer={explorer} query={query} answer={answer} onQuery={setQuery} onTiles={leaveMap} listed={{ key: family, places: listed, name: startMap === 'guide' ? t('planning.excursion.find.guides') : startMap === 'sport' ? t('stay.matches.venues') : undefined }} bottom={insets.bottom} />;
+  const mapButton = anchor && listed.length > 0 ? <RoundIcon icon="map-outline" onPress={() => setOnMap(true)} accessibilityLabel={t('discover.explore.toMap')} testID="family-map-open" /> : null;
 
   const open = (placeId: string) => router.push(placePath(tripId, placeId, anchor?.key));
   const activeFilters = [anchor?.key !== anchors.find((item) => item.key !== 'me')?.key, reachKm !== usualKm, activeBrand !== null, allPrices].filter(Boolean).length;
@@ -233,7 +262,7 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
 
   if (family === 'events')
     return (
-      <PicturePage title={at && at.length <= 24 ? t('discover.explore.eventsAt', { at }) : familyLabel('events')} colors={familyColors.events} testID="family-screen">
+      <PicturePage title={at && at.length <= 24 ? t('discover.explore.eventsAt', { at }) : familyLabel('events')} colors={familyColors.events} right={mapButton} testID="family-screen">
         <SlotTargetBanner tripId={tripId} userId={me.id} />
         <EventsList ctx={ctx} explorer={explorer} />
       </PicturePage>
@@ -245,20 +274,23 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
       header={
         <ScreenHeader
           colors={colors}
-          sticker={STICKERS[family]}
+          sticker={width < ROOMY ? undefined : STICKERS[family]}
           title={title}
           subtitle={subtitle}
           back
           right={
-            <View>
-              <IconButton
-                icon="options-outline"
-                onPress={() => setFilters(true)}
-                accessibilityLabel={`${activeFilters > 0 ? tn('discover.screen.filtersActive', activeFilters) : t('discover.screen.filters')}. ${[anchor?.label, `${reachKm} km`, activeBrand].filter(Boolean).join(' · ')}`}
-                testID="discover-filters"
-              />
-              {activeFilters > 0 ? <Badge count={activeFilters} style={styles.count} /> : null}
-            </View>
+            <>
+              {mapButton}
+              <View>
+                <IconButton
+                  icon="options-outline"
+                  onPress={() => setFilters(true)}
+                  accessibilityLabel={`${activeFilters > 0 ? tn('discover.screen.filtersActive', activeFilters) : t('discover.screen.filters')}. ${[anchor?.label, `${reachKm} km`, activeBrand].filter(Boolean).join(' · ')}`}
+                  testID="discover-filters"
+                />
+                {activeFilters > 0 ? <Badge count={activeFilters} style={styles.count} /> : null}
+              </View>
+            </>
           }
         />
       }

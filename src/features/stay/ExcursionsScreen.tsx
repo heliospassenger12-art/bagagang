@@ -9,7 +9,7 @@ import { excursionKindsFor, excursionSearchQuery, type ExcursionKind } from '@/d
 import { formatDistance, haversineMeters } from '@/domain/itinerary';
 import { areaGuides, type Venue } from '@/domain/tripCatalog';
 import { kindLabel, placePath } from '@/features/discover/discoverDisplay';
-import { drawing } from '@/features/discover/explore';
+import { drawing, familyMapPath } from '@/features/discover/explore';
 import { PictureGrid, PicturePage } from '@/features/discover/PicturePage';
 import { PictureTile } from '@/features/discover/PictureTile';
 import { stayMonthLabel } from '@/features/discover/seasonalDisplay';
@@ -20,7 +20,7 @@ import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { openEventLink } from '@/services/localEvents';
 import { openOfficialLink } from '@/services/officialLinks';
-import { BrandTitle, Button, Card, Divider, elevation, Icon, IconButton, ListRow, PressableScale, Text, useTheme, useToast } from '@/ui';
+import { BrandTitle, Button, Card, Divider, elevation, Icon, IconButton, ListRow, PressableScale, RoundIcon, Text, useTheme, useToast } from '@/ui';
 import { brand } from '@/ui/brand';
 import { outingColors } from '@/ui/familyColors';
 
@@ -85,6 +85,7 @@ function ExcursionsContent({ ctx }: { ctx: TripContext }) {
         lines: [t('planning.excursion.find.info1'), t('planning.excursion.find.info2'), t('planning.excursion.find.info3')],
         testID: 'excursions-info',
       }}
+      right={guides.length > 0 ? <RoundIcon icon="map-outline" onPress={() => router.push(familyMapPath(tripId, 'events', 'guide'))} accessibilityLabel={t('discover.explore.toMap')} testID="excursions-map-open" /> : null}
       testID="excursions-screen">
       <StopSwitcher trip={ctx.trip} />
 

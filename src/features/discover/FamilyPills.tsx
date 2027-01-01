@@ -13,14 +13,16 @@ export interface FamilyPillsProps {
   onChange: (key: ExploreKey | null) => void;
   /** Montre une pastille « tout » en tête, avec ce mot. */
   anyLabel?: string;
+  /** Le nom écrit pour une de ces pastilles, quand ce n'est pas celui de sa famille. */
+  named?: { key: ExploreKey; name?: string };
   testID: string;
 }
 
 /** Une rangée de familles à toucher, d'un bord à l'autre de l'écran. */
-export function FamilyPills({ families, value, onChange, anyLabel, testID }: FamilyPillsProps) {
+export function FamilyPills({ families, value, onChange, anyLabel, named, testID }: FamilyPillsProps) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
-  const options = [...(anyLabel ? [{ key: null, icon: null, label: anyLabel }] : []), ...families.map((key) => ({ key, icon: FAMILY_LOOKS[key].icon, label: familyLabel(key) }))];
+  const options = [...(anyLabel ? [{ key: null, icon: null, label: anyLabel }] : []), ...families.map((key) => ({ key, icon: FAMILY_LOOKS[key].icon, label: (key === named?.key && named.name) || familyLabel(key) }))];
   return (
     <ScrollView
       horizontal

@@ -41,6 +41,9 @@ export function familyPath(tripId: ID, key: ExploreKey, around?: string): string
   return `/trip/${tripId}/discover/family?f=${key}${around ? `&around=${encodeURIComponent(around)}` : ''}`;
 }
 
+/** La même liste, ouverte tout de suite sur la carte. `sport` : les stades et les salles ; `guide` : les guides et les agences. */
+export const familyMapPath = (tripId: ID, key: ExploreKey, only: 'all' | 'sport' | 'guide' = 'all'): string => `${familyPath(tripId, key)}&map=${only}`;
+
 /** Les mots où la recherche regarde en plus du nom : le genre et les familles. */
 export const searchWords = (place: Place): string =>
   [kindLabel(place.kind, place.topKind, place.name), ...FAMILIES.filter((key) => inFamily(key, place)).map(familyLabel)].join(' ');

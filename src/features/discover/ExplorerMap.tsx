@@ -4,7 +4,8 @@ import { FlatList, StyleSheet, useWindowDimensions, View, type NativeScrollEvent
 
 import type { TripContext } from '@/data/hooks';
 import { cardInView } from '@/domain/cardInView';
-import type { FamilyKey } from '@/domain/families';
+import { isFamily, type ExploreKey } from '@/domain/families';
+import type { RankedPlace } from '@/domain/places';
 import type { SearchAnswer } from '@/domain/explorerSearch';
 import type { EarthPadding, EarthPin } from '@/earth/protocol';
 import { useSteady } from '@/features/common/useSteady';
@@ -18,7 +19,7 @@ import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { elevation, globeColors, Text, useSafeInsets, useTheme } from '@/ui';
 
-import { placePath } from './discoverDisplay';
+import { placeIcon, placePath } from './discoverDisplay';
 import { DiscoverSchema } from './DiscoverSchema';
 import { FAMILY_LOOKS } from './explore';
 import { FamilyPills } from './FamilyPills';
@@ -43,6 +44,10 @@ export interface ExplorerMapProps {
   answer: SearchAnswer | null;
   onQuery: (text: string) => void;
   onTiles: () => void;
+  /** Ouverte depuis une liste (« À voir », « Ça se passe »…) : ses lieux à elle, tels qu'elle les a triés. */
+  listed?: { key: ExploreKey; places: RankedPlace[]; name?: string };
+  /** Plein écran, sans la barre d'onglets en dessous. */
+  bottom?: number;
 }
 
 /**
@@ -56,14 +61,14 @@ function opened(list: Explorer['ranked']) {
 }
 
 /** Explorer sur la carte : la ville en 3D, une famille à la fois, et ses lieux à faire défiler en bas. */
-export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: ExplorerMapProps) {
+export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles, listed, bottom = 0 }: ExplorerMapProps) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
   const insets = useSafeInsets();
   const { anchor, data, families, from, noDog, ranked, placesOf, reachKm, wishCount } = explorer;
   const map = useRef<EarthMapHandle>(null);
   const strip = useRef<ComponentRef<typeof FlatList<Explorer['ranked'][number]>>>(null);
-  const [family, setFamily] = useState<FamilyKey | null>(null);
+  const [family, setFamily] = useState<ExploreKey | null>(listed?.key ?? null);
   const [chosenId, setSelectedId] = useState<string | null>(null);
   const { width: screenWidth } = useWindowDimensions();
   // Pendant que la bande défile toute seule vers une épingle touchée, les cartes qui passent ne comptent pas.
@@ -76,14 +81,17 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
   // Rien d'exact : « Dans le même esprit », et on le dit.
   const alike = answer !== null && answer.found.length === 0 && answer.near.length > 0;
   const line = alike ? t('discover.search.near') : answer && answer.found.length > 0 ? searchLine(answer, noDog) : null;
-  const current = family && families.includes(family) ? family : (families[0] ?? null);
+  // La liste d'où l'on vient garde sa pastille, même si Explorer ne la montre pas.
+  const pills = listed && !(families as ExploreKey[]).includes(listed.key) ? [listed.key, ...families] : families;
+  const current = family && pills.includes(family) ? family : (pills[0] ?? null);
+  const inList = (key: ExploreKey) => (key === listed?.key ? listed.places : isFamily(key) || !listed ? placesOf(key) : []);
   // Relue par la synchro avec les mêmes lieux, c'est la même liste : ni la bande ni la carte ne bougent.
   const { shown, near } = useSteady(
     useMemo(
-      () => opened((answer ? (answer.found.length > 0 ? answer.found : answer.near) : current ? placesOf(current) : []).slice(0, MOST)),
+      () => opened((answer ? (answer.found.length > 0 ? answer.found : answer.near) : current ? inList(current) : []).slice(0, MOST)),
       // `placesOf` ne dépend que de `ranked`.
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      [answer, current, ranked],
+      [answer, current, ranked, listed?.places],
     ),
   );
   // Toujours un lieu mis en avant : le même corail sur sa carte et sur son épingle.
@@ -96,7 +104,8 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
         lon: place.longitude,
         lat: place.latitude,
         color: place.id === selectedId ? colors.accent : colors.primary,
-        icon: current && !searching ? FAMILY_LOOKS[current].icon : 'location',
+        // Une famille a son icône ; une liste mélangée (« Toutes les idées », les salles) montre le genre de chaque lieu.
+        icon: searching || !current ? 'location' : isFamily(current) ? FAMILY_LOOKS[current].icon : placeIcon(place),
         label: place.name,
         // Les mieux classés pour le gang gagnent quand la place manque ; celui qu'on regarde, toujours.
         weight: place.id === selectedId ? 4000 : 1000 - index,
@@ -119,7 +128,7 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
     framed.current = frame;
     if (frame) map.current?.fit(frame, 800);
   }, [frame]);
-  const padding = useMemo<EarthPadding>(() => ({ top: topHeight, right: 0, bottom: CARD.height + spacing.xl, left: 0 }), [topHeight, spacing.xl]);
+  const padding = useMemo<EarthPadding>(() => ({ top: topHeight, right: 0, bottom: CARD.height + spacing.xl + bottom, left: 0 }), [topHeight, spacing.xl, bottom]);
   const once = (ms: number, then: () => void) => {
     clearTimeout(settle.current ?? undefined);
     settle.current = setTimeout(then, ms);
@@ -151,7 +160,7 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
       if (camera) map.current?.fly({ ...camera, lon: place.longitude, lat: place.latitude }, { ms: 500 });
     });
   };
-  const pickFamily = (key: FamilyKey) => {
+  const pickFamily = (key: ExploreKey) => {
     setFamily(key);
     setSelectedId(null);
     onQuery('');
@@ -201,7 +210,7 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
           <MapButtons buttons={[{ icon: 'scan-outline', label: t('discover.explore.recenter'), onPress: recenter, testID: 'explore-map-recenter' }]} />
         </View>
       )}
-      <View style={[styles.floating, styles.wide, { bottom: spacing.md }]} pointerEvents="box-none">
+      <View style={[styles.floating, styles.wide, { bottom: spacing.md + bottom }]} pointerEvents="box-none">
         {line && shown.length > 0 ? (
           <View style={[elevation(theme, 'sm'), styles.line, { marginHorizontal: spacing.lg, marginBottom: spacing.xs, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.lg, backgroundColor: colors.surface }]} testID="explore-map-line">
             <Text variant="caption" weight="medium" tone="secondary" numberOfLines={3}>
@@ -254,10 +263,10 @@ export function ExplorerMap({ ctx, explorer, query, answer, onQuery, onTiles }: 
           <View style={[styles.flex, elevation(theme, 'sm'), { backgroundColor: colors.surface, borderRadius: radius.md }]}>
             <PlaceSearchField value={query} onChange={onQuery} />
           </View>
-          <RoundIcon icon="grid-outline" onPress={onTiles} accessibilityLabel={t('discover.explore.toTiles')} testID="explore-tiles" />
+          <RoundIcon icon={listed ? 'list-outline' : 'grid-outline'} onPress={onTiles} accessibilityLabel={t(listed ? 'discover.explore.toList' : 'discover.explore.toTiles')} testID="explore-tiles" />
           <WishesHeart tripId={ctx.tripId} count={wishCount} />
         </View>
-        <FamilyPills families={families} value={searching ? null : current} onChange={(key) => key && pickFamily(key as FamilyKey)} testID="map-family" />
+        <FamilyPills families={pills} value={searching ? null : current} onChange={(key) => key && pickFamily(key)} named={listed} testID="map-family" />
       </View>
     </View>
   );

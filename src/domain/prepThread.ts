@@ -25,6 +25,7 @@
  *   pas », ni les envies des autres ne comptent ;
  * - Programme : au moins une activité placée, hors logement et trajets (pas d'état « commencé »).
  */
+import type { TripStatus } from './dates';
 import { canView } from './permissions';
 import { tripHeadcount } from './plannedGuests';
 import { nightsLeft } from './stayNights';
@@ -199,6 +200,12 @@ export function prepProgress(counts: PrepCounts, skipped: readonly PrepStep[], m
     current: left[0] ?? null,
   };
 }
+
+/**
+ * Le fil est-il à l'écran ? Toujours avant le départ. Pendant le voyage, tant qu'il reste une étape : un voyage créé le jour même
+ * garde ses six étapes (elles disparaissaient, retour du propriétaire le 1er janvier 2027). Jamais une fois rentré.
+ */
+export const prepShown = (status: TripStatus, progress: PrepProgress): boolean => status === 'upcoming' || (status === 'ongoing' && progress.current !== null);
 
 /** Première ouverture du fil pour ce voyage : ce qui est déjà fait est montré, jamais fêté. */
 export function firstPrepMemory(progress: PrepProgress): PrepMemory {

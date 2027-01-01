@@ -1,4 +1,4 @@
-import { firstPrepMemory, PREP_STEPS, prepCounts, prepMissing, prepMoment, prepProgress, type PrepCounts, type PrepInput } from './prepThread';
+import { firstPrepMemory, PREP_STEPS, prepCounts, prepMissing, prepMoment, prepProgress, prepShown, type PrepCounts, type PrepInput } from './prepThread';
 import type { Checklist, ChecklistItem, PlanEvent, Ticket, Trip, TripInterests } from './types';
 
 const ME = 'essai-camille';
@@ -180,4 +180,12 @@ describe('prepMoment : une seule fête, à la fin', () => {
     expect(prepMoment(progress, memory)).toEqual({ fresh: progress.done, ready: true });
     expect(progress.done).not.toContain('bags');
   });
+});
+
+it('le fil reste tant qu’il manque une étape, même si le voyage a commencé ; jamais une fois rentré', () => {
+  const left = prepProgress({ ...ALL, bags: 0 }, []);
+  const settled = prepProgress(ALL, []);
+  expect([prepShown('upcoming', left), prepShown('upcoming', settled)]).toEqual([true, true]);
+  expect([prepShown('ongoing', left), prepShown('ongoing', settled)]).toEqual([true, false]);
+  expect([prepShown('past', left), prepShown('past', settled)]).toEqual([false, false]);
 });

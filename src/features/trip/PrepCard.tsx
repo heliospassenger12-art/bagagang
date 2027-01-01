@@ -5,8 +5,8 @@ import { StyleSheet, View } from 'react-native';
 import type { TripContext } from '@/data/hooks';
 import { session } from '@/data/session';
 import { hasGuestsToInvite } from '@/domain/companions';
-import { countdownLabel } from '@/domain/dates';
-import { PREP_STEPS, prepMoment, type PrepMoment, type PrepStep } from '@/domain/prepThread';
+import { countdownLabel, type TripStatus } from '@/domain/dates';
+import { PREP_STEPS, prepMoment, prepShown, type PrepMoment, type PrepStep } from '@/domain/prepThread';
 import { routeLabel } from '@/domain/roadTrip';
 import { swipePath } from '@/features/discover/discoverDisplay';
 import { SearchSites } from '@/features/partners';
@@ -27,13 +27,23 @@ const RECAP: PrepMoment = { fresh: [], ready: false };
 /** Le temps que l'écran d'où l'on revient ait fini de partir. */
 const MOMENT_DELAY = 450;
 
+type PrepCardProps = { ctx: TripContext; onReveal?: (card: ComponentRef<typeof View> | null) => void };
+
+/** Le fil, quand il a sa place sur la page (`prepShown`). Montré une fois, il reste jusqu'à ce qu'on la quitte : la dernière étape a sa fête. */
+export function PrepSection({ status, ...card }: PrepCardProps & { status: TripStatus }) {
+  const shown = prepShown(status, usePrepProgress(card.ctx).progress);
+  const [kept, setKept] = useState(shown);
+  if (shown && !kept) setKept(true);
+  return status !== 'past' && (shown || kept) ? <PrepCard {...card} /> : null;
+}
+
 /**
  * « Préparer le voyage » : le fil des six étapes, UNE question et UN bouton pour l'étape regardée, « Pas besoin »
  * pour la passer. Chaque étape faite pose un autocollant sur la petite valise ; toucher la petite valise la montre en grand. Rien n'est
  * bloqué : chaque étape se touche dans n'importe quel ordre. Règles : `src/domain/prepThread.ts`.
  * `onReveal` : la page amène la carte à l'écran quand on touche une étape ; sa question et son bouton sont souvent plus bas.
  */
-export function PrepCard({ ctx, onReveal }: { ctx: TripContext; onReveal?: (card: ComponentRef<typeof View> | null) => void }) {
+function PrepCard({ ctx, onReveal }: PrepCardProps) {
   const { trip, tripId, me } = ctx;
   const { colors, spacing, dark } = useTheme();
   const focused = useIsFocused();

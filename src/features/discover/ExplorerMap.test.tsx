@@ -29,7 +29,7 @@ jest.mock('@/features/earth/EarthMap', () => {
   };
 });
 jest.mock('@/features/earth/MapBoundary', () => ({ MapBoundary: ({ children }: { children: ReactNode }) => children }));
-type MockProps = { children?: ReactNode; testID?: string; onPress?: () => void; onChange?: (key: string) => void; buttons?: { onPress: () => void; testID: string }[] };
+type MockProps = { children?: ReactNode; testID?: string; onPress?: () => void; onChange?: (key: string) => void; families?: string[]; value?: string; buttons?: { onPress: () => void; testID: string }[] };
 jest.mock('@/features/earth/MapButtons', () => {
   const { createElement: h } = jest.requireActual('react');
   const { View } = jest.requireActual('react-native');
@@ -38,11 +38,11 @@ jest.mock('@/features/earth/MapButtons', () => {
 jest.mock('./FamilyPills', () => {
   const { createElement: h } = jest.requireActual('react');
   const { View } = jest.requireActual('react-native');
-  return { FamilyPills: ({ onChange, testID }: MockProps) => h(View, { onChange, testID }) };
+  return { FamilyPills: ({ onChange, families, value, testID }: MockProps) => h(View, { onChange, families, value, testID }) };
 });
-jest.mock('./explore', () => ({ FAMILY_LOOKS: { see: { icon: 'eye' }, eat: { icon: 'restaurant' } } }));
+jest.mock('./explore', () => ({ FAMILY_LOOKS: { see: { icon: 'eye' }, eat: { icon: 'restaurant' }, events: { icon: 'musical-notes' } } }));
 jest.mock('./usePlaceSearch', () => ({ searchLine: () => null }));
-jest.mock('./discoverDisplay', () => ({ placePath: () => '' }));
+jest.mock('./discoverDisplay', () => ({ placePath: () => '', placeIcon: () => 'musical-notes' }));
 jest.mock('./DiscoverSchema', () => ({ DiscoverSchema: () => null }));
 jest.mock('./MapSearchButton', () => ({ MapSearchButton: () => null }));
 jest.mock('./PlacePoster', () => ({ PlacePoster: () => null }));
@@ -125,4 +125,17 @@ it('un lieu plus proche : la carte suit, sauf si la personne l’a déjà menée
   await moveByHand();
   await act(async () => find('map-family').props.onChange('eat'));
   expect(mockFit).toHaveBeenCalledTimes(3);
+});
+
+it('ouverte depuis une liste : ses lieux à elle, dans son ordre, et sa pastille même si Explorer ne la montre pas', async () => {
+  const places = [entry('Olympia', 9), entry('Gaumont', 8)];
+  const props = { ctx: { tripId: 't1' } as TripContext, explorer: explorer(), query: '', answer: null, onQuery: jest.fn(), onTiles: jest.fn(), listed: { key: 'events' as const, places } };
+  await act(async () => root.unmount());
+  root = createRoot();
+  await act(async () => root.render(createElement(ExplorerMap, props)));
+  expect(find('map-family').props).toMatchObject({ value: 'events', families: ['events', 'see', 'eat'] });
+  const shown = () => (find('explore-map-strip').props.data as RankedPlace[]).map(({ place }) => place.name).sort();
+  expect(shown()).toEqual(['Gaumont', 'Olympia']);
+  await act(async () => find('map-family').props.onChange('eat'));
+  expect(shown()).toEqual(['Bouchon', 'Brasserie']);
 });

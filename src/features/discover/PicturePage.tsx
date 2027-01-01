@@ -13,12 +13,14 @@ export interface PicturePageProps {
   colors: { fill: string; ink: string };
   /** L'explication rangée derrière le « i ». */
   info?: { title: string; lines: readonly string[]; testID: string };
+  /** Un bouton rond, en haut à droite (la carte). */
+  right?: ReactNode;
   children: ReactNode;
   testID?: string;
 }
 
 /** Une page ouverte depuis Explorer, dans le même esprit : un haut de page en couleur, un grand titre, puis de grandes images. */
-export function PicturePage({ title, colors, info, children, testID }: PicturePageProps) {
+export function PicturePage({ title, colors, info, right, children, testID }: PicturePageProps) {
   const { spacing } = useTheme();
   const insets = useSafeInsets();
   const [open, setOpen] = useState(false);
@@ -31,7 +33,10 @@ export function PicturePage({ title, colors, info, children, testID }: PicturePa
         <View style={styles.bar}>
           {/* Une page ouverte directement n'a pas d'historique : on revient à l'accueil. */}
           <RoundIcon icon="chevron-back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} accessibilityLabel={t('common.back')} testID="picture-page-back" />
-          {info ? <RoundIcon icon="information" onPress={() => setOpen(true)} accessibilityLabel={t('common.moreInfo', { title: info.title })} testID={info.testID} /> : null}
+          <View style={[styles.right, { gap: spacing.sm }]}>
+            {right}
+            {info ? <RoundIcon icon="information" onPress={() => setOpen(true)} accessibilityLabel={t('common.moreInfo', { title: info.title })} testID={info.testID} /> : null}
+          </View>
         </View>
         <BrandTitle size={30} color={colors.ink}>
           {title}
@@ -66,5 +71,6 @@ export function PictureGrid({ children, testID }: { children: ReactNode; testID?
 const styles = StyleSheet.create({
   top: { borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  right: { flexDirection: 'row', alignItems: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
 });

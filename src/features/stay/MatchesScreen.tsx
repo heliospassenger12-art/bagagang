@@ -12,7 +12,7 @@ import { MAIN_SPORTS_COUNT, SPECTATOR_SPORTS, type SpectatorSport } from '@/doma
 import { areaVenues, type Venue } from '@/domain/tripCatalog';
 import { errorMessage } from '@/features/common/errorMessage';
 import { placePath } from '@/features/discover/discoverDisplay';
-import { drawing } from '@/features/discover/explore';
+import { drawing, familyMapPath } from '@/features/discover/explore';
 import { PictureGrid, PicturePage } from '@/features/discover/PicturePage';
 import { PictureTile } from '@/features/discover/PictureTile';
 import { stayMonthLabel } from '@/features/discover/seasonalDisplay';
@@ -22,7 +22,7 @@ import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { canFindEvents, findLocalEvents, LocalEventsError, openEventLink } from '@/services/localEvents';
 import { openOfficialLink } from '@/services/officialLinks';
-import { Button, Card, Divider, Icon, IconButton, ListRow, Text, useTheme, useToast } from '@/ui';
+import { Button, Card, Divider, Icon, IconButton, ListRow, RoundIcon, Text, useTheme, useToast } from '@/ui';
 import { outingColors, roundColor } from '@/ui/familyColors';
 
 import { CatalogStatus } from './CatalogStatus';
@@ -95,6 +95,7 @@ function MatchesContent({ ctx }: { ctx: TripContext }) {
       title={title}
       colors={outingColors.matches}
       info={{ title: t('stay.matches.infoTitle'), lines: [t('stay.matches.info1'), t('stay.matches.info2'), t('stay.matches.info3')], testID: 'matches-info' }}
+      right={venues.length > 0 ? <RoundIcon icon="map-outline" onPress={() => router.push(familyMapPath(tripId, 'events', 'sport'))} accessibilityLabel={t('discover.explore.toMap')} testID="matches-map-open" /> : null}
       testID="matches-screen">
       <StopSwitcher trip={ctx.trip} />
 

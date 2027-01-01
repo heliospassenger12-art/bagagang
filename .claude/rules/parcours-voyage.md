@@ -23,6 +23,7 @@ paths:
   « Préparer le voyage » = LE FIL (`PrepCard`, `PrepThread`, règles dans `src/domain/prepThread.ts`) : SIX étapes dans
   l'ordre choisi par le propriétaire (gang, billets, logement, envies, programme, valises : 25/12 ; ne pas le changer), l'avion
   sur l'étape en cours, UNE question et un bouton vers un écran EXISTANT, « Pas besoin » pour passer (rien n'est bloqué).
+  Le fil reste à l'écran PENDANT le voyage tant qu'il manque une étape (`prepShown`) : un voyage créé le jour même les perdait toutes (retour du 1er janvier 2027).
   Toucher une étape amène sa question ET son bouton à l'écran (`useReveal`, `src/ui`) ; la toucher deux fois ne la referme pas.
   Une étape n'est FAITE que COMPLÈTE (`prepMissing`) ; sinon elle est « commencée » (trois points, ni autocollant ni fête) et
   le fil écrit ce qu'il manque, sans alarme. Gang : 2 personnes, dites dans « Qui vient ? » (`/trip/<id>/who`), sans inviter ;
