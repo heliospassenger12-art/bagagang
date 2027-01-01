@@ -22,6 +22,7 @@ import { addDays, diffDays, formatDateRange, todayISO } from '@/domain/dates';
 import { destinationDefaults, type Destination } from '@/domain/destinations';
 import { formatMoney, parseAmountInput } from '@/domain/money';
 import { formatRoute, MAX_ROUTE_STOPS } from '@/domain/roadTrip';
+import { rentalKindOf, type Stay } from '@/domain/savedStays';
 import type { CurrencyCode, ISODate, TicketType } from '@/domain/types';
 import { excursionKindLabel } from '@/features/planning/excursionDisplay';
 import type { TicketDetection } from '@/features/tickets/ticketModel';
@@ -45,6 +46,8 @@ export interface PendingItem {
   /** Prix tel que tapé ou trouvé (« 1012,50 »), dans `booking.currency` ou la devise du voyage. */
   amountText: string;
   tickets: PendingTicket[];
+  /** « Enregistrer ce logement » : le garder aussi dans « Mes logements ». */
+  keepStay?: boolean;
 }
 
 export interface PendingImport {
@@ -163,6 +166,7 @@ function mergeItems(first: PendingItem, second: PendingItem): PendingItem {
     },
     amountText: main.amountText || other.amountText,
     tickets: [...first.tickets, ...second.tickets],
+    ...(first.keepStay || second.keepStay ? { keepStay: true } : {}),
   };
 }
 
@@ -213,6 +217,18 @@ export function asStay(item: PendingItem, stay: { start: ISODate; end: ISODate }
   const endDate = booking.endDate ?? (stay.end > startDate ? stay.end : addDays(startDate, 1));
   const asked = dateChoices ? { dateChoices } : {};
   return { ...item, ...(blurry ? { amountText: '' } : {}), booking: { ...sure, ...asked, kind: 'lodging', startDate, endDate } };
+}
+
+/** Ce que « Mes logements » garderait de cette réservation : sorte, nom, adresse, jamais les dates ni le prix. `null` : pas un logement. */
+export function stayOf({ booking }: PendingItem): Stay | null {
+  if (booking.kind !== 'lodging') return null;
+  const name = (booking.name ?? '').trim();
+  return { who: 'rental', kind: rentalKindOf(name, booking.provider), name, address: booking.address.trim() };
+}
+
+/** Les logements que l'on a demandé de garder. */
+export function staysToKeep(items: readonly PendingItem[]): Stay[] {
+  return items.flatMap((item) => (item.keepStay ? (stayOf(item) ?? []) : []));
 }
 
 // ---------------------------------------------------------------------------

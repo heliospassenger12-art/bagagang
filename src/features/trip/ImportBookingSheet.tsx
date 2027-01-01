@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { isEmptyBooking, isJourneyKind } from '@/domain/bookingImport';
+import { useCurrentUserId } from '@/data/session';
 import { todayISO } from '@/domain/dates';
 import type { ShareSettings } from '@/domain/permissions';
+import { canSaveStay } from '@/domain/savedStays';
 import type { CurrencyCode, ISODate } from '@/domain/types';
 import { SaveFor } from '@/features/common/SaveFor';
 import { analyseTicketFile } from '@/features/tickets/analyseTicket';
@@ -13,6 +15,7 @@ import { pickDocuments, pickImages, type DocumentsResult, type PickedDocument } 
 import { deleteFile } from '@/services/files';
 import { haptics } from '@/services/haptics';
 import { CAN_READ_IMAGE_TEXT } from '@/services/imageText';
+import { useSavedStays } from '@/services/savedStays';
 import { readClipboardText } from '@/services/share';
 import { Button, Icon, InfoButton, PressableScale, ProgressBar, Sheet, Text, TextField, useTheme, useToast } from '@/ui';
 
@@ -25,6 +28,7 @@ import {
   itemFromText,
   pendingTickets,
   sortItems,
+  staysToKeep,
   type PendingImport,
   type PendingItem,
 } from './importBookingModel';
@@ -50,6 +54,7 @@ export interface ImportBookingSheetProps {
 export function ImportBookingSheet({ visible, initial, tripCurrency, stay, together = false, onClose, onUse }: ImportBookingSheetProps) {
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
+  const savedStays = useSavedStays(useCurrentUserId() ?? '');
   // Ouverte avec `key` neuve à chaque fois (voir ImportBookingBlock) : on repart de ce qui a été validé.
   const [items, setItems] = useState<PendingItem[]>(initial?.items ?? []);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
@@ -148,6 +153,8 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, stay, toget
   };
 
   const use = (share?: ShareSettings) => {
+    // Ni nom ni adresse : on ne saurait pas lequel c'est.
+    if (!staysToKeep(kept).every(canSaveStay)) return void toast.show(t('stay.where.keepMissing'), { tone: 'danger' });
     // Documents retirés qui venaient d'une ouverture précédente : plus personne ne s'en sert.
     const files = new Set(pendingTickets({ items: kept }).map((ticket) => ticket.document.file));
     for (const { document } of pendingTickets(initial)) {
@@ -266,6 +273,7 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, stay, toget
             key={item.id}
             item={item}
             tripCurrency={tripCurrency}
+            savedStays={savedStays}
             onChange={(next) => setItems((current) => current.map((entry) => (entry.id === next.id ? next : entry)))}
             onRemove={() => remove(item)}
           />

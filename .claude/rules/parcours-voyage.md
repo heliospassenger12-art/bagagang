@@ -93,7 +93,8 @@ paths:
   « Ajouter au voyage ». Location SEULEMENT : « Chercher une location » (`SearchSites rental` : les mêmes sites, rien du voyage n'y part) ; l'adresse
   s'écrit aussi à la main. « Enregistrer ce logement » le garde pour d'autres voyages (`services/savedStays.ts`, `session.staysByUser` : sorte, nom,
   adresse, JAMAIS de dates ; sur cet appareil seulement, voir `securite-synchro.md`) ; « Mes logements » apparaît alors sous le bandeau, un toucher
-  remplit tout, la croix le retire. Voyage à UN endroit : AUCUNE
+  remplit tout, la croix le retire. Le même choix est sur chaque logement reconnu par l'IMPORT (PDF, capture, mail ; `ImportItemCard`, 1er janvier 2027), éteint
+  au départ, absent si ce lieu est déjà gardé : « Son nom » s'écrit alors, la sorte vient des mots lus (`rentalKindOf`), ni dates ni prix. Voyage à UN endroit : AUCUNE
   date demandée (tout le séjour), SAUF quand un autre toit est déjà réservé pour une partie des nuits ; road trip : arrivée et départ.
   Les dates sont alors remplies d'avance avec les premières nuits sans toit (`firstGap`). Étape privée. Le point GPS n'est RÉCLAMÉ nulle part pour un
   logement (ni ici, ni dans le fil) ; sur le téléphone, l'adresse est cherchée

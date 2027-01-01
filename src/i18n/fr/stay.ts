@@ -40,6 +40,8 @@ export const stay = {
     addressHelper: 'Pour y aller, et voir les commerces autour.',
     nameLabel: 'Son nom',
     namePlaceholder: 'Ex. Chez mamie',
+    /** Une location importée. */
+    nameExample: 'Ex. Camping des Pins',
     add: 'Ajouter au voyage',
     added: 'Logement ajouté',
     addedKept: 'Logement ajouté et enregistré',

@@ -1,4 +1,4 @@
-import { canSaveStay, findSavedStay, MAX_SAVED_STAYS, withSavedStay, type SavedStay } from './savedStays';
+import { canSaveStay, findSavedStay, isSamePlace, MAX_SAVED_STAYS, rentalKindOf, withSavedStay, type SavedStay } from './savedStays';
 
 const stay = (id: string, extra: Partial<SavedStay> = {}): SavedStay => ({ id, who: 'own', kind: 'home', name: '', address: '', ...extra });
 const ids = (list: readonly SavedStay[]) => list.map((one) => one.id);
@@ -18,6 +18,22 @@ describe('mes logements', () => {
     expect(ids(withSavedStay(list, stay('c', { address: 'Lorient' })))).toEqual(['c', 'a', 'b']);
     // Le camping où l'on a aussi loué une fois reste à part.
     expect(ids(withSavedStay(list, stay('c', { who: 'rental', kind: 'flat', address: '3 rue des Lilas, Brest' })))).toEqual(['c', 'a', 'b']);
+  });
+
+  it('une location importée : sa sorte d’après les mots écrits, sinon « Autre »', () => {
+    expect(rentalKindOf('Camping des Pins', '')).toBe('campsite');
+    expect(rentalKindOf('Hôtel du Port', 'Booking')).toBe('hotel');
+    expect(rentalKindOf('', 'Airbnb')).toBe('flat');
+    expect(rentalKindOf('Gîte de la Tour', '')).toBe('flat');
+    expect(rentalKindOf('Refuge du Lac', 'Booking')).toBe('other');
+    expect(rentalKindOf('Près de l’Hôtel de Ville', '')).toBe('other');
+  });
+
+  it('le même lieu : le nom ou l’adresse, du même côté ; deux champs vides ne se ressemblent pas', () => {
+    const pins = stay('a', { who: 'rental', name: 'Camping des Pins', address: 'Carnac' });
+    expect(isSamePlace(pins, stay('x', { who: 'rental', name: 'camping des pins' }))).toBe(true);
+    expect(isSamePlace(pins, stay('x', { name: 'Camping des Pins' }))).toBe(false);
+    expect(isSamePlace(stay('a'), stay('b'))).toBe(false);
   });
 
   it('jamais plus que la limite : les plus anciens partent', () => {

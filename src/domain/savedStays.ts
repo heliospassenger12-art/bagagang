@@ -40,9 +40,24 @@ export function findSavedStay(list: readonly SavedStay[], stay: Stay): SavedStay
   return list.find((one) => one.who === stay.who && one.kind === stay.kind && same(one.name, stay.name) && same(one.address, stay.address));
 }
 
+/** Le même nom ou la même adresse, du même côté (chez soi, ou location). */
+export function isSamePlace(one: Stay, stay: Stay): boolean {
+  return one.who === stay.who && ((stay.name.trim() !== '' && same(one.name, stay.name)) || (stay.address.trim() !== '' && same(one.address, stay.address)));
+}
+
+/**
+ * La sorte d'une location importée, d'après les mots de son nom ou de son site (« Camping des Pins », « Airbnb ») ; rien ne le dit : « Autre ».
+ * Elle ne sert qu'à l'image et se change d'un toucher.
+ */
+export function rentalKindOf(name: string, provider: string): (typeof STAY_KINDS)['rental'][number] {
+  const words = ` ${foldText(`${name} ${provider}`).replace(/hotel de ville/g, ' ')} `;
+  if (/[^a-z](camping|campground|campsite)[^a-z]/.test(words)) return 'campsite';
+  if (/[^a-z]hotel[^a-z]/.test(words)) return 'hotel';
+  if (/[^a-z](airbnb|abritel|vrbo|gites?|appartement|apartment|appart|maison|villa|studio|chalet|loft|house|flat)[^a-z]/.test(words)) return 'flat';
+  return 'other';
+}
+
 /** Le dernier gardé en tête. Le même nom ou la même adresse, du même côté : il remplace l'ancien, sans doublon. */
 export function withSavedStay(list: readonly SavedStay[], stay: SavedStay): SavedStay[] {
-  const replaced = (one: SavedStay) =>
-    one.who === stay.who && ((stay.name.trim() !== '' && same(one.name, stay.name)) || (stay.address.trim() !== '' && same(one.address, stay.address)));
-  return [stay, ...list.filter((one) => one.id !== stay.id && !replaced(one))].slice(0, MAX_SAVED_STAYS);
+  return [stay, ...list.filter((one) => one.id !== stay.id && !isSamePlace(one, stay))].slice(0, MAX_SAVED_STAYS);
 }

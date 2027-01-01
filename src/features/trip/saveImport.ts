@@ -1,13 +1,15 @@
 import type { ShareSettings } from '@/domain/permissions';
 import type { CurrencyCode, ID } from '@/domain/types';
 import { importBooking, placeImportedEvent } from '@/services/bookingImport';
+import { saveStay } from '@/services/savedStays';
 
-import { toImportInputs, type PendingImport } from './importBookingModel';
+import { staysToKeep, toImportInputs, type PendingImport } from './importBookingModel';
 
 /**
  * Enregistre toutes les réservations importées dans un voyage existant, puis place les étapes sur la
  * carte d'après leur adresse SANS faire attendre l'écran (une recherche peut prendre quelques secondes).
  * `failed` : nombre d'éléments qui n'ont pas pu être ajoutés (les autres le sont) ; `ticketIds` : les billets créés.
+ * « Enregistrer ce logement » le garde aussi dans « Mes logements », sur cet appareil seulement.
  * `share` : « Tout le gang » voit les logements et les activités ; trajets, billets et prix restent privés.
  */
 export async function saveImport(
@@ -25,6 +27,12 @@ export async function saveImport(
     failed += result.failed;
     ticketIds.push(...result.ticketIds);
     if (result.eventId && input.event?.address) toPlace.push({ eventId: result.eventId, address: input.event.address });
+  }
+  for (const stay of staysToKeep(pending.items)) {
+    await saveStay(actorId, stay, actorId).catch((error: unknown) => {
+      console.warn('[import] logement non enregistré', error);
+      failed += 1;
+    });
   }
   void (async () => {
     // Une adresse à la fois : le téléphone refuse les recherches trop rapprochées.

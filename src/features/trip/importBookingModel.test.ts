@@ -11,6 +11,8 @@ import {
   needsHelp,
   needsWholeBooking,
   sortItems,
+  stayOf,
+  staysToKeep,
   toImportInputs,
   tripDays,
   type PendingItem,
@@ -225,6 +227,20 @@ describe('un seul document choisi dans « Billets » ou « Programme »', () => 
     expect(needsWholeBooking(doc(MUSEUM))).toBe(false);
     expect(needsWholeBooking(doc('', emptyDetection()))).toBe(false);
     expect(needsWholeBooking(doc('Hotel Miradouro\nArrivée : 12 juin 2027'))).toBe(false);
+  });
+});
+
+describe('« Enregistrer ce logement »', () => {
+  it('la réservation lue : une location, son adresse, rien d’autre ; un vol n’est pas un logement', () => {
+    expect(Object.keys(stayOf(doc(HOTEL))!).sort()).toEqual(['address', 'kind', 'name', 'who']);
+    expect(stayOf(doc(HOTEL))).toMatchObject({ who: 'rental', kind: 'flat', address: expect.stringContaining('Mallorca') });
+    expect(stayOf(doc(FLIGHT))).toBeNull();
+  });
+
+  it('un second document de la même réservation ne fait pas oublier la demande', () => {
+    const [merged, ...rest] = addItem([{ ...doc(HOTEL), keepStay: true }], doc(HOTEL));
+    expect(rest).toHaveLength(0);
+    expect(staysToKeep([merged!])).toHaveLength(1);
   });
 });
 

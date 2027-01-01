@@ -5,12 +5,13 @@ import { emptyOuting, isJourneyKind, type BookingDraft, type BookingKind } from 
 import { emptyLeg, type BookingLeg } from '@/domain/bookingLegs';
 import { addDays, deviceTimeZone, formatDateRange, formatDateTime, formatDayShort, parseISODate, toISODate } from '@/domain/dates';
 import { splitBring } from '@/domain/excursion';
+import { canSaveStay, isSamePlace, type SavedStay } from '@/domain/savedStays';
 import type { CurrencyCode } from '@/domain/types';
 import { DateChoices } from '@/features/tickets/DateChoices';
 import { t, tn } from '@/i18n';
-import { Card, Chip, DateField, Icon, IconButton, PressableScale, Text, TextField, a11yState, useTheme, type IconName } from '@/ui';
+import { Card, Chip, DateField, Icon, IconButton, PressableScale, SwitchRow, Text, TextField, a11yState, useTheme, type IconName } from '@/ui';
 
-import { bookingCurrency, isRoundTrip, itemPrice, itemTitle, needsHelp, type PendingItem } from './importBookingModel';
+import { bookingCurrency, isRoundTrip, itemPrice, itemTitle, needsHelp, stayOf, type PendingItem } from './importBookingModel';
 
 const KIND_ICONS: Record<BookingKind, IconName> = {
   lodging: 'bed-outline',
@@ -52,6 +53,8 @@ function whenText({ booking, tickets }: PendingItem): string {
 export interface ImportItemCardProps {
   item: PendingItem;
   tripCurrency: CurrencyCode;
+  /** « Mes logements » : celui qui y est déjà n'est pas proposé. */
+  savedStays: readonly SavedStay[];
   onChange: (item: PendingItem) => void;
   onRemove: () => void;
 }
@@ -64,7 +67,7 @@ const arriving = (leg: BookingLeg, arrival: string, departure: string | null): B
 });
 
 /** Une réservation reconnue : l'essentiel sur deux lignes ; toucher pour vérifier ou corriger. */
-export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: ImportItemCardProps) {
+export function ImportItemCard({ item, tripCurrency, savedStays, onChange, onRemove }: ImportItemCardProps) {
   const { colors, spacing } = useTheme();
   const [open, setOpen] = useState(false);
   // Tel que tapé : sinon la virgule que l'on vient d'écrire disparaîtrait.
@@ -73,6 +76,9 @@ export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: Impor
   const edit = (changes: Partial<BookingDraft>) => onChange({ ...item, booking: { ...booking, ...changes } });
   const title = itemTitle(item);
   const help = needsHelp(item);
+  const stay = stayOf(item);
+  const keep = item.keepStay === true;
+  const offerKeep = stay !== null && (keep || !savedStays.some((one) => isSamePlace(one, stay)));
   const excursion = booking.kind === 'excursion';
   const outing = booking.outing ?? emptyOuting();
   // Une voiture louée se rend et se reprend au même endroit : ni gares ni heure de départ à ne pas manquer.
@@ -308,6 +314,30 @@ export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: Impor
           </View>
         </View>
       ) : null}
+      {offerKeep ? (
+        <>
+          <SwitchRow
+            label={t('stay.where.keep')}
+            description={t('stay.where.keepHint')}
+            icon="bookmark"
+            value={keep}
+            onValueChange={(keepStay) => onChange({ ...item, keepStay })}
+            style={styles.keep}
+            testID="import-keep"
+          />
+          {keep ? (
+            <TextField
+              label={t('stay.where.nameLabel')}
+              placeholder={t('stay.where.nameExample')}
+              value={booking.name ?? ''}
+              onChangeText={(name) => edit({ name })}
+              error={canSaveStay(stay) ? undefined : t('stay.where.keepMissing')}
+              maxLength={80}
+              testID="import-stay-name"
+            />
+          ) : null}
+        </>
+      ) : null}
     </Card>
   );
 }
@@ -318,4 +348,6 @@ const styles = StyleSheet.create({
   wrap: { flexWrap: 'wrap' },
   head: { minHeight: 48 },
   flex: { flex: 1 },
+  // La carte a déjà sa marge.
+  keep: { paddingHorizontal: 0 },
 });
