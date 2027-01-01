@@ -35,6 +35,13 @@ describe('toutes les villes', () => {
     expect(exactTown('Saint-Denis (Seine-Saint-Denis)', towns)?.point.latitude).toBe(48.93);
   });
 
+  it('une ville bien plus connue sous une autre écriture passe devant le petit village qui porte ce nom', () => {
+    const asia = readTowns([['Busan', 'YE', '', 15.9, 44.4, 1800, ''], ['Pusan', 'KR', '', 35.1, 129.04, 3430000, '', 'Busan'], ['Nara', 'ML', '', 15.17, -7.29, 31000, ''], ['Narashi', 'JP', '', 35.6, 140, 90000, '', 'Nara']]);
+    expect(exactTown('Busan', asia)?.country).toBe('KR');
+    // Pas assez d’écart : le nom écrit ainsi reste le premier.
+    expect(exactTown('Nara', asia)?.country).toBe('ML');
+  });
+
   it('« Bayonne » est d’abord celle de France ; une bien plus grande ville passe quand même devant', () => {
     const both = readTowns([['Bayonne', 'US', 'New Jersey', 40.67, -74.11, 71000, ''], ['Bayonne', 'FR', 'Pyrénées-Atlantiques', 43.49, -1.47, 53000, ''], ['Lyon', 'US', '', 34, -90, 900000, ''], ['Lyon', 'FR', '', 45, 4, 5000, '']]);
     expect(exactTown('Bayonne', both)?.country).toBe('FR');

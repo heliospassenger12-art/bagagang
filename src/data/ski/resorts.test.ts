@@ -9,6 +9,7 @@ import { SKI_RESORTS_DATE } from './resorts';
  */
 const EUROPE = { south: 34, north: 72, west: -25, east: 45 };
 const AMERICA = { south: -56, north: 72, west: -170, east: -34 };
+const ASIA = { south: 20, north: 72, west: 25, east: 150 };
 
 describe('stations de ski relevées', () => {
   const resorts = skiResorts();
@@ -24,7 +25,7 @@ describe('stations de ski relevées', () => {
     for (const resort of resorts) {
       const where = `${resort.id} ${resort.name}`;
       expect([where, resort.name.trim().length >= 2 && resort.name.length <= 40]).toEqual([where, true]);
-      const inside = [EUROPE, AMERICA].some(
+      const inside = [EUROPE, AMERICA, ASIA].some(
         (box) => resort.latitude >= box.south && resort.latitude <= box.north && resort.longitude >= box.west && resort.longitude <= box.east,
       );
       expect([where, inside]).toEqual([where, true]);

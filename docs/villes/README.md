@@ -45,6 +45,7 @@ python3 -Iu lire.py        # lit la planète officielle en flux (97 Go passent, 
 python3 -Iu joindre.py     # un point par lieu : geo/ et places.jsonl
 MONDE_GEO=…/geo node scripts/stay/monde.mjs mesurer    # la taille, sans rien écrire
 MONDE_GEO=…/geo node scripts/stay/monde.mjs            # écrit public/monde
+node scripts/stay/pays.mjs                             # de quel pays est ce point (« Plats typiques »)
 node scripts/stay/verifier.mjs monde 1000 25           # ce que trouve une ville sur 25
 ```
 

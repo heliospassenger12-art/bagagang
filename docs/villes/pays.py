@@ -140,7 +140,7 @@ def main(only_choose):
             continue
         for q, p in json.loads((CACHE / f'lieux-{zone}.json').read_text(encoding='utf-8')).items():
             p = {**p, 'n': ranger.popular(q, p['n'])}
-            if p['n'] >= 2 and q not in known and q not in lieux.FERMES:
+            if p['n'] >= 2 and q not in known and q not in lieux.FERMES and q not in ranger.DROPPED:
                 all_places.setdefault(q, p)
     near = nearest(all_places)
     by = defaultdict(list)

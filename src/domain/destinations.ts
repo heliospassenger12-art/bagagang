@@ -138,6 +138,20 @@ const EVERYDAY: Readonly<Record<string, string>> = {
   philly: 'philadelphie',
   'washington dc': 'washington',
   'salvador de bahia': 'salvador',
+  saigon: 'ho chi minh ville',
+  'ho chi minh': 'ho chi minh ville',
+  hcm: 'ho chi minh ville',
+  hcmc: 'ho chi minh ville',
+  hochiminh: 'ho chi minh ville',
+  hongkong: 'hong kong',
+  hk: 'hong kong',
+  bkk: 'bangkok',
+  kl: 'kuala lumpur',
+  taipeh: 'taipei',
+  xian: 'xi an',
+  jogja: 'yogyakarta',
+  jogjakarta: 'yogyakarta',
+  alula: 'al ula',
 };
 
 /** « st malo » → « saint malo » : les abréviations d'une adresse et les petits noms, écrits en entier. */

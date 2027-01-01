@@ -146,6 +146,76 @@
      "country": "UY",
      "wiki": "Colonia del Sacramento",
      "pitch": "Vieux quartier portugais au bord du Río de la Plata."
+    },
+    {
+     "id": "hoi-an",
+     "name": "Hội An",
+     "country": "VN",
+     "wiki": "Hội An",
+     "pitch": "Lanternes et maisons de marchands au bord de l’eau."
+    },
+    {
+     "id": "shirakawa-go",
+     "name": "Shirakawa-gō",
+     "country": "JP",
+     "wiki": "Shirakawa-gō",
+     "pitch": "Grandes maisons au toit de chaume."
+    },
+    {
+     "id": "luang-prabang",
+     "name": "Luang Prabang",
+     "country": "LA",
+     "wiki": "Luang Prabang",
+     "pitch": "Temples dorés au bord du Mékong."
+    },
+    {
+     "id": "takayama",
+     "name": "Takayama",
+     "country": "JP",
+     "wiki": "Takayama",
+     "pitch": "Rues de maisons en bois dans les Alpes japonaises."
+    },
+    {
+     "id": "fenghuang",
+     "name": "Fenghuang",
+     "country": "CN",
+     "wiki": "Q664864",
+     "pitch": "Maisons sur pilotis le long de la rivière."
+    },
+    {
+     "id": "galle",
+     "name": "Galle",
+     "country": "LK",
+     "wiki": "Q319366",
+     "pitch": "Vieille ville fortifiée sur l’océan Indien."
+    },
+    {
+     "id": "jeonju",
+     "name": "Jeonju",
+     "country": "KR",
+     "wiki": "Jeonju",
+     "pitch": "Quartier de maisons traditionnelles, pays du bibimbap."
+    },
+    {
+     "id": "bhaktapur",
+     "name": "Bhaktapur",
+     "country": "NP",
+     "wiki": "Bhaktapur",
+     "pitch": "Places royales et temples de brique."
+    },
+    {
+     "id": "safranbolu",
+     "name": "Safranbolu",
+     "country": "TR",
+     "wiki": "Safranbolu",
+     "pitch": "Maisons ottomanes à encorbellement."
+    },
+    {
+     "id": "wuzhen",
+     "name": "Wuzhen",
+     "country": "CN",
+     "wiki": "Wuzhen",
+     "pitch": "Village de canaux et de ponts de pierre."
     }
    ]
   },
@@ -267,7 +337,8 @@
      "name": "Outer Banks",
      "country": "US",
      "wiki": "Outer Banks",
-     "pitch": "Longues îles de sable et phares.", "file": "Cape Hatteras lighthouse North Carolina (improved).jpg"
+     "pitch": "Longues îles de sable et phares.",
+     "file": "Cape Hatteras lighthouse North Carolina (improved).jpg"
     },
     {
      "id": "bonifacio",
@@ -296,6 +367,77 @@
      "country": "UY",
      "wiki": "Punta del Diablo",
      "pitch": "Village de pêcheurs face à l’Atlantique."
+    },
+    {
+     "id": "el-nido",
+     "name": "El Nido",
+     "country": "PH",
+     "wiki": "El Nido",
+     "pitch": "Lagons et falaises calcaires de Palawan."
+    },
+    {
+     "id": "koh-lanta",
+     "name": "Koh Lanta",
+     "country": "TH",
+     "wiki": "Q3575650",
+     "pitch": "Longues plages tranquilles de la mer d’Andaman.",
+     "file": "Ko Lanta - Klong Khong Beach - 0019.jpg"
+    },
+    {
+     "id": "phu-quoc",
+     "name": "Phú Quốc",
+     "country": "VN",
+     "wiki": "Phú Quốc",
+     "pitch": "Île de plages et de forêt."
+    },
+    {
+     "id": "tangalle",
+     "name": "Tangalle",
+     "country": "LK",
+     "wiki": "Tangalle",
+     "pitch": "Baies de sable du sud du Sri Lanka."
+    },
+    {
+     "id": "koh-rong",
+     "name": "Koh Rong",
+     "country": "KH",
+     "wiki": "Koh Rong",
+     "pitch": "Île de sable blanc, sans grande ville."
+    },
+    {
+     "id": "varkala",
+     "name": "Varkala",
+     "country": "IN",
+     "wiki": "Q1012951",
+     "pitch": "Plage au pied de falaises rouges."
+    },
+    {
+     "id": "kas",
+     "name": "Kaş",
+     "country": "TR",
+     "wiki": "Kaş",
+     "pitch": "Petit port de la côte lycienne."
+    },
+    {
+     "id": "raja-ampat",
+     "name": "Raja Ampat",
+     "country": "ID",
+     "wiki": "Îles Raja Ampat",
+     "pitch": "Îlots verts et récifs de corail."
+    },
+    {
+     "id": "iles-kerama",
+     "name": "Îles Kerama",
+     "country": "JP",
+     "wiki": "Q198422",
+     "pitch": "Eau très claire au large d’Okinawa."
+    },
+    {
+     "id": "iles-perhentian",
+     "name": "Îles Perhentian",
+     "country": "MY",
+     "wiki": "Îles Perhentian",
+     "pitch": "Deux îles pour plonger avec un masque."
     }
    ]
   },
@@ -401,7 +543,8 @@
      "name": "El Chaltén",
      "country": "AR",
      "wiki": "El Chaltén",
-     "pitch": "Village de randonneurs au pied du Fitz Roy.", "file": "Monte Fitz Roy.jpg"
+     "pitch": "Village de randonneurs au pied du Fitz Roy.",
+     "file": "Monte Fitz Roy.jpg"
     },
     {
      "id": "durmitor",
@@ -415,7 +558,8 @@
      "name": "San Carlos de Bariloche",
      "country": "AR",
      "wiki": "San Carlos de Bariloche",
-     "pitch": "Lacs, forêts et sommets des Andes.", "file": "View from the Golf course at Llao Llao.jpg"
+     "pitch": "Lacs, forêts et sommets des Andes.",
+     "file": "View from the Golf course at Llao Llao.jpg"
     },
     {
      "id": "parc-national-des-lacs-de-plitvice",
@@ -444,6 +588,76 @@
      "country": "BO",
      "wiki": "Salar d'Uyuni",
      "pitch": "Immense désert de sel, à plus de 3 600 mètres."
+    },
+    {
+     "id": "zhangjiajie",
+     "name": "Zhangjiajie",
+     "country": "CN",
+     "wiki": "Parc forestier national de Zhangjiajie",
+     "pitch": "Des milliers de piliers de grès dans la brume."
+    },
+    {
+     "id": "pokhara",
+     "name": "Pokhara",
+     "country": "NP",
+     "wiki": "Pokhara",
+     "pitch": "Un lac face aux Annapurnas."
+    },
+    {
+     "id": "kamikochi",
+     "name": "Kamikōchi",
+     "country": "JP",
+     "wiki": "Kamikōchi",
+     "pitch": "Vallée à pied au cœur des Alpes japonaises."
+    },
+    {
+     "id": "sapa",
+     "name": "Sapa",
+     "country": "VN",
+     "wiki": "Sa Pa",
+     "pitch": "Rizières en terrasses du nord du Vietnam."
+    },
+    {
+     "id": "ladakh",
+     "name": "Ladakh",
+     "country": "IN",
+     "wiki": "Ladakh",
+     "pitch": "Monastères et cols de l’Himalaya."
+    },
+    {
+     "id": "kazbegi",
+     "name": "Stepantsminda",
+     "country": "GE",
+     "wiki": "Q1025823",
+     "pitch": "Une église seule face au mont Kazbek."
+    },
+    {
+     "id": "paro",
+     "name": "Vallée de Paro",
+     "country": "BT",
+     "wiki": "Q862041",
+     "pitch": "Le monastère de Taktsang accroché à la falaise."
+    },
+    {
+     "id": "lacs-de-kolsai",
+     "name": "Lacs Kolsay",
+     "country": "KZ",
+     "wiki": "Lacs Kolsay",
+     "pitch": "Trois lacs de montagne entre les sapins."
+    },
+    {
+     "id": "song-koul",
+     "name": "Song-Koul",
+     "country": "KG",
+     "wiki": "Q2298945",
+     "pitch": "Grand lac d’altitude et yourtes."
+    },
+    {
+     "id": "ella",
+     "name": "Ella",
+     "country": "LK",
+     "wiki": "Ella (Sri Lanka)",
+     "pitch": "Collines de thé et train de montagne."
     }
    ]
   },
@@ -550,7 +764,8 @@
      "name": "Churchill",
      "country": "CA",
      "wiki": "Churchill (Manitoba)",
-     "pitch": "Ours polaires au bord de la baie d’Hudson.", "file": "Prince of Wales Fort, Churchill, MB.jpg"
+     "pitch": "Ours polaires au bord de la baie d’Hudson.",
+     "file": "Prince of Wales Fort, Churchill, MB.jpg"
     },
     {
      "id": "parc-national-d-abisko",
@@ -564,7 +779,8 @@
      "name": "Yellowknife",
      "country": "CA",
      "wiki": "Yellowknife",
-     "pitch": "Aurores au bord du Grand lac des Esclaves.", "file": "Yellowknife River Territorial Park 1.jpg"
+     "pitch": "Aurores au bord du Grand lac des Esclaves.",
+     "file": "Yellowknife River Territorial Park 1.jpg"
     },
     {
      "id": "akureyri",
@@ -593,6 +809,77 @@
      "country": "CA",
      "wiki": "Cité de Dawson",
      "pitch": "Ville de la ruée vers l’or du Klondike."
+    },
+    {
+     "id": "shiretoko",
+     "name": "Shiretoko",
+     "country": "JP",
+     "wiki": "Parc national de Shiretoko",
+     "pitch": "Péninsule sauvage de Hokkaidō, pays des ours."
+    },
+    {
+     "id": "abashiri",
+     "name": "Abashiri",
+     "country": "JP",
+     "wiki": "Q305640",
+     "pitch": "Glaces flottantes de la mer d’Okhotsk en hiver."
+    },
+    {
+     "id": "otaru",
+     "name": "Otaru",
+     "country": "JP",
+     "wiki": "Otaru",
+     "pitch": "Canal et entrepôts sous la neige."
+    },
+    {
+     "id": "biei",
+     "name": "Biei",
+     "country": "JP",
+     "wiki": "Biei",
+     "pitch": "Collines blanches et étang bleu de Hokkaidō."
+    },
+    {
+     "id": "harbin",
+     "name": "Harbin",
+     "country": "CN",
+     "wiki": "Harbin",
+     "pitch": "Festival de glace et rues à l’européenne."
+    },
+    {
+     "id": "changbai",
+     "name": "Monts Changbai",
+     "country": "CN",
+     "wiki": "Mont Paektu",
+     "pitch": "Un lac au fond d’un volcan."
+    },
+    {
+     "id": "khovsgol",
+     "name": "Lac Khövsgöl",
+     "country": "MN",
+     "wiki": "Lac Khövsgöl",
+     "pitch": "Grand lac gelé l’hiver, au nord de la Mongolie."
+    },
+    {
+     "id": "altai-mongol",
+     "name": "Altaï mongol",
+     "country": "MN",
+     "wiki": "Q932232",
+     "pitch": "Glaciers et aigliers de Mongolie.",
+     "file": "Potaninův ledovec.jpg"
+    },
+    {
+     "id": "zao",
+     "name": "Mont Zaō",
+     "country": "JP",
+     "wiki": "Mont Zaō",
+     "pitch": "Des arbres givrés comme des géants."
+    },
+    {
+     "id": "rishiri",
+     "name": "Rishiri",
+     "country": "JP",
+     "wiki": "Rishiri-tō",
+     "pitch": "Une île volcan tout au nord du Japon."
     }
    ]
   },
@@ -727,7 +1014,8 @@
      "name": "Córdoba",
      "country": "AR",
      "wiki": "Córdoba (Argentine)",
-     "pitch": "Ville étudiante et quartier des Jésuites.", "file": "Sagrado Corazon de Jesús de los Capuchinos, Cordoba.jpg"
+     "pitch": "Ville étudiante et quartier des Jésuites.",
+     "file": "Sagrado Corazon de Jesús de los Capuchinos, Cordoba.jpg"
     },
     {
      "id": "sarajevo",
@@ -742,6 +1030,76 @@
      "country": "UY",
      "wiki": "Montevideo",
      "pitch": "Longue promenade au bord du Río de la Plata."
+    },
+    {
+     "id": "tainan",
+     "name": "Tainan",
+     "country": "TW",
+     "wiki": "Tainan",
+     "pitch": "Première capitale de l’île : temples et cuisine de rue."
+    },
+    {
+     "id": "kanazawa",
+     "name": "Kanazawa",
+     "country": "JP",
+     "wiki": "Kanazawa",
+     "pitch": "Jardin Kenroku-en et quartiers de geishas."
+    },
+    {
+     "id": "busan",
+     "name": "Busan",
+     "country": "KR",
+     "wiki": "Pusan",
+     "pitch": "Plages, marché aux poissons et maisons colorées."
+    },
+    {
+     "id": "almaty",
+     "name": "Almaty",
+     "country": "KZ",
+     "wiki": "Almaty",
+     "pitch": "Une grande ville au pied des montagnes."
+    },
+    {
+     "id": "chiang-mai",
+     "name": "Chiang Mai",
+     "country": "TH",
+     "wiki": "Chiang Mai",
+     "pitch": "Vieille ville carrée et ses temples."
+    },
+    {
+     "id": "chengdu",
+     "name": "Chengdu",
+     "country": "CN",
+     "wiki": "Chengdu",
+     "pitch": "Maisons de thé, cuisine pimentée et pandas."
+    },
+    {
+     "id": "tbilissi",
+     "name": "Tbilissi",
+     "country": "GE",
+     "wiki": "Tbilissi",
+     "pitch": "Balcons de bois et bains de soufre."
+    },
+    {
+     "id": "mascate",
+     "name": "Mascate",
+     "country": "OM",
+     "wiki": "Mascate",
+     "pitch": "Ville blanche entre mer et montagnes."
+    },
+    {
+     "id": "kuching",
+     "name": "Kuching",
+     "country": "MY",
+     "wiki": "Kuching",
+     "pitch": "Porte de la jungle de Bornéo."
+    },
+    {
+     "id": "fukuoka",
+     "name": "Fukuoka",
+     "country": "JP",
+     "wiki": "Fukuoka",
+     "pitch": "Échoppes de rue et bord de mer."
     }
    ]
   },
@@ -898,6 +1256,76 @@
      "country": "CL",
      "wiki": "Île de Pâques",
      "pitch": "Statues géantes au milieu du Pacifique."
+    },
+    {
+     "id": "jeju",
+     "name": "Jeju",
+     "country": "KR",
+     "wiki": "Île de Jeju",
+     "pitch": "Île volcanique, tunnels de lave et plages."
+    },
+    {
+     "id": "naoshima",
+     "name": "Naoshima",
+     "country": "JP",
+     "wiki": "Naoshima",
+     "pitch": "Petite île d’art contemporain."
+    },
+    {
+     "id": "yakushima",
+     "name": "Yakushima",
+     "country": "JP",
+     "wiki": "Q242176",
+     "pitch": "Cèdres géants dans la mousse."
+    },
+    {
+     "id": "siquijor",
+     "name": "Siquijor",
+     "country": "PH",
+     "wiki": "Siquijor",
+     "pitch": "Cascades et plages, loin des foules."
+    },
+    {
+     "id": "flores",
+     "name": "Flores",
+     "country": "ID",
+     "wiki": "Florès",
+     "pitch": "Le Kelimutu et ses lacs de cratère."
+    },
+    {
+     "id": "ishigaki",
+     "name": "Ishigaki",
+     "country": "JP",
+     "wiki": "Ishigaki-jima",
+     "pitch": "Île subtropicale, près de Taïwan."
+    },
+    {
+     "id": "belitung",
+     "name": "Belitung",
+     "country": "ID",
+     "wiki": "Belitung",
+     "pitch": "Plages semées de gros rochers de granit."
+    },
+    {
+     "id": "sado",
+     "name": "Sado",
+     "country": "JP",
+     "wiki": "Q998623",
+     "pitch": "Rizières, mine d’or et tambours."
+    },
+    {
+     "id": "con-dao",
+     "name": "Côn Đảo",
+     "country": "VN",
+     "wiki": "Côn Đảo",
+     "pitch": "Archipel préservé au sud du Vietnam."
+    },
+    {
+     "id": "penghu",
+     "name": "Îles Penghu",
+     "country": "TW",
+     "wiki": "Q918799",
+     "pitch": "Colonnes de basalte au large de Taïwan."
     }
    ]
   },
@@ -1046,6 +1474,77 @@
      "country": "CA",
      "wiki": "L'Anse aux Meadows",
      "pitch": "Site viking de Terre-Neuve."
+    },
+    {
+     "id": "ayutthaya",
+     "name": "Ayutthaya",
+     "country": "TH",
+     "wiki": "Ayutthaya",
+     "pitch": "Ruines de l’ancienne capitale du Siam."
+    },
+    {
+     "id": "hampi",
+     "name": "Hampi",
+     "country": "IN",
+     "wiki": "Hampi",
+     "pitch": "Temples parmi les rochers ronds."
+    },
+    {
+     "id": "samarcande",
+     "name": "Samarcande",
+     "country": "UZ",
+     "wiki": "Samarcande",
+     "pitch": "Les mosaïques bleues du Registan."
+    },
+    {
+     "id": "khiva",
+     "name": "Khiva",
+     "country": "UZ",
+     "wiki": "Khiva",
+     "pitch": "Cité de terre sur la route de la soie."
+    },
+    {
+     "id": "petra",
+     "name": "Pétra",
+     "country": "JO",
+     "wiki": "Pétra",
+     "pitch": "La cité rose taillée dans la roche."
+    },
+    {
+     "id": "al-ula",
+     "name": "Al-Ula",
+     "country": "SA",
+     "wiki": "Q27242",
+     "pitch": "Tombeaux nabatéens dans le désert."
+    },
+    {
+     "id": "sigiriya",
+     "name": "Sigiriya",
+     "country": "LK",
+     "wiki": "Q272153",
+     "pitch": "Un palais au sommet d’un rocher.",
+     "file": "Sigiriya Luftbild (29781064900).jpg"
+    },
+    {
+     "id": "pingyao",
+     "name": "Pingyao",
+     "country": "CN",
+     "wiki": "Pingyao",
+     "pitch": "Ville chinoise entourée de ses remparts."
+    },
+    {
+     "id": "gyeongju",
+     "name": "Gyeongju",
+     "country": "KR",
+     "wiki": "Gyeongju",
+     "pitch": "Tombes royales du royaume de Silla."
+    },
+    {
+     "id": "mtskheta",
+     "name": "Mtskheta",
+     "country": "GE",
+     "wiki": "Q180810",
+     "pitch": "Églises de l’ancienne capitale géorgienne."
     }
    ]
   },
@@ -1197,6 +1696,76 @@
      "country": "CL",
      "wiki": "Carretera Austral",
      "pitch": "Route de Patagonie, entre fjords et glaciers."
+    },
+    {
+     "id": "khao-sok",
+     "name": "Khao Sok",
+     "country": "TH",
+     "wiki": "Parc national de Khao Sok",
+     "pitch": "Forêt ancienne et lac aux pitons calcaires."
+    },
+    {
+     "id": "gobi",
+     "name": "Désert de Gobi",
+     "country": "MN",
+     "wiki": "Désert de Gobi",
+     "pitch": "Steppes, dunes et falaises rouges."
+    },
+    {
+     "id": "wadi-rum",
+     "name": "Wadi Rum",
+     "country": "JO",
+     "wiki": "Wadi Rum",
+     "pitch": "Désert rouge et montagnes de grès."
+    },
+    {
+     "id": "chitwan",
+     "name": "Chitwan",
+     "country": "NP",
+     "wiki": "Q1075023",
+     "pitch": "Rhinocéros et forêt au pied de l’Himalaya."
+    },
+    {
+     "id": "phong-nha",
+     "name": "Phong Nha",
+     "country": "VN",
+     "wiki": "Q23513",
+     "pitch": "Grottes immenses et rivières souterraines."
+    },
+    {
+     "id": "cappadoce",
+     "name": "Cappadoce",
+     "country": "TR",
+     "wiki": "Cappadoce",
+     "pitch": "Cheminées de fées et villages creusés."
+    },
+    {
+     "id": "yangshuo",
+     "name": "Yangshuo",
+     "country": "CN",
+     "wiki": "Xian de Yangshuo",
+     "pitch": "Pitons karstiques au bord de la rivière Li."
+    },
+    {
+     "id": "komodo",
+     "name": "Komodo",
+     "country": "ID",
+     "wiki": "Parc national de Komodo",
+     "pitch": "Dragons, collines et récifs."
+    },
+    {
+     "id": "kinabalu",
+     "name": "Mont Kinabalu",
+     "country": "MY",
+     "wiki": "Mont Kinabalu",
+     "pitch": "Le grand sommet de Bornéo."
+    },
+    {
+     "id": "yala",
+     "name": "Yala",
+     "country": "LK",
+     "wiki": "Parc national de Yala",
+     "pitch": "Léopards et éléphants près de la mer."
     }
    ]
   },
@@ -1350,6 +1919,76 @@
      "wiki": "Tarija",
      "pitch": "Vignobles d’altitude du sud de la Bolivie.",
      "file": "Catedral de San Bernardo (Catedral Metropolitana).jpg"
+    },
+    {
+     "id": "kakhetie",
+     "name": "Kakhétie",
+     "country": "GE",
+     "wiki": "Kakhétie",
+     "pitch": "Vignobles et vin vieilli en jarre."
+    },
+    {
+     "id": "uji",
+     "name": "Uji",
+     "country": "JP",
+     "wiki": "Uji",
+     "pitch": "Thé vert et temple du Phénix."
+    },
+    {
+     "id": "darjeeling",
+     "name": "Darjeeling",
+     "country": "IN",
+     "wiki": "Q169997",
+     "pitch": "Jardins de thé et petit train."
+    },
+    {
+     "id": "nuwara-eliya",
+     "name": "Nuwara Eliya",
+     "country": "LK",
+     "wiki": "Nuwara Eliya",
+     "pitch": "Collines de thé, air frais."
+    },
+    {
+     "id": "boseong",
+     "name": "Boseong",
+     "country": "KR",
+     "wiki": "Q50243",
+     "pitch": "Champs de thé vert en terrasses."
+    },
+    {
+     "id": "kampot",
+     "name": "Kampot",
+     "country": "KH",
+     "wiki": "Q876549",
+     "pitch": "Poivre et rivière tranquille."
+    },
+    {
+     "id": "cameron-highlands",
+     "name": "Cameron Highlands",
+     "country": "MY",
+     "wiki": "Cameron Highlands",
+     "pitch": "Plantations de thé en altitude."
+    },
+    {
+     "id": "koshu",
+     "name": "Kōshū",
+     "country": "JP",
+     "wiki": "Kōshū",
+     "pitch": "Vignes japonaises face au mont Fuji."
+    },
+    {
+     "id": "areni",
+     "name": "Areni",
+     "country": "AM",
+     "wiki": "Areni",
+     "pitch": "Village de vin au milieu des canyons."
+    },
+    {
+     "id": "munnar",
+     "name": "Munnar",
+     "country": "IN",
+     "wiki": "Munnar",
+     "pitch": "Théiers à perte de vue au Kerala."
     }
    ]
   },
@@ -1498,6 +2137,77 @@
      "country": "AR",
      "wiki": "Ushuaïa",
      "pitch": "Ville du bout du monde, en Terre de Feu."
+    },
+    {
+     "id": "sagada",
+     "name": "Sagada",
+     "country": "PH",
+     "wiki": "Sagada",
+     "pitch": "Grottes et cercueils suspendus."
+    },
+    {
+     "id": "plaine-des-jarres",
+     "name": "Plaine des Jarres",
+     "country": "LA",
+     "wiki": "Q870258",
+     "pitch": "Des jarres de pierre très anciennes."
+    },
+    {
+     "id": "ha-giang",
+     "name": "Hà Giang",
+     "country": "VN",
+     "wiki": "Province de Hà Giang",
+     "pitch": "Routes de montagne et plateau de pierre."
+    },
+    {
+     "id": "mont-koya",
+     "name": "Mont Kōya",
+     "country": "JP",
+     "wiki": "Mont Kōya",
+     "pitch": "Dormir dans un temple, parmi les cèdres."
+    },
+    {
+     "id": "toraja",
+     "name": "Pays toraja",
+     "country": "ID",
+     "wiki": "Kabupaten de Tana Toraja",
+     "pitch": "Maisons aux toits en forme de bateau."
+    },
+    {
+     "id": "svanetie",
+     "name": "Svanétie",
+     "country": "GE",
+     "wiki": "Q19044",
+     "pitch": "Tours médiévales sous les glaciers.",
+     "file": "Lamaria of Ushguli (edited).jpg"
+    },
+    {
+     "id": "ziro",
+     "name": "Ziro",
+     "country": "IN",
+     "wiki": "Ziro",
+     "pitch": "Vallée de rizières du peuple apatani."
+    },
+    {
+     "id": "kratie",
+     "name": "Kratié",
+     "country": "KH",
+     "wiki": "Q261892",
+     "pitch": "Dauphins d’eau douce du Mékong."
+    },
+    {
+     "id": "karakol",
+     "name": "Karakol",
+     "country": "KG",
+     "wiki": "Karakol",
+     "pitch": "Départ de randonnées près de l’Issyk-Koul."
+    },
+    {
+     "id": "lanyu",
+     "name": "Île des Orchidées",
+     "country": "TW",
+     "wiki": "Lanyu",
+     "pitch": "L’île du peuple tao et de ses barques peintes."
     }
    ]
   }

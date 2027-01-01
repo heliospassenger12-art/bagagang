@@ -38,6 +38,9 @@ export interface PlaceTileProps {
 const PICTURE = 124;
 const BIG_PICTURE = 208;
 
+/** Un fait court reste d'un bloc ; plus long que la tuile, il doit pouvoir passer à la ligne entre deux mots (« keb-ab », vu à Istanbul). */
+const ONE_LINE = 20;
+
 /**
  * Un lieu en image encadrée d'une couleur franche : sa photo (créditée sur sa fiche), sinon le dessin de son genre, sinon son icône ;
  * son nom et une ligne dessous. À qui il plaît se voit en petit sur l'image, et s'entend en entier avec VoiceOver.
@@ -50,7 +53,7 @@ export function PlaceTile({ ranked, colors: frame, usersById, meId, gangSize, ey
   const shown = photo && failedUrl !== photo.url ? photo : null;
   const drawing = shown ? null : kindDrawing(place);
   // Une distance ne se coupe pas en deux : on passe à la ligne entre deux précisions.
-  const [kind, ...others] = placeLine(ranked, from, { brief: !big }).map((fact) => fact.replace(/ /g, '\u00a0'));
+  const [kind, ...others] = placeLine(ranked, from, { brief: !big }).map((fact) => (fact.length <= ONE_LINE ? fact.replace(/ /g, '\u00a0') : fact));
   const hint = big ? [kind, ...others].join(' · ') : [kind, others.join(' · ')].filter(Boolean).join('\n');
   const reason = reasonOf(ranked, { meId, usersById, gangSize });
   const wanted = mustBy.length + wishedBy.length > 0;

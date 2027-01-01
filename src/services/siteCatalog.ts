@@ -16,6 +16,7 @@ import {
   type SiteLayer,
   type SiteTile,
 } from '@/domain/siteCatalog';
+import { countryIn, readCountryGrid, withHomeFood, type CountryGrid } from '@/domain/homeFood';
 import type { GeoPoint } from '@/domain/itinerary';
 import { mergePlaces, type Place } from '@/domain/places';
 import { resortAt } from '@/domain/resortStay';
@@ -99,6 +100,16 @@ async function resortVillage(point: GeoPoint): Promise<Place[] | null> {
   return found;
 }
 
+let grid: Promise<CountryGrid | null> | null = null;
+/** « Plats typiques » : la cuisine du pays, mangée dans ce pays. Sans la grille (pas de réseau), la liste est rendue telle quelle. */
+export async function markHomeFood(places: Place[], point: GeoPoint): Promise<Place[]> {
+  if (!places.some((place) => place.cuisines)) return places;
+  grid ??= read('monde/pays', readCountryGrid);
+  const found = await grid;
+  if (!found) grid = null;
+  return found ? withHomeFood(places, countryIn(found, point)) : places;
+}
+
 /** Les lieux de cette partie du catalogue autour d'un point. `null` : une case n'est pas arrivée. */
 export async function sitePart(job: CatalogJob, point: GeoPoint, snow = false): Promise<{ places: Place[]; at: string } | null> {
   const known = await catalogOf(point);
@@ -113,6 +124,7 @@ export async function sitePart(job: CatalogJob, point: GeoPoint, snow = false): 
     places = sitePlaces(read as SiteTile[], job, point, km, snow);
     if (siteEnough(job, places, point, km)) break;
   }
+  if (job === 'eat' && region === 'monde') places = await markHomeFood(places, point);
   return { places: mergePlaces(beside, places), at: index.at };
 }
 

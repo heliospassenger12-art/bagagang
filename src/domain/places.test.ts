@@ -37,6 +37,7 @@ import {
   FUN_PARK_KINDS,
   rankPlaces,
   scorePlace,
+  type Place,
   searchPlaces,
   SLOT_MINUTES,
   slotInstant,
@@ -129,6 +130,19 @@ describe('matchCity / searchPlaces', () => {
 });
 
 describe('score et classement', () => {
+  it('un lieu très connu à dix kilomètres passe devant un lieu moyen du centre, un stade derrière une mosquée', () => {
+    const base = rome.find((place) => place.id === 'rome-pantheon')!;
+    const score = (change: Partial<Place>, meters: number) => scorePlace({ ...base, themes: [], ...change }, [], meters, 30).score;
+    expect(score({ fame: 80 }, 10_000)).toBeGreaterThan(score({ fame: 40 }, 500));
+    expect(score({ fame: 61, kind: 'stadium' }, 1000)).toBeLessThan(score({ fame: 50 }, 1000));
+  });
+
+  it('entre deux tables égales, celle dont on sait lire le nom passe devant', () => {
+    const base = { ...rome.find((place) => place.id === 'rome-roscioli')!, fame: undefined, escaleStars: null };
+    const score = (name: string) => scorePlace({ ...base, name }, [], 300, 30).score;
+    expect(score('Hashiya (はしや)')).toBeGreaterThan(score('はしや'));
+  });
+
   it('un lieu au goût de tout le groupe passe devant', () => {
     const pantheon = rome.find((place) => place.id === 'rome-pantheon')!;
     const roscioli = rome.find((place) => place.id === 'rome-roscioli')!;

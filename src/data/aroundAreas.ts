@@ -4,7 +4,7 @@ import type { GeoPoint } from '@/domain/itinerary';
 
 import { AREA_CENTERS } from './catalog/tops/around/centers';
 import { TOP_ATLAS } from './catalog/tops/atlas';
-import { knownPlace } from './destinations';
+import { DESTINATIONS, knownPlace } from './destinations';
 import { townInBook } from './townBook';
 
 const found = new Map<string, AroundArea | null>();
@@ -22,6 +22,9 @@ export function areaFor(name: string): AroundArea | null {
   return town && !knownPlace(name) && (town.country === area.country || town.population >= CITY) ? null : area;
 }
 
+/** Destinations du catalogue qui sont un territoire entier ; toutes les autres sont des villes, même si une région ou un pays porte leur nom (Grenade, Dubaï). */
+const WHOLE = new Set(['luxembourg', 'malte', 'laponie', 'crete', 'sardaigne', 'toscane']);
+
 function areaNamed(name: string): AroundArea | null {
   const key = normalizeDestination(name);
   const known = found.get(key);
@@ -32,7 +35,9 @@ function areaNamed(name: string): AroundArea | null {
       ? place.area
         ? { key: place.area, country: place.area.slice(0, 2), center: place.point }
         : null
-      : findArea(name, TOP_ATLAS.countries, AREA_CENTERS);
+      : place && !WHOLE.has(normalizeDestination(place.name)) && DESTINATIONS.includes(place)
+        ? null
+        : findArea(name, TOP_ATLAS.countries, AREA_CENTERS);
   found.set(key, area);
   return area;
 }

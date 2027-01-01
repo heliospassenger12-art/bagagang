@@ -18,12 +18,15 @@ Elle range « Les tops », les pages des pays, Explorer et « Ça vous tente ? �
 | Nombre de langues qui ont un article | connu partout dans le monde | Wikidata (CC0) |
 | Lectures de ces articles, en juillet et en novembre, dans douze langues | les gens s'y intéressent vraiment | totaux publics de Wikimedia (`vues.py`), sans rien sur les lecteurs |
 | Nombre d'éditions de Wikivoyage qui le citent (six au plus) | on y va en voyage | sauvegardes de Wikivoyage (`guides.py`), numéros de fiche seulement |
+| Planchers écrits à la main (`planchers.json`, 189 lieux) | ces mesures oublient les quartiers, les marchés et les promenades, qu'on visite beaucoup et qu'on lit peu (Gion, Dōtonbori, Times Square, le Strip) ; seulement quand plusieurs palmarès publiés s'accordent | relecture |
 | Visiteurs par an | petit coup de pouce, plafonné : ces chiffres sont souvent faux | Wikidata, P1174 |
 
 Les lieux sont classés avec ce mélange, puis chacun reçoit la valeur qu'aurait, à son rang, le nombre d'articles. L'échelle ne change donc
 pas : les seuils de l'app (`starsOf`, `fameOf`, `starPart`) restent vrais.
 
 Résultat du contrôle, Amérique : 216 lieux attendus sur 297 reconnus sont dans nos vingt premiers, contre 195 avec le seul nombre d'articles.
+Asie (01/01/2027) : 325 sur 448 avant les planchers et les lieux ajoutés à la main (`docs/villes/connus.json`), 402 sur 468 après.
+Le même contrôle se fera pour chaque continent : chercher les lieux que les palmarès citent ensemble, puis corriger ce qui manque.
 (Les autres noms cités ne sont pas reconnus tout seuls, presque toujours parce qu'ils sont écrits en anglais ou en espagnol.)
 Ailleurs, l'ordre est nettement plus juste (canyons : gorges du Verdon deuxièmes ; villages : Riquewihr, Vézelay ; ponts : pont du Gard).
 

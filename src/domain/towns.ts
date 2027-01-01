@@ -124,7 +124,9 @@ function townNamed({ name, inside, after }: PlaceQuery, towns: readonly Town[], 
   const own = precise(towns.filter((town) => plainName(town) === name || plainName(town) === full), hints, countryOf);
   const others = precise(towns.filter((town) => namesOf(town).some((one, index) => index > 0 && (one === name || one === full))), hints, countryOf);
   if (full === name) {
-    const town = own[0] ?? others[0] ?? null;
+    // « Busan » est aussi un village du Yémen : l'autre écriture d'une ville bien plus connue (Pusan, 3 millions) passe devant.
+    const first = own[0];
+    const town = first && others[0] && farBetterKnown(others[0], first) ? others[0] : (first ?? others[0] ?? null);
     return town && hints.length === 0 ? (everydayName(name, town, towns) ?? town) : town;
   }
   // « st malo », « st louis » : la plus grande, mais ce qui s'écrit vraiment ainsi compte triple.

@@ -29,6 +29,10 @@ OUTRE_MER = {'971': ('GP', 'America/Guadeloupe'), '972': ('MQ', 'America/Martini
 AREA = re.compile(r'^(la ville|ville|village|hameau|commune|département|zone urbaine|ancien établissement|région|district|sous-district|municipalité|arrondissement|aire|canton|province|agglomération|comté|paroisse) ', re.I)
 # Relus à la main.
 FIXED = {'4013708': 'Ciudad Juárez', '361320': 'Fayoum', '2778067': 'Graz', '202905': 'Gisenyi'}
+# Une circonscription n'est pas une ville : « dème de Lárissa » se dit « Lárissa », et disparaît si Lárissa est déjà là.
+CIRCLE = re.compile(r"^(?:le |la )?(?:dème|ville-préfecture|préfecture|bourg|district) (?:de |des |du |d['’])", re.I)
+# Centre relu à la main quand GeoNames pose la ville loin de ce qu'on y visite : le point Wikidata d'un lieu central (`centres.json`).
+CENTRES = json.loads((Path(__file__).resolve().parent / 'centres.json').read_text(encoding='utf-8'))
 ARTICLE = re.compile(r'^(le|la|les|l|los|las|el|the) ')
 
 
@@ -129,6 +133,16 @@ def main():
     zones = read('fuseaux.json')
     countries = read('pays.json')
     towns = france() + [t for t in world() if t['c'] in countries] + list(others(countries))
+    there = {(norm(t['name']), t['c']) for t in towns}
+    for t in towns:
+        short = CIRCLE.sub('', t['name'])
+        if short != t['name']:
+            t['gone'] = (norm(short), t['c']) in there
+            t['name'] = short[:1].upper() + short[1:]
+            t['alias'] = [a for a in t['alias'] if norm(a) != norm(short)]
+        if f"{t['name']}|{t['c']}" in CENTRES and t['pop'] >= 100000:
+            t['lat'], t['lon'] = CENTRES[f"{t['name']}|{t['c']}"][:2]
+    towns = [t for t in towns if not t.get('gone')]
     # Le texte gardé dans le voyage doit désigner UNE ville : la plus peuplée garde son nom seul, les autres le complètent.
     same = defaultdict(list)
     for t in towns:

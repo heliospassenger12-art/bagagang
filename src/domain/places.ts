@@ -280,9 +280,13 @@ export interface RankedPlace {
  * Un restaurant n'a pas de renommée relevée : ce que l'on sait de lui l'aide à passer devant le café le plus proche, jamais une note. Plats
  * d'ici, label officiel, un site, un menu, des horaires ; une chaîne n'y gagne rien.
  */
+const VERY_KNOWN = 45;
+const ACROSS_TOWN = 10_000;
+
 function tablePart(place: Place): number {
   if (!EATING_KINDS.includes(place.kind) || place.brand) return 0;
-  return (place.label ? 0.35 : 0) + (place.themes.includes('localFood') ? 0.2 : 0) + (place.website ? 0.08 : 0) + (place.menu ? 0.05 : 0) + (place.hours ? 0.04 : 0);
+  // Un nom qu'on ne sait pas lire (« 十二颯 », sans écriture latine dans la carte) reste, mais après ceux qu'on peut demander à un passant.
+  return (LATIN.test(place.name) ? 0 : -0.2) + (place.label ? 0.35 : 0) + (place.themes.includes('localFood') ? 0.2 : 0) + (place.website ? 0.08 : 0) + (place.menu ? 0.05 : 0) + (place.hours ? 0.04 : 0);
 }
 
 export function scorePlace(
@@ -312,8 +316,12 @@ export function scorePlace(
   // Un lieu d'OpenStreetMap n'a pas de note : il passe APRÈS tout lieu noté à distance comparable (une statue sans nom
   // au pied du centre ne doit pas devancer un lieu célèbre à dix minutes). 5 étoiles = 1 ; 1 étoile = 0,35 ; sans note = 0,15.
   // Notoriété relevée : plus fine que les étoiles (le château d'une petite ville a peu d'articles, mais plus que ses voisins).
-  const starPart = place.fame !== undefined ? 0.35 + 0.65 * Math.min(1, Math.log2(1 + place.fame) / 6.5) : place.escaleStars ? 0.35 + (0.65 * (place.escaleStars - 1)) / 4 : 0.15 + tablePart(place);
-  const distancePart = distanceMeters === null ? 0.5 : Math.max(0, 1 - distanceMeters / (radiusKm * 1000));
+  // Un stade est lu pour ses matchs, pas pour sa visite : il ne passe pas devant la Mosquée bleue (Istanbul).
+  const fame = place.kind === 'stadium' && place.fame !== undefined ? place.fame / 4 : place.fame;
+  const starPart = fame !== undefined ? 0.35 + 0.65 * Math.min(1, Math.log2(1 + fame) / 6.5) : place.escaleStars ? 0.35 + (0.65 * (place.escaleStars - 1)) / 4 : 0.15 + tablePart(place);
+  // Un lieu très connu vaut de traverser la ville : ses dix premiers kilomètres ne comptent pas (le Sensō-ji de Tokyo est à dix de la mairie).
+  const far = distanceMeters === null ? null : Math.max(0, distanceMeters - ((fame ?? 0) >= VERY_KNOWN ? ACROSS_TOWN : 0));
+  const distancePart = far === null ? 0.5 : Math.max(0, 1 - far / (radiusKm * 1000));
   const score = Math.round(55 * matchPart + 25 * starPart + 10 * distancePart + (wishedBy.length > 0 ? 10 : 0) + (mustBy.length > 0 ? 5 : 0));
   return { score: Math.min(100, Math.max(0, score)), likedBy, matchedThemes, wishedBy, mustBy, maybeBy };
 }

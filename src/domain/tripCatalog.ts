@@ -302,7 +302,7 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
  * partout, l'adresse la plus proche, des sites, des menus et des tables reconnues (`scripts/stay/adresses.mjs`) ; l'accès en fauteuil,
  * les toilettes adaptées et le matériel médical (`scripts/stay/acces.mjs`).
  */
-const SITE_SINCE = Date.parse('2027-01-01T03:53:00Z');
+const SITE_SINCE = Date.parse('2027-01-01T04:51:00Z');
 /** Relevé d'avant ce jour : la partie est datée du jour où on l'a lue. Sans cela, elle serait relue à chaque ouverture. */
 export const datedWhenRead = (at: string): boolean => Date.parse(at) < SITE_SINCE;
 const isOld = (entry: { at: string } | undefined): boolean => !!entry && datedWhenRead(entry.at);

@@ -36,7 +36,7 @@ const add = (id, country, lat, lon) => {
   const zone = zoneAt(country, lat, lon);
   if (zone && zone !== countries[country][1]) found[id] = zone;
 };
-for (const file of ['resorts', 'resortsAmerica']) {
+for (const file of ['resorts', 'resortsAmerica', 'resortsAsia']) {
   for (const [, row] of read(`src/data/ski/${file}.ts`).matchAll(/^ {2}(\[".*\]),$/gm)) {
     const [id, , country, lat, lon] = JSON.parse(row);
     add(id, country, lat, lon);

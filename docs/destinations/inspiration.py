@@ -1,5 +1,5 @@
 """
-« Où partir ? » : écrit `src/data/inspiration.ts` depuis `inspiration.json` (10 envies, 200 destinations : l'Europe et l'Amérique, une sur deux).
+« Où partir ? » : écrit `src/data/inspiration.ts` depuis `inspiration.json` (10 envies, 300 destinations : Europe, Amérique et Asie à tour de rôle).
 
 Pour chaque destination, la photo est la photo de la fiche Wikidata de son article Wikipédia en français (ou le
 fichier Commons donné à la main dans `file`, après relecture), avec auteur et licence lus sur Commons.
@@ -11,6 +11,7 @@ Rien d'autre n'est lu ni inventé.
 """
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -27,13 +28,16 @@ photos.WIDTH = 960  # photo affichée en plein écran
 def wikidata_facts(titles):
     """Photo (P18) et coordonnées (P625) de la fiche Wikidata de chaque article Wikipédia fr (50 titres par requête)."""
     found = {}
-    for i in range(0, len(titles), 50):
+    # « Q319366 » : la fiche elle-même, quand l'article français n'existe pas ou porte un autre titre (« Galle (Sri Lanka) »).
+    ids, titles = [t for t in titles if re.fullmatch(r'Q\d+', t)], [t for t in titles if not re.fullmatch(r'Q\d+', t)]
+    asked = [{'ids': '|'.join(ids[i:i + 50])} for i in range(0, len(ids), 50)]
+    asked += [{'sites': 'frwiki', 'titles': '|'.join(titles[i:i + 50])} for i in range(0, len(titles), 50)]
+    for which in asked:
         data = photos.get('https://www.wikidata.org/w/api.php', {
-            'action': 'wbgetentities', 'sites': 'frwiki', 'titles': '|'.join(titles[i:i + 50]),
-            'props': 'claims|sitelinks', 'sitefilter': 'frwiki',
+            'action': 'wbgetentities', **which, 'props': 'claims|sitelinks', 'sitefilter': 'frwiki',
         })
         for entity in data.get('entities', {}).values():
-            title = entity.get('sitelinks', {}).get('frwiki', {}).get('title')
+            title = entity.get('id') if 'ids' in which else entity.get('sitelinks', {}).get('frwiki', {}).get('title')
             if not title:
                 continue
             claims = entity.get('claims', {})
@@ -57,15 +61,20 @@ COUNTRIES = {
     'CA': 'Canada', 'US': 'États-Unis', 'MX': 'Mexique', 'GT': 'Guatemala', 'CR': 'Costa Rica', 'PA': 'Panama', 'CO': 'Colombie', 'EC': 'Équateur',
     'PE': 'Pérou', 'BO': 'Bolivie', 'CL': 'Chili', 'AR': 'Argentine', 'UY': 'Uruguay', 'BR': 'Brésil', 'GY': 'Guyana', 'GL': 'Groenland', 'BS': 'Bahamas',
     'DM': 'Dominique', 'LC': 'Sainte-Lucie', 'CW': 'Curaçao', 'MQ': 'Martinique', 'GP': 'Guadeloupe', 'GF': 'Guyane',
+    'JP': 'Japon', 'KR': 'Corée du Sud', 'CN': 'Chine', 'TW': 'Taïwan', 'MN': 'Mongolie', 'TH': 'Thaïlande', 'VN': 'Viêt Nam', 'KH': 'Cambodge', 'LA': 'Laos',
+    'MY': 'Malaisie', 'ID': 'Indonésie', 'PH': 'Philippines', 'IN': 'Inde', 'NP': 'Népal', 'BT': 'Bhoutan', 'LK': 'Sri Lanka', 'UZ': 'Ouzbékistan',
+    'KZ': 'Kazakhstan', 'KG': 'Kirghizstan', 'TR': 'Turquie', 'GE': 'Géorgie', 'AM': 'Arménie', 'JO': 'Jordanie', 'OM': 'Oman', 'SA': 'Arabie saoudite',
 }
+ASIA = set('JP KR CN TW MN TH VN KH LA MY ID PH IN NP BT LK UZ KZ KG TR GE AM JO OM SA'.split())
 
 
 def mixed(rows):
     """Un continent après l'autre, à tour de rôle : on ne fait pas dix cartes d'Europe avant d'en voir une d'Amérique."""
     sides = {}
+    asia = {COUNTRIES[code] for code in ASIA}
     for row in rows:
         west = row['point'] and row['point']['longitude'] < -30
-        sides.setdefault('amerique' if west else 'europe', []).append(row)
+        sides.setdefault('asie' if row['country'] in asia else 'amerique' if west else 'europe', []).append(row)
     turns = [side[i] for i in range(max(map(len, sides.values()))) for side in sides.values() if i < len(side)]
     return turns
 
@@ -96,7 +105,7 @@ def main():
     body = json.dumps(themes, ensure_ascii=False, indent=1)
     OUT.write_text(
         '/**\n * FICHIER GÉNÉRÉ par `docs/destinations/inspiration.py` depuis `inspiration.json` — ne pas l\'éditer à la main.\n'
-        ' * « Où partir ? » : 10 envies, 200 destinations d\'Europe et d\'Amérique. Photos : Wikimedia Commons, auteur et licence relevés.\n */\n'
+        ' * « Où partir ? » : 10 envies, 300 destinations d\'Europe, d\'Amérique et d\'Asie. Photos : Wikimedia Commons, auteur et licence relevés.\n */\n'
         "import type { InspirationTheme } from '@/domain/inspiration';\n\n"
         f'export const INSPIRATION: readonly InspirationTheme[] = {body};\n')
     print(f"{len(all_dest)} destinations, {len(all_dest) - len(missing)} avec photo")

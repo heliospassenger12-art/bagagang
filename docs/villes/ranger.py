@@ -32,12 +32,14 @@ lieux = load('lieux', HERE / 'lieux.py')
 CACHE = lieux.CACHE
 os.environ['MONDE_CACHE'] = str(CACHE / 'photos')
 photos = load('photos', ROOT / 'docs' / 'tops' / 'photos.py')
-LANGS = ('fr', 'mul', 'en', 'it', 'es', 'de', 'pt', 'ca', 'nl', 'pl', 'cs', 'sv', 'da', 'nb', 'fi', 'tr', 'ro', 'hr', 'hu')
+LANGS = ('fr', 'mul', 'en', 'it', 'es', 'de', 'pt', 'ca', 'nl', 'pl', 'cs', 'sv', 'da', 'nb', 'fi', 'tr', 'ro', 'hr', 'hu', 'id', 'ms', 'vi', 'gl', 'sk', 'sl', 'et', 'lt', 'lv')
 # Zone : combien de lieux par quart de degré, et à partir de combien d'articles. Un continent relevé en entier (lieux.py amerique) passe avant
 # « monde » (les environs des grandes villes) : tout ce qui a deux articles, et un seul là où il n'y a presque rien.
-ZONES = {'france': (40, 1), 'europe': (14, 3), 'amerique': (60, 2), 'monde': (10, 3)}
-CONTINENTS = {'amerique'}
+ZONES = {'france': (40, 1), 'europe': (14, 3), 'amerique': (60, 2), 'asie': (60, 2), 'monde': (10, 3)}
+CONTINENTS = {'amerique', 'asie'}
 FEW = 12
+# Petites îles où le pays ou le territoire EST le lieu : elles restent.
+SMALL_COUNTRIES = {'Aruba', 'Bermudes', 'Saint-Barthélemy', 'Anguilla', 'Montserrat', 'Niue', 'Nauru', 'Tuvalu', 'Tokelau', 'Île Christmas', 'Île Norfolk', 'Guernesey', 'Jersey', 'Île de Man', 'Mayotte'}
 PER_KIND = {'sacred': 6, 'mountain': 5, 'bridge': 3, 'stadium': 2, 'square': 4, 'museum': 9, 'castle': 9}
 
 
@@ -48,6 +50,8 @@ popular = lambda q, n: POPULAR.get(q, n)
 # Gardés exprès, quoi que dise leur fiche.
 BY_HAND = json.loads((HERE / 'connus.json').read_text(encoding='utf-8'))['lieux']
 KNOWN = set(BY_HAND)
+# Écartés à la main (gare, centrale, maison privée, île interdite…), d'où qu'ils viennent.
+DROPPED = set(json.loads((HERE / 'connus.json').read_text(encoding='utf-8'))['ecartes'])
 
 
 def without_mail(row):
@@ -96,6 +100,8 @@ def choose():
     for q, row in BY_HAND.items():
         if q in chosen:
             chosen[q] = {**chosen[q], 'k': row[0]}
+    for q in DROPPED:
+        chosen.pop(q, None)
     print(len(chosen), 'avec ceux des guides', flush=True)
     # Les lieux insolites entrent tous : ils ont leur rayon.
     odd = json.loads((CACHE / 'insolites.json').read_text(encoding='utf-8'))
@@ -116,6 +122,12 @@ def whole_towns(chosen, named):
             and any(abs(lat - p['lat']) < .05 and abs(lon - p['lon']) < .05 for lat, lon in towns[named[q].lower()])}
 
 
+def not_an_island(chosen, named):
+    """Un pays entier (« Japon », à 30 km de Kyoto) ou un aéroport bâti sur une île n'est pas une île à visiter."""
+    countries = {json.loads(row)[0] for row in re.findall(r'^ {2}[A-Z]{2}: (\[.*\]),$', (ROOT / 'src' / 'data' / 'townCountries.ts').read_text(encoding='utf-8'), re.M)}
+    return {q for q, p in chosen.items() if p['k'] == 'island' and q in named and (named[q] in countries - SMALL_COUNTRIES or named[q].startswith('Aéroport'))}
+
+
 def names(chosen):
     """Le nom de chaque lieu, français d'abord ; gardé par identifiant : relancer ne redemande que ce qui manque."""
     path = CACHE / 'noms.json'
@@ -123,6 +135,8 @@ def names(chosen):
     known.update(read_names(set(chosen) - set(known)))
     path.write_text(json.dumps(known, ensure_ascii=False), encoding='utf-8')
     renamed = {q: row[1] for q, row in json.loads((HERE / 'connus.json').read_text(encoding='utf-8'))['lieux'].items() if len(row) > 2}
+    # Les temples du Japon se disent « Sensō-ji », pas « Temple Sensō ».
+    renamed.update(json.loads((HERE / 'connus.json').read_text(encoding='utf-8')).get('noms', {}))
     known = {**known, **renamed}
     return {q: known[q] for q in chosen if known.get(q)}
 
@@ -142,9 +156,10 @@ def read_names(wanted):
                 print(number, '/', len(groups), 'noms', flush=True)
     out = {q: '' for q in wanted}
     for q, by in found.items():
-        name = next((by[g] for g in LANGS if g in by), '')
-        # Un nom que l'on ne saurait pas lire, ou un numéro d'inventaire, ne sert à personne.
-        if name and re.search('[A-Za-zÀ-ÿ]{3}', name) and len(name) <= 90:
+        # Un nom que l'on ne saurait pas lire, ou un numéro d'inventaire, ne sert à personne : le premier qui se lit. « Ryōan-ji » et « Đền Hùng »
+        # se lisent ; un nom commun à toutes les langues (« mul ») écrit en coréen ne cache pas le nom anglais.
+        name = next((by[g] for g in LANGS if g in by and re.search('[A-Za-zÀ-ɏḀ-ỿ]{3}', by[g]) and len(by[g]) <= 90), '')
+        if name:
             out[q] = name[0].upper() + name[1:]
     return out
 
@@ -195,7 +210,7 @@ def other_pictures(missing, ask):
 def main(ask):
     chosen = choose()
     named = names(chosen)
-    towns = whole_towns(chosen, named)
+    towns = whole_towns(chosen, named) | not_an_island(chosen, named)
     chosen = {q: p for q, p in chosen.items() if q not in towns}
     print(len(towns), 'villes entières écartées')
     (CACHE / 'photos').mkdir(exist_ok=True)

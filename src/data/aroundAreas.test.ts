@@ -14,6 +14,11 @@ describe('région ou ville du même nom', () => {
     expect(areaFor('Canterbury')).toBeNull();
   });
 
+  it('une ville du catalogue reste une ville, même si une région ou un pays porte son nom', () => {
+    for (const name of ['Dubaï', 'Istanbul', 'New York', 'Grenade', 'Salzbourg']) expect(areaFor(name)).toBeNull();
+    for (const name of ['Malte', 'Crète', 'Toscane', 'Laponie']) expect(areaFor(name)).not.toBeNull();
+  });
+
   it('un village lointain ne cache pas la région, ni une ville un pays', () => {
     rememberTown('Hesse', town('Hesse', 'FR', 600));
     expect(areaFor('Hesse')?.country).toBe('DE');

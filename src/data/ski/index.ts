@@ -1,6 +1,6 @@
 /**
- * Stations de ski d'Europe et d'Amérique prêtes à l'emploi. Les lignes de `resorts.ts` et `resortsAmerica.ts` (GÉNÉRÉS) ne sont
- * décodées qu'au premier besoin : l'app ne paie rien au démarrage.
+ * Stations de ski d'Europe, d'Amérique et d'Asie prêtes à l'emploi. Les lignes de `resorts.ts`, `resortsAmerica.ts` et
+ * `resortsAsia.ts` (GÉNÉRÉS) ne sont décodées qu'au premier besoin : l'app ne paie rien au démarrage.
  */
 import { TIMEZONES } from '@/data/timezones';
 import { decodeSkiResort, findSkiResort, skiResortAsDestination, type SkiResort } from '@/domain/skiResorts';
@@ -8,6 +8,7 @@ import type { Destination } from '@/domain/destinations';
 
 import { SKI_RESORT_ROWS } from './resorts';
 import { SKI_AMERICA_ROWS } from './resortsAmerica';
+import { SKI_ASIA_ROWS } from './resortsAsia';
 
 export { SKI_RESORTS_DATE } from './resorts';
 
@@ -33,7 +34,7 @@ let asDestinations: readonly Destination[] | null = null;
 /** Toutes les stations relevées. */
 export function skiResorts(): readonly SkiResort[] {
   if (!decoded) {
-    decoded = [...SKI_RESORT_ROWS, ...SKI_AMERICA_ROWS].map((row) => {
+    decoded = [...SKI_RESORT_ROWS, ...SKI_AMERICA_ROWS, ...SKI_ASIA_ROWS].map((row) => {
       const resort = decodeSkiResort(row);
       const spoken = SPOKEN[resort.id];
       const timezone = TIMEZONES[resort.id];

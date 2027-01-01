@@ -1,6 +1,6 @@
 /**
  * FICHIER GÉNÉRÉ par `docs/destinations/inspiration.py` depuis `inspiration.json` — ne pas l'éditer à la main.
- * « Où partir ? » : 10 envies, 200 destinations d'Europe et d'Amérique. Photos : Wikimedia Commons, auteur et licence relevés.
+ * « Où partir ? » : 10 envies, 300 destinations d'Europe, d'Amérique et d'Asie. Photos : Wikimedia Commons, auteur et licence relevés.
  */
 import type { InspirationTheme } from '@/domain/inspiration';
 
@@ -55,6 +55,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "hoi-an",
+    "name": "Hội An",
+    "country": "Viêt Nam",
+    "pitch": "Lanternes et maisons de marchands au bord de l’eau.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/H%E1%BB%99i_An%2C_Ancient_Town%2C_2020-01_CN-06.jpg/960px-H%E1%BB%99i_An%2C_Ancient_Town%2C_2020-01_CN-06.jpg",
+     "width": 960,
+     "height": 618,
+     "author": "Steffen Schmitz ( more photos )",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-06.jpg"
+    },
+    "point": {
+     "latitude": 15.878,
+     "longitude": 108.333
+    }
+   },
+   {
     "id": "annecy",
     "name": "Annecy",
     "country": "France",
@@ -88,6 +106,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 44.378,
      "longitude": -64.309
+    }
+   },
+   {
+    "id": "shirakawa-go",
+    "name": "Shirakawa-gō",
+    "country": "Japon",
+    "pitch": "Grandes maisons au toit de chaume.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Ogi_Shirakawa01n3200.jpg/960px-Ogi_Shirakawa01n3200.jpg",
+     "width": 960,
+     "height": 1440,
+     "author": "663highland",
+     "license": "CC BY 2.5",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa01n3200.jpg"
+    },
+    "point": {
+     "latitude": 36.257,
+     "longitude": 136.905
     }
    },
    {
@@ -127,6 +163,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "luang-prabang",
+    "name": "Luang Prabang",
+    "country": "Laos",
+    "pitch": "Temples dorés au bord du Mékong.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Luang_Prabang%2C_Laos._III.jpg/960px-Luang_Prabang%2C_Laos._III.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Shelly Zohar",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Luang_Prabang,_Laos._III.jpg"
+    },
+    "point": {
+     "latitude": 19.89,
+     "longitude": 102.135
+    }
+   },
+   {
     "id": "cesky-krumlov",
     "name": "Český Krumlov",
     "country": "Tchéquie",
@@ -160,6 +214,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 20.915,
      "longitude": -100.744
+    }
+   },
+   {
+    "id": "takayama",
+    "name": "Takayama",
+    "country": "Japon",
+    "pitch": "Rues de maisons en bois dans les Alpes japonaises.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Takayama_%2815485428565%29.jpg/960px-Takayama_%2815485428565%29.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "Felix Filnkoessl",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Takayama_(15485428565).jpg"
+    },
+    "point": {
+     "latitude": 36.146,
+     "longitude": 137.252
     }
    },
    {
@@ -199,6 +271,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "fenghuang",
+    "name": "Fenghuang",
+    "country": "Chine",
+    "pitch": "Maisons sur pilotis le long de la rivière.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/%E5%87%A4%E5%87%B0_-_panoramio_%281%29.jpg/960px-%E5%87%A4%E5%87%B0_-_panoramio_%281%29.jpg",
+     "width": 960,
+     "height": 643,
+     "author": "guan",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:%E5%87%A4%E5%87%B0_-_panoramio_(1).jpg"
+    },
+    "point": {
+     "latitude": 27.952,
+     "longitude": 109.592
+    }
+   },
+   {
     "id": "sintra",
     "name": "Sintra",
     "country": "Portugal",
@@ -232,6 +322,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 14.557,
      "longitude": -90.733
+    }
+   },
+   {
+    "id": "galle",
+    "name": "Galle",
+    "country": "Sri Lanka",
+    "pitch": "Vieille ville fortifiée sur l’océan Indien.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/SL_Galle_Fort_asv2020-01_img23.jpg/960px-SL_Galle_Fort_asv2020-01_img23.jpg",
+     "width": 960,
+     "height": 480,
+     "author": "A.Savin",
+     "license": "FAL",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:SL_Galle_Fort_asv2020-01_img23.jpg"
+    },
+    "point": {
+     "latitude": 6.033,
+     "longitude": 80.216
     }
    },
    {
@@ -271,6 +379,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "jeonju",
+    "name": "Jeonju",
+    "country": "Corée du Sud",
+    "pitch": "Quartier de maisons traditionnelles, pays du bibimbap.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Downtown_Jeonju_-_July_2018_%284%29.jpg/960px-Downtown_Jeonju_-_July_2018_%284%29.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Shamus7792003",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Downtown_Jeonju_-_July_2018_(4).jpg"
+    },
+    "point": {
+     "latitude": 35.824,
+     "longitude": 127.147
+    }
+   },
+   {
     "id": "ronda",
     "name": "Ronda",
     "country": "Espagne",
@@ -304,6 +430,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -23.219,
      "longitude": -44.715
+    }
+   },
+   {
+    "id": "bhaktapur",
+    "name": "Bhaktapur",
+    "country": "Népal",
+    "pitch": "Places royales et temples de brique.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Early_morning_view_of_Bhaktapur_Durbar_Square.jpg",
+     "width": 960,
+     "height": 622,
+     "author": "Bikrampratapsingh",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Early_morning_view_of_Bhaktapur_Durbar_Square.jpg"
+    },
+    "point": {
+     "latitude": 27.672,
+     "longitude": 85.428
     }
    },
    {
@@ -343,6 +487,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "safranbolu",
+    "name": "Safranbolu",
+    "country": "Turquie",
+    "pitch": "Maisons ottomanes à encorbellement.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Safranbolu_traditional_houses.jpg/960px-Safranbolu_traditional_houses.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Uğur Başak",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Safranbolu_traditional_houses.jpg"
+    },
+    "point": {
+     "latitude": 41.249,
+     "longitude": 32.683
+    }
+   },
+   {
     "id": "giethoorn",
     "name": "Giethoorn",
     "country": "Pays-Bas",
@@ -376,6 +538,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -34.47,
      "longitude": -57.843
+    }
+   },
+   {
+    "id": "wuzhen",
+    "name": "Wuzhen",
+    "country": "Chine",
+    "pitch": "Village de canaux et de ponts de pierre.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Bridge_in_Wuzhen_03.JPG/960px-Bridge_in_Wuzhen_03.JPG",
+     "width": 960,
+     "height": 720,
+     "author": "Immanuel Giel",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Bridge_in_Wuzhen_03.JPG"
+    },
+    "point": {
+     "latitude": 30.743,
+     "longitude": 120.488
     }
    }
   ]
@@ -430,6 +610,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "el-nido",
+    "name": "El Nido",
+    "country": "Philippines",
+    "pitch": "Lagons et falaises calcaires de Palawan.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/El_Nido_Palawan_2.jpg/960px-El_Nido_Palawan_2.jpg",
+     "width": 960,
+     "height": 580,
+     "author": "Philippine Fly Boy",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:El_Nido_Palawan_2.jpg"
+    },
+    "point": {
+     "latitude": 11.18,
+     "longitude": 119.39
+    }
+   },
+   {
     "id": "vis",
     "name": "Île de Vis",
     "country": "Croatie",
@@ -463,6 +661,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 21.531,
      "longitude": -87.286
+    }
+   },
+   {
+    "id": "koh-lanta",
+    "name": "Koh Lanta",
+    "country": "Thaïlande",
+    "pitch": "Longues plages tranquilles de la mer d’Andaman.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Ko_Lanta_-_Klong_Khong_Beach_-_0019.jpg/960px-Ko_Lanta_-_Klong_Khong_Beach_-_0019.jpg",
+     "width": 960,
+     "height": 523,
+     "author": "Stefan Fussan",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Ko_Lanta_-_Klong_Khong_Beach_-_0019.jpg"
+    },
+    "point": {
+     "latitude": 7.583,
+     "longitude": 99.05
     }
    },
    {
@@ -502,6 +718,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "phu-quoc",
+    "name": "Phú Quốc",
+    "country": "Viêt Nam",
+    "pitch": "Île de plages et de forêt.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Bai-sao-phu-quoc-tuonglamphotos.jpg/960px-Bai-sao-phu-quoc-tuonglamphotos.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "[//commons.wikimedia.org/wiki/User:Trantuonglam Trantuonglam]",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Bai-sao-phu-quoc-tuonglamphotos.jpg"
+    },
+    "point": {
+     "latitude": 10.229,
+     "longitude": 103.957
+    }
+   },
+   {
     "id": "cadaques",
     "name": "Cadaqués",
     "country": "Espagne",
@@ -535,6 +769,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 9.376,
      "longitude": -84.136
+    }
+   },
+   {
+    "id": "tangalle",
+    "name": "Tangalle",
+    "country": "Sri Lanka",
+    "pitch": "Baies de sable du sud du Sri Lanka.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Tangalle_harbour.jpg/960px-Tangalle_harbour.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Krankman",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Tangalle_harbour.jpg"
+    },
+    "point": {
+     "latitude": 6.024,
+     "longitude": 80.791
     }
    },
    {
@@ -574,6 +826,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "koh-rong",
+    "name": "Koh Rong",
+    "country": "Cambodge",
+    "pitch": "Île de sable blanc, sans grande ville.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Sok_San_Bungalows_koh_Rong_island_Cambodia.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "User: (WT-shared) Gazzzza at wts wikivoyage",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Sok_San_Bungalows_koh_Rong_island_Cambodia.jpg"
+    },
+    "point": {
+     "latitude": 10.7,
+     "longitude": 103.233
+    }
+   },
+   {
     "id": "milos",
     "name": "Milos",
     "country": "Grèce",
@@ -607,6 +877,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -3.855,
      "longitude": -32.425
+    }
+   },
+   {
+    "id": "varkala",
+    "name": "Varkala",
+    "country": "Inde",
+    "pitch": "Plage au pied de falaises rouges.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Varkala_traffic_circle.jpg/960px-Varkala_traffic_circle.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Nikolas Becker",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Varkala_traffic_circle.jpg"
+    },
+    "point": {
+     "latitude": 8.733,
+     "longitude": 76.717
     }
    },
    {
@@ -646,6 +934,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "kas",
+    "name": "Kaş",
+    "country": "Turquie",
+    "pitch": "Petit port de la côte lycienne.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/KA%C5%9E_-_panoramio_-_Haluk_Comertel.jpg/960px-KA%C5%9E_-_panoramio_-_Haluk_Comertel.jpg",
+     "width": 960,
+     "height": 658,
+     "author": "Haluk Comertel",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:KA%C5%9E_-_panoramio_-_Haluk_Comertel.jpg"
+    },
+    "point": {
+     "latitude": 36.2,
+     "longitude": 29.64
+    }
+   },
+   {
     "id": "polignano-a-mare",
     "name": "Polignano a Mare",
     "country": "Italie",
@@ -679,6 +985,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 35.567,
      "longitude": -75.468
+    }
+   },
+   {
+    "id": "raja-ampat",
+    "name": "Raja Ampat",
+    "country": "Indonésie",
+    "pitch": "Îlots verts et récifs de corail.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Majestic_Raja_Ampat.jpg/960px-Majestic_Raja_Ampat.jpg",
+     "width": 960,
+     "height": 1528,
+     "author": "Nickoasmara",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Majestic_Raja_Ampat.jpg"
+    },
+    "point": {
+     "latitude": -0.233,
+     "longitude": 130.517
     }
    },
    {
@@ -718,6 +1042,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "iles-kerama",
+    "name": "Îles Kerama",
+    "country": "Japon",
+    "pitch": "Eau très claire au large d’Okinawa.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Akajima2.jpg",
+     "width": 960,
+     "height": 639,
+     "author": "Robdav69 ( talk ) 11:32, 8 November 2008 (UTC)",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Akajima2.jpg"
+    },
+    "point": {
+     "latitude": 26.2,
+     "longitude": 127.35
+    }
+   },
+   {
     "id": "formentera",
     "name": "Formentera",
     "country": "Espagne",
@@ -751,6 +1093,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -34.046,
      "longitude": -53.539
+    }
+   },
+   {
+    "id": "iles-perhentian",
+    "name": "Îles Perhentian",
+    "country": "Malaisie",
+    "pitch": "Deux îles pour plonger avec un masque.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Perhentian_Besar%2C_Malaysia%2C_West_beach_2.jpg/960px-Perhentian_Besar%2C_Malaysia%2C_West_beach_2.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Vyacheslav Argenberg",
+     "license": "CC BY 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Perhentian_Besar,_Malaysia,_West_beach_2.jpg"
+    },
+    "point": {
+     "latitude": 5.917,
+     "longitude": 102.733
     }
    }
   ]
@@ -805,6 +1165,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "zhangjiajie",
+    "name": "Zhangjiajie",
+    "country": "Chine",
+    "pitch": "Des milliers de piliers de grès dans la brume.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Yangjiajie.jpg/960px-Yangjiajie.jpg",
+     "width": 960,
+     "height": 691,
+     "author": "Yoo Chung",
+     "license": "CC BY-SA 2.5",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Yangjiajie.jpg"
+    },
+    "point": {
+     "latitude": 29.327,
+     "longitude": 110.416
+    }
+   },
+   {
     "id": "chamonix-mont-blanc",
     "name": "Chamonix-Mont-Blanc",
     "country": "France",
@@ -838,6 +1216,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 52.8,
      "longitude": -117.9
+    }
+   },
+   {
+    "id": "pokhara",
+    "name": "Pokhara",
+    "country": "Népal",
+    "pitch": "Un lac face aux Annapurnas.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Pokhara1.JPG/960px-Pokhara1.JPG",
+     "width": 960,
+     "height": 640,
+     "author": "जनक राज भट्ट",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Pokhara1.JPG"
+    },
+    "point": {
+     "latitude": 28.21,
+     "longitude": 83.985
     }
    },
    {
@@ -877,6 +1273,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "kamikochi",
+    "name": "Kamikōchi",
+    "country": "Japon",
+    "pitch": "Vallée à pied au cœur des Alpes japonaises.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/150920_Gakusawa_wetlands_Kamikochi_Japan03s3.jpg/960px-150920_Gakusawa_wetlands_Kamikochi_Japan03s3.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "663highland",
+     "license": "CC BY 2.5",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:150920_Gakusawa_wetlands_Kamikochi_Japan03s3.jpg"
+    },
+    "point": {
+     "latitude": 36.247,
+     "longitude": 137.633
+    }
+   },
+   {
     "id": "interlaken",
     "name": "Interlaken et la Jungfrau",
     "country": "Suisse",
@@ -910,6 +1324,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 43.833,
      "longitude": -110.701
+    }
+   },
+   {
+    "id": "sapa",
+    "name": "Sapa",
+    "country": "Viêt Nam",
+    "pitch": "Rizières en terrasses du nord du Vietnam.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Nh%C3%A0_th%E1%BB%9D_%C4%91%C3%A1_Sa_Pa.jpg/960px-Nh%C3%A0_th%E1%BB%9D_%C4%91%C3%A1_Sa_Pa.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Bùi Thụy Đào Nguyên",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_%C4%91%C3%A1_Sa_Pa.jpg"
+    },
+    "point": {
+     "latitude": 22.336,
+     "longitude": 103.842
     }
    },
    {
@@ -949,6 +1381,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "ladakh",
+    "name": "Ladakh",
+    "country": "Inde",
+    "pitch": "Monastères et cols de l’Himalaya.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Rangdum_village_grazing_fields.jpg",
+     "width": 960,
+     "height": 633,
+     "author": "Narender9",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Rangdum_village_grazing_fields.jpg"
+    },
+    "point": {
+     "latitude": 34.167,
+     "longitude": 77.583
+    }
+   },
+   {
     "id": "zakopane",
     "name": "Zakopane et les Tatras",
     "country": "Pologne",
@@ -982,6 +1432,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -50.983,
      "longitude": -72.966
+    }
+   },
+   {
+    "id": "kazbegi",
+    "name": "Stepantsminda",
+    "country": "Géorgie",
+    "pitch": "Une église seule face au mont Kazbek.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Stepantsminda%2C_view_from_Gergeti.jpg/960px-Stepantsminda%2C_view_from_Gergeti.jpg",
+     "width": 960,
+     "height": 722,
+     "author": "MaxBenidze",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Stepantsminda,_view_from_Gergeti.jpg"
+    },
+    "point": {
+     "latitude": 42.658,
+     "longitude": 44.642
     }
    },
    {
@@ -1021,6 +1489,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "paro",
+    "name": "Vallée de Paro",
+    "country": "Bhoutan",
+    "pitch": "Le monastère de Taktsang accroché à la falaise.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Rinpung_Dzong_Paro_2007-11-11_CJF.JPG/960px-Rinpung_Dzong_Paro_2007-11-11_CJF.JPG",
+     "width": 960,
+     "height": 720,
+     "author": "Christopher Fynn",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Rinpung_Dzong_Paro_2007-11-11_CJF.JPG"
+    },
+    "point": {
+     "latitude": 27.433,
+     "longitude": 89.417
+    }
+   },
+   {
     "id": "durmitor",
     "name": "Durmitor",
     "country": "Monténégro",
@@ -1054,6 +1540,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -41.15,
      "longitude": -71.3
+    }
+   },
+   {
+    "id": "lacs-de-kolsai",
+    "name": "Lacs Kolsay",
+    "country": "Kazakhstan",
+    "pitch": "Trois lacs de montagne entre les sapins.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Kolsay_Lake.jpeg/960px-Kolsay_Lake.jpeg",
+     "width": 960,
+     "height": 655,
+     "author": "Нұрлан Рахымжанов at Kazakh Wikipedia",
+     "license": "CC0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Kolsay_Lake.jpeg"
+    },
+    "point": {
+     "latitude": 42.953,
+     "longitude": 78.31
     }
    },
    {
@@ -1093,6 +1597,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "song-koul",
+    "name": "Song-Koul",
+    "country": "Kirghizstan",
+    "pitch": "Grand lac d’altitude et yourtes.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/%D0%9A%D0%B0%D1%80%D0%B0%D1%82%D0%B0%D0%BB-%D0%96%D0%B0%D0%BF%D1%8B%D1%80%D1%8B%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA_03.jpg/960px-%D0%9A%D0%B0%D1%80%D0%B0%D1%82%D0%B0%D0%BB-%D0%96%D0%B0%D0%BF%D1%8B%D1%80%D1%8B%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA_03.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "Vilya Shoni",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D1%82%D0%B0%D0%BB-%D0%96%D0%B0%D0%BF%D1%8B%D1%80%D1%8B%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA_03.jpg"
+    },
+    "point": {
+     "latitude": 41.85,
+     "longitude": 75.15
+    }
+   },
+   {
     "id": "lac-de-come",
     "name": "Lac de Côme",
     "country": "Italie",
@@ -1126,6 +1648,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -20.333,
      "longitude": -67.7
+    }
+   },
+   {
+    "id": "ella",
+    "name": "Ella",
+    "country": "Sri Lanka",
+    "pitch": "Collines de thé et train de montagne.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/SL_Ella_asv2020-01_img22_View_from_Little_Adams_Peak.jpg/960px-SL_Ella_asv2020-01_img22_View_from_Little_Adams_Peak.jpg",
+     "width": 960,
+     "height": 600,
+     "author": "A.Savin",
+     "license": "FAL",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:SL_Ella_asv2020-01_img22_View_from_Little_Adams_Peak.jpg"
+    },
+    "point": {
+     "latitude": 6.875,
+     "longitude": 81.038
     }
    }
   ]
@@ -1180,6 +1720,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "shiretoko",
+    "name": "Shiretoko",
+    "country": "Japon",
+    "pitch": "Péninsule sauvage de Hokkaidō, pays des ours.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/140829_Track_Near_Furepe_Falls_Shiretoko_Hokkaido_Japan00s3.jpg/960px-140829_Track_Near_Furepe_Falls_Shiretoko_Hokkaido_Japan00s3.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "663highland",
+     "license": "CC BY 2.5",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:140829_Track_Near_Furepe_Falls_Shiretoko_Hokkaido_Japan00s3.jpg"
+    },
+    "point": {
+     "latitude": 44.162,
+     "longitude": 145.236
+    }
+   },
+   {
     "id": "iles-lofoten",
     "name": "Îles Lofoten",
     "country": "Norvège",
@@ -1213,6 +1771,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 64.175,
      "longitude": -51.733
+    }
+   },
+   {
+    "id": "abashiri",
+    "name": "Abashiri",
+    "country": "Japon",
+    "pitch": "Glaces flottantes de la mer d’Okhotsk en hiver.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Abashiri01.JPG/960px-Abashiri01.JPG",
+     "width": 960,
+     "height": 320,
+     "author": "221.20 ( talk )",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Abashiri01.JPG"
+    },
+    "point": {
+     "latitude": 44.021,
+     "longitude": 144.274
     }
    },
    {
@@ -1252,6 +1828,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "otaru",
+    "name": "Otaru",
+    "country": "Japon",
+    "pitch": "Canal et entrepôts sous la neige.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Otaru_from_Tenguyama.JPG/960px-Otaru_from_Tenguyama.JPG",
+     "width": 960,
+     "height": 720,
+     "author": "Soica2001 ( talk )",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Otaru_from_Tenguyama.JPG"
+    },
+    "point": {
+     "latitude": 43.191,
+     "longitude": 140.994
+    }
+   },
+   {
     "id": "iles-feroe",
     "name": "Îles Féroé",
     "country": "Îles Féroé",
@@ -1285,6 +1879,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 64.844,
      "longitude": -147.723
+    }
+   },
+   {
+    "id": "biei",
+    "name": "Biei",
+    "country": "Japon",
+    "pitch": "Collines blanches et étang bleu de Hokkaidō.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Town_Hall_of_Biei%2C_Hokkaido%2C_Japan.jpg/960px-Town_Hall_of_Biei%2C_Hokkaido%2C_Japan.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Yasu ( talk )",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Town_Hall_of_Biei,_Hokkaido,_Japan.jpg"
+    },
+    "point": {
+     "latitude": 43.588,
+     "longitude": 142.467
     }
    },
    {
@@ -1324,6 +1936,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "harbin",
+    "name": "Harbin",
+    "country": "Chine",
+    "pitch": "Festival de glace et rues à l’européenne.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/26941-Harbin_%2849027716202%29.jpg/960px-26941-Harbin_%2849027716202%29.jpg",
+     "width": 960,
+     "height": 1403,
+     "author": "xiquinhosilva",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:26941-Harbin_(49027716202).jpg"
+    },
+    "point": {
+     "latitude": 45.75,
+     "longitude": 126.633
+    }
+   },
+   {
     "id": "geirangerfjord",
     "name": "Geirangerfjord",
     "country": "Norvège",
@@ -1357,6 +1987,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 58.302,
      "longitude": -134.42
+    }
+   },
+   {
+    "id": "changbai",
+    "name": "Monts Changbai",
+    "country": "Chine",
+    "pitch": "Un lac au fond d’un volcan.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Baitou_Mountain_Tianchi.jpg",
+     "width": 960,
+     "height": 694,
+     "author": "Bdpmax",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Baitou_Mountain_Tianchi.jpg"
+    },
+    "point": {
+     "latitude": 41.993,
+     "longitude": 128.077
     }
    },
    {
@@ -1396,6 +2044,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "khovsgol",
+    "name": "Lac Khövsgöl",
+    "country": "Mongolie",
+    "pitch": "Grand lac gelé l’hiver, au nord de la Mongolie.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Hovsgol.jpg",
+     "width": 960,
+     "height": 1464,
+     "author": "Damiano Luchetti",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Hovsgol.jpg"
+    },
+    "point": {
+     "latitude": 51.1,
+     "longitude": 100.5
+    }
+   },
+   {
     "id": "parc-national-d-abisko",
     "name": "Abisko",
     "country": "Suède",
@@ -1429,6 +2095,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 62.442,
      "longitude": -114.397
+    }
+   },
+   {
+    "id": "altai-mongol",
+    "name": "Altaï mongol",
+    "country": "Mongolie",
+    "pitch": "Glaciers et aigliers de Mongolie.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Potanin%C5%AFv_ledovec.jpg/960px-Potanin%C5%AFv_ledovec.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "FanousF",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Potanin%C5%AFv_ledovec.jpg"
+    },
+    "point": {
+     "latitude": 48.55,
+     "longitude": 88.617
     }
    },
    {
@@ -1468,6 +2152,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "zao",
+    "name": "Mont Zaō",
+    "country": "Japon",
+    "pitch": "Des arbres givrés comme des géants.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Mount_Za%C5%8D_and_Sakura_01.jpg/960px-Mount_Za%C5%8D_and_Sakura_01.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "ChampagneFight",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Mount_Za%C5%8D_and_Sakura_01.jpg"
+    },
+    "point": {
+     "latitude": 38.141,
+     "longitude": 140.443
+    }
+   },
+   {
     "id": "svalbard",
     "name": "Svalbard",
     "country": "Norvège",
@@ -1501,6 +2203,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 64.061,
      "longitude": -139.432
+    }
+   },
+   {
+    "id": "rishiri",
+    "name": "Rishiri",
+    "country": "Japon",
+    "pitch": "Une île volcan tout au nord du Japon.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Rishiri_Airport_17-Sept-2018_p2.jpg/960px-Rishiri_Airport_17-Sept-2018_p2.jpg",
+     "width": 960,
+     "height": 641,
+     "author": "皓月旗",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Rishiri_Airport_17-Sept-2018_p2.jpg"
+    },
+    "point": {
+     "latitude": 45.192,
+     "longitude": 141.222
     }
    }
   ]
@@ -1555,6 +2275,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "tainan",
+    "name": "Tainan",
+    "country": "Taïwan",
+    "pitch": "Première capitale de l’île : temples et cuisine de rue.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Downtown_Tainan%282012%29.jpg/960px-Downtown_Tainan%282012%29.jpg",
+     "width": 960,
+     "height": 704,
+     "author": "Mersh",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Downtown_Tainan(2012).jpg"
+    },
+    "point": {
+     "latitude": 22.99,
+     "longitude": 120.185
+    }
+   },
+   {
     "id": "wrocaw",
     "name": "Wrocław",
     "country": "Pologne",
@@ -1588,6 +2326,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 40.442,
      "longitude": -80
+    }
+   },
+   {
+    "id": "kanazawa",
+    "name": "Kanazawa",
+    "country": "Japon",
+    "pitch": "Jardin Kenroku-en et quartiers de geishas.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/%E6%9C%9B%E6%B9%96%E5%8F%B0%EF%BC%92.jpg/960px-%E6%9C%9B%E6%B9%96%E5%8F%B0%EF%BC%92.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "金沢市",
+     "license": "CC BY 2.1 jp",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:%E6%9C%9B%E6%B9%96%E5%8F%B0%EF%BC%92.jpg"
+    },
+    "point": {
+     "latitude": 36.561,
+     "longitude": 136.656
     }
    },
    {
@@ -1627,6 +2383,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "busan",
+    "name": "Busan",
+    "country": "Corée du Sud",
+    "pitch": "Plages, marché aux poissons et maisons colorées.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Korea-Busan-Busan_Tower-01.jpg/960px-Korea-Busan-Busan_Tower-01.jpg",
+     "width": 960,
+     "height": 637,
+     "author": "by lwy",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Korea-Busan-Busan_Tower-01.jpg"
+    },
+    "point": {
+     "latitude": 35.18,
+     "longitude": 129.075
+    }
+   },
+   {
     "id": "plovdiv",
     "name": "Plovdiv",
     "country": "Bulgarie",
@@ -1660,6 +2434,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 17.061,
      "longitude": -96.725
+    }
+   },
+   {
+    "id": "almaty",
+    "name": "Almaty",
+    "country": "Kazakhstan",
+    "pitch": "Une grande ville au pied des montagnes.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/13_%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%90%D0%BB%D0%BC%D0%B0-%D0%90%D1%82%D1%83_%D1%81_%D0%B3%D0%BE%D1%80%D1%8B_%D0%9A%D0%BE%D0%BA_%D0%A2%D1%8E%D0%B1%D0%B5.jpg/960px-13_%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%90%D0%BB%D0%BC%D0%B0-%D0%90%D1%82%D1%83_%D1%81_%D0%B3%D0%BE%D1%80%D1%8B_%D0%9A%D0%BE%D0%BA_%D0%A2%D1%8E%D0%B1%D0%B5.jpg",
+     "width": 960,
+     "height": 567,
+     "author": "Marat Rysbekov",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:13_%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%90%D0%BB%D0%BC%D0%B0-%D0%90%D1%82%D1%83_%D1%81_%D0%B3%D0%BE%D1%80%D1%8B_%D0%9A%D0%BE%D0%BA_%D0%A2%D1%8E%D0%B1%D0%B5.jpg"
+    },
+    "point": {
+     "latitude": 43.24,
+     "longitude": 76.915
     }
    },
    {
@@ -1699,6 +2491,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "chiang-mai",
+    "name": "Chiang Mai",
+    "country": "Thaïlande",
+    "pitch": "Vieille ville carrée et ses temples.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Panoramic_view_of_Chiang_Mai_City.jpg/960px-Panoramic_view_of_Chiang_Mai_City.jpg",
+     "width": 960,
+     "height": 322,
+     "author": "Supanut Arunoprayote",
+     "license": "CC BY 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Chiang_Mai_City.jpg"
+    },
+    "point": {
+     "latitude": 18.789,
+     "longitude": 98.983
+    }
+   },
+   {
     "id": "brasov",
     "name": "Brașov",
     "country": "Roumanie",
@@ -1732,6 +2542,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 6.25,
      "longitude": -75.568
+    }
+   },
+   {
+    "id": "chengdu",
+    "name": "Chengdu",
+    "country": "Chine",
+    "pitch": "Maisons de thé, cuisine pimentée et pandas.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/%E9%9B%AA%E5%B1%B1%E4%B8%8B%E7%9A%84%E6%88%90%E9%83%BD%E5%B8%82%E5%A4%A9%E9%99%85%E7%BA%BF_Chengdu_skyline_with_snow_capped_mountains.jpg/960px-%E9%9B%AA%E5%B1%B1%E4%B8%8B%E7%9A%84%E6%88%90%E9%83%BD%E5%B8%82%E5%A4%A9%E9%99%85%E7%BA%BF_Chengdu_skyline_with_snow_capped_mountains.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "FISU",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E5%B1%B1%E4%B8%8B%E7%9A%84%E6%88%90%E9%83%BD%E5%B8%82%E5%A4%A9%E9%99%85%E7%BA%BF_Chengdu_skyline_with_snow_capped_mountains.jpg"
+    },
+    "point": {
+     "latitude": 30.66,
+     "longitude": 104.063
     }
    },
    {
@@ -1771,6 +2599,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "tbilissi",
+    "name": "Tbilissi",
+    "country": "Géorgie",
+    "pitch": "Balcons de bois et bains de soufre.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg/960px-View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Alexey Komarov",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg"
+    },
+    "point": {
+     "latitude": 41.722,
+     "longitude": 44.792
+    }
+   },
+   {
     "id": "graz",
     "name": "Graz",
     "country": "Autriche",
@@ -1804,6 +2650,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -33.046,
      "longitude": -71.62
+    }
+   },
+   {
+    "id": "mascate",
+    "name": "Mascate",
+    "country": "Oman",
+    "pitch": "Ville blanche entre mer et montagnes.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Old_city_of_Maskat.jpg/960px-Old_city_of_Maskat.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Leon petrosyan",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Old_city_of_Maskat.jpg"
+    },
+    "point": {
+     "latitude": 23.614,
+     "longitude": 58.592
     }
    },
    {
@@ -1843,6 +2707,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "kuching",
+    "name": "Kuching",
+    "country": "Malaisie",
+    "pitch": "Porte de la jungle de Bornéo.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Sarawak_River.jpg",
+     "width": 960,
+     "height": 681,
+     "author": "CoolCityCat",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Sarawak_River.jpg"
+    },
+    "point": {
+     "latitude": 1.558,
+     "longitude": 110.344
+    }
+   },
+   {
     "id": "sarajevo",
     "name": "Sarajevo",
     "country": "Bosnie-Herzégovine",
@@ -1876,6 +2758,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -34.906,
      "longitude": -56.191
+    }
+   },
+   {
+    "id": "fukuoka",
+    "name": "Fukuoka",
+    "country": "Japon",
+    "pitch": "Échoppes de rue et bord de mer.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Hakata_Port_from_Fukuoka_Tower.jpg/960px-Hakata_Port_from_Fukuoka_Tower.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "そらみみ",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Hakata_Port_from_Fukuoka_Tower.jpg"
+    },
+    "point": {
+     "latitude": 33.59,
+     "longitude": 130.402
     }
    }
   ]
@@ -1930,6 +2830,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "jeju",
+    "name": "Jeju",
+    "country": "Corée du Sud",
+    "pitch": "Île volcanique, tunnels de lave et plages.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Gotjawal_Forest_on_Jeju_Island-01.jpg/960px-Gotjawal_Forest_on_Jeju_Island-01.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Yongchangjang at English Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Gotjawal_Forest_on_Jeju_Island-01.jpg"
+    },
+    "point": {
+     "latitude": 33.38,
+     "longitude": 126.55
+    }
+   },
+   {
     "id": "iles-eoliennes",
     "name": "Îles Éoliennes",
     "country": "Italie",
@@ -1963,6 +2881,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 46.187,
      "longitude": -60.771
+    }
+   },
+   {
+    "id": "naoshima",
+    "name": "Naoshima",
+    "country": "Japon",
+    "pitch": "Petite île d’art contemporain.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Naoshima_town-office.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Bakkai",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Naoshima_town-office.jpg"
+    },
+    "point": {
+     "latitude": 34.46,
+     "longitude": 133.996
     }
    },
    {
@@ -2002,6 +2938,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "yakushima",
+    "name": "Yakushima",
+    "country": "Japon",
+    "pitch": "Cèdres géants dans la mousse.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Yakushima_from_Ferry_Amami_20121116.jpg/960px-Yakushima_from_Ferry_Amami_20121116.jpg",
+     "width": 960,
+     "height": 638,
+     "author": "tsuda from Tsushima, Aichi, Japan",
+     "license": "CC BY-SA 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Yakushima_from_Ferry_Amami_20121116.jpg"
+    },
+    "point": {
+     "latitude": 30.359,
+     "longitude": 130.529
+    }
+   },
+   {
     "id": "korcula",
     "name": "Korčula",
     "country": "Croatie",
@@ -2035,6 +2989,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 15.85,
      "longitude": -61.6
+    }
+   },
+   {
+    "id": "siquijor",
+    "name": "Siquijor",
+    "country": "Philippines",
+    "pitch": "Cascades et plages, loin des foules.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Siquijor_%2811052533034%29.jpg/960px-Siquijor_%2811052533034%29.jpg",
+     "width": 960,
+     "height": 639,
+     "author": "RM Bulseco from Davao City, Philippines",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Siquijor_(11052533034).jpg"
+    },
+    "point": {
+     "latitude": 9.18,
+     "longitude": 123.58
     }
    },
    {
@@ -2074,6 +3046,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "flores",
+    "name": "Flores",
+    "country": "Indonésie",
+    "pitch": "Le Kelimutu et ses lacs de cratère.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Bajawa.jpg/960px-Bajawa.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Petter Lindgren",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Bajawa.jpg"
+    },
+    "point": {
+     "latitude": -8.715,
+     "longitude": 121.496
+    }
+   },
+   {
     "id": "belle-ile-en-mer",
     "name": "Belle-Île-en-Mer",
     "country": "France",
@@ -2107,6 +3097,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 13.883,
      "longitude": -60.967
+    }
+   },
+   {
+    "id": "ishigaki",
+    "name": "Ishigaki",
+    "country": "Japon",
+    "pitch": "Île subtropicale, près de Taïwan.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Kabira_Bay_Ishigaki_Island41s3s4500.jpg/960px-Kabira_Bay_Ishigaki_Island41s3s4500.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "663highland",
+     "license": "CC BY 2.5",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Kabira_Bay_Ishigaki_Island41s3s4500.jpg"
+    },
+    "point": {
+     "latitude": 24.403,
+     "longitude": 124.194
     }
    },
    {
@@ -2146,6 +3154,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "belitung",
+    "name": "Belitung",
+    "country": "Indonésie",
+    "pitch": "Plages semées de gros rochers de granit.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Tanjung_Tinggi_Beach.jpg/960px-Tanjung_Tinggi_Beach.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "Othello95",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Tanjung_Tinggi_Beach.jpg"
+    },
+    "point": {
+     "latitude": -2.856,
+     "longitude": 107.916
+    }
+   },
+   {
     "id": "gotland",
     "name": "Gotland",
     "country": "Suède",
@@ -2179,6 +3205,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -0.667,
      "longitude": -90.55
+    }
+   },
+   {
+    "id": "sado",
+    "name": "Sado",
+    "country": "Japon",
+    "pitch": "Rizières, mine d’or et tambours.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Sadogashima_ISS064.jpg/960px-Sadogashima_ISS064.jpg",
+     "width": 960,
+     "height": 1135,
+     "author": "Image Science and Analysis Laboratory, NASA - Johnson Space Center. \"The Gatewa…",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Sadogashima_ISS064.jpg"
+    },
+    "point": {
+     "latitude": 38.068,
+     "longitude": 138.398
     }
    },
    {
@@ -2218,6 +3262,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "con-dao",
+    "name": "Côn Đảo",
+    "country": "Viêt Nam",
+    "pitch": "Archipel préservé au sud du Vietnam.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/C%C3%B4n_%C4%90%E1%BA%A3o%2C_B%C3%A0_R%E1%BB%8Ba_-_V%C5%A9ng_T%C3%A0u%2C_Vietnam_-_panoramio_%2810%29.jpg/960px-C%C3%B4n_%C4%90%E1%BA%A3o%2C_B%C3%A0_R%E1%BB%8Ba_-_V%C5%A9ng_T%C3%A0u%2C_Vietnam_-_panoramio_%2810%29.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Lam Tr Th",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:C%C3%B4n_%C4%90%E1%BA%A3o,_B%C3%A0_R%E1%BB%8Ba_-_V%C5%A9ng_T%C3%A0u,_Vietnam_-_panoramio_(10).jpg"
+    },
+    "point": {
+     "latitude": 8.683,
+     "longitude": 106.606
+    }
+   },
+   {
     "id": "procida",
     "name": "Procida",
     "country": "Italie",
@@ -2251,6 +3313,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -27.12,
      "longitude": -109.35
+    }
+   },
+   {
+    "id": "penghu",
+    "name": "Îles Penghu",
+    "country": "Taïwan",
+    "pitch": "Colonnes de basalte au large de Taïwan.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Penghu_201506.jpg/960px-Penghu_201506.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Wing1990hk",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Penghu_201506.jpg"
+    },
+    "point": {
+     "latitude": 23.567,
+     "longitude": 119.578
     }
    }
   ]
@@ -2305,6 +3385,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "ayutthaya",
+    "name": "Ayutthaya",
+    "country": "Thaïlande",
+    "pitch": "Ruines de l’ancienne capitale du Siam.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Naresuan-Road-Ayutthaya.jpg/960px-Naresuan-Road-Ayutthaya.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "Kounosu",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Naresuan-Road-Ayutthaya.jpg"
+    },
+    "point": {
+     "latitude": 14.359,
+     "longitude": 100.576
+    }
+   },
+   {
     "id": "meteores",
     "name": "Météores",
     "country": "Grèce",
@@ -2338,6 +3436,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -13.517,
      "longitude": -71.979
+    }
+   },
+   {
+    "id": "hampi",
+    "name": "Hampi",
+    "country": "Inde",
+    "pitch": "Temples parmi les rochers ronds.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Hampi-Old-And-New.jpg/960px-Hampi-Old-And-New.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Bjørn Christian Tørrissen",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Hampi-Old-And-New.jpg"
+    },
+    "point": {
+     "latitude": 15.335,
+     "longitude": 76.462
     }
    },
    {
@@ -2377,6 +3493,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "samarcande",
+    "name": "Samarcande",
+    "country": "Ouzbékistan",
+    "pitch": "Les mosaïques bleues du Registan.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Sherdor_madrasah_3.jpg/960px-Sherdor_madrasah_3.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Adam Harangozó",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Sherdor_madrasah_3.jpg"
+    },
+    "point": {
+     "latitude": 39.655,
+     "longitude": 66.976
+    }
+   },
+   {
     "id": "cite-de-carcassonne",
     "name": "Carcassonne",
     "country": "France",
@@ -2410,6 +3544,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -19.589,
      "longitude": -65.753
+    }
+   },
+   {
+    "id": "khiva",
+    "name": "Khiva",
+    "country": "Ouzbékistan",
+    "pitch": "Cité de terre sur la route de la soie.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/KhivaWalls.jpg/960px-KhivaWalls.jpg",
+     "width": 960,
+     "height": 639,
+     "author": "Doron",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:KhivaWalls.jpg"
+    },
+    "point": {
+     "latitude": 41.381,
+     "longitude": 60.361
     }
    },
    {
@@ -2449,6 +3601,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "petra",
+    "name": "Pétra",
+    "country": "Jordanie",
+    "pitch": "La cité rose taillée dans la roche.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/The_Treasury%2C_Petra%2C_Jordan5.jpg/960px-The_Treasury%2C_Petra%2C_Jordan5.jpg",
+     "width": 960,
+     "height": 1586,
+     "author": "Diego Delso",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Treasury,_Petra,_Jordan5.jpg"
+    },
+    "point": {
+     "latitude": 30.329,
+     "longitude": 35.44
+    }
+   },
+   {
     "id": "tolede",
     "name": "Tolède",
     "country": "Espagne",
@@ -2482,6 +3652,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 20.683,
      "longitude": -88.569
+    }
+   },
+   {
+    "id": "al-ula",
+    "name": "Al-Ula",
+    "country": "Arabie saoudite",
+    "pitch": "Tombeaux nabatéens dans le désert.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Al_Ula_old_town%2C_Saudi_Arabia_2011.jpg/960px-Al_Ula_old_town%2C_Saudi_Arabia_2011.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Pteropus conspicillatus",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Al_Ula_old_town,_Saudi_Arabia_2011.jpg"
+    },
+    "point": {
+     "latitude": 26.609,
+     "longitude": 37.924
     }
    },
    {
@@ -2521,6 +3709,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "sigiriya",
+    "name": "Sigiriya",
+    "country": "Sri Lanka",
+    "pitch": "Un palais au sommet d’un rocher.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Sigiriya_Luftbild_%2829781064900%29.jpg/960px-Sigiriya_Luftbild_%2829781064900%29.jpg",
+     "width": 960,
+     "height": 539,
+     "author": "dronepicr",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Sigiriya_Luftbild_(29781064900).jpg"
+    },
+    "point": {
+     "latitude": 7.957,
+     "longitude": 80.76
+    }
+   },
+   {
     "id": "evora",
     "name": "Évora",
     "country": "Portugal",
@@ -2554,6 +3760,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 37.26,
      "longitude": -108.494
+    }
+   },
+   {
+    "id": "pingyao",
+    "name": "Pingyao",
+    "country": "Chine",
+    "pitch": "Ville chinoise entourée de ses remparts.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Pingyao_40.JPG/960px-Pingyao_40.JPG",
+     "width": 960,
+     "height": 720,
+     "author": "Nicor",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Pingyao_40.JPG"
+    },
+    "point": {
+     "latitude": 37.199,
+     "longitude": 112.177
     }
    },
    {
@@ -2593,6 +3817,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "gyeongju",
+    "name": "Gyeongju",
+    "country": "Corée du Sud",
+    "pitch": "Tombes royales du royaume de Silla.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Korea-Gyeongju-Hanok-01.jpg/960px-Korea-Gyeongju-Hanok-01.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "by Pachinee Buathong",
+     "license": "CC BY-SA 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Korea-Gyeongju-Hanok-01.jpg"
+    },
+    "point": {
+     "latitude": 35.85,
+     "longitude": 129.217
+    }
+   },
+   {
     "id": "berat",
     "name": "Berat et Gjirokastër",
     "country": "Albanie",
@@ -2626,6 +3868,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 51.595,
      "longitude": -55.531
+    }
+   },
+   {
+    "id": "mtskheta",
+    "name": "Mtskheta",
+    "country": "Géorgie",
+    "pitch": "Églises de l’ancienne capitale géorgienne.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Mtskheta-10-von_Jvari-Kirche-Araqvi-Mtkvari-2019-gje.jpg/960px-Mtskheta-10-von_Jvari-Kirche-Araqvi-Mtkvari-2019-gje.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Gerd Eichmann",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Mtskheta-10-von_Jvari-Kirche-Araqvi-Mtkvari-2019-gje.jpg"
+    },
+    "point": {
+     "latitude": 41.843,
+     "longitude": 44.719
     }
    }
   ]
@@ -2680,6 +3940,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "khao-sok",
+    "name": "Khao Sok",
+    "country": "Thaïlande",
+    "pitch": "Forêt ancienne et lac aux pitons calcaires.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Karst_formations_on_Cheow_Lan_Lake%2C_Thailand.jpg/960px-Karst_formations_on_Cheow_Lan_Lake%2C_Thailand.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Vyacheslav Argenberg",
+     "license": "CC BY 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Karst_formations_on_Cheow_Lan_Lake,_Thailand.jpg"
+    },
+    "point": {
+     "latitude": 8.937,
+     "longitude": 98.53
+    }
+   },
+   {
     "id": "connemara",
     "name": "Connemara",
     "country": "Irlande",
@@ -2713,6 +3991,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 36.055,
      "longitude": -112.122
+    }
+   },
+   {
+    "id": "gobi",
+    "name": "Désert de Gobi",
+    "country": "Mongolie",
+    "pitch": "Steppes, dunes et falaises rouges.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Mongolia_%2835427009881%29.jpg/960px-Mongolia_%2835427009881%29.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Christopher Michel from San Francisco, USA",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Mongolia_(35427009881).jpg"
+    },
+    "point": {
+     "latitude": 42.5,
+     "longitude": 103
     }
    },
    {
@@ -2752,6 +4048,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "wadi-rum",
+    "name": "Wadi Rum",
+    "country": "Jordanie",
+    "pitch": "Désert rouge et montagnes de grès.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Wadi_Rum_in_December.jpg/960px-Wadi_Rum_in_December.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Raya Sharbain",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Wadi_Rum_in_December.jpg"
+    },
+    "point": {
+     "latitude": 29.576,
+     "longitude": 35.42
+    }
+   },
+   {
     "id": "chaussee-des-geants",
     "name": "Chaussée des Géants",
     "country": "Royaume-Uni",
@@ -2785,6 +4099,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 36.983,
      "longitude": -110.1
+    }
+   },
+   {
+    "id": "chitwan",
+    "name": "Chitwan",
+    "country": "Népal",
+    "pitch": "Rhinocéros et forêt au pied de l’Himalaya.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Chitwan_swamp.jpg/960px-Chitwan_swamp.jpg",
+     "width": 960,
+     "height": 611,
+     "author": "Vadim Tolbatov",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Chitwan_swamp.jpg"
+    },
+    "point": {
+     "latitude": 27.5,
+     "longitude": 84.333
     }
    },
    {
@@ -2824,6 +4156,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "phong-nha",
+    "name": "Phong Nha",
+    "country": "Viêt Nam",
+    "pitch": "Grottes immenses et rivières souterraines.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Phongnhakebang6.jpg/960px-Phongnhakebang6.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Genghiskhanviet",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Phongnhakebang6.jpg"
+    },
+    "point": {
+     "latitude": 17.533,
+     "longitude": 106.15
+    }
+   },
+   {
     "id": "cornouailles",
     "name": "Cornouailles",
     "country": "Royaume-Uni",
@@ -2857,6 +4207,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 10.303,
      "longitude": -84.788
+    }
+   },
+   {
+    "id": "cappadoce",
+    "name": "Cappadoce",
+    "country": "Turquie",
+    "pitch": "Cheminées de fées et villages creusés.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/View_from_Lovers_Hill_04.jpg/960px-View_from_Lovers_Hill_04.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "DerinGök",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:View_from_Lovers_Hill_04.jpg"
+    },
+    "point": {
+     "latitude": 38.671,
+     "longitude": 34.839
     }
    },
    {
@@ -2896,6 +4264,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "yangshuo",
+    "name": "Yangshuo",
+    "country": "Chine",
+    "pitch": "Pitons karstiques au bord de la rivière Li.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/1_aerial_yangshuo_panorama_2017.jpg/960px-1_aerial_yangshuo_panorama_2017.jpg",
+     "width": 960,
+     "height": 439,
+     "author": "Chensiyuan",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:1_aerial_yangshuo_panorama_2017.jpg"
+    },
+    "point": {
+     "latitude": 24.783,
+     "longitude": 110.5
+    }
+   },
+   {
     "id": "suisse-saxonne",
     "name": "Suisse saxonne",
     "country": "Allemagne",
@@ -2929,6 +4315,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -25.695,
      "longitude": -54.437
+    }
+   },
+   {
+    "id": "komodo",
+    "name": "Komodo",
+    "country": "Indonésie",
+    "pitch": "Dragons, collines et récifs.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Komodo-dragon-1.jpg/960px-Komodo-dragon-1.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Thomas Hirsch",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Komodo-dragon-1.jpg"
+    },
+    "point": {
+     "latitude": -8.652,
+     "longitude": 119.577
     }
    },
    {
@@ -2968,6 +4372,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "kinabalu",
+    "name": "Mont Kinabalu",
+    "country": "Malaisie",
+    "pitch": "Le grand sommet de Bornéo.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Kinabalu_Sabah_Borneo_Kampong_Kundasang_2.jpg/960px-Kinabalu_Sabah_Borneo_Kampong_Kundasang_2.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "kallerna",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Kinabalu_Sabah_Borneo_Kampong_Kundasang_2.jpg"
+    },
+    "point": {
+     "latitude": 6.075,
+     "longitude": 116.559
+    }
+   },
+   {
     "id": "soca",
     "name": "Vallée de la Soča",
     "country": "Slovénie",
@@ -3001,6 +4423,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -48,
      "longitude": -73.13
+    }
+   },
+   {
+    "id": "yala",
+    "name": "Yala",
+    "country": "Sri Lanka",
+    "pitch": "Léopards et éléphants près de la mer.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Yala_Beach.jpg/960px-Yala_Beach.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "Ranmith Welikala",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Yala_Beach.jpg"
+    },
+    "point": {
+     "latitude": 6.55,
+     "longitude": 81.5
     }
    }
   ]
@@ -3055,6 +4495,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "kakhetie",
+    "name": "Kakhétie",
+    "country": "Géorgie",
+    "pitch": "Vignobles et vin vieilli en jarre.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Tsinandali_Palace.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Donovan Driver from Texarkana, Texas, USA",
+     "license": "CC BY-SA 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Tsinandali_Palace.jpg"
+    },
+    "point": {
+     "latitude": 41.75,
+     "longitude": 45.717
+    }
+   },
+   {
     "id": "saint-emilion",
     "name": "Saint-Émilion",
     "country": "France",
@@ -3088,6 +4546,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 42.667,
      "longitude": -76.833
+    }
+   },
+   {
+    "id": "uji",
+    "name": "Uji",
+    "country": "Japon",
+    "pitch": "Thé vert et temple du Phénix.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Byodoin_Phoenix_Hall_Uji_2009.jpg/960px-Byodoin_Phoenix_Hall_Uji_2009.jpg",
+     "width": 960,
+     "height": 639,
+     "author": "663highland",
+     "license": "CC BY 2.5",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Byodoin_Phoenix_Hall_Uji_2009.jpg"
+    },
+    "point": {
+     "latitude": 34.884,
+     "longitude": 135.8
     }
    },
    {
@@ -3127,6 +4603,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "darjeeling",
+    "name": "Darjeeling",
+    "country": "Inde",
+    "pitch": "Jardins de thé et petit train.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Darjeeling.jpg/960px-Darjeeling.jpg",
+     "width": 960,
+     "height": 295,
+     "author": "Users Darkone , MichaelJanich , Hph on de.wikipedia",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Darjeeling.jpg"
+    },
+    "point": {
+     "latitude": 27.038,
+     "longitude": 88.263
+    }
+   },
+   {
     "id": "region-viticole-du-haut-douro",
     "name": "Vallée du Douro",
     "country": "Portugal",
@@ -3160,6 +4654,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 43.255,
      "longitude": -79.072
+    }
+   },
+   {
+    "id": "nuwara-eliya",
+    "name": "Nuwara Eliya",
+    "country": "Sri Lanka",
+    "pitch": "Collines de thé, air frais.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/SL_Nuwara_Eliya_asv2020-01_img12_racecourse.jpg/960px-SL_Nuwara_Eliya_asv2020-01_img12_racecourse.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "A.Savin",
+     "license": "FAL",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:SL_Nuwara_Eliya_asv2020-01_img12_racecourse.jpg"
+    },
+    "point": {
+     "latitude": 6.967,
+     "longitude": 80.767
     }
    },
    {
@@ -3199,6 +4711,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "boseong",
+    "name": "Boseong",
+    "country": "Corée du Sud",
+    "pitch": "Champs de thé vert en terrasses.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Korea-Boseong-Green.tea-02.jpg/960px-Korea-Boseong-Green.tea-02.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "by Fred Ojardias",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Korea-Boseong-Green.tea-02.jpg"
+    },
+    "point": {
+     "latitude": 34.771,
+     "longitude": 127.082
+    }
+   },
+   {
     "id": "assise",
     "name": "Ombrie : Assise et Pérouse",
     "country": "Italie",
@@ -3232,6 +4762,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 20.879,
      "longitude": -103.836
+    }
+   },
+   {
+    "id": "kampot",
+    "name": "Kampot",
+    "country": "Cambodge",
+    "pitch": "Poivre et rivière tranquille.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Kampot_20110429-050.JPG/960px-Kampot_20110429-050.JPG",
+     "width": 960,
+     "height": 640,
+     "author": "Hans A. Rosbach",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Kampot_20110429-050.JPG"
+    },
+    "point": {
+     "latitude": 10.6,
+     "longitude": 104.167
     }
    },
    {
@@ -3271,6 +4819,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "cameron-highlands",
+    "name": "Cameron Highlands",
+    "country": "Malaisie",
+    "pitch": "Plantations de thé en altitude.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Tea_fields_%28Will_Ellis%29.jpg/960px-Tea_fields_%28Will_Ellis%29.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Will Ellis from Reading, England",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Tea_fields_(Will_Ellis).jpg"
+    },
+    "point": {
+     "latitude": 4.529,
+     "longitude": 101.339
+    }
+   },
+   {
     "id": "la-rioja",
     "name": "La Rioja",
     "country": "Espagne",
@@ -3304,6 +4870,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -32.89,
      "longitude": -68.844
+    }
+   },
+   {
+    "id": "koshu",
+    "name": "Kōshū",
+    "country": "Japon",
+    "pitch": "Vignes japonaises face au mont Fuji.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Katsunuma_vineyard_02.jpg/960px-Katsunuma_vineyard_02.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "genta_hgr",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Katsunuma_vineyard_02.jpg"
+    },
+    "point": {
+     "latitude": 35.704,
+     "longitude": 138.729
     }
    },
    {
@@ -3343,6 +4927,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "areni",
+    "name": "Areni",
+    "country": "Arménie",
+    "pitch": "Village de vin au milieu des canyons.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Areni_village.jpg/960px-Areni_village.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Yavuz Çölaşan",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Areni_village.jpg"
+    },
+    "point": {
+     "latitude": 39.721,
+     "longitude": 45.184
+    }
+   },
+   {
     "id": "wachau",
     "name": "Wachau",
     "country": "Autriche",
@@ -3376,6 +4978,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -21.534,
      "longitude": -64.734
+    }
+   },
+   {
+    "id": "munnar",
+    "name": "Munnar",
+    "country": "Inde",
+    "pitch": "Théiers à perte de vue au Kerala.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Munnar_Overview.jpg/960px-Munnar_Overview.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Kondephy",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Munnar_Overview.jpg"
+    },
+    "point": {
+     "latitude": 10.089,
+     "longitude": 77.06
     }
    }
   ]
@@ -3430,6 +5050,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "sagada",
+    "name": "Sagada",
+    "country": "Philippines",
+    "pitch": "Grottes et cercueils suspendus.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Sagada_Mountain_Province.jpg/960px-Sagada_Mountain_Province.jpg",
+     "width": 960,
+     "height": 654,
+     "author": "No machine-readable author provided. Magalhães assumed (based on copyright clai…",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Sagada_Mountain_Province.jpg"
+    },
+    "point": {
+     "latitude": 17.084,
+     "longitude": 120.901
+    }
+   },
+   {
     "id": "ohrid",
     "name": "Ohrid",
     "country": "Macédoine du Nord",
@@ -3463,6 +5101,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 30.312,
      "longitude": -104.024
+    }
+   },
+   {
+    "id": "plaine-des-jarres",
+    "name": "Plaine des Jarres",
+    "country": "Laos",
+    "pitch": "Des jarres de pierre très anciennes.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/20171115_Plain_of_Jars_Laos_2540_DxO.jpg/960px-20171115_Plain_of_Jars_Laos_2540_DxO.jpg",
+     "width": 960,
+     "height": 636,
+     "author": "Jakub Hałun",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:20171115_Plain_of_Jars_Laos_2540_DxO.jpg"
+    },
+    "point": {
+     "latitude": 19.431,
+     "longitude": 103.153
     }
    },
    {
@@ -3502,6 +5158,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "ha-giang",
+    "name": "Hà Giang",
+    "country": "Viêt Nam",
+    "pitch": "Routes de montagne et plateau de pierre.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Ha_Giang_Vietnam.JPG/960px-Ha_Giang_Vietnam.JPG",
+     "width": 960,
+     "height": 720,
+     "author": "Nguyễn Vũ Hiệp",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Ha_Giang_Vietnam.JPG"
+    },
+    "point": {
+     "latitude": 22.75,
+     "longitude": 105
+    }
+   },
+   {
     "id": "prizren",
     "name": "Prizren",
     "country": "Kosovo",
@@ -3535,6 +5209,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -6.23,
      "longitude": -77.87
+    }
+   },
+   {
+    "id": "mont-koya",
+    "name": "Mont Kōya",
+    "country": "Japon",
+    "pitch": "Dormir dans un temple, parmi les cèdres.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Danjogaran_Koyasan12n3200.jpg/960px-Danjogaran_Koyasan12n3200.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "663highland",
+     "license": "CC BY 2.5",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Danjogaran_Koyasan12n3200.jpg"
+    },
+    "point": {
+     "latitude": 34.218,
+     "longitude": 135.583
     }
    },
    {
@@ -3574,6 +5266,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "toraja",
+    "name": "Pays toraja",
+    "country": "Indonésie",
+    "pitch": "Maisons aux toits en forme de bateau.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/A_funeral_ceremony_in_Tana_Toraja.jpg/960px-A_funeral_ceremony_in_Tana_Toraja.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "WiDi",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:A_funeral_ceremony_in_Tana_Toraja.jpg"
+    },
+    "point": {
+     "latitude": -3.167,
+     "longitude": 119.75
+    }
+   },
+   {
     "id": "rovinj",
     "name": "Rovinj",
     "country": "Croatie",
@@ -3607,6 +5317,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -2.483,
      "longitude": -43.133
+    }
+   },
+   {
+    "id": "svanetie",
+    "name": "Svanétie",
+    "country": "Géorgie",
+    "pitch": "Tours médiévales sous les glaciers.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Lamaria_of_Ushguli_%28edited%29.jpg/960px-Lamaria_of_Ushguli_%28edited%29.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Jaba1977, improvements by Giorgi Balakhadze",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Lamaria_of_Ushguli_(edited).jpg"
+    },
+    "point": {
+     "latitude": 42.916,
+     "longitude": 43.011
     }
    },
    {
@@ -3646,6 +5374,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "ziro",
+    "name": "Ziro",
+    "country": "Inde",
+    "pitch": "Vallée de rizières du peuple apatani.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Gare_routiere_Sapouy_2013.jpg/960px-Gare_routiere_Sapouy_2013.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "Sputniktilt",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Gare_routiere_Sapouy_2013.jpg"
+    },
+    "point": {
+     "latitude": 11.583,
+     "longitude": -1.917
+    }
+   },
+   {
     "id": "delta-du-danube",
     "name": "Delta du Danube",
     "country": "Roumanie",
@@ -3679,6 +5425,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 5.286,
      "longitude": -52.586
+    }
+   },
+   {
+    "id": "kratie",
+    "name": "Kratié",
+    "country": "Cambodge",
+    "pitch": "Dauphins d’eau douce du Mékong.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Wat_Kratie_Buddhist_Temple_Building.JPG/960px-Wat_Kratie_Buddhist_Temple_Building.JPG",
+     "width": 960,
+     "height": 720,
+     "author": "Khmer Sculpture",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Wat_Kratie_Buddhist_Temple_Building.JPG"
+    },
+    "point": {
+     "latitude": 12.488,
+     "longitude": 106.019
     }
    },
    {
@@ -3718,6 +5482,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "karakol",
+    "name": "Karakol",
+    "country": "Kirghizstan",
+    "pitch": "Départ de randonnées près de l’Issyk-Koul.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%B4%D1%83%D0%BD%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%282%29.jpg/960px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%B4%D1%83%D0%BD%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%282%29.jpg",
+     "width": 960,
+     "height": 719,
+     "author": "Nikolai Bulykin",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB,_%D0%B4%D1%83%D0%BD%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_(2).jpg"
+    },
+    "point": {
+     "latitude": 42.491,
+     "longitude": 78.394
+    }
+   },
+   {
     "id": "saint-marin",
     "name": "Saint-Marin",
     "country": "Saint-Marin",
@@ -3751,6 +5533,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -54.807,
      "longitude": -68.308
+    }
+   },
+   {
+    "id": "lanyu",
+    "name": "Île des Orchidées",
+    "country": "Taïwan",
+    "pitch": "L’île du peuple tao et de ses barques peintes.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/06.21_%E5%89%AF%E7%B8%BD%E7%B5%B1%E5%8F%83%E8%A8%AA%E3%80%8C%E9%87%8E%E9%8A%80%E9%83%A8%E8%90%BD%E5%9C%B0%E4%B8%8B%E5%B1%8B%E3%80%8D_%2850029231857%29.jpg/960px-06.21_%E5%89%AF%E7%B8%BD%E7%B5%B1%E5%8F%83%E8%A8%AA%E3%80%8C%E9%87%8E%E9%8A%80%E9%83%A8%E8%90%BD%E5%9C%B0%E4%B8%8B%E5%B1%8B%E3%80%8D_%2850029231857%29.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "總統府",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:06.21_%E5%89%AF%E7%B8%BD%E7%B5%B1%E5%8F%83%E8%A8%AA%E3%80%8C%E9%87%8E%E9%8A%80%E9%83%A8%E8%90%BD%E5%9C%B0%E4%B8%8B%E5%B1%8B%E3%80%8D_(50029231857).jpg"
+    },
+    "point": {
+     "latitude": 22.05,
+     "longitude": 121.533
     }
    }
   ]

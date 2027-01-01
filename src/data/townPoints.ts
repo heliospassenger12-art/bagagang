@@ -29,7 +29,7 @@ const POINTS: Readonly<Record<string, readonly [latitude: number, longitude: num
   rovaniemi: [66.5, 25.69],
   kiruna: [67.86, 20.23],
   tromso: [69.65, 18.96],
-  sarajevo: [43.85, 18.36],
+  sarajevo: [43.86, 18.43],
   podgorica: [42.44, 19.26],
   skopje: [42.0, 21.43],
   pristina: [42.67, 21.17],
@@ -38,7 +38,8 @@ const POINTS: Readonly<Record<string, readonly [latitude: number, longitude: num
   nicosie: [35.17, 33.35],
   marrakech: [31.63, -8.0],
   tunis: [36.82, 10.17],
-  dubai: [25.08, 55.31],
+  // Dubaï et Sarajevo : centre relu (docs/villes/centres.json), GeoNames les pose à quinze et cinq kilomètres de ce qu'on y visite.
+  dubai: [25.2, 55.28],
   bangkok: [13.75, 100.5],
   tokyo: [35.69, 139.69],
   'los-angeles': [34.05, -118.24],

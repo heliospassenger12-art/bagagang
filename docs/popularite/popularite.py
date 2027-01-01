@@ -2,10 +2,11 @@
 """
 Quels lieux sont les plus courus ? Une seule mesure pour le monde entier, rangée sur la même échelle que le nombre d'articles (1 à 300 environ).
     POPULARITE_CACHE=… VILLES_CACHE=… MONDE_CACHE=… python3 -Iu docs/popularite/popularite.py     écrit VILLES_CACHE/popularite.json {fiche: valeur}
-Quatre mesures publiques, aucune note d'un site marchand (docs/popularite/README.md) :
+Quatre mesures publiques et un garde-fou relu à la main, aucune note d'un site marchand (docs/popularite/README.md) :
   articles   le nombre de langues où le lieu a son article (connu partout dans le monde) ;
   lectures   combien de fois ces articles sont lus, en juillet et en novembre, dans douze langues (les gens s'y intéressent vraiment) ;
   guides     dans combien d'éditions du guide de voyage libre Wikivoyage il est cité (on y va en voyage) ;
+  planchers  planchers.json, à la main : ces mesures oublient les quartiers, les marchés et les promenades (Gion, Times Square, Dōtonbori) ;
   visiteurs  la fréquentation écrite sur Wikidata, quand elle existe : un petit coup de pouce, plafonné, car elle est souvent fausse.
 Le classement sort du mélange ; la valeur écrite est celle qu'aurait, à ce rang, le nombre d'articles : les seuils de l'app restent vrais.
 """
@@ -74,6 +75,12 @@ def main():
     ranked = np.empty(len(wanted))
     ranked[np.argsort(score, kind='stable')] = np.sort(count)
     table = {f'Q{q}': int(value) for q, value in zip(wanted, ranked)}
+    # Un quartier, un marché ou une promenade se lisent peu et se visitent beaucoup : plancher écrit à la main, quand les palmarès publiés s'accordent.
+    by_hand = read(Path(__file__).resolve().parent / 'planchers.json')
+    for q, (least, _) in by_hand['planchers'].items():
+        table[q] = max(table.get(q, 0), least)
+    for q, (most, _) in by_hand['plafonds'].items():
+        table[q] = min(table.get(q, 0), most)
     (VILLES / 'popularite.json').write_text(json.dumps(table, separators=(',', ':')), encoding='utf-8')
     print(len(table), 'lieux classés ;', int((read_by > 0).sum()), 'lus ;', int((guides > 0).sum()), 'dans un guide ;', int((visitors > 0).sum()), 'avec des visiteurs')
 

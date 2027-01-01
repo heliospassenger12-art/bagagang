@@ -1,6 +1,6 @@
 /**
  * FICHIER GÉNÉRÉ par `docs/destinations/events.py` depuis `events.json` — ne pas l'éditer à la main.
- * Rendez-vous éphémères : 188 fêtes, festivals et marchés dans 108 villes. Texte : début de l'article
+ * Rendez-vous éphémères : 214 fêtes, festivals et marchés dans 128 villes. Texte : début de l'article
  * Wikipédia (fr), CC BY-SA 4.0. Période : relevée dans le même article, citation vérifiée mot pour mot.
  */
 import type { SeasonalEvent } from '@/domain/seasonalEvents';
@@ -74,6 +74,30 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    61.2167,
    -149.8936
+  ]
+ },
+ {
+  "id": "antalya-festival-du-film-d-antalya",
+  "city": "antalya",
+  "name": "Festival du film d'Antalya",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 9
+   },
+   "until": {
+    "month": 10
+   }
+  },
+  "description": "Le Festival du film d'Antalya est un festival de cinéma se déroulant à Antalya en Turquie. Il existe depuis 1964 et se déroule en septembre ou octobre. Les prix décernés sont les « Oranges d'or » (« Altın Portakal » en turc).",
+  "wikipedia": "Festival international du film d'Antalya",
+  "at": [
+   36.9,
+   30.6833
   ]
  },
  {
@@ -185,6 +209,31 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    30.3,
    -97.7333
+  ]
+ },
+ {
+  "id": "bakou-festival-de-jazz-de-bakou",
+  "city": "bakou",
+  "name": "Festival de jazz de Bakou",
+  "kind": "festival",
+  "themes": [
+   "nightlife",
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 10
+   },
+   "until": {
+    "month": 10
+   }
+  },
+  "description": "Le festival de jazz international de Bakou (en azéri : Bakı Beynəlxalq Caz Festivalı) - est organisé à Bakou dès l’an 2002. Le festival a lieu à Bakou, chaque année au mois d’octobre.",
+  "wikipedia": "Festival de jazz de Bakou",
+  "at": [
+   40.3953,
+   49.8822
   ]
  },
  {
@@ -369,6 +418,34 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "La Fête de la musique a lieu à travers le monde le 21 juin (date qui coïncide le plus souvent avec le solstice d'été dans l'hémisphère nord et le jour le plus long), principalement le soir et la nuit jusqu'au lendemain matin.",
   "wikipedia": "Fête de la musique"
+ },
+ {
+  "id": "boryeong-fete-de-la-boue-de-boryeong",
+  "city": "boryeong",
+  "name": "Fête de la boue de Boryeong",
+  "kind": "festival",
+  "themes": [
+   "beaches",
+   "family",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7,
+    "part": "late"
+   },
+   "until": {
+    "month": 7,
+    "part": "late"
+   }
+  },
+  "description": "La Fête de la boue de Boryeong (en hangeul : 보령머드축제), en Corée du Sud, est un festival annuel se tenant chaque été, à la fin du mois de juillet.",
+  "wikipedia": "Fête de la boue de Boryeong",
+  "at": [
+   36.3336,
+   126.6128
+  ]
  },
  {
   "id": "bruges-procession-du-saint-sang",
@@ -666,6 +743,31 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "cebu-sinulog",
+  "city": "cebu",
+  "name": "Sinulog",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo",
+   "nightlife"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 1,
+   "nth": 3,
+   "weekday": 0,
+   "from": 0,
+   "until": 0
+  },
+  "description": "Le Sinulog est un festival organisé chaque année principalement sur l’île de Cebu aux Philippines en l’honneur du Santo Niño de Cebú (l’Enfant Jésus). C’est aussi une danse rituelle, deux pas en avant puis un pas en arrière, au son des percussions.",
+  "wikipedia": "Sinulog",
+  "at": [
+   10.32,
+   123.9
+  ]
+ },
+ {
   "id": "cheyenne-cheyenne-frontier-days",
   "city": "cheyenne",
   "name": "Cheyenne Frontier Days",
@@ -691,6 +793,54 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    41.1456,
    -104.8019
+  ]
+ },
+ {
+  "id": "chiang-mai-loi-krathong",
+  "city": "chiang-mai",
+  "name": "Loi Krathong",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo",
+   "water"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 11
+   },
+   "until": {
+    "month": 11
+   }
+  },
+  "description": "Loi Krathong (ou Loy Krathong, en thaï : ลอยกระทง ; RTGS : Loi Krathong) est une fête célébrée chaque année dans toute la Thaïlande. Elle a lieu lors de la pleine lune du 12e mois du calendrier thaï lunaire traditionnel ; dans le calendrier occidental, ceci se produit généralement en novembre.",
+  "wikipedia": "Loi Krathong",
+  "at": [
+   18.783,
+   98.983
+  ]
+ },
+ {
+  "id": "chiang-mai-songkran",
+  "city": "chiang-mai",
+  "name": "Songkran",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "water",
+   "nightlife"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "04-13",
+   "until": "04-15"
+  },
+  "description": "Songkran (thaï สงกรานต์) est le nom thaïlandais de la fête du nouvel an bouddhique. Le mot est dérivé d'un terme sanskrit signifiant « mouvement (du soleil dans le zodiaque) ».",
+  "wikipedia": "Songkran",
+  "at": [
+   18.783,
+   98.983
   ]
  },
  {
@@ -1094,6 +1244,54 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "fukuoka-hakata-gion-yamakasa",
+  "city": "fukuoka",
+  "name": "Hakata Gion Yamakasa",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "07-01",
+   "until": "07-15"
+  },
+  "description": "Le Hakata Gion yamakasa (博多祇園山笠) est un festival japonais célébré du 1er au 15 juillet dans l'arrondissement de Hakata, Fukuoka.",
+  "wikipedia": "Hakata Gion yamakasa",
+  "at": [
+   33.59,
+   130.4017
+  ]
+ },
+ {
+  "id": "goa-festival-international-du-cinema-indien",
+  "city": "goa",
+  "name": "Festival international du cinéma indien",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 11,
+    "part": "late"
+   },
+   "until": {
+    "month": 12,
+    "part": "early"
+   }
+  },
+  "description": "Le Festival international du cinéma indien (anglais : International Film Festival of India ou IFFI ; marathi : भारतीय आंतरराष्ट्रीय चित्रपट महोत्सव) est un festival de cinéma situé à Goa (en Inde). Il se déroule chaque année fin novembre-début décembre.",
+  "wikipedia": "Festival international du cinéma indien",
+  "at": [
+   15.4019,
+   74.0433
+  ]
+ },
+ {
   "id": "gramado-festival-du-film-de-gramado",
   "city": "gramado",
   "name": "Festival du film de Gramado",
@@ -1166,6 +1364,34 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "hong-kong-nouvel-an-chinois",
+  "city": "hong-kong",
+  "name": "Nouvel An chinois",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "family",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1,
+    "part": "late"
+   },
+   "until": {
+    "month": 2,
+    "part": "late"
+   }
+  },
+  "description": "Le calendrier chinois étant un calendrier luni-solaire, la date du Nouvel An chinois dans le calendrier grégorien varie d'une année sur l'autre : celle-ci tombe toujours entre le 21 janvier et le 21 février du calendrier grégorien, ce qui correspond à la deuxième nouvelle lune depuis le solstice d'hiver quand le soleil se trouve dans le signe du Verseau.",
+  "wikipedia": "Nouvel An chinois",
+  "at": [
+   22.2783,
+   114.1586
+  ]
+ },
+ {
   "id": "indianapolis-500-miles-d-indianapolis",
   "city": "indianapolis",
   "name": "500 miles d'Indianapolis",
@@ -1219,6 +1445,32 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "istanbul-festival-des-tulipes-d-istanbul",
+  "city": "istanbul",
+  "name": "Festival des tulipes d'Istanbul",
+  "kind": "festival",
+  "themes": [
+   "nature",
+   "photo",
+   "family"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 4
+   },
+   "until": {
+    "month": 4
+   }
+  },
+  "description": "Le Festival des tulipes d'Istanbul, la capitale de la Turquie, a lieu chaque année en avril.",
+  "wikipedia": "Festival des tulipes",
+  "at": [
+   41.0122,
+   28.976
+  ]
+ },
+ {
   "id": "jacmel-carnaval-de-jacmel",
   "city": "jacmel",
   "name": "Carnaval de Jacmel",
@@ -1262,6 +1514,94 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    46.0167,
    -73.45
+  ]
+ },
+ {
+  "id": "kyoto-aoi-matsuri",
+  "city": "kyoto",
+  "name": "Aoi matsuri",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "05-15",
+   "until": "05-15"
+  },
+  "description": "Aoi matsuri (葵祭り) est un des trois importants festivals ayant lieu à Kyōto, au Japon. Il se déroule chaque année le 15 mai.",
+  "wikipedia": "Aoi matsuri",
+  "at": [
+   35.017,
+   135.767
+  ]
+ },
+ {
+  "id": "kyoto-gion-matsuri",
+  "city": "kyoto",
+  "name": "Gion matsuri",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "07-17",
+   "until": "07-24"
+  },
+  "description": "Gion matsuri (祇園祭), est une fête qui se déroule à Kyōto, au Japon. Cette fête fut instaurée en 869 comme un rite pour lutter contre la peste et autres catastrophes naturelles qui ravageaient la région. Elle est l'un des trois grands festivals du Japon avec Tenjin matsuri et Kanda matsuri.",
+  "wikipedia": "Gion matsuri",
+  "at": [
+   35.017,
+   135.767
+  ]
+ },
+ {
+  "id": "kyoto-gozan-no-okuribi",
+  "city": "kyoto",
+  "name": "Gozan no Okuribi",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo",
+   "viewpoints"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "08-16",
+   "until": "08-16"
+  },
+  "description": "Le Gozan no Okuribi (五山送り火, Gozan no Okuribi), aussi appelé Daimonji no Okuribi (大文字の送り火, Daimonji no Okuribi), est un feu de joie organisé chaque année le 16 août sur le Nyoigatake et quatre autres montagnes environnantes situées dans l'arrondissement de Sakyō à Kyoto, au Japon.",
+  "wikipedia": "Gozan no Okuribi",
+  "at": [
+   35.017,
+   135.767
+  ]
+ },
+ {
+  "id": "kyoto-jidai-matsuri",
+  "city": "kyoto",
+  "name": "Jidai matsuri",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "10-22",
+   "until": "10-22"
+  },
+  "description": "Jidai matsuri (時代祭, festival des Âges) est un des trois plus importants festivals traditionnels de Kyōto, l’ancienne capitale impériale du Japon. Il a lieu tous les 22 octobre.",
+  "wikipedia": "Jidai matsuri",
+  "at": [
+   35.017,
+   135.767
   ]
  },
  {
@@ -1899,6 +2239,27 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Fête de San Isidro (Madrid)"
  },
  {
+  "id": "manille-procession-du-nazareen-noir",
+  "city": "manille",
+  "name": "Procession du Nazaréen noir",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "01-09",
+   "until": "01-09"
+  },
+  "description": "Elle est spécialement exposée à la vénération des fidèles le jour du nouvel an, le Vendredi saint et le 9 janvier, jour célébrant la translation de la relique en bois (le 9 janvier 1787) au cours duquel des millions de fidèles participent dans les rues de Manille, à la procession du « Nazaréen noir ».",
+  "wikipedia": "Nazaréen noir",
+  "at": [
+   14.583,
+   120.967
+  ]
+ },
+ {
   "id": "marigot-carnaval-de-marigot",
   "city": "marigot",
   "name": "Carnaval de Marigot",
@@ -1940,6 +2301,31 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "La Fête de la musique a lieu à travers le monde le 21 juin (date qui coïncide le plus souvent avec le solstice d'été dans l'hémisphère nord et le jour le plus long), principalement le soir et la nuit jusqu'au lendemain matin.",
   "wikipedia": "Fête de la musique"
+ },
+ {
+  "id": "mathura-holi",
+  "city": "mathura",
+  "name": "Holi",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2
+   },
+   "until": {
+    "month": 3
+   }
+  },
+  "description": "La Holi (होली (holī)), parfois appelée Fête des couleurs en français, ou Phalguna, est une fête hindoue originaire de l'Inde célébrée vers l'équinoxe de printemps. Elle trouve son origine dans la Vasantotsava, à la fois un sacre du printemps et célébration de la fertilité.",
+  "wikipedia": "Holi",
+  "at": [
+   27.4935,
+   77.6821
+  ]
  },
  {
   "id": "merida-feria-del-sol",
@@ -2284,6 +2670,27 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Oktoberfest"
  },
  {
+  "id": "new-delhi-jour-de-la-republique",
+  "city": "new-delhi",
+  "name": "Jour de la République",
+  "kind": "celebration",
+  "themes": [
+   "history",
+   "localCulture"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "01-26",
+   "until": "01-26"
+  },
+  "description": "Le Jour de la République est une fête nationale en Inde. Elle célèbre chaque 26 janvier l'entrée en vigueur de la Constitution de l'Inde avec la fin du Dominion (Government of India Act de 1935).",
+  "wikipedia": "Jour de la République (Inde)",
+  "at": [
+   28.61,
+   77.23
+  ]
+ },
+ {
   "id": "new-york-marathon-de-new-york",
   "city": "new-york",
   "name": "Marathon de New York",
@@ -2508,6 +2915,51 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    -17.9667,
    -67.1167
+  ]
+ },
+ {
+  "id": "osaka-summer-sonic",
+  "city": "osaka",
+  "name": "Summer Sonic",
+  "kind": "festival",
+  "themes": [
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 8
+   },
+   "until": {
+    "month": 8
+   }
+  },
+  "description": "Le Summer Sonic Festival (サマーソニック, Samā Sonikku) est un festival de musique organisé annuellement un week-end d'août simultanément à Chiba et à Osaka, au Japon. Le festival propose une programmation qui se produit un jour à Osaka puis le lendemain à Chiba et vice-versa.",
+  "wikipedia": "Summer Sonic Festival",
+  "at": [
+   34.6936,
+   135.5019
+  ]
+ },
+ {
+  "id": "osaka-tenjin-matsuri",
+  "city": "osaka",
+  "name": "Tenjin matsuri",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "07-24",
+   "until": "07-25"
+  },
+  "description": "Le Tenjin matsuri (天神祭) est un festival important d'Osaka ; il est l'un des trois grands festivals du Japon avec le Gion matsuri et le Kanda matsuri.",
+  "wikipedia": "Tenjin matsuri",
+  "at": [
+   34.6936,
+   135.5019
   ]
  },
  {
@@ -3056,6 +3508,33 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "pune-ganesh-chaturthi",
+  "city": "pune",
+  "name": "Ganesh Chaturthi",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 8,
+    "part": "late"
+   },
+   "until": {
+    "month": 9,
+    "part": "mid"
+   }
+  },
+  "description": "Ganesh Chaturthi (गणेशचतुर्थी (Gaṇeśacaturthī) en sanskrit, « La quatrième de Ganesh ») est une fête indienne au cours de laquelle le Seigneur Ganesh, fils de Shiva et de Pârvatî, est vénéré.",
+  "wikipedia": "Ganesh Chaturthi",
+  "at": [
+   18.53,
+   73.85
+  ]
+ },
+ {
   "id": "punxsutawney-jour-de-la-marmotte",
   "city": "punxsutawney",
   "name": "Jour de la marmotte",
@@ -3074,6 +3553,33 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    40.9456,
    -78.9753
+  ]
+ },
+ {
+  "id": "puri-ratha-yatra-fete-des-chars",
+  "city": "puri",
+  "name": "Ratha Yatra (fête des chars)",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6,
+    "part": "late"
+   },
+   "until": {
+    "month": 7
+   }
+  },
+  "description": "Le Ratha Yatra est le festival des chars en Inde. Transportant des divinités de l'hindouisme, ces chariots peints et décorés sont promenés dans la ville par les fidèles en chantant des hymnes et des mantras.",
+  "wikipedia": "Ratha Yatra",
+  "at": [
+   19.8123,
+   85.829
   ]
  },
  {
@@ -3461,6 +3967,34 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    -23.5504,
    -46.6339
+  ]
+ },
+ {
+  "id": "sapporo-festival-de-la-neige-de-sapporo",
+  "city": "sapporo",
+  "name": "Festival de la neige de Sapporo",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "photo",
+   "family"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2,
+    "part": "early"
+   },
+   "until": {
+    "month": 2,
+    "part": "early"
+   }
+  },
+  "description": "Le festival de la neige de Sapporo (さっぽろ雪祭り, Sapporo yuki matsuri) est un festival qui a lieu début février chaque année depuis 1950 dans trois sites : le parc Ōdōri, Susukino, et à la base des forces japonaises d'autodéfense de Makomanai.",
+  "wikipedia": "Festival de la neige de Sapporo",
+  "at": [
+   43.05,
+   141.35
   ]
  },
  {
@@ -3879,6 +4413,76 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "tokushima-awa-odori",
+  "city": "tokushima",
+  "name": "Awa-odori",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "08-12",
+   "until": "08-15"
+  },
+  "description": "Awa-odori (阿波踊り, littéralement « danse d'Awa ») est un festival japonais célébrée à Tokushima, du 12 au 15 août durant la période du O-Bon. Elle est la célébration de ce type la plus animée du Japon.",
+  "wikipedia": "Awa-odori",
+  "at": [
+   34.0697,
+   134.5575
+  ]
+ },
+ {
+  "id": "tokyo-festival-international-du-film-de-tokyo",
+  "city": "tokyo",
+  "name": "Festival international du film de Tokyo",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 10
+   },
+   "until": {
+    "month": 10
+   }
+  },
+  "description": "Le Festival international du film de Tokyo (東京国際映画祭, Tōkyō kokusai eiga-sai, en anglais : Tokyo International Film Festival), aussi connu sous l'acronyme TIFF, est un festival cinématographique organisé tous les ans au mois d'octobre à Tokyo, au Japon. Il est créé en 1985.",
+  "wikipedia": "Festival international du film de Tokyo",
+  "at": [
+   35.6897,
+   139.6922
+  ]
+ },
+ {
+  "id": "tokyo-sanja-matsuri",
+  "city": "tokyo",
+  "name": "Sanja matsuri",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 5,
+   "nth": 3,
+   "weekday": 0,
+   "from": -2,
+   "until": 0
+  },
+  "description": "Le Sanja matsuri (三社祭) est l'un des trois grands festivals de shinto à Tokyo, avec le Kanda matsuri et Sannō matsuri. On le considère comme le plus coloré et le plus animé.",
+  "wikipedia": "Sanja matsuri",
+  "at": [
+   35.6897,
+   139.6922
+  ]
+ },
+ {
   "id": "toronto-festival-international-du-film-de-toronto",
   "city": "toronto",
   "name": "Festival international du film de Toronto",
@@ -4181,6 +4785,33 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    49.8956,
    -97.1386
+  ]
+ },
+ {
+  "id": "yasothon-fete-des-fusees-bun-bang-fai",
+  "city": "yasothon",
+  "name": "Fête des fusées (Bun Bang Fai)",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 5,
+    "part": "mid"
+   },
+   "until": {
+    "month": 6,
+    "part": "mid"
+   }
+  },
+  "description": "La fête des fusées (thaï : ประเพณีบุญบั้งไฟ, Prapheni Bun Bang Fai, laotien : ບຸນບັ້ງໄຟ, Bun Bang Fai) est une cérémonie bouddhique traditionnelle d'accumulation des mérites pratiquée par les populations d'ethnie Lao au Laos et dans le nord-est de la Thaïlande (en Isan…",
+  "wikipedia": "Fête des fusées",
+  "at": [
+   15.7972,
+   104.1431
   ]
  }
 ];

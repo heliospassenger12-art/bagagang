@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Stations de ski d'Europe et d'Amérique, relevées sur Wikidata (licence CC0) → src/data/ski/resorts.ts et resortsAmerica.ts (GÉNÉRÉS).
+Stations de ski d'Europe, d'Amérique et d'Asie, relevées sur Wikidata (licence CC0) → src/data/ski/resorts.ts, resortsAmerica.ts et
+resortsAsia.ts (GÉNÉRÉS).
 
 RIEN N'EST ÉCRIT DE MÉMOIRE. Pour chaque station, Wikidata donne : le nom, le pays, le point GPS,
 l'altitude, le site officiel et les articles Wikipédia. Ce programme ne garde que cela.
@@ -8,7 +9,7 @@ Ni prix (forfait, logement), ni enneigement, ni nombre de pistes : Wikidata ne l
 changent chaque saison. L'app renvoie vers le site officiel ou une recherche web.
 
     DEST_CACHE=<dossier> python3 -I docs/ski/gen.py
-    SKI_ZONE=amerique … : l'Amérique (sans rien toucher à l'Europe)
+    SKI_ZONE=amerique … : l'Amérique ; SKI_ZONE=asie … : l'Asie (sans rien toucher au reste)
     SKI_SOURCES=classes … : seulement les fiches « station » de Wikidata (sans parcourir les catégories de Wikipédia)
 
 Ce qui est gardé : nature de l'élément (P31) = une des CLASSES ci-dessous, un point GPS (P625), un pays
@@ -33,9 +34,16 @@ sys.path.insert(0, str(HERE.parent / 'destinations'))
 from gen import FERMES, get, norm, wikidata  # noqa: E402  (mêmes pauses, même cache, même nom d'outil générique)
 
 ROOT = HERE.parent.parent
-AMERICA = os.environ.get('SKI_ZONE') == 'amerique'
-OUT = ROOT / 'src' / 'data' / 'ski' / ('resortsAmerica.ts' if AMERICA else 'resorts.ts')
-REPORT = HERE / ('releve-amerique.json' if AMERICA else 'releve.json')
+ZONE = os.environ.get('SKI_ZONE') or 'europe'
+# Zone : suffixe du fichier et de la constante, relevé, continents (fiche → nom relu), cadre (ouest, sud, est, nord).
+ZONES = {
+    'europe': ('', 'RESORT', 'releve.json', {'Q46': 'Europe'}, (-25.0, 34.0, 45.0, 72.0)),
+    'amerique': ('America', 'AMERICA', 'releve-amerique.json', {'Q49': 'Amérique du Nord', 'Q18': 'Amérique du Sud'}, (-170.0, -56.0, -50.0, 72.0)),
+    'asie': ('Asia', 'ASIA', 'releve-asie.json', {'Q48': 'Asie'}, (25.0, 20.0, 150.0, 72.0)),
+}
+SUFFIX, CONSTANT, REPORT_NAME, _, _ = ZONES[ZONE]
+OUT = ROOT / 'src' / 'data' / 'ski' / f'resorts{SUFFIX}.ts'
+REPORT = HERE / REPORT_NAME
 WD = 'https://www.wikidata.org/w/api.php'
 
 # Natures d'élément gardées (libellés relus sur Wikidata par ce programme, voir check_classes).
@@ -91,9 +99,9 @@ CATEGORY_CLOSED = ('defunct', 'former', 'ancien', 'disparu', 'fermé')
 # elle n'est pas présentée comme une « station » (elle reste une destination comme les autres).
 CITY_POPULATION = 50000
 # Continents de la zone : fiche Wikidata → nom français, relu par check_classes.
-CONTINENTS = {'Q49': 'Amérique du Nord', 'Q18': 'Amérique du Sud'} if AMERICA else {'Q46': 'Europe'}
+CONTINENTS = ZONES[ZONE][3]
 # Cadre de l'Europe : écarte l'outre-mer et la Russie d'Asie (ouest, sud, est, nord).
-EUROPE_BOX = (-170.0, -56.0, -50.0, 72.0) if AMERICA else (-25.0, 34.0, 45.0, 72.0)
+EUROPE_BOX = ZONES[ZONE][4]
 LANGS = ['fr', 'en', 'de', 'it', 'es']
 # Sans nom dans ces langues : le nom du pays lui-même, s'il s'écrit en lettres latines.
 OTHER_LANGS = ['mul', 'ca', 'pt', 'nb', 'nn', 'sv', 'fi', 'da', 'is', 'nl', 'pl', 'cs', 'sk', 'sl', 'hr', 'bs', 'sr-latn', 'sq', 'ro',
@@ -143,6 +151,26 @@ REJECTED = {
     'Q7974551': "même station que Q1018140",  # Waterville Valley
     'Q6415898': "même station que Q2171000",  # Kirkwood
     'Q49573873': "ancien nom de Q14716653",  # Mad River Mountain
+    # Relecture du relevé d'Asie (01/01/2027).
+    'Q140342': "ville : sa station (Tsaghkadzor) est dans la liste",  # Tsakhkadzor
+    'Q145715': "ville : sa station (Shahdag) est dans la liste",  # Qusar
+    'Q13902043': "village : ses stations (Thaiwoo, Wanlong) sont dans la liste",  # Taizicheng
+    'Q55642733': "site olympique de 2022, pas une station",  # Xiaohaituo
+    'Q26887401': "col : sa station (Dizin) est dans la liste",  # Dizin Pass
+    'Q8061162': "vallée, pas une station",  # Yumthang Valley
+    'Q3635042': "village, pas une station",  # Lachung
+    'Q6920410': "montagne, pas une station",  # Mont Denjō
+    'Q11500721': "montagne : sa station (Madarao Kōgen) est dans la liste",  # Mont Madarao
+    'Q6924830': "montagne, pas une station",  # Mont Ōsasa
+    'Q80550478': "ski sur sable",  # Tōji Sand
+    'Q3190014': "site olympique de 2018, fermé depuis",  # Centre alpin de Jeongseon
+    'Q864796': "patinoire : la station voisine (Chimbulak) est dans la liste",  # Medeo
+    'Q7497042': "village, pas une station",  # Shimshal
+    'Q15186167': "village, pas une station",  # Arang Kel
+    'Q7296040': "village, pas une station",  # Rattu
+    'Q12831269': "village, pas une station",  # Süymönkul Çokmorov
+    'Q3327218': "montagne : sa station (Mratkino Alpine Resort) est dans la liste",  # Mratkino
+    'Q2116316': "ville, pas une station",  # Bloudan
 }
 # Une fiche « station » qui est AUSSI cela n'est pas un endroit où l'on part skier (numéros lus dans le relevé).
 ALSO_NOT_A_RESORT = {
@@ -224,9 +252,13 @@ def label_of(entity, first=None):
     return ''
 
 
+# Fautes de frappe lues sur Wikidata.
+MISSPELT = {'Hachikita Higslands': 'Hachikita Highlands', 'Hanagasa Kogen Ski Rsort': 'Hanagasa Kogen', 'Snow Par Ogna Hotaka': 'Snow Park Ogna Hotaka'}
+
+
 def display_name(label):
     """Le nom à afficher : sans les mots « station de ski », première lettre en majuscule."""
-    name = re.sub(r'\s+', ' ', label).strip()
+    name = re.sub(r'\s+', ' ', unicodedata.normalize('NFKC', label)).strip()
     for pattern in GENERIC_START:
         cut = re.sub('^' + pattern, '', name, count=1, flags=re.IGNORECASE)
         if cut != name:
@@ -237,7 +269,9 @@ def display_name(label):
         if cut != name:
             name = cut
             break
-    name = name.strip(' -–,')
+    name = MISSPELT.get(name.strip(' -–,'), name.strip(' -–,'))
+    if name.isupper() and len(name) > 6:  # « CANMORE SKI VILLAGE »
+        name = name.title()
     if len(name) < 3:  # il ne resterait rien de reconnaissable : on garde le nom de Wikidata
         name = re.sub(r'\s+', ' ', label).strip()
     return name[:1].upper() + name[1:]
@@ -609,6 +643,9 @@ def main():
             rejected.append({'id': row['id'], 'name': row['name'], 'reason': f"doublon de {twin['id']}"})
         else:
             unique.append(row)
+    if SUFFIX:  # la Turquie et l'ouest de la Russie sont déjà dans la liste d'Europe : jamais deux fois la même station
+        europe = set(re.findall(r'^  \["(Q\d+)"', (ROOT / 'src' / 'data' / 'ski' / 'resorts.ts').read_text(encoding='utf-8'), re.M))
+        unique = [row for row in unique if row['id'] not in europe]
     unique.sort(key=lambda r: (r['country'], norm(r['name']), r['id']))
 
     by_country = {}
@@ -636,9 +673,9 @@ def main():
         '// Une ligne = fiche Wikidata, nom, pays, latitude, longitude, altitude basse, altitude haute,\n'
         '// notoriété, site officiel, article Wikipédia fr, autres noms. Voir src/domain/skiResorts.ts.\n'
         "import type { SkiResortRow } from '@/domain/skiResorts';\n\n"
-        + ('' if AMERICA else f"/** Jour du relevé sur Wikidata. */\nexport const SKI_RESORTS_DATE = '{date.today().isoformat()}';\n\n") +
+        + ('' if SUFFIX else f"/** Jour du relevé sur Wikidata. */\nexport const SKI_RESORTS_DATE = '{date.today().isoformat()}';\n\n") +
         '// prettier-ignore\n'
-        f'export const SKI_{"AMERICA" if AMERICA else "RESORT"}_ROWS: readonly SkiResortRow[] = [\n' + ''.join(f'  {line},\n' for line in lines) + '];\n',
+        f'export const SKI_{CONSTANT}_ROWS: readonly SkiResortRow[] = [\n' + ''.join(f'  {line},\n' for line in lines) + '];\n',
         encoding='utf-8')
     print(f'{len(unique)} stations dans {len(by_country)} pays → {OUT.relative_to(ROOT)} ; {sources} ; écartées : {reasons}')
     for key, names in sorted(by_country.items(), key=lambda item: -len(item[1])):

@@ -1,9 +1,9 @@
-# Stations de ski d'Europe et d'Amérique
+# Stations de ski d'Europe, d'Amérique et d'Asie
 
-Ce dossier fabrique `src/data/ski/resorts.ts` (Europe) et `resortsAmerica.ts` (Amérique), la liste des stations que l'app propose dans « Où allez-vous ? »,
+Ce dossier fabrique `src/data/ski/resorts.ts` (Europe), `resortsAmerica.ts` (Amérique) et `resortsAsia.ts` (Asie), la liste des stations que l'app propose dans « Où allez-vous ? »,
 sur le globe (pastille « Ski ») et dans Activités (carte « Station de ski »).
 
-**Ces deux fichiers sont GÉNÉRÉS : on ne les modifie jamais à la main.** Tout se corrige dans `gen.py`,
+**Ces trois fichiers sont GÉNÉRÉS : on ne les modifie jamais à la main.** Tout se corrige dans `gen.py`,
 puis on relance.
 
 ## D'où viennent les stations
@@ -29,6 +29,9 @@ Cortina, Ischgl…), montagnes et cols où l'on skie (Zugspitze, Kitzsteinhorn, 
 
 Amérique, relevé du 01/01/2027 : **553 stations, 5 pays** (États-Unis, Canada, Chili, Argentine, Mexique), mêmes règles, détail dans
 `releve-amerique.json`. Au sud de l'équateur, la saison va de juin à septembre (`skiSeason`).
+
+Asie, relevé du 01/01/2027 (`SKI_ZONE=asie`) : **301 stations**, dont 230 environ au Japon ; la Turquie et l'ouest de la Russie restent dans la
+liste d'Europe (jamais deux fois la même fiche). Noms en majuscules remis en minuscules, trois fautes de frappe corrigées (`MISSPELT`).
 
 Règles du relevé complet (toutes dans `gen.py`, chacune avec sa raison dans `releve.json`) :
 

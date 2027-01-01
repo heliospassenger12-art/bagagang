@@ -125,9 +125,13 @@ paths:
 - **« Plats typiques »** (24/12) : un restaurant d'OpenStreetMap n'a le goût `localFood` que si son étiquette `cuisine` dit
   la cuisine du coin (`isRegionalCuisine`, `REGIONAL_CUISINES` : regional, local, une région nommée ; « french » ou « italian »
   ne suffisent pas ; jamais d'après le nom). Les autres restaurants n'ont aucun goût et restent sous « Tous ». Le catalogue du
-  séjour les demande À PART (`regionalFood`, 80 au plus) pour qu'ils ne cèdent pas leur place. Limite : à l'étranger, une
-  trattoria étiquetée « italian » n'y entre pas.
+  séjour les demande À PART (`regionalFood`, 80 au plus) pour qu'ils ne cèdent pas leur place.
 
+- **« Plats typiques » hors de France** (01/01/2027) : la cuisine du pays, mangée dans ce pays, compte aussi (sushis au Japon, tacos au Mexique, pizza en
+  Italie) : `HOME_CUISINES` (`src/domain/homeFood.ts`), posé à la lecture du catalogue du site (`markHomeFood`) grâce à `public/monde/pays.json` (GÉNÉRÉ par
+  `scripts/stay/pays.mjs`). Un nom sans lettre latine passe après ceux qu'on sait lire (`tablePart`) ; il n'est jamais transcrit par l'app. Un lieu
+  « Très connu » ne perd rien à être à dix kilomètres du centre (`ACROSS_TOWN`). Un stade compte pour un quart de sa renommée
+  (on le lit pour ses matchs).
 - **Thèmes rangés et adaptés au voyage** (23/12) : `src/domain/themeGroups.ts` range les goûts en sept catégories
   repliables (`ThemePicker`) et met devant celles du style du voyage (`tripStyle`, déduit du type et du nom ; « Pour votre
   bivouac », bouton « Changer ») ; les autres sous « Autres envies ». Rien n'est coché d'avance. En pleine nature (`isWildStyle` : rando, bivouac), AUCUNE

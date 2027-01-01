@@ -31,7 +31,7 @@ const app = await loadApp();
 const asked = process.argv.slice(2);
 const cities = new Map();
 for (const name of asked.length > 0 ? asked : app.DESTINATIONS.map((one) => one.name)) {
-  for (const city of app.tripTransportCities(name, [], app.TRANSPORT_CITIES, app.genericTransportCity)) {
+  for (const city of app.tripTransportCities(name, [], app.TRANSPORT_CITIES, (city) => app.genericTransportCity(city))) {
     const center = city.generic ? app.knownStopPoint(city.name) : city.center;
     const key = center && app.transitKey(center);
     if (key) cities.set(key, { name, center });

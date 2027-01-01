@@ -43,7 +43,7 @@ import {
 } from '@/domain/tripCatalog';
 
 import { askOverpass, defaultOsmFetcher, type Fetcher } from './discoverOsm';
-import { sitePart } from './siteCatalog';
+import { markHomeFood, sitePart } from './siteCatalog';
 import { readOpen, siteFile } from './openFiles';
 
 const STORAGE_KEY = 'escale.trip-catalog.v1';
@@ -185,7 +185,9 @@ interface TaskResult {
 
 /** Préparé d'avance et livré avec le site (cette destination, sinon les cases du monde entier) : rien n'est demandé à OpenStreetMap. `null` : ni l'un ni l'autre. */
 async function fromSite(task: CatalogTask): Promise<{ places: Place[]; at: string } | null> {
-  return (await fromPack(task)) ?? sitePart(task.job, task.point, task.snow);
+  const pack = await fromPack(task);
+  if (!pack) return sitePart(task.job, task.point, task.snow);
+  return task.job === 'eat' ? { ...pack, places: await markHomeFood(pack.places, task.point) } : pack;
 }
 
 async function fromPack(task: CatalogTask): Promise<{ places: Place[]; at: string } | null> {
