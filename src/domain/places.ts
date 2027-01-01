@@ -14,6 +14,7 @@
  */
 import { accessOf, type Access } from './access';
 import { tidyAddress } from './addressText';
+import { isChain } from './chains';
 import { saysClosed } from './closedPlaces';
 import { foodOf, type Cuisine, type Diet } from './foodTags';
 import type { OddKind, TopKind } from './tops';
@@ -282,13 +283,13 @@ export interface RankedPlace {
  * Un restaurant n'a pas de renommée relevée : ce que l'on sait de lui l'aide à passer devant le café le plus proche, jamais une note. Plats
  * d'ici, label officiel, un site, un menu, des horaires ; une chaîne passe après.
  */
-const VERY_KNOWN = 45;
+export const VERY_KNOWN = 45;
 const ACROSS_TOWN = 10_000;
 
 function tablePart(place: Place): number {
   if (!EATING_KINDS.includes(place.kind)) return 0;
   // On ne part pas à Auckland pour une enseigne qu'on a chez soi.
-  if (place.brand) return -0.1;
+  if (place.brand || isChain(place.name)) return -0.1;
   // Un nom qu'on ne sait pas lire (« 十二颯 », sans écriture latine dans la carte) reste, mais après ceux qu'on peut demander à un passant.
   return (LATIN.test(place.name) ? 0 : -0.2) + (place.label ? 0.35 : 0) + (place.themes.includes('localFood') ? 0.2 : 0) + (place.website ? 0.08 : 0) + (place.menu ? 0.05 : 0) + (place.hours ? 0.04 : 0);
 }

@@ -70,6 +70,9 @@ paths:
   - La renommée est une pastille « Très connu » / « Connu » (`fameOf`), JAMAIS des étoiles : on les lisait « bien noté ». Les étoiles sont celles de la rédaction.
   - Un lieu écrit à la main garde ses étoiles mais prend la popularité mesurée de sa fiche (`Place.renown`, posée par `useShelves`) pour être CLASSÉ : Belém et les Hiéronymites en tête à Lisbonne. Sous 60 lieux écrits à la main (`THIN`), ceux de `public/lieux` complètent.
     « Incontournable » est pris (l'envie forte d'une personne).
+  - Une grande enseigne passe après les autres tables, même quand OpenStreetMap ne la dit que dans le nom (`isChain`, `domain/chains.ts`, liste tenue à la main).
+  - À la saison du ski (`isSkiSeason`, hémisphère compris), les stations à moins de 30 km d'une ville s'ajoutent à « Neige » (`withResorts`) ; une montagne qui est
+    surtout une station se dit « Station de ski », sauf si elle est très connue (le Ventoux).
   - « Église », « Mosquée »… (`sacredKindOf`, `worship.ts`) seulement si le NOM du lieu le dit ; sinon « Église, temple, mosquée ». Jamais pour une ancienne
     église devenue mosquée (Sainte-Sophie, Chora) : on ne tranche pas.
   - « Fermé le lundi » (`closedOn`, `osmHours.ts`) : seulement quand les horaires d'OpenStreetMap le disent sans aucun doute ; jamais « ouvert ».

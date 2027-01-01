@@ -1,10 +1,13 @@
 /** Libellés, icônes et adresses de « Découvrir » (le domaine reste sans texte d'interface). */
 import { catalogPlace } from '@/data/catalog';
+import { skiResorts } from '@/data/ski';
 import { accessNote } from '@/domain/access';
+import { AROUND_ID } from '@/domain/aroundPlaces';
 import type { Cuisine, Diet } from '@/domain/foodTags';
 import { formatDistance } from '@/domain/itinerary';
 import { atTown, placeFrom } from '@/domain/placeNames';
 import { isEatingPlace, normalizeSearch, type Place, type PlaceKind, type PreciseKind, type PriceLevel, type RankedPlace } from '@/domain/places';
+import { mountainAsResort, resortAsPlace } from '@/domain/resortStay';
 import type { ShelfKey } from '@/domain/shelves';
 import type { EventTaste } from '@/domain/themeGroups';
 import type { ID, InterestTheme } from '@/domain/types';
@@ -362,7 +365,9 @@ export function findPlace(id: string): Place | undefined {
   const fromCatalog = catalogPlace(id);
   if (fromCatalog) return fromCatalog;
   const fromAround = findAroundPlace(id) ?? findSight(id);
-  if (fromAround) return fromAround;
+  const resort = id.startsWith(AROUND_ID) ? skiResorts().find((one) => one.id === id.slice(AROUND_ID.length)) : undefined;
+  if (fromAround) return resort ? mountainAsResort(fromAround, new Set([resort.id])) : fromAround;
+  if (resort) return resortAsPlace(resort);
   const fromStay = tripCatalogPlace(id);
   if (fromStay) return fromStay;
   for (const entry of Object.values(useOsmCache.getState().entries)) {

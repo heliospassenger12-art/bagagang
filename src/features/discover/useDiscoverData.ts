@@ -14,9 +14,11 @@ import { sortByStart, startPointOf, type GeoPoint } from '@/domain/itinerary';
 import { canView } from '@/domain/permissions';
 import { withProfileThemes } from '@/domain/profile';
 import { centerOf, normalizeRadiusKm } from '@/domain/places';
-import { resortAt, withoutResorts } from '@/domain/resortStay';
+import { resortAt, withoutResorts, withResorts } from '@/domain/resortStay';
 import { stayAt } from '@/domain/roadTrip';
 import { eventsNear, splitByStay } from '@/domain/seasonalEvents';
+import { SIGHT_KM } from '@/domain/sights';
+import { isSkiSeason } from '@/domain/skiResorts';
 import { swipeKey } from '@/domain/swipe';
 import type { PlanEvent } from '@/domain/types';
 import { useMyProfile } from '@/features/profile/useMyProfile';
@@ -71,7 +73,9 @@ export function useDiscoverData(ctx: TripContext) {
     // Un voyage « Ski » dans le village d'en bas compte aussi : c'est la station au-dessus qui intéresse.
     const resort = city ? null : (skiResortFor(focus) ?? (trip.type === 'ski' && center ? resortAt(center, skiResorts()) : null));
     // On reste dans SA station : aucune autre n'est proposée, et la sienne a déjà sa carte.
-    const places = resort ? withoutResorts(near, skiResorts()) : near;
+    // Ailleurs, à la saison du ski, les stations des environs s'ajoutent à « Neige ».
+    const skiing = !resort && center !== null && isSkiSeason(trip.startDate, center.latitude);
+    const places = resort ? withoutResorts(near, skiResorts()) : skiing ? withResorts(near, center, skiResorts(), SIGHT_KM) : near;
     // Road trip : les jours de l'étape regardée quand ils sont connus, sinon tout le voyage.
     const stay = stayAt(trip.destination, trip.startDate, trip.endDate, focus);
     const seasonal = splitByStay(eventsNear(SEASONAL_EVENTS, city?.key, center), stay, todayISO(new Date(), trip.timezone));

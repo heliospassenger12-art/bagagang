@@ -1,7 +1,7 @@
 /** Un séjour au ski : on reste dans SA station, et tout près. */
 import { catalogPoint } from './tripCatalog';
 import { skiResortFor, skiResorts } from '@/data/ski';
-import { resortAt, resortReachKm, RESORT_NEAR_KM, withoutResorts } from './resortStay';
+import { mountainAsResort, resortAt, resortReachKm, RESORT_NEAR_KM, withoutResorts, withResorts } from './resortStay';
 import { swipePool } from './swipe';
 import type { Place } from './places';
 
@@ -40,5 +40,27 @@ describe('séjour en station', () => {
     expect(pool({ closeKm: 5 })).toEqual(['p1']);
     expect(pool({ closeKm: 5, wide: true })).toEqual(['p1', 'p12']);
     expect(pool({})).toEqual(['p1', 'p12']);
+  });
+});
+
+describe('les stations des environs d’une ville', () => {
+  const queenstown = { latitude: -45.031, longitude: 168.661 };
+  const coronet = skiResortFor('Coronet Peak')!;
+  const mountain = at(0, { id: 'top-' + coronet.id, name: 'Coronet Peak', kind: 'viewpoint', topKind: 'mountain', themes: ['nature'], fame: 3, wikidata: coronet.id });
+
+  it('s’ajoutent une seule fois, et rien à plus de trente kilomètres', () => {
+    const found = withResorts([mountain], queenstown, skiResorts(), 30);
+    expect(found.map((place) => place.name)).toEqual(expect.arrayContaining(['Coronet Peak', 'Remarkables', 'Cardrona']));
+    expect(found.filter((place) => place.wikidata === coronet.id)).toHaveLength(1);
+    expect(found.every((place) => place.topKind === 'ski' && place.themes.includes('snow'))).toBe(true);
+    expect(found.some((place) => place.name === 'Mont Hutt')).toBe(false);
+    expect(withResorts([], { latitude: 48.85, longitude: 2.35 }, skiResorts(), 30)).toEqual([]);
+  });
+
+  it('une montagne très connue reste une montagne', () => {
+    const ids = new Set([coronet.id]);
+    expect(mountainAsResort(mountain, ids).topKind).toBe('ski');
+    expect(mountainAsResort({ ...mountain, fame: 60 }, ids).topKind).toBe('mountain');
+    expect(mountainAsResort({ ...mountain, wikidata: 'Q1' }, ids).topKind).toBe('mountain');
   });
 });
