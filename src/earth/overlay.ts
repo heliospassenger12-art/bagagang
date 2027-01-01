@@ -184,29 +184,58 @@ export const PIN_BLOCKS: readonly (readonly [id: string, width: number, height: 
 ];
 
 /** Un calque invisible par distance : là où une épingle est affichée, la carte n'écrit pas de nom. */
-const block = (id: string, from: number, to: number, hidden: string): LayerSpecification => ({
+const block = (id: string, from: number, to: number, hidden: string, soft: boolean): LayerSpecification => ({
   id,
   type: 'symbol',
   source: 'over-pins',
   minzoom: from,
   maxzoom: to,
-  filter: ['!=', ['get', 'range'], hidden],
+  filter: ['all', ['!=', ['get', 'range'], hidden], ['==', ['get', 'soft'], soft]],
   layout: {
     'icon-image': ['step', ['zoom'], 'block-far', 12, 'block-near'],
     'icon-offset': ['step', ['zoom'], ['literal', [0, 11]], 12, ['literal', [0, -36]]],
-    'icon-allow-overlap': true,
+    // Une épingle `soft` sans place n'est pas dessinée : elle ne doit pas non plus effacer un nom de ville.
+    'icon-allow-overlap': !soft,
     'icon-ignore-placement': false,
     'icon-padding': 0,
+    'symbol-sort-key': ['-', 0, ['get', 'weight']],
   },
   paint: { 'icon-opacity': 0 },
 });
 
+/** Les points : chaque épingle `soft`, en tout petit ; celles qui ont la place d'être de vraies épingles les recouvrent. */
+const dots = (id: string, from: number, to: number, hidden: string): LayerSpecification => ({
+  id,
+  type: 'circle',
+  source: 'over-pins',
+  minzoom: from,
+  maxzoom: to,
+  filter: ['all', ['!=', ['get', 'range'], hidden], ['==', ['get', 'soft'], true]],
+  layout: { 'circle-sort-key': ['get', 'weight'] },
+  paint: {
+    'circle-color': ['get', 'color'],
+    'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 1.8, 4, 3, 10, 4, 16, 5],
+    'circle-stroke-color': '#ffffff',
+    'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 1, 0.5, 4, 1, 10, 1.4],
+  },
+});
+export const pinDots = (nearZoom: number): LayerSpecification[] => [dots('pin-dots', 0, nearZoom, 'near'), dots('pin-dots-near', nearZoom, 24, 'far')];
+
 /** De loin, les épingles des villes ; à partir de `nearZoom`, celles des lieux. */
-export const pinBlocks = (nearZoom: number): LayerSpecification[] => [block('over-pins', 0, nearZoom, 'near'), block('over-pins-near', nearZoom, 24, 'far')];
+export const pinBlocks = (nearZoom: number): LayerSpecification[] => [
+  block('over-pins-soft', 0, nearZoom, 'near', true),
+  block('over-pins-soft-near', nearZoom, 24, 'far', true),
+  block('over-pins', 0, nearZoom, 'near', false),
+  block('over-pins-near', nearZoom, 24, 'far', false),
+];
 
 export function pinFeatures(pins: readonly EarthPin[]) {
   return {
     type: 'FeatureCollection',
-    features: pins.map((pin) => ({ type: 'Feature', properties: { range: pin.range ?? 'always' }, geometry: { type: 'Point', coordinates: [pin.lon, pin.lat] } })),
+    features: pins.map((pin) => ({
+      type: 'Feature',
+      properties: { id: pin.id, range: pin.range ?? 'always', soft: !!pin.soft, weight: pin.weight ?? 0, color: pin.color },
+      geometry: { type: 'Point', coordinates: [pin.lon, pin.lat] },
+    })),
   };
 }

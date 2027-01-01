@@ -9,6 +9,8 @@ import type { Projector } from './projector';
 import type { EarthOptions, EarthPin } from './protocol';
 
 const MAX_PINS = 70;
+/** Dès ce zoom, deux lieux du même immeuble se comptent ensemble : s'approcher encore ne les séparerait pas. */
+const STREET_ZOOM = 16.5;
 const MARGIN = 30;
 
 /** Hauteur de la tige : rien vu du dessus ou de loin, de plus en plus quand on se penche. */
@@ -113,8 +115,8 @@ export class PinBoard {
       if (!spot || spot.x < -MARGIN || spot.y < -MARGIN || spot.x > view.width + MARGIN || spot.y > view.height + MARGIN) continue;
       placed.push({ pin, x: spot.x, y: spot.y });
     }
-    const groups = groupPins(placed, clusterRadius, selectedId, MAX_PINS);
-    const names = labels ? pickLabels(groups, Math.max(7, Math.round(view.width / 60)), selectedId, view.width, liftOf(view)) : new Map<string, string>();
+    const groups = groupPins(placed, clusterRadius, selectedId, MAX_PINS, view.zoom < STREET_ZOOM);
+    const names = labels ? pickLabels(groups, Math.max(7, Math.round(view.width / (this.sorted[0]?.soft ? 32 : 60))), selectedId, view.width, liftOf(view)) : new Map<string, string>();
     const kept = new Set<string>();
     for (const group of groups) {
       kept.add(group.lead.id);

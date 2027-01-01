@@ -116,6 +116,16 @@ export function townText(town: Town): string {
   return texts.find((text) => leadsTo(text, town)) ?? texts.at(-1) ?? town.name;
 }
 
+/** Le texte qui mène à la ville touchée sur le globe, même parmi ses homonymes ; son fichier est lu s'il ne l'était pas. */
+export async function townTextAt(name: string, point: GeoPoint): Promise<string> {
+  const towns = await townsOf(shortPlaceName(name));
+  const town = towns.find((one) => one.name === name && haversineMeters(one.point, point) < 1000);
+  if (!town) return name;
+  const text = townText(town);
+  rememberTown(text, town);
+  return text;
+}
+
 /** Le point d'une étape déjà connue : le sien, sinon celui de sa ville du catalogue. */
 const pointOf = (name: string): GeoPoint | null => townPoint(name) ?? exactTown(name, loaded(name), countryHint)?.point ?? catalogCityFor(name)?.center ?? null;
 

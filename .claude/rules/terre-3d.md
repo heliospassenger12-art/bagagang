@@ -46,6 +46,11 @@ paths:
   Villes et idées de loin, lieux par famille de près (`FAMILY_OF_KIND`, `GLOBE_FILTERS`). Dire que les hauteurs sont mesurées en France, estimées
   ailleurs, et le décor dessiné (`globe.helpSource`). Contours de l'ancien globe : Natural Earth, `src/data/globe/world.ts` GÉNÉRÉ par `docs/globe/gen.py`.
   Couleurs dans `src/ui/globeColors.ts` et `earthColors.ts`.
+- **Le globe rempli** (2/01, demandé : « encore trop vide ») : trois étages `public/globe/{0,1,2}` GÉNÉRÉS par `node --max-old-space-size=8000 scripts/stay/globe.mjs`
+  (~100 s, à relancer EN DERNIER, après tout changement des catalogues), lus selon le zoom (`src/domain/globeFill.ts`, `src/services/globeFill.ts`, `useGlobeFill.ts`) ; dès `CITY_ZOOM`,
+  les fichiers des voyages. De loin, restos et sorties = le nombre qu'en a chaque ville à moins de 10 km ; le reste = des épingles. Une épingle `soft` sans place devient un petit point
+  que l'on peut toucher (`pinDots`), jamais un compte. Un lieu lu dans un étage n'a pas de renommée avant `fillDetails`. Étage 0 : jamais un pays de `NOT_PUSHED` ni un volcan.
+  La fiche d'un lieu montre l'auteur et la licence de sa photo (`GlobePlaceCard`).
   Aucune donnée personnelle sur le globe ; « Ça me tente » range l'idée comme « Où partir ? » (sur le téléphone).
   Le point d'une idée vient de sa fiche Wikidata (`point`, ou `pointFrom` dans `inspiration.json`).
 

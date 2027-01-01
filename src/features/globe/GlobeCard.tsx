@@ -1,20 +1,23 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { catalogPlacesOf } from '@/data/catalog';
 import { ALL_COUNTRIES, DESTINATIONS, placeInCountry, writtenPlace } from '@/data/destinations';
 import type { LiveNetwork } from '@/data/transport/liveNetworks';
 import { cityNetworkAt, cityNetworkOf, isLive, type PlanNetwork } from '@/data/transport/planNetworks';
-import { findDestination } from '@/domain/destinations';
+import { findDestination, normalizeDestination } from '@/domain/destinations';
 import { PLACE_FAMILIES, type PlaceFamily } from '@/domain/globe';
+import { TOWN_KM, type FillTown } from '@/domain/globeFill';
+import { shortPlaceName } from '@/domain/placeNames';
+import { regionBeside } from '@/domain/towns';
 import { skiAltitudeLabel } from '@/features/discover/skiDisplay';
-import { kindLabel } from '@/features/discover/discoverDisplay';
-import { EscaleStars } from '@/features/discover/EscaleStars';
-import { PlaceThumb } from '@/features/discover/PlaceThumb';
-import { t, tn } from '@/i18n';
+import { formatCount, t, tn } from '@/i18n';
+import { townBeside } from '@/services/globeFill';
+import { townTextAt } from '@/services/towns';
 import { Button, Chip, Icon, IconButton, RemoteImage, Text, useTheme } from '@/ui';
 
-import { cityOfPlace, familyCounts, FILTER_ICONS, type GlobeFilter, type GlobeMarker } from './globeData';
+import { GlobePlaceCard } from './GlobePlaceCard';
+import { familyCounts, FILTER_ICONS, type GlobeFilter, type GlobeMarker } from './globeData';
 
 interface GlobeCardProps {
   marker: GlobeMarker | null;
@@ -44,9 +47,33 @@ function cityText(name: string): string {
   return place ? writtenPlace(place) : name;
 }
 
+const SAME_KM = 6;
+
+/** Une ville cherchée par son nom devient celle que le globe connaît, avec ce qu'elle a autour d'elle. */
+function useTownOf(marker: GlobeMarker | null): GlobeMarker | null {
+  const [found, setFound] = useState<{ id: string; town: FillTown } | null>(null);
+  const spot = marker?.kind === 'spot' ? marker : null;
+  useEffect(() => {
+    if (!spot) return undefined;
+    let here = true;
+    townBeside({ latitude: spot.lat, longitude: spot.lon }, SAME_KM).then(
+      (town) => {
+        if (here && town && normalizeDestination(shortPlaceName(town.name)) === normalizeDestination(spot.label)) setFound({ id: spot.id, town });
+      },
+      // Sans réseau : son nom et son pays suffisent.
+      () => undefined,
+    );
+    return () => {
+      here = false;
+    };
+  }, [spot]);
+  return spot && found?.id === spot.id ? { ...spot, kind: 'town', town: found.town } : marker;
+}
+
 /** Fiche du bas : la ville, l'idée ou le lieu choisi sur le globe (ou une simple invitation à toucher). */
-export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSeePlaces, onCreateTrip, createLabel, picking, onToggleLike, onPickFamily, onLive, onLayout }: GlobeCardProps) {
+export function GlobeCard({ marker: touched, summary, info, filter, liked, onClose, onSeePlaces, onCreateTrip, createLabel, picking, onToggleLike, onPickFamily, onLive, onLayout }: GlobeCardProps) {
   const { colors, spacing, radius } = useTheme();
+  const marker = useTownOf(touched);
   const frame = [
     styles.card,
     { backgroundColor: colors.surface, borderRadius: radius.lg, borderColor: colors.border, padding: spacing.md, gap: spacing.sm, shadowColor: colors.text },
@@ -85,28 +112,39 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
       />
     ) : null;
 
-  if (marker.kind === 'city' && marker.city) {
-    const city = marker.city;
-    const counts = familyCounts(city.key);
+  if ((marker.kind === 'city' || marker.kind === 'town') && (marker.city || marker.town)) {
+    const { city, town } = marker;
+    const counts = town?.counts ?? familyCounts(city?.key ?? '');
+    const where = town ? [regionBeside(town.name, town.region), ALL_COUNTRIES[town.country]?.name].filter(Boolean).join(', ') : '';
+    const create = () => {
+      if (city) onCreateTrip(cityText(city.name));
+      else if (town) void townTextAt(town.name, town).then(onCreateTrip, () => onCreateTrip(town.name));
+    };
+    const found = PLACE_FAMILIES.filter((family) => counts[family] > 0);
     return (
       <View style={frame} onLayout={onLayout} testID="globe-card-city">
         <View style={[styles.row, { gap: spacing.sm }]}>
           <View style={styles.flex}>
             <Text variant="title2" numberOfLines={1}>
-              {city.name}
+              {marker.label}
             </Text>
-            <Text variant="footnote" tone="secondary">
-              {tn('globe.cityPlaces', catalogPlacesOf(city.key).length)}
+            <Text variant="footnote" tone="secondary" numberOfLines={2}>
+              {town ? where : city ? tn('globe.cityPlaces', catalogPlacesOf(city.key).length) : ''}
             </Text>
           </View>
-          {seeLines(cityNetworkOf(cityText(city.name)))}
+          {seeLines(city ? cityNetworkOf(cityText(city.name)) : cityNetworkAt({ latitude: marker.lat, longitude: marker.lon }))}
           {close}
         </View>
+        {town ? (
+          <Text variant="caption" tone="secondary">
+            {found.length > 0 ? t('globe.townPlaces', { km: TOWN_KM }) : t('globe.townAlone')}
+          </Text>
+        ) : null}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.xs }}>
-          {PLACE_FAMILIES.filter((family) => counts[family] > 0).map((family) => (
+          {found.map((family) => (
             <Chip
               key={family}
-              label={`${t(`globe.filters.${family}`)} ${counts[family]}`}
+              label={`${t(`globe.filters.${family}`)} ${formatCount(counts[family])}`}
               icon={FILTER_ICONS[family]}
               selected={filter === family}
               onPress={() => onPickFamily(family)}
@@ -121,7 +159,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
             title={createLabel}
             size="sm"
             variant={picking ? 'primary' : 'secondary'}
-            onPress={() => onCreateTrip(cityText(city.name))}
+            onPress={create}
             style={styles.flex}
             testID="globe-create-trip"
           />
@@ -173,32 +211,9 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
   }
 
   if (marker.kind === 'place' && marker.place) {
-    const place = marker.place;
-    const city = cityOfPlace(place);
     return (
       <View style={frame} onLayout={onLayout} testID="globe-card-place">
-        <View style={[styles.row, { gap: spacing.md }]}>
-          <PlaceThumb place={place} size={64} />
-          <View style={styles.flex}>
-            <Text variant="caption" tone="secondary" numberOfLines={1}>
-              {kindLabel(place.kind, place.topKind, place.name)}
-              {city ? ` · ${city.name}` : ''}
-            </Text>
-            <Text variant="headline" numberOfLines={2}>
-              {place.name}
-            </Text>
-            <EscaleStars place={place} />
-          </View>
-          {close}
-        </View>
-        {place.description ? (
-          <Text variant="footnote" tone="secondary" numberOfLines={3}>
-            {place.description}
-          </Text>
-        ) : null}
-        {city ? (
-          <Button title={createLabel} size="sm" variant={picking ? 'primary' : 'secondary'} onPress={() => onCreateTrip(cityText(city.name))} testID="globe-create-trip" />
-        ) : null}
+        <GlobePlaceCard place={marker.place} fly={fly} close={close} onCreateTrip={onCreateTrip} createLabel={createLabel} picking={picking} cityText={cityText} />
       </View>
     );
   }

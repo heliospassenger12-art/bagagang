@@ -28,6 +28,9 @@ const WAIT_MS = 20_000;
 /** Cases gardées en mémoire : de quoi passer d'une ville à l'autre sans tout relire. */
 const KEPT = 40;
 
+/** Une vue de ville touche rarement plus de cases par sorte. */
+const MOST_TILES = 9;
+
 type Region = 'france' | 'monde';
 /** Métropole, puis les régions d'outre-mer : ailleurs, l'index de la France n'est même pas demandé. [sud, ouest, nord, est] */
 const FRANCE_BOXES: readonly (readonly [number, number, number, number])[] = [
@@ -126,6 +129,17 @@ export async function sitePart(job: CatalogJob, point: GeoPoint, snow = false): 
   }
   if (job === 'eat' && region === 'monde') places = await markHomeFood(places, point);
   return { places: mergePlaces(beside, places), at: index.at };
+}
+
+/** Tout ce que les fichiers ont dans ce coin, sans tri : le globe choisit lui-même ce qu'il montre. `tables` : avec les restos. */
+export async function siteCorner(point: GeoPoint, km: number, tables: boolean): Promise<Place[]> {
+  const known = await catalogOf(point);
+  if (!known) return [];
+  const { region, index } = known;
+  const layers: readonly SiteLayer[] = tables ? ['sorties', 'table'] : ['sorties'];
+  const found = await Promise.all(layers.flatMap((layer) => siteTiles(index, layer, point, km).slice(0, MOST_TILES).map((name) => tile(region, layer, name))));
+  const places = found.flatMap((one) => (one ? [...(one.visit ?? []), ...(one.fun ?? []), ...(one.extra ?? []), ...(one.sport ?? []), ...(one.eat ?? [])] : []));
+  return tables && region === 'monde' ? markHomeFood(places, point) : places;
 }
 
 /** Ce qu'il y a à faire et où manger autour d'une ville, avant même d'avoir un voyage. `snow` : une station de ski. Vide sans réseau. */

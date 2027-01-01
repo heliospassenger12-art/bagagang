@@ -14,11 +14,11 @@ import { GlobeView, type GlobeViewHandle } from './GlobeView';
 export const CITY_ZOOM = 10.5;
 /** Vue de départ : la Terre entière, l'Europe face à nous. */
 export const HOME: EarthCamera = { lon: 12, lat: 38, zoom: WORLD };
-/** Autour de ce qu'on regarde : au-delà, les lieux sont trop loin pour être vus. */
-const REACH_DEGREES = 1.1;
 const KM_PER_DEGREE = 111.19;
 /** On descend jusqu'au ras des toits. */
 const CLOSEST = 18.5;
+/** Place d'une épingle : juste de quoi en voir le plus sans qu'elles se touchent. */
+const PIN_ROOM = 40;
 const NOBODY: readonly EarthTraveller[] = [];
 
 /** Où l'on regarde ; `spanKm` : largeur de l'écran sur la Terre. */
@@ -51,7 +51,7 @@ interface GlobeEarthProps {
   onPressMarker: (marker: GlobeMarker) => void;
   onPressBackground: () => void;
   onNearChange: (near: boolean) => void;
-  /** De près : la ville du catalogue où l'on se trouve (`null` s'il n'y en a pas). */
+  /** De près : la ville où l'on se trouve (`null` s'il n'y en a pas). */
   onCityChange: (city: GlobeMarker | null) => void;
   onArrived?: () => void;
   spin: boolean;
@@ -68,16 +68,20 @@ interface GlobeEarthProps {
   style?: StyleProp<ViewStyle>;
 }
 
+/** « 824 », « 2,7k », « 20k » : une pastille reste petite. */
+const shortCount = (count: number): string => (count < 1000 ? String(count) : `${(count / 1000).toFixed(count < 9950 ? 1 : 0).replace('.', ',')}k`);
+
 const toPin = (marker: GlobeMarker, range: EarthPin['range']): EarthPin => ({
   id: marker.id,
   lon: marker.lon,
   lat: marker.lat,
   color: globeColors.pins[marker.color],
   icon: marker.icon,
-  text: marker.count === null ? undefined : String(marker.count),
+  text: marker.count === null ? undefined : shortCount(marker.count),
   label: marker.label,
   weight: marker.weight,
   range,
+  soft: true,
 });
 
 /** Le globe dessiné compte autrement : 1 = la Terre entière, 170 = une ville. */
@@ -111,24 +115,15 @@ export const GlobeEarth = forwardRef<GlobeEarthHandle, GlobeEarthProps>(function
   const map = useRef<EarthMapHandle>(null);
   const drawn = useRef<GlobeViewHandle>(null);
   const [plain, setPlain] = useState(false);
-  /** Le coin du monde dont on montre les lieux (changé par grands pas, pas à chaque mouvement). */
-  const [spot, setSpot] = useState<{ lon: number; lat: number } | null>(null);
   const seen = useRef({ near: false, city: null as GlobeMarker | null });
   const sight = useRef<GlobeSight | null>(null);
-
-  const look3d = useCallback((lon: number, lat: number) => {
-    setSpot((now) => (now && angularDistance(now.lon, now.lat, lon, lat) < REACH_DEGREES / 3 ? now : { lon, lat }));
-  }, []);
 
   useImperativeHandle(
     ref,
     () => ({
       fly: (camera, how) => {
         if (plain) drawn.current?.flyTo(toOldCamera(camera), how?.voyage ? 1400 : how?.ms);
-        else {
-          if (camera.zoom >= CITY_ZOOM) look3d(camera.lon, camera.lat);
-          map.current?.fly(camera, how);
-        }
+        else map.current?.fly(camera, how);
       },
       fit: (frame, ms) => map.current?.fit(frame, ms),
       ride: (id) => map.current?.ride(id),
@@ -136,14 +131,14 @@ export const GlobeEarth = forwardRef<GlobeEarthHandle, GlobeEarthProps>(function
       zoomBy: (factor) => (plain ? drawn.current?.zoomBy(factor) : map.current?.zoomBy(factor)),
       zoom: () => (plain ? Math.log2(drawn.current?.getCamera().zoom ?? 1) + 1.1 : (map.current?.camera()?.zoom ?? 1.1)),
     }),
-    [plain, look3d],
+    [plain],
   );
 
   const pins = useMemo(() => {
-    const list = far.map((marker) => toPin(marker, marker.kind === 'city' ? 'far' : 'always'));
-    if (spot) for (const marker of near) if (angularDistance(spot.lon, spot.lat, marker.lon, marker.lat) < REACH_DEGREES) list.push(toPin(marker, 'near'));
+    const list = far.map((marker) => toPin(marker, marker.range ?? (marker.kind === 'city' ? 'far' : 'always')));
+    for (const marker of near) list.push(toPin(marker, 'near'));
     return list;
-  }, [far, near, spot]);
+  }, [far, near]);
   const byId = useMemo(() => new Map([...far, ...near].map((marker) => [marker.id, marker])), [far, near]);
 
   const onCamera = useCallback(
@@ -151,13 +146,12 @@ export const GlobeEarth = forwardRef<GlobeEarthHandle, GlobeEarthProps>(function
       const { spanKm } = news;
       sight.current = { lon, lat, zoom, spanKm };
       onSight?.(sight.current, news);
-      if (zoom > CITY_ZOOM - 2) look3d(lon, lat);
       const close = zoom >= CITY_ZOOM;
       let city: GlobeMarker | null = null;
       if (close) {
         let best = Math.max(spanKm, 12) / KM_PER_DEGREE;
         for (const marker of far) {
-          if (marker.kind !== 'city') continue;
+          if (marker.kind !== 'city' && marker.kind !== 'town') continue;
           const away = angularDistance(lon, lat, marker.lon, marker.lat);
           if (away < best) {
             best = away;
@@ -169,7 +163,7 @@ export const GlobeEarth = forwardRef<GlobeEarthHandle, GlobeEarthProps>(function
       if (city !== seen.current.city) onCityChange(city);
       seen.current = { near: close, city };
     },
-    [far, look3d, onCityChange, onNearChange, onSight],
+    [far, onCityChange, onNearChange, onSight],
   );
 
   const onPin = useCallback(
@@ -206,6 +200,7 @@ export const GlobeEarth = forwardRef<GlobeEarthHandle, GlobeEarthProps>(function
       padding={padding}
       pins={pins}
       nearZoom={CITY_ZOOM}
+      clusterRadius={PIN_ROOM}
       selectedId={selectedId}
       onPin={onPin}
       onPress={onPressBackground}

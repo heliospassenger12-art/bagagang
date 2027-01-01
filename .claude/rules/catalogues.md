@@ -167,6 +167,7 @@ paths:
   jamais une moitié. « Que faire à… » (`/ideas/city`) s'en sert aussi (`siteAround`). Changer une étiquette dans `places.ts` = refaire le relevé.
   Cuisine et régimes (30/12, `foodTags.ts` : des signes dans la colonne des goûts, après eux) : ajoutés aux restos déjà rangés de `france/` et `stay/` par
   `node scripts/stay/regimes.mjs`. `public/monde/` ne les a PAS encore : ils viendront à la prochaine lecture de la planète (+1 Mo environ).
+- **Le globe** (2/01) : `public/globe/`, GÉNÉRÉ par `scripts/stay/globe.mjs` à partir de tous les autres, donc toujours en dernier (fiche `terre-3d`).
 - **Le reste du monde d'avance** (28/12) : `public/monde/`, même format, cases de 4 degrés ; lu dès que le point est hors de France. Tiré du fichier
   officiel de la planète OpenStreetMap (`docs/villes/monde/`), GÉNÉRÉ par `node scripts/stay/monde.mjs`, contrôlé par `verifier.mjs monde`. Dans un
   quartier très dense, on garde les lieux les mieux décrits (`DENSE`) ; loin de toute ville, seuls ceux qui ont une fiche Wikidata. `public/` doit

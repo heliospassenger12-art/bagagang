@@ -9,6 +9,7 @@ import { angularDistance, FAMILY_OF_KIND, type PlaceFamily } from '@/domain/glob
 import { viewOfPlace, type WorldPlaceKind } from '@/domain/worldPlaces';
 import type { EarthPadding } from '@/earth/protocol';
 import { errorMessage } from '@/features/common/errorMessage';
+import type { EarthMapNews } from '@/features/earth/earthMapTypes';
 import { MapButtons, type MapButton } from '@/features/earth/MapButtons';
 import { isRadarKind } from '@/features/radar/radar';
 import { RadarCard } from '@/features/radar/RadarCard';
@@ -20,9 +21,10 @@ import { CategoryTiles, elevation, IconButton, InfoButton, useBackCloses, useSaf
 
 import { GlobeCard } from './GlobeCard';
 import { familyCounts, farMarkers, FILTER_ICONS, FILTER_TONES, GLOBE_FILTERS, isFamilyFilter, nearMarkers, type GlobeFilter, type GlobeMarker } from './globeData';
-import { GlobeEarth, HOME, type GlobeEarthHandle } from './GlobeEarth';
+import { GlobeEarth, HOME, type GlobeEarthHandle, type GlobeSight } from './GlobeEarth';
 import { givePick } from './globePick';
 import { GlobeSearch } from './GlobeSearch';
+import { useGlobeFill } from './useGlobeFill';
 
 /** Filtres du haut : l'icône au trait, pleine quand le filtre est choisi. */
 const FILTER_TILES: CategoryTileOption<GlobeFilter>[] = GLOBE_FILTERS.map((item) => ({
@@ -35,6 +37,7 @@ const FILTER_TILES: CategoryTileOption<GlobeFilter>[] = GLOBE_FILTERS.map((item)
 }));
 
 const NONE: readonly string[] = [];
+const NO_MARKERS: readonly GlobeMarker[] = [];
 /** Jour ou nuit, dessin ou photos : gardé tant que l'app est ouverte. */
 const last = { night: false, photo: false };
 const KM_PER_DEGREE = 111.19;
@@ -79,9 +82,26 @@ export function GlobeScreen() {
     if (shown) setFilter((current) => (isRadarKind(current) ? 'all' : current));
   }, []);
 
-  const found = selected?.kind === 'spot' ? selected : null;
-  const far = useMemo(() => (found ? [found, ...farMarkers(filter)] : farMarkers(filter)), [filter, found]);
-  const nearList = useMemo(() => nearMarkers(filter), [filter]);
+  const fill = useGlobeFill(filter, plain);
+  const shown = plain ? null : fill;
+  const base = useMemo(() => farMarkers(filter), [filter]);
+  const drawnNear = useMemo(() => (plain ? nearMarkers(filter) : NO_MARKERS), [filter, plain]);
+  const nearList = shown?.near ?? drawnNear;
+  const around = shown?.far ?? base;
+  // Ce que l'on a touché reste à l'écran, même quand la vue d'après ne l'aurait pas gardé.
+  const far = useMemo(
+    () => (selected && !around.some(({ id }) => id === selected.id) ? [{ ...selected, range: nearList.some(({ id }) => id === selected.id) ? ('far' as const) : ('always' as const) }, ...around] : around),
+    [around, nearList, selected],
+  );
+  const flightSight = flight.onSight;
+  const fillSight = fill.onSight;
+  const onSight = useCallback(
+    (sight: GlobeSight, news: EarthMapNews) => {
+      flightSight(sight, news);
+      fillSight(sight, news);
+    },
+    [flightSight, fillSight],
+  );
   const padding = useMemo<EarthPadding>(
     () => ({ top: topHeight + flight.headroom, right: 0, bottom: cardHeight + spacing.lg + insets.bottom, left: 0 }),
     [topHeight, flight.headroom, cardHeight, spacing.lg, insets.bottom],
@@ -110,7 +130,7 @@ export function GlobeScreen() {
   const pressMarker = useCallback((marker: GlobeMarker) => {
     setSelected(marker);
     const zoom = globe.current?.zoom() ?? 0;
-    // Un lieu dans la ville : on le voit déjà. De loin, on s'approche un peu pour détacher l'épingle de ses voisines.
+    // Un lieu : on le voit déjà. De loin, on s'approche un peu pour détacher l'épingle de ses voisines.
     if (marker.kind !== 'place') globe.current?.fly({ lon: marker.lon, lat: marker.lat, zoom: Math.max(zoom, 4.2) }, { ms: 900 });
   }, []);
 
@@ -185,10 +205,14 @@ export function GlobeScreen() {
   const onCardLayout = useCallback((event: LayoutChangeEvent) => setCardHeight(Math.round(event.nativeEvent.layout.height)), []);
 
   // En bas : de loin, le nombre de destinations ; de près, la ville où l'on est et ses lieux du genre choisi.
-  let summary = tn('globe.farCount', far.length);
+  let summary = fill.total ? t('globe.total', { count: formatCount(fill.total) }) : tn('globe.farCount', far.length);
   if (far.length === 0 && nearList.length === 0) summary = t('globe.empty');
   else if (filter === 'ski') summary = tn('globe.skiCount', far.length, { count: formatCount(far.length) });
-  else if (near && nearCity?.city) {
+  else if (near && !plain) {
+    const name = nearCity?.label;
+    const places = tn('globe.nearCount', nearList.length);
+    summary = nearList.length === 0 ? t('globe.nearNone') : name ? t('globe.nearCity', { name, places }) : places;
+  } else if (near && nearCity?.city) {
     const key = nearCity.city.key;
     const count = isFamilyFilter(filter) ? familyCounts(key)[filter] : catalogPlacesOf(key).length;
     summary = t('globe.nearCity', { name: nearCity.city.name, places: tn('globe.nearCount', count) });
@@ -254,7 +278,7 @@ export function GlobeScreen() {
         aboardId={flight.aboardId}
         maxZoom={flight.maxZoom}
         onTraveller={flight.pick}
-        onSight={flight.onSight}
+        onSight={onSight}
         onPlain={onPlain}
         style={StyleSheet.absoluteFill}
       />

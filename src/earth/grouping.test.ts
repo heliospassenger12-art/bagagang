@@ -34,4 +34,11 @@ describe('noms des épingles', () => {
     expect(groupPins(placed, 44, null, 70)).toHaveLength(1);
     expect(groupPins(placed, 44, 'b', 70)).toHaveLength(2);
   });
+
+  it('sur le globe, une épingle sans place attend au lieu d’être comptée', () => {
+    const placed = [pin('grande', { weight: 5 }), pin('petite', { soft: true })].map((p, i) => ({ pin: p, x: 100 + i * 6, y: 100 }));
+    expect(groupPins(placed, 44, null, 70, true).map(({ members }) => members.length)).toEqual([1]);
+    expect(groupPins(placed, 44, null, 70).map(({ members }) => members.length)).toEqual([2]);
+    expect(groupPins(placed, 44, 'petite', 70, true)).toHaveLength(2);
+  });
 });

@@ -13,7 +13,7 @@ import { HazeLayer } from './haze';
 import { HoleMender } from './holes';
 import { LetterLayer } from './letters/layer';
 import { fovFor, Motion, naturalPitch, OWN, pitchLimit } from './motion';
-import { circleFeatures, lineFeatures, overlayLayers, PIN_BLOCKS, pinBlocks, pinFeatures, STOP_PILL, STOP_ZOOM, stopFeatures, stopNames, stopPill } from './overlay';
+import { circleFeatures, lineFeatures, overlayLayers, PIN_BLOCKS, pinBlocks, pinDots, pinFeatures, STOP_PILL, STOP_ZOOM, stopFeatures, stopNames, stopPill } from './overlay';
 import { PinBoard } from './pins';
 import { Projector } from './projector';
 import { WORLD, type EarthCamera, type EarthCommand, type EarthEvent, type EarthFrame, type EarthLook, type EarthOptions } from './protocol';
@@ -57,6 +57,8 @@ const STEP_PX = 0.4;
 const REDRAW = { fast: 33, slow: 240 };
 /** Un voyageur répond au doigt jusqu'à cette distance de son véhicule. */
 const RIDER_TOUCH = 34;
+/** Autour d'un petit point, en pixels. */
+const DOT_TOUCH = 16;
 /** Un ciel vide : celui du voyageur raconté le remplace (`travellers/layer.ts`). */
 const NO_SKY = { 'sky-color': 'rgba(0,0,0,0)', 'horizon-color': 'rgba(0,0,0,0)', 'fog-color': 'rgba(0,0,0,0)', 'atmosphere-blend': 0 } as const;
 /** Image finie : tout doit être arrivé et immobile pendant `quiet` vérifications de suite ; au bout de `most`, on prend ce qu'il y a. */
@@ -434,6 +436,10 @@ export class EarthView {
     const { map } = this;
     const names = this.style.layers.find((layer) => layer.id.startsWith('name-'))?.id;
     for (const layer of [this.haze, this.city, this.trace, this.traffic, this.clouds]) if (!map.getLayer(layer.id)) map.addLayer(layer, names);
+    for (const layer of pinDots(this.options.nearZoom)) {
+      if (!map.getLayer(layer.id)) map.addLayer(layer);
+      else map.moveLayer(layer.id);
+    }
     for (const layer of [this.travellers, this.letters, this.projector, this.plates]) {
       if (!map.getLayer(layer.id)) map.addLayer(layer);
       // Un habillage changé ajoute ses noms à la fin : nos dessins repassent devant.
@@ -741,7 +747,27 @@ export class EarthView {
     const stop = vehicle?.onPlate ? null : (this.stopNamedAt(point.x, point.y) ?? (vehicle ? null : this.stopAt(point.x, point.y)));
     if (stop) return this.onEvent({ type: 'stop', id: stop });
     if (vehicle) return this.onEvent({ type: 'vehicle', id: vehicle.id });
+    const dot = this.dotAt(point.x, point.y);
+    if (dot) return this.onEvent({ type: 'pin', id: dot });
     this.onEvent({ type: 'press', lon: lngLat.lng, lat: lngLat.lat, zoom: this.map.getZoom() });
+  }
+
+  /** Le petit point que l'on touche : un doigt est plus gros que lui. */
+  private dotAt(x: number, y: number): string | null {
+    const layers = pinDots(this.options.nearZoom).flatMap(({ id }) => (this.map.getLayer(id) ? [id] : []));
+    if (!layers.length || !this.options.pins.some(({ soft }) => soft)) return null;
+    let best: { id: string; away: number } | null = null;
+    const box: [[number, number], [number, number]] = [
+      [x - DOT_TOUCH, y - DOT_TOUCH],
+      [x + DOT_TOUCH, y + DOT_TOUCH],
+    ];
+    for (const { properties, geometry } of this.map.queryRenderedFeatures(box, { layers })) {
+      if (geometry.type !== 'Point' || typeof properties.id !== 'string') continue;
+      const spot = this.projector.project(geometry.coordinates[0], geometry.coordinates[1]);
+      const away = spot ? Math.hypot(spot.x - x, spot.y - y) : Infinity;
+      if (away < DOT_TOUCH && (!best || away < best.away)) best = { id: properties.id, away };
+    }
+    return best?.id ?? null;
   }
 
   /** Le voyageur dont on touche le véhicule. */

@@ -57,6 +57,8 @@ export interface EarthPin {
   weight?: number;
   /** `far` : vue de loin seulement ; `near` : de près seulement ; `always` : toujours affichée. */
   range?: 'far' | 'near' | 'always';
+  /** Sous une épingle plus importante, elle attend que l'on s'approche au lieu d'être comptée (le globe : il y en a partout). */
+  soft?: boolean;
 }
 
 /** Un trait posé sur la Terre : trajet, étapes d'un road trip, ligne de bus. */

@@ -2,10 +2,12 @@ import { ALL_CATALOG_PLACES, CATALOG_CITIES, catalogPlacesOf } from '@/data/cata
 import { INSPIRATION } from '@/data/inspirationThemes';
 import { skiResorts } from '@/data/ski';
 import { FAMILY_OF_KIND, PLACE_FAMILIES, type GlobePin, type PlaceFamily } from '@/domain/globe';
+import { closeWeight, townWeight, type FillFile, type FillTown } from '@/domain/globeFill';
 import type { InspirationDestination } from '@/domain/inspiration';
 import type { CatalogCity, Place } from '@/domain/places';
 import type { SkiResort } from '@/domain/skiResorts';
 import { normalizeDestination } from '@/domain/destinations';
+import { shortPlaceName } from '@/domain/placeNames';
 import type { WorldPlace } from '@/domain/worldPlaces';
 import { FAMILY_ICONS } from '@/features/earth/placePin';
 import { isRadarKind, RADAR_KINDS, type RadarKind } from '@/features/radar/radar';
@@ -48,8 +50,8 @@ export const FILTER_TONES: Record<GlobeFilter, Tone> = {
 
 /** Une épingle prête à dessiner. */
 export interface GlobeMarker extends GlobePin {
-  /** `stop` : étape d'un road trip (son numéro est dans `count`). `resort` : station de ski. `spot` : endroit cherché. */
-  kind: 'city' | 'idea' | 'place' | 'stop' | 'resort' | 'spot';
+  /** `stop` : étape d'un road trip (son numéro est dans `count`). `resort` : station de ski. `spot` : endroit cherché. `town` : ville sans guide. */
+  kind: 'city' | 'town' | 'idea' | 'place' | 'stop' | 'resort' | 'spot';
   label: string;
   /** `spot` : sa région et son pays. */
   detail?: string;
@@ -61,6 +63,10 @@ export interface GlobeMarker extends GlobePin {
   idea: InspirationDestination | null;
   place: Place | null;
   resort?: SkiResort | null;
+  /** Une ville du globe et ce qu'elle a autour d'elle (`city` : aussi quand nos guides la connaissent). */
+  town?: FillTown;
+  /** D'où on la voit ; par défaut, une ville de loin et le reste toujours. */
+  range?: 'far' | 'near' | 'always';
 }
 
 export type FamilyCounts = Record<PlaceFamily, number>;
@@ -108,6 +114,9 @@ function skiMarkers(): GlobeMarker[] {
   return resortMarkers;
 }
 
+/** Une ville de nos guides passe devant les autres, et derrière les lieux que tout le monde connaît. */
+const GUIDE_WEIGHT = 48;
+
 /** Épingles vues de loin : les villes du catalogue et les idées de « Où partir ? », ou les stations de ski. */
 export function farMarkers(filter: GlobeFilter): GlobeMarker[] {
   if (filter === 'ski') return skiMarkers();
@@ -123,8 +132,7 @@ export function farMarkers(filter: GlobeFilter): GlobeMarker[] {
         id: `city:${city.key}`,
         lon: city.center.longitude,
         lat: city.center.latitude,
-        // Une ville pèse toujours plus qu'une idée : c'est elle qui donne son nom à un groupe.
-        weight: 1000 + count,
+        weight: GUIDE_WEIGHT + Math.min(20, count / 10),
         kind: 'city',
         label: city.name,
         icon: filter === 'all' ? 'business' : FILTER_ICONS[filter],
@@ -144,7 +152,7 @@ export function farMarkers(filter: GlobeFilter): GlobeMarker[] {
           id: `idea:${idea.id}`,
           lon: idea.point.longitude,
           lat: idea.point.latitude,
-          weight: idea.photo ? 2 : 1,
+          weight: idea.photo ? 36 : 28,
           kind: 'idea',
           label: idea.name,
           icon: 'heart',
@@ -167,23 +175,73 @@ export function nearMarkers(filter: GlobeFilter): GlobeMarker[] {
   for (const place of ALL_CATALOG_PLACES) {
     const family = FAMILY_OF_KIND[place.kind];
     if (filter !== 'all' && family !== filter) continue;
-    out.push({
-      id: `place:${place.id}`,
-      lon: place.longitude,
-      lat: place.latitude,
-      weight: place.escaleStars ?? 1,
-      kind: 'place',
-      label: place.name,
-      icon: FAMILY_ICONS[family],
-      color: family,
-      count: null,
-      city: null,
-      idea: null,
-      place,
-    });
+    out.push(placeMarker(place, place.escaleStars ?? 1, 'near'));
   }
   return out;
 }
+
+/** Le lieu d'un catalogue, épinglé. */
+export function placeMarker(place: Place, weight: number, range: GlobeMarker['range']): GlobeMarker {
+  const family = FAMILY_OF_KIND[place.kind];
+  return {
+    id: `place:${place.id}`,
+    lon: place.longitude,
+    lat: place.latitude,
+    weight,
+    kind: 'place',
+    label: place.name,
+    icon: FAMILY_ICONS[family],
+    color: family,
+    count: null,
+    city: null,
+    idea: null,
+    place,
+    range,
+  };
+}
+
+const SAME_TOWN_DEGREES = 0.2;
+/** Restos et sorties se montrent de loin par le nombre qu'en a chaque ville ; une plage ou un monument, par son épingle. */
+const COUNTED: readonly PlaceFamily[] = ['food', 'out'];
+
+/** Ce que le globe montre d'un étage : lieux, villes, et nos guides et idées (`base`), qui gagnent les vrais comptes de leur ville. */
+export function fillMarkers({ places, towns }: FillFile, filter: GlobeFilter, base: readonly GlobeMarker[]): GlobeMarker[] {
+  const family = isFamilyFilter(filter) ? filter : null;
+  const counted = family === null || COUNTED.includes(family);
+  const guides = new Map(base.flatMap((marker) => (marker.city ? [[normalizeDestination(marker.label), marker] as const] : [])));
+  const met = new Set<GlobeMarker>();
+  const out: GlobeMarker[] = [];
+  for (const town of counted ? towns : []) {
+    const count = family ? town.counts[family] : null;
+    if (count === 0) continue;
+    const label = shortPlaceName(town.name);
+    const guide = guides.get(normalizeDestination(label));
+    const same = guide && Math.hypot(guide.lat - town.latitude, guide.lon - town.longitude) < SAME_TOWN_DEGREES ? guide : null;
+    if (same) met.add(same);
+    out.push({
+      id: same?.id ?? `town:${town.name}:${town.latitude}:${town.longitude}`,
+      lon: town.longitude,
+      lat: town.latitude,
+      weight: Math.max(same?.weight ?? 0, family ? 20 * Math.log2(1 + (count ?? 0)) : townWeight(town)),
+      kind: same ? 'city' : 'town',
+      label: same?.label ?? label,
+      icon: family ? FILTER_ICONS[family] : 'business',
+      color: family ?? 'city',
+      count,
+      city: same?.city ?? null,
+      idea: null,
+      place: null,
+      town,
+      range: 'far',
+    });
+  }
+  for (const { place, weight } of places) if (!family || FAMILY_OF_KIND[place.kind] === family) out.push(placeMarker(place, weight, 'far'));
+  // Une famille qui se montre par ses lieux n'a plus besoin des guides, qui ne comptaient que les leurs.
+  for (const marker of base) if (!met.has(marker) && (counted || !marker.city)) out.push(marker);
+  return out;
+}
+
+export const nearPlaceMarker = (place: Place): GlobeMarker => placeMarker(place, closeWeight(place), 'near');
 
 /** Un endroit trouvé par « On va où ? » et que l'app ne connaissait pas. */
 export function spotMarker(place: WorldPlace): GlobeMarker {

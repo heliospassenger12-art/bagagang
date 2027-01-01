@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import process from 'node:process';
 import { gzipSync } from 'node:zlib';
 
-const FOLDERS = ['monde', 'france', 'lieux', 'liens', 'stay', 'neige', 'villes', 'pays', 'sentiers'];
+const FOLDERS = ['monde', 'france', 'lieux', 'liens', 'stay', 'neige', 'villes', 'pays', 'sentiers', 'globe'];
 /** Au-delà, GitHub refuse la mise en ligne (1 Go) : mieux vaut s'arrêter ici, l'ancien site reste en place. */
 const MOST = 1_000_000_000;
 const dist = process.argv[2] ?? 'dist';

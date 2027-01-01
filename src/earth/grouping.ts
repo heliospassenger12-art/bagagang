@@ -29,8 +29,8 @@ export function groupText(members: readonly EarthPin[]): string {
 
 export const byWeight = (a: EarthPin, b: EarthPin) => (b.weight ?? 0) - (a.weight ?? 0) || (a.id < b.id ? -1 : 1);
 
-/** `placed` doit être rangé du plus important au moins important (`byWeight`). */
-export function groupPins(placed: readonly PlacedPin[], radius: number, selectedId: string | null, limit: number): PinGroup[] {
+/** `placed` doit être rangé du plus important au moins important (`byWeight`). `hide` : les épingles `soft` qui n'ont pas la place ne sont pas dessinées. */
+export function groupPins(placed: readonly PlacedPin[], radius: number, selectedId: string | null, limit: number, hide = false): PinGroup[] {
   const groups: PinGroup[] = [];
   // Quadrillage à la taille du rayon : on ne compare qu'avec les voisins.
   const cells = new Map<string, PinGroup[]>();
@@ -53,7 +53,7 @@ export function groupPins(placed: readonly PlacedPin[], radius: number, selected
       }
     }
     if (home) {
-      home.members.push(pin);
+      if (!hide || !pin.soft) home.members.push(pin);
       continue;
     }
     const group: PinGroup = { lead: pin, x, y, members: [pin] };
