@@ -78,6 +78,15 @@ export function formatRoute(stops: readonly RouteStop[]): string {
     .join(` ${ROUTE_ARROW} `);
 }
 
+/** Une étape de plus au bout de la route (choisie sur le globe) ; la route pleine, ou déjà finie par elle, ne change pas. */
+export function withStop(destination: string, name: string): string {
+  const route = parseRoute(destination);
+  const first = mainDestination(destination).trim();
+  const stops: RouteStop[] = route.length > 0 ? route : first ? [{ name: first, nights: null }] : [];
+  if (stops.length >= MAX_ROUTE_STOPS || stops.at(-1)?.name === cleanStopName(name)) return destination;
+  return formatRoute([...stops, { name, nights: null }]);
+}
+
 /** « Lisbonne → Sagres → Faro » : le nom court des étapes, sans les nuits. Une destination simple revient telle quelle. */
 export function routeLabel(destination: string): string {
   const stops = parseRoute(destination);

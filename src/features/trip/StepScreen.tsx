@@ -1,10 +1,10 @@
-import { useIsFocused } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import type { ReactNode, RefObject } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { KeyboardAwareScrollView, type KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
 
 import { t } from '@/i18n';
-import { Icon, KEYBOARD_DISMISS, KineticTitle, PlaneTrail, PressableScale, Screen, Text, useBackCloses, useBarColor, useSafeInsets, useTheme } from '@/ui';
+import { Icon, IconButton, KEYBOARD_DISMISS, OnBand, KineticTitle, PlaneTrail, PressableScale, Screen, Text, useBackCloses, useBarColor, useSafeInsets, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
 
 /** « Où et quand ? », « Qui vient ? », « Quel budget ? ». */
@@ -20,6 +20,8 @@ export interface StepScreenProps {
   /** Première question : une croix (on quitte) au lieu du chevron (on revient). */
   closing?: boolean;
   onSkip?: () => void;
+  /** Toucher le globe ; par défaut, il s'ouvre simplement, comme à côté de l'avatar. */
+  onGlobe?: () => void;
   /** Sous le titre, sur le fond Lagon (champ de la destination). */
   hero?: ReactNode;
   /** Reste collé en haut quand le reste défile (la scène de « Qui vient ? »). */
@@ -30,10 +32,14 @@ export interface StepScreenProps {
   testID: string;
 }
 
+const openGlobe = () => router.push('/globe');
+
 /** Une question de la création du voyage : bandeau Lagon, trois traits de progression, UN bouton en bas. */
-export function StepScreen({ step, title, caption, onBack, closing = false, onSkip, hero, pinned, footer, scrollRef, children, testID }: StepScreenProps) {
+export function StepScreen({ step, title, caption, onBack, closing = false, onSkip, onGlobe = openGlobe, hero, pinned, footer, scrollRef, children, testID }: StepScreenProps) {
   const { colors, spacing } = useTheme();
   const insets = useSafeInsets();
+  // Petit écran : les traits prennent la place qui reste, l'avion ne passe pas sur un long titre.
+  const narrow = useWindowDimensions().width < 360;
   useBarColor(useIsFocused() ? brand.colors.lagon : null);
   // Retour du téléphone : la question d'avant, pas la sortie. À la première question, la croix et le retour quittent.
   useBackCloses(!closing || Platform.OS === 'android', onBack);
@@ -54,9 +60,11 @@ export function StepScreen({ step, title, caption, onBack, closing = false, onSk
         <View style={[styles.hero, { paddingTop: (pinned ? 0 : insets.top) + spacing.sm, paddingHorizontal: spacing.xl, paddingBottom: spacing.xl }]}>
           {/* Prolonge la couleur au-dessus quand on tire l'écran vers le bas. */}
           <View style={styles.above} />
-          <View style={[styles.plane, { top: (pinned ? 0 : insets.top) + (hero ? 14 : 58) }]} pointerEvents="none">
-            <PlaneTrail width={hero ? 74 : 92} />
-          </View>
+          {hero && narrow ? null : (
+            <View style={[styles.plane, { top: (pinned ? 0 : insets.top) + 58 }]} pointerEvents="none">
+              <PlaneTrail width={hero ? 74 : 92} />
+            </View>
+          )}
           <View style={styles.bar}>
             <PressableScale
               onPress={onBack}
@@ -71,19 +79,24 @@ export function StepScreen({ step, title, caption, onBack, closing = false, onSk
               accessible
               accessibilityRole="image"
               accessibilityLabel={t('trip.start.stepA11y', { step, total: TOTAL })}
-              style={styles.dots}
+              style={[styles.dots, narrow ? styles.dotsBetween : styles.dotsMiddle]}
               testID={`trip-step-${step}`}>
               {Array.from({ length: TOTAL }, (_, index) => (
                 <View key={index} style={[styles.dot, { backgroundColor: index < step ? brand.colors.soleil : brand.colors.sable, opacity: index < step ? 1 : 0.35 }]} />
               ))}
             </View>
-            {onSkip ? (
-              <PressableScale onPress={onSkip} accessibilityRole="button" style={styles.skip} testID="trip-start-skip">
-                <Text variant="headline" style={{ color: brand.colors.sable }}>
-                  {t('trip.start.skip')}
-                </Text>
-              </PressableScale>
-            ) : null}
+            <View style={[styles.right, { gap: spacing.sm }]}>
+              {onSkip ? (
+                <PressableScale onPress={onSkip} accessibilityRole="button" style={styles.skip} testID="trip-start-skip">
+                  <Text variant="headline" style={{ color: brand.colors.sable }}>
+                    {t('trip.start.skip')}
+                  </Text>
+                </PressableScale>
+              ) : null}
+              <OnBand.Provider value>
+                <IconButton icon="earth" tone="primary" onPress={onGlobe} haptic="light" accessibilityLabel={t('trip.nearby.open')} testID="step-globe" />
+              </OnBand.Provider>
+            </View>
           </View>
           <View style={{ marginTop: spacing.md, gap: 2 }}>
             {caption ? (
@@ -115,8 +128,11 @@ const styles = StyleSheet.create({
   plane: { position: 'absolute', right: 22 },
   bar: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   back: { width: 44, height: 44, marginLeft: -10, alignItems: 'center', justifyContent: 'center' },
-  dots: { position: 'absolute', left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 6, pointerEvents: 'none' },
+  dots: { flexDirection: 'row', justifyContent: 'center', gap: 6, pointerEvents: 'none' },
+  dotsMiddle: { position: 'absolute', left: 0, right: 0 },
+  dotsBetween: { flex: 1 },
   dot: { width: 22, height: 6, borderRadius: 3 },
+  right: { flexDirection: 'row', alignItems: 'center' },
   skip: { minHeight: 44, minWidth: 44, alignItems: 'flex-end', justifyContent: 'center' },
   // Laisse la place de l'avion.
   caption: { marginRight: 104 },

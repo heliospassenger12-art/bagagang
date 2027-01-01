@@ -14,6 +14,7 @@ import {
   parseRoute,
   routeLabel,
   routeLegs,
+  withStop,
   routeSummary,
   routeTotal,
   stepNights,
@@ -24,6 +25,15 @@ import { destinationCityName } from './transport';
 const ROUTE = 'Lisbonne (2 nuits) → Porto (3 nuits) → Braga';
 
 describe('étapes écrites dans la destination', () => {
+  it('ajoute au bout l’étape choisie sur le globe', () => {
+    expect(withStop('', 'Rome')).toBe('Rome');
+    expect(withStop('Lisbonne', 'Porto')).toBe('Lisbonne → Porto');
+    expect(withStop(ROUTE, 'Vigo')).toBe(`${ROUTE} → Vigo`);
+    expect(withStop(ROUTE, 'Braga')).toBe(ROUTE);
+    const full = Array.from({ length: MAX_ROUTE_STOPS }, (_, n) => `Ville ${n}`).join(' → ');
+    expect(withStop(full, 'Vigo')).toBe(full);
+  });
+
   it('lit les étapes et leurs nuits', () => {
     expect(parseRoute(ROUTE)).toEqual([
       { name: 'Lisbonne', nights: 2 },

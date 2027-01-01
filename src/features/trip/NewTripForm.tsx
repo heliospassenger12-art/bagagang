@@ -1,11 +1,13 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { router } from 'expo-router';
+import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { ALL_COUNTRIES, knownDestination } from '@/data/destinations';
 import { skiResortByKey } from '@/data/ski';
 import { destinationDefaults, type Destination } from '@/domain/destinations';
-import { isRoadTrip, mainDestination } from '@/domain/roadTrip';
+import { isRoadTrip, mainDestination, withStop } from '@/domain/roadTrip';
 import { isSkiSeason } from '@/domain/skiResorts';
+import { listenForPick } from '@/features/globe/globePick';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { settledDestination } from '@/services/towns';
@@ -65,6 +67,15 @@ export function NewTripForm({ initialValues, onClose, autoFocus = false, extra, 
     patch({ ...(timezone ? { timezone } : {}), ...(currency ? { baseCurrency: currency } : {}) });
   };
 
+  // L'endroit choisi sur le globe arrive ici ; les dates et le reste ne bougent pas. Road trip : une étape de plus.
+  const receive = useEffectEvent((picked: string) => {
+    const destination = road ? withStop(values.destination, picked) : picked;
+    patch({ destination });
+    const known = knownDestination(mainDestination(destination));
+    if (known) recognize(known);
+  });
+  useEffect(() => listenForPick((picked) => receive(picked)), []);
+
   const isSki = useMemo(() => {
     if (road || !values.startDate) return false;
     const known = knownDestination(values.destination);
@@ -111,6 +122,7 @@ export function NewTripForm({ initialValues, onClose, autoFocus = false, extra, 
       title={t('trip.form.destination')}
       closing
       onBack={onClose}
+      onGlobe={() => router.push('/globe?pick=1')}
       footer={<Button title={t('trip.start.next')} variant="accent" onPress={() => void submit()} loading={submitting} size="lg" fullWidth testID="trip-submit" />}
       testID="trip-form"
       hero={

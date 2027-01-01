@@ -50,6 +50,7 @@ export const globe = {
   familyCount: '{name} : {count}',
   seePlaces: 'Voir les lieux',
   createTrip: 'Créer un voyage',
+  pick: 'Partir ici',
   idea: 'Idée de voyage',
   like: 'Ça me tente',
   liked: 'Dans mes idées',

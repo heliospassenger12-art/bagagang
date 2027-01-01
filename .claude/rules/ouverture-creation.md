@@ -54,7 +54,7 @@ paths:
   on les épingle en haut, « − » supprime pour le créateur seul après « Êtes-vous sûr ? » ; ordre et épingles sur ce téléphone seulement :
   `session.tripOrder`, `pinnedTripIds`, règles dans `tripOrder.ts`), puis de grandes tuiles de couleur à autocollant, deux par ligne, jamais de liste blanche (`HomeTiles`, `StickerTile`, `homeColors` : installer
   l'appli dans un navigateur, rejoindre, exemple avant le premier voyage, tops, globe ; l'avis est dans « Mon compte »). « Nouveau voyage » → TROIS QUESTIONS, une
-  par écran (`StepScreen` : bandeau Lagon, trois traits, un seul bouton, « Passer » si utile) : 1 « Où et quand ? »
+  par écran (`StepScreen` : bandeau Lagon, trois traits, un seul bouton, « Passer » si utile ; en haut à droite, le GLOBE, demande du 1er janvier : à la question 1 il s'ouvre en `/globe?pick=1`, « Partir ici » y remplit la destination (`globePick.ts`) sans toucher aux dates ni ouvrir un deuxième voyage, et ajoute une étape en road trip) : 1 « Où et quand ? »
   (`NewTripForm` : destination et dates, RIEN d'autre ; le nom est celui de la destination et se change dans « Modifier le
   voyage », seul usage de `TripForm` ; dates : UN calendrier pour les deux, `TripDatesCard` +
   `TripDatesSheet`, règles dans `dateRange.ts`, aussi dans « Modifier le voyage » (changer le départ garde le retour déjà choisi s'il vient encore après ; un jour passé est grisé et une ligne le dit, sans l'interdire) : il reste ouvert entre le départ et le

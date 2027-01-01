@@ -27,6 +27,10 @@ interface GlobeCardProps {
   onClose: () => void;
   onSeePlaces: (marker: GlobeMarker) => void;
   onCreateTrip: (destination: string) => void;
+  /** « Créer un voyage », ou « Partir ici » quand on choisit la destination d'un voyage en cours de création. */
+  createLabel: string;
+  /** On choisit une destination : ce bouton devient le principal. */
+  picking: boolean;
   onToggleLike: (marker: GlobeMarker) => void;
   onPickFamily: (family: PlaceFamily) => void;
   /** Ses bus et ses trams, là où ils roulent, ou le plan de ses lignes. */
@@ -41,7 +45,7 @@ function cityText(name: string): string {
 }
 
 /** Fiche du bas : la ville, l'idée ou le lieu choisi sur le globe (ou une simple invitation à toucher). */
-export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSeePlaces, onCreateTrip, onToggleLike, onPickFamily, onLive, onLayout }: GlobeCardProps) {
+export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSeePlaces, onCreateTrip, createLabel, picking, onToggleLike, onPickFamily, onLive, onLayout }: GlobeCardProps) {
   const { colors, spacing, radius } = useTheme();
   const frame = [
     styles.card,
@@ -112,11 +116,11 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
           ))}
         </ScrollView>
         <View style={[styles.row, { gap: spacing.sm }]}>
-          <Button title={t('globe.seePlaces')} size="sm" onPress={() => onSeePlaces(marker)} style={styles.flex} testID="globe-see-places" />
+          <Button title={t('globe.seePlaces')} size="sm" variant={picking ? 'secondary' : 'primary'} onPress={() => onSeePlaces(marker)} style={styles.flex} testID="globe-see-places" />
           <Button
-            title={t('globe.createTrip')}
+            title={createLabel}
             size="sm"
-            variant="secondary"
+            variant={picking ? 'primary' : 'secondary'}
             onPress={() => onCreateTrip(cityText(city.name))}
             style={styles.flex}
             testID="globe-create-trip"
@@ -162,7 +166,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
             style={styles.flex}
             testID="globe-like"
           />
-          <Button title={t('globe.createTrip')} size="sm" onPress={() => onCreateTrip(placeInCountry(idea.name, idea.country))} style={styles.flex} testID="globe-create-trip" />
+          <Button title={createLabel} size="sm" onPress={() => onCreateTrip(placeInCountry(idea.name, idea.country))} style={styles.flex} testID="globe-create-trip" />
         </View>
       </View>
     );
@@ -193,7 +197,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
           </Text>
         ) : null}
         {city ? (
-          <Button title={t('globe.createTrip')} size="sm" variant="secondary" onPress={() => onCreateTrip(cityText(city.name))} testID="globe-create-trip" />
+          <Button title={createLabel} size="sm" variant={picking ? 'primary' : 'secondary'} onPress={() => onCreateTrip(cityText(city.name))} testID="globe-create-trip" />
         ) : null}
       </View>
     );
@@ -224,7 +228,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
           {fly}
           {close}
         </View>
-        <Button title={t('globe.createTrip')} size="sm" onPress={() => onCreateTrip(resort.name)} testID="globe-create-trip" />
+        <Button title={createLabel} size="sm" onPress={() => onCreateTrip(resort.name)} testID="globe-create-trip" />
       </View>
     );
   }
@@ -247,7 +251,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
           {fly}
           {close}
         </View>
-        <Button title={t('globe.createTrip')} size="sm" onPress={() => onCreateTrip(placeInCountry(marker.label, marker.detail?.split(', ').at(-1) ?? ''))} testID="globe-create-trip" />
+        <Button title={createLabel} size="sm" onPress={() => onCreateTrip(placeInCountry(marker.label, marker.detail?.split(', ').at(-1) ?? ''))} testID="globe-create-trip" />
       </View>
     );
   }

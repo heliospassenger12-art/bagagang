@@ -1,4 +1,4 @@
-import { router, useIsFocused } from 'expo-router';
+import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
@@ -21,6 +21,7 @@ import { CategoryTiles, elevation, IconButton, InfoButton, useBackCloses, useSaf
 import { GlobeCard } from './GlobeCard';
 import { familyCounts, farMarkers, FILTER_ICONS, FILTER_TONES, GLOBE_FILTERS, isFamilyFilter, nearMarkers, type GlobeFilter, type GlobeMarker } from './globeData';
 import { GlobeEarth, HOME, type GlobeEarthHandle } from './GlobeEarth';
+import { givePick } from './globePick';
 import { GlobeSearch } from './GlobeSearch';
 
 /** Filtres du haut : l'icône au trait, pleine quand le filtre est choisi. */
@@ -161,9 +162,15 @@ export function GlobeScreen() {
     if (marker) pickPlace(marker, 'city');
   }, [pickPlace, selected]);
 
-  const createTrip = useCallback((destination: string) => {
-    router.push(`/trip/new?destination=${encodeURIComponent(destination)}`);
-  }, []);
+  // Ouvert depuis « Où et quand ? » : l'endroit choisi y revient, sans ouvrir un deuxième voyage.
+  const picking = useLocalSearchParams<{ pick?: string }>().pick === '1';
+  const createTrip = useCallback(
+    (destination: string) => {
+      if (picking && router.canGoBack() && givePick(destination)) return router.back();
+      router.push(`/trip/new?destination=${encodeURIComponent(destination)}`);
+    },
+    [picking],
+  );
 
   const toggleLike = useCallback(
     (marker: GlobeMarker) => {
@@ -267,6 +274,8 @@ export function GlobeScreen() {
             onClose={() => setSelected(null)}
             onSeePlaces={seePlaces}
             onCreateTrip={createTrip}
+            picking={picking}
+            createLabel={t(picking ? 'globe.pick' : 'globe.createTrip')}
             onToggleLike={toggleLike}
             onPickFamily={(family: PlaceFamily) => pickFilter(filter === family ? 'all' : family)}
             onLive={(network) => router.push(`/live/${network}`)}
