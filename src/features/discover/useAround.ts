@@ -3,6 +3,7 @@ import { useEffect, useMemo } from 'react';
 import { areaFor, countriesAround } from '@/data/aroundAreas';
 import { catalogCityFor, catalogPlacesNear, catalogPlacesOf } from '@/data/catalog';
 import { knownDestination } from '@/data/destinations';
+import { ISLAND_REACH } from '@/data/islandReach';
 import { placesAround } from '@/domain/aroundPlaces';
 import { isZone } from '@/domain/destinations';
 import type { GeoPoint } from '@/domain/itinerary';
@@ -22,7 +23,7 @@ export interface Around {
 }
 
 /** Une ville du catalogue qui a moins de lieux que cela est complétée. */
-const THIN = 40;
+const THIN = 60;
 /** Assez de lieux tout près : inutile d'aller chercher à cent kilomètres. */
 const ENOUGH = 12;
 const NO_TILES: string[] = [];
@@ -61,11 +62,11 @@ export function useAround(destination: string): Around | null {
   return useMemo(() => {
     const center = area?.center ?? point;
     if (!center || full) return null;
-    const sights = sightsNear(tiles.flatMap((tile) => byTile[tile] ?? []), center);
+    const sights = sightsNear(tiles.flatMap((tile) => byTile[tile] ?? []), center, ISLAND_REACH);
     const near = city || area ? sights : withStayPlaces(catalogPlacesNear(center, SIGHT_KM), sights);
     if (city || (!wide && near.length >= ENOUGH)) return { center, places: near, reachKm: SIGHT_KM };
     if (countries.length === 0) return null;
-    const far = placesAround(countries.flatMap((country) => byCountry[country] ?? []), area, center);
+    const far = placesAround(countries.flatMap((country) => byCountry[country] ?? []), area, center, ISLAND_REACH);
     return { center, places: withStayPlaces(near, far.places), reachKm: far.reachKm };
   }, [city, full, area, wide, point, countries, tiles, byCountry, byTile]);
 }

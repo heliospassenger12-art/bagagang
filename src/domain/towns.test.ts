@@ -49,6 +49,14 @@ describe('toutes les villes', () => {
     expect(exactTown('Lyon', both)?.country).toBe('US');
   });
 
+  it('la ville à laquelle on pense d’abord passe devant une plus grande ; les autres restent proposées', () => {
+    const both = readTowns([['Queenstown', 'ZA', '', -31.9, 26.9, 118599, ''], ['Queenstown (Otago)', 'NZ', 'Otago', -45, 168.7, 10442, '', '*'], ['Dover', 'US', '', 39.2, -75.5, 38000, ''], ['Douvres', 'GB', '', 51.1, 1.3, 41709, '', 'Dover', '*']]);
+    expect(exactTown('Queenstown', both)?.country).toBe('NZ');
+    expect(exactTown('Queenstown', both)?.aliases).toEqual([]);
+    expect(homonyms('Queenstown', 'NZ', both, exactTown('Queenstown', both)).map((town) => town.country)).toEqual(['ZA']);
+    expect(exactTown('Dover', both)?.country).toBe('GB');
+  });
+
   it('n’écrit pas deux fois la région', () => {
     expect(regionBeside('Gordes (Vaucluse)', 'Vaucluse')).toBe('');
     expect(regionBeside('Annecy', 'Haute-Savoie')).toBe('Haute-Savoie');

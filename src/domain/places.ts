@@ -147,6 +147,8 @@ export interface Place extends GeoPoint {
   escaleStars: 1 | 2 | 3 | 4 | 5 | null;
   /** Popularité mesurée (docs/popularite), sur l'échelle du nombre d'articles Wikipédia : départage deux lieux. */
   fame?: number;
+  /** La même, pour un lieu écrit à la main : elle sert au classement seul, il garde ses étoiles. */
+  renown?: number;
   /** Réservation conseillée. */
   bookingAdvised: boolean;
   source: PlaceSource;
@@ -278,13 +280,15 @@ export interface RankedPlace {
 /** Note d'adéquation d'un lieu (0 à 100) : goûts du groupe, coup de cœur Escale, proximité, envies. */
 /**
  * Un restaurant n'a pas de renommée relevée : ce que l'on sait de lui l'aide à passer devant le café le plus proche, jamais une note. Plats
- * d'ici, label officiel, un site, un menu, des horaires ; une chaîne n'y gagne rien.
+ * d'ici, label officiel, un site, un menu, des horaires ; une chaîne passe après.
  */
 const VERY_KNOWN = 45;
 const ACROSS_TOWN = 10_000;
 
 function tablePart(place: Place): number {
-  if (!EATING_KINDS.includes(place.kind) || place.brand) return 0;
+  if (!EATING_KINDS.includes(place.kind)) return 0;
+  // On ne part pas à Auckland pour une enseigne qu'on a chez soi.
+  if (place.brand) return -0.1;
   // Un nom qu'on ne sait pas lire (« 十二颯 », sans écriture latine dans la carte) reste, mais après ceux qu'on peut demander à un passant.
   return (LATIN.test(place.name) ? 0 : -0.2) + (place.label ? 0.35 : 0) + (place.themes.includes('localFood') ? 0.2 : 0) + (place.website ? 0.08 : 0) + (place.menu ? 0.05 : 0) + (place.hours ? 0.04 : 0);
 }
@@ -317,8 +321,9 @@ export function scorePlace(
   // au pied du centre ne doit pas devancer un lieu célèbre à dix minutes). 5 étoiles = 1 ; 1 étoile = 0,35 ; sans note = 0,15.
   // Notoriété relevée : plus fine que les étoiles (le château d'une petite ville a peu d'articles, mais plus que ses voisins).
   // Un stade est lu pour ses matchs, pas pour sa visite : il ne passe pas devant la Mosquée bleue (Istanbul).
-  const fame = place.kind === 'stadium' && place.fame !== undefined ? place.fame / 4 : place.fame;
-  const starPart = fame !== undefined ? 0.35 + 0.65 * Math.min(1, Math.log2(1 + fame) / 6.5) : place.escaleStars ? 0.35 + (0.65 * (place.escaleStars - 1)) / 4 : 0.15 + tablePart(place);
+  const fame = place.kind === 'stadium' && place.fame !== undefined ? place.fame / 4 : (place.fame ?? place.renown);
+  const picked = place.fame === undefined && place.escaleStars ? 0.35 + (0.65 * (place.escaleStars - 1)) / 4 : 0;
+  const starPart = fame !== undefined ? Math.max(picked, 0.35 + 0.65 * Math.min(1, Math.log2(1 + fame) / 6.5)) : picked || 0.15 + tablePart(place);
   // Un lieu très connu vaut de traverser la ville : ses dix premiers kilomètres ne comptent pas (le Sensō-ji de Tokyo est à dix de la mairie).
   const far = distanceMeters === null ? null : Math.max(0, distanceMeters - ((fame ?? 0) >= VERY_KNOWN ? ACROSS_TOWN : 0));
   const distancePart = far === null ? 0.5 : Math.max(0, 1 - far / (radiusKm * 1000));
@@ -346,7 +351,7 @@ export function rankPlaces(places: readonly Place[], options: RankOptions): Rank
     (a, b) =>
       b.score - a.score ||
       // À note égale, le plus connu (à New York, tout ce qui est très célèbre a la même note), puis le plus proche.
-      (b.place.fame ?? 0) - (a.place.fame ?? 0) ||
+      (b.place.fame ?? b.place.renown ?? 0) - (a.place.fame ?? a.place.renown ?? 0) ||
       (a.distanceMeters ?? 0) - (b.distanceMeters ?? 0) ||
       a.place.name.localeCompare(b.place.name, 'fr'),
   );

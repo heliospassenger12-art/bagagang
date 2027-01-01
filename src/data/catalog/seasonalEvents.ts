@@ -1,11 +1,110 @@
 /**
  * FICHIER GÉNÉRÉ par `docs/destinations/events.py` depuis `events.json` — ne pas l'éditer à la main.
- * Rendez-vous éphémères : 214 fêtes, festivals et marchés dans 128 villes. Texte : début de l'article
+ * Rendez-vous éphémères : 241 fêtes, festivals et marchés dans 153 villes. Texte : début de l'article
  * Wikipédia (fr), CC BY-SA 4.0. Période : relevée dans le même article, citation vérifiée mot pour mot.
  */
 import type { SeasonalEvent } from '@/domain/seasonalEvents';
 
 export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
+ {
+  "id": "accra-homowo",
+  "city": "accra",
+  "name": "Homowo",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "localFood",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 8
+   },
+   "until": {
+    "month": 9
+   }
+  },
+  "description": "Homowo est un festival célébré par le peuple Ga au Ghana. Le festival est célébré chaque année en Ga-Mashie (la principale circonscription Ga) entre août et septembre dans le souvenir de la famine qui s'est produite pendant l’histoire précoloniale.",
+  "wikipedia": "Homowo",
+  "at": [
+   5.558,
+   -0.2011
+  ]
+ },
+ {
+  "id": "addis-abeba-mesqel-fete-de-la-vraie-croix",
+  "city": "addis-abeba",
+  "name": "Mesqel (fête de la Vraie Croix)",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "09-27",
+   "until": "09-27"
+  },
+  "description": "Mesqel (ge'ez: መሰቀል, français: Fête de la Vraie Croix) est une fête célébrée le 27 septembre par l'Église éthiopienne orthodoxe et par l'Église érythréenne orthodoxe. Célébrée depuis plus de 1600 ans en Éthiopie, elle commémore la découverte de la Vraie Croix par l'Impératrice Hélène.",
+  "wikipedia": "Mesqel",
+  "at": [
+   9.03,
+   38.74
+  ]
+ },
+ {
+  "id": "adelaide-adelaide-fringe",
+  "city": "adelaide",
+  "name": "Adelaide Fringe",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2,
+    "part": "mid"
+   },
+   "until": {
+    "month": 3,
+    "part": "mid"
+   }
+  },
+  "description": "L'Adelaide Fringe (initialement Adelaide Fringe Festival), créé en 1960, est le deuxième plus grand festival artistique du monde (après l'Edinburgh Festival Fringe), qui se tient chaque année entre la mi-février et la mi-mars en partie dans la capitale sud-australienne Adélaïde.",
+  "wikipedia": "Adelaide Fringe",
+  "at": [
+   -34.9275,
+   138.6
+  ]
+ },
+ {
+  "id": "adelaide-festival-d-adelaide",
+  "city": "adelaide",
+  "name": "Festival d'Adélaïde",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 3
+   },
+   "until": {
+    "month": 3
+   }
+  },
+  "description": "Le Festival des arts d'Adélaïde, également connu sous le nom de Festival d'Adélaïde, est un festival artistique qui se déroule chaque année en mars dans la capitale de l'Australie-Méridionale, Adélaïde.",
+  "wikipedia": "Festival d'Adélaïde",
+  "at": [
+   -34.9275,
+   138.6
+  ]
+ },
  {
   "id": "aguascalientes-feria-de-san-marcos",
   "city": "aguascalientes",
@@ -448,6 +547,34 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "bourail-foire-de-bourail",
+  "city": "bourail",
+  "name": "Foire de Bourail",
+  "kind": "market",
+  "themes": [
+   "localFood",
+   "family",
+   "localCulture"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 8,
+    "part": "mid"
+   },
+   "until": {
+    "month": 8,
+    "part": "mid"
+   }
+  },
+  "description": "La Foire de Bourail est une manifestation agricole et culturelle organisée à Bourail, en Nouvelle-Calédonie. Créée en 1977, elle se tient au mois d’août et constitue l’un des événements les plus populaires du territoire.",
+  "wikipedia": "Foire de Bourail",
+  "at": [
+   -21.568,
+   165.4975
+  ]
+ },
+ {
   "id": "bruges-procession-du-saint-sang",
   "city": "bruges",
   "name": "Procession du Saint-Sang",
@@ -692,6 +819,32 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "carthage-festival-international-de-carthage",
+  "city": "carthage",
+  "name": "Festival international de Carthage",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife",
+   "history"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7
+   },
+   "until": {
+    "month": 8
+   }
+  },
+  "description": "Le Festival international de Carthage (arabe : مهرجان قرطاج الدولي) est un festival annuel de musique, théâtre et danse, ayant lieu aux mois de juillet et août, depuis 1964, dans la ville côtière de Carthage (Tunisie).",
+  "wikipedia": "Festival international de Carthage",
+  "at": [
+   36.858,
+   10.3309
+  ]
+ },
+ {
   "id": "carthagene-des-indes-festival-du-film-de-carthagene",
   "city": "carthagene-des-indes",
   "name": "Festival du film de Carthagène",
@@ -715,6 +868,33 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    10.4236,
    -75.5253
+  ]
+ },
+ {
+  "id": "casablanca-jazzablanca",
+  "city": "casablanca",
+  "name": "Jazzablanca",
+  "kind": "festival",
+  "themes": [
+   "nightlife",
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7,
+    "part": "early"
+   },
+   "until": {
+    "month": 7,
+    "part": "early"
+   }
+  },
+  "description": "Jazzablanca est un festival international de jazz organisé annuellement à Casablanca, au Maroc, depuis 2006.",
+  "wikipedia": "Jazzablanca",
+  "at": [
+   33.5785,
+   -7.6066
   ]
  },
  {
@@ -1154,6 +1334,87 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Edinburgh Military Tattoo"
  },
  {
+  "id": "el-jem-festival-de-musique-symphonique-d-el-jem",
+  "city": "el-jem",
+  "name": "Festival de musique symphonique d'El Jem",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "history",
+   "monuments"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6,
+    "part": "late"
+   },
+   "until": {
+    "month": 9,
+    "part": "mid"
+   }
+  },
+  "description": "Le Festival international de musique symphonique d'El Jem (arabe : المهرجان الدولي للموسيقى السمفونية بالجم) est un festival de musique symphonique qui se tient chaque été dans la ville tunisienne d'El Jem depuis 1986.",
+  "wikipedia": "Festival international de musique symphonique d'El Jem",
+  "at": [
+   35.3,
+   10.71
+  ]
+ },
+ {
+  "id": "essaouira-festival-gnaoua-d-essaouira",
+  "city": "essaouira",
+  "name": "Festival Gnaoua d'Essaouira",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6
+   },
+   "until": {
+    "month": 6
+   }
+  },
+  "description": "Le Festival Gnaoua et Musiques du Monde est un festival de musique marocain créé en 1998 afin de mettre en valeur la culture des Gnaoua.",
+  "wikipedia": "Festival Gnaoua et Musiques du monde",
+  "at": [
+   31.5131,
+   -9.7698
+  ]
+ },
+ {
+  "id": "fes-festival-de-fes-des-musiques-sacrees-du-monde",
+  "city": "fes",
+  "name": "Festival de Fès des musiques sacrées du monde",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "art",
+   "history"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6,
+    "part": "early"
+   },
+   "until": {
+    "month": 6,
+    "part": "early"
+   }
+  },
+  "description": "Le Festival de Fès des musiques sacrées du monde a lieu chaque année au début de juin dans la ville de Fès, au Maroc.",
+  "wikipedia": "Festival de Fès des musiques sacrées du monde",
+  "at": [
+   34.05,
+   -4.983
+  ]
+ },
+ {
   "id": "florence-calcio-storico",
   "city": "florence",
   "name": "Calcio storico",
@@ -1292,6 +1553,27 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "goroka-goroka-show",
+  "city": "goroka",
+  "name": "Goroka Show",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "09-16",
+   "until": "09-16"
+  },
+  "description": "Le Goroka Show (rassemblement tribal et événement culturel) a lieu chaque année à l'occasion de la fête de l'Indépendance du pays (le 16 septembre).",
+  "wikipedia": "Goroka",
+  "at": [
+   -6.0833,
+   145.3833
+  ]
+ },
+ {
   "id": "gramado-festival-du-film-de-gramado",
   "city": "gramado",
   "name": "Festival du film de Gramado",
@@ -1313,6 +1595,31 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    -29.3789,
    -50.8739
+  ]
+ },
+ {
+  "id": "grand-bassin-maha-shivaratri-a-grand-bassin",
+  "city": "grand-bassin",
+  "name": "Maha Shivaratri à Grand Bassin",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2
+   },
+   "until": {
+    "month": 3
+   }
+  },
+  "description": "Elle a lieu une fois par an, vers février-mars dans le calendrier grégorien, durant le mois de Magha ou Phalguna en Inde. Maha Shivaratri à l'Île Maurice consiste principalement à jeûner et à marcher en procession vers le lac sacré de Grand Bassin.",
+  "wikipedia": "Mahashivaratri",
+  "at": [
+   -20.4181,
+   57.4919
   ]
  },
  {
@@ -1752,6 +2059,56 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    -0.9333,
    -78.6167
+  ]
+ },
+ {
+  "id": "le-caire-festival-international-du-film-du-caire",
+  "city": "le-caire",
+  "name": "Festival international du film du Caire",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 11
+   },
+   "until": {
+    "month": 11
+   }
+  },
+  "description": "Le festival international du film du Caire (arabe : مهرجان القاهرة السينمائي الدولي ou CIFF pour Cairo International Film Festival) est un festival de cinéma annuel fondé en 1976 qui se déroule en Égypte au Caire pendant dix jours au mois de novembre.",
+  "wikipedia": "Festival international du film du Caire",
+  "at": [
+   30.0446,
+   31.2456
+  ]
+ },
+ {
+  "id": "le-tampon-florileges",
+  "city": "le-tampon",
+  "name": "Florilèges",
+  "kind": "market",
+  "themes": [
+   "nature",
+   "shopping",
+   "family"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 10
+   },
+   "until": {
+    "month": 10
+   }
+  },
+  "description": "Les Florilèges sont une manifestation commerciale et foraine annuelle, devenue traditionnelle, de la commune réunionnaise du Tampon.",
+  "wikipedia": "Florilèges",
+  "at": [
+   -21.2781,
+   55.5153
   ]
  },
  {
@@ -2286,6 +2643,59 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "marrakech-festival-international-du-film-de-marrakech",
+  "city": "marrakech",
+  "name": "Festival international du film de Marrakech",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 9,
+    "part": "late"
+   },
+   "until": {
+    "month": 12,
+    "part": "mid"
+   }
+  },
+  "description": "Ce festival, qui se déroule chaque année sur plusieurs jours dans le courant de l’automne, rassemble de nombreuses personnalités du cinéma de renommée internationale, et a vu à la présidence de son jury des personnes telles que Francis Ford Coppola, Martin Scorsese, Roman Polanski ou encore Emir Kusturica.",
+  "wikipedia": "Festival international du film de Marrakech",
+  "at": [
+   31.6295,
+   -7.9811
+  ]
+ },
+ {
+  "id": "marrakech-festival-national-des-arts-populaires",
+  "city": "marrakech",
+  "name": "Festival national des arts populaires",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6,
+    "part": "late"
+   },
+   "until": {
+    "month": 9,
+    "part": "mid"
+   }
+  },
+  "description": "Le Festival National des Arts Populaires du Maroc est une manifestation folklorique créée par le roi du Maroc Mohammed V en 1959. Ce festival a pour objectif la mise en lumière des traditions ancestrales de chaque région du pays à l’époque de la décolonisation.",
+  "wikipedia": "Festival national des arts populaires de Marrakech",
+  "at": [
+   31.6295,
+   -7.9811
+  ]
+ },
+ {
   "id": "marseille-fete-de-la-musique",
   "city": "marseille",
   "name": "Fête de la musique",
@@ -2325,6 +2735,29 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    27.4935,
    77.6821
+  ]
+ },
+ {
+  "id": "melbourne-melbourne-cup",
+  "city": "melbourne",
+  "name": "Melbourne Cup",
+  "kind": "sport",
+  "themes": [
+   "sport"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 11,
+   "nth": 1,
+   "weekday": 2,
+   "from": 0,
+   "until": 0
+  },
+  "description": "La Melbourne Cup est une course hippique de plat qui se déroule le premier mardi de novembre à Melbourne. C'est la principale compétition hippique d'Australie. La première édition s'est tenue en 1861.",
+  "wikipedia": "Melbourne Cup",
+  "at": [
+   -37.8142,
+   144.9683
   ]
  },
  {
@@ -3063,6 +3496,31 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "ouidah-vodun-days-fete-du-vodoun",
+  "city": "ouidah",
+  "name": "Vodun Days (fête du vodoun)",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history",
+   "photo"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 1,
+   "nth": 2,
+   "weekday": 5,
+   "from": 0,
+   "until": 0
+  },
+  "description": "La religion traditionnelle, profondément ancrée dans les pratiques spirituelles du Bénin, est mise à l'honneur à travers les Vodun Days. La première édition de cet événement a eu lieu à Ouidah les 9 et 10 janvier 2024.",
+  "wikipedia": "Vodun Days",
+  "at": [
+   6.3667,
+   2.0833
+  ]
+ },
+ {
   "id": "palermo-fete-de-sainte-rosalie",
   "city": "palermo",
   "name": "Fête de Sainte-Rosalie",
@@ -3078,6 +3536,31 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "La fête de Sainte-Rosalie (en italien : Festino di Santa Rosalia ; en sicilien : Fistinu di Santa Rusulia) est une fête religieuse annuelle célébrée à Palerme chaque année du 10 au 15 juillet depuis 1624.",
   "wikipedia": "Fête de Sainte-Rosalie"
+ },
+ {
+  "id": "papeete-heiva-i-tahiti",
+  "city": "papeete",
+  "name": "Heiva i Tahiti",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7
+   },
+   "until": {
+    "month": 7
+   }
+  },
+  "description": "Le Heiva i Tahiti est une manifestation culturelle traditionnelle qui a lieu chaque année au mois de juillet à Tahiti. Créé en 1881 sous le nom de Tiurai, il accueille des compétitions de chants et danses traditionnelles polynésiennes. La 130e édition a eu lieu en juillet 2012.",
+  "wikipedia": "Heiva i Tahiti",
+  "at": [
+   -17.535,
+   -149.5696
+  ]
  },
  {
   "id": "paramaribo-ketikoti",
@@ -3685,6 +4168,56 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "rabat-mawazine",
+  "city": "rabat",
+  "name": "Mawazine",
+  "kind": "festival",
+  "themes": [
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 5
+   },
+   "until": {
+    "month": 6
+   }
+  },
+  "description": "Le Festival Mawazine est un événement musical majeur qui se tient chaque année à Rabat et Salé, au Maroc, depuis 2001. Créé sous l'impulsion de l'association Maroc Cultures, il célèbre la diversité musicale mondiale en réunissant des artistes de renommée internationale et des talents émergents.",
+  "wikipedia": "Festival Mawazine",
+  "at": [
+   34.0211,
+   -6.8414
+  ]
+ },
+ {
+  "id": "raiatea-hawaiki-nui-va-a",
+  "city": "raiatea",
+  "name": "Hawaiki Nui Va'a",
+  "kind": "sport",
+  "themes": [
+   "sport",
+   "water",
+   "localCulture"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 10
+   },
+   "until": {
+    "month": 11
+   }
+  },
+  "description": "Elle se tient en octobre ou novembre, dans l'archipel des îles Sous-le-Vent, en Polynésie française. La première étape relie Huahine à Raiatea : c'est une course de haute mer d'une distance de 44,5 km, sans changement d'équipe.",
+  "wikipedia": "Hawaiki nui va'a",
+  "at": [
+   -16.82,
+   -151.44
+  ]
+ },
+ {
   "id": "rio-de-janeiro-carnaval-de-rio",
   "city": "rio-de-janeiro",
   "name": "Carnaval de Rio",
@@ -3771,6 +4304,30 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    45.3056,
    -73.2536
+  ]
+ },
+ {
+  "id": "saint-pierre-de-la-reunion-sakifo",
+  "city": "saint-pierre-de-la-reunion",
+  "name": "Sakifo",
+  "kind": "festival",
+  "themes": [
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6
+   },
+   "until": {
+    "month": 6
+   }
+  },
+  "description": "Le Sakifo Musik Festival est créé en 2004 dans la petite cité balnéaire de Saint-Leu sur l’île de la Réunion. Le festival mélange publics des musiques électroniques, des musiques du monde, du rock, du reggae, de la chanson française, du séga, du maloya.",
+  "wikipedia": "Sakifo Musik Festival",
+  "at": [
+   -21.3419,
+   55.4778
   ]
  },
  {
@@ -4389,6 +4946,58 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   ]
  },
  {
+  "id": "sydney-sydney-mardi-gras",
+  "city": "sydney",
+  "name": "Sydney Mardi Gras",
+  "kind": "festival",
+  "themes": [
+   "nightlife",
+   "art",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2,
+    "part": "early"
+   },
+   "until": {
+    "month": 3,
+    "part": "early"
+   }
+  },
+  "description": "Sydney Mardi Gras (aussi appelé Sydney Gay and Lesbian Mardi Gras), est à la fois un festival et aussi un défilé annuel, qui se déroule à Sydney, Australie, ce dernier étant l'équivalent de la « Gay Pride » dans les pays anglophones et à la « Marche des fiertés » en France.",
+  "wikipedia": "Sydney Mardi Gras",
+  "at": [
+   -33.8561,
+   151.1925
+  ]
+ },
+ {
+  "id": "tamworth-tamworth-country-music-festival",
+  "city": "tamworth",
+  "name": "Tamworth Country Music Festival",
+  "kind": "festival",
+  "themes": [
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1
+   },
+   "until": {
+    "month": 1
+   }
+  },
+  "description": "En 1973 eut lieu la première cérémonie des Country Music Awards qui devient vite l'Australian Country Music Festival, organisé chaque année pendant dix jours en janvier.",
+  "wikipedia": "Tamworth (Australie)",
+  "at": [
+   -31.0833,
+   150.9167
+  ]
+ },
+ {
   "id": "telluride-festival-du-film-de-telluride",
   "city": "telluride",
   "name": "Festival du film de Telluride",
@@ -4410,6 +5019,31 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    37.9392,
    -107.8163
+  ]
+ },
+ {
+  "id": "timgad-festival-de-timgad",
+  "city": "timgad",
+  "name": "Festival de Timgad",
+  "kind": "festival",
+  "themes": [
+   "nightlife",
+   "history"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 7
+   },
+   "until": {
+    "month": 7
+   }
+  },
+  "description": "Le Festival international de musique de Timgad (en arabe : مهرجان تيمقاد الدولي) est un festival culturel organisé chaque année sur le site archéologique de Timgad dans la wilaya de Batna, en Algérie.",
+  "wikipedia": "Festival international de musique de Timgad",
+  "at": [
+   35.4848,
+   6.4687
   ]
  },
  {
@@ -4521,6 +5155,30 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "La Fête de la musique a lieu à travers le monde le 21 juin (date qui coïncide le plus souvent avec le solstice d'été dans l'hémisphère nord et le jour le plus long), principalement le soir et la nuit jusqu'au lendemain matin.",
   "wikipedia": "Fête de la musique"
+ },
+ {
+  "id": "tunis-journees-cinematographiques-de-carthage",
+  "city": "tunis",
+  "name": "Journées cinématographiques de Carthage",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 10
+   },
+   "until": {
+    "month": 11
+   }
+  },
+  "description": "Les Journées cinématographiques de Carthage (arabe : أيام قرطاج السينمائية) ou JCC sont un festival de cinéma créé en 1966. Il se tient à Tunis, capitale de la Tunisie, et a lieu au mois d'octobre ou de novembre tous les ans depuis 2015.",
+  "wikipedia": "Journées cinématographiques de Carthage",
+  "at": [
+   36.7975,
+   10.1659
+  ]
  },
  {
   "id": "valencia-fallas",
@@ -4713,6 +5371,27 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "at": [
    -33.0245,
    -71.5518
+  ]
+ },
+ {
+  "id": "waitangi-waitangi-day",
+  "city": "waitangi",
+  "name": "Waitangi Day",
+  "kind": "celebration",
+  "themes": [
+   "history",
+   "localCulture"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "02-06",
+   "until": "02-06"
+  },
+  "description": "Waitangi Day est la fête nationale de la Nouvelle-Zélande. C'est un jour férié observé dans tout le pays le 6 février en honneur de la signature du traité de Waitangi le 6 février 1840.",
+  "wikipedia": "Waitangi Day",
+  "at": [
+   -35.2661,
+   174.08
   ]
  },
  {

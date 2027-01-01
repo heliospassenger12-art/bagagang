@@ -23,6 +23,8 @@ export interface Town extends Destination {
   region: string;
   point: GeoPoint;
   population: number;
+  /** Celle à laquelle on pense d'abord, malgré un homonyme plus grand (docs/villes/celebres.json) : Queenstown, Bonifacio. */
+  first?: true;
 }
 
 /** Fichiers où chercher ce qui est tapé : « Annecy » → « an », « st malo » → « st » et « sa » ; rien sous deux lettres. */
@@ -51,12 +53,15 @@ const EUROPE = new Set(
 const near = ({ country, population }: Pick<Town, 'country' | 'population'>): number => (country === 'FR' ? 10 : EUROPE.has(country) ? 3 : 1) * population;
 /** Une ville de France de cette taille est la première à laquelle on pense ici : « Valence » seul est celle de la Drôme. */
 const GREAT = 50_000;
+/** Une ville marquée comme la première pèse au moins autant qu'une très grande. */
+const FIRST = 1_000_000;
 
 /**
  * Un nom seul, c'est la ville la plus connue vue d'ici : « Bayonne » et « Valence » sont en France, « Sagres » au Portugal, sauf si l'autre
  * est bien plus grande (« Lagos » au Nigeria, « Vienne » en Autriche, « Bruges » en Belgique).
  */
-export const renown = (town: Pick<Town, 'country' | 'population'>): number => (town.country === 'FR' && town.population >= GREAT ? 5 : 1) * near(town);
+export const renown = (town: Pick<Town, 'country' | 'population' | 'first'>): number =>
+  Math.max(town.first ? FIRST : 0, (town.country === 'FR' && town.population >= GREAT ? 5 : 1) * near(town));
 
 /** Relit un fichier ; une ligne abîmée est sautée. Les plus peuplées d'abord, celles de France et d'Europe un peu avant. */
 export function readTowns(json: unknown): Town[] {
@@ -73,7 +78,8 @@ export function readTowns(json: unknown): Town[] {
         region,
         point: { latitude, longitude },
         population: typeof population === 'number' ? population : 0,
-        aliases: aliases.filter(isText),
+        aliases: aliases.filter((alias): alias is string => isText(alias) && alias !== '*'),
+        ...(aliases.includes('*') ? { first: true as const } : null),
         ...(isText(timezone) && timezone ? { timezone } : null),
       },
     ];
@@ -126,7 +132,7 @@ function townNamed({ name, inside, after }: PlaceQuery, towns: readonly Town[], 
   if (full === name) {
     // « Busan » est aussi un village du Yémen : l'autre écriture d'une ville bien plus connue (Pusan, 3 millions) passe devant.
     const first = own[0];
-    const town = first && others[0] && farBetterKnown(others[0], first) ? others[0] : (first ?? others[0] ?? null);
+    const town = first && others[0] && ((others[0].first && !first.first) || farBetterKnown(others[0], first)) ? others[0] : (first ?? others[0] ?? null);
     return town && hints.length === 0 ? (everydayName(name, town, towns) ?? town) : town;
   }
   // « st malo », « st louis » : la plus grande, mais ce qui s'écrit vraiment ainsi compte triple.

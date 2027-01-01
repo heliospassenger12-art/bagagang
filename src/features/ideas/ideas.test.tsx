@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'test-renderer';
 
 import type { CountryIdeas, CountryTile, Idea, IdeaLists } from '@/domain/ideas';
 import type { Place } from '@/domain/places';
+import type { CommonsPhoto } from '@/domain/placePhotos';
 import { readSight } from '@/domain/sights';
 import type { IdeaPage } from '@/services/ideas';
 
@@ -84,8 +85,8 @@ jest.mock('@/ui', () => {
   };
 });
 
-const photo = ['Lac.jpg', '5a', 'Quelqu’un', 'CC BY-SA 4.0', 960, 640];
-const idea = (id: number, name: string, extra: readonly unknown[] = []): Idea => ({ ...readSight(['castle', `Q${id}`, name, 27.1, 78, 90, photo, ...extra])!, country: 'IN', town: 'Agra' });
+const photo: CommonsPhoto = ['Lac.jpg', '5a', 'Quelqu’un', 'CC BY-SA 4.0', 960, 640];
+const idea = (id: number, name: string, extra: readonly unknown[] = []): Idea => ({ ...readSight(['castle', `Q${id}`, name, 27.1, 78, 90, photo, ...extra])!, photo, country: 'IN', town: 'Agra' });
 const sights = [1, 2, 3, 4].map((id) => idea(id, `Lieu ${id}`));
 const odd = [idea(9, 'Drôle de tour', ['tour penchée'])];
 

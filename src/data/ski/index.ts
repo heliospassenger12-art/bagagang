@@ -1,6 +1,6 @@
 /**
- * Stations de ski d'Europe, d'Amérique et d'Asie prêtes à l'emploi. Les lignes de `resorts.ts`, `resortsAmerica.ts` et
- * `resortsAsia.ts` (GÉNÉRÉS) ne sont décodées qu'au premier besoin : l'app ne paie rien au démarrage.
+ * Stations de ski du monde entier prêtes à l'emploi. Les lignes de `resorts.ts` (Europe), `resortsAmerica.ts`, `resortsAsia.ts` et
+ * `resortsSouth.ts` (Océanie, Afrique), GÉNÉRÉS, ne sont décodées qu'au premier besoin : l'app ne paie rien au démarrage.
  */
 import { TIMEZONES } from '@/data/timezones';
 import { decodeSkiResort, findSkiResort, skiResortAsDestination, type SkiResort } from '@/domain/skiResorts';
@@ -9,6 +9,7 @@ import type { Destination } from '@/domain/destinations';
 import { SKI_RESORT_ROWS } from './resorts';
 import { SKI_AMERICA_ROWS } from './resortsAmerica';
 import { SKI_ASIA_ROWS } from './resortsAsia';
+import { SKI_SOUTH_ROWS } from './resortsSouth';
 
 export { SKI_RESORTS_DATE } from './resorts';
 
@@ -28,17 +29,20 @@ const SPOKEN: Readonly<Record<string, readonly string[]>> = {
   Q3497349: ['Mont-Tremblant'],
 };
 
+/** Une station au nom court d'une vraie ville : « Brighton » est en Angleterre, « Alta » en Norvège. La station garde son nom entier. */
+const FULL_NAME: Readonly<Record<string, string>> = { Q2840279: 'Alta Ski Area', Q4967720: 'Brighton Ski Resort' };
+
 let decoded: readonly SkiResort[] | null = null;
 let asDestinations: readonly Destination[] | null = null;
 
 /** Toutes les stations relevées. */
 export function skiResorts(): readonly SkiResort[] {
   if (!decoded) {
-    decoded = [...SKI_RESORT_ROWS, ...SKI_AMERICA_ROWS, ...SKI_ASIA_ROWS].map((row) => {
+    decoded = [...SKI_RESORT_ROWS, ...SKI_AMERICA_ROWS, ...SKI_ASIA_ROWS, ...SKI_SOUTH_ROWS].map((row) => {
       const resort = decodeSkiResort(row);
       const spoken = SPOKEN[resort.id];
       const timezone = TIMEZONES[resort.id];
-      return { ...resort, ...(spoken ? { aliases: [...resort.aliases, ...spoken] } : null), ...(timezone ? { timezone } : null) };
+      return { ...resort, name: FULL_NAME[resort.id] ?? resort.name, ...(spoken ? { aliases: [...resort.aliases, ...spoken] } : null), ...(timezone ? { timezone } : null) };
     });
   }
   return decoded;

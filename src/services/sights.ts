@@ -23,7 +23,7 @@ export function loadSights(tile: string): Promise<void> {
   const job = (url ? readOpen(url, WAIT_MS, 'default', async (answer) => readSights(await answer.json())) : Promise.resolve(null))
     .then((sights) => {
       if (!sights) return;
-      addCatalogPhotos(sights.map(({ place, photo }) => [place.id, photo] as const));
+      addCatalogPhotos(sights.flatMap(({ place, photo }) => (photo ? [[place.id, photo] as const] : [])));
       useSightStore.setState((state) => ({ byTile: { ...state.byTile, [tile]: sights } }));
     })
     .finally(() => pending.delete(tile));

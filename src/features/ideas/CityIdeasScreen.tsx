@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 
 import { catalogCityFor, catalogPlacesOf } from '@/data/catalog';
+import { ISLAND_REACH } from '@/data/islandReach';
 import { ideaDestination } from '@/domain/ideas';
 import { skiResortFor, skiResorts } from '@/data/ski';
 import { isValidLatitude, isValidLongitude, type GeoPoint } from '@/domain/itinerary';
@@ -58,7 +59,7 @@ function useCityPlaces(name: string, country: string, point: GeoPoint | null): R
     const known = catalogCityFor(country ? ideaDestination(name, countryLabel(country)) : name);
     const near = known && Math.abs(known.center.latitude - point.latitude) + Math.abs(known.center.longitude - point.longitude) < 1;
     const own: readonly Place[] = near ? catalogPlacesOf(known.key) : [];
-    const sights = sightsNear(tiles.flatMap((tile) => byTile[tile] ?? []), point);
+    const sights = sightsNear(tiles.flatMap((tile) => byTile[tile] ?? []), point, ISLAND_REACH);
     const pool = withStayPlaces(withStayPlaces(own, sights), ready.around).filter((place) => !isCompanionOnly(place.kind));
     // Station de ski : on reste à ses pieds, sans aucune autre station.
     if (skiResortFor(name)) {

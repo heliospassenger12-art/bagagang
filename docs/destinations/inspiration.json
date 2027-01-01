@@ -27,6 +27,13 @@
      "pitch": "Vieille ville au bord d’un lac de montagne."
     },
     {
+     "id": "chefchaouen",
+     "name": "Chefchaouen",
+     "country": "MA",
+     "wiki": "Chefchaouen",
+     "pitch": "Ruelles bleues accrochées au Rif."
+    },
+    {
      "id": "lunenburg",
      "name": "Lunenburg",
      "country": "CA",
@@ -47,6 +54,13 @@
      "country": "US",
      "wiki": "Savannah (Géorgie)",
      "pitch": "Places ombragées et vieilles demeures du Sud."
+    },
+    {
+     "id": "sidi-bou-said",
+     "name": "Sidi Bou Saïd",
+     "country": "TN",
+     "wiki": "Sidi Bou Saïd",
+     "pitch": "Maisons blanches et bleues au-dessus du golfe de Tunis."
     },
     {
      "id": "cesky-krumlov",
@@ -70,6 +84,13 @@
      "pitch": "Village au bord d’un lac alpin."
     },
     {
+     "id": "essaouira",
+     "name": "Essaouira",
+     "country": "MA",
+     "wiki": "Essaouira",
+     "pitch": "Remparts face à l’Atlantique et vent du large."
+    },
+    {
      "id": "guanajuato",
      "name": "Guanajuato",
      "country": "MX",
@@ -89,6 +110,13 @@
      "country": "GT",
      "wiki": "Antigua Guatemala",
      "pitch": "Ruelles pavées au pied des volcans."
+    },
+    {
+     "id": "hell-bourg",
+     "name": "Hell-Bourg",
+     "country": "RE",
+     "wiki": "Hell-Bourg",
+     "pitch": "Cases créoles au fond du cirque de Salazie."
     },
     {
      "id": "obidos",
@@ -113,6 +141,14 @@
      "pitch": "Ville perchée de part et d’autre d’une gorge."
     },
     {
+     "id": "stone-town",
+     "name": "Stone Town",
+     "country": "TZ",
+     "wiki": "Stone Town",
+     "pitch": "Portes sculptées et ruelles d’épices.",
+     "file": "STREET IN STONE TOWN ZANZIBAR.jpg"
+    },
+    {
      "id": "paraty",
      "name": "Paraty",
      "country": "BR",
@@ -132,6 +168,14 @@
      "country": "BR",
      "wiki": "Ouro Preto",
      "pitch": "Églises baroques et ruelles en pente."
+    },
+    {
+     "id": "goree",
+     "name": "Gorée",
+     "country": "SN",
+     "wiki": "Île de Gorée",
+     "pitch": "Île colorée sans voitures, lieu de mémoire.",
+     "file": "Gorée 2024 - coucher de soleil sur Dakar - 25.jpg"
     },
     {
      "id": "giethoorn",
@@ -155,6 +199,14 @@
      "pitch": "Lanternes et maisons de marchands au bord de l’eau."
     },
     {
+     "id": "stellenbosch",
+     "name": "Stellenbosch",
+     "country": "ZA",
+     "wiki": "Stellenbosch",
+     "pitch": "Maisons blanches et chênes au milieu des vignes.",
+     "file": "Stellenbosch-region.JPG"
+    },
+    {
      "id": "shirakawa-go",
      "name": "Shirakawa-gō",
      "country": "JP",
@@ -174,6 +226,13 @@
      "country": "JP",
      "wiki": "Takayama",
      "pitch": "Rues de maisons en bois dans les Alpes japonaises."
+    },
+    {
+     "id": "arrowtown",
+     "name": "Arrowtown",
+     "country": "NZ",
+     "wiki": "Q16930956",
+     "pitch": "Ancien village de chercheurs d’or."
     },
     {
      "id": "fenghuang",
@@ -197,6 +256,13 @@
      "pitch": "Quartier de maisons traditionnelles, pays du bibimbap."
     },
     {
+     "id": "akaroa",
+     "name": "Akaroa",
+     "country": "NZ",
+     "wiki": "Akaroa",
+     "pitch": "Village aux noms de rues français, sur une baie."
+    },
+    {
      "id": "bhaktapur",
      "name": "Bhaktapur",
      "country": "NP",
@@ -216,6 +282,13 @@
      "country": "CN",
      "wiki": "Wuzhen",
      "pitch": "Village de canaux et de ponts de pierre."
+    },
+    {
+     "id": "hahndorf",
+     "name": "Hahndorf",
+     "country": "AU",
+     "wiki": "Q547709",
+     "pitch": "Village d’origine allemande dans les collines d’Adélaïde."
     }
    ]
   },
@@ -247,6 +320,13 @@
      "pitch": "Île tranquille, criques et villages de pêcheurs."
     },
     {
+     "id": "diani",
+     "name": "Diani",
+     "country": "KE",
+     "wiki": "Q1209035",
+     "pitch": "Longue plage blanche au sud de Mombasa."
+    },
+    {
      "id": "holbox",
      "name": "Holbox",
      "country": "MX",
@@ -266,6 +346,14 @@
      "country": "PA",
      "wiki": "Archipel de Bocas del Toro",
      "pitch": "Archipel, plages et mangroves."
+    },
+    {
+     "id": "dahab",
+     "name": "Dahab",
+     "country": "EG",
+     "wiki": "Q370495",
+     "pitch": "Masque et tuba au bord du golfe d’Aqaba.",
+     "file": "BlueHole Rohscan bearb 150d.jpg"
     },
     {
      "id": "cadaques",
@@ -290,6 +378,13 @@
      "file": "Las Islas Cíes.jpg"
     },
     {
+     "id": "nosy-iranja",
+     "name": "Nosy Iranja",
+     "country": "MG",
+     "wiki": "Q18088449",
+     "pitch": "Deux îlots reliés par un banc de sable."
+    },
+    {
      "id": "jericoacoara",
      "name": "Jericoacoara",
      "country": "BR",
@@ -309,6 +404,13 @@
      "country": "BR",
      "wiki": "Fernando de Noronha (archipel)",
      "pitch": "Archipel protégé, dauphins et tortues."
+    },
+    {
+     "id": "taghazout",
+     "name": "Taghazout",
+     "country": "MA",
+     "wiki": "Taghazout",
+     "pitch": "Village de pêcheurs devenu village de surf."
     },
     {
      "id": "naxos",
@@ -333,6 +435,13 @@
      "pitch": "Ville sur les falaises des Pouilles."
     },
     {
+     "id": "ponta-do-ouro",
+     "name": "Ponta do Ouro",
+     "country": "MZ",
+     "wiki": "Ponta do Ouro",
+     "pitch": "Dauphins et dunes à la frontière sud-africaine."
+    },
+    {
      "id": "outer-banks",
      "name": "Outer Banks",
      "country": "US",
@@ -355,6 +464,13 @@
      "pitch": "Île étroite des Bahamas, longues plages."
     },
     {
+     "id": "cap-skirring",
+     "name": "Cap Skirring",
+     "country": "SN",
+     "wiki": "Cap Skirring",
+     "pitch": "Grande plage de Casamance."
+    },
+    {
      "id": "formentera",
      "name": "Formentera",
      "country": "ES",
@@ -374,6 +490,13 @@
      "country": "PH",
      "wiki": "El Nido",
      "pitch": "Lagons et falaises calcaires de Palawan."
+    },
+    {
+     "id": "whitehaven",
+     "name": "Whitehaven",
+     "country": "AU",
+     "wiki": "Q2123432",
+     "pitch": "Sable de silice au cœur des Whitsunday."
     },
     {
      "id": "koh-lanta",
@@ -398,6 +521,14 @@
      "pitch": "Baies de sable du sud du Sri Lanka."
     },
     {
+     "id": "rangiroa",
+     "name": "Rangiroa",
+     "country": "PF",
+     "wiki": "Rangiroa",
+     "pitch": "Un lagon immense, des passes à dauphins.",
+     "file": "Rangiroa lagoon.jpg"
+    },
+    {
      "id": "koh-rong",
      "name": "Koh Rong",
      "country": "KH",
@@ -419,6 +550,14 @@
      "pitch": "Petit port de la côte lycienne."
     },
     {
+     "id": "aitutaki",
+     "name": "Aitutaki",
+     "country": "CK",
+     "wiki": "Aitutaki",
+     "pitch": "Lagon turquoise des îles Cook.",
+     "file": "Maina Island, Aitutaki Lagoon, Cook Islands.jpg"
+    },
+    {
      "id": "raja-ampat",
      "name": "Raja Ampat",
      "country": "ID",
@@ -438,6 +577,20 @@
      "country": "MY",
      "wiki": "Îles Perhentian",
      "pitch": "Deux îles pour plonger avec un masque."
+    },
+    {
+     "id": "ningaloo",
+     "name": "Ningaloo",
+     "country": "AU",
+     "wiki": "Q1947662",
+     "pitch": "Récif de corail tout près de la plage."
+    },
+    {
+     "id": "byron-bay",
+     "name": "Byron Bay",
+     "country": "AU",
+     "wiki": "Byron Bay",
+     "pitch": "Phare, surf et baleines de passage."
     }
    ]
   },
@@ -469,6 +622,13 @@
      "pitch": "Au pied du mont Blanc."
     },
     {
+     "id": "imlil",
+     "name": "Imlil",
+     "country": "MA",
+     "wiki": "Q6004235",
+     "pitch": "Porte du Toubkal, au cœur du Haut Atlas."
+    },
+    {
      "id": "jasper",
      "name": "Jasper",
      "country": "CA",
@@ -488,6 +648,13 @@
      "country": "US",
      "wiki": "Parc national de Yosemite",
      "pitch": "Parois de granite et grandes cascades."
+    },
+    {
+     "id": "drakensberg",
+     "name": "Drakensberg",
+     "country": "ZA",
+     "wiki": "Q183295",
+     "pitch": "Muraille de basalte et peintures rupestres."
     },
     {
      "id": "interlaken",
@@ -511,6 +678,13 @@
      "pitch": "Lac avec une île et un château."
     },
     {
+     "id": "kilimandjaro",
+     "name": "Kilimandjaro",
+     "country": "TZ",
+     "wiki": "Kilimandjaro",
+     "pitch": "Le toit de l’Afrique."
+    },
+    {
      "id": "glacier-montana",
      "name": "Parc national de Glacier",
      "country": "US",
@@ -530,6 +704,13 @@
      "country": "CL",
      "wiki": "Parc national Torres del Paine",
      "pitch": "Tours de granite, glaciers et lacs."
+    },
+    {
+     "id": "cirque-de-mafate",
+     "name": "Cirque de Mafate",
+     "country": "RE",
+     "wiki": "Cirque de Mafate",
+     "pitch": "Des hameaux qu’on rejoint à pied."
     },
     {
      "id": "pics-d-europe",
@@ -554,6 +735,13 @@
      "pitch": "Parc national, lacs et canyon de la Tara."
     },
     {
+     "id": "mont-mulanje",
+     "name": "Mont Mulanje",
+     "country": "MW",
+     "wiki": "Massif Mulanje",
+     "pitch": "Grand massif de granite au-dessus des champs de thé."
+    },
+    {
      "id": "bariloche",
      "name": "San Carlos de Bariloche",
      "country": "AR",
@@ -574,6 +762,13 @@
      "country": "PE",
      "wiki": "Huaraz",
      "pitch": "Au pied de la cordillère Blanche."
+    },
+    {
+     "id": "blyde-river-canyon",
+     "name": "Blyde River Canyon",
+     "country": "ZA",
+     "wiki": "Blyde River Canyon",
+     "pitch": "Canyon vert et points de vue vertigineux."
     },
     {
      "id": "lac-de-come",
@@ -597,6 +792,13 @@
      "pitch": "Des milliers de piliers de grès dans la brume."
     },
     {
+     "id": "aoraki-mont-cook",
+     "name": "Aoraki/Mont Cook",
+     "country": "NZ",
+     "wiki": "Q5059",
+     "pitch": "Plus haut sommet de Nouvelle-Zélande, entouré de glaciers."
+    },
+    {
      "id": "pokhara",
      "name": "Pokhara",
      "country": "NP",
@@ -616,6 +818,14 @@
      "country": "VN",
      "wiki": "Sa Pa",
      "pitch": "Rizières en terrasses du nord du Vietnam."
+    },
+    {
+     "id": "tongariro",
+     "name": "Tongariro",
+     "country": "NZ",
+     "wiki": "Parc national de Tongariro",
+     "pitch": "Volcans et lacs d’émeraude.",
+     "file": "Tongariro Crossing Emerald Lakes Blue Lake.jpg"
     },
     {
      "id": "ladakh",
@@ -639,6 +849,14 @@
      "pitch": "Le monastère de Taktsang accroché à la falaise."
     },
     {
+     "id": "blue-mountains",
+     "name": "Blue Mountains",
+     "country": "AU",
+     "wiki": "Parc national des Blue Mountains",
+     "pitch": "Falaises et forêts d’eucalyptus près de Sydney.",
+     "file": "Blue Mountains National Park (AU), Three Sisters -- 2019 -- 1983.jpg"
+    },
+    {
      "id": "lacs-de-kolsai",
      "name": "Lacs Kolsay",
      "country": "KZ",
@@ -658,6 +876,13 @@
      "country": "LK",
      "wiki": "Ella (Sri Lanka)",
      "pitch": "Collines de thé et train de montagne."
+    },
+    {
+     "id": "milford-sound",
+     "name": "Milford Sound",
+     "country": "NZ",
+     "wiki": "Milford Sound",
+     "pitch": "Fjord de cascades et de parois noires."
     }
    ]
   },
@@ -910,6 +1135,13 @@
      "pitch": "Grande place colorée et îles sur l’Oder."
     },
     {
+     "id": "tunis",
+     "name": "Tunis",
+     "country": "TN",
+     "wiki": "Tunis",
+     "pitch": "Une grande médina et Carthage à deux pas."
+    },
+    {
      "id": "pittsburgh",
      "name": "Pittsburgh",
      "country": "US",
@@ -930,6 +1162,13 @@
      "wiki": "Santa Fe (Nouveau-Mexique)",
      "pitch": "Maisons d’adobe et galeries d’art.",
      "file": "Santa Fe Plaza.jpg"
+    },
+    {
+     "id": "meknes",
+     "name": "Meknès",
+     "country": "MA",
+     "wiki": "Meknès",
+     "pitch": "Ville impériale plus calme que ses voisines."
     },
     {
      "id": "plovdiv",
@@ -953,6 +1192,13 @@
      "pitch": "Cité saxonne de Transylvanie."
     },
     {
+     "id": "kigali",
+     "name": "Kigali",
+     "country": "RW",
+     "wiki": "Kigali",
+     "pitch": "Capitale verte étagée sur ses collines."
+    },
+    {
      "id": "merida-yucatan",
      "name": "Mérida",
      "country": "MX",
@@ -972,6 +1218,13 @@
      "country": "CO",
      "wiki": "Medellín",
      "pitch": "Ville dans une vallée, téléphériques et places."
+    },
+    {
+     "id": "windhoek",
+     "name": "Windhoek",
+     "country": "NA",
+     "wiki": "Windhoek",
+     "pitch": "Point de départ vers les dunes de Namibie."
     },
     {
      "id": "tartu",
@@ -996,6 +1249,13 @@
      "pitch": "Vieille ville et colline du château."
     },
     {
+     "id": "accra",
+     "name": "Accra",
+     "country": "GH",
+     "wiki": "Accra",
+     "pitch": "Marchés, musique et bord de mer."
+    },
+    {
      "id": "valparaiso",
      "name": "Valparaíso",
      "country": "CL",
@@ -1016,6 +1276,13 @@
      "wiki": "Córdoba (Argentine)",
      "pitch": "Ville étudiante et quartier des Jésuites.",
      "file": "Sagrado Corazon de Jesús de los Capuchinos, Cordoba.jpg"
+    },
+    {
+     "id": "alexandrie",
+     "name": "Alexandrie",
+     "country": "EG",
+     "wiki": "Alexandrie",
+     "pitch": "Corniche, grande bibliothèque et citadelle."
     },
     {
      "id": "sarajevo",
@@ -1039,6 +1306,13 @@
      "pitch": "Première capitale de l’île : temples et cuisine de rue."
     },
     {
+     "id": "maputo",
+     "name": "Maputo",
+     "country": "MZ",
+     "wiki": "Maputo",
+     "pitch": "Architecture métissée et fruits de mer."
+    },
+    {
      "id": "kanazawa",
      "name": "Kanazawa",
      "country": "JP",
@@ -1058,6 +1332,13 @@
      "country": "KZ",
      "wiki": "Almaty",
      "pitch": "Une grande ville au pied des montagnes."
+    },
+    {
+     "id": "hobart",
+     "name": "Hobart",
+     "country": "AU",
+     "wiki": "Hobart",
+     "pitch": "Port de Tasmanie au pied du mont Wellington."
     },
     {
      "id": "chiang-mai",
@@ -1081,6 +1362,14 @@
      "pitch": "Balcons de bois et bains de soufre."
     },
     {
+     "id": "wellington",
+     "name": "Wellington",
+     "country": "NZ",
+     "wiki": "Wellington",
+     "pitch": "Capitale ventée, cafés et musée Te Papa.",
+     "file": "Wellington NZ-cablecar-topview.jpg"
+    },
+    {
      "id": "mascate",
      "name": "Mascate",
      "country": "OM",
@@ -1100,6 +1389,13 @@
      "country": "JP",
      "wiki": "Fukuoka",
      "pitch": "Échoppes de rue et bord de mer."
+    },
+    {
+     "id": "noumea",
+     "name": "Nouméa",
+     "country": "NC",
+     "wiki": "Nouméa",
+     "pitch": "Baies, marché et centre Tjibaou."
     }
    ]
   },
@@ -1130,6 +1426,13 @@
      "pitch": "Îles volcaniques, dont Stromboli."
     },
     {
+     "id": "sao-vicente",
+     "name": "São Vicente",
+     "country": "CV",
+     "wiki": "São Vicente (Cap-Vert)",
+     "pitch": "L’île de la morna et de Mindelo."
+    },
+    {
      "id": "cap-breton",
      "name": "Île du Cap-Breton",
      "country": "CA",
@@ -1151,6 +1454,13 @@
      "wiki": "Kauai",
      "pitch": "Falaises vertes et grand canyon, à Hawaï.",
      "file": "Napali Coast view.jpg"
+    },
+    {
+     "id": "santo-antao",
+     "name": "Santo Antão",
+     "country": "CV",
+     "wiki": "Santo Antão (Cap-Vert)",
+     "pitch": "Sentiers pavés entre les crêtes."
     },
     {
      "id": "korcula",
@@ -1176,6 +1486,14 @@
      "file": "The Old Man of Storr - geograph.org.uk - 88057.jpg"
     },
     {
+     "id": "djerba",
+     "name": "Djerba",
+     "country": "TN",
+     "wiki": "Djerba",
+     "pitch": "Maisons blanches, oliviers et street art.",
+     "file": "Fort Djerba Tunisia.jpg"
+    },
+    {
      "id": "dominique",
      "name": "La Dominique",
      "country": "DM",
@@ -1199,6 +1517,13 @@
      "file": "GrosPiton.JPG"
     },
     {
+     "id": "la-digue",
+     "name": "La Digue",
+     "country": "SC",
+     "wiki": "La Digue",
+     "pitch": "Rochers de granite et vélos."
+    },
+    {
      "id": "la-palma",
      "name": "La Palma",
      "country": "ES",
@@ -1219,6 +1544,13 @@
      "country": "SE",
      "wiki": "Gotland",
      "pitch": "Île de la Baltique, ville médiévale de Visby."
+    },
+    {
+     "id": "nosy-be",
+     "name": "Nosy Be",
+     "country": "MG",
+     "wiki": "Nosy Be",
+     "pitch": "L’île aux parfums et ses lémuriens."
     },
     {
      "id": "galapagos",
@@ -1244,6 +1576,13 @@
      "file": "Iglesia de Achao-fachada.jpg"
     },
     {
+     "id": "rodrigues",
+     "name": "Rodrigues",
+     "country": "MU",
+     "wiki": "Q208668",
+     "pitch": "Lagon et vie paisible, loin de Maurice."
+    },
+    {
      "id": "procida",
      "name": "Procida",
      "country": "IT",
@@ -1263,6 +1602,14 @@
      "country": "KR",
      "wiki": "Île de Jeju",
      "pitch": "Île volcanique, tunnels de lave et plages."
+    },
+    {
+     "id": "sao-tome",
+     "name": "São Tomé",
+     "country": "ST",
+     "wiki": "Q233124",
+     "pitch": "Cacao, forêt et pitons volcaniques.",
+     "file": "2012SaoTome-470 (8042896150).jpg"
     },
     {
      "id": "naoshima",
@@ -1286,6 +1633,13 @@
      "pitch": "Cascades et plages, loin des foules."
     },
     {
+     "id": "huahine",
+     "name": "Huahine",
+     "country": "PF",
+     "wiki": "Huahine",
+     "pitch": "Île jardin et vieux marae."
+    },
+    {
      "id": "flores",
      "name": "Flores",
      "country": "ID",
@@ -1307,6 +1661,13 @@
      "pitch": "Plages semées de gros rochers de granit."
     },
     {
+     "id": "ile-des-pins",
+     "name": "Île des Pins",
+     "country": "NC",
+     "wiki": "Île des Pins",
+     "pitch": "Pins colonnaires et piscine naturelle."
+    },
+    {
      "id": "sado",
      "name": "Sado",
      "country": "JP",
@@ -1326,6 +1687,28 @@
      "country": "TW",
      "wiki": "Q918799",
      "pitch": "Colonnes de basalte au large de Taïwan."
+    },
+    {
+     "id": "ile-kangourou",
+     "name": "Île Kangourou",
+     "country": "AU",
+     "wiki": "Île Kangourou",
+     "pitch": "Otaries, koalas et roches sculptées."
+    },
+    {
+     "id": "taveuni",
+     "name": "Taveuni",
+     "country": "FJ",
+     "wiki": "Taveuni",
+     "pitch": "L’île jardin des Fidji.",
+     "file": "Taveuni, Fiji looking toward Matagi.jpg"
+    },
+    {
+     "id": "tanna",
+     "name": "Tanna",
+     "country": "VU",
+     "wiki": "Q378281",
+     "pitch": "Un volcan actif que l’on approche."
     }
    ]
   },
@@ -1357,6 +1740,14 @@
      "pitch": "Monastères perchés sur des pitons rocheux."
     },
     {
+     "id": "louxor",
+     "name": "Louxor",
+     "country": "EG",
+     "wiki": "Louxor",
+     "pitch": "Karnak d’un côté, la Vallée des Rois de l’autre.",
+     "file": "Luxor, Egypt, Karnak.jpg"
+    },
+    {
      "id": "cusco",
      "name": "Cusco",
      "country": "PE",
@@ -1376,6 +1767,13 @@
      "country": "PE",
      "wiki": "Géoglyphes de Nazca",
      "pitch": "Dessins géants tracés dans le désert."
+    },
+    {
+     "id": "volubilis",
+     "name": "Volubilis",
+     "country": "MA",
+     "wiki": "Q391215",
+     "pitch": "Mosaïques romaines au milieu des oliviers."
     },
     {
      "id": "cite-de-carcassonne",
@@ -1399,6 +1797,13 @@
      "pitch": "Abbaye sur un îlot, au rythme des marées."
     },
     {
+     "id": "el-jem",
+     "name": "El Jem",
+     "country": "TN",
+     "wiki": "El Jem",
+     "pitch": "Un immense amphithéâtre romain."
+    },
+    {
      "id": "tikal",
      "name": "Tikal",
      "country": "GT",
@@ -1418,6 +1823,13 @@
      "country": "MX",
      "wiki": "Chichén Itzá",
      "pitch": "Grande cité maya du Yucatán."
+    },
+    {
+     "id": "assouan",
+     "name": "Assouan",
+     "country": "EG",
+     "wiki": "Assouan",
+     "pitch": "Temples de Philæ et felouques sur le Nil."
     },
     {
      "id": "segovie",
@@ -1441,6 +1853,13 @@
      "pitch": "Temple romain et ville blanche de l’Alentejo."
     },
     {
+     "id": "djemila",
+     "name": "Djemila",
+     "country": "DZ",
+     "wiki": "Djemila",
+     "pitch": "Ville romaine en pleine montagne."
+    },
+    {
      "id": "mesa-verde",
      "name": "Mesa Verde",
      "country": "US",
@@ -1460,6 +1879,14 @@
      "country": "US",
      "wiki": "Boston",
      "pitch": "Rues et places de la révolution américaine."
+    },
+    {
+     "id": "ouidah",
+     "name": "Ouidah",
+     "country": "BJ",
+     "wiki": "Ouidah",
+     "pitch": "La route des Esclaves et le vaudou.",
+     "file": "La porte du non retour à ouidah.jpg"
     },
     {
      "id": "berat",
@@ -1483,6 +1910,14 @@
      "pitch": "Ruines de l’ancienne capitale du Siam."
     },
     {
+     "id": "grand-zimbabwe",
+     "name": "Grand Zimbabwe",
+     "country": "ZW",
+     "wiki": "Grand Zimbabwe",
+     "pitch": "Cité de pierre d’un royaume disparu.",
+     "file": "Conical Tower - Great Enclosure V (33736897638).jpg"
+    },
+    {
      "id": "hampi",
      "name": "Hampi",
      "country": "IN",
@@ -1502,6 +1937,14 @@
      "country": "UZ",
      "wiki": "Khiva",
      "pitch": "Cité de terre sur la route de la soie."
+    },
+    {
+     "id": "port-arthur",
+     "name": "Port Arthur",
+     "country": "AU",
+     "wiki": "Q999109",
+     "pitch": "Ancien bagne de Tasmanie.",
+     "file": "Church at Port Arthur; Tasmania.jpg"
     },
     {
      "id": "petra",
@@ -1524,6 +1967,13 @@
      "wiki": "Q272153",
      "pitch": "Un palais au sommet d’un rocher.",
      "file": "Sigiriya Luftbild (29781064900).jpg"
+    },
+    {
+     "id": "waitangi",
+     "name": "Waitangi",
+     "country": "NZ",
+     "wiki": "Q79311796",
+     "pitch": "Là où fut signé le traité fondateur du pays."
     },
     {
      "id": "pingyao",
@@ -1575,6 +2025,13 @@
      "pitch": "Lacs, tourbières et côte atlantique."
     },
     {
+     "id": "serengeti",
+     "name": "Serengeti",
+     "country": "TZ",
+     "wiki": "Parc national du Serengeti",
+     "pitch": "Plaines de la grande migration."
+    },
+    {
      "id": "grand-canyon",
      "name": "Grand Canyon",
      "country": "US",
@@ -1595,6 +2052,13 @@
      "country": "US",
      "wiki": "Parc national de Yellowstone",
      "pitch": "Geysers, sources colorées et bisons."
+    },
+    {
+     "id": "delta-de-l-okavango",
+     "name": "Delta de l’Okavango",
+     "country": "BW",
+     "wiki": "Delta de l'Okavango",
+     "pitch": "Des canaux en plein désert du Kalahari."
     },
     {
      "id": "chaussee-des-geants",
@@ -1619,6 +2083,13 @@
      "pitch": "Montagnes du pays de Galles."
     },
     {
+     "id": "sossusvlei",
+     "name": "Sossusvlei",
+     "country": "NA",
+     "wiki": "Sossusvlei",
+     "pitch": "Dunes rouges et arbres morts."
+    },
+    {
      "id": "big-sur",
      "name": "Big Sur",
      "country": "US",
@@ -1638,6 +2109,13 @@
      "country": "CR",
      "wiki": "Réserve biologique de Monteverde",
      "pitch": "Forêt dans les nuages, oiseaux et orchidées."
+    },
+    {
+     "id": "masai-mara",
+     "name": "Masai Mara",
+     "country": "KE",
+     "wiki": "Réserve nationale du Masai Mara",
+     "pitch": "Savane des lions et des gnous."
     },
     {
      "id": "foret-noire",
@@ -1661,6 +2139,13 @@
      "pitch": "Rochers de grès au-dessus de l’Elbe."
     },
     {
+     "id": "etosha",
+     "name": "Etosha",
+     "country": "NA",
+     "wiki": "Parc national d'Etosha",
+     "pitch": "Grands animaux autour d’un désert de sel."
+    },
+    {
      "id": "iguazu",
      "name": "Chutes d’Iguazú",
      "country": "AR",
@@ -1680,6 +2165,13 @@
      "country": "CL",
      "wiki": "San Pedro de Atacama",
      "pitch": "Désert, lagunes et volcans."
+    },
+    {
+     "id": "chutes-victoria",
+     "name": "Chutes Victoria",
+     "country": "ZW",
+     "wiki": "Chutes Victoria",
+     "pitch": "Le rideau d’eau du Zambèze."
     },
     {
      "id": "soca",
@@ -1705,6 +2197,13 @@
      "pitch": "Forêt ancienne et lac aux pitons calcaires."
     },
     {
+     "id": "allee-des-baobabs",
+     "name": "Allée des Baobabs",
+     "country": "MG",
+     "wiki": "Allée des baobabs",
+     "pitch": "Géants alignés près de Morondava."
+    },
+    {
      "id": "gobi",
      "name": "Désert de Gobi",
      "country": "MN",
@@ -1724,6 +2223,14 @@
      "country": "NP",
      "wiki": "Q1075023",
      "pitch": "Rhinocéros et forêt au pied de l’Himalaya."
+    },
+    {
+     "id": "bwindi",
+     "name": "Bwindi",
+     "country": "UG",
+     "wiki": "Q500397",
+     "pitch": "Forêt des gorilles de montagne.",
+     "file": "Bwindi.JPG"
     },
     {
      "id": "phong-nha",
@@ -1747,6 +2254,13 @@
      "pitch": "Pitons karstiques au bord de la rivière Li."
     },
     {
+     "id": "great-ocean-road",
+     "name": "Great Ocean Road",
+     "country": "AU",
+     "wiki": "Great Ocean Road",
+     "pitch": "Falaises et Douze Apôtres."
+    },
+    {
      "id": "komodo",
      "name": "Komodo",
      "country": "ID",
@@ -1766,6 +2280,28 @@
      "country": "LK",
      "wiki": "Parc national de Yala",
      "pitch": "Léopards et éléphants près de la mer."
+    },
+    {
+     "id": "kakadu",
+     "name": "Kakadu",
+     "country": "AU",
+     "wiki": "Parc national de Kakadu",
+     "pitch": "Zones humides et art rupestre."
+    },
+    {
+     "id": "uluru",
+     "name": "Uluru",
+     "country": "AU",
+     "wiki": "Q33910",
+     "pitch": "Le grand rocher sacré du désert."
+    },
+    {
+     "id": "rotorua",
+     "name": "Rotorua",
+     "country": "NZ",
+     "wiki": "Rotorua",
+     "pitch": "Geysers et culture maorie.",
+     "file": "Pohutu Geyser (39485409944).jpg"
     }
    ]
   },
@@ -1796,6 +2332,13 @@
      "pitch": "Village viticole classé."
     },
     {
+     "id": "franschhoek",
+     "name": "Franschhoek",
+     "country": "ZA",
+     "wiki": "Franschhoek",
+     "pitch": "Vallée de vignes fondée par des huguenots."
+    },
+    {
      "id": "finger-lakes",
      "name": "Finger Lakes",
      "country": "US",
@@ -1816,6 +2359,13 @@
      "country": "US",
      "wiki": "La Nouvelle-Orléans",
      "pitch": "Cuisine créole et jazz."
+    },
+    {
+     "id": "fes",
+     "name": "Fès",
+     "country": "MA",
+     "wiki": "Fès",
+     "pitch": "Tajines, pastilla et fours de quartier."
     },
     {
      "id": "region-viticole-du-haut-douro",
@@ -1841,6 +2391,13 @@
      "pitch": "Collines du Piémont, vin et truffe."
     },
     {
+     "id": "kelibia",
+     "name": "Kélibia",
+     "country": "TN",
+     "wiki": "Kélibia",
+     "pitch": "Muscat sec et poisson grillé au cap Bon."
+    },
+    {
      "id": "okanagan",
      "name": "Vallée de l’Okanagan",
      "country": "CA",
@@ -1864,6 +2421,13 @@
      "pitch": "Champs d’agave bleu et distilleries."
     },
     {
+     "id": "constantia",
+     "name": "Constantia",
+     "country": "ZA",
+     "wiki": "Q2487774",
+     "pitch": "Les plus anciennes vignes du Cap."
+    },
+    {
      "id": "alberobello",
      "name": "Lecce et Alberobello",
      "country": "IT",
@@ -1885,6 +2449,13 @@
      "pitch": "Région viticole du nord."
     },
     {
+     "id": "paarl",
+     "name": "Paarl",
+     "country": "ZA",
+     "wiki": "Paarl",
+     "pitch": "Vignes au pied de grands rochers de granite."
+    },
+    {
      "id": "mendoza",
      "name": "Mendoza",
      "country": "AR",
@@ -1904,6 +2475,13 @@
      "country": "AR",
      "wiki": "Cafayate",
      "pitch": "Vignes d’altitude et gorges rouges."
+    },
+    {
+     "id": "vallee-barossa",
+     "name": "Vallée Barossa",
+     "country": "AU",
+     "wiki": "Q698920",
+     "pitch": "Grands rouges d’Australie-Méridionale."
     },
     {
      "id": "wachau",
@@ -1928,6 +2506,14 @@
      "pitch": "Vignobles et vin vieilli en jarre."
     },
     {
+     "id": "marlborough",
+     "name": "Marlborough",
+     "country": "NZ",
+     "wiki": "Marlborough (Nouvelle-Zélande)",
+     "pitch": "Le pays du sauvignon blanc.",
+     "file": "Marlborough Vineyards.jpg"
+    },
+    {
      "id": "uji",
      "name": "Uji",
      "country": "JP",
@@ -1949,6 +2535,13 @@
      "pitch": "Collines de thé, air frais."
     },
     {
+     "id": "margaret-river",
+     "name": "Margaret River",
+     "country": "AU",
+     "wiki": "Q74033",
+     "pitch": "Vignes, forêts et plages de surf."
+    },
+    {
      "id": "boseong",
      "name": "Boseong",
      "country": "KR",
@@ -1968,6 +2561,14 @@
      "country": "MY",
      "wiki": "Cameron Highlands",
      "pitch": "Plantations de thé en altitude."
+    },
+    {
+     "id": "hawke-s-bay",
+     "name": "Hawke’s Bay",
+     "country": "NZ",
+     "wiki": "Hawke's Bay",
+     "pitch": "Vignes et ville Art déco de Napier.",
+     "file": "Napier and bay (cropped).jpg"
     },
     {
      "id": "koshu",
@@ -2020,6 +2621,13 @@
      "pitch": "Lac et églises anciennes."
     },
     {
+     "id": "tozeur",
+     "name": "Tozeur",
+     "country": "TN",
+     "wiki": "Tozeur",
+     "pitch": "Palmeraie et maisons de brique aux portes du désert."
+    },
+    {
      "id": "marfa",
      "name": "Marfa",
      "country": "US",
@@ -2039,6 +2647,14 @@
      "country": "CR",
      "wiki": "Parc national Corcovado (Costa Rica)",
      "pitch": "Forêt sauvage de la péninsule d’Osa."
+    },
+    {
+     "id": "merzouga",
+     "name": "Merzouga",
+     "country": "MA",
+     "wiki": "Merzouga",
+     "pitch": "Au pied des grandes dunes de l’erg Chebbi.",
+     "file": "Merzouga Dunes 2011.jpg"
     },
     {
      "id": "prizren",
@@ -2062,6 +2678,13 @@
      "pitch": "Petit port vénitien sur l’Adriatique."
     },
     {
+     "id": "ganvie",
+     "name": "Ganvié",
+     "country": "BJ",
+     "wiki": "Ganvié",
+     "pitch": "Village sur pilotis du lac Nokoué."
+    },
+    {
      "id": "sucre",
      "name": "Sucre",
      "country": "BO",
@@ -2081,6 +2704,14 @@
      "country": "BR",
      "wiki": "Parc national des Lençóis Maranhenses",
      "pitch": "Dunes blanches et lagunes."
+    },
+    {
+     "id": "sine-saloum",
+     "name": "Sine Saloum",
+     "country": "SN",
+     "wiki": "Q559363",
+     "pitch": "Mangroves et îles de coquillages.",
+     "file": "Mangrove du parc de delta du SINE-SALOUM.jpg"
     },
     {
      "id": "isthme-de-courlande",
@@ -2104,6 +2735,13 @@
      "pitch": "Canaux, roseaux et oiseaux."
     },
     {
+     "id": "lac-malawi",
+     "name": "Lac Malawi",
+     "country": "MW",
+     "wiki": "Lac Malawi",
+     "pitch": "Un lac grand comme une mer, des poissons colorés."
+    },
+    {
      "id": "iles-du-salut",
      "name": "Îles du Salut",
      "country": "GF",
@@ -2123,6 +2761,13 @@
      "country": "GY",
      "wiki": "Chutes de Kaieteur",
      "pitch": "Haute cascade au milieu de la forêt."
+    },
+    {
+     "id": "kolmanskop",
+     "name": "Kolmanskop",
+     "country": "NA",
+     "wiki": "Kolmanskop",
+     "pitch": "Ville fantôme avalée par le sable."
     },
     {
      "id": "saint-marin",
@@ -2146,6 +2791,13 @@
      "pitch": "Grottes et cercueils suspendus."
     },
     {
+     "id": "fogo",
+     "name": "Fogo",
+     "country": "CV",
+     "wiki": "Fogo (Cap-Vert)",
+     "pitch": "Un volcan habité, du vin et du café."
+    },
+    {
      "id": "plaine-des-jarres",
      "name": "Plaine des Jarres",
      "country": "LA",
@@ -2165,6 +2817,13 @@
      "country": "JP",
      "wiki": "Mont Kōya",
      "pitch": "Dormir dans un temple, parmi les cèdres."
+    },
+    {
+     "id": "coober-pedy",
+     "name": "Coober Pedy",
+     "country": "AU",
+     "wiki": "Coober Pedy",
+     "pitch": "Ville de l’opale, aux maisons sous terre."
     },
     {
      "id": "toraja",
@@ -2189,6 +2848,14 @@
      "pitch": "Vallée de rizières du peuple apatani."
     },
     {
+     "id": "cap-york",
+     "name": "Cap York",
+     "country": "AU",
+     "wiki": "Q233770",
+     "pitch": "La pointe nord de l’Australie.",
+     "file": "Seisasunset.jpg"
+    },
+    {
      "id": "kratie",
      "name": "Kratié",
      "country": "KH",
@@ -2208,6 +2875,27 @@
      "country": "TW",
      "wiki": "Lanyu",
      "pitch": "L’île du peuple tao et de ses barques peintes."
+    },
+    {
+     "id": "iles-marquises",
+     "name": "Îles Marquises",
+     "country": "PF",
+     "wiki": "Îles Marquises",
+     "pitch": "Montagnes, tikis et baies profondes."
+    },
+    {
+     "id": "ile-stewart",
+     "name": "Île Stewart",
+     "country": "NZ",
+     "wiki": "Q41684",
+     "pitch": "Terre des kiwis, tout au sud."
+    },
+    {
+     "id": "lord-howe",
+     "name": "Lord Howe",
+     "country": "AU",
+     "wiki": "Île Lord Howe",
+     "pitch": "Petite île sous deux montagnes."
     }
    ]
   }

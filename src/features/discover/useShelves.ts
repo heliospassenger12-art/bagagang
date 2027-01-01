@@ -17,17 +17,23 @@ import { knownPlacePhoto } from '@/services/placePhotos';
 
 import type { DiscoverData } from './useDiscoverData';
 
-/** Lieux connus, puis ceux du catalogue du séjour qui n'y sont pas déjà. */
+/** Lieux connus, puis ceux du catalogue du séjour qui n'y sont pas déjà ; un lieu écrit à la main y prend sa popularité (la tour de Belém). */
 export function withStayPlaces(places: readonly Place[], more: readonly Place[]): Place[] {
   const names = new Set(places.map((place) => normalizeSearch(place.name)));
   const ids = new Set(places.flatMap((place) => [place.id, place.wikidata ?? TWINS[place.id] ?? place.id]));
   const extra: Place[] = [];
+  const known = new Map<string, number>();
   for (const place of more) {
+    if (place.fame !== undefined) for (const key of [place.wikidata, normalizeSearch(place.name)]) if (key) known.set(key, place.fame);
     if (names.has(normalizeSearch(place.name)) || ids.has(place.id) || (place.wikidata && ids.has(place.wikidata))) continue;
     ids.add(place.id);
     extra.push(place);
   }
-  return [...places, ...extra];
+  const own = places.map((place) => {
+    const renown = place.fame ?? place.renown ?? known.get(place.wikidata ?? TWINS[place.id] ?? '') ?? known.get(normalizeSearch(place.name));
+    return place.fame !== undefined || renown === undefined || renown === place.renown ? place : { ...place, renown };
+  });
+  return [...own, ...extra];
 }
 
 /** Boutiques du village et petites activités (`public/neige/`) : seulement quand on séjourne dans la station, pas dans la grande ville d'en dessous. */

@@ -14,7 +14,7 @@ const sights = readSights([
   ['zoo', 'Q6', 'Zoo loin', 46.9, 6.1, 90, photo],
   ['castle', 'Q2', 'Doublon', 45.898, 6.126, 9, photo],
   ['inconnu', 'Q7', 'Rien', 45.9, 6.1, 9, photo],
-  ['castle', 'Q8', 'Sans photo', 45.9, 6.1, 9, 0],
+  ['castle', 'Q8', 'Sans photo', 45.9, 6.1, 9, null],
 ]);
 const osm = (id: string, kind: PlaceKind): Place => ({ ...sights[0].place, id, name: id, kind, topKind: undefined, themes: [], fame: undefined, escaleStars: null, source: 'osm', wikidata: null });
 
@@ -28,6 +28,13 @@ describe('lieux autour d’une ville et rayons', () => {
   it('garde les lieux proches, sans doublon ni ligne abîmée', () => {
     expect(sights).toHaveLength(7);
     expect(sightsNear(sights, annecy).map((place) => place.name)).toEqual(['Lac d’Annecy', 'Château d’Annecy', 'Château de Menthon', 'Palais de l’Isle', 'La Tournette']);
+  });
+
+  it('l’île où l’on dort n’est pas une visite ; vue d’en face, si', () => {
+    const names = (reach: Record<string, number>) => sightsNear(sights, annecy, reach).map((place) => place.name);
+    expect(names({ Q1: 25 })).not.toContain('Lac d’Annecy');
+    expect(names({ Q1: 0.5 })).toContain('Lac d’Annecy');
+    expect(names({ Q1: 25 })).toHaveLength(names({}).length - 1);
   });
 
   it('une autre ville n’est jamais une activité', () => {
@@ -49,6 +56,12 @@ describe('lieux autour d’une ville et rayons', () => {
     expect(shelves[1].total).toBe(3);
     const ids = shelves.flatMap((shelf) => shelf.places.map((entry) => entry.place.id));
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('un lieu connu sans photo libre est montré quand même ; une photo abîmée, non', () => {
+    const [market, broken] = [0, ['a.jpg']].map((given) => readSights([['market', 'Q31', 'Grand marché', 45.9, 6.1, 42, given]]));
+    expect(market).toMatchObject([{ place: { name: 'Grand marché', fame: 42 }, photo: null }]);
+    expect(broken).toEqual([]);
   });
 
   it('« Insolite » : son rayon, et le genre exact du lieu', () => {

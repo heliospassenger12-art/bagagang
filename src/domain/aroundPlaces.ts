@@ -146,14 +146,15 @@ export function aroundPlace(row: AroundRow): AroundPlace | null {
  * Les lieux d'une région ou d'un pays, sinon ceux à moins de `AROUND_KM` du point ; et jusqu'où ils vont (km). Autour d'une ville, une
  * AUTRE ville n'est pas une activité : Genève n'est pas « à ne pas manquer à Annecy ».
  */
-export function placesAround(all: readonly AroundPlace[], area: AroundArea | null, center: GeoPoint): { places: Place[]; reachKm: number } {
+export function placesAround(all: readonly AroundPlace[], area: AroundArea | null, center: GeoPoint, reach: Readonly<Record<string, number>> = {}): { places: Place[]; reachKm: number } {
   const ids = new Set<string>();
   const places: Place[] = [];
   let far = AROUND_KM;
   for (const { place, areas } of all) {
     const km = haversineMeters(center, place) / 1000;
     const inside = area ? areas.some((key) => key === area.key || (area.key.length === 2 && key.startsWith(area.key))) : km <= AROUND_KM;
-    if (!inside || ids.has(place.id) || (!area && place.topKind === 'city')) continue;
+    // L'île où l'on est ne se « visite » pas (`reach` : son étendue, en km).
+    if (!inside || km < (reach[place.wikidata ?? ''] ?? 0) || ids.has(place.id) || (!area && place.topKind === 'city')) continue;
     ids.add(place.id);
     places.push(place);
     far = Math.max(far, Math.ceil(km));

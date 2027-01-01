@@ -17,10 +17,14 @@ export const HOME_CUISINES: Readonly<Record<string, readonly Cuisine[]>> = {
   MN: ['asian'], NP: ['asian'], BT: ['asian'], LK: ['asian'], IN: ['indian'], PK: ['indian'], BD: ['indian'],
   TR: ['turkish', 'kebab'], LB: ['lebanese'], SY: ['lebanese'], JO: ['lebanese'], PS: ['lebanese'], IQ: ['lebanese'], SA: ['lebanese'], AE: ['lebanese'],
   QA: ['lebanese'], KW: ['lebanese'], BH: ['lebanese'], OM: ['lebanese'], YE: ['lebanese'], EG: ['lebanese'],
-  MA: ['maghreb'], DZ: ['maghreb'], TN: ['maghreb'],
+  MA: ['maghreb'], DZ: ['maghreb'], TN: ['maghreb'], EH: ['maghreb'], MR: ['african', 'maghreb'], LY: ['maghreb', 'lebanese'],
   MX: ['mexican', 'tacos'], US: ['american', 'burger'], JM: ['creole'], HT: ['creole'], MU: ['creole'], DM: ['creole'], LC: ['creole'],
   IT: ['italian', 'pizza'], ES: ['spanish'], PT: ['portuguese'], GR: ['greek'], DE: ['german'], AT: ['german'],
   SN: ['african'], CI: ['african'], CM: ['african'], ML: ['african'], ET: ['african'], ER: ['african'], MG: ['african'], CD: ['african'], CG: ['african'],
+  BF: ['african'], BJ: ['african'], TG: ['african'], GH: ['african'], NG: ['african'], GN: ['african'], GA: ['african'], NE: ['african'], TD: ['african'], GM: ['african'],
+  KE: ['african'], TZ: ['african'], UG: ['african'], RW: ['african'], MW: ['african'], ZM: ['african'], ZW: ['african'], MZ: ['african', 'portuguese'], AO: ['african', 'portuguese'],
+  CV: ['african', 'portuguese'], ST: ['african', 'portuguese'], GW: ['african', 'portuguese'], ZA: ['african', 'grill'], NA: ['african', 'grill'], BW: ['african', 'grill'], DJ: ['african'],
+  SC: ['creole'], KM: ['african'],
 };
 
 /** Un pays par case de `size` degrés ; les cases à cheval sur une frontière sont redécoupées (`scripts/stay/pays.mjs`). */

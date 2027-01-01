@@ -1,10 +1,11 @@
-# Stations de ski d'Europe, d'Amérique et d'Asie
+# Stations de ski du monde entier
 
-Ce dossier fabrique `src/data/ski/resorts.ts` (Europe), `resortsAmerica.ts` (Amérique) et `resortsAsia.ts` (Asie), la liste des stations que l'app propose dans « Où allez-vous ? »,
+Ce dossier fabrique `src/data/ski/resorts.ts` (Europe), `resortsAmerica.ts` (Amérique), `resortsAsia.ts` (Asie) et `resortsSouth.ts` (Océanie et Afrique), la liste des stations que l'app propose dans « Où allez-vous ? »,
 sur le globe (pastille « Ski ») et dans Activités (carte « Station de ski »).
 
-**Ces trois fichiers sont GÉNÉRÉS : on ne les modifie jamais à la main.** Tout se corrige dans `gen.py`,
-puis on relance.
+**Ces quatre fichiers sont GÉNÉRÉS : on ne les modifie jamais à la main.** Tout se corrige dans `gen.py`,
+puis on relance. Une station que Wikidata range parmi les montagnes (Coronet Peak, Mont Hutt) s'ajoute dans `MOUNTAINS` ; `index.ts › FULL_NAME`
+garde en entier le nom d'une station qui a le nom court d'une vraie ville (Brighton, Alta).
 
 ## D'où viennent les stations
 

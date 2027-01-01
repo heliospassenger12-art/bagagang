@@ -1,5 +1,5 @@
 """
-« Où partir ? » : écrit `src/data/inspiration.ts` depuis `inspiration.json` (10 envies, 300 destinations : Europe, Amérique et Asie à tour de rôle).
+« Où partir ? » : écrit `src/data/inspiration.ts` depuis `inspiration.json` (10 envies, 395 destinations : les continents à tour de rôle).
 
 Pour chaque destination, la photo est la photo de la fiche Wikidata de son article Wikipédia en français (ou le
 fichier Commons donné à la main dans `file`, après relecture), avec auteur et licence lus sur Commons.
@@ -64,17 +64,23 @@ COUNTRIES = {
     'JP': 'Japon', 'KR': 'Corée du Sud', 'CN': 'Chine', 'TW': 'Taïwan', 'MN': 'Mongolie', 'TH': 'Thaïlande', 'VN': 'Viêt Nam', 'KH': 'Cambodge', 'LA': 'Laos',
     'MY': 'Malaisie', 'ID': 'Indonésie', 'PH': 'Philippines', 'IN': 'Inde', 'NP': 'Népal', 'BT': 'Bhoutan', 'LK': 'Sri Lanka', 'UZ': 'Ouzbékistan',
     'KZ': 'Kazakhstan', 'KG': 'Kirghizstan', 'TR': 'Turquie', 'GE': 'Géorgie', 'AM': 'Arménie', 'JO': 'Jordanie', 'OM': 'Oman', 'SA': 'Arabie saoudite',
+    'MA': 'Maroc', 'TN': 'Tunisie', 'DZ': 'Algérie', 'EG': 'Égypte', 'SN': 'Sénégal', 'GH': 'Ghana', 'BJ': 'Bénin', 'CV': 'Cap-Vert', 'ST': 'Sao Tomé-et-Principe',
+    'KE': 'Kenya', 'TZ': 'Tanzanie', 'UG': 'Ouganda', 'RW': 'Rwanda', 'MW': 'Malawi', 'MZ': 'Mozambique', 'ZW': 'Zimbabwe', 'BW': 'Botswana', 'NA': 'Namibie',
+    'ZA': 'Afrique du Sud', 'MG': 'Madagascar', 'MU': 'Île Maurice', 'SC': 'Seychelles', 'RE': 'La Réunion', 'AU': 'Australie', 'NZ': 'Nouvelle-Zélande',
+    'PF': 'Polynésie française', 'NC': 'Nouvelle-Calédonie', 'CK': 'Îles Cook', 'FJ': 'Fidji', 'VU': 'Vanuatu',
 }
 ASIA = set('JP KR CN TW MN TH VN KH LA MY ID PH IN NP BT LK UZ KZ KG TR GE AM JO OM SA'.split())
+AFRICA = set('MA TN DZ EG SN GH BJ CV ST KE TZ UG RW MW MZ ZW BW NA ZA MG MU SC RE'.split())
+OCEANIA = set('AU NZ PF NC CK FJ VU'.split())
 
 
 def mixed(rows):
     """Un continent après l'autre, à tour de rôle : on ne fait pas dix cartes d'Europe avant d'en voir une d'Amérique."""
     sides = {}
-    asia = {COUNTRIES[code] for code in ASIA}
+    side_of = {COUNTRIES[code]: side for side, codes in (('asie', ASIA), ('afrique', AFRICA), ('oceanie', OCEANIA)) for code in codes}
     for row in rows:
         west = row['point'] and row['point']['longitude'] < -30
-        sides.setdefault('asie' if row['country'] in asia else 'amerique' if west else 'europe', []).append(row)
+        sides.setdefault(side_of.get(row['country']) or ('amerique' if west else 'europe'), []).append(row)
     turns = [side[i] for i in range(max(map(len, sides.values()))) for side in sides.values() if i < len(side)]
     return turns
 
@@ -105,7 +111,7 @@ def main():
     body = json.dumps(themes, ensure_ascii=False, indent=1)
     OUT.write_text(
         '/**\n * FICHIER GÉNÉRÉ par `docs/destinations/inspiration.py` depuis `inspiration.json` — ne pas l\'éditer à la main.\n'
-        ' * « Où partir ? » : 10 envies, 300 destinations d\'Europe, d\'Amérique et d\'Asie. Photos : Wikimedia Commons, auteur et licence relevés.\n */\n'
+        ' * « Où partir ? » : 10 envies, 395 destinations du monde entier. Photos : Wikimedia Commons, auteur et licence relevés.\n */\n'
         "import type { InspirationTheme } from '@/domain/inspiration';\n\n"
         f'export const INSPIRATION: readonly InspirationTheme[] = {body};\n')
     print(f"{len(all_dest)} destinations, {len(all_dest) - len(missing)} avec photo")

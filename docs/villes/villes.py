@@ -42,6 +42,16 @@ def norm(text):
     return re.sub(r'\s+', ' ', re.sub(r"[’'`\-_.()]", ' ', text)).strip()
 
 
+# Lettres qu'un clavier français n'a pas et que `norm` garde : « Kuşadası » se cherche « Kusadasi », « Łódź » « Lodz ».
+PLAIN = str.maketrans({'ı': 'i', 'ł': 'l', 'Ł': 'L', 'ø': 'o', 'Ø': 'O', 'đ': 'd', 'Đ': 'D', 'ð': 'd', 'þ': 'th', 'Þ': 'Th', 'ß': 'ss', 'æ': 'ae', 'Æ': 'Ae', 'ə': 'e', 'Ə': 'E', 'ħ': 'h', 'Ħ': 'H'})
+
+
+def typed(text, alias):
+    """Le même nom écrit sans ces lettres, s'il n'est pas déjà parmi les autres noms."""
+    simple = re.sub(r' \(.*\)$', '', text).translate(PLAIN)
+    return [simple] if norm(simple) != norm(re.sub(r' \(.*\)$', '', text)) and norm(simple) not in map(norm, alias) else []
+
+
 def shard(name):
     """Les deux premières lettres ou chiffres ; un caractère que l'on ne sait pas mettre dans une adresse devient « _ »."""
     return ''.join(c if re.match('[a-z0-9]', c) else '_' for c in norm(name)[:2])
@@ -129,6 +139,21 @@ def others(countries):
                    'alias': [a for a in names[1:] if norm(a) != norm(names[0])][:3]}
 
 
+def famous(kept):
+    """celebres.json, tenu à la main : lieux de vacances que GeoNames range ailleurs, autres noms, et la ville à laquelle on pense d'abord (« * »)."""
+    told = json.loads((HERE / 'celebres.json').read_text(encoding='utf-8'))
+    there = {f"{t['text']}|{t['c']}": t for t in kept}
+    for code, (text, country, region, lat, lon, pop, zone, *alias) in told['villes'].items():
+        if f'{text}|{country}' in there:
+            raise SystemExit(f'déjà là : {text}')
+        there[f'{text}|{country}'] = {'text': text, 'name': text, 'c': country, 'r': region, 'lat': lat, 'lon': lon, 'pop': pop, 'code': code, 'zone': zone, 'alias': alias}
+        kept.append(there[f'{text}|{country}'])
+    for place, alias in told['noms'].items():
+        there[place]['alias'] = [*there[place]['alias'], *(a for a in alias if a not in there[place]['alias'])]
+    for place in told['premieres']:
+        there[place]['first'] = True
+
+
 def main():
     zones = read('fuseaux.json')
     countries = read('pays.json')
@@ -159,10 +184,13 @@ def main():
             seen.add(norm(text))
             t['text'] = text
             kept.append(t)
+    famous(kept)
+    for t in kept:
+        t['alias'] = [*t['alias'], *typed(t['text'], t['alias'])]
     files = defaultdict(list)
     for t in kept:
         zone = t.get('zone') or (zones.get(str(t['code'])) if t['c'] != 'FR' else None) or countries[t['c']][1]
-        row = [t['text'], t['c'], t['r'], round(t['lat'], 3), round(t['lon'], 3), t['pop'], '' if zone == countries[t['c']][1] else zone, *t['alias']]
+        row = [t['text'], t['c'], t['r'], round(t['lat'], 3), round(t['lon'], 3), t['pop'], '' if zone == countries[t['c']][1] else zone, *t['alias'], *(['*'] if t.get('first') else [])]
         for key in {shard(name) for name in [t['text'], *t['alias']] for name in (name, ARTICLE.sub('', norm(name)))}:
             files[key].append(row)
     out = ROOT / 'public' / 'villes'

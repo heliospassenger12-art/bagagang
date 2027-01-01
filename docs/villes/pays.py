@@ -197,7 +197,7 @@ def main(only_choose):
     for q, p in odd.items():
         if q in named and p['n'] <= (45 if p['k'] in ODD_FIRST else 18):
             for land in [away[q]] if away[q] in TERRITORIES else p['cc'] or [away[q]]:
-                strange[land].append([p['k'], q, named[q], p['lat'], p['lon'], p['n'], photo(q, p['img']), p.get('d', '')])
+                strange[land].append([p['k'], q, named[q], p['lat'], p['lon'], p['n'], photo(q, p['img']), re.sub(r'\b(?:du|de) dème de ', 'de ', p.get('d', ''))])
 
     big = json.loads((CACHE / 'grandes.json').read_text(encoding='utf-8'))
     info = {r[0]: r[8] for r in (line.split('\t') for line in (GEONAMES / 'countryInfo.txt').read_text(encoding='utf-8').splitlines() if not line.startswith('#'))}

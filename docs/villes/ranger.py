@@ -5,7 +5,7 @@ Des relevés de lieux.py aux fichiers de l'app : public/lieux/<latitude>_<longit
     VILLES_CACHE=… python3 -Iu docs/villes/ranger.py photos     lit les crédits qui manquent (long : Wikimedia limite le rythme), puis écrit
 1. choisit, par quart de degré, les lieux qui ont le plus d'articles, sans qu'un genre prenne toute la place ;
 2. lit leur nom (français d'abord) sur Wikidata ; 3. lit l'auteur et la licence de chaque photo sur Wikimedia Commons : sans crédit, pas de photo,
-et un lieu sans photo n'entre pas. Les plus connus d'abord. Relançable : chaque réponse est gardée.
+et un lieu sans photo n'entre que s'il est « Connu ». Les plus connus d'abord. Relançable : chaque réponse est gardée.
 """
 import importlib.util
 import json
@@ -35,8 +35,8 @@ photos = load('photos', ROOT / 'docs' / 'tops' / 'photos.py')
 LANGS = ('fr', 'mul', 'en', 'it', 'es', 'de', 'pt', 'ca', 'nl', 'pl', 'cs', 'sv', 'da', 'nb', 'fi', 'tr', 'ro', 'hr', 'hu', 'id', 'ms', 'vi', 'gl', 'sk', 'sl', 'et', 'lt', 'lv')
 # Zone : combien de lieux par quart de degré, et à partir de combien d'articles. Un continent relevé en entier (lieux.py amerique) passe avant
 # « monde » (les environs des grandes villes) : tout ce qui a deux articles, et un seul là où il n'y a presque rien.
-ZONES = {'france': (40, 1), 'europe': (14, 3), 'amerique': (60, 2), 'asie': (60, 2), 'monde': (10, 3)}
-CONTINENTS = {'amerique', 'asie'}
+ZONES = {'france': (40, 1), 'europe': (14, 3), 'amerique': (60, 2), 'asie': (60, 2), 'afrique': (60, 2), 'oceanie': (60, 2), 'monde': (10, 3)}
+CONTINENTS = {'amerique', 'asie', 'afrique', 'oceanie'}
 FEW = 12
 # Petites îles où le pays ou le territoire EST le lieu : elles restent.
 SMALL_COUNTRIES = {'Aruba', 'Bermudes', 'Saint-Barthélemy', 'Anguilla', 'Montserrat', 'Niue', 'Nauru', 'Tuvalu', 'Tokelau', 'Île Christmas', 'Île Norfolk', 'Guernesey', 'Jersey', 'Île de Man', 'Mayotte'}
@@ -47,6 +47,7 @@ PER_KIND = {'sacred': 6, 'mountain': 5, 'bridge': 3, 'stadium': 2, 'square': 4, 
 TABLE = CACHE / 'popularite.json'
 POPULAR = json.loads(TABLE.read_text(encoding='utf-8')) if TABLE.exists() else {}
 popular = lambda q, n: POPULAR.get(q, n)
+FAMOUS = 20
 # Gardés exprès, quoi que dise leur fiche.
 BY_HAND = json.loads((HERE / 'connus.json').read_text(encoding='utf-8'))['lieux']
 KNOWN = set(BY_HAND)
@@ -226,8 +227,9 @@ def main(ask):
     tiles, total = defaultdict(list), 0
     for q, p in order:
         photo = without_mail(shown(p) or credited.get(others.get(q)))
-        if q in named and photo:
-            tiles[f"{int(p['lat'] // 1)}_{int(p['lon'] // 1)}"].append([p['k'], q, named[q], p['lat'], p['lon'], popular(q, p['n']), photo, *([p['odd']] if 'odd' in p else [])])
+        # Sans photo montrable, un lieu « Connu » (20, `fameOf` de l'app) entre quand même : 0, et l'app met le dessin de son genre (marché de Papeete).
+        if q in named and (photo or popular(q, p['n']) >= FAMOUS):
+            tiles[f"{int(p['lat'] // 1)}_{int(p['lon'] // 1)}"].append([p['k'], q, named[q], p['lat'], p['lon'], popular(q, p['n']), photo or 0, *([p['odd']] if 'odd' in p else [])])
             total += 1
     out = ROOT / 'public' / 'lieux'
     shutil.rmtree(out, ignore_errors=True)

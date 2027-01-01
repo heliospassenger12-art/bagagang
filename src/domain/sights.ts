@@ -46,7 +46,8 @@ function preciseKind(code: string): TopKind | OddKind | undefined {
 
 export interface Sight {
   place: Place;
-  photo: CommonsPhoto;
+  /** `null` : lieu connu sans photo libre ; l'écran met le dessin de son genre. */
+  photo: CommonsPhoto | null;
 }
 
 /** Cases à lire autour d'un point : « 45_6 », et ses voisines si le cercle déborde. */
@@ -67,7 +68,7 @@ export function readSight(row: unknown): Sight | null {
   if (!Array.isArray(row)) return null;
   const [code, id, name, latitude, longitude, fame, photo, odd, access] = row as unknown[];
   if (typeof code !== 'string' || typeof id !== 'string' || !/^Q\d+$/.test(id) || typeof name !== 'string' || typeof fame !== 'number') return null;
-  if (!isValidLatitude(latitude) || !isValidLongitude(longitude) || !isPhoto(photo)) return null;
+  if (!isValidLatitude(latitude) || !isValidLongitude(longitude) || (photo !== 0 && !isPhoto(photo))) return null;
   const topKind = preciseKind(code);
   const known = MORE[code] ?? (isTopKind(code) ? TOP_AS_PLACE[code] : undefined);
   if (!known) return null;
@@ -94,7 +95,7 @@ export function readSight(row: unknown): Sight | null {
     ...(typeof odd === 'string' ? { odd } : null),
     ...(typeof access === 'string' ? decodeAccess(access) : null),
   };
-  return { place, photo };
+  return { place, photo: photo === 0 ? null : photo };
 }
 
 /** Relit une case. */
@@ -102,11 +103,15 @@ export function readSights(json: unknown): Sight[] {
   return Array.isArray(json) ? json.flatMap((row: unknown) => readSight(row) ?? []) : [];
 }
 
-/** Les lieux à moins de `km` du point, sans doublon. */
-export function sightsNear(sights: readonly Sight[], center: GeoPoint, km = SIGHT_KM): Place[] {
+/**
+ * Les lieux à moins de `km` du point, sans doublon. `reach` : l'étendue des îles, en km, par identifiant Wikidata ;
+ * l'île où l'on dort n'est pas une visite (« La Réunion » à La Réunion).
+ */
+export function sightsNear(sights: readonly Sight[], center: GeoPoint, reach: Readonly<Record<string, number>> = {}, km = SIGHT_KM): Place[] {
   const ids = new Set<string>();
   return sights.flatMap(({ place }) => {
-    if (ids.has(place.id) || haversineMeters(center, place) > km * 1000) return [];
+    const away = haversineMeters(center, place) / 1000;
+    if (ids.has(place.id) || away > km || away < (reach[place.wikidata ?? ''] ?? 0)) return [];
     ids.add(place.id);
     return [place];
   });

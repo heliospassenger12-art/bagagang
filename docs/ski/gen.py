@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Stations de ski d'Europe, d'Amérique et d'Asie, relevées sur Wikidata (licence CC0) → src/data/ski/resorts.ts, resortsAmerica.ts et
-resortsAsia.ts (GÉNÉRÉS).
+Stations de ski du monde entier, relevées sur Wikidata (licence CC0) → src/data/ski/resorts.ts (Europe), resortsAmerica.ts, resortsAsia.ts
+et resortsSouth.ts (Océanie et Afrique), GÉNÉRÉS.
 
 RIEN N'EST ÉCRIT DE MÉMOIRE. Pour chaque station, Wikidata donne : le nom, le pays, le point GPS,
 l'altitude, le site officiel et les articles Wikipédia. Ce programme ne garde que cela.
@@ -9,7 +9,7 @@ Ni prix (forfait, logement), ni enneigement, ni nombre de pistes : Wikidata ne l
 changent chaque saison. L'app renvoie vers le site officiel ou une recherche web.
 
     DEST_CACHE=<dossier> python3 -I docs/ski/gen.py
-    SKI_ZONE=amerique … : l'Amérique ; SKI_ZONE=asie … : l'Asie (sans rien toucher au reste)
+    SKI_ZONE=amerique … : l'Amérique ; SKI_ZONE=asie … : l'Asie ; SKI_ZONE=sud … : l'Océanie et l'Afrique (sans rien toucher au reste)
     SKI_SOURCES=classes … : seulement les fiches « station » de Wikidata (sans parcourir les catégories de Wikipédia)
 
 Ce qui est gardé : nature de l'élément (P31) = une des CLASSES ci-dessous, un point GPS (P625), un pays
@@ -40,6 +40,7 @@ ZONES = {
     'europe': ('', 'RESORT', 'releve.json', {'Q46': 'Europe'}, (-25.0, 34.0, 45.0, 72.0)),
     'amerique': ('America', 'AMERICA', 'releve-amerique.json', {'Q49': 'Amérique du Nord', 'Q18': 'Amérique du Sud'}, (-170.0, -56.0, -50.0, 72.0)),
     'asie': ('Asia', 'ASIA', 'releve-asie.json', {'Q48': 'Asie'}, (25.0, 20.0, 150.0, 72.0)),
+    'sud': ('South', 'SOUTH', 'releve-sud.json', {'Q538': 'Océanie', 'Q55643': 'Océanie', 'Q15': 'Afrique'}, (-20.0, -50.0, 180.0, 38.0)),
 }
 SUFFIX, CONSTANT, REPORT_NAME, _, _ = ZONES[ZONE]
 OUT = ROOT / 'src' / 'data' / 'ski' / f'resorts{SUFFIX}.ts'
@@ -54,6 +55,11 @@ CLASSES = {
 # Seconde source : les articles que Wikipédia (fr, en) range dans ses catégories de stations, pays par pays.
 # Un village-station célèbre (Zermatt, Ischgl, Cortina) n'est pas une « station » sur Wikidata, mais il y figure.
 CATEGORY_ROOTS = [('fr', "Catégorie:Station de sports d'hiver par pays"), ('en', 'Category:Ski areas and resorts by country')]
+# Stations que Wikidata range parmi les montagnes : lues comme un article des catégories (il doit parler de ski), sans parcourir celles-ci.
+MOUNTAINS = {
+    'sud': {'Q2997639': 'en:Coronet Peak', 'Q1454313': 'en:The Remarkables', 'Q692322': 'en:Mount Hutt', 'Q6920115': 'en:Mount Cheeseman',
+            'Q6921928': 'en:Mount Lyford', 'Q5476855': 'en:Fox Peak'},
+}.get(ZONE, {})
 CATEGORY_DEPTH = 4  # pays → région → département → massif
 # On ne descend que dans les sous-catégories qui parlent de stations…
 CATEGORY_FOLLOW = ('station', "sports d'hiver", 'ski')
@@ -111,6 +117,7 @@ CLOSED_WORDS = ('fermé', 'abandonn', 'désaffect', 'démoli', 'détruit', 'hors
 METRE = 'http://www.wikidata.org/entity/Q11573'
 # Écartés à la relecture (fiche Wikidata → raison) : jamais corrigé dans le fichier généré.
 REJECTED = {
+    'Q1792049': 'refuge disparu',  # Kunama Hut
     **FERMES,
     # Lu dans le relevé du 22/12/2026 : pays « Espagne » pour un point GPS situé en Andorre. On n'affirme
     # pas un pays à la place de Wikidata : la fiche est écartée (la station revient par son article Wikipédia).
@@ -514,6 +521,9 @@ def main():
             every_article.setdefault(qid, []).append(where)  # le même lieu peut être rangé en français ET en anglais
         for qid, where in closed.items():
             closed_by_category.setdefault(qid, where)
+    for qid, where in MOUNTAINS.items():
+        by_category.setdefault(qid, where)
+        every_article.setdefault(qid, []).append(where)
     # Triés : les mêmes demandes d'une fois sur l'autre, donc relues dans la mémoire du disque sans réseau.
     ids += sorted(qid for qid in by_category if qid not in by_class)
     print(f'{len(ids)} fiches à lire', totals, {lang: (w['catégories'], w['articles']) for lang, w in walked.items()}, flush=True)

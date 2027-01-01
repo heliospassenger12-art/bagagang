@@ -1,6 +1,6 @@
 /**
  * FICHIER GÉNÉRÉ par `docs/destinations/inspiration.py` depuis `inspiration.json` — ne pas l'éditer à la main.
- * « Où partir ? » : 10 envies, 300 destinations d'Europe, d'Amérique et d'Asie. Photos : Wikimedia Commons, auteur et licence relevés.
+ * « Où partir ? » : 10 envies, 395 destinations du monde entier. Photos : Wikimedia Commons, auteur et licence relevés.
  */
 import type { InspirationTheme } from '@/domain/inspiration';
 
@@ -55,6 +55,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "chefchaouen",
+    "name": "Chefchaouen",
+    "country": "Maroc",
+    "pitch": "Ruelles bleues accrochées au Rif.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Chefcha%27ouen_City_%2C_Morocco.jpg/960px-Chefcha%27ouen_City_%2C_Morocco.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Ismailbrk",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Chefcha%27ouen_City_,_Morocco.jpg"
+    },
+    "point": {
+     "latitude": 35.169,
+     "longitude": -5.268
+    }
+   },
+   {
     "id": "hoi-an",
     "name": "Hội An",
     "country": "Viêt Nam",
@@ -70,6 +88,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 15.878,
      "longitude": 108.333
+    }
+   },
+   {
+    "id": "arrowtown",
+    "name": "Arrowtown",
+    "country": "Nouvelle-Zélande",
+    "pitch": "Ancien village de chercheurs d’or.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Arrowtown_Chinese_Settlement.jpg/960px-Arrowtown_Chinese_Settlement.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Beast from the Bush at Dutch Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Arrowtown_Chinese_Settlement.jpg"
+    },
+    "point": {
+     "latitude": -44.938,
+     "longitude": 168.829
     }
    },
    {
@@ -109,6 +145,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "sidi-bou-said",
+    "name": "Sidi Bou Saïd",
+    "country": "Tunisie",
+    "pitch": "Maisons blanches et bleues au-dessus du golfe de Tunis.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Sidi_Bou_Said%2C_Tunisia%2C_19_March_2018_DSC_8004.jpg/960px-Sidi_Bou_Said%2C_Tunisia%2C_19_March_2018_DSC_8004.jpg",
+     "width": 960,
+     "height": 637,
+     "author": "Habib M'henni",
+     "license": "CC BY 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Sidi_Bou_Said,_Tunisia,_19_March_2018_DSC_8004.jpg"
+    },
+    "point": {
+     "latitude": 36.87,
+     "longitude": 10.341
+    }
+   },
+   {
     "id": "shirakawa-go",
     "name": "Shirakawa-gō",
     "country": "Japon",
@@ -124,6 +178,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 36.257,
      "longitude": 136.905
+    }
+   },
+   {
+    "id": "akaroa",
+    "name": "Akaroa",
+    "country": "Nouvelle-Zélande",
+    "pitch": "Village aux noms de rues français, sur une baie.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Akaroa%2C_New_Zealand.jpg/960px-Akaroa%2C_New_Zealand.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Jonathan Keelty",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Akaroa,_New_Zealand.jpg"
+    },
+    "point": {
+     "latitude": -43.804,
+     "longitude": 172.968
     }
    },
    {
@@ -163,6 +235,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "essaouira",
+    "name": "Essaouira",
+    "country": "Maroc",
+    "pitch": "Remparts face à l’Atlantique et vent du large.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Ramparts_of_Essaouira.JPG/960px-Ramparts_of_Essaouira.JPG",
+     "width": 960,
+     "height": 720,
+     "author": "Kayaky",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Ramparts_of_Essaouira.JPG"
+    },
+    "point": {
+     "latitude": 31.513,
+     "longitude": -9.769
+    }
+   },
+   {
     "id": "luang-prabang",
     "name": "Luang Prabang",
     "country": "Laos",
@@ -178,6 +268,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 19.89,
      "longitude": 102.135
+    }
+   },
+   {
+    "id": "hahndorf",
+    "name": "Hahndorf",
+    "country": "Australie",
+    "pitch": "Village d’origine allemande dans les collines d’Adélaïde.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/HahndorfSA.JPG/960px-HahndorfSA.JPG",
+     "width": 960,
+     "height": 636,
+     "author": "Yeti Hunter",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:HahndorfSA.JPG"
+    },
+    "point": {
+     "latitude": -35.017,
+     "longitude": 138.817
     }
    },
    {
@@ -214,6 +322,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 20.915,
      "longitude": -100.744
+    }
+   },
+   {
+    "id": "hell-bourg",
+    "name": "Hell-Bourg",
+    "country": "La Réunion",
+    "pitch": "Cases créoles au fond du cirque de Salazie.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Hell-Bourg_2015.jpg/960px-Hell-Bourg_2015.jpg",
+     "width": 960,
+     "height": 639,
+     "author": "Ekrem Canli",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Hell-Bourg_2015.jpg"
+    },
+    "point": {
+     "latitude": -21.066,
+     "longitude": 55.519
     }
    },
    {
@@ -271,6 +397,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "stone-town",
+    "name": "Stone Town",
+    "country": "Tanzanie",
+    "pitch": "Portes sculptées et ruelles d’épices.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/STREET_IN_STONE_TOWN_ZANZIBAR.jpg/960px-STREET_IN_STONE_TOWN_ZANZIBAR.jpg",
+     "width": 960,
+     "height": 1363,
+     "author": "Tonpol360",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:STREET_IN_STONE_TOWN_ZANZIBAR.jpg"
+    },
+    "point": {
+     "latitude": -6.165,
+     "longitude": 39.199
+    }
+   },
+   {
     "id": "fenghuang",
     "name": "Fenghuang",
     "country": "Chine",
@@ -325,6 +469,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "goree",
+    "name": "Gorée",
+    "country": "Sénégal",
+    "pitch": "Île colorée sans voitures, lieu de mémoire.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Gor%C3%A9e_2024_-_coucher_de_soleil_sur_Dakar_-_25.jpg/960px-Gor%C3%A9e_2024_-_coucher_de_soleil_sur_Dakar_-_25.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Fawaz.tairou",
+     "license": "CC BY 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Gor%C3%A9e_2024_-_coucher_de_soleil_sur_Dakar_-_25.jpg"
+    },
+    "point": {
+     "latitude": 14.667,
+     "longitude": -17.398
+    }
+   },
+   {
     "id": "galle",
     "name": "Galle",
     "country": "Sri Lanka",
@@ -376,6 +538,17 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 5.633,
      "longitude": -73.526
+    }
+   },
+   {
+    "id": "stellenbosch",
+    "name": "Stellenbosch",
+    "country": "Afrique du Sud",
+    "pitch": "Maisons blanches et chênes au milieu des vignes.",
+    "photo": null,
+    "point": {
+     "latitude": -33.937,
+     "longitude": 18.861
     }
    },
    {
@@ -610,6 +783,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "diani",
+    "name": "Diani",
+    "country": "Kenya",
+    "pitch": "Longue plage blanche au sud de Mombasa.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Diani_Beach_02.jpg/960px-Diani_Beach_02.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Nicor",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Diani_Beach_02.jpg"
+    },
+    "point": {
+     "latitude": -4.322,
+     "longitude": 39.575
+    }
+   },
+   {
     "id": "el-nido",
     "name": "El Nido",
     "country": "Philippines",
@@ -625,6 +816,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 11.18,
      "longitude": 119.39
+    }
+   },
+   {
+    "id": "whitehaven",
+    "name": "Whitehaven",
+    "country": "Australie",
+    "pitch": "Sable de silice au cœur des Whitsunday.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Whitehaven_Beach%2C_Whitsunday_Island%2C_Queensland.jpg/960px-Whitehaven_Beach%2C_Whitsunday_Island%2C_Queensland.jpg",
+     "width": 960,
+     "height": 638,
+     "author": "Slug69",
+     "license": "CC BY-SA 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Whitehaven_Beach,_Whitsunday_Island,_Queensland.jpg"
+    },
+    "point": {
+     "latitude": -20.283,
+     "longitude": 149.035
     }
    },
    {
@@ -664,6 +873,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "dahab",
+    "name": "Dahab",
+    "country": "Égypte",
+    "pitch": "Masque et tuba au bord du golfe d’Aqaba.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/BlueHole_Rohscan_bearb_150d.jpg/960px-BlueHole_Rohscan_bearb_150d.jpg",
+     "width": 960,
+     "height": 671,
+     "author": "S. Ellermann",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:BlueHole_Rohscan_bearb_150d.jpg"
+    },
+    "point": {
+     "latitude": 28.493,
+     "longitude": 34.505
+    }
+   },
+   {
     "id": "koh-lanta",
     "name": "Koh Lanta",
     "country": "Thaïlande",
@@ -679,6 +906,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 7.583,
      "longitude": 99.05
+    }
+   },
+   {
+    "id": "rangiroa",
+    "name": "Rangiroa",
+    "country": "Polynésie française",
+    "pitch": "Un lagon immense, des passes à dauphins.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Rangiroa_lagoon.jpg/960px-Rangiroa_lagoon.jpg",
+     "width": 960,
+     "height": 719,
+     "author": "Frenchytahiti",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Rangiroa_lagoon.jpg"
+    },
+    "point": {
+     "latitude": -15.117,
+     "longitude": -147.633
     }
    },
    {
@@ -718,6 +963,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "nosy-iranja",
+    "name": "Nosy Iranja",
+    "country": "Madagascar",
+    "pitch": "Deux îlots reliés par un banc de sable.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Nosy_Iranja_097.jpg/960px-Nosy_Iranja_097.jpg",
+     "width": 960,
+     "height": 638,
+     "author": "tato grasso",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Nosy_Iranja_097.jpg"
+    },
+    "point": {
+     "latitude": -13.592,
+     "longitude": 47.817
+    }
+   },
+   {
     "id": "phu-quoc",
     "name": "Phú Quốc",
     "country": "Viêt Nam",
@@ -733,6 +996,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 10.229,
      "longitude": 103.957
+    }
+   },
+   {
+    "id": "aitutaki",
+    "name": "Aitutaki",
+    "country": "Îles Cook",
+    "pitch": "Lagon turquoise des îles Cook.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Maina_Island%2C_Aitutaki_Lagoon%2C_Cook_Islands.jpg/960px-Maina_Island%2C_Aitutaki_Lagoon%2C_Cook_Islands.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Patrick Nunn",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Maina_Island,_Aitutaki_Lagoon,_Cook_Islands.jpg"
+    },
+    "point": {
+     "latitude": -18.85,
+     "longitude": -159.79
     }
    },
    {
@@ -772,6 +1053,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "taghazout",
+    "name": "Taghazout",
+    "country": "Maroc",
+    "pitch": "Village de pêcheurs devenu village de surf.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/A_neighborhood_in_Taghazout.jpg/960px-A_neighborhood_in_Taghazout.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Hamza Izourane",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:A_neighborhood_in_Taghazout.jpg"
+    },
+    "point": {
+     "latitude": 30.546,
+     "longitude": -9.71
+    }
+   },
+   {
     "id": "tangalle",
     "name": "Tangalle",
     "country": "Sri Lanka",
@@ -787,6 +1086,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 6.024,
      "longitude": 80.791
+    }
+   },
+   {
+    "id": "ningaloo",
+    "name": "Ningaloo",
+    "country": "Australie",
+    "pitch": "Récif de corail tout près de la plage.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Ningaloo.jpg",
+     "width": 960,
+     "height": 643,
+     "author": "Eugene Regis",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Ningaloo.jpg"
+    },
+    "point": {
+     "latitude": -22.562,
+     "longitude": 113.81
     }
    },
    {
@@ -826,6 +1143,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "ponta-do-ouro",
+    "name": "Ponta do Ouro",
+    "country": "Mozambique",
+    "pitch": "Dauphins et dunes à la frontière sud-africaine.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Ponta_do_Ouro_in_the_morning.jpg/960px-Ponta_do_Ouro_in_the_morning.jpg",
+     "width": 960,
+     "height": 455,
+     "author": "Hein waschefort",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Ponta_do_Ouro_in_the_morning.jpg"
+    },
+    "point": {
+     "latitude": -26.849,
+     "longitude": 32.888
+    }
+   },
+   {
     "id": "koh-rong",
     "name": "Koh Rong",
     "country": "Cambodge",
@@ -841,6 +1176,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 10.7,
      "longitude": 103.233
+    }
+   },
+   {
+    "id": "byron-bay",
+    "name": "Byron Bay",
+    "country": "Australie",
+    "pitch": "Phare, surf et baleines de passage.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Broken_Head_From_Tallow_Beach_October_2008.jpg/960px-Broken_Head_From_Tallow_Beach_October_2008.jpg",
+     "width": 960,
+     "height": 600,
+     "author": "Unknown author Unknown author",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Broken_Head_From_Tallow_Beach_October_2008.jpg"
+    },
+    "point": {
+     "latitude": -28.648,
+     "longitude": 153.618
     }
    },
    {
@@ -877,6 +1230,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -3.855,
      "longitude": -32.425
+    }
+   },
+   {
+    "id": "cap-skirring",
+    "name": "Cap Skirring",
+    "country": "Sénégal",
+    "pitch": "Grande plage de Casamance.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Sunset_in_Cap_Skirring_photo_1_by_Serdiuk.jpg/960px-Sunset_in_Cap_Skirring_photo_1_by_Serdiuk.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Kateryna Serdiuk",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Sunset_in_Cap_Skirring_photo_1_by_Serdiuk.jpg"
+    },
+    "point": {
+     "latitude": 12.388,
+     "longitude": -16.739
     }
    },
    {
@@ -1165,6 +1536,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "imlil",
+    "name": "Imlil",
+    "country": "Maroc",
+    "pitch": "Porte du Toubkal, au cœur du Haut Atlas.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Imlil_.jpg/960px-Imlil_.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "Said jdidi",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Imlil_.jpg"
+    },
+    "point": {
+     "latitude": 31.126,
+     "longitude": -7.918
+    }
+   },
+   {
     "id": "zhangjiajie",
     "name": "Zhangjiajie",
     "country": "Chine",
@@ -1180,6 +1569,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 29.327,
      "longitude": 110.416
+    }
+   },
+   {
+    "id": "aoraki-mont-cook",
+    "name": "Aoraki/Mont Cook",
+    "country": "Nouvelle-Zélande",
+    "pitch": "Plus haut sommet de Nouvelle-Zélande, entouré de glaciers.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Aoraki_-_Mt_Cook%2C_Aoraki_-_Mount_Cook_National_Park%2C_New_Zealand.jpg/960px-Aoraki_-_Mt_Cook%2C_Aoraki_-_Mount_Cook_National_Park%2C_New_Zealand.jpg",
+     "width": 960,
+     "height": 504,
+     "author": "Michal Klajban",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Aoraki_-_Mt_Cook,_Aoraki_-_Mount_Cook_National_Park,_New_Zealand.jpg"
+    },
+    "point": {
+     "latitude": -43.595,
+     "longitude": 170.142
     }
    },
    {
@@ -1219,6 +1626,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "drakensberg",
+    "name": "Drakensberg",
+    "country": "Afrique du Sud",
+    "pitch": "Muraille de basalte et peintures rupestres.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Monks_Cowl_%2815127602555%29.jpg/960px-Monks_Cowl_%2815127602555%29.jpg",
+     "width": 960,
+     "height": 638,
+     "author": "Darren Glanville from Acle, Norfolk, UK",
+     "license": "CC BY-SA 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Monks_Cowl_(15127602555).jpg"
+    },
+    "point": {
+     "latitude": -29.367,
+     "longitude": 29.533
+    }
+   },
+   {
     "id": "pokhara",
     "name": "Pokhara",
     "country": "Népal",
@@ -1234,6 +1659,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 28.21,
      "longitude": 83.985
+    }
+   },
+   {
+    "id": "tongariro",
+    "name": "Tongariro",
+    "country": "Nouvelle-Zélande",
+    "pitch": "Volcans et lacs d’émeraude.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Tongariro_Crossing_Emerald_Lakes_Blue_Lake.jpg/960px-Tongariro_Crossing_Emerald_Lakes_Blue_Lake.jpg",
+     "width": 960,
+     "height": 298,
+     "author": "User Yogi de on en.wikipedia",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Tongariro_Crossing_Emerald_Lakes_Blue_Lake.jpg"
+    },
+    "point": {
+     "latitude": -39.2,
+     "longitude": 175.583
     }
    },
    {
@@ -1273,6 +1716,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "kilimandjaro",
+    "name": "Kilimandjaro",
+    "country": "Tanzanie",
+    "pitch": "Le toit de l’Afrique.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Mount_Kilimanjaro_Dec_2009_edit1.jpg/960px-Mount_Kilimanjaro_Dec_2009_edit1.jpg",
+     "width": 960,
+     "height": 549,
+     "author": "Muhammad Mahdi Karim",
+     "license": "GFDL 1.2",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Mount_Kilimanjaro_Dec_2009_edit1.jpg"
+    },
+    "point": {
+     "latitude": -3.067,
+     "longitude": 37.359
+    }
+   },
+   {
     "id": "kamikochi",
     "name": "Kamikōchi",
     "country": "Japon",
@@ -1288,6 +1749,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 36.247,
      "longitude": 137.633
+    }
+   },
+   {
+    "id": "blue-mountains",
+    "name": "Blue Mountains",
+    "country": "Australie",
+    "pitch": "Falaises et forêts d’eucalyptus près de Sydney.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Blue_Mountains_National_Park_%28AU%29%2C_Three_Sisters_--_2019_--_1983.jpg/960px-Blue_Mountains_National_Park_%28AU%29%2C_Three_Sisters_--_2019_--_1983.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Dietmar Rabich",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Blue_Mountains_National_Park_(AU),_Three_Sisters_--_2019_--_1983.jpg"
+    },
+    "point": {
+     "latitude": -33.615,
+     "longitude": 150.418
     }
    },
    {
@@ -1327,6 +1806,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "cirque-de-mafate",
+    "name": "Cirque de Mafate",
+    "country": "La Réunion",
+    "pitch": "Des hameaux qu’on rejoint à pied.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/14-07-2011_Grand_B%C3%A9nare_%2826%29_Mafate_%28version_am%C3%A9lior%C3%A9e%29.jpg/960px-14-07-2011_Grand_B%C3%A9nare_%2826%29_Mafate_%28version_am%C3%A9lior%C3%A9e%29.jpg",
+     "width": 960,
+     "height": 595,
+     "author": "User:Mamphi",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:14-07-2011_Grand_B%C3%A9nare_(26)_Mafate_(version_am%C3%A9lior%C3%A9e).jpg"
+    },
+    "point": {
+     "latitude": -21.054,
+     "longitude": 55.421
+    }
+   },
+   {
     "id": "sapa",
     "name": "Sapa",
     "country": "Viêt Nam",
@@ -1342,6 +1839,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 22.336,
      "longitude": 103.842
+    }
+   },
+   {
+    "id": "milford-sound",
+    "name": "Milford Sound",
+    "country": "Nouvelle-Zélande",
+    "pitch": "Fjord de cascades et de parois noires.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/MilfordSound.jpg/960px-MilfordSound.jpg",
+     "width": 960,
+     "height": 639,
+     "author": "Wikikiwiman at English Wikipedia",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:MilfordSound.jpg"
+    },
+    "point": {
+     "latitude": -44.617,
+     "longitude": 167.867
     }
    },
    {
@@ -1378,6 +1893,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 48.755,
      "longitude": -113.8
+    }
+   },
+   {
+    "id": "mont-mulanje",
+    "name": "Mont Mulanje",
+    "country": "Malawi",
+    "pitch": "Grand massif de granite au-dessus des champs de thé.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Mulanje_ETM_26may02.jpg/960px-Mulanje_ETM_26may02.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Jesse Allen, NASA Earth Observatory, using Landsat data and SRTM data courtesy…",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Mulanje_ETM_26may02.jpg"
+    },
+    "point": {
+     "latitude": -15.9,
+     "longitude": 35.65
     }
    },
    {
@@ -1432,6 +1965,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -50.983,
      "longitude": -72.966
+    }
+   },
+   {
+    "id": "blyde-river-canyon",
+    "name": "Blyde River Canyon",
+    "country": "Afrique du Sud",
+    "pitch": "Canyon vert et points de vue vertigineux.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Blyde_River_Canyon%2C_Mpumalanga%2C_South_Africa_%2820328002030%29.jpg/960px-Blyde_River_Canyon%2C_Mpumalanga%2C_South_Africa_%2820328002030%29.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "South African Tourism from South Africa",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Blyde_River_Canyon,_Mpumalanga,_South_Africa_(20328002030).jpg"
+    },
+    "point": {
+     "latitude": -24.564,
+     "longitude": 30.808
     }
    },
    {
@@ -2275,6 +2826,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "tunis",
+    "name": "Tunis",
+    "country": "Tunisie",
+    "pitch": "Une grande médina et Carthage à deux pas.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Panoramique_du_centre_de_Tunis_%283197369985%29_%28cropped%29.jpg/960px-Panoramique_du_centre_de_Tunis_%283197369985%29_%28cropped%29.jpg",
+     "width": 960,
+     "height": 559,
+     "author": "Citizen59 from Tunis, Tunisie",
+     "license": "CC BY-SA 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Panoramique_du_centre_de_Tunis_(3197369985)_(cropped).jpg"
+    },
+    "point": {
+     "latitude": 36.801,
+     "longitude": 10.18
+    }
+   },
+   {
     "id": "tainan",
     "name": "Tainan",
     "country": "Taïwan",
@@ -2290,6 +2859,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 22.99,
      "longitude": 120.185
+    }
+   },
+   {
+    "id": "hobart",
+    "name": "Hobart",
+    "country": "Australie",
+    "pitch": "Port de Tasmanie au pied du mont Wellington.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Franklin_Wharf_2015.jpg/960px-Franklin_Wharf_2015.jpg",
+     "width": 960,
+     "height": 639,
+     "author": "Michael fromholtz",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Franklin_Wharf_2015.jpg"
+    },
+    "point": {
+     "latitude": -42.883,
+     "longitude": 147.317
     }
    },
    {
@@ -2329,6 +2916,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "meknes",
+    "name": "Meknès",
+    "country": "Maroc",
+    "pitch": "Ville impériale plus calme que ses voisines.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Meknes.jpg/960px-Meknes.jpg",
+     "width": 960,
+     "height": 669,
+     "author": "Bernard Gagnon",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Meknes.jpg"
+    },
+    "point": {
+     "latitude": 33.883,
+     "longitude": -5.55
+    }
+   },
+   {
     "id": "kanazawa",
     "name": "Kanazawa",
     "country": "Japon",
@@ -2344,6 +2949,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 36.561,
      "longitude": 136.656
+    }
+   },
+   {
+    "id": "wellington",
+    "name": "Wellington",
+    "country": "Nouvelle-Zélande",
+    "pitch": "Capitale ventée, cafés et musée Te Papa.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Wellington_NZ-cablecar-topview.jpg/960px-Wellington_NZ-cablecar-topview.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Brett Taylor from Wellington, New Zealand",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Wellington_NZ-cablecar-topview.jpg"
+    },
+    "point": {
+     "latitude": -41.289,
+     "longitude": 174.777
     }
    },
    {
@@ -2383,6 +3006,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "kigali",
+    "name": "Kigali",
+    "country": "Rwanda",
+    "pitch": "Capitale verte étagée sur ses collines.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Kigali2018Cropped.jpg/960px-Kigali2018Cropped.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Adrien K",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Kigali2018Cropped.jpg"
+    },
+    "point": {
+     "latitude": -1.953,
+     "longitude": 30.115
+    }
+   },
+   {
     "id": "busan",
     "name": "Busan",
     "country": "Corée du Sud",
@@ -2398,6 +3039,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 35.18,
      "longitude": 129.075
+    }
+   },
+   {
+    "id": "noumea",
+    "name": "Nouméa",
+    "country": "Nouvelle-Calédonie",
+    "pitch": "Baies, marché et centre Tjibaou.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Noum%C3%A9aCentre.jpg/960px-Noum%C3%A9aCentre.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Torbenbrinker",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Noum%C3%A9aCentre.jpg"
+    },
+    "point": {
+     "latitude": -22.267,
+     "longitude": 166.45
     }
    },
    {
@@ -2434,6 +3093,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 17.061,
      "longitude": -96.725
+    }
+   },
+   {
+    "id": "windhoek",
+    "name": "Windhoek",
+    "country": "Namibie",
+    "pitch": "Point de départ vers les dunes de Namibie.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Windhoek-Skyline.jpg/960px-Windhoek-Skyline.jpg",
+     "width": 960,
+     "height": 643,
+     "author": "Bries",
+     "license": "CC BY-SA 2.5",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Windhoek-Skyline.jpg"
+    },
+    "point": {
+     "latitude": -22.57,
+     "longitude": 17.084
     }
    },
    {
@@ -2491,6 +3168,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "accra",
+    "name": "Accra",
+    "country": "Ghana",
+    "pitch": "Marchés, musique et bord de mer.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Accra_town.jpg/960px-Accra_town.jpg",
+     "width": 960,
+     "height": 539,
+     "author": "Goldenwabbit",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Accra_town.jpg"
+    },
+    "point": {
+     "latitude": 5.556,
+     "longitude": -0.197
+    }
+   },
+   {
     "id": "chiang-mai",
     "name": "Chiang Mai",
     "country": "Thaïlande",
@@ -2545,6 +3240,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "alexandrie",
+    "name": "Alexandrie",
+    "country": "Égypte",
+    "pitch": "Corniche, grande bibliothèque et citadelle.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/AlexandriaSkyline.jpg/960px-AlexandriaSkyline.jpg",
+     "width": 960,
+     "height": 557,
+     "author": "ASaber91",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:AlexandriaSkyline.jpg"
+    },
+    "point": {
+     "latitude": 31.198,
+     "longitude": 29.892
+    }
+   },
+   {
     "id": "chengdu",
     "name": "Chengdu",
     "country": "Chine",
@@ -2596,6 +3309,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -12.983,
      "longitude": -38.493
+    }
+   },
+   {
+    "id": "maputo",
+    "name": "Maputo",
+    "country": "Mozambique",
+    "pitch": "Architecture métissée et fruits de mer.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Maputo.jpg/960px-Maputo.jpg",
+     "width": 960,
+     "height": 453,
+     "author": "Andrew Moir",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Maputo.jpg"
+    },
+    "point": {
+     "latitude": -25.969,
+     "longitude": 32.573
     }
    },
    {
@@ -2830,6 +3561,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "sao-vicente",
+    "name": "São Vicente",
+    "country": "Cap-Vert",
+    "pitch": "L’île de la morna et de Mindelo.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Calhau.jpg/960px-Calhau.jpg",
+     "width": 960,
+     "height": 639,
+     "author": "Kotoviski (Henryk Kotowski)",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Calhau.jpg"
+    },
+    "point": {
+     "latitude": 16.85,
+     "longitude": -24.967
+    }
+   },
+   {
     "id": "jeju",
     "name": "Jeju",
     "country": "Corée du Sud",
@@ -2845,6 +3594,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 33.38,
      "longitude": 126.55
+    }
+   },
+   {
+    "id": "huahine",
+    "name": "Huahine",
+    "country": "Polynésie française",
+    "pitch": "Île jardin et vieux marae.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/DSC061_Polyn%C3%A9sia_Huahin%C3%A9_Island_%288105116506%29.jpg/960px-DSC061_Polyn%C3%A9sia_Huahin%C3%A9_Island_%288105116506%29.jpg",
+     "width": 960,
+     "height": 745,
+     "author": "DANIEL JULIE from Paris, France",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:DSC061_Polyn%C3%A9sia_Huahin%C3%A9_Island_(8105116506).jpg"
+    },
+    "point": {
+     "latitude": -16.733,
+     "longitude": -151.033
     }
    },
    {
@@ -2884,6 +3651,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "santo-antao",
+    "name": "Santo Antão",
+    "country": "Cap-Vert",
+    "pitch": "Sentiers pavés entre les crêtes.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Coastline_Santo_Antao.JPG/960px-Coastline_Santo_Antao.JPG",
+     "width": 960,
+     "height": 638,
+     "author": "Konstantin Krismer",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Coastline_Santo_Antao.JPG"
+    },
+    "point": {
+     "latitude": 17.07,
+     "longitude": -25.171
+    }
+   },
+   {
     "id": "naoshima",
     "name": "Naoshima",
     "country": "Japon",
@@ -2899,6 +3684,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 34.46,
      "longitude": 133.996
+    }
+   },
+   {
+    "id": "ile-des-pins",
+    "name": "Île des Pins",
+    "country": "Nouvelle-Calédonie",
+    "pitch": "Pins colonnaires et piscine naturelle.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Noum%C3%A9a_Ile_des_Pins_Upi.JPG/960px-Noum%C3%A9a_Ile_des_Pins_Upi.JPG",
+     "width": 960,
+     "height": 640,
+     "author": "No machine-readable author provided. Bruno.Menetrier assumed (based on copyrigh…",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Noum%C3%A9a_Ile_des_Pins_Upi.JPG"
+    },
+    "point": {
+     "latitude": -22.617,
+     "longitude": 167.467
     }
    },
    {
@@ -2938,6 +3741,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "djerba",
+    "name": "Djerba",
+    "country": "Tunisie",
+    "pitch": "Maisons blanches, oliviers et street art.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Fort_Djerba_Tunisia.jpg/960px-Fort_Djerba_Tunisia.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Cezary p",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Fort_Djerba_Tunisia.jpg"
+    },
+    "point": {
+     "latitude": 33.784,
+     "longitude": 10.883
+    }
+   },
+   {
     "id": "yakushima",
     "name": "Yakushima",
     "country": "Japon",
@@ -2953,6 +3774,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 30.359,
      "longitude": 130.529
+    }
+   },
+   {
+    "id": "ile-kangourou",
+    "name": "Île Kangourou",
+    "country": "Australie",
+    "pitch": "Otaries, koalas et roches sculptées.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Kangaroo_Island_kangaroos.jpg/960px-Kangaroo_Island_kangaroos.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Paul Asman and Jill Lenoble",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Kangaroo_Island_kangaroos.jpg"
+    },
+    "point": {
+     "latitude": -35.8,
+     "longitude": 137.3
     }
    },
    {
@@ -2992,6 +3831,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "la-digue",
+    "name": "La Digue",
+    "country": "Seychelles",
+    "pitch": "Rochers de granite et vélos.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Remote_view_of_La_Digue_asv2024-09.jpg/960px-Remote_view_of_La_Digue_asv2024-09.jpg",
+     "width": 960,
+     "height": 480,
+     "author": "A.Savin",
+     "license": "FAL",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Remote_view_of_La_Digue_asv2024-09.jpg"
+    },
+    "point": {
+     "latitude": -4.367,
+     "longitude": 55.833
+    }
+   },
+   {
     "id": "siquijor",
     "name": "Siquijor",
     "country": "Philippines",
@@ -3007,6 +3864,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 9.18,
      "longitude": 123.58
+    }
+   },
+   {
+    "id": "taveuni",
+    "name": "Taveuni",
+    "country": "Fidji",
+    "pitch": "L’île jardin des Fidji.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taveuni%2C_Fiji_looking_toward_Matagi.jpg/960px-Taveuni%2C_Fiji_looking_toward_Matagi.jpg",
+     "width": 960,
+     "height": 646,
+     "author": "Barry Peters`",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Taveuni,_Fiji_looking_toward_Matagi.jpg"
+    },
+    "point": {
+     "latitude": -16.9,
+     "longitude": -180
     }
    },
    {
@@ -3046,6 +3921,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "nosy-be",
+    "name": "Nosy Be",
+    "country": "Madagascar",
+    "pitch": "L’île aux parfums et ses lémuriens.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Nosy_Be.jpg/960px-Nosy_Be.jpg",
+     "width": 960,
+     "height": 688,
+     "author": "NASA",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Nosy_Be.jpg"
+    },
+    "point": {
+     "latitude": -13.315,
+     "longitude": 48.267
+    }
+   },
+   {
     "id": "flores",
     "name": "Flores",
     "country": "Indonésie",
@@ -3061,6 +3954,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -8.715,
      "longitude": 121.496
+    }
+   },
+   {
+    "id": "tanna",
+    "name": "Tanna",
+    "country": "Vanuatu",
+    "pitch": "Un volcan actif que l’on approche.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Mt_Yasur%2C_active_volcano_%28420607153%29.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Charmaine Tham from Melbourne, Australia",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Mt_Yasur,_active_volcano_(420607153).jpg"
+    },
+    "point": {
+     "latitude": -19.5,
+     "longitude": 169.333
     }
    },
    {
@@ -3097,6 +4008,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 13.883,
      "longitude": -60.967
+    }
+   },
+   {
+    "id": "rodrigues",
+    "name": "Rodrigues",
+    "country": "Île Maurice",
+    "pitch": "Lagon et vie paisible, loin de Maurice.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Rodrigues_CalcareniticShore.jpg/960px-Rodrigues_CalcareniticShore.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "B.navez",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Rodrigues_CalcareniticShore.jpg"
+    },
+    "point": {
+     "latitude": -19.72,
+     "longitude": 63.42
     }
    },
    {
@@ -3151,6 +4080,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 12.2,
      "longitude": -69
+    }
+   },
+   {
+    "id": "sao-tome",
+    "name": "São Tomé",
+    "country": "Sao Tomé-et-Principe",
+    "pitch": "Cacao, forêt et pitons volcaniques.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/2012SaoTome-470_%288042896150%29.jpg/960px-2012SaoTome-470_%288042896150%29.jpg",
+     "width": 960,
+     "height": 1434,
+     "author": "Helena Van Eykeren from Gent, Belgium",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:2012SaoTome-470_(8042896150).jpg"
+    },
+    "point": {
+     "latitude": 0.22,
+     "longitude": 6.61
     }
    },
    {
@@ -3385,6 +4332,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "louxor",
+    "name": "Louxor",
+    "country": "Égypte",
+    "pitch": "Karnak d’un côté, la Vallée des Rois de l’autre.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Luxor%2C_Egypt%2C_Karnak.jpg/960px-Luxor%2C_Egypt%2C_Karnak.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Vyacheslav Argenberg",
+     "license": "CC BY 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Luxor,_Egypt,_Karnak.jpg"
+    },
+    "point": {
+     "latitude": 25.697,
+     "longitude": 32.644
+    }
+   },
+   {
     "id": "ayutthaya",
     "name": "Ayutthaya",
     "country": "Thaïlande",
@@ -3400,6 +4365,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 14.359,
      "longitude": 100.576
+    }
+   },
+   {
+    "id": "port-arthur",
+    "name": "Port Arthur",
+    "country": "Australie",
+    "pitch": "Ancien bagne de Tasmanie.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Church_at_Port_Arthur%3B_Tasmania.jpg/960px-Church_at_Port_Arthur%3B_Tasmania.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Bbirdman",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Church_at_Port_Arthur;_Tasmania.jpg"
+    },
+    "point": {
+     "latitude": -43.156,
+     "longitude": 147.847
     }
    },
    {
@@ -3439,6 +4422,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "volubilis",
+    "name": "Volubilis",
+    "country": "Maroc",
+    "pitch": "Mosaïques romaines au milieu des oliviers.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Volubilis%2CMorocco.jpg/960px-Volubilis%2CMorocco.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Marcin Sochacki (Wanted)",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Volubilis,Morocco.jpg"
+    },
+    "point": {
+     "latitude": 34.04,
+     "longitude": -5.563
+    }
+   },
+   {
     "id": "hampi",
     "name": "Hampi",
     "country": "Inde",
@@ -3454,6 +4455,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 15.335,
      "longitude": 76.462
+    }
+   },
+   {
+    "id": "waitangi",
+    "name": "Waitangi",
+    "country": "Nouvelle-Zélande",
+    "pitch": "Là où fut signé le traité fondateur du pays.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/00_1563_Waitangi_Treaty_Grounds%2C_National_Reserve_%28NZ%29.jpg/960px-00_1563_Waitangi_Treaty_Grounds%2C_National_Reserve_%28NZ%29.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "W. Bulach",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:00_1563_Waitangi_Treaty_Grounds,_National_Reserve_(NZ).jpg"
+    },
+    "point": {
+     "latitude": -35.266,
+     "longitude": 174.082
     }
    },
    {
@@ -3490,6 +4509,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -14.697,
      "longitude": -75.135
+    }
+   },
+   {
+    "id": "el-jem",
+    "name": "El Jem",
+    "country": "Tunisie",
+    "pitch": "Un immense amphithéâtre romain.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/ElDjem.JPG/960px-ElDjem.JPG",
+     "width": 960,
+     "height": 720,
+     "author": "Jaume Ollé",
+     "license": "CC BY 2.5",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:ElDjem.JPG"
+    },
+    "point": {
+     "latitude": 35.3,
+     "longitude": 10.717
     }
    },
    {
@@ -3547,6 +4584,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "assouan",
+    "name": "Assouan",
+    "country": "Égypte",
+    "pitch": "Temples de Philæ et felouques sur le Nil.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Panoramic_view_of_Aswan_2%2C_Egypt.jpg/960px-Panoramic_view_of_Aswan_2%2C_Egypt.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Vyacheslav Argenberg",
+     "license": "CC BY 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan_2,_Egypt.jpg"
+    },
+    "point": {
+     "latitude": 24.089,
+     "longitude": 32.9
+    }
+   },
+   {
     "id": "khiva",
     "name": "Khiva",
     "country": "Ouzbékistan",
@@ -3598,6 +4653,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 17.222,
      "longitude": -89.624
+    }
+   },
+   {
+    "id": "djemila",
+    "name": "Djemila",
+    "country": "Algérie",
+    "pitch": "Ville romaine en pleine montagne.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Roman_Ruins_of_Djemila_in_S%C3%A9tif%2C_Algeria.jpg/960px-Roman_Ruins_of_Djemila_in_S%C3%A9tif%2C_Algeria.jpg",
+     "width": 960,
+     "height": 638,
+     "author": "Alioueche Mokhtar",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Roman_Ruins_of_Djemila_in_S%C3%A9tif,_Algeria.jpg"
+    },
+    "point": {
+     "latitude": 36.321,
+     "longitude": 5.737
     }
    },
    {
@@ -3655,6 +4728,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "ouidah",
+    "name": "Ouidah",
+    "country": "Bénin",
+    "pitch": "La route des Esclaves et le vaudou.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_porte_du_non_retour_%C3%A0_ouidah.jpg/960px-La_porte_du_non_retour_%C3%A0_ouidah.jpg",
+     "width": 960,
+     "height": 512,
+     "author": "Antoine MIASSI",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:La_porte_du_non_retour_%C3%A0_ouidah.jpg"
+    },
+    "point": {
+     "latitude": 6.367,
+     "longitude": 2.083
+    }
+   },
+   {
     "id": "al-ula",
     "name": "Al-Ula",
     "country": "Arabie saoudite",
@@ -3706,6 +4797,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 19.692,
      "longitude": -98.844
+    }
+   },
+   {
+    "id": "grand-zimbabwe",
+    "name": "Grand Zimbabwe",
+    "country": "Zimbabwe",
+    "pitch": "Cité de pierre d’un royaume disparu.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Conical_Tower_-_Great_Enclosure_V_%2833736897638%29.jpg/960px-Conical_Tower_-_Great_Enclosure_V_%2833736897638%29.jpg",
+     "width": 960,
+     "height": 322,
+     "author": "Andrew Moore from Johannesburg, South Africa",
+     "license": "CC BY-SA 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Conical_Tower_-_Great_Enclosure_V_(33736897638).jpg"
+    },
+    "point": {
+     "latitude": -20.27,
+     "longitude": 30.933
     }
    },
    {
@@ -3940,6 +5049,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "serengeti",
+    "name": "Serengeti",
+    "country": "Tanzanie",
+    "pitch": "Plaines de la grande migration.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Serengeti-Landscape-2012.JPG/960px-Serengeti-Landscape-2012.JPG",
+     "width": 960,
+     "height": 553,
+     "author": "Bjørn Christian Tørrissen",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Serengeti-Landscape-2012.JPG"
+    },
+    "point": {
+     "latitude": -2.4,
+     "longitude": 34.6
+    }
+   },
+   {
     "id": "khao-sok",
     "name": "Khao Sok",
     "country": "Thaïlande",
@@ -3955,6 +5082,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 8.937,
      "longitude": 98.53
+    }
+   },
+   {
+    "id": "great-ocean-road",
+    "name": "Great Ocean Road",
+    "country": "Australie",
+    "pitch": "Falaises et Douze Apôtres.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Great_ocean_road.jpg",
+     "width": 960,
+     "height": 553,
+     "author": "User:Summi",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Great_ocean_road.jpg"
+    },
+    "point": {
+     "latitude": -38.734,
+     "longitude": 143.687
     }
    },
    {
@@ -3994,6 +5139,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "delta-de-l-okavango",
+    "name": "Delta de l’Okavango",
+    "country": "Botswana",
+    "pitch": "Des canaux en plein désert du Kalahari.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Okavango11.jpg/960px-Okavango11.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Teo Gómez",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Okavango11.jpg"
+    },
+    "point": {
+     "latitude": -19.4,
+     "longitude": 22.9
+    }
+   },
+   {
     "id": "gobi",
     "name": "Désert de Gobi",
     "country": "Mongolie",
@@ -4009,6 +5172,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 42.5,
      "longitude": 103
+    }
+   },
+   {
+    "id": "kakadu",
+    "name": "Kakadu",
+    "country": "Australie",
+    "pitch": "Zones humides et art rupestre.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/MotorCarFallsKakadu.jpg/960px-MotorCarFallsKakadu.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Andrea Schaffer",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:MotorCarFallsKakadu.jpg"
+    },
+    "point": {
+     "latitude": -13.005,
+     "longitude": 132.52
     }
    },
    {
@@ -4048,6 +5229,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "sossusvlei",
+    "name": "Sossusvlei",
+    "country": "Namibie",
+    "pitch": "Dunes rouges et arbres morts.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/2011-02-09_066.JPG/960px-2011-02-09_066.JPG",
+     "width": 960,
+     "height": 640,
+     "author": "Anagoria",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:2011-02-09_066.JPG"
+    },
+    "point": {
+     "latitude": -24.74,
+     "longitude": 15.288
+    }
+   },
+   {
     "id": "wadi-rum",
     "name": "Wadi Rum",
     "country": "Jordanie",
@@ -4063,6 +5262,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 29.576,
      "longitude": 35.42
+    }
+   },
+   {
+    "id": "uluru",
+    "name": "Uluru",
+    "country": "Australie",
+    "pitch": "Le grand rocher sacré du désert.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Sunset_at_Uluru_on_July_30%2C_2005.jpg/960px-Sunset_at_Uluru_on_July_30%2C_2005.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Thomas Schoch",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Sunset_at_Uluru_on_July_30,_2005.jpg"
+    },
+    "point": {
+     "latitude": -25.345,
+     "longitude": 131.036
     }
    },
    {
@@ -4102,6 +5319,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "masai-mara",
+    "name": "Masai Mara",
+    "country": "Kenya",
+    "pitch": "Savane des lions et des gnous.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mara_River_Massai_Mara.jpg/960px-Mara_River_Massai_Mara.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Morris Pügner",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Mara_River_Massai_Mara.jpg"
+    },
+    "point": {
+     "latitude": -1.49,
+     "longitude": 35.14
+    }
+   },
+   {
     "id": "chitwan",
     "name": "Chitwan",
     "country": "Népal",
@@ -4117,6 +5352,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 27.5,
      "longitude": 84.333
+    }
+   },
+   {
+    "id": "rotorua",
+    "name": "Rotorua",
+    "country": "Nouvelle-Zélande",
+    "pitch": "Geysers et culture maorie.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Pohutu_Geyser_%2839485409944%29.jpg/960px-Pohutu_Geyser_%2839485409944%29.jpg",
+     "width": 960,
+     "height": 1242,
+     "author": "Thomas from Switzerland",
+     "license": "CC0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Pohutu_Geyser_(39485409944).jpg"
+    },
+    "point": {
+     "latitude": -38.138,
+     "longitude": 176.251
     }
    },
    {
@@ -4153,6 +5406,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 36.108,
      "longitude": -121.626
+    }
+   },
+   {
+    "id": "etosha",
+    "name": "Etosha",
+    "country": "Namibie",
+    "pitch": "Grands animaux autour d’un désert de sel.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Zebras_Etosha_Namibia%281%29.jpg/960px-Zebras_Etosha_Namibia%281%29.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Thomas Schoch",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Zebras_Etosha_Namibia(1).jpg"
+    },
+    "point": {
+     "latitude": -18.785,
+     "longitude": 16.264
     }
    },
    {
@@ -4210,6 +5481,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "chutes-victoria",
+    "name": "Chutes Victoria",
+    "country": "Zimbabwe",
+    "pitch": "Le rideau d’eau du Zambèze.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Cataratas_Victoria%2C_Zambia-Zimbabue%2C_2018-07-27%2C_DD_05.jpg/960px-Cataratas_Victoria%2C_Zambia-Zimbabue%2C_2018-07-27%2C_DD_05.jpg",
+     "width": 960,
+     "height": 548,
+     "author": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_05.jpg"
+    },
+    "point": {
+     "latitude": -17.925,
+     "longitude": 25.858
+    }
+   },
+   {
     "id": "cappadoce",
     "name": "Cappadoce",
     "country": "Turquie",
@@ -4264,6 +5553,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "allee-des-baobabs",
+    "name": "Allée des Baobabs",
+    "country": "Madagascar",
+    "pitch": "Géants alignés près de Morondava.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/The_Avenue_of_the_Baobabs_in_Madagascar_near_the_city_of_Morondava_at_sunrise_%2834%29.jpg/960px-The_Avenue_of_the_Baobabs_in_Madagascar_near_the_city_of_Morondava_at_sunrise_%2834%29.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Hanay",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Avenue_of_the_Baobabs_in_Madagascar_near_the_city_of_Morondava_at_sunrise_(34).jpg"
+    },
+    "point": {
+     "latitude": -20.251,
+     "longitude": 44.418
+    }
+   },
+   {
     "id": "yangshuo",
     "name": "Yangshuo",
     "country": "Chine",
@@ -4315,6 +5622,17 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -25.695,
      "longitude": -54.437
+    }
+   },
+   {
+    "id": "bwindi",
+    "name": "Bwindi",
+    "country": "Ouganda",
+    "pitch": "Forêt des gorilles de montagne.",
+    "photo": null,
+    "point": {
+     "latitude": -1.05,
+     "longitude": 29.717
     }
    },
    {
@@ -4495,6 +5813,42 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "franschhoek",
+    "name": "Franschhoek",
+    "country": "Afrique du Sud",
+    "pitch": "Vallée de vignes fondée par des huguenots.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/South_Africa-Franschhoek-001.jpg/960px-South_Africa-Franschhoek-001.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "User:(WT-shared) NJR ZA",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:South_Africa-Franschhoek-001.jpg"
+    },
+    "point": {
+     "latitude": -33.917,
+     "longitude": 19.133
+    }
+   },
+   {
+    "id": "vallee-barossa",
+    "name": "Vallée Barossa",
+    "country": "Australie",
+    "pitch": "Grands rouges d’Australie-Méridionale.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Tanunda.jpg/960px-Tanunda.jpg",
+     "width": 960,
+     "height": 523,
+     "author": "No machine-readable author provided. ScottDavis assumed (based on copyright cla…",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Tanunda.jpg"
+    },
+    "point": {
+     "latitude": -34.533,
+     "longitude": 138.95
+    }
+   },
+   {
     "id": "kakhetie",
     "name": "Kakhétie",
     "country": "Géorgie",
@@ -4546,6 +5900,42 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 42.667,
      "longitude": -76.833
+    }
+   },
+   {
+    "id": "fes",
+    "name": "Fès",
+    "country": "Maroc",
+    "pitch": "Tajines, pastilla et fours de quartier.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Medina_of_Fes%2C_Marocco.jpg/960px-Medina_of_Fes%2C_Marocco.jpg",
+     "width": 960,
+     "height": 563,
+     "author": "Petar Milošević",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Medina_of_Fes,_Marocco.jpg"
+    },
+    "point": {
+     "latitude": 34.043,
+     "longitude": -5.003
+    }
+   },
+   {
+    "id": "marlborough",
+    "name": "Marlborough",
+    "country": "Nouvelle-Zélande",
+    "pitch": "Le pays du sauvignon blanc.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Marlborough_Vineyards.jpg/960px-Marlborough_Vineyards.jpg",
+     "width": 960,
+     "height": 540,
+     "author": "Insertcleverphrasehere",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Marlborough_Vineyards.jpg"
+    },
+    "point": {
+     "latitude": -41.883,
+     "longitude": 173.667
     }
    },
    {
@@ -4603,6 +5993,42 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "kelibia",
+    "name": "Kélibia",
+    "country": "Tunisie",
+    "pitch": "Muscat sec et poisson grillé au cap Bon.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/KELIBIA_01.JPG/960px-KELIBIA_01.JPG",
+     "width": 960,
+     "height": 638,
+     "author": "Calips",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:KELIBIA_01.JPG"
+    },
+    "point": {
+     "latitude": 36.847,
+     "longitude": 11.094
+    }
+   },
+   {
+    "id": "margaret-river",
+    "name": "Margaret River",
+    "country": "Australie",
+    "pitch": "Vignes, forêts et plages de surf.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Margaret_River.jpg/960px-Margaret_River.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Rob & Jules",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Margaret_River.jpg"
+    },
+    "point": {
+     "latitude": -33.955,
+     "longitude": 115.075
+    }
+   },
+   {
     "id": "darjeeling",
     "name": "Darjeeling",
     "country": "Inde",
@@ -4657,6 +6083,42 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "constantia",
+    "name": "Constantia",
+    "country": "Afrique du Sud",
+    "pitch": "Les plus anciennes vignes du Cap.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/GrootConstantiaHomestead.jpg/960px-GrootConstantiaHomestead.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Martinvl",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:GrootConstantiaHomestead.jpg"
+    },
+    "point": {
+     "latitude": -34.031,
+     "longitude": 18.419
+    }
+   },
+   {
+    "id": "hawke-s-bay",
+    "name": "Hawke’s Bay",
+    "country": "Nouvelle-Zélande",
+    "pitch": "Vignes et ville Art déco de Napier.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Napier_and_bay_%28cropped%29.jpg/960px-Napier_and_bay_%28cropped%29.jpg",
+     "width": 960,
+     "height": 364,
+     "author": "Robyn Gallagher from Auckland, New Zealand",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Napier_and_bay_(cropped).jpg"
+    },
+    "point": {
+     "latitude": -39.417,
+     "longitude": 176.817
+    }
+   },
+   {
     "id": "nuwara-eliya",
     "name": "Nuwara Eliya",
     "country": "Sri Lanka",
@@ -4708,6 +6170,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 49.748,
      "longitude": -119.717
+    }
+   },
+   {
+    "id": "paarl",
+    "name": "Paarl",
+    "country": "Afrique du Sud",
+    "pitch": "Vignes au pied de grands rochers de granite.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Paarl_view.jpg/960px-Paarl_view.jpg",
+     "width": 960,
+     "height": 607,
+     "author": "Andresdewet at English Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Paarl_view.jpg"
+    },
+    "point": {
+     "latitude": -33.724,
+     "longitude": 18.956
     }
    },
    {
@@ -5050,6 +6530,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "tozeur",
+    "name": "Tozeur",
+    "country": "Tunisie",
+    "pitch": "Palmeraie et maisons de brique aux portes du désert.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Tozeur_Avenue_Habib_Bourguiba.JPG/960px-Tozeur_Avenue_Habib_Bourguiba.JPG",
+     "width": 960,
+     "height": 720,
+     "author": "BishkekRocks",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Tozeur_Avenue_Habib_Bourguiba.JPG"
+    },
+    "point": {
+     "latitude": 33.92,
+     "longitude": 8.134
+    }
+   },
+   {
     "id": "sagada",
     "name": "Sagada",
     "country": "Philippines",
@@ -5065,6 +6563,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 17.084,
      "longitude": 120.901
+    }
+   },
+   {
+    "id": "coober-pedy",
+    "name": "Coober Pedy",
+    "country": "Australie",
+    "pitch": "Ville de l’opale, aux maisons sous terre.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Coober_Pedy_-_panoramio_%281%29.jpg/960px-Coober_Pedy_-_panoramio_%281%29.jpg",
+     "width": 960,
+     "height": 726,
+     "author": "Pavel Špindler",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Coober_Pedy_-_panoramio_(1).jpg"
+    },
+    "point": {
+     "latitude": -29.014,
+     "longitude": 134.755
     }
    },
    {
@@ -5104,6 +6620,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "merzouga",
+    "name": "Merzouga",
+    "country": "Maroc",
+    "pitch": "Au pied des grandes dunes de l’erg Chebbi.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Merzouga_Dunes_2011.jpg/960px-Merzouga_Dunes_2011.jpg",
+     "width": 960,
+     "height": 603,
+     "author": "Bjørn Christian Tørrissen",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Merzouga_Dunes_2011.jpg"
+    },
+    "point": {
+     "latitude": 31.099,
+     "longitude": -4.012
+    }
+   },
+   {
     "id": "plaine-des-jarres",
     "name": "Plaine des Jarres",
     "country": "Laos",
@@ -5119,6 +6653,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 19.431,
      "longitude": 103.153
+    }
+   },
+   {
+    "id": "cap-york",
+    "name": "Cap York",
+    "country": "Australie",
+    "pitch": "La pointe nord de l’Australie.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Seisasunset.jpg/960px-Seisasunset.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "B51Seisia",
+     "license": "CC BY 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Seisasunset.jpg"
+    },
+    "point": {
+     "latitude": -15,
+     "longitude": 143
     }
    },
    {
@@ -5158,6 +6710,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "ganvie",
+    "name": "Ganvié",
+    "country": "Bénin",
+    "pitch": "Village sur pilotis du lac Nokoué.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Ganvie2.jpg/960px-Ganvie2.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Manu25 at French Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Ganvie2.jpg"
+    },
+    "point": {
+     "latitude": 6.468,
+     "longitude": 2.391
+    }
+   },
+   {
     "id": "ha-giang",
     "name": "Hà Giang",
     "country": "Viêt Nam",
@@ -5173,6 +6743,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 22.75,
      "longitude": 105
+    }
+   },
+   {
+    "id": "iles-marquises",
+    "name": "Îles Marquises",
+    "country": "Polynésie française",
+    "pitch": "Montagnes, tikis et baies profondes.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/HivaOa_BaieDesTraitres_20061110.jpg/960px-HivaOa_BaieDesTraitres_20061110.jpg",
+     "width": 960,
+     "height": 600,
+     "author": "Sémhur · ✉ · ✍ ·",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:HivaOa_BaieDesTraitres_20061110.jpg"
+    },
+    "point": {
+     "latitude": -8.9,
+     "longitude": -139.6
     }
    },
    {
@@ -5212,6 +6800,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "sine-saloum",
+    "name": "Sine Saloum",
+    "country": "Sénégal",
+    "pitch": "Mangroves et îles de coquillages.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Mangrove_du_parc_de_delta_du_SINE-SALOUM.jpg/960px-Mangrove_du_parc_de_delta_du_SINE-SALOUM.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "By cheikh pic",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Mangrove_du_parc_de_delta_du_SINE-SALOUM.jpg"
+    },
+    "point": {
+     "latitude": 13.835,
+     "longitude": -16.499
+    }
+   },
+   {
     "id": "mont-koya",
     "name": "Mont Kōya",
     "country": "Japon",
@@ -5227,6 +6833,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": 34.218,
      "longitude": 135.583
+    }
+   },
+   {
+    "id": "ile-stewart",
+    "name": "Île Stewart",
+    "country": "Nouvelle-Zélande",
+    "pitch": "Terre des kiwis, tout au sud.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Stewart_Island.jpg",
+     "width": 960,
+     "height": 1143,
+     "author": "Jacques Descloitres, MODIS Rapid Response Team at NASA GSFC",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Stewart_Island.jpg"
+    },
+    "point": {
+     "latitude": -47,
+     "longitude": 167.9
     }
    },
    {
@@ -5266,6 +6890,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     }
    },
    {
+    "id": "lac-malawi",
+    "name": "Lac Malawi",
+    "country": "Malawi",
+    "pitch": "Un lac grand comme une mer, des poissons colorés.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Otter_Point%2C_Cape_Maclear_%28Malawi%29.jpg/960px-Otter_Point%2C_Cape_Maclear_%28Malawi%29.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Hans Hillewaert",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Otter_Point,_Cape_Maclear_(Malawi).jpg"
+    },
+    "point": {
+     "latitude": -12.183,
+     "longitude": 34.367
+    }
+   },
+   {
     "id": "toraja",
     "name": "Pays toraja",
     "country": "Indonésie",
@@ -5281,6 +6923,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -3.167,
      "longitude": 119.75
+    }
+   },
+   {
+    "id": "lord-howe",
+    "name": "Lord Howe",
+    "country": "Australie",
+    "pitch": "Petite île sous deux montagnes.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/LordHoweIslandFromKimsLookout.jpg/960px-LordHoweIslandFromKimsLookout.jpg",
+     "width": 960,
+     "height": 644,
+     "author": "David Morgan-Mar",
+     "license": "CC BY 2.5",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:LordHoweIslandFromKimsLookout.jpg"
+    },
+    "point": {
+     "latitude": -31.55,
+     "longitude": 159.083
     }
    },
    {
@@ -5317,6 +6977,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -2.483,
      "longitude": -43.133
+    }
+   },
+   {
+    "id": "kolmanskop",
+    "name": "Kolmanskop",
+    "country": "Namibie",
+    "pitch": "Ville fantôme avalée par le sable.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/01Kolmannskuppe.jpg/960px-01Kolmannskuppe.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Uploaded on April 24, 2006 by SqueakyMarmot",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:01Kolmannskuppe.jpg"
+    },
+    "point": {
+     "latitude": -26.704,
+     "longitude": 15.232
     }
    },
    {
@@ -5371,6 +7049,24 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "point": {
      "latitude": -17.4,
      "longitude": -57.5
+    }
+   },
+   {
+    "id": "fogo",
+    "name": "Fogo",
+    "country": "Cap-Vert",
+    "pitch": "Un volcan habité, du vin et du café.",
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Ilha_do_Fogo_aerial_shot_2.jpg/960px-Ilha_do_Fogo_aerial_shot_2.jpg",
+     "width": 960,
+     "height": 516,
+     "author": "Aldo Bien",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Ilha_do_Fogo_aerial_shot_2.jpg"
+    },
+    "point": {
+     "latitude": 14.95,
+     "longitude": -24.35
     }
    },
    {

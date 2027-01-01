@@ -114,8 +114,12 @@ paths:
 - **Centre d'une ville** : GeoNames pose parfois la ville loin de ce qu'on y visite (Dubaï à quinze kilomètres, Bombay à dix-sept). Point relu dans
   `docs/villes/centres.json` (un lieu central de Wikidata), lu par `villes.py`. Une ville du catalogue est toujours une VILLE, même si une région ou un
   pays porte son nom (Grenade, Istanbul, Dubaï) : `WHOLE` dans `src/data/aroundAreas.ts` liste les seuls territoires.
+- **L'île où l'on dort n'est pas une visite** : `src/data/islandReach.ts` (GÉNÉRÉ par `docs/villes/iles.py`, à relancer après `ranger.py`) dit jusqu'où
+  va chaque île ; `sightsNear` ne la propose que vue d'ailleurs (Moorea depuis Papeete, jamais Tahiti).
+- **Noms piratés ou en langue étrangère** : Wikidata se fait vandaliser (le lac Rose, 01/01/2027). Comparer de temps en temps `noms.json` aux titres
+  des articles (fichiers publics `page.sql.gz`, pas l'API) ; corriger dans `connus.json › noms`.
 - **Stations de ski** (`docs/ski/`, `src/data/ski/resorts.ts` GÉNÉRÉ par `gen.py`, `src/domain/skiResorts.ts`,
-  `src/data/ski/index.ts`) : stations d'Europe (`resorts.ts`) d'Amérique (`resortsAmerica.ts`, `SKI_ZONE=amerique`) et d'Asie (`resortsAsia.ts`, `SKI_ZONE=asie`, 01/01/2027) lues sur Wikidata (fiches « station de sports d'hiver ») et dans les
+  `src/data/ski/index.ts`) : stations d'Europe (`resorts.ts`) d'Amérique (`resortsAmerica.ts`, `SKI_ZONE=amerique`), d'Asie (`resortsAsia.ts`, `SKI_ZONE=asie`), d'Océanie et d'Afrique (`resortsSouth.ts`, `SKI_ZONE=sud`, 01/01/2027) lues sur Wikidata (fiches « station de sports d'hiver ») et dans les
   catégories de Wikipédia (villages-stations, montagnes où l'on skie ; règles dans `docs/ski/README.md`). Faits STABLES seulement : nom, pays,
   point GPS, altitude, site officiel (jamais l'accueil d'une mairie). JAMAIS de prix de forfait ou de logement,
   d'enneigement ni de nombre de pistes : la carte « Station de ski » (`SkiResortCard`, Activités) ouvre le site
@@ -193,7 +197,7 @@ paths:
   Photo venue d'Internet : toujours `RemoteImage` (`src/ui`), jamais `Image` seule (il réessaie quand Wikimedia dit « trop de demandes » : dix secondes d'attente demandées, donc l'icône est dessous dès le début ;
   vignette `thumbUrl` 250 ou 500, et seules les cartes proches de l'écran sont montées).
 - **« Où partir ? »** (`src/features/inspiration/`, `src/domain/inspiration.ts`, `/inspiration`, entrée sur l'accueil) :
-  10 envies, 300 destinations (100 d'Europe hors du « top 100 », 100 d'Amérique et 100 d'Asie depuis le 01/01/2027, mêlées à tour de rôle), une par une en plein écran (« Ça me tente » / « Passer »,
+  10 envies, 395 destinations (100 d'Europe hors du « top 100 », 100 d'Amérique, 100 d'Asie, 95 d'Afrique et d'Océanie depuis le 01/01/2027, mêlées à tour de rôle), une par une en plein écran (« Ça me tente » / « Passer »,
   geste ET boutons). Refait le 27/12 (« très laide, très peu de couleurs ») : une envie = une AFFICHE plein écran (`EnviePage`), dessinée par IA
   (`assets/images/envies/`, `docs/envies/`), jamais présentée comme une photo ; chaque envie a son monde de couleurs (`envieColors.ts`, contraste testé ;
   `envieLook.ts`), gardé dans ses cartes (`DeckCard`) et dans « Mes idées » (`IdeaCard`). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis

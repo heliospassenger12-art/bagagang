@@ -45,6 +45,10 @@ describe('idées pour une destination hors catalogue', () => {
     const { places, reachKm } = placesAround(all, null, kiruna);
     expect(places.length).toBeGreaterThan(3);
     expect(reachKm).toBe(100);
+    // L'île où l'on dort n'est pas une visite.
+    const first = places.find((place) => place.wikidata);
+    expect(first).toBeDefined();
+    expect(placesAround(all, null, kiruna, { [first!.wikidata!]: 500 }).places).toHaveLength(places.length - 1);
   });
 
   it('chaque genre a son nom, et la Laponie règle fuseau et monnaie', () => {

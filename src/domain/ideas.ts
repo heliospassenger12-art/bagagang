@@ -4,11 +4,13 @@
  */
 import { normalizeDestination } from './destinations';
 import { isValidLatitude, isValidLongitude, type GeoPoint } from './itinerary';
+import type { CommonsPhoto } from './placePhotos';
 import { readSight, type Sight } from './sights';
 import { isTopKind, type Continent, type TopKind } from './tops';
 
 /** Un lieu, son pays, et la ville où poser son voyage. */
 export interface Idea extends Sight {
+  photo: CommonsPhoto;
   country: string;
   /** '' : aucune ville proche. */
   town: string;
@@ -52,7 +54,7 @@ function readIdeas(rows: readonly unknown[]): Idea[] {
   return rows.flatMap((row) => {
     const sight = readSight(row);
     const [country, town] = list(row).slice(8);
-    return sight && isCode(country) ? [{ ...sight, country, town: text(town) }] : [];
+    return sight?.photo && isCode(country) ? [{ place: sight.place, photo: sight.photo, country, town: text(town) }] : [];
   });
 }
 
