@@ -23,15 +23,15 @@ export function stageNote({ km, up, down, minutes, to }: Stage): string {
 export const preparedText = (left: number) => (left ? tn('trails.preparedLeft', left) : t('trails.prepared'));
 
 /** Du sentier au voyage : un nouveau (sac et étapes s'ajoutent à sa création), ou celui d'où l'on vient. */
-export function useTrailTrip(): { ctx: TripContext | null; busy: boolean; create: (town: string, plan: Omit<TrailDraft, 'destination' | 'startDate'> & { startDate?: ISODate | null }) => void; add: (plan: Omit<TrailDraft, 'destination' | 'startDate'>) => void } {
+export function useTrailTrip(): { ctx: TripContext | null; busy: boolean; create: (town: string, country: string, plan: Omit<TrailDraft, 'destination' | 'startDate'> & { startDate?: ISODate | null }) => void; add: (plan: Omit<TrailDraft, 'destination' | 'startDate'>) => void } {
   const ctx = useTripContext();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   return {
     ctx,
     busy,
-    create: (town, plan) => {
-      const destination = ideaDestination(town, countryLabel('FR'));
+    create: (town, country, plan) => {
+      const destination = ideaDestination(town, countryLabel(country));
       setTrailDraft({ startDate: null, ...plan, destination });
       router.push(`/trip/new?destination=${encodeURIComponent(destination)}`);
     },

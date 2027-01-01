@@ -1,4 +1,6 @@
 /** Lire un fichier ouvert : ce qui part, et ce que l'on refuse de lire. */
+import { gzipSync } from 'node:zlib';
+
 const fetchMock = jest.fn();
 
 /** Relit le service à neuf, dans l'app ou sur le site. */
@@ -6,6 +8,7 @@ function service(os: 'ios' | 'web') {
   jest.resetModules();
   jest.doMock('react-native', () => ({ Platform: { OS: os } }));
   jest.doMock('./siteUrl', () => ({ siteUrl: (path: string) => path }));
+  jest.doMock('./inflate', () => ({ loadInflate: async () => jest.requireActual<typeof import('pako')>('pako').Inflate }));
   return jest.requireActual<typeof import('./openFiles')>('./openFiles');
 }
 
@@ -28,6 +31,7 @@ afterAll(() => {
   global.fetch = before;
   jest.dontMock('react-native');
   jest.dontMock('./siteUrl');
+  jest.dontMock('./inflate');
 });
 
 it('recolle les morceaux, même coupés au milieu d’une lettre', async () => {
@@ -69,4 +73,44 @@ it('un fichier absent n’est pas une panne', async () => {
   fetchMock.mockResolvedValue({ ok: false, status: 404, headers: new Headers() });
   expect(await readOpen<string>('u', 1000, 'default', async () => 'x', undefined, 'rien')).toBe('rien');
   expect(await readOpen('u', 1000, 'default', async () => 'x')).toBeNull();
+});
+
+it('un catalogue compressé se lit comme avant, avec ou sans l’outil du navigateur', async () => {
+  const bytes = new Uint8Array(gzipSync(text('{"ville":"Évian"}')));
+  const tool = global.DecompressionStream;
+  for (const present of [true, false]) {
+    if (!present) Reflect.deleteProperty(global, 'DecompressionStream');
+    const { readOpen } = service('web');
+    fetchMock.mockResolvedValue(stream([bytes.slice(0, 9), bytes.slice(9)]));
+    expect(await readOpen('u', 1000, 'default', (answer) => answer.json())).toEqual({ ville: 'Évian' });
+  }
+  global.DecompressionStream = tool;
+});
+
+it('une bombe (petit fichier, énorme une fois ouvert) et un fichier abîmé sont refusés', async () => {
+  const bomb = new Uint8Array(gzipSync(new Uint8Array(30 * MB)));
+  const damaged = new Uint8Array(gzipSync(text('{"ville":"Évian"}'))).fill(7, 12, 20);
+  const tool = global.DecompressionStream;
+  const take = jest.fn();
+  for (const present of [true, false]) {
+    if (!present) Reflect.deleteProperty(global, 'DecompressionStream');
+    for (const bytes of [bomb, damaged]) {
+      const { readOpen } = service('web');
+      fetchMock.mockResolvedValue(stream([bytes]));
+      expect(await readOpen('u', 5000, 'default', take)).toBeNull();
+    }
+  }
+  global.DecompressionStream = tool;
+  expect(take).not.toHaveBeenCalled();
+});
+
+it('dans l’app, seuls les fichiers de notre site sont décompressés', async () => {
+  const site = process.env.EXPO_PUBLIC_WEB_URL;
+  process.env.EXPO_PUBLIC_WEB_URL = 'https://site.test/app';
+  const { readOpen } = service('ios');
+  process.env.EXPO_PUBLIC_WEB_URL = site;
+  const bytes = new Uint8Array(gzipSync(text('{"ville":"Évian"}')));
+  fetchMock.mockImplementation(async () => ({ ...stream([]), body: null, arrayBuffer: async () => bytes.buffer }));
+  expect(await readOpen('https://site.test/app/villes/x.json', 1000, 'default', (answer) => answer.json())).toEqual({ ville: 'Évian' });
+  expect(await readOpen('https://ailleurs.test/x.json', 1000, 'default', (answer) => answer.json())).toBe('lu en entier');
 });

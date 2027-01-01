@@ -10,13 +10,19 @@ Fabrique `public/sentiers/` (jamais modifié à la main). France d'abord, puis l
 | `officiels.py` | Parc national des Cévennes, Dordogne (licence ouverte) |
 | `neige.py` | Itinéraires de ski de randonnée de l'IGN, pistes de ski de fond d'OpenStreetMap |
 | `traversees.py` | Recolle les tronçons, cherche refuges, gîtes, campings, commerces, eau et cols au bord du chemin |
-| `ranger.py` | Écrit `public/sentiers/` : `index.json`, `cases/`, `traces/`, `grands/`, `fond/` |
+| `planete/` | Le reste du monde se lit dans la planète officielle d'OpenStreetMap, en flux : itinéraires, chemins, lieux utiles (`lire.py`, puis `relations.py` et `lignes.py`) |
+| `monde.py` | `balades EU`, `corridors EU`, `neige EU` : trie ce relevé pour un continent, avec la ville et le pays du départ (contours Natural Earth `ne_10m_admin_0_countries.geojson`, à poser dans le dossier de travail sous le nom `pays10m.json`) |
+| `grands-europe.json` | Tenu à la main : les grandes traversées hors de France (`rel` : relations OpenStreetMap ; `Nom=Nom de la carte`, `Nom=` : plus loin du chemin) |
+| `copernicus.py` | Altitudes hors de France |
+| `ranger.py` | Écrit `public/sentiers/` : `index.json` (comptes par pays, traversées), `pays/`, `fond.json`, `cases/`, `traces/`, `grands/`, `fond/` |
 
 ```bash
 export SENTIERS_CACHE=<dossier de travail>
 python3 -B docs/sentiers/balades.py ; python3 -B docs/sentiers/officiels.py ; python3 -B docs/sentiers/neige.py
 python3 -B docs/sentiers/traversees.py            # ou : traversees.py gr20 tmb
-python3 -B docs/sentiers/ranger.py
+python3 -B docs/sentiers/monde.py balades EU ; python3 -B docs/sentiers/monde.py corridors EU ; python3 -B docs/sentiers/monde.py neige EU
+ZONE=EU python3 -B docs/sentiers/traversees.py    # ou : suivi de quelques noms
+python3 -B docs/sentiers/ranger.py                # environ dix minutes la première fois (altitudes gardées ensuite)
 ```
 
 ## Licences
@@ -26,6 +32,10 @@ python3 -B docs/sentiers/ranger.py
 - **GR®, GR®Pays et PR® sont des marques de la Fédération française de la randonnée, qui revendique aussi un droit sur leurs tracés**
   (<https://www.ffrandonnee.fr/la-federation/qui-sommes-nous/la-propriete-intellectuelle-federale>). On ne donne que des faits (nom, haltes,
   distances, montées calculées) et un trait pointillé entre les haltes : jamais le tracé exact, ni dans l'écran, ni dans les fichiers, ni en GPX.
+- **Hors de France** : altitudes du modèle Copernicus GLO-30, « © DLR e.V. 2010-2014 et © Airbus Defence and Space GmbH 2014-2018, fourni par
+  Copernicus, Union européenne et ESA » (mention obligatoire : mentions légales). Belgique (SGR, Grote Routepaden) et Pays-Bas (Wandelnet) : les associations
+  se réservent leurs tracés, traités comme les GR® de France. Espagne : la FEDME publie les siens en CC BY 4.0
+  (<https://www.idee.es/csw-inspire-idee/srv/api/records/spaignFEDME>), montrés et cités.
 - Visorando et Whympr ne proposent pas de données à reprendre : seulement une recherche vers leur site.
 
 ## Limites à dire
@@ -33,6 +43,10 @@ python3 -B docs/sentiers/ranger.py
 Il manque des sentiers ; les montées et les temps sont calculés ; quand un tronçon est absent, la distance entre deux haltes est celle du chemin à pied
 le plus court (IGN). Le topoguide et le balisage font foi. « Réputée » = passe par un lieu naturel très connu, pas une note.
 
-**Montées** : au bord d'une falaise, un point décalé de quelques mètres saute de toute la hauteur de la paroi ; `calme()` (commun.py) retire ces sauts.
+Europe : au plus 150 balades par demi-degré (les boucles de village d'Allemagne noieraient le reste). Traversées laissées de côté, trop incomplètes sur la carte
+libre : Bohusleden, Lofoten, traversée des Alpes du Tegernsee. Plusieurs autres ne sont données que sur leur partie continue, et leur sous-titre le dit.
+
+**Montées** : hors de France, comparées à l'IGN sur 350 balades, elles sortent environ 10 % plus basses.
+Au bord d'une falaise, un point décalé de quelques mètres saute de toute la hauteur de la paroi ; `calme()` (commun.py) retire ces sauts.
 Repères mesurés par des marcheurs : tour du Mont-Blanc 9 700 à 12 000 m (12 470), GR® 34 ~28 000 m. `cote` : adouci à moitié.
 `haltes` renomme une halte sans vrai nom, `vue` choisit le lieu de la photo.

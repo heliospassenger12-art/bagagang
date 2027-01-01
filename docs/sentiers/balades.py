@@ -12,15 +12,15 @@ BATI = {'castle', 'ruins', 'monument', 'sacred', 'bridge', 'oldtown', 'tower', '
 LOIN = {'lake': 450, 'mountain': 220, 'glacier': 500, 'island': 250, 'beach': 350, 'canyon': 500, 'volcano': 300}
 
 
-def lieux():
-    """Les lieux connus de l'app, rangés par cases d'un centième de degré."""
+def lieux(monde=False):
+    """Les lieux connus de l'app, rangés par cases d'un centième de degré : autour de la France, ou partout."""
     grid = {}
     for file in glob.glob(RACINE + '/public/lieux/*.json'):
         try:
             la, lo = (int(v) for v in os.path.basename(file)[:-5].split('_'))
         except ValueError:
             continue
-        if not any(a <= la <= c and b <= lo <= d for a, b, c, d in ((41, -6, 51, 10), (14, -64, 18, -60), (2, -55, 6, -51), (-22, 55, -21, 55), (-13, 44, -13, 45), (46, -57, 47, -56))):
+        if not monde and not any(a <= la <= c and b <= lo <= d for a, b, c, d in ((41, -6, 51, 10), (14, -64, 18, -60), (2, -55, 6, -51), (-22, 55, -21, 55), (-13, 44, -13, 45), (46, -57, 47, -56))):
             continue
         for row in json.load(open(file)):
             if row[0] in NATURE or row[0] in BATI:

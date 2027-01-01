@@ -1,5 +1,5 @@
 """Ski de randonnée (traces de randonnée hivernale de l'IGN, licence ouverte) et ski de fond (OpenStreetMap, ODbL)."""
-import collections, glob, heapq, json, os, re, sys
+import collections, glob, heapq, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import *
 
@@ -90,9 +90,21 @@ def ski():
 COULEURS = {'novice': 0, 'easy': 1, 'intermediate': 2, 'advanced': 3, 'expert': 3}
 
 
-def fond():
+def partage(a, most):
+    """Des pistes reliées sur tout un pays (Norvège, Suède) : coupées en deux, encore et encore, jusqu'à la taille d'un domaine."""
+    if sum(longueur(w[0]) for w in a['ways']) < most * 1000 or len(a['ways']) < 2:
+        return [a]
+    mid = [w[0][len(w[0]) // 2] for w in a['ways']]
+    k = math.cos(math.radians(mid[0][1]))
+    axe = 0 if (max(p[0] for p in mid) - min(p[0] for p in mid)) * k > max(p[1] for p in mid) - min(p[1] for p in mid) else 1
+    seuil = sorted(p[axe] for p in mid)[len(mid) // 2]
+    b = [{'ways': [w for w, p in zip(a['ways'], mid) if (p[axe] < seuil) == bas], 'loops': [l for l in a['loops'] if (l[3][axe] < seuil) == bas]} for bas in (True, False)]
+    return [c for part in b for c in partage(part, most)] if all(c['ways'] for c in b) else [a]
+
+
+def fond(file=CACHE + 'geo/neige.json', most=9e9):
     """Les pistes de ski de fond, rangées par domaine : ce qui se touche à moins de 700 m."""
-    E = json.load(open(CACHE + 'geo/neige.json'))['elements']
+    E = json.load(open(file))['elements']
     E = [e for e in E if 'nordic' in e['tags'].get('piste:type', '') and not any(e['tags'].get(k) in ('yes', 'abandoned', 'disused') for k in ('piste:abandoned', 'abandoned', 'disused'))]
     ways, loops = {}, []
     for e in E:
@@ -135,7 +147,7 @@ def fond():
     for loop in loops:
         areas[find(cell(loop[3]))]['loops'].append(loop)
     out = []
-    for a in areas.values():
+    for a in [b for a in areas.values() for b in partage(a, most)]:
         km = sum(longueur(w[0]) for w in a['ways']) / 1000
         if km < 3:
             continue

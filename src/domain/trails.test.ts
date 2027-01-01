@@ -1,5 +1,5 @@
 import {
-  alongStage, decodeLine, effortOf, gpxOf, isTrailKind, matchesTrail, nearTrails, planStages, readTrail, readTrailIndex, readTrekDetail, roundedMinutes, trailCell, trailCells, trekDays, walkMinutes, type TrekStop,
+  alongStage, decodeLine, effortOf, gpxOf, hidesLine, isTrailKind, isTrailZone, matchesTrail, nearTrails, planStages, readNordicAreas, readTrail, readTrailIndex, readTrailTops, readTrekDetail, roundedMinutes, trailCell, trailCells, trekDays, walkMinutes, type TrekStop,
 } from './trails';
 
 const ROW = ['r12', 'w', 'Lac Blanc', 'Chamonix', 8.2, 620, 610, 2352, 45.98, 6.89, 1, 40, 0, 0, 1, '0,0 50,50 100,100', 0, ''];
@@ -21,15 +21,39 @@ describe('lecture des sentiers', () => {
   });
 
   it('un index abîmé ne casse rien', () => {
-    expect(readTrailIndex({ at: '2027-01-01', cases: ['45.5_6.5'], balades: [ROW, 3], grands: 'x' })).toMatchObject({ walks: [{ id: 'r12' }], treks: [] });
+    const index = readTrailIndex({ at: '2027-01-01', cases: ['45.5_6.5'], pays: { IT: [12, 3, 1, 'x'], europe: [1, 1, 1, 1] }, grands: 'x' })!;
+    expect(index.treks).toEqual([]);
+    expect([...index.countries]).toEqual([['IT', { walk: 12, skitour: 3, trek: 1, nordic: 0 }]]);
+    expect(readTrailTops({ balades: [ROW, 3], ski: null })).toMatchObject({ walks: [{ id: 'r12' }], skitours: [] });
+    expect(readTrailTops('x')).toBeNull();
+    expect(readNordicAreas(null)).toEqual([]);
+  });
+
+  it('sans pays écrit, un itinéraire est en France', () => {
+    expect(readTrail(ROW)?.country).toBe('FR');
+    expect(readTrail([...ROW, 'IT'])?.country).toBe('IT');
+    // Un départ que l'app ne connaît pas comme ville : le voyage se crée dans la commune la plus proche.
+    expect(readTrail([...ROW, 'IT', 'Cortina d’Ampezzo'])?.base).toBe('Cortina d’Ampezzo');
+    expect(readTrail([...ROW, 'IT'])?.base).toBe(readTrail(ROW)?.town);
+    expect(readTrail([...ROW, '../x'])?.country).toBe('FR');
+    expect(['europe', 'IT', 'italie', '../x', undefined].map(isTrailZone)).toEqual([true, true, false, false, false]);
   });
 
   it('ne lit pas le tracé d’un itinéraire de la fédération', () => {
     const row = ['gr20', 'GR® 20', 'Corse', 180, 12800, 2600, 0, 'Calenzana', 'Conca', 0, '', 1, 42.5, 8.85];
     const haltes = [['Calenzana', 'v', 42.5, 8.85, 0, 0, 0, 275, 'g', 1, 1, ''], ['Conca', 'v', 41.7, 9.3, 180, 12800, 12000, 250, 'g', 1, 1, '']];
     const detail = readTrekDetail({ row, down: 12000, profil: [1, 2, 3], cols: [], vus: [], haltes });
-    expect(detail).toMatchObject({ line: null, trek: { federation: true, from: 'Calenzana' } });
+    expect(detail).toMatchObject({ line: null, trek: { rights: 1, countries: ['FR'], from: 'Calenzana' } });
     expect(readTrekDetail({ row, down: 12000, profil: [], cols: [], vus: [], haltes, trace: '_p~iF~ps|U_ulLnnqC' })?.line).toBeNull();
+  });
+
+  it('montre le tracé ouvert d’un GR® d’Espagne, jamais celui du Benelux', () => {
+    const row = (rights: number) => ['gr11', 'GR 11', 'Pyrénées', 770, 40000, 2700, 0, 'Elizondo', 'Cadaqués', 0, '', rights, 43.1, -1.5, '', ['ES', 'AD']];
+    const haltes = [['Elizondo', 'v', 43.1, -1.5, 0, 0, 0, 200, 'g', 1, 1, ''], ['Cadaqués', 'v', 42.3, 3.3, 770, 1, 1, 0, 'g', 1, 1, '']];
+    const read = (rights: number) => readTrekDetail({ row: row(rights), down: 1, profil: [], cols: [], vus: [], haltes, trace: '_p~iF~ps|U_ulLnnqC' })!;
+    expect(read(3)).toMatchObject({ line: [[-120.2, 38.5], [-120.95, 40.7]], trek: { countries: ['ES', 'AD'] } });
+    expect(read(2).line).toBeNull();
+    expect([0, 1, 2, 3].map((rights) => hidesLine({ rights: rights as 0 }))).toEqual([false, true, true, false]);
   });
 });
 

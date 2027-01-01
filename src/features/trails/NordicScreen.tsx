@@ -4,10 +4,10 @@ import { StyleSheet, View } from 'react-native';
 
 import type { EarthLine } from '@/earth/protocol';
 import { t } from '@/i18n';
-import { useNordic, useTrailIndex } from '@/services/trails';
+import { useNordic, useNordicAreas } from '@/services/trails';
 import { Button, SectionHeader, Text, useTheme } from '@/ui';
 
-import { kmPlain, searchOf, slopeColor, type TrailParams } from './trailLook';
+import { kmPlain, searchOf, slopeColor, zoneName, type TrailParams } from './trailLook';
 import { TrailMap } from './TrailMap';
 import { TrailLinks } from './TrailParts';
 import { TrailShell } from './TrailShell';
@@ -20,19 +20,20 @@ const NO_PINS = [] as const;
 export function NordicScreen() {
   const { id = '' } = useLocalSearchParams<TrailParams>();
   const { spacing } = useTheme();
-  const index = useTrailIndex();
+  const areas = useNordicAreas();
   const page = useNordic(id);
-  const area = index.data?.nordic.find((one) => one.id === id);
+  const area = areas.data?.find((one) => one.id === id);
   const { ctx, busy, create, add } = useTrailTrip();
   const lines = useMemo<EarthLine[]>(() => page.data?.ways.map(({ line, color }, at) => ({ id: `way-${at}`, points: line, color: slopeColor(color), width: 3.5 })) ?? [], [page.data]);
   const name = area?.name ?? '';
+  const country = area?.country ?? (/^[a-z]{2}-/.test(id) ? '' : 'FR');
   const plan = { kind: 'nordic', name, stages: [], sleeping: 'inside' } as const;
   return (
-    <TrailShell kind="nordic" title={name || t('trails.kinds.nordic')} subtitle={t('trails.kinds.nordic')} page={page} testID="nordic-screen">
+    <TrailShell kind="nordic" title={name || t('trails.kinds.nordic')} subtitle={[t('trails.kinds.nordic'), area && country !== 'FR' ? zoneName(country) : ''].filter(Boolean).join(' · ')} page={page} testID="nordic-screen">
       {page.data ? (
         <>
-          <TrailMap name={name} lines={lines} pins={NO_PINS} />
-          {ctx ? <Button title={t('trails.addTrek')} icon="briefcase-outline" loading={busy} onPress={() => add(plan)} fullWidth testID="nordic-add" /> : name ? <Button title={t('trails.create')} icon="airplane-outline" onPress={() => create(name, plan)} fullWidth testID="nordic-create" /> : null}
+          <TrailMap name={name} lines={lines} pins={NO_PINS} france={country === 'FR'} />
+          {ctx ? <Button title={t('trails.addTrek')} icon="briefcase-outline" loading={busy} onPress={() => add(plan)} fullWidth testID="nordic-add" /> : name ? <Button title={t('trails.create')} icon="airplane-outline" onPress={() => create(area?.base ?? name, country, plan)} fullWidth testID="nordic-create" /> : null}
           {page.data.loops.length ? (
             <View style={{ gap: spacing.sm }}>
               <SectionHeader title={t('trails.loops')} />
@@ -48,7 +49,7 @@ export function NordicScreen() {
               })}
             </View>
           ) : null}
-          <TrailLinks links={[{ title: t('trails.nordicSite'), icon: 'search-outline', url: searchOf('domaine nordique ski de fond plan des pistes ouverture', name), testID: 'nordic-search' }]} />
+          <TrailLinks links={[{ title: t('trails.nordicSite'), icon: 'search-outline', url: searchOf('domaine nordique ski de fond plan des pistes ouverture', name, country && country !== 'FR' ? zoneName(country) : ''), testID: 'nordic-search' }]} />
           <Text variant="caption" tone="secondary">
             {t('trails.sourceNordic')}
           </Text>

@@ -2,9 +2,10 @@
 import type { Href } from 'expo-router';
 
 import { webSearchUrl } from '@/data/transport/build';
-import { effortOf, roundedMinutes, trailCell, walkMinutes, type Trail, type TrailKind } from '@/domain/trails';
+import { effortOf, isTrailContinent, roundedMinutes, trailCell, walkMinutes, type Trail, type TrailKind, type TrailZone } from '@/domain/trails';
 import type { GeoPoint } from '@/domain/itinerary';
 import { durationLabel } from '@/features/discover/discoverDisplay';
+import { countryLabel } from '@/features/ideas/ideaPaths';
 import { LOCALE, t } from '@/i18n';
 import type { IconName } from '@/ui';
 import { familyColors } from '@/ui/familyColors';
@@ -59,8 +60,11 @@ export interface TrailPlace {
   mine?: true;
 }
 export const trailsPath = (tripId?: string): Href => `/trails${tripId ? `?${query({ tripId })}` : ''}` as Href;
-export const trailListPath = (kind: TrailKind, place?: TrailPlace | null, tripId?: string): Href =>
-  `/trails/list?${query({ kind, tripId, ...(place?.mine ? { near: 'me' } : place ? { place: place.name, lat: place.point.latitude.toFixed(3), lon: place.point.longitude.toFixed(3) } : {}) })}` as Href;
+/** « Italie », « Europe ». */
+export const zoneName = (zone: TrailZone): string => (isTrailContinent(zone) ? t(`trails.zones.${zone}`) : countryLabel(zone));
+/** Sans endroit : les plus réputés d'un pays ou d'un continent (`zone`), la France si rien n'est dit. */
+export const trailListPath = (kind: TrailKind, place?: TrailPlace | null, tripId?: string, zone?: TrailZone): Href =>
+  `/trails/list?${query({ kind, tripId, zone: place ? undefined : zone, ...(place?.mine ? { near: 'me' } : place ? { place: place.name, lat: place.point.latitude.toFixed(3), lon: place.point.longitude.toFixed(3) } : {}) })}` as Href;
 export const trailPath = (trail: Trail, tripId?: string): Href => `/trails/route?${query({ cell: trailCell(trail.start), id: trail.id, tripId })}` as Href;
 export const trekPath = (id: string, tripId?: string): Href => `/trails/trek?${query({ id, tripId })}` as Href;
 export const nordicPath = (id: string, tripId?: string): Href => `/trails/nordic?${query({ id, tripId })}` as Href;
@@ -69,4 +73,4 @@ export const nordicPath = (id: string, tripId?: string): Href => `/trails/nordic
 export const searchOf = (site: string, ...words: string[]) => webSearchUrl([site, ...words].filter(Boolean).join(' '));
 
 /** Un endroit de la page, écrit dans l'adresse. */
-export type TrailParams = { kind?: string; place?: string; near?: string; lat?: string; lon?: string; tripId?: string; id?: string; cell?: string };
+export type TrailParams = { kind?: string; place?: string; near?: string; lat?: string; lon?: string; zone?: string; tripId?: string; id?: string; cell?: string };

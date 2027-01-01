@@ -9,7 +9,7 @@ import { t, tn } from '@/i18n';
 import { useTrek } from '@/services/trails';
 import { BrandTitle, Button, DateField, elevation, IconButton, roundColor, SectionHeader, SegmentedControl, Text, useTheme } from '@/ui';
 
-import { kmPlain, kmText, metersText, plain, searchOf, slopeColor, timeText, TRAIL_LOOK, type TrailParams } from './trailLook';
+import { kmPlain, kmText, metersText, plain, searchOf, slopeColor, timeText, TRAIL_LOOK, zoneName, type TrailParams } from './trailLook';
 import { TrailMap } from './TrailMap';
 import { TrailFacts, TrailLinks, TrailPhoto, TrailSights } from './TrailParts';
 import { TrailProfile } from './TrailProfile';
@@ -41,6 +41,7 @@ function Content({ detail }: { detail: TrekDetail }) {
   const stages = useMemo(() => planStages(stops, days, sleeping), [stops, days, sleeping]);
   const { ctx, busy, create, add } = useTrailTrip();
 
+  const france = trek.countries.every((code) => code === 'FR');
   // Haltes reliées en pointillé pour un GR® (son tracé exact est protégé) ; sinon le vrai chemin.
   const lines = useMemo<EarthLine[]>(() => {
     const points = detail.line ?? stops.map(({ point }) => [point.longitude, point.latitude] as const);
@@ -72,7 +73,7 @@ function Content({ detail }: { detail: TrekDetail }) {
           { icon: 'flag', value: metersText(trek.top), label: t('trails.factTop') },
         ]}
       />
-      <TrailMap name={trek.name} lines={lines} pins={pins} />
+      <TrailMap name={trek.name} lines={lines} pins={pins} france={france} />
 
       <View style={{ gap: spacing.md }} testID="trek-plan">
         <SectionHeader title={t('trails.prepare')} />
@@ -106,7 +107,7 @@ function Content({ detail }: { detail: TrekDetail }) {
         {ctx || !plan ? null : <DateField label={t('trails.leave')} helper={t('trails.leaveHint')} value={leaving} onChange={setLeaving} minimumDate={new Date()} testID="trek-leave" />}
         {plan ? (
           <View style={{ gap: spacing.xs }}>
-            <Button title={t(ctx ? 'trails.addTrek' : 'trails.createTrek')} icon={ctx ? 'calendar-outline' : 'airplane-outline'} loading={busy} onPress={() => (ctx ? add(plan) : create(trek.from, { ...plan, startDate: leaving && toISODate(leaving) }))} fullWidth testID="trek-create" />
+            <Button title={t(ctx ? 'trails.addTrek' : 'trails.createTrek')} icon={ctx ? 'calendar-outline' : 'airplane-outline'} loading={busy} onPress={() => (ctx ? add(plan) : create(trek.base, trek.countries[0] ?? 'FR', { ...plan, startDate: leaving && toISODate(leaving) }))} fullWidth testID="trek-create" />
             <Text variant="caption" tone="secondary" align="center">
               {t('trails.createTrekHint')}
             </Text>
@@ -129,12 +130,14 @@ function Content({ detail }: { detail: TrekDetail }) {
       <TrailSights sights={detail.sights.slice(0, 14)} />
       <TrailLinks
         links={[
-          ...(trek.federation ? [{ title: t('trails.topoguide'), icon: 'book-outline', url: searchOf('topoguide FFRandonnée', trek.name.replace(/®/g, '')), testID: 'trek-topoguide' } as const] : []),
-          { title: t('trails.visorando'), icon: 'search-outline', url: searchOf('Visorando', trek.name.replace(/®/g, ''), trek.subtitle), testID: 'trek-visorando' },
+          ...(trek.rights === 1 ? [{ title: t('trails.topoguide'), icon: 'book-outline', url: searchOf('topoguide FFRandonnée', trek.name.replace(/®/g, '')), testID: 'trek-topoguide' } as const] : []),
+          france
+            ? { title: t('trails.visorando'), icon: 'search-outline', url: searchOf('Visorando', trek.name.replace(/®/g, ''), trek.subtitle), testID: 'trek-visorando' }
+            : { title: t('trails.search2'), icon: 'search-outline', url: searchOf(trek.name, 'étapes refuges', zoneName(trek.countries[0] ?? '')), testID: 'trek-web' },
         ]}
       />
       <Text variant="caption" tone="secondary">
-        {[trek.federation ? t('trails.ffr') : '', t('trails.calculated'), t('trails.sourceTrek')].filter(Boolean).join(' ')}
+        {[trek.rights ? t(`trails.rights.r${trek.rights}`) : '', t('trails.calculated'), t(france ? 'trails.sourceTrek' : 'trails.sourceTrekWorld')].filter(Boolean).join(' ')}
       </Text>
     </>
   );

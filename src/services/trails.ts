@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import type { GeoPoint } from '@/domain/itinerary';
-import { nearTrails, readNordicDetail, readTrailDetail, readTrailIndex, readTrails, readTrekDetail, trailCells, type NearTrail, type NordicDetail, type Trail, type TrailDetail, type TrailIndex, type TrekDetail } from '@/domain/trails';
+import { isTrailZone, nearTrails, readNordicAreas, readNordicDetail, readTrailDetail, readTrailIndex, readTrails, readTrailTops, readTrekDetail, trailCells, type NearTrail, type NordicArea, type NordicDetail, type Trail, type TrailDetail, type TrailIndex, type TrailTops, type TrailZone, type TrekDetail } from '@/domain/trails';
 
 import { readOpen, siteFile } from './openFiles';
 
@@ -76,6 +76,14 @@ function useTrailPage<T>(key: string | null, job: () => Promise<T | null>): Trai
 }
 
 export const useTrailIndex = (): TrailPage<TrailIndex> => useTrailPage('index', trailIndex);
+/** Les plus réputés d'un pays ou d'un continent. `null` : rien à lire. */
+export const useTrailTops = (zone: TrailZone | null): TrailPage<TrailTops> => useTrailPage(isTrailZone(zone) ? `pays/${zone}` : null, async () => readTrailTops(await load(`pays/${zone}`)));
+/** Les domaines de ski de fond, tous pays. */
+export const useNordicAreas = (wanted = true): TrailPage<NordicArea[]> =>
+  useTrailPage(wanted ? 'fond' : null, async () => {
+    const json = await load('fond');
+    return json === null ? null : readNordicAreas(json);
+  });
 
 export const useTrailsAround = (point: GeoPoint | null, km: number): TrailPage<NearTrail[]> =>
   useTrailPage(point ? `${point.latitude}_${point.longitude}_${km}` : null, () => trailsAround(point!, km));

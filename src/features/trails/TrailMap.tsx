@@ -7,18 +7,17 @@ import { t } from '@/i18n';
 import { SegmentedControl, Text, useTheme } from '@/ui';
 
 const MAP = 320;
-type Look = Exclude<EarthLook, 'photo'>;
 
-/** Le parcours sur la vraie carte : celle de l'IGN, celle des pentes et de la neige, ou la Terre en 3D. */
-export function TrailMap({ name, lines, pins, snow = false }: { name: string; lines: readonly EarthLine[]; pins: readonly EarthPin[]; snow?: boolean }) {
+/** Le parcours sur la vraie carte. En France : celle de l'IGN, celle des pentes, ou la Terre en 3D ; ailleurs, la Terre en 3D ou vue du ciel. */
+export function TrailMap({ name, lines, pins, snow = false, france = true }: { name: string; lines: readonly EarthLine[]; pins: readonly EarthPin[]; snow?: boolean; france?: boolean }) {
   const { spacing } = useTheme();
-  const [look, setLook] = useState<Look>(snow ? 'snow' : 'topo');
+  const [look, setLook] = useState<EarthLook>(!france ? 'drawn' : snow ? 'snow' : 'topo');
   const frame = useMemo(() => {
     const points = lines.flatMap((line) => line.points);
     const every = Math.max(1, Math.floor(points.length / 200));
     return { points: points.filter((_, index) => index % every === 0), maxZoom: 15 };
   }, [lines]);
-  const looks: Look[] = snow ? ['snow', 'topo', 'drawn'] : ['topo', 'drawn'];
+  const looks: EarthLook[] = !france ? ['drawn', 'photo'] : snow ? ['snow', 'topo', 'drawn'] : ['topo', 'drawn'];
   return (
     <View style={{ gap: spacing.sm }}>
       <SegmentedControl options={looks.map((value) => ({ value, label: t(`trails.looks.${value}`) }))} value={look} onChange={setLook} accessibilityLabel={t('trails.looksA11y')} testID="trail-look" />

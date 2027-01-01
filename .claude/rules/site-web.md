@@ -71,3 +71,7 @@ paths:
   donnerait une page blanche sans retour). Jamais les notes ni le numéro de réservation : un agenda se partage. L'app iPhone garde ses notifications.
 - `keepSiteData` : dès le premier voyage, puis à chaque ouverture, on demande au navigateur de garder les données même quand il manque de place (sans question à
   l'écran). WebKit l'accorde surtout à l'icône ([règle](https://webkit.org/blog/14403/updates-to-storage-policy/)) et ne dit nulle part que cela lève les 7 jours : ne jamais le promettre.
+- **Place du site** (1/01/2027) : GitHub Pages s'arrête à 1 Go. `scripts/web-pack.mjs dist` (dernière étape de `web.yml`) compresse sur place les fichiers JSON de
+  `monde`, `france`, `lieux`, `liens`, `stay`, `neige`, `villes`, `pays`, `sentiers` ; l'adresse et le nom ne changent pas, et `readOpen` reconnaît un fichier
+  compressé à ses deux premiers octets. Un nouveau dossier de données s'ajoute à sa liste ET se lit par `readOpen`. Le script échoue au-delà de 1 Go. Dans
+  `public/`, les fichiers restent lisibles ; jamais retirer des lieux pour gagner de la place.

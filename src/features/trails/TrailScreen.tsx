@@ -13,7 +13,7 @@ import { openMapLink } from '@/services/places';
 import { useTrail } from '@/services/trails';
 import { Button, Text, useToast } from '@/ui';
 
-import { effortLabel, kmText, metersText, searchOf, slopeColor, timeText, TRAIL_LOOK, trailMinutes, type TrailParams } from './trailLook';
+import { effortLabel, kmText, metersText, searchOf, slopeColor, timeText, TRAIL_LOOK, trailMinutes, zoneName, type TrailParams } from './trailLook';
 import { TrailMap } from './TrailMap';
 import { TrailFacts, TrailLinks, TrailPhoto, TrailSights, type TrailLink } from './TrailParts';
 import { TrailProfile } from './TrailProfile';
@@ -42,6 +42,7 @@ export function TrailScreen() {
   const trail = page.data?.trail;
   const detail = page.data?.detail;
   const ski = trail?.kind === 'skitour';
+  const france = trail?.country === 'FR';
   const kind = ski ? 'skitour' : 'walk';
   const lines = useMemo<EarthLine[]>(
     () =>
@@ -69,13 +70,15 @@ export function TrailScreen() {
         ...(detail.site ? [{ title: t('trails.official'), icon: 'document-text-outline', url: detail.site, testID: 'trail-official' } as const] : []),
         ...(ski
           ? ([
-              { title: t('trails.avalanche'), icon: 'warning-outline', url: searchOf('bulletin avalanche Météo-France', trail.town), testID: 'trail-avalanche' },
+              { title: t('trails.avalanche'), icon: 'warning-outline', url: france ? searchOf('bulletin avalanche Météo-France', trail.town) : searchOf('avalanche bulletin', trail.town, zoneName(trail.country)), testID: 'trail-avalanche' },
               { title: t('trails.whympr'), icon: 'search-outline', url: searchOf('Whympr', trail.name), testID: 'trail-whympr' },
             ] as const)
           : ([
-              { title: t('trails.visorando'), icon: 'search-outline', url: searchOf('Visorando', trail.name, trail.town), testID: 'trail-visorando' },
+              france
+                ? ({ title: t('trails.visorando'), icon: 'search-outline', url: searchOf('Visorando', trail.name, trail.town), testID: 'trail-visorando' } as const)
+                : ({ title: t('trails.search2'), icon: 'search-outline', url: searchOf(trail.name, trail.town, zoneName(trail.country)), testID: 'trail-web' } as const),
             ] as const)),
-        { title: t('trails.weather'), icon: 'partly-sunny-outline', url: searchOf('météo montagne Météo-France', trail.town), testID: 'trail-weather' },
+        { title: t('trails.weather'), icon: 'partly-sunny-outline', url: france ? searchOf('météo montagne Météo-France', trail.town) : searchOf('météo montagne', trail.town, zoneName(trail.country)), testID: 'trail-weather' },
       ]
     : [];
 
@@ -93,7 +96,7 @@ export function TrailScreen() {
   const plan = { kind, name: trail?.name ?? '', stages: [], sleeping: 'inside' } as const;
 
   return (
-    <TrailShell kind={kind} title={trail?.name ?? t(`trails.kinds.${kind}`)} subtitle={trail ? [trail.town, trail.loop ? t('trails.loop') : ski ? t('trails.toTop') : t('trails.oneWay')].filter(Boolean).join(' · ') : undefined} page={page} testID="trail-screen">
+    <TrailShell kind={kind} title={trail?.name ?? t(`trails.kinds.${kind}`)} subtitle={trail ? [trail.town, france ? '' : zoneName(trail.country), trail.loop ? t('trails.loop') : ski ? t('trails.toTop') : t('trails.oneWay')].filter(Boolean).join(' · ') : undefined} page={page} testID="trail-screen">
       {trail && detail ? (
         <>
           {trail.photo ? <TrailPhoto photo={trail.photo} name={trail.photoOf} /> : null}
@@ -109,8 +112,8 @@ export function TrailScreen() {
           <Text weight="semibold">
             {[ski ? '' : trail.level && detail.by ? t('trails.levelBy', { level: effortLabel(trail), by: detail.by }) : effortLabel(trail), trail.warning ? t(`trails.warnings.w${trail.warning as 1 | 2 | 3}`) : ''].filter(Boolean).join(' · ')}
           </Text>
-          {ctx ? <Button title={t('trails.addDay')} icon="calendar-outline" onPress={() => setAdding(true)} fullWidth testID="trail-add" /> : <Button title={t('trails.create')} icon="airplane-outline" onPress={() => create(trail.town, plan)} fullWidth testID="trail-create" />}
-          <TrailMap name={trail.name} lines={lines} pins={pins} snow={ski} />
+          {ctx ? <Button title={t('trails.addDay')} icon="calendar-outline" onPress={() => setAdding(true)} fullWidth testID="trail-add" /> : <Button title={t('trails.create')} icon="airplane-outline" onPress={() => create(trail.base, trail.country, plan)} fullWidth testID="trail-create" />}
+          <TrailMap name={trail.name} lines={lines} pins={pins} snow={ski} france={france} />
           {detail.text ? <Text>{detail.text}</Text> : null}
           {detail.parking ? <Text tone="secondary">{t('trails.parking', { text: detail.parking })}</Text> : null}
           <TrailProfile profile={detail.profile} km={trail.km} color={TRAIL_LOOK[kind].colors.fill} />
@@ -119,7 +122,7 @@ export function TrailScreen() {
           {NO_REMINDERS_HERE ? <Button title={t('trails.gpx')} icon="download-outline" variant="secondary" onPress={() => void download()} fullWidth testID="trail-gpx" /> : null}
           <TrailLinks links={links} />
           <Text variant="caption" tone="secondary">
-            {[t('trails.calculated'), ski ? t('trails.sourceSki') : detail.by ? t('trails.sourcePark', { by: detail.by }) : t('trails.sourceWalk')].join(' ')}
+            {[t('trails.calculated'), !france ? t('trails.sourceWorld') : ski ? t('trails.sourceSki') : detail.by ? t('trails.sourcePark', { by: detail.by }) : t('trails.sourceWalk')].join(' ')}
           </Text>
           {ctx ? <AddToProgramSheet visible={adding} onClose={() => setAdding(false)} ctx={ctx} place={asPlace(trail)} onAdded={() => toast.show(t('trails.addedDay'), { tone: 'success' })} /> : null}
         </>

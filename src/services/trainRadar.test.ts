@@ -8,7 +8,9 @@ const FEED = Uint8Array.from(atob(TRAINS), (c) => c.charCodeAt(0));
 /** L'heure écrite dans le relevé. */
 const WRITTEN = Date.parse('2026-12-26T10:09:40.000Z');
 
-const answer = (body: unknown, ok = true) => ({ ok, headers: new Headers(), json: async () => body, arrayBuffer: async () => (body as Uint8Array).buffer });
+/** Les octets du corps, comme un vrai serveur : du JSON écrit, ou un flux déjà en octets. */
+const bytesOf = (body: unknown) => (body instanceof Uint8Array ? new Uint8Array(body as Uint8Array) : new Uint8Array(Buffer.from(JSON.stringify(body)))).buffer;
+const answer = (body: unknown, ok = true) => ({ ok, headers: new Headers(), json: async () => body, arrayBuffer: async () => bytesOf(body) });
 const fetchMock = jest.fn();
 
 /** Relit le service à neuf : il garde les rails en mémoire. */

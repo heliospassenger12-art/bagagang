@@ -14,7 +14,9 @@ const vehiclesOf = (...routes: string[]) => [
 ];
 /** Un plan de deux arrêts : la gare (quai « 1 ») et la plage (quai « 9 »). */
 const readPlanOf = () => jest.requireActual<typeof import('@/domain/liveTransit')>('@/domain/liveTransit').readPlan({ ...PLAN, stops: [['Gare', 0, 0, ['1']], ['Plage', 0, 100, ['9']]] });
-const answer = (body: unknown, ok = true, size?: number) => ({ ok, headers: new Headers(size ? { 'content-length': String(size) } : {}), json: async () => body, arrayBuffer: async () => new Uint8Array(body as number[]).buffer });
+/** Les octets du corps, comme un vrai serveur : du JSON écrit, ou un flux déjà en octets. */
+const bytesOf = (body: unknown) => (Array.isArray(body) || body instanceof Uint8Array ? new Uint8Array(body as Uint8Array) : new Uint8Array(Buffer.from(JSON.stringify(body)))).buffer;
+const answer = (body: unknown, ok = true, size?: number) => ({ ok, headers: new Headers(size ? { 'content-length': String(size) } : {}), json: async () => body, arrayBuffer: async () => bytesOf(body) });
 
 const fetchMock = jest.fn();
 type Service = typeof import('./liveTransit');

@@ -7,7 +7,9 @@ const NOW = Date.parse('2026-12-26T10:09:44.000Z');
 const LUXAIR = { hex: '4d00dc', flight: 'LGL3783 ', r: 'LX-LEB', t: 'E295', alt_baro: 7775, gs: 273.1, track: 271.89, baro_rate: 3136, lat: 49.60099, lon: 5.947018, seen_pos: 0.135 };
 const CELL = { row: 25, column: 2 };
 
-const answer = (body: unknown, ok = true, status = ok ? 200 : 503) => ({ ok, status, headers: new Headers(), json: async () => body });
+/** Les octets du corps, comme un vrai serveur : du JSON écrit, ou un flux déjà en octets. */
+const bytesOf = (body: unknown) => (body instanceof Uint8Array ? new Uint8Array(body as Uint8Array) : new Uint8Array(Buffer.from(JSON.stringify(body)))).buffer;
+const answer = (body: unknown, ok = true, status = ok ? 200 : 503) => ({ ok, status, headers: new Headers(), json: async () => body, arrayBuffer: async () => bytesOf(body) });
 const fetchMock = jest.fn();
 
 /** Relit le service à neuf, dans l'app ou sur le site, avec ou sans relais. */

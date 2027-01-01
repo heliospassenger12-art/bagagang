@@ -90,6 +90,8 @@ jobs:
       - run: cp dist/index.html dist/404.html
       # Politique de confidentialité (lien demandé par Apple) : publiée seulement une fois complétée.
       - run: node scripts/legal-page.mjs dist
+      # Les catalogues sont compressés : le site entier doit rester sous 1 Go.
+      - run: node scripts/web-pack.mjs dist
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: dist

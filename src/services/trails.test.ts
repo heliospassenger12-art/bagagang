@@ -19,7 +19,7 @@ beforeEach(() => {
 });
 
 test('ne lit que les cases voisines qui existent, rend du plus près au plus loin', async () => {
-  mockFiles['index.json'] = { at: '2027-01-01', cases: ['45.5_6', '48.5_7'], balades: [], ski: [], grands: [], fond: [] };
+  mockFiles['index.json'] = { at: '2027-01-01', cases: ['45.5_6', '48.5_7'], pays: {}, grands: [] };
   mockFiles['cases/45.5_6.json'] = [row('loin', 45.99, 6.3), row('pres', 45.9, 6.13), row('hors', 45.51, 6.45)];
   const found = await trailsAround({ latitude: 45.9, longitude: 6.12 }, 20);
   expect(found?.map(({ trail }) => trail.id)).toEqual(['pres', 'loin']);
@@ -28,6 +28,6 @@ test('ne lit que les cases voisines qui existent, rend du plus près au plus loi
 
 test('pas de réponse : null, et la fois d’après on redemande', async () => {
   expect(await trailsAround({ latitude: 45.9, longitude: 6.12 }, 20)).toBeNull();
-  mockFiles['index.json'] = { at: '2027-01-01', cases: [], balades: [], ski: [], grands: [], fond: [] };
+  mockFiles['index.json'] = { at: '2027-01-01', cases: [], pays: {}, grands: [] };
   expect(await trailsAround({ latitude: 45.9, longitude: 6.12 }, 20)).toEqual([]);
 });

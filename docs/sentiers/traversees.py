@@ -1,10 +1,17 @@
-"""Grandes traversées (grands.json) : chemin recollé d'OpenStreetMap, lieux où dormir et se ravitailler, montées calculées. Écrit CACHE/grands.json."""
-import collections, glob, heapq, json, os, re, subprocess, sys, time, unicodedata
+"""Grandes traversées (grands.json) : chemin recollé d'OpenStreetMap, lieux où dormir et se ravitailler, montées calculées. Écrit CACHE/grands.json.
+
+Hors de France : ZONE=EU lit grands-europe.json et CACHE/EU/geo (voir `monde.py corridors`), altitudes Copernicus, écrit CACHE/EU/grands.json."""
+import collections, functools, glob, heapq, json, os, re, subprocess, sys, time, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import *
 from balades import lieux, croises
 
 ICI = os.path.dirname(os.path.abspath(__file__))
+ZONE = os.environ.get('ZONE', '')
+DOSSIER = CACHE + (ZONE + '/' if ZONE else '')
+TENU = ICI + ('/grands-%s.json' % {'EU': 'europe'}.get(ZONE, 'monde') if ZONE else '/grands.json')
+if ZONE:
+    from copernicus import altitudes  # noqa: F811
 
 
 def plat(s):
@@ -32,14 +39,14 @@ class Cases:
 
 def lis(nom):
     out = []
-    for file in glob.glob(CACHE + 'geo/' + nom + '*.json'):
+    for file in glob.glob(DOSSIER + 'geo/' + nom + '*.json'):
         out += json.load(open(file))['elements']
     return out
 
 
 def relations():
     out = {}
-    for file in glob.glob(CACHE + 'geo/h*.json'):
+    for file in glob.glob(DOSSIER + 'geo/h*.json'):
         for e in json.load(open(file))['elements']:
             out[e['id']] = e
     return out
@@ -110,11 +117,29 @@ def a_pied(a, b):
     return [tuple(p[:2]) for p in json.load(open(file))['geometry']['coordinates']]
 
 
+@functools.lru_cache(None)
+def _villes():
+    out = collections.defaultdict(list)
+    for file in glob.glob(ICI + '/../../public/villes/*.json'):
+        for r in json.load(open(file)):
+            for n in {plat(x) for x in (r[0], *r[7:]) if isinstance(x, str)}:
+                out[n].append((r[1], (r[4], r[3])))
+    return out
+
+
+def villes(pays):
+    """Le livre des villes de l'app, pour un nom que la carte libre n'écrit pas pareil."""
+    class Livre:
+        def get(self, n, autre):
+            return [p for c, p in _villes().get(n, ()) if c in pays] or autre
+    return Livre()
+
+
 LITS = {'alpine_hut': 'r', 'wilderness_hut': 'b', 'hostel': 'g', 'guest_house': 'g', 'chalet': 'g', 'camp_site': 'c', 'hotel': 'h'}
 
 
 def main(seuls=()):
-    defs = json.load(open(ICI + '/grands.json'))['grands']
+    defs = json.load(open(TENU))['grands']
     rels = relations()
     print(len(rels), 'relations')
     bourgs = [(point(e), e['tags']['name'], e['tags']['place']) for e in lis('bourgs')]
@@ -127,7 +152,7 @@ def main(seuls=()):
     named = collections.defaultdict(list)
     for r in bourgs + [(r[0], r[1], 'refuge') for r in refuges if r[1]]:
         named[plat(r[1])].append(r[0])
-    grid = lieux()
+    grid = lieux(bool(ZONE))
     out = []
     for d in defs:
         if seuls and d['id'] not in seuls:
@@ -136,6 +161,8 @@ def main(seuls=()):
         noms = re.compile(d['noms'], re.I) if d.get('noms') else None
         texte = lambda r: ' | '.join(r['tags'].get(k, '') for k in ('name', 'description', 'osmc:symbol'))
         mine = [r for r in rels.values() if re.sub(r'[\s®]', '', r['tags'].get('ref', '')).upper() in refs or (noms and noms.search(texte(r)))]
+        if ZONE:
+            mine = [rels[d['id']]] if rels[d['id']]['members'] else []
         if d.get('large'):
             # Beaucoup de tronçons n'ont ni nom ni numéro : tous les grands itinéraires du coin servent, les haltes (serrées) tracent la route.
             at = [p for name in d['par'] for p in named.get(plat(name.split('@')[0]), [])[:1] if len(named[plat(name)]) == 1]
@@ -154,10 +181,14 @@ def main(seuls=()):
         for name in d['par']:
             # « La Bastide@44.59,3.90 » : plusieurs lieux portent ce nom, le bon est près de ce point.
             name, _, ici = name.partition('@')
+            # « Kornelimünster=Krauthausen » : le nom montré, puis celui de la carte libre ; « Wiesbaden= » : un peu plus loin du chemin.
+            name, loin, carte = name.partition('=')
+            cle = plat(carte or name)
             if ici:
                 la, lo = map(float, ici.split(','))
-                named[plat(name)] = [p for p in named[plat(name)] if metres(p, (lo, la)) < 4000]
-            close = [(dd, p[0], at) for at in named.get(plat(name), []) for dd, p in nodes.near(at, 3500)]
+                named[cle] = [p for p in named[cle] if metres(p, (lo, la)) < 4000]
+            places = named.get(cle) or villes(d.get('pays', [])).get(cle, [])
+            close = [(dd, p[0], at) for at in places for dd, p in nodes.near(at, 7000 if loin else 3500)]
             if close:
                 # Deux villages du même nom : celui qui suit la halte d'avant.
                 last = stops[-1][1] if stops else None
@@ -172,7 +203,11 @@ def main(seuls=()):
         path, used, ok, calcul = [stops[0][1]], set(), True, 0
         for (na, a), (nb, b) in zip(stops, stops[1:]):
             if a == b:  # une boucle sans autre passage : le plus loin possible d'abord
-                far = max(g, key=lambda n: metres(a, n))
+                joint, stack = {a}, [a]
+                while stack:
+                    for v in g[stack.pop()]:
+                        if v not in joint: joint.add(v); stack.append(v)
+                far = max(joint, key=lambda n: metres(a, n))
                 leg = chemin(g, a, far, used)
                 used |= set(zip(leg, leg[1:]))
                 leg = leg + chemin(g, far, b, used)[1:]
@@ -251,12 +286,12 @@ def main(seuls=()):
                'profil': profil(z, 120), 'cols': tops, 'line': path, 'seen': croises(path, grid),
                'stops': [[r['n'], r['k'], round(r['p'][1], 4), round(r['p'][0], 4), round(r['i'] * pas, 1), ups[r['i']], downs[r['i']], round(z[r['i']]), r['b'], int(r['f']), int(bool(gO.near(line[r['i']], 600))), r['u']] for r in kept]}
         out.append(row)
-        if os.environ.get('SORTIE'): json.dump(out, open(CACHE + os.environ['SORTIE'], 'w'), ensure_ascii=False)
+        if os.environ.get('SORTIE'): json.dump(out, open(DOSSIER + os.environ['SORTIE'], 'w'), ensure_ascii=False)
         gaps = max((b[4] - a[4] for a, b in zip([s for s in row['stops'] if s[8]], [s for s in row['stops'] if s[8]][1:])), default=0)
         print('%-13s %6.1f km  D+ %6d  max %4d  %3d haltes  trou max %.0f km  sauts %.1f km  rel %d  calculé %d' % (d['id'], km, ups[-1], max(z), len(kept), gaps, sauts / 1000, len(mine), calcul / 1000))
-    old = {r['id']: r for r in json.load(open(CACHE + 'grands.json'))} if seuls and os.path.exists(CACHE + 'grands.json') and not os.environ.get('SORTIE') else {}
+    old = {r['id']: r for r in json.load(open(DOSSIER + 'grands.json'))} if seuls and os.path.exists(DOSSIER + 'grands.json') and not os.environ.get('SORTIE') else {}
     old.update({r['id']: r for r in out})
-    json.dump(list(old.values()), open(CACHE + os.environ.get('SORTIE', 'grands.json'), 'w'), ensure_ascii=False)
+    json.dump(list(old.values()), open(DOSSIER + os.environ.get('SORTIE', 'grands.json'), 'w'), ensure_ascii=False)
 
 
 if __name__ == '__main__':

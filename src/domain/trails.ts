@@ -18,6 +18,10 @@ export interface Trail {
   name: string;
   /** La commune la plus proche du départ. */
   town: string;
+  /** Code du pays du départ. */
+  country: string;
+  /** La ville connue de l'app la plus proche : la destination du voyage créé d'ici. */
+  base: string;
   km: number;
   up: number;
   down: number;
@@ -69,8 +73,12 @@ export interface Trek {
   to: string;
   photo: PlacePhoto | null;
   photoOf: string;
-  /** Itinéraire de la fédération : son tracé exact n'est pas montré. */
-  federation: boolean;
+  /** Droits sur le tracé : 0 libre ; 1 GR® de France et 2 sentiers du Benelux, jamais montrés exactement ; 3 GR® d'Espagne, tracé ouvert, à citer. */
+  rights: 0 | 1 | 2 | 3;
+  /** Pays traversés ; le premier est celui du départ. */
+  countries: string[];
+  /** La ville connue de l'app la plus proche du départ : la destination du voyage créé d'ici. */
+  base: string;
   start: GeoPoint;
   /** Silhouette (de halte en halte), dessinée tant que la photo manque. */
   shape: string;
@@ -112,6 +120,9 @@ export interface NordicArea {
   colors: [number, number, number, number];
   named: number;
   shape: string;
+  country: string;
+  /** La ville connue de l'app la plus proche : la destination du voyage créé d'ici. */
+  base: string;
 }
 export interface NordicDetail {
   /** `color` : 0 verte … 3 noire, -1 non dite. */
@@ -122,10 +133,14 @@ export interface NordicDetail {
 export interface TrailIndex {
   at: string;
   cells: ReadonlySet<string>;
+  /** Par pays, combien d'itinéraires de chaque genre. */
+  countries: ReadonlyMap<string, Readonly<Record<TrailKind, number>>>;
+  treks: Trek[];
+}
+/** Les plus réputés d'un pays, ou d'un continent. */
+export interface TrailTops {
   walks: Trail[];
   skitours: Trail[];
-  treks: Trek[];
-  nordic: NordicArea[];
 }
 
 const text = (value: unknown, most = 400): string => (typeof value === 'string' ? value.slice(0, most) : '');
@@ -135,6 +150,8 @@ const secure = (value: unknown): string => (text(value).startsWith('https://') ?
 const photoOf = (value: unknown): PlacePhoto | null => (Array.isArray(value) && value.length === 6 ? decodeCommonsPhoto(value as unknown as CommonsPhoto) : null);
 const at = (latitude: unknown, longitude: unknown): GeoPoint => ({ latitude: num(latitude), longitude: num(longitude) });
 const isPoint = (latitude: unknown, longitude: unknown): boolean => typeof latitude === 'number' && typeof longitude === 'number' && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180;
+/** « IT » ; sans pays écrit, la France (ses lignes sont les plus anciennes). */
+const land = (value: unknown): string => (/^[A-Z]{2}$/.test(text(value)) ? text(value) : 'FR');
 const present = <T>(value: T | null): value is T => value !== null;
 
 /** Ligne « polyline » (5 décimales) en points [lon, lat]. Une ligne abîmée s'arrête là où elle se lit encore. */
@@ -164,7 +181,7 @@ export function readTrail(row: unknown): Trail | null {
   const r = list(row);
   if (r.length < 18 || !text(r[0]) || !text(r[2]) || num(r[4]) <= 0 || !isPoint(r[8], r[9])) return null;
   return {
-    id: text(r[0]), kind: r[1] === 's' ? 'skitour' : 'walk', name: text(r[2]), town: text(r[3]), km: num(r[4]), up: num(r[5]), down: num(r[6]), top: num(r[7]),
+    id: text(r[0]), kind: r[1] === 's' ? 'skitour' : 'walk', name: text(r[2]), town: text(r[3]), country: land(r[18]), base: text(r[19]) || text(r[3]), km: num(r[4]), up: num(r[5]), down: num(r[6]), top: num(r[7]),
     start: at(r[8], r[9]), loop: r[10] === 1, fame: num(r[11]), level: num(r[12]), minutes: num(r[13]), warning: num(r[14]), shape: text(r[15]), photo: photoOf(r[16]), photoOf: text(r[17]),
   };
 }
@@ -189,9 +206,13 @@ function readTrek(row: unknown): Trek | null {
   if (r.length < 14 || !/^[a-z0-9-]+$/.test(text(r[0])) || !text(r[1])) return null;
   return {
     id: text(r[0]), name: text(r[1]), subtitle: text(r[2]), km: num(r[3]), up: num(r[4]), top: num(r[5]), loop: r[6] === 1, from: text(r[7]), to: text(r[8]),
-    photo: photoOf(r[9]), photoOf: text(r[10]), federation: r[11] === 1, start: at(r[12], r[13]), shape: text(r[14]),
+    photo: photoOf(r[9]), photoOf: text(r[10]), rights: r[11] === 1 || r[11] === 2 || r[11] === 3 ? r[11] : 0, start: at(r[12], r[13]), shape: text(r[14]),
+    countries: list(r[15]).length ? list(r[15]).map(land) : ['FR'], base: text(r[16]) || text(r[7]),
   };
 }
+
+/** Le tracé exact de cet itinéraire appartient à qui l'a créé : seules ses haltes sont reliées. */
+export const hidesLine = ({ rights }: Pick<Trek, 'rights'>): boolean => rights === 1 || rights === 2;
 
 const BEDS = 'rbgch';
 function readStop(row: unknown): TrekStop | null {
@@ -208,7 +229,7 @@ export function readTrekDetail(json: unknown): TrekDetail | null {
   const trek = readTrek(file?.row);
   const stops = list(file?.haltes).map(readStop).filter(present);
   if (!file || !trek || stops.length < 2) return null;
-  const line = !trek.federation && typeof file.trace === 'string' ? decodeLine(file.trace.slice(0, 200_000)) : [];
+  const line = !hidesLine(trek) && typeof file.trace === 'string' ? decodeLine(file.trace.slice(0, 200_000)) : [];
   return {
     trek, down: num(file.down), profile: list(file.profil).map(num), stops,
     passes: list(file.cols).map((row) => ({ altitude: num(list(row)[0]), name: text(list(row)[1]), km: num(list(row)[2]) })).filter(({ name }) => name),
@@ -220,8 +241,9 @@ function readArea(row: unknown): NordicArea | null {
   const r = list(row);
   if (!/^[a-z0-9-]+$/.test(text(r[0])) || !text(r[1])) return null;
   const c = list(r[4]).map(num);
-  return { id: text(r[0]), name: text(r[1]), point: at(r[2], r[3]), colors: [c[0] ?? 0, c[1] ?? 0, c[2] ?? 0, c[3] ?? 0], named: num(r[5]), shape: text(r[7]) };
+  return { id: text(r[0]), name: text(r[1]), point: at(r[2], r[3]), colors: [c[0] ?? 0, c[1] ?? 0, c[2] ?? 0, c[3] ?? 0], named: num(r[5]), shape: text(r[7]), country: land(r[8]), base: text(r[9]) || text(r[1]) };
 }
+export const readNordicAreas = (json: unknown): NordicArea[] => list(json).map(readArea).filter(present);
 
 export function readNordicDetail(json: unknown): NordicDetail | null {
   const file = json as { loops?: unknown; ways?: unknown } | null;
@@ -234,10 +256,26 @@ export function readTrailIndex(json: unknown): TrailIndex | null {
   const file = json as Record<string, unknown> | null;
   if (!file || !Array.isArray(file.cases) || !text(file.at)) return null;
   return {
-    at: text(file.at), cells: new Set(file.cases.map((one) => text(one))), walks: readTrails(file.balades), skitours: readTrails(file.ski),
-    treks: list(file.grands).map(readTrek).filter(present), nordic: list(file.fond).map(readArea).filter(present),
+    at: text(file.at), cells: new Set(file.cases.map((one) => text(one))), treks: list(file.grands).map(readTrek).filter(present),
+    countries: new Map(
+      Object.entries(file.pays && typeof file.pays === 'object' ? file.pays : {})
+        .filter(([code]) => /^[A-Z]{2}$/.test(code))
+        .map(([code, row]) => [code, { walk: num(list(row)[0]), skitour: num(list(row)[1]), trek: num(list(row)[2]), nordic: num(list(row)[3]) }]),
+    ),
   };
 }
+
+export function readTrailTops(json: unknown): TrailTops | null {
+  const file = json as Record<string, unknown> | null;
+  return file && Array.isArray(file.balades) ? { walks: readTrails(file.balades), skitours: readTrails(file.ski) } : null;
+}
+
+/** Ce que montre une liste : un pays (« IT »), ou un continent entier, écrit en toutes lettres (« AF » est l'Afghanistan). */
+export const TRAIL_CONTINENTS = ['europe'] as const;
+export type TrailContinent = (typeof TRAIL_CONTINENTS)[number];
+export type TrailZone = TrailContinent | (string & {});
+export const isTrailContinent = (zone: string): zone is TrailContinent => TRAIL_CONTINENTS.includes(zone as TrailContinent);
+export const isTrailZone = (value: unknown): value is TrailZone => typeof value === 'string' && (isTrailContinent(value) || /^[A-Z]{2}$/.test(value));
 
 export const TRAIL_CELL = 0.5;
 export const trailCell = ({ latitude, longitude }: GeoPoint): string => `${Math.floor(latitude / TRAIL_CELL) * TRAIL_CELL}_${Math.floor(longitude / TRAIL_CELL) * TRAIL_CELL}`;
