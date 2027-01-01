@@ -9,7 +9,8 @@
 /** Jour (thème clair) ou nuit (thème sombre). */
 export type EarthTheme = 'day' | 'night';
 /** Terre dessinée aux couleurs de BagaGang, ou vraies photos prises du ciel. */
-export type EarthLook = 'drawn' | 'photo';
+/** `topo` : la carte de l'IGN ; `snow` : la même, avec les pentes raides et les itinéraires d'hiver (sentiers, en France). */
+export type EarthLook = 'drawn' | 'photo' | 'topo' | 'snow';
 
 /** Zoom spécial : la Terre entière, juste à la taille de la place libre. */
 export const WORLD = -1;

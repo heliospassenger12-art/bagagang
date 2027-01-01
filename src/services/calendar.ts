@@ -22,17 +22,22 @@ export function calendarNeedsSharing(): boolean {
 }
 
 /** À appeler dans le toucher même : le téléphone refuse la feuille de partage et le fichier s'ils arrivent plus tard. */
-export async function addToCalendar(content: string, fileName: string): Promise<CalendarOutcome> {
+export const addToCalendar = (content: string, fileName: string): Promise<CalendarOutcome> => handFile(content, fileName, 'text/calendar', calendarNeedsSharing());
+
+/** Une trace de randonnée, pour une appli de carte ou une montre. Même règle : dans le toucher, sur le site seulement. */
+export const handTrace = (content: string, fileName: string): Promise<CalendarOutcome> => handFile(content, fileName, 'application/gpx+xml', onIphone());
+
+async function handFile(content: string, fileName: string, type: string, share: boolean): Promise<CalendarOutcome> {
   if (!NO_REMINDERS_HERE || typeof document === 'undefined') return 'failed';
   try {
-    if (calendarNeedsSharing()) {
-      const data = { files: [new File([content], fileName, { type: 'text/calendar' })] };
+    if (share) {
+      const data = { files: [new File([content], fileName, { type })] };
       if (navigator.canShare?.(data)) {
         await navigator.share(data);
         return 'sheet';
       }
     }
-    const url = URL.createObjectURL(new Blob([content], { type: 'text/calendar;charset=utf-8' }));
+    const url = URL.createObjectURL(new Blob([content], { type: `${type};charset=utf-8` }));
     const link = document.createElement('a');
     link.href = url;
     link.download = fileName;

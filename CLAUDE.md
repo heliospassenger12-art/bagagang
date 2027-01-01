@@ -27,6 +27,7 @@ l'ouvrir** (un `cat` dans le terminal ne la charge pas). Une décision nouvelle 
 | `import-papiers.md` | Import de réservations, lecture de PDF et d'images, papiers d'entrée, « Mes papiers » |
 | `explorer.md` | Explorer, « Ça vous tente ? », thèmes, genres de lieux, rendez-vous éphémères, matchs, excursions |
 | `catalogues.md` | Lieux, photos et dessins fabriqués : villes, France, tops, ski, « Où partir ? », catalogue du séjour |
+| `sentiers.md` | « Sentiers et neige » : balades, GR® et traversées, ski de randonnée, ski de fond |
 | `transports-direct.md` | « Sur place », lignes, « En direct », plan des lignes en 3D |
 | `terre-3d.md` | La Terre en 3D, mettre une carte dans un écran, « Le globe », « Placer sur la carte » |
 | `en-route.md` | « Qui est en route ? », « À bord », « Où est le gang ? », véhicules en 3D, radar |

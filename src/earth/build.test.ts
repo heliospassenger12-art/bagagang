@@ -49,7 +49,7 @@ describe('sources de la carte', () => {
   const hosts = new Set<string>();
   /** Les photos du ciel : MapLibre les charge comme des images, pas comme des données. */
   const pictures = new Set<string>();
-  for (const look of ['drawn', 'photo'] as const) {
+  for (const look of ['drawn', 'photo', 'topo', 'snow'] as const) {
     const style = earthStyle({ theme: 'day', look, labels: true, assets: 'https://site.test/earth' });
     const find = (value: unknown, into: Set<string>) => {
       for (const [, host] of JSON.stringify(value).matchAll(/https:\/\/([a-z0-9.-]+)/g)) if (host !== 'site.test') into.add(host);
@@ -59,7 +59,7 @@ describe('sources de la carte', () => {
   }
 
   it('aucune clé, aucun compte dans les adresses', () => {
-    for (const look of ['drawn', 'photo'] as const) {
+    for (const look of ['drawn', 'photo', 'topo', 'snow'] as const) {
       const style = earthStyle({ theme: 'night', look, labels: true, assets: '' });
       expect(JSON.stringify(style.sources)).not.toMatch(/[?&](key|apikey|token|access_token)=/i);
     }

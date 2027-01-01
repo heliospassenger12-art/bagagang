@@ -35,6 +35,7 @@ import { useDiets } from './phoneMemory';
 import { PicturePage } from './PicturePage';
 import { PlaceTiles, type PlaceTileItem } from './PlaceTiles';
 import { SkiResortCard } from './SkiResortCard';
+import { TrailEntry } from '@/features/trails/TrailEntry';
 import { useSlotTarget } from './slotTarget';
 import { SlotTargetBanner } from './SlotTargetBanner';
 import { useAroundMe } from './useAroundMe';
@@ -115,6 +116,7 @@ function FamilyContent({ ctx, family, startAround }: { ctx: TripContext; family:
 
   const places = (
     <>
+      {anchor && (family === 'nature' || family === 'snow') ? <TrailEntry kinds={family === 'nature' ? ['walk'] : ['skitour', 'nordic']} place={placeName} point={anchor} mine={nearMe} tripId={tripId} /> : null}
       {family === 'snow' && resort ? <SkiResortCard resort={resort} stayStart={stay?.start ?? null} /> : null}
       {isCompanionFilter(family) ? (
         <Text variant="footnote" tone="secondary" testID="discover-filter-hint">

@@ -46,6 +46,7 @@ import { inspiration } from './inspiration';
 import { ideas } from './ideas';
 import { stay } from './stay';
 import { tops } from './tops';
+import { trails } from './trails';
 import { weather } from './weather';
 
 /** Dictionnaire français : une section par fonctionnalité. */
@@ -98,5 +99,6 @@ export const fr = {
   ideas,
   stay,
   tops,
+  trails,
   weather,
 } as const;

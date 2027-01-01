@@ -5,17 +5,20 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useTable } from '@/data/db';
 import { ALL_COUNTRIES, knownDestination } from '@/data/destinations';
 import { useCurrentUser } from '@/data/hooks';
+import { addDays } from '@/domain/dates';
 import { destinationDefaults } from '@/domain/destinations';
 import { defaultTripCurrency } from '@/domain/profile';
 import { errorMessage } from '@/features/common/errorMessage';
 import { useMyProfile } from '@/features/profile/useMyProfile';
+import { preparedText, stageNote } from '@/features/trails/useTrailTrip';
 import { t } from '@/i18n';
 import { deviceCurrency } from '@/services/device';
 import { haptics } from '@/services/haptics';
 import { setTripMobility } from '@/services/transport';
 import { deleteFile } from '@/services/files';
+import { prepareTrailTrip, trailDraftFor, setTrailDraft, tripTypeOf } from '@/services/trailTrip';
 import { createTrip } from '@/services/trips';
-import { useToast } from '@/ui';
+import { COVER_BY_TRIP_TYPE, useToast } from '@/ui';
 
 import { ImportBookingBlock } from './ImportBookingBlock';
 import { pendingTickets, type PendingImport } from './importBookingModel';
@@ -52,7 +55,12 @@ export function NewTripScreen() {
       // Déjà écrite en arrivant (idée, globe) : son heure et sa monnaie suivent tout de suite, comme à la saisie.
       const known = knownDestination(destination);
       const { timezone, currency } = known ? destinationDefaults(known, ALL_COUNTRIES) : { timezone: null, currency: null };
-      return { ...values, destination, ...(timezone ? { timezone } : null), ...(currency ? { baseCurrency: currency } : null) };
+      // Venu d'un sentier : le type du voyage, et ses dates si le départ est choisi.
+      const trail = trailDraftFor(destination);
+      const type = trail ? tripTypeOf(trail.kind) : values.type;
+      const dates = trail?.startDate ? { startDate: trail.startDate, endDate: addDays(trail.startDate, Math.max(1, trail.stages.length) - 1) } : null;
+      const name = trail?.kind === 'trek' ? trail.name : values.name;
+      return { ...values, name, type, ...(trail ? { coverKey: COVER_BY_TRIP_TYPE[type] } : null), ...dates, destination, ...(timezone ? { timezone } : null), ...(currency ? { baseCurrency: currency } : null) };
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [me?.id],
@@ -110,6 +118,17 @@ export function NewTripScreen() {
         } catch (error) {
           console.warn('[import] réservation non ajoutée', error);
           toast.show(t('trip.import.failed'), { tone: 'danger' });
+        }
+      }
+      const trail = typeof wantedDestination === 'string' ? trailDraftFor(wantedDestination.trim()) : null;
+      if (trail) {
+        setTrailDraft(null);
+        try {
+          const { left } = await prepareTrailTrip(trip, trail, stageNote, me.id);
+          toast.show(preparedText(left), { tone: 'success' });
+        } catch (error) {
+          console.warn('[sentiers] préparation non ajoutée', error);
+          toast.show(t('trails.prepareFailed'), { tone: 'danger' });
         }
       }
       haptics.selection();

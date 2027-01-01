@@ -341,7 +341,7 @@ export class EarthView {
   }
 
   private lookAt({ lon, lat, zoom }: EarthCamera): EarthLook {
-    if (this.options.look === 'drawn' || zoom < 14.1) return this.options.look;
+    if (this.options.look !== 'photo' || zoom < 14.1) return this.options.look;
     const [west, south, east, north] = IGN_BOUNDS;
     return lon > west && lon < east && lat > south && lat < north ? 'photo' : 'drawn';
   }

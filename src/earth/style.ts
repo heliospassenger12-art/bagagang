@@ -55,6 +55,15 @@ const HEIGHTS: SourceSpecification = {
   maxzoom: 12,
 };
 
+/** Une carte libre de l'IGN, en images. */
+const ignRaster = (layer: string, minzoom: number, maxzoom: number): SourceSpecification => ({
+  type: 'raster',
+  tiles: [`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`],
+  tileSize: 256,
+  minzoom,
+  maxzoom,
+});
+
 export function earthSources({ theme, look, assets }: StyleSettings): Record<string, SourceSpecification> {
   const sources: Record<string, SourceSpecification> = {
     skin: { type: 'raster', tiles: [`${assets}/globe/${theme}/{z}/{x}/{y}.webp`], tileSize: 256, minzoom: 0, maxzoom: 4 },
@@ -89,6 +98,13 @@ export function earthSources({ theme, look, assets }: StyleSettings): Record<str
       // Seulement la France métropolitaine : ailleurs, il n'y a pas de photo.
       bounds: [...IGN_BOUNDS],
     };
+  }
+  if (look === 'topo' || look === 'snow') {
+    sources.plan = ignRaster('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 0, 18);
+    if (look === 'snow') {
+      sources.steep = ignRaster('GEOGRAPHICALGRIDSYSTEMS.SLOPES.MOUNTAIN', 9, 16);
+      sources.winter = ignRaster('TRACES.RANDO.HIVERNALE', 9, 16);
+    }
   }
   return sources;
 }
@@ -305,6 +321,20 @@ function photoLayers(c: EarthPalette): LayerSpecification[] {
   ];
 }
 
+/** La carte de l'IGN porte déjà ses noms. */
+function topoLayers(c: EarthPalette, snow: boolean): LayerSpecification[] {
+  return [
+    { id: 'ground', type: 'background', paint: { 'background-color': c.waterDeep } },
+    { id: 'plan', type: 'raster', source: 'plan' },
+    ...(snow
+      ? ([
+          { id: 'steep', type: 'raster', source: 'steep', minzoom: 9, paint: { 'raster-opacity': 0.55 } },
+          { id: 'winter', type: 'raster', source: 'winter', minzoom: 9 },
+        ] satisfies LayerSpecification[])
+      : []),
+  ];
+}
+
 /** Les noms : au-dessus de tout le reste. */
 function labelLayers(c: EarthPalette, look: EarthLook): LayerSpecification[] {
   const photo = look === 'photo';
@@ -404,11 +434,14 @@ function labelLayers(c: EarthPalette, look: EarthLook): LayerSpecification[] {
 
 export function earthStyle(settings: StyleSettings): StyleSpecification {
   const c = earthColors[settings.theme];
+  const { look } = settings;
+  const topo = look === 'topo' || look === 'snow';
+  const ground = look === 'photo' ? photoLayers(c) : topo ? topoLayers(c, look === 'snow') : drawnLayers(c, settings.theme);
   return {
     version: 8,
     projection: { type: ['interpolate', ['linear'], ['zoom'], 10, 'vertical-perspective', 12, 'mercator'] },
     sources: earthSources(settings),
-    layers: [...(settings.look === 'photo' ? photoLayers(c) : drawnLayers(c, settings.theme)), ...(settings.labels ? labelLayers(c, settings.look) : [])],
+    layers: [...ground, ...(settings.labels && !topo ? labelLayers(c, look) : [])],
     sky: {
       'sky-color': c.sky,
       'horizon-color': c.horizon,

@@ -8,6 +8,8 @@ import { useCountries } from '@/services/ideas';
 import { Screen, ScreenHeader, StickerTile, StickerTiles, useTheme } from '@/ui';
 import { familyColors } from '@/ui/familyColors';
 
+import { trailsPath } from '@/features/trails/trailLook';
+
 import { FlightScene } from './FlightScene';
 import { zoneListPath } from './ideaPaths';
 import { IdeaResults, IdeaSearchField } from './IdeaSearch';
@@ -64,6 +66,7 @@ export function IdeasScreen() {
                 <PosterFan size={width < 360 ? 46 : 74} />
               </View>
             </StickerTile>
+            <StickerTile wide label={t('trails.entry')} hint={t('trails.entryHint')} colors={familyColors.relax} sticker="campfire" onPress={() => router.push(trailsPath())} testID="ideas-trails" />
             <StickerTile label={t('ideas.byCountry')} colors={familyColors.events} sticker="worldGlobe" onPress={() => router.push('/ideas/countries')} testID="ideas-countries" />
             <StickerTile label={t('ideas.sights')} colors={familyColors.eat} sticker="photographer" onPress={() => router.push(zoneListPath(null, 'sights'))} testID="ideas-sights" />
             <StickerTile label={t('ideas.odd')} colors={familyColors.fun} sticker="hotAir" onPress={() => router.push(zoneListPath(null, 'odd'))} testID="ideas-odd" />

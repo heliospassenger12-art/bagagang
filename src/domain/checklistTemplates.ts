@@ -4,6 +4,7 @@
  */
 import type { Kid, Pet } from './companions';
 import type { PackingNeed } from './packingNeeds';
+import { TRAIL_TEMPLATES } from './trailTemplates';
 import type { ChecklistCategory, ChecklistKind, TripType } from './types';
 
 export interface TemplateItem {
@@ -42,6 +43,8 @@ export interface ChecklistTemplate {
    * (`templatesFor`). Quantités selon la durée, sans les ajouts « saison » et « activités » d'un adulte.
    */
   companion?: TemplateCompanion;
+  /** Liste complète (rando, ski de randonnée) : quantités selon la durée, mais aucun ajout de saison ni d'activité. */
+  asIs?: true;
   items: TemplateItem[];
 }
 
@@ -581,6 +584,7 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
       'Fermer la porte à clé',
     ]),
   },
+  ...TRAIL_TEMPLATES,
 ];
 
 export function getTemplate(key: string): ChecklistTemplate | undefined {

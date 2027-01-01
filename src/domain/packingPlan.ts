@@ -397,7 +397,7 @@ export function quantityFor(item: TemplateItem, days: number, people = 1): numbe
  * Jamais de doublon : une ligne déjà présente (mêmes mots) n'est pas ajoutée.
  */
 export function adaptTemplateItems(
-  template: Pick<ChecklistTemplate, 'key' | 'kind' | 'audience' | 'companion'> & { items: readonly TemplateItem[] },
+  template: Pick<ChecklistTemplate, 'key' | 'kind' | 'audience' | 'companion' | 'asIs'> & { items: readonly TemplateItem[] },
   context: PackingContext | null,
   count = 1,
 ): TemplateItem[] {
@@ -409,6 +409,7 @@ export function adaptTemplateItems(
     category: item.category,
     quantity: Math.min(99, quantityFor(item, context.days, context.people) * times(item)),
   }));
+  if (template.asIs) return adapted;
   // Valise d'un bébé, d'un enfant, d'un chien ou d'un chat : la durée et la saison (ni tenue de soirée, ni matériel d'adulte).
   if (template.companion) {
     const dress = COMPANION_SEASONS[template.companion];
@@ -443,10 +444,10 @@ export function adaptTemplateItems(
 
 /** Activités qui changent vraiment cette liste (pour expliquer l'adaptation à l'écran). */
 export function activitiesUsedBy(
-  template: Pick<ChecklistTemplate, 'key' | 'kind' | 'audience' | 'companion'>,
+  template: Pick<ChecklistTemplate, 'key' | 'kind' | 'audience' | 'companion' | 'asIs'>,
   context: PackingContext,
 ): PackingActivity[] {
-  if (template.companion) return [];
+  if (template.companion || template.asIs) return [];
   if (template.kind === 'todo') return context.activities.filter((activity) => TODO_EXTRAS[activity]);
   if (template.audience === 'group') return context.activities.filter((activity) => GROUP_EXTRAS[activity]);
   return context.activities;

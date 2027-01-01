@@ -4,6 +4,7 @@ import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 
 import { TOP_ATLAS } from '@/data/catalog/tops/atlas';
 import { pairs } from '@/domain/pairs';
+import { trailsPath } from '@/features/trails/trailLook';
 import { thumbUrl } from '@/domain/placePhotos';
 import {
   EUROPE_SCOPE,
@@ -172,6 +173,9 @@ export function TopsScreen() {
                 accessibilityLabel={t('tops.whereA11y', { place: placeLabel })}
                 testID="tops-where"
               />
+              {kind === 'hike' || kind === 'ski' ? (
+                <Button title={t(kind === 'hike' ? 'trails.fromTops' : 'trails.fromTopsSki')} icon="map-outline" variant="secondary" onPress={() => router.push(trailsPath())} testID="tops-trails" />
+              ) : null}
               {hero ? <PlaceTile big place={hero} kind={kind} index={0} rank={1} subtitle={placeWhere(hero, scope)} placeLabel={placeLabel} onOpen={open} testID="top-1" /> : null}
             </View>
           }

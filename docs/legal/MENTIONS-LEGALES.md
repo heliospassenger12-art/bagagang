@@ -38,7 +38,8 @@ exploités sous licence par », selon le contrat entre l'auteur et la société]
 pour l'application. Les données cartographiques des lieux hors sélection viennent d'OpenStreetMap
 (© les contributeurs d'OpenStreetMap, licence ODbL). Accès en fauteuil roulant : OpenStreetMap, Acceslibre (Licence
 Ouverte 2.0, décembre 2026) et Wikidata, rapprochés par nos soins. Les cartes en 3D réunissent : OpenFreeMap © OpenMapTiles, données
-d'OpenStreetMap ; © IGN (Licence Ouverte) ; relief © Mapterhorn ; photos de la Terre et de ses lumières : NASA ; photos du
+d'OpenStreetMap ; © IGN (Licence Ouverte) ; « Sentiers et neige » : © les contributeurs d'OpenStreetMap (ODbL), IGN, Parc national
+des Cévennes et Département de la Dordogne (Licence Ouverte) ; GR® est une marque de la Fédération française de la randonnée ; relief © Mapterhorn ; photos de la Terre et de ses lumières : NASA ; photos du
 ciel : EOxCloudless (https://cloudless.eox.at), EOX IT Services GmbH, données Copernicus Sentinel 2016 modifiées,
 CC BY 4.0 ; contours et fonds marins : Natural Earth (domaine public). « En direct » : lignes, arrêts, horaires et
 positions des véhicules publiés sur transport.data.gouv.fr par Bordeaux Métropole et TBM, Brest métropole et Bibus,

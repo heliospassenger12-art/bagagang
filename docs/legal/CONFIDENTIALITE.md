@@ -101,7 +101,8 @@ l'iPhone).
   Si votre appareil ne sait pas afficher la 3D, « Placer sur la carte » utilise à la place une carte simple : celle
   d'**OpenStreetMap** sur le site, celle du téléphone dans l'application, aux mêmes conditions.
   Sur le globe seulement, si vous demandez les vraies photos du ciel, les images viennent de la **NASA**, d'**EOX**
-  (Autriche) et de l'IGN, et suivent de plus près l'endroit que vous regardez. « On va où ? » envoie le mot tapé, et
+  (Autriche) et de l'IGN, et suivent de plus près l'endroit que vous regardez. Il en va de même des cartes « IGN » et « Pentes et neige »
+  des pages de sentiers : elles montrent le sentier choisi, jamais votre position. « On va où ? » envoie le mot tapé, et
   rien d'autre, à **Open-Meteo**.
 - **Placer une adresse sur la carte** : sur le site, en France seulement, quand vous touchez « Placer sur la carte » ou « Chercher
   l'adresse », l'adresse écrite est envoyée au **service d'adresses de l'État** (Géoplateforme, tenue par l'IGN), qui répond l'endroit.
