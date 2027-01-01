@@ -68,7 +68,10 @@ export interface Trek {
   km: number;
   up: number;
   top: number;
+  /** On finit là où l'on est parti. */
   loop: boolean;
+  /** … en revenant par le même chemin : un camp de base, un sommet. */
+  back: boolean;
   from: string;
   to: string;
   photo: PlacePhoto | null;
@@ -84,8 +87,8 @@ export interface Trek {
   shape: string;
 }
 
-/** r refuge, b cabane ou abri, g gîte ou auberge, c camping, h hôtel. */
-export type Bed = 'r' | 'b' | 'g' | 'c' | 'h';
+/** r refuge, b cabane ou abri, g gîte ou auberge, c camping, h hôtel ; x un point du chemin, loin de tout, où il faudra planter sa tente (rien n'y est connu). */
+export type Bed = 'r' | 'b' | 'g' | 'c' | 'h' | 'x';
 export interface TrekStop {
   name: string;
   /** v village, r refuge, l logement isolé. */
@@ -136,6 +139,8 @@ export interface TrailIndex {
   /** Par pays, combien d'itinéraires de chaque genre. */
   countries: ReadonlyMap<string, Readonly<Record<TrailKind, number>>>;
   treks: Trek[];
+  /** Par continent, ses pays où il y a des itinéraires. */
+  zones: ReadonlyMap<TrailContinent, readonly string[]>;
 }
 /** Les plus réputés d'un pays, ou d'un continent. */
 export interface TrailTops {
@@ -205,7 +210,7 @@ function readTrek(row: unknown): Trek | null {
   const r = list(row);
   if (r.length < 14 || !/^[a-z0-9-]+$/.test(text(r[0])) || !text(r[1])) return null;
   return {
-    id: text(r[0]), name: text(r[1]), subtitle: text(r[2]), km: num(r[3]), up: num(r[4]), top: num(r[5]), loop: r[6] === 1, from: text(r[7]), to: text(r[8]),
+    id: text(r[0]), name: text(r[1]), subtitle: text(r[2]), km: num(r[3]), up: num(r[4]), top: num(r[5]), loop: r[6] === 1 || r[6] === 2, back: r[6] === 2, from: text(r[7]), to: text(r[8]),
     photo: photoOf(r[9]), photoOf: text(r[10]), rights: r[11] === 1 || r[11] === 2 || r[11] === 3 ? r[11] : 0, start: at(r[12], r[13]), shape: text(r[14]),
     countries: list(r[15]).length ? list(r[15]).map(land) : ['FR'], base: text(r[16]) || text(r[7]),
   };
@@ -214,7 +219,9 @@ function readTrek(row: unknown): Trek | null {
 /** Le tracé exact de cet itinéraire appartient à qui l'a créé : seules ses haltes sont reliées. */
 export const hidesLine = ({ rights }: Pick<Trek, 'rights'>): boolean => rights === 1 || rights === 2;
 
-const BEDS = 'rbgch';
+/** Le plus long tracé (5 000 km) tient dans la moitié. */
+const MOST_TRACE = 400_000;
+const BEDS = 'rbgchx';
 function readStop(row: unknown): TrekStop | null {
   const r = list(row);
   if (!text(r[0])) return null;
@@ -229,7 +236,7 @@ export function readTrekDetail(json: unknown): TrekDetail | null {
   const trek = readTrek(file?.row);
   const stops = list(file?.haltes).map(readStop).filter(present);
   if (!file || !trek || stops.length < 2) return null;
-  const line = !hidesLine(trek) && typeof file.trace === 'string' ? decodeLine(file.trace.slice(0, 200_000)) : [];
+  const line = !hidesLine(trek) && typeof file.trace === 'string' ? decodeLine(file.trace.slice(0, MOST_TRACE)) : [];
   return {
     trek, down: num(file.down), profile: list(file.profil).map(num), stops,
     passes: list(file.cols).map((row) => ({ altitude: num(list(row)[0]), name: text(list(row)[1]), km: num(list(row)[2]) })).filter(({ name }) => name),
@@ -257,6 +264,7 @@ export function readTrailIndex(json: unknown): TrailIndex | null {
   if (!file || !Array.isArray(file.cases) || !text(file.at)) return null;
   return {
     at: text(file.at), cells: new Set(file.cases.map((one) => text(one))), treks: list(file.grands).map(readTrek).filter(present),
+    zones: new Map(TRAIL_CONTINENTS.map((zone) => [zone, list((file.zones as Record<string, unknown> | undefined)?.[zone]).map((one) => text(one)).filter((one) => /^[A-Z]{2}$/.test(one))])),
     countries: new Map(
       Object.entries(file.pays && typeof file.pays === 'object' ? file.pays : {})
         .filter(([code]) => /^[A-Z]{2}$/.test(code))
@@ -271,7 +279,7 @@ export function readTrailTops(json: unknown): TrailTops | null {
 }
 
 /** Ce que montre une liste : un pays (« IT »), ou un continent entier, écrit en toutes lettres (« AF » est l'Afghanistan). */
-export const TRAIL_CONTINENTS = ['europe'] as const;
+export const TRAIL_CONTINENTS = ['europe', 'amerique', 'asie', 'afrique', 'oceanie'] as const;
 export type TrailContinent = (typeof TRAIL_CONTINENTS)[number];
 export type TrailZone = TrailContinent | (string & {});
 export const isTrailContinent = (zone: string): zone is TrailContinent => TRAIL_CONTINENTS.includes(zone as TrailContinent);
@@ -291,6 +299,17 @@ export function trailCells(point: GeoPoint, km: number, known: ReadonlySet<strin
       if (known.has(name)) out.push(name);
     }
   return out;
+}
+
+/** Tout un continent : la première traversée de chaque pays, puis la deuxième… au lieu de trente traversées du même pays d'affilée. */
+export function mixCountries(treks: readonly Trek[]): Trek[] {
+  const seen = new Map<string, number>();
+  const turn = treks.map(({ countries }) => {
+    const count = seen.get(countries[0] ?? '') ?? 0;
+    seen.set(countries[0] ?? '', count + 1);
+    return count;
+  });
+  return treks.map((trek, index) => ({ trek, index })).sort((a, b) => turn[a.index]! - turn[b.index]! || a.index - b.index).map(({ trek }) => trek);
 }
 
 export interface NearTrail {
@@ -322,8 +341,11 @@ export function effortOf({ km, up }: Pick<Trail, 'km' | 'up'>): 1 | 2 | 3 | 4 {
 }
 
 export type Sleeping = 'inside' | 'tent';
-const SUITS: Readonly<Record<Sleeping, readonly Bed[]>> = { inside: ['r', 'g', 'h'], tent: ['c', 'r', 'b', 'g'] };
-export const sleepsAt = (stop: TrekStop, how: Sleeping): boolean => stop.beds.some((bed) => SUITS[how].includes(bed));
+const SUITS: Readonly<Record<Sleeping, readonly Bed[]>> = { inside: ['r', 'g', 'h'], tent: ['c', 'r', 'b', 'g', 'x'] };
+/** Jamais de nuit proposée si haut (ni bivouac au-dessus de 5 000 m, ni camp de sommet) : un sommet se monte et se redescend dans la journée. */
+const NO_BIVOUAC = 5000;
+const NO_NIGHT = 5300;
+export const sleepsAt = (stop: TrekStop, how: Sleeping): boolean => stop.altitude <= NO_NIGHT && stop.beds.some((bed) => SUITS[how].includes(bed) && !(bed === 'x' && stop.altitude > NO_BIVOUAC));
 
 export interface Stage {
   from: TrekStop;
@@ -339,6 +361,17 @@ const stageOf = (from: TrekStop, to: TrekStop): Stage => {
   return { from, to, ...leg, minutes: walkMinutes(leg.km, leg.up, leg.down) };
 };
 
+/** Proposé d'abord : un lit chaque soir, sauf si deux lits sont à plus de dix heures de marche l'un de l'autre. */
+export function usualSleep(stops: readonly TrekStop[]): Sleeping {
+  let last = stops[0]!;
+  for (const [index, stop] of stops.entries())
+    if (index === stops.length - 1 || sleepsAt(stop, 'inside')) {
+      if (stageOf(last, stop).minutes > 600) return 'tent';
+      last = stop;
+    }
+  return 'inside';
+}
+
 /** Le nombre de jours : de très sportif (9 h de marche) à tranquille (4 h), et le conseil (6 h). */
 export function trekDays(stops: readonly TrekStop[], how: Sleeping): { least: number; advised: number; most: number } {
   const whole = stageOf(stops[0]!, stops[stops.length - 1]!).minutes / 60;
@@ -347,32 +380,85 @@ export function trekDays(stops: readonly TrekStop[], how: Sleeping): { least: nu
   return { least: days(9), advised: days(6), most: days(4) };
 }
 
-/** Découpe la traversée en `days` étapes de durée voisine ; chaque soir, un endroit où dormir. `null` : impossible. */
+/** Au-dessus de 3 000 m : pas plus de 500 m de plus d'une nuit à l'autre, et un repos tous les 1 000 m (recommandations médicales courantes). */
+export const HIGH = 3000;
+const NIGHT_GAIN = 500;
+const REST_EVERY = 1000;
+/** Une journée sans étape, pour s'habituer à l'altitude. */
+export const isRest = (stage: Stage): boolean => stage.from === stage.to;
+
+/** Ajoute les jours de repos qu'il faut avant de dormir plus haut ; à l'arrivée seulement si l'on vient de bien plus bas, ou d'un départ sans lit. */
+function withRests(stages: readonly Stage[], how: Sleeping): Stage[] {
+  const out: Stage[] = [];
+  let high = Math.max(HIGH, stages[0]?.from.altitude ?? 0);
+  let climbed = 0;
+  stages.forEach((stage, index) => {
+    const { from, to } = stage;
+    const gain = index === stages.length - 1 ? 0 : to.altitude - high;
+    if (gain <= 0) return void out.push(stage);
+    const rests = Math.max(Math.ceil(gain / NIGHT_GAIN) - 1, climbed + gain > REST_EVERY ? 1 : 0);
+    const before = from.altitude >= HIGH - NIGHT_GAIN && (index > 0 || sleepsAt(from, how));
+    const pause = Array.from({ length: rests }, () => stageOf(before ? from : to, before ? from : to));
+    out.push(...(before ? [...pause, stage] : [stage, ...pause]));
+    climbed = rests ? (before ? gain : 0) : climbed + gain;
+    high = to.altitude;
+  });
+  return out;
+}
+
+/** Les jours de marche conseillés : en altitude, des étapes plus courtes évitent des jours de repos. */
+export function advisedDays(stops: readonly TrekStop[], how: Sleeping): number {
+  const { advised, most } = trekDays(stops, how);
+  if (advised > 30 || !stops.some(({ altitude }) => altitude > HIGH + NIGHT_GAIN)) return advised;
+  let best = { days: advised, total: Infinity };
+  for (let days = advised; days <= Math.min(most, advised + 8); days += 1) {
+    const total = planStages(stops, days, how)?.length ?? Infinity;
+    if (total <= best.total) best = { days, total };
+    // Sans repos, marcher moins chaque jour n'apporte rien.
+    if (total === days) break;
+  }
+  return best.days;
+}
+
+/** Découpe la traversée en `days` étapes de durée voisine ; chaque soir, un endroit où dormir, et des jours de repos en plus en haute altitude. `null` : impossible. */
 export function planStages(stops: readonly TrekStop[], days: number, how: Sleeping): Stage[] | null {
   const halts = stops.filter((stop, index) => index === 0 || index === stops.length - 1 || sleepsAt(stop, how));
   const last = halts.length - 1;
   if (days < 1 || days > last) return null;
   const legs = (i: number, j: number) => walkMinutes(halts[j]!.km - halts[i]!.km, halts[j]!.up - halts[i]!.up, halts[j]!.down - halts[i]!.down);
   const goal = legs(0, last) / days;
+  // Toutes les durées utiles d'un coup : un sentier de deux mois se recalcule à chaque appui.
+  const reach = halts.map((_, j) => {
+    const row: number[] = [];
+    for (let i = j - 1; i >= 0; i -= 1) {
+      row.push(legs(i, j));
+      if (row[row.length - 1]! > goal * 3 && row.length > 1) break;
+    }
+    return row;
+  });
   // cost[j] : le meilleur découpage jusqu'à la halte j en d étapes.
   let cost = halts.map((_, j) => (j === 0 ? 0 : Infinity));
   const back: number[][] = [];
   for (let d = 1; d <= days; d += 1) {
     const next = halts.map(() => Infinity);
     const from = halts.map(() => -1);
-    for (let j = d; j <= last; j += 1)
+    for (let j = d; j <= last; j += 1) {
+      const row = reach[j]!;
       for (let i = j - 1; i >= d - 1; i -= 1) {
         if (cost[i] === Infinity) continue;
-        const leg = legs(i, j);
+        const leg = row[j - i - 1] ?? legs(i, j);
         // Trop loin en arrière : les étapes ne feront que s'allonger.
         if (leg > goal * 3 && next[j] !== Infinity) break;
         // À durée égale, un refuge ou un gîte avec de quoi manger.
-        const total = cost[i]! + (leg - goal) ** 2 - (halts[j]!.food ? 200 : 0);
+        // En haute altitude, d'abord l'endroit qui ne fait pas dormir beaucoup plus haut que la veille.
+        const jump = j === last ? 0 : Math.max(0, halts[j]!.altitude - Math.max(HIGH, halts[i]!.altitude) - NIGHT_GAIN);
+        const total = cost[i]! + (leg - goal) ** 2 + jump * 60 - (halts[j]!.food ? 200 : 0);
         if (total < next[j]!) {
           next[j] = total;
           from[j] = i;
         }
       }
+    }
     cost = next;
     back.push(from);
   }
@@ -383,7 +469,7 @@ export function planStages(stops: readonly TrekStop[], days: number, how: Sleepi
     out.unshift(stageOf(halts[i]!, halts[j]!));
     j = i;
   }
-  return out;
+  return withRests(out, how);
 }
 
 /** Ce que l'on trouve entre deux haltes : où se ravitailler, où prendre de l'eau. */

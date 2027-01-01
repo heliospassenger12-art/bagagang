@@ -52,8 +52,8 @@ def relations():
     return out
 
 
-def reseau(rels):
-    """Graphe des chemins ; les bouts qui ne se touchent pas sont reliés (au plus 2,5 km, coûte cinq fois plus cher)."""
+def reseau(rels, saut=2500):
+    """Graphe des chemins ; les bouts qui ne se touchent pas sont reliés (au plus 2,5 km, ou « saut » ; coûte cinq fois plus cher)."""
     g = collections.defaultdict(dict)
     for r in rels:
         for m in r['members']:
@@ -73,7 +73,7 @@ def reseau(rels):
             for v in g[stack.pop()]:
                 if v not in seen:
                     seen.add(v); stack.append(v)
-        for rayon in (60, 400, 2500):
+        for rayon in (60, 400, saut):
             close = sorted((d, r[0]) for d, r in nodes.near(n, rayon) if r[0] not in seen)[:4]
             if close:
                 for d, v in close:
@@ -137,6 +137,9 @@ def villes(pays):
 
 LITS = {'alpine_hut': 'r', 'wilderness_hut': 'b', 'hostel': 'g', 'guest_house': 'g', 'chalet': 'g', 'camp_site': 'c', 'hotel': 'h'}
 
+# « Campsite #3 », « Wild camping » : un emplacement, pas un nom de halte.
+BANAL = re.compile(r'^\W*[a-z]{0,2}[ -]?#?\d+\b|#\s*\d|wild ?camp|^(camp|camping|campsite|campamento|campground|campo|hotel|hostel|lodge|guest ?house)s?$|dispersed|salvaje|hamaca|^(site|campsite|camping area|group camp|punto)\b.*\d|\bgroup\b|volunteer|possible camp|one tent|space for|\bfree camp|sleep here|ruined|stealth|\bfree\b|abandoned|illegal|not official|unofficial', re.I)
+
 
 def main(seuls=()):
     defs = json.load(open(TENU))['grands']
@@ -145,12 +148,14 @@ def main(seuls=()):
     bourgs = [(point(e), e['tags']['name'], e['tags']['place']) for e in lis('bourgs')]
     refuges = [(point(e), e['tags'].get('name', ''), LITS.get(e['tags'].get('tourism'), 'b'), e['tags'].get('website') or e['tags'].get('contact:website') or '') for e in lis('refuges')]
     lits = [(point(e), e['tags']['name'], LITS[e['tags']['tourism']], e['tags'].get('website') or '') for e in lis('lits') if e['tags'].get('access') != 'private']
+    if ZONE == 'MO': lits = [r for r in lits if not BANAL.search(r[1])]
     gB, gR, gL = Cases(bourgs), Cases([r for r in refuges if r[1]]), Cases(lits)
     gV = Cases([(point(e),) for e in lis('vivres')])
     gO = Cases([(point(e),) for e in lis('eau')])
     cols = Cases([(point(e), e['tags']['name'], e['tags'].get('ele', '')) for e in lis('reperes') if e['tags'].get('natural') in ('peak', 'saddle') or e['tags'].get('mountain_pass')])
     named = collections.defaultdict(list)
-    for r in bourgs + [(r[0], r[1], 'refuge') for r in refuges if r[1]]:
+    # Loin de l'Europe, les haltes sont souvent des camps.
+    for r in bourgs + [(r[0], r[1], 'refuge') for r in refuges + (lits if ZONE == 'MO' else []) if r[1]]:
         named[plat(r[1])].append(r[0])
     grid = lieux(bool(ZONE))
     out = []
@@ -176,9 +181,11 @@ def main(seuls=()):
             mine = [r for r in rels.values() if r in mine or (r['tags'].get('network') in ('nwn', 'iwn') and dedans(r))]
         if not mine:
             print('!!', d['id'], 'aucune relation'); continue
-        g, nodes = reseau(mine)
+        g, nodes = reseau(mine, d.get('saut', 2500))
         stops = []
         for name in d['par']:
+            # « Mont Whitney!36.57,-118.29 » : un départ sans village, son point est donné.
+            name, _, donne = name.partition('!')
             # « La Bastide@44.59,3.90 » : plusieurs lieux portent ce nom, le bon est près de ce point.
             name, _, ici = name.partition('@')
             # « Kornelimünster=Krauthausen » : le nom montré, puis celui de la carte libre ; « Wiesbaden= » : un peu plus loin du chemin.
@@ -188,6 +195,7 @@ def main(seuls=()):
                 la, lo = map(float, ici.split(','))
                 named[cle] = [p for p in named[cle] if metres(p, (lo, la)) < 4000]
             places = named.get(cle) or villes(d.get('pays', [])).get(cle, [])
+            if donne: places = [tuple(float(v) for v in donne.split(',')[::-1])]
             close = [(dd, p[0], at) for at in places for dd, p in nodes.near(at, 7000 if loin else 3500)]
             if close:
                 # Deux villages du même nom : celui qui suit la halte d'avant.
@@ -274,6 +282,21 @@ def main(seuls=()):
             beds = {r[2] for _, r in gL.near(line[at], 1800)} | {r[2] for _, r in gR.near(line[at], 1000)}
             kept.append({'n': name, 'k': 'v', 'i': at, 'p': line[at], 'b': ''.join(sorted(beds)), 'f': bool(gV.near(line[at], 1800)), 'u': ''})
         kept.sort(key=lambda r: r['i'])
+        if ZONE == 'MO':
+            # Rien pour dormir pendant des jours : des points de bivouac tous les 12 km environ, à l'eau ou à un repère s'il y en a un. L'app dit « à vérifier ».
+            nuits = [k for k in kept if k['b']]
+            bords = [0] + [k['i'] for k in nuits] + [len(line) - 1]
+            for a, b in zip(bords, bords[1:]):
+                parts = round((b - a) * pas / 12) if (b - a) * pas > 17 else 1
+                for n in range(1, parts):
+                    mid = a + (b - a) * n / parts
+                    def choix(i):
+                        eau, rep = bool(gO.near(line[i], 400)), cols.near(line[i], 400)
+                        return abs(i - mid) * pas - 3 * eau - 2 * bool(rep)
+                    i = min(range(max(a + 1, round(mid - 3 / pas)), min(b, round(mid + 3 / pas) + 1)), key=choix)
+                    rep = min(cols.near(line[i], 400), key=lambda v: v[0], default=None)
+                    kept.append({'n': rep[1][1] if rep else 'Km %d' % round(i * pas), 'k': 'l', 'i': i, 'p': line[i], 'b': 'x', 'f': False, 'u': ''})
+            kept.sort(key=lambda r: r['i'])
         high = []
         for i, p in enumerate(line):
             for dd, c in cols.near(p, 120):
@@ -285,6 +308,11 @@ def main(seuls=()):
         row = {'id': d['id'], 'nom': d['nom'], 'sous': d['sous'], 'ffr': d.get('ffr', 0), 'km': round(km, 1), 'up': ups[-1], 'down': downs[-1], 'max': round(haut), 'loop': stops[0][0] == stops[-1][0], 'calcul': round(calcul / 1000),
                'profil': profil(z, 120), 'cols': tops, 'line': path, 'seen': croises(path, grid),
                'stops': [[r['n'], r['k'], round(r['p'][1], 4), round(r['p'][0], 4), round(r['i'] * pas, 1), ups[r['i']], downs[r['i']], round(z[r['i']]), r['b'], int(r['f']), int(bool(gO.near(line[r['i']], 600))), r['u']] for r in kept]}
+        if d.get('retour'):
+            # Un camp de base, un sommet sans autre descente : on revient par le même chemin, avec les mêmes haltes.
+            u, v = row['up'], row['down']
+            row['stops'] += [[*s[:4], round(2 * km - s[4], 1), u + v - s[6], u + v - s[5], *s[7:]] for s in row['stops'][-2::-1]]
+            row.update(km=round(2 * km, 1), up=u + v, down=u + v, retour=1, profil=profil(z + z[::-1], 120))
         out.append(row)
         if os.environ.get('SORTIE'): json.dump(out, open(DOSSIER + os.environ['SORTIE'], 'w'), ensure_ascii=False)
         gaps = max((b[4] - a[4] for a, b in zip([s for s in row['stops'] if s[8]], [s for s in row['stops'] if s[8]][1:])), default=0)

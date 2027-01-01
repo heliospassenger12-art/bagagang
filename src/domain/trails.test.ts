@@ -1,5 +1,6 @@
 import {
-  alongStage, decodeLine, effortOf, gpxOf, hidesLine, isTrailKind, isTrailZone, matchesTrail, nearTrails, planStages, readNordicAreas, readTrail, readTrailIndex, readTrailTops, readTrekDetail, roundedMinutes, trailCell, trailCells, trekDays, walkMinutes, type TrekStop,
+  advisedDays, isRest,
+  alongStage, decodeLine, effortOf, gpxOf, hidesLine, usualSleep, isTrailKind, isTrailZone, matchesTrail, mixCountries, nearTrails, planStages, readNordicAreas, readTrail, readTrailIndex, readTrailTops, readTrekDetail, roundedMinutes, trailCell, trailCells, trekDays, walkMinutes, type Trek, type TrekStop,
 } from './trails';
 
 const ROW = ['r12', 'w', 'Lac Blanc', 'Chamonix', 8.2, 620, 610, 2352, 45.98, 6.89, 1, 40, 0, 0, 1, '0,0 50,50 100,100', 0, ''];
@@ -21,9 +22,10 @@ describe('lecture des sentiers', () => {
   });
 
   it('un index abîmé ne casse rien', () => {
-    const index = readTrailIndex({ at: '2027-01-01', cases: ['45.5_6.5'], pays: { IT: [12, 3, 1, 'x'], europe: [1, 1, 1, 1] }, grands: 'x' })!;
+    const index = readTrailIndex({ at: '2027-01-01', cases: ['45.5_6.5'], pays: { IT: [12, 3, 1, 'x'], europe: [1, 1, 1, 1] }, zones: { europe: ['IT', 3], asie: 'x' }, grands: 'x' })!;
     expect(index.treks).toEqual([]);
     expect([...index.countries]).toEqual([['IT', { walk: 12, skitour: 3, trek: 1, nordic: 0 }]]);
+    expect([index.zones.get('europe'), index.zones.get('asie')]).toEqual([['IT'], []]);
     expect(readTrailTops({ balades: [ROW, 3], ski: null })).toMatchObject({ walks: [{ id: 'r12' }], skitours: [] });
     expect(readTrailTops('x')).toBeNull();
     expect(readNordicAreas(null)).toEqual([]);
@@ -36,7 +38,7 @@ describe('lecture des sentiers', () => {
     expect(readTrail([...ROW, 'IT', 'Cortina d’Ampezzo'])?.base).toBe('Cortina d’Ampezzo');
     expect(readTrail([...ROW, 'IT'])?.base).toBe(readTrail(ROW)?.town);
     expect(readTrail([...ROW, '../x'])?.country).toBe('FR');
-    expect(['europe', 'IT', 'italie', '../x', undefined].map(isTrailZone)).toEqual([true, true, false, false, false]);
+    expect(['europe', 'oceanie', 'IT', 'italie', '../x', undefined].map(isTrailZone)).toEqual([true, true, true, false, false, false]);
   });
 
   it('ne lit pas le tracé d’un itinéraire de la fédération', () => {
@@ -70,6 +72,11 @@ describe('autour d’un point', () => {
     expect(nearTrails([trail], { latitude: 44, longitude: 6.87 }, 25)).toHaveLength(0);
   });
 
+  it('un continent montre tour à tour chaque pays', () => {
+    const treks = ['US1', 'US2', 'CA1', 'PE1', 'CA2'].map((id) => ({ id, countries: [id.slice(0, 2)] })) as Trek[];
+    expect(mixCountries(treks).map(({ id }) => id)).toEqual(['US1', 'CA1', 'PE1', 'US2', 'CA2']);
+  });
+
   it('cherche sans accents', () => {
     expect(matchesTrail('ecrins', 'Tour de l’Oisans et des Écrins')).toBe(true);
     expect(matchesTrail('vanoise', 'Tour de l’Oisans')).toBe(false);
@@ -84,6 +91,19 @@ describe('temps et étapes', () => {
     expect(effortOf({ km: 4, up: 50 })).toBe(1);
   });
 
+  it('aller-retour : on finit au départ, par le même chemin', () => {
+    const row = (loop: number) => ['everest', 'Camp de base', 'Népal', 107, 5000, 5293, loop, 'Lukla', 'Lukla', 0, '', 0, 27.7, 86.7, '', ['NP']];
+    const haltes = [['Lukla', 'v', 27.7, 86.7, 0, 0, 0, 2800, 'g', 1, 1, ''], ['Km 12', 'l', 27.8, 86.7, 12, 900, 100, 3000, 'x', 0, 0, '']];
+    const read = (loop: number) => readTrekDetail({ row: row(loop), down: 1, profil: [], cols: [], vus: [], haltes })!;
+    expect([0, 1, 2].map((loop) => [read(loop).trek.loop, read(loop).trek.back])).toEqual([[false, false], [true, false], [true, true]]);
+    expect(read(2).stops[1]!.beds).toEqual(['x']);
+  });
+
+  it('loin de tout, la tente est proposée d’abord', () => {
+    expect(usualSleep([stop('A', 0, []), stop('B', 12, ['r']), stop('C', 24, [])])).toBe('inside');
+    expect(usualSleep([stop('A', 0, []), stop('B', 12, ['x']), stop('C', 45, [])])).toBe('tent');
+  });
+
   it('dort où l’on peut dormir', () => {
     const stops = [stop('Départ', 0, []), stop('A', 12, ['r']), stop('Fontaine', 18, [], { water: true }), stop('B', 25, ['c']), stop('C', 37, ['g']), stop('Arrivée', 50, [])];
     const { least, advised, most } = trekDays(stops, 'inside');
@@ -94,6 +114,24 @@ describe('temps et étapes', () => {
     expect(stages.reduce((sum, { km }) => sum + km, 0)).toBeCloseTo(50);
     expect(alongStage(stops, stages[1]!).water).toEqual(['Fontaine']);
     expect(planStages(stops, 9, 'inside')).toBeNull();
+  });
+
+  it('en haute altitude : jamais plus de 500 m de plus par nuit en moyenne, des repos sinon', () => {
+    const climb = [2800, 3400, 3900, 4400, 4900, 5100, 2800].map((altitude, index) => stop(`H${index}`, index * 9, ['g'], { altitude }));
+    for (const days of [3, advisedDays(climb, 'inside')]) {
+      const stages = planStages(climb, days, 'inside')!;
+      expect(stages.filter((one) => !isRest(one))).toHaveLength(days);
+      let high = 3000;
+      let nights = 1;
+      for (const { to } of stages.slice(0, -1)) {
+        if (to.altitude > high) {
+          expect(to.altitude - high).toBeLessThanOrEqual(500 * nights);
+          high = to.altitude;
+          nights = 1;
+        } else nights += 1;
+      }
+    }
+    expect(planStages(climb.map((one) => ({ ...one, altitude: 2000 })), 3, 'inside')!.some(isRest)).toBe(false);
   });
 });
 

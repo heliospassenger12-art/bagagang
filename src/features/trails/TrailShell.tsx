@@ -6,17 +6,17 @@ import { t } from '@/i18n';
 import type { TrailPage } from '@/services/trails';
 import { EmptyState, InfoButton, Screen, ScreenHeader, useTheme } from '@/ui';
 
-import { TRAIL_LOOK } from './trailLook';
+import { helpText, isFar, TRAIL_LOOK } from './trailLook';
 
 /** La page d'un itinéraire : son bandeau, l'attente, l'absence de réseau. */
-export function TrailShell({ kind, title, subtitle, page, children, testID }: { kind: TrailKind; title: string; subtitle?: string; page: Pick<TrailPage<unknown>, 'data' | 'failed' | 'retry'>; children: ReactNode; testID: string }) {
+export function TrailShell({ kind, title, subtitle, page, countries = [], children, testID }: { kind: TrailKind; title: string; subtitle?: string; page: Pick<TrailPage<unknown>, 'data' | 'failed' | 'retry'>; countries?: readonly string[]; children: ReactNode; testID: string }) {
   const { colors, spacing } = useTheme();
   const look = TRAIL_LOOK[kind];
   return (
     <Screen
       scroll
       header={
-        <ScreenHeader colors={look.colors} sticker={look.sticker} title={title} subtitle={subtitle} back right={<InfoButton title={t('trails.safety')} lines={[t(`trails.info.${kind}`), t('trails.info.data'), t('trails.info.help')]} testID="trail-info" />} />
+        <ScreenHeader colors={look.colors} sticker={look.sticker} title={title} subtitle={subtitle} back right={<InfoButton title={t('trails.safety')} lines={[t(`trails.info.${kind}`), ...(countries.some(isFar) ? [t('trails.info.far')] : []), t('trails.info.data'), helpText(countries)]} testID="trail-info" />} />
       }
       testID={testID}>
       {page.data ? (

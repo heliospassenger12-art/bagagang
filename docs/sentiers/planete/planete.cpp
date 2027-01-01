@@ -1,4 +1,5 @@
 // Lit un morceau de la planète OpenStreetMap (PBF) sur l'entrée standard et n'écrit que ce qui sert aux sentiers :
+// Avec CHEMINS=1 : seulement les chemins à pied qui portent un nom (hors d'Europe, beaucoup de sentiers ne sont pas des itinéraires).
 // r = itinéraires (à pied, ski de fond, ski de randonnée) ; w = leurs chemins, les pistes, les lits et les commerces ; n = points et lieux.
 #include <protozero/pbf_reader.hpp>
 #include <zlib.h>
@@ -9,6 +10,7 @@
 #include <arpa/inet.h>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 #include <string_view>
@@ -22,9 +24,19 @@ static const unordered_map<sv,unordered_set<sv>> LIEU={
 {"place",{"city","town","village","hamlet"}},{"tourism",{"alpine_hut","wilderness_hut","hostel","camp_site","guest_house","hotel","chalet"}},
 {"shop",{"convenience","supermarket","bakery"}},{"amenity",{"drinking_water","shelter"}},{"natural",{"peak","saddle","volcano"}},{"mountain_pass",{"yes"}}};
 static const unordered_set<sv> GARDE={"name","name:fr","name:en","name:latin","int_name","website","contact:website","place","tourism","shop","amenity","shelter_type","natural","mountain_pass","ele","population","access","wikidata"};
+static const bool CHEMINS=getenv("CHEMINS")!=nullptr;
+static const unordered_set<sv> UTILE={"name","name:fr","name:en","name:latin","int_name","highway","sac_scale","trail_visibility","foot","hiking","operator","surface","footway","access","website","bicycle","mtb:scale","ref"};
 static sv get(const Tags&t,sv k){for(auto&p:t)if(p.first==k)return p.second;return {};}
 static bool has(sv v,const char*n){return v.find(n)!=sv::npos;}
 static bool piste(const Tags&t){sv p=get(t,"piste:type");return has(p,"nordic")||has(p,"skitour");}
+static bool sentier(const Tags&t){
+  sv h=get(t,"highway"),n=get(t,"name"),f=get(t,"foot"),a=get(t,"access"),s=get(t,"surface"),k=get(t,"footway");
+  if(n.empty()||f=="no"||f=="private"||((a=="private"||a=="no")&&f.empty()))return false;
+  bool marche=!get(t,"sac_scale").empty()||!get(t,"trail_visibility").empty()||!get(t,"hiking").empty()||f=="designated";
+  if(h=="path")return s!="asphalt"&&s!="concrete"&&s!="paving_stones";
+  if(h=="track"||h=="bridleway")return marche||has(n,"rail")||has(n,"Walk")||has(n,"Hik")||has(n,"Sender");
+  if(h=="footway"||h=="steps")return k!="sidewalk"&&k!="crossing"&&(marche||s=="ground"||s=="dirt"||s=="earth"||s=="gravel"||s=="unpaved"||s=="rock"||s=="sand"||s=="wood"||s=="grass"||s=="fine_gravel"||s=="compacted"||has(n,"rail")||has(n,"Track"));
+  return false;}
 static bool lieu(const Tags&t){
   bool named=!get(t,"name").empty();
   for(auto&[k,v]:t){auto i=LIEU.find(k);if(i==LIEU.end()||!i->second.count(v))continue;
@@ -35,7 +47,7 @@ static bool lieu(const Tags&t){
 static bool route(const Tags&t){sv r=get(t,"route"),y=get(t,"type");if(y!="route"&&y!="superroute")return piste(t);
   return has(r,"hiking")||has(r,"foot")||has(r,"walking")||has(r,"ski")||has(r,"piste")||has(r,"snowshoe")||piste(t);}
 static void js(sv s){fputc('"',out);for(unsigned char c:s){if(c=='"'||c=='\\'){fputc('\\',out);fputc(c,out);}else if(c<32)fputc(' ',out);else fputc(c,out);}fputc('"',out);}
-static void tagsOut(const Tags&t,bool all){fputc('{',out);bool f=true;for(auto&[k,v]:t){if(v.size()>400||(!all&&!GARDE.count(k)))continue;if(!f)fputc(',',out);f=false;js(k);fputc(':',out);js(v);}fputs("}\n",out);}
+static void tagsOut(const Tags&t,bool all){fputc('{',out);bool f=true;for(auto&[k,v]:t){if(v.size()>400||(!all&&!(CHEMINS?UTILE:GARDE).count(k)))continue;if(!f)fputc(',',out);f=false;js(k);fputc(':',out);js(v);}fputs("}\n",out);}
 struct Bits{uint8_t*p=nullptr;size_t n=0;void open(const char*f){int d=::open(f,O_RDONLY);if(d<0){perror(f);exit(2);}struct stat s;fstat(d,&s);n=s.st_size;p=(uint8_t*)mmap(0,n,PROT_READ,MAP_SHARED,d,0);}
  bool has(int64_t i){return p&&i>=0&&(size_t)(i>>3)<n&&(p[i>>3]>>(i&7)&1);}};
 static Bits bits;
@@ -43,7 +55,7 @@ static void block(const string&raw){
   R pb(raw);vector<sv>st;vector<R>groups;int64_t gran=100,la=0,lo=0;
   while(pb.next())switch(pb.tag()){case 1:{R s=pb.get_message();while(s.next(1)){auto v=s.get_view();st.emplace_back(v.data(),v.size());}break;}
     case 2:groups.push_back(pb.get_message());break;case 17:gran=pb.get_int32();break;case 19:la=pb.get_int64();break;case 20:lo=pb.get_int64();break;default:pb.skip();}
-  vector<char> hot(st.size()),way(st.size());for(size_t i=0;i<st.size();i++){hot[i]=LIEU.count(st[i]);way[i]=st[i]=="piste:type"||st[i]=="route";}
+  vector<char> hot(st.size()),way(st.size());for(size_t i=0;i<st.size();i++){hot[i]=LIEU.count(st[i]);way[i]=CHEMINS?st[i]=="highway":st[i]=="piste:type"||st[i]=="route";}
   Tags t;vector<int64_t>refs;
   for(auto&g:groups)while(g.next()){
     if(g.tag()==2){R d=g.get_message();protozero::iterator_range<R::const_sint64_iterator> ids,las,los;protozero::iterator_range<R::const_int32_iterator> kv;bool k=false;
@@ -53,7 +65,7 @@ static void block(const string&raw){
         if(k)while(q!=qe){int32_t key=*q++;if(key==0)break;int32_t val=*q++;h|=hot[key];t.emplace_back(st[key],st[val]);}
         double y=(la+gran*a)*1e-9,z=(lo+gran*o)*1e-9;
         if(coords&&bits.has(id)){fwrite(&id,8,1,coords);int32_t f[2]={(int32_t)lround(y*1e7),(int32_t)lround(z*1e7)};fwrite(f,4,2,coords);}
-        if(h&&lieu(t)){fprintf(out,"%.5f\t%.5f\t",y,z);tagsOut(t,false);}
+        if(h&&!CHEMINS&&lieu(t)){fprintf(out,"%.5f\t%.5f\t",y,z);tagsOut(t,false);}
       }}
     else if(g.tag()==3||g.tag()==4){bool rel=g.tag()==4;R e=g.get_message();int64_t id=0;vector<uint32_t>ks,vs;t.clear();refs.clear();vector<int32_t>roles,types;bool h=false,p=false;
       while(e.next())switch(e.tag()){case 1:id=e.get_int64();break;case 2:{for(auto v:e.get_packed_uint32()){ks.push_back(v);h|=hot[v];p|=way[v];}break;}case 3:{for(auto v:e.get_packed_uint32())vs.push_back(v);break;}
@@ -64,6 +76,8 @@ static void block(const string&raw){
       if(rel){if(!p)continue;for(size_t i=0;i<ks.size();i++)t.emplace_back(st[ks[i]],st[vs[i]]);if(!route(t))continue;
         fprintf(out,"%ld\t",id);bool f=true;for(size_t i=0;i<refs.size();i++)if(types[i]){fprintf(out,"%s%c%ld",f?"":",",types[i]==1?'w':'r',refs[i]);f=false;sv o=st[roles[i]];if(!o.empty()){fputc(':',out);for(char c:o.substr(0,24))if(c!=','&&c!=':'&&(unsigned char)c>31)fputc(c,out);}}
         fputc('\t',out);tagsOut(t,true);continue;}
+      if(CHEMINS){if(rel||!p)continue;for(size_t i=0;i<ks.size();i++)t.emplace_back(st[ks[i]],st[vs[i]]);if(!sentier(t))continue;
+        fprintf(out,"p\t%ld\t",id);for(size_t i=0;i<refs.size();i++)fprintf(out,"%s%ld",i?",":"",refs[i]);fputc('\t',out);tagsOut(t,false);continue;}
       bool need=bits.has(id);if(!need&&!h&&!p)continue;
       for(size_t i=0;i<ks.size();i++)t.emplace_back(st[ks[i]],st[vs[i]]);
       bool pi=p&&piste(t),li=h&&lieu(t);

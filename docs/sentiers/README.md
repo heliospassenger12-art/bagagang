@@ -13,7 +13,8 @@ Fabrique `public/sentiers/` (jamais modifié à la main). France d'abord, puis l
 | `planete/` | Le reste du monde se lit dans la planète officielle d'OpenStreetMap, en flux : itinéraires, chemins, lieux utiles (`lire.py`, puis `relations.py` et `lignes.py`) |
 | `monde.py` | `balades EU`, `corridors EU`, `neige EU` : trie ce relevé pour un continent, avec la ville et le pays du départ (contours Natural Earth `ne_10m_admin_0_countries.geojson`, à poser dans le dossier de travail sous le nom `pays10m.json`) |
 | `grands-europe.json` | Tenu à la main : les grandes traversées hors de France (`rel` : relations OpenStreetMap ; `Nom=Nom de la carte`, `Nom=` : plus loin du chemin) |
-| `copernicus.py` | Altitudes hors de France |
+| `grands-monde.json` | Tenu à la main : les grandes traversées hors d'Europe (`retour` : on revient par le même chemin ; `saut` : plus long trait droit accepté, en mètres) |
+| `copernicus.py` | Altitudes hors de France (Copernicus ; SRTM de la NASA pour l'Arménie et l'Azerbaïdjan, absents de l'édition publique) |
 | `ranger.py` | Écrit `public/sentiers/` : `index.json` (comptes par pays, traversées), `pays/`, `fond.json`, `cases/`, `traces/`, `grands/`, `fond/` |
 
 ```bash
@@ -22,6 +23,8 @@ python3 -B docs/sentiers/balades.py ; python3 -B docs/sentiers/officiels.py ; py
 python3 -B docs/sentiers/traversees.py            # ou : traversees.py gr20 tmb
 python3 -B docs/sentiers/monde.py balades EU ; python3 -B docs/sentiers/monde.py corridors EU ; python3 -B docs/sentiers/monde.py neige EU
 ZONE=EU python3 -B docs/sentiers/traversees.py    # ou : suivi de quelques noms
+# Le reste du monde : pareil avec MO ; d'abord les chemins qui portent un nom (second passage de la planète, dans planete2/)
+(cd $SENTIERS_CACHE/planete2 && CHEMINS=1 python3 -I lire.py && python3 -I lignes.py)
 python3 -B docs/sentiers/ranger.py                # environ dix minutes la première fois (altitudes gardées ensuite)
 ```
 
@@ -45,6 +48,13 @@ le plus court (IGN). Le topoguide et le balisage font foi. « Réputée » = pas
 
 Europe : au plus 150 balades par demi-degré (les boucles de village d'Allemagne noieraient le reste). Traversées laissées de côté, trop incomplètes sur la carte
 libre : Bohusleden, Lofoten, traversée des Alpes du Tegernsee. Plusieurs autres ne sont données que sur leur partie continue, et leur sous-titre le dit.
+
+**Monde** : hors d'Europe, les balades sont rarement dessinées comme des itinéraires ; les chemins de même nom sont donc mis bout à bout (`nommes`), gardés si
+un seul tracé fait au moins 60 % du tout et si le nom dit la marche ou un lieu (sinon, seulement s'ils passent par un lieu réputé). Au plus 60 balades par
+demi-degré. Loin de tout (`x`), un point tous les 12 km environ tient lieu de bivouac : rien n'y est connu. Laissés de côté : pays déconseillés par les Affaires
+étrangères, et les traversées trop trouées sur la carte libre (Jeju, entre autres). Un trait droit est un passage que la carte n'a pas.
+Conseils de la liste « hors d'Europe » : altitude (<https://www.inspq.qc.ca/sante-voyage/guide/risques/prevention-traitement-haute-altitude>,
+<https://www.ffme.fr/wp-content/uploads/2019/06/mal-aigu-montagne.pdf>), permis et guides (<https://diplomatie.belgium.be/fr/pays/nepal/voyager-au-nepal-conseils-aux-voyageurs/transport-au-nepal>).
 
 **Montées** : hors de France, comparées à l'IGN sur 350 balades, elles sortent environ 10 % plus basses.
 Au bord d'une falaise, un point décalé de quelques mètres saute de toute la hauteur de la paroi ; `calme()` (commun.py) retire ces sauts.

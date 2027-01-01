@@ -16,6 +16,21 @@ def nom(la, lo):
     return 'Copernicus_DSM_COG_10_%s%02d_00_%s%03d_00_DEM' % ('N' if la >= 0 else 'S', abs(la), 'E' if lo >= 0 else 'W', abs(lo))
 
 
+def sans_copernicus(la, lo):
+    """L'Arménie et l'Azerbaïdjan manquent à l'édition publique : mesures de la navette américaine (SRTM, NASA, domaine public), 30 m aussi."""
+    if not (38 <= la <= 41 and 43 <= lo <= 50): return None
+    url = 'https://elevation-tiles-prod.s3.amazonaws.com/skadi/N%02d/N%02dE%03d.hgt.gz' % (la, la, lo)
+    p = subprocess.run(['curl', '-sf', '-m', '120', '--retry', '4', url], capture_output=True)
+    if p.returncode: sys.exit('SRTM : pas de réponse pour %d %d' % (la, lo))
+    return np.frombuffer(zlib.decompress(p.stdout, 47), '>i2').reshape(3601, 3601).astype(np.float32)
+
+
+def entre(grid, x, y):
+    x0, y0 = np.clip(x.astype(int), 0, 3599), np.clip(y.astype(int), 0, 3599)
+    fx, fy = x - x0, y - y0
+    return (grid[y0, x0] * (1 - fx) + grid[y0, x0 + 1] * fx) * (1 - fy) + (grid[y0 + 1, x0] * (1 - fx) + grid[y0 + 1, x0 + 1] * fx) * fy
+
+
 def telecharge(name):
     for wait in (1, 5, 20, 60, 0):
         p = subprocess.run(['curl', '-s', '-m', '120', '-w', '%{stderr}%{http_code}', BASE + name + '/' + name + '.tif'], capture_output=True)
@@ -81,7 +96,10 @@ def une(args):
     if os.path.exists(file):
         return la, lo, np.load(file)
     data = telecharge(nom(la, lo))
-    if data is None:
+    autre = sans_copernicus(la, lo) if data is None else None
+    if autre is not None:
+        z = entre(autre, (pts[:, 0] - lo) * 3600, (la + 1 - pts[:, 1]) * 3600).astype(np.float32)
+    elif data is None:
         z = np.zeros(len(pts), np.float32)
     else:
         t = Tuile(data)
@@ -91,8 +109,8 @@ def une(args):
     return la, lo, z
 
 
-def altitudes(points, travailleurs=4):
-    """Altitudes d'une liste de points (lon, lat)."""
+def altitudes(points, travailleurs=12):
+    """Altitudes d'une liste de points (lon, lat) ; surtout de l'attente du réseau, d'où plus de travailleurs que de cœurs."""
     os.makedirs(CACHE + 'dem', exist_ok=True)
     p = np.array(points, np.float64)
     cell = np.floor(p[:, 1]).astype(int) * 1000 + np.floor(p[:, 0]).astype(int) + 180

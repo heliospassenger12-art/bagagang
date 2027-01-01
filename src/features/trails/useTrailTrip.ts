@@ -12,10 +12,11 @@ import { haptics } from '@/services/haptics';
 import { prepareTrailTrip, setTrailDraft, type TrailDraft } from '@/services/trailTrip';
 import { useToast } from '@/ui';
 
-import { kmPlain, plain, timeText } from './trailLook';
+import { kmPlain, metersText, plain, timeText } from './trailLook';
 
 /** La note d'une étape au programme : ses chiffres, où dormir. */
-export function stageNote({ km, up, down, minutes, to }: Stage): string {
+export function stageNote({ km, up, down, minutes, from, to }: Stage): string {
+  if (from === to) return t('trails.restBody', { height: metersText(to.altitude) });
   const beds = to.beds.map((bed) => t(`trails.beds.${bed}`)).join(', ');
   return [t('trails.stageNote', { km: kmPlain(km), up: plain(up), down: plain(down), time: timeText(minutes) }), beds ? t('trails.night', { place: `${to.name} (${beds})` }) : ''].filter(Boolean).join('\n');
 }

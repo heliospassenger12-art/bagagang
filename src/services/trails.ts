@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import type { GeoPoint } from '@/domain/itinerary';
-import { isTrailZone, nearTrails, readNordicAreas, readNordicDetail, readTrailDetail, readTrailIndex, readTrails, readTrailTops, readTrekDetail, trailCells, type NearTrail, type NordicArea, type NordicDetail, type Trail, type TrailDetail, type TrailIndex, type TrailTops, type TrailZone, type TrekDetail } from '@/domain/trails';
+import { isTrailZone, TRAIL_CONTINENTS, nearTrails, readNordicAreas, readNordicDetail, readTrailDetail, readTrailIndex, readTrails, readTrailTops, readTrekDetail, trailCells, type NearTrail, type NordicArea, type NordicDetail, type Trail, type TrailDetail, type TrailIndex, type TrailTops, type TrailZone, type TrekDetail } from '@/domain/trails';
 
 import { readOpen, siteFile } from './openFiles';
 
@@ -78,6 +78,12 @@ function useTrailPage<T>(key: string | null, job: () => Promise<T | null>): Trai
 export const useTrailIndex = (): TrailPage<TrailIndex> => useTrailPage('index', trailIndex);
 /** Les plus réputés d'un pays ou d'un continent. `null` : rien à lire. */
 export const useTrailTops = (zone: TrailZone | null): TrailPage<TrailTops> => useTrailPage(isTrailZone(zone) ? `pays/${zone}` : null, async () => readTrailTops(await load(`pays/${zone}`)));
+/** Les plus réputés de tous les continents, pour une recherche. */
+export const useWorldTops = (wanted: boolean): TrailPage<TrailTops> =>
+  useTrailPage(wanted ? 'monde' : null, async () => {
+    const all = (await Promise.all(TRAIL_CONTINENTS.map((zone) => load(`pays/${zone}`)))).map(readTrailTops).filter((one) => one !== null);
+    return all.length ? { walks: all.flatMap(({ walks }) => walks), skitours: all.flatMap(({ skitours }) => skitours) } : null;
+  });
 /** Les domaines de ski de fond, tous pays. */
 export const useNordicAreas = (wanted = true): TrailPage<NordicArea[]> =>
   useTrailPage(wanted ? 'fond' : null, async () => {

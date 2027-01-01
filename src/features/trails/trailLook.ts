@@ -1,7 +1,9 @@
 /** Mots, couleurs et adresses des sentiers, partagés par leurs pages. */
 import type { Href } from 'expo-router';
 
+import { TOP_ATLAS } from '@/data/catalog/tops/atlas';
 import { webSearchUrl } from '@/data/transport/build';
+import { sharedEmergencyNumbers } from '@/domain/arrival';
 import { effortOf, isTrailContinent, roundedMinutes, trailCell, walkMinutes, type Trail, type TrailKind, type TrailZone } from '@/domain/trails';
 import type { GeoPoint } from '@/domain/itinerary';
 import { durationLabel } from '@/features/discover/discoverDisplay';
@@ -62,6 +64,13 @@ export interface TrailPlace {
 export const trailsPath = (tripId?: string): Href => `/trails${tripId ? `?${query({ tripId })}` : ''}` as Href;
 /** « Italie », « Europe ». */
 export const zoneName = (zone: TrailZone): string => (isTrailContinent(zone) ? t(`trails.zones.${zone}`) : countryLabel(zone));
+/** Hors d'Europe : papiers, permis, secours à vérifier. */
+export const isFar = (country: string): boolean => TOP_ATLAS.countries[country]?.[1] !== 'EU';
+/** Les secours des pays traversés ; « cherchez le numéro » quand on n'en est pas sûr. */
+export function helpText(countries: readonly string[]): string {
+  const [first] = countries.length ? sharedEmergencyNumbers(countries) : [];
+  return !countries.length ? t('trails.info.help') : first ? t('trails.info.helpNumber', { number: first.number }) : t('trails.info.helpUnknown');
+}
 /** Sans endroit : les plus réputés d'un pays ou d'un continent (`zone`), la France si rien n'est dit. */
 export const trailListPath = (kind: TrailKind, place?: TrailPlace | null, tripId?: string, zone?: TrailZone): Href =>
   `/trails/list?${query({ kind, tripId, zone: place ? undefined : zone, ...(place?.mine ? { near: 'me' } : place ? { place: place.name, lat: place.point.latitude.toFixed(3), lon: place.point.longitude.toFixed(3) } : {}) })}` as Href;

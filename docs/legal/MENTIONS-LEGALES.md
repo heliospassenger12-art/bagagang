@@ -41,7 +41,7 @@ Ouverte 2.0, décembre 2026) et Wikidata, rapprochés par nos soins. Les cartes 
 d'OpenStreetMap ; © IGN (Licence Ouverte) ; « Sentiers et neige » : © les contributeurs d'OpenStreetMap (ODbL), IGN, Parc national
 des Cévennes et Département de la Dordogne (Licence Ouverte) ; GR® est une marque de la Fédération française de la randonnée ;
 GR® d'Espagne : tracés de la Federación Española de Deportes de Montaña y Escalada (FEDME), CC BY 4.0 ; altitudes hors de France : © DLR e.V. 2010-2014 et
-© Airbus Defence and Space GmbH 2014-2018, fourni par Copernicus, Union européenne et ESA, tous droits réservés ; relief © Mapterhorn ; photos de la Terre et de ses lumières : NASA ; photos du
+© Airbus Defence and Space GmbH 2014-2018, fourni par Copernicus, Union européenne et ESA, tous droits réservés (Arménie et Azerbaïdjan : SRTM, NASA) ; relief © Mapterhorn ; photos de la Terre et de ses lumières : NASA ; photos du
 ciel : EOxCloudless (https://cloudless.eox.at), EOX IT Services GmbH, données Copernicus Sentinel 2016 modifiées,
 CC BY 4.0 ; contours et fonds marins : Natural Earth (domaine public). « En direct » : lignes, arrêts, horaires et
 positions des véhicules publiés sur transport.data.gouv.fr par Bordeaux Métropole et TBM, Brest métropole et Bibus,

@@ -6,7 +6,7 @@ import { pairs } from '@/domain/pairs';
 import type { PlacePhoto } from '@/domain/placePhotos';
 import { TRAIL_CONTINENTS, TRAIL_KINDS, type TrailIndex, type TrailKind, type TrailTops } from '@/domain/trails';
 import { t } from '@/i18n';
-import { useTrailIndex, useTrailTops } from '@/services/trails';
+import { useTrailIndex, useTrailTops, useWorldTops } from '@/services/trails';
 import { EmptyState, FramedTile, InfoButton, Screen, ScreenHeader, useTheme } from '@/ui';
 
 import { TRAIL_LOOK, trailListPath, type TrailParams } from './trailLook';
@@ -29,7 +29,7 @@ export function TrailsScreen() {
   const tops = useTrailTops('FR');
   const [typed, setTyped] = useState('');
   const searching = typed.trim().length > 1;
-  const wide = useTrailTops(searching ? 'europe' : null);
+  const wide = useWorldTops(searching);
   const zones = useMemo(() => [...TRAIL_CONTINENTS, ...(index.data?.countries.keys() ?? ['FR'])], [index.data]);
   const trails = useMemo(() => [tops.data, wide.data].flatMap((one) => (one ? [...one.walks, ...one.skitours] : [])), [tops.data, wide.data]);
   const look = TRAIL_LOOK.walk;

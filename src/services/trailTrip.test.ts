@@ -34,10 +34,15 @@ test('chaque genre a sa valise et sa liste, et elles existent', () => {
   expect(trailTemplates('trek', 'tent').packing).not.toBe(trailTemplates('trek', 'inside').packing);
   for (const kind of ['walk', 'trek', 'skitour', 'nordic'] as const)
     for (const sleeping of ['tent', 'inside'] as const) {
-      const { packing, todo } = trailTemplates(kind, sleeping);
-      expect(getTemplate(packing)?.kind).toBe('packing');
-      if (todo) expect(getTemplate(todo)?.kind).toBe('todo');
+      for (const far of [false, true]) {
+        const { packing, todo } = trailTemplates(kind, sleeping, far);
+        expect(getTemplate(packing)?.kind).toBe('packing');
+        if (todo) expect(getTemplate(todo)?.kind).toBe('todo');
+      }
     }
+  const labels = (far: boolean) => getTemplate(trailTemplates('trek', 'inside', far).packing)!.items.map(({ label }) => label).join(' ');
+  expect(labels(true)).toContain('Passeport');
+  expect(labels(true)).not.toMatch(/Vitale|européenne/);
 });
 
 test('une traversée : valise à soi, liste du groupe, une étape par jour à 8 h sur place', async () => {
@@ -50,6 +55,12 @@ test('une traversée : valise à soi, liste du groupe, une étape par jour à 8 
   expect(mockEvents.map((one) => one.input.startsAt)).toEqual(['2027-06-10T06:00:00.000Z', '2027-06-11T06:00:00.000Z', '2027-06-12T06:00:00.000Z']);
   expect(mockEvents[0]!.input.endsAt).toBe('2027-06-10T11:30:00.000Z');
   expect(mockEvents[0]!.actor).toBe('me');
+});
+
+test('un jour de repos : au programme, sans heure de fin', async () => {
+  const camp = stop('Namche', 27);
+  await prepareTrailTrip(trip(1), { ...plan, stages: [{ from: camp, to: camp, km: 0, up: 0, down: 0, minutes: 0 }] }, () => 'repos', 'me');
+  expect(mockEvents[0]!.input).toMatchObject({ title: 'Repos à Namche', endsAt: undefined, notes: 'repos' });
 });
 
 test('des dates trop courtes : ce qui dépasse est compté, jamais posé après le retour', async () => {

@@ -13,15 +13,28 @@ import balades as B
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 PLANETE = CACHE + 'planete/'
-# Pays que la diplomatie française déconseille : on n'y pousse personne.
-ECARTES = {'RU', 'BY', 'UA'}
+# Les sentiers qui ont un nom mais aucune relation (`lire.py` avec CHEMINS=1).
+CHEMINS = CACHE + 'planete2/'
+# Pays que la diplomatie française déconseille : on n'y pousse personne (la même liste que `docs/villes/pays.py`, et le Liban).
+ECARTES = set('AF BF BY CF HT IL IQ IR KP LB LY ML NE PS RU SD SO SS SY UA VE YE'.split())
+# « MO » : tout ce qui n'est pas l'Europe, relevé d'un coup ; l'app le montre par continent, sous ces noms.
+CONTINENTS = {'AF': 'afrique', 'NA': 'amerique', 'SA': 'amerique', 'AS': 'asie', 'EU': 'europe', 'OC': 'oceanie'}
+# Territoires que les « Tops » ne rangent pas.
+ILES = {'BL': 'NA', 'MF': 'NA', 'PM': 'NA', 'VG': 'NA', 'VI': 'NA', 'AS': 'OC', 'CC': 'OC', 'CX': 'OC', 'GU': 'OC', 'MP': 'OC', 'NC': 'OC', 'NF': 'OC', 'PF': 'OC', 'WF': 'OC'}
+
+
+@functools.lru_cache(None)
+def continent():
+    """Pays → continent de l'app (« amerique »…), pour tous ceux qu'on relève."""
+    text = open(B.RACINE + '/src/data/catalog/tops/atlas.ts', encoding='utf-8').read()
+    every = {k: v[1] for k, v in json.loads(re.search(r'countries: (\{.*?\]\})', text)[1]).items()}
+    return {k: CONTINENTS[v] for k, v in {**ILES, **every}.items() if k not in ECARTES and k != 'FR'}
 
 
 @functools.lru_cache(None)
 def zone(cont):
-    """Les pays d'un continent (rangement des « Tops ») : ceux qu'on relève."""
-    text = open(B.RACINE + '/src/data/catalog/tops/atlas.ts', encoding='utf-8').read()
-    return {k for k, v in json.loads(re.search(r'countries: (\{.*?\]\})', text)[1]).items() if v[1] == cont} - ECARTES - {'FR'}
+    """Les pays d'une zone relevée : « EU », ou « MO » pour tout le reste."""
+    return {k for k, v in continent().items() if (v == 'europe') == (cont == 'EU')}
 
 
 class Communes:
@@ -117,10 +130,10 @@ class Bourgs:
 
 
 class Planete:
-    def __init__(self):
-        self.ids = np.load(PLANETE + 'ids.npy', mmap_mode='r')
-        self.cut = np.load(PLANETE + 'debut.npy', mmap_mode='r')
-        self.pts = np.load(PLANETE + 'points.npy', mmap_mode='r')
+    def __init__(self, dossier=PLANETE):
+        self.ids = np.load(dossier + 'ids.npy', mmap_mode='r')
+        self.cut = np.load(dossier + 'debut.npy', mmap_mode='r')
+        self.pts = np.load(dossier + 'points.npy', mmap_mode='r')
 
     def way(self, n):
         i = int(np.searchsorted(self.ids, n))
@@ -182,6 +195,7 @@ HORS = re.compile(r'\b(' + ETAPE + r')\b\.?\s*(n[°or.]*\s*)?[\dIVX]+\b|^\d+[.:]
                   r'|santiago|jak[ou]bs?-?(weg|pilg)|jacobs(weg|pad)|saint-jacques|san giacomo|san jacopo|xacobe|compostel|francigena|pilger|pilgrim|pelgrim|via alpina|hexatrek|fernwander|long distance|sentiero italia|\bE\d+\b|\bHW ?\d|\bLAW\b|\bSP ?\d|streekpad|ns-wandel|wandelnet|knooppunt|knotenpunkt'
                   r'|fixme|\btodo\b|geplant|planned|proposed|\bproje[ck]t\b|uncomplete|\btest\b|closed|gesperrt|marathon|\brun\b|\brace\b|trail ?run|(wald|volks|trail|berg|cross)lauf|laufstrecke|parkrun|nordic.?walking|fitness|vita.?parcours|parcours (sant|vita|sport)|finnenbahn|\btrim|walking track|\bski\b|skitour|loipe|loype|\bwinter\b|winterwander|schneeschuh|snowshoe|ciaspol|raquettes|rodelbahn'
                   r'|\bMTB|\bbikes?\b|biking|cycl|\bv[ée]lo|radweg|radroute|reitweg|reitroute|horse ?(rid|trail|back)|equest|bridleway|a cavallo|klettersteig|ferrata|\bkanu|\bcano[eë]|kayak|wheelchair|rollstuhl|schulweg|school|kindergarten|friedhof|cemetery|campus|hospital|\baudio|stadtrund|altstadt|city walk|city tour|old town|stadsw|centro storico|\bquest\b|geocach|orienteer', re.I)
+HORS_LOIN = re.compile(HORS.pattern.replace(r'|walking track', ''), re.I)
 GENRES = r'rund(wander)?wege?|wander(weg|route|ung)?|weg|pfad|tour|route|runde|sentiero|percorso|anello|itinerario|giro|ruta|sendero|senda|camino|itinerari|sender|cam[íi]|trilho|percurso|rota|trasa|szlak|[śs]cie[żz]ka|okruh|trail|path|walk|circular|loop|boucle|circuit|promenade|sentier|wandeling|wandelroute|ommetje|traseu|staza|pot|put|led(en)?|slinga|spår|runde|l[øo]ype|sti|rute|polku|reitti|t[úu]ra|tanösvény|rada|takas|parkur|yolu|blue|red|green|yellow|white|orange|blau|rot|gr[üu]n|gelb|wei(ss|ß)|rosso|blu|verde|giallo|azul|rojo|amarillo|vermelho|rood|blauw|groen|geel|wit|oranje|paars|r[öo]da?|bl[åa]a?|gr[öo]na?|gula?|czerwony|niebieski|zielony|[żz][óo][łl]ty|czarny|modr[áa]|[čc]erven[áa]|zelen[áa]|[žz]lut[áa]|lila|violett|schwarz|nero|negro|pr|sl|cai|nr|no|n'
 GENRE = re.compile('^(' + GENRES + r')$', re.I)
 
@@ -200,6 +214,13 @@ def vide(name):
 
 
 CODE = re.compile(r'^(?:(?:PR|SL|PRC|CAI|Nr\.?|No\.?|n[°.]|SI|T|W|Nº|#)[ -]*\d+[a-z]?|[A-Z]{1,4}[ -]?\d+[a-z]?|\d{3,}[a-z]?|\d+[a-z]?(?=\s*[-–:.)]\s))(\.\d+)?([ -]+[A-Z]{1,3}\b)?\s*[-–:.)]*\s+(?=\S*[^\W\d]{3})')
+# Hors d'Europe, un sentier s'appelle « Walking Track » ; un chemin seul n'est pas une balade s'il dessert, s'il est interdit ou fait pour autre chose.
+SERVICE = re.compile(r'\b(rail ?trail|greenway|bike|fire ?(road|break|trail)|service|access|maintenance|driveway|private|closed|decommission|abandon|road|beginner|easy|expert|downhill|flow|jump|mtb|highway|drive|street|avenue|boulevard|lane|snowmobile|atv|ohv|jeep|4x4|4wd|quad|moto|dirt road|horse|equestrian|cross.?country|xc|disc golf|golf|zoo|canal tow|tow ?path|sidewalk|boardwalk access|portage|connector|cut-?off|spur|bypass|unnamed|unknown)\b', re.I)
+COMMUN = re.compile(r'^(nature|hiking|walking|track|foot|main|upper|lower|north|south|east|west|summit|the|and|of|to|trails?|jalur|trilha|sendero|caminho|camino|chemin|pista|footpath|pathway|outer|inner|big|little|long|short|new|old)$', re.I)
+
+# Un nom qui dit la marche ou un lieu ; sans cela (pistes de vélo aux noms de fantaisie), le sentier n'est gardé que s'il passe par un lieu réputé.
+MARCHE = re.compile(r"trail|track|path\b|loop|walk|hike|route|circuit|sendero|senda|trilha|ruta|camino|caminho|chemin|sentier|circuito|randonn|boucle|jalur|trek|ridge|canyon|falls|lake|peak|mount|lookout|gorge|valley|creek|cerro|volc|mirador|cascada|cachoeira|pico\b|traves|lagun|glaci", re.I)
+
 LIAISON = re.compile(r'\s[-–—>→]+\s?|\s?→\s?|\s?<-?>\s?|^(from|von|da|de|du) .+ (to|nach|a|à|al|au) |\S+[a-zà-ž]{3,}[-–][A-ZÀ-Ž][a-zà-ž]{3,}[-–][A-ZÀ-Ž]')
 FEDE = re.compile(r'\bG\.?R\.?[PT]?®?\s?\d|\bGRP?\b|grote route|grande randonn|wandelnet|nivon|\bSGR\b', re.I)
 
@@ -226,6 +247,72 @@ def trace(job):
     return i, [[round(x, 6), round(y, 6)] for x, y in line], km
 
 
+_q = None
+
+
+def _ouvre2():
+    global _q
+    _q = Planete(CHEMINS)
+
+
+def trace_nommee(job):
+    """Les chemins du même nom, à côté les uns des autres, mis bout à bout."""
+    name, ids = job
+    parts = chaine([w for w in (_q.way(r) for r in ids) if len(w) > 1], 60) if len(ids) < 300 else []
+    if not parts: return None
+    line, total = parts[0], sum(map(longueur, parts))
+    km = longueur(line) / 1000
+    return (name, ids, [[round(x, 6), round(y, 6)] for x, y in line], km) if 1.5 <= km <= 45 and km * 1000 >= 0.6 * total else None
+
+
+def nommes(pays, V, pris, stats):
+    """Hors d'Europe, beaucoup de sentiers connus ne sont que des chemins qui portent un nom : ceux qu'aucune balade gardée (`pris` : ses chemins) ne contient."""
+    Q, rows = Planete(CHEMINS), []
+    for l in open(CHEMINS + 'pistes.tsv', encoding='utf-8'):
+        i, t = l.rstrip('\n').split('\t')
+        t = json.loads(t)
+        brut = t.get('name', '')
+        name = nom(t)
+        if not 4 <= len(name) <= 70 or '@' in name or ';' in name or SERVICE.search(name) or SERVICE.search(brut) or HORS_LOIN.search(name) or HORS_LOIN.search(brut) or FEDE.search(name) \
+           or all(COMMUN.match(w) or GENRE.match(w) or len(w) < 2 or re.search(r'\d', w) for w in re.split(r'[\s:.#°()/,+–-]+', name)) or t.get('hiking') == 'no' or (t.get('bicycle') in ('designated', 'mtb') and t.get('foot') not in ('designated', 'official')) or t.get('access') in ('private', 'no'):
+            stats['chemin : pas un nom de balade'] += 1; continue
+        rows.append((int(i), name, t))
+    at = np.searchsorted(Q.ids, [r[0] for r in rows])
+    firsts = np.array(Q.pts[np.array(Q.cut[at])[:, 0]], float)[:, ::-1] / 1e7
+    d, near = V.near(np.where(np.abs(firsts) > 180, 0, firsts))
+    lots = collections.defaultdict(list)
+    for (i, name, t), p, dd, a in zip(rows, firsts, d, near):
+        if abs(p[1]) <= 90 and dd < 150000 and V.rows[a][1] in pays: lots[re.sub(r'\W+', ' ', name.lower()).strip()].append((i, name, t, p))
+    print(len(rows), 'chemins nommés,', sum(map(len, lots.values())), 'dans la zone', flush=True)
+    jobs, tags = [], {}
+    for same in lots.values():
+        # Un même nom se retrouve partout : seuls les morceaux à moins de 4 km les uns des autres se suivent.
+        todo = list(same)
+        while todo:
+            lot = [todo.pop()]
+            for one in lot:
+                close = [o for o in todo if abs(o[3][1] - one[3][1]) < 0.036 and metres(tuple(o[3]), tuple(one[3])) < 4000]
+                lot += close
+                todo = [o for o in todo if not any(o is c for c in close)]
+            jobs.append((lot[0][1], [o[0] for o in lot])); tags[lot[0][0]] = lot
+    out = {}
+    with ProcessPoolExecutor(4, initializer=_ouvre2) as pool:
+        for got in pool.map(trace_nommee, jobs, chunksize=400):
+            if not got: stats['chemin : longueur ou trous'] += 1; continue
+            name, ids, line, km = got
+            # Déjà dans une balade de longueur voisine.
+            mine = sum(1 for i in ids if any(0.6 < km / k < 1.7 for k in pris.get(i, ())))
+            if mine * 2 >= len(ids): stats['chemin : déjà une balade'] += 1; continue
+            loop = metres(line[0], line[-1]) < 250
+            lot = tags[ids[0]]
+            sac = next((o[2]['sac_scale'] for o in lot if o[2].get('sac_scale') in ('demanding_mountain_hiking', 'alpine_hiking', 'demanding_alpine_hiking', 'difficult_alpine_hiking')), lot[0][2].get('sac_scale', ''))
+            by, site = lot[0][2].get('operator', ''), lot[0][2].get('website', '')
+            out['c%d' % min(ids)] = {'id': 'c%d' % min(ids), 'name': name, 'km': round(km, 2), 'loop': loop, 'line': line, 'lien': (not loop and km < 3) or not (MARCHE.search(name) or sac), 'min': 0, 'sac': sac,
+                                     'by': by if len(by) < 70 and '@' not in by and latin(by) else '', 'site': site if site.startswith('https://') and len(site) < 200 else '', 'net': '', 'ref': ''}
+    print(len(out), 'sentiers nommés', flush=True)
+    return out
+
+
 def balades(cont):
     pays, stats = zone(cont), collections.Counter()
     jobs, tags = [], {}
@@ -235,7 +322,7 @@ def balades(cont):
         name = nom(t)
         if not 4 <= len(name) <= 90 or '@' in name or vide(name):
             stats['sans vrai nom'] += 1; continue
-        if HORS.search(name) or HORS.search(t.get('name', '')):
+        if (HORS if cont == 'EU' else HORS_LOIN).search(name) or (HORS if cont == 'EU' else HORS_LOIN).search(t.get('name', '')):
             stats['hors sujet'] += 1; continue
         if FEDE.search(' '.join([name, t.get('ref', ''), t.get('operator', '')])):
             stats['droits réservés'] += 1; continue
@@ -265,6 +352,12 @@ def balades(cont):
             out[i] = {'id': i, 'name': name, 'km': round(km, 2), 'loop': loop, 'line': line, 'lien': lien and not loop, 'min': B.heures(t.get('duration')), 'sac': t.get('sac_scale', ''),
                       'by': t.get('operator', '') if len(t.get('operator', '')) < 70 and '@' not in t.get('operator', '') and latin(t.get('operator', '')) else '',
                       'site': site if site.startswith('https://') and 'web.archive' not in site and len(site) < 200 else '', 'net': t.get('network', ''), 'ref': t.get('ref', '')}
+    if cont != 'EU':
+        pris = collections.defaultdict(list)
+        for i, m, t in relations():
+            if i in out:
+                for k, n, _ in membres(m): pris[n].append(out[i]['km'])
+        out.update(nommes(pays, V, pris, stats))
     print(len(out), dict(stats), flush=True)
     # Ce que chacune longe.
     grid = B.lieux(True)

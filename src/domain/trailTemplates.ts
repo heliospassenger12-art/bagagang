@@ -13,6 +13,29 @@ const of = (category: ChecklistCategory, lines: Line[]): TemplateItem[] =>
 const SAFETY = of('health', ['Trousse de secours et pansements anti-ampoules', 'Couverture de survie', 'Médicaments personnels']);
 const POWER = of('electronics', ['Téléphone chargé', 'Batterie externe et câble']);
 
+/** Hors d'Europe : ce qui change, en refuge comme sous la tente. */
+const FAR_PAPERS = of('documents', ['Passeport et visa si besoin', 'Copies des papiers, sur papier et au téléphone', 'Assurance voyage et son numéro d’urgence', 'Permis et réservations imprimés', 'Espèces en monnaie du pays', 'Carte papier et trace hors ligne']);
+const FAR_CLOTHES = of('clothes', [
+  ['T-shirts respirants', 2, 3, 4],
+  'Pantalon de randonnée',
+  'Haut à manches longues (soleil et insectes)',
+  'Polaire',
+  'Veste imperméable',
+  'Doudoune chaude en altitude',
+  ['Sous-vêtements', 3, 2, 6],
+  ['Chaussettes de randonnée', 3, 2, 4],
+  'Bonnet et gants chauds',
+  'Chapeau ou casquette',
+  'Chaussures de randonnée déjà portées',
+  'Sandales légères pour le soir',
+]);
+const FAR_CARE = [
+  ...of('toiletries', ['Brosse à dents et dentifrice', 'Savon biodégradable', 'Petite serviette', 'Papier toilette et sachet', 'Gel pour les mains']),
+  ...of('health', ['Trousse de secours et pansements anti-ampoules', 'Couverture de survie', 'Médicaments personnels et ordonnance', 'De quoi soigner une diarrhée (demander au médecin)', 'Anti-moustiques', 'Crème solaire, baume à lèvres et lunettes']),
+  ...of('electronics', ['Téléphone chargé', 'Batterie externe et câble', 'Adaptateur de prise']),
+];
+const FAR_GEAR: Line[] = ['Filtre et pastilles pour l’eau', 'Gourdes ou poche à eau', 'Lampe frontale et piles', 'Bâtons de marche', 'Sifflet', 'En-cas pour deux jours', 'Sac pour ses déchets', 'Housse de pluie'];
+
 export const TRAIL_TEMPLATES: ChecklistTemplate[] = [
   {
     key: 'packing-dayhike',
@@ -70,6 +93,41 @@ export const TRAIL_TEMPLATES: ChecklistTemplate[] = [
       ...of('health', ['Crème solaire, baume à lèvres et lunettes']),
       ...SAFETY,
       ...POWER,
+    ],
+  },
+  {
+    key: 'packing-hut-far',
+    kind: 'packing',
+    tripType: 'trek',
+    asIs: true,
+    title: 'Sac de grande traversée lointaine, en refuge',
+    description: 'Hors d’Europe, un lit chaque soir : papiers, eau, altitude.',
+    items: [...FAR_PAPERS, ...FAR_CLOTHES, ...of('gear', ['Sac à dos de 35 à 45 litres', 'Sac de couchage (les couvertures manquent souvent)', 'Cadenas', ...FAR_GEAR]), ...FAR_CARE],
+  },
+  {
+    key: 'packing-trek-far',
+    kind: 'packing',
+    tripType: 'trek',
+    asIs: true,
+    title: 'Sac de grande traversée lointaine, sous la tente',
+    description: 'Hors d’Europe et loin de tout : papiers, eau, altitude.',
+    items: [
+      ...FAR_PAPERS,
+      ...FAR_CLOTHES,
+      ...of('gear', [
+        'Grand sac à dos de randonnée',
+        'Tente (ou une place dans celle d’un autre)',
+        'Sac de couchage adapté au froid de la nuit',
+        'Matelas de sol',
+        'Réchaud, popote et couverts',
+        'Combustible à acheter sur place (interdit en avion)',
+        'Repas pour la marche',
+        'Couteau multifonction',
+        'Protéger ses vivres des animaux (boîte ou sac, selon le lieu)',
+        'Balise de détresse ou messagerie satellite',
+        ...FAR_GEAR,
+      ]),
+      ...FAR_CARE,
     ],
   },
   {
@@ -142,6 +200,36 @@ export const TRAIL_TEMPLATES: ChecklistTemplate[] = [
     ]),
   },
   {
+    key: 'todo-trek-far',
+    kind: 'todo',
+    tripType: 'trek',
+    title: 'Préparer une traversée hors d’Europe',
+    description: 'À commencer plusieurs mois avant.',
+    items: of('tasks', [
+      'Lire les Conseils aux voyageurs du pays (diplomatie.gouv.fr)',
+      'Vérifier passeport, visa et papiers d’entrée',
+      'Vérifier s’il faut un permis ou une place, et les demander tôt',
+      'Vérifier si un guide ou une agence est obligatoire',
+      'Choisir la saison : mousson, neige sur les cols, chaleur',
+      'Voir un médecin : vaccins, paludisme, altitude',
+      'Vérifier l’assurance : secours, hélicoptère, soins, rapatriement',
+      'Réserver l’aller jusqu’au départ et le retour depuis l’arrivée',
+      'Garder des jours de marge avant le vol du retour',
+      'Au-dessus de 2 500 m : dormir environ 500 m plus haut par jour, pas plus',
+      'Prévoir des jours de repos pour s’habituer à l’altitude',
+      'Apprendre les signes du mal des montagnes : si ça empire, redescendre',
+      'Vérifier où dormir chaque soir, et si le bivouac est autorisé',
+      'Repérer l’eau de chaque étape et comment la traiter',
+      'Vérifier les règles : feu, animaux sauvages, déchets',
+      'Télécharger la carte et la trace hors ligne',
+      'Vérifier le réseau sur place, sinon louer une balise satellite',
+      'Marcher avec le sac chargé, deux jours d’affilée',
+      'Noter le numéro de secours du pays',
+      'Donner les étapes et les dates à un proche',
+      'S’inscrire sur Ariane, le service du ministère des Affaires étrangères',
+    ]),
+  },
+  {
     key: 'todo-skitour',
     kind: 'todo',
     tripType: 'ski',
@@ -159,7 +247,7 @@ export const TRAIL_TEMPLATES: ChecklistTemplate[] = [
       'Réserver le refuge ou demander si son local d’hiver est ouvert',
       'Vérifier l’assurance : secours en montagne',
       'Donner l’itinéraire et l’heure de retour à un proche',
-      'Connaître le 112',
+      'Connaître le numéro de secours du pays (112 en Europe)',
     ]),
   },
   {

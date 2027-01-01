@@ -96,7 +96,7 @@ export function TrailScreen() {
   const plan = { kind, name: trail?.name ?? '', stages: [], sleeping: 'inside' } as const;
 
   return (
-    <TrailShell kind={kind} title={trail?.name ?? t(`trails.kinds.${kind}`)} subtitle={trail ? [trail.town, france ? '' : zoneName(trail.country), trail.loop ? t('trails.loop') : ski ? t('trails.toTop') : t('trails.oneWay')].filter(Boolean).join(' · ') : undefined} page={page} testID="trail-screen">
+    <TrailShell kind={kind} title={trail?.name ?? t(`trails.kinds.${kind}`)} subtitle={trail ? [trail.town, france ? '' : zoneName(trail.country), trail.loop ? t('trails.loop') : ski ? t('trails.toTop') : t('trails.oneWay')].filter(Boolean).join(' · ') : undefined} page={page} countries={trail ? [trail.country] : undefined} testID="trail-screen">
       {trail && detail ? (
         <>
           {trail.photo ? <TrailPhoto photo={trail.photo} name={trail.photoOf} /> : null}

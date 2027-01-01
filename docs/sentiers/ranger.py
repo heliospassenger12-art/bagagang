@@ -1,6 +1,6 @@
 """Range les relevés dans public/sentiers/ : cases d'un demi-degré (lignes courtes), tracés à part, les plus réputés de chaque pays, les grandes traversées.
 
-La France vient de `balades.py`, `officiels.py`, `neige.py`, `traversees.py` (altitudes IGN) ; le reste du monde de `monde.py` (altitudes Copernicus), un dossier par continent : ZONES."""
+La France vient de `balades.py`, `officiels.py`, `neige.py`, `traversees.py` (altitudes IGN) ; le reste du monde de `monde.py` (altitudes Copernicus), un dossier pour l'Europe, un pour le reste : ZONES."""
 import collections, glob, json, os, re, shutil, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import *
@@ -13,9 +13,11 @@ RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 SORTIE = RACINE + '/public/sentiers'
 JOUR = os.environ.get('SENTIERS_JOUR', '2027-01-01')
 CASE = 0.5
-ZONES = ['EU']
+ZONES = ['EU', 'MO']
 # Une case d'Allemagne compte jusqu'à 700 boucles de village : on garde les plus parlantes, réparties sur toute la case.
-PAR_CASE = 150
+PAR_CASE = {'EU': 150, 'MO': 60}
+# Les plus réputées d'un continent : pas plus de tant par pays, pour qu'on le voie tout entier dès les premières images.
+PAR_PAYS = {'europe': 12, 'asie': 12, 'afrique': 12, 'amerique': 20, 'oceanie': 40}
 VELO = re.compile(r'\bvtt|toutrail|\bvélo|cyclo|équestre|cavalier|à cheval|handbike|raquette|\bski\b|nordic|trail\b|course|running|canoë|kayak|circuit auto|\bbus\b|visite|parcours (santé|sportif)|rallye|patrimoine urbain', re.I)
 SAC = {'mountain_hiking': 1, 'demanding_mountain_hiking': 2, 'alpine_hiking': 3, 'demanding_alpine_hiking': 3, 'difficult_alpine_hiking': 3}
 
@@ -62,6 +64,14 @@ def attrait(name, rank, fame):
 
 # Un numéro ou un code n'est pas un nom de balade : gardée dans les cases, jamais parmi les plus réputées.
 CODE = re.compile(r'\d{2}|[_|<>!:(]|route \d|skimo|^(touren|rundweg|wanderweg)$', re.I)
+
+
+# Hors d'Europe, une voie d'alpinisme porte souvent un nom de sentier : signalée « terrain alpin », jamais parmi les plus réputées.
+ALPINISME = re.compile(r"glacier route|mountaineer|couloir|icefall|icefield|\bridge route|\bface route|pinnacle|(ruta|v[ií]a|normal) (normal|route)|cara (sur|norte|este|oeste)|escalada|^(mount|mt\.?) [\w ]+ route$", re.I)
+
+
+# Volcans actifs aux zones interdites, permanentes ou fréquentes : jamais mis en avant (dans le nom du sentier ou du lieu longé).
+VOLCANS = re.compile(r"\b(mayon|merapi|marapi|semeru|kanlaon|bulusan|taal|sinabung|popocat[eé]petl|fuego|santiaguito|whakaari|nyiragongo|dukono|ibu)\b", re.I)
 
 
 def plus_haut(alt):
@@ -131,8 +141,8 @@ def main():
                 seen.add(k); rang[coin] += 1
                 order.append((rang[coin] - (100 if score >= 15 else 0), -score, len(order), lot))
             order.sort(key=lambda v: v[:3])
-            gone['case pleine'] += max(0, len(order) - PAR_CASE)
-            lots += [v[3] for v in order[:PAR_CASE]]
+            gone['case pleine'] += max(0, len(order) - PAR_CASE[z])
+            lots += [v[3] for v in order[:PAR_CASE[z]]]
     # Altitudes d'un coup.
     def points(part):
         pts, cuts = [], []
@@ -151,6 +161,8 @@ def main():
     tiles, traces, best, compte, at = collections.defaultdict(list), collections.defaultdict(dict), collections.defaultdict(lambda: {'w': [], 's': []}), collections.defaultdict(lambda: [0, 0, 0, 0]), 0
     from balades import lieux
     grid = lieux(True)
+    loins = monde.zone('MO')
+    traversees = {plat(g['nom']) for g in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'grands-monde.json')))['grands']}
     base = villes.bases([(l[3], l[4], *l[1]['line'][0]) for l in lots])
     for (kind, w, name, town, cc), n, appui in zip(lots, cuts, base):
         alt = z[at:at + n]; at += n
@@ -183,6 +195,7 @@ def main():
         key = str(w.get('id') or '%s%05d' % (kind, at % 99991)) if kind == 'w' else 's%x' % (int(hashlib.sha1((name if cc == 'FR' else '%s %.2f %.2f' % (name, *line[0])).encode()).hexdigest()[:10], 16))
         level = w.get('lvl', 0)
         warn = SAC.get(w.get('sac', ''), 0) if kind == 'w' else (2 if w.get('hard') else 0)
+        if kind == 'w' and cc in loins and (ALPINISME.search(name) or haut > 5000): warn = 3
         row = [key, kind, name, town or '', round(w['km'], 1), up, down, round(haut), round(line[0][1], 4), round(line[0][0], 4), int(bool(w.get('loop'))), fame,
                level, w.get('min', 0), warn, court(line), photo[6] if photo else 0, photo[2] if photo else ''] + ([cc, appui] if appui else [] if cc == 'FR' else [cc])
         compte[cc][kind == 's'] += 1
@@ -192,13 +205,23 @@ def main():
         tiles[cell].append(row)
         traces[cell][key] = [code(light), profil(alt, 48), sights, w.get('by', ''), w.get('site', ''), w.get('say', ''), w.get('park', '')]
         if cc != 'FR': fame = attrait(name, rank, fame)
-        if fame >= (6 if cc == 'FR' else 2): best[cc][kind].append((fame, photo[1] if photo else '', bool(photo), row))
+        if kind == 'w' and cc in loins and (warn == 3 or VOLCANS.search(name) or plat(name) in traversees): continue
+        if fame >= (6 if cc == 'FR' else 0 if cc in loins else 2): best[cc][kind].append((fame, photo[1] if photo else '', bool(photo), row))
     def premiers(rows, most, seuil=100):
-        out, used = [], collections.Counter()
+        out, used, reste = [], collections.Counter(), []
         for fame, q, ok, row in sorted(rows, key=lambda v: (-v[0], abs(v[3][4] - 10))):
+            if row[18:19] and row[18] in loins and VOLCANS.search(str(row[17])): continue
+            if row[18:19] and row[18] in loins and (not ok or used[q] or fame < 2):
+                reste.append(row); continue
             if not ok or used[q] >= 1 or (row[18:19] not in ([], ['FR']) and CODE.search(row[2])) or re.search(r'[_|]|\bS\d\d', row[2]) or (row[1] == 'w' and row[5] < seuil): continue
             used[q] += 1; out.append(row)
             if len(out) >= most: break
+        # Loin d'Europe, peu de lieux ont une photo : la liste d'un pays se complète avec les sentiers sans image (leur silhouette est dessinée).
+        noms = {plat(r[2]) for r in out}
+        for row in sorted(reste, key=lambda r: (-r[11], not r[10], abs(r[4] - 10))):
+            if len(out) >= min(most, 30): break
+            if plat(row[2]) in noms or CODE.search(row[2]) or (row[1] == 'w' and row[5] < seuil): continue
+            noms.add(plat(row[2])); out.append(row[:16] + [0, ''] + row[18:] if row[17] in {r[17] for r in out} else row)
         return out
     for name in ('cases', 'traces', 'grands', 'fond', 'pays'):
         shutil.rmtree(SORTIE + '/' + name, ignore_errors=True)
@@ -234,25 +257,25 @@ def main():
         if g['id'] in vues:
             photo = max((r for rows in grid.values() for r in rows if r[2].lower() == vues[g['id']].lower() and r[6] and min(metres((r[4], r[3]), (s[3], s[2])) for s in g['stops']) < 15000), key=lambda r: r[5], default=None) or print('  vue introuvable', g['id'], vues[g['id']]) or photo
         sights = [[r[2], r[0], round(m / 1000, 1), round(r[3], 4), round(r[4], 4), r[6]] for r, m in sorted(sorted(g['seen'], key=lambda v: -v[0][5])[:24], key=lambda v: v[1])]
-        light = [g['id'], g['nom'], g['sous'], g['km'], g['up'], g['max'], int(g['loop']), g['stops'][0][0], g['stops'][-1][0], photo[6] if photo else 0, photo[2] if photo else '', int(g['ffr']), g['stops'][0][2], g['stops'][0][3], court([(s[3], s[2]) for s in g['stops']]), dans[g['id']]] + [villes.bases([(g['stops'][0][0], dans[g['id']][0], g['stops'][0][3], g['stops'][0][2])])[0]]
+        light = [g['id'], g['nom'], g['sous'], g['km'], g['up'], g['max'], 2 if g.get('retour') else int(g['loop']), g['stops'][0][0], g['stops'][-1][0], photo[6] if photo else 0, photo[2] if photo else '', int(g['ffr']), g['stops'][0][2], g['stops'][0][3], court([(s[3], s[2]) for s in g['stops']]), dans[g['id']]] + [villes.bases([(g['stops'][0][0], dans[g['id']][0], g['stops'][0][3], g['stops'][0][2])])[0]]
         grands.append(light)
         full = {'row': light, 'down': g['down'], 'profil': g['profil'], 'cols': g['cols'], 'vus': sights, 'haltes': g['stops']}
         if g['ffr'] in (0, 3): full['trace'] = code(simplifie(g['line'], 25))
         ecrire('%s/grands/%s.json' % (SORTIE, g['id']), full)
     # Ski de fond : un domaine porte le nom du village le plus proche de ses pistes.
     fond, names = [], collections.Counter()
-    domaines = [(a, None) for a in json.load(open(CACHE + 'fond.json'))]
+    domaines = [((a, None), None) for a in json.load(open(CACHE + 'fond.json'))]
     def milieu(a):
         every = [p for w, _ in a['ways'] for p in w]
         mid = (sorted(p[0] for p in every)[len(every) // 2], sorted(p[1] for p in every)[len(every) // 2])
         return min(every, key=lambda p: metres(p, mid))
     for zone in ZONES:
-        rows = [a for a in json.load(open(CACHE + zone + '/fond.json'))]
-        domaines += list(zip(rows, bourgs_monde.near([milieu(a) for a in rows])))
-    for a, loin in domaines:
+        rows = [(a, zone) for a in json.load(open(CACHE + zone + '/fond.json'))]
+        domaines += list(zip(rows, bourgs_monde.near([milieu(a) for a, _ in rows])))
+    for (a, z), loin in domaines:
         mid = milieu(a)
         town, cc = loin or (commune(mid), 'FR')
-        if not town or (loin and cc not in monde.zone('EU')): continue
+        if not town or (loin and cc not in monde.zone(z)): continue
         names[cc, town] += 1
         key = re.sub(' ', '-', plat(town))
         if loin:
@@ -269,22 +292,23 @@ def main():
     ecrire(SORTIE + '/fond.json', fond)
     for cc, b in best.items():
         ecrire('%s/pays/%s.json' % (SORTIE, cc), {'balades': premiers(b['w'], 100, 100 if cc == 'FR' else 30), 'ski': premiers(b['s'], 60)})
-    for zone in ZONES:
-        every = [b for cc, b in best.items() if cc in monde.zone(zone) or (zone == 'EU' and cc == 'FR')]
+    terres = {**monde.continent(), 'FR': 'europe'}
+    for zone, most_pays in PAR_PAYS.items():
+        every = [b for cc, b in best.items() if terres.get(cc) == zone]
         def melange(k, most):
-            # Pas plus de douze par pays : l'Europe entière se voit dès les premières images.
             vus = collections.Counter()
             rows = []
             for v in sorted((v for b in every for v in b[k]), key=lambda v: -v[0]):
                 cc = v[3][18] if len(v[3]) > 18 else 'FR'
-                if vus[cc] < 30: vus[cc] += 1; rows.append(v)
+                if vus[cc] < max(30, 2 * most_pays): vus[cc] += 1; rows.append(v)
             out, par = [], collections.Counter()
             for row in premiers(rows, 400):
                 cc = row[18] if len(row) > 18 else 'FR'
-                if par[cc] < 12: par[cc] += 1; out.append(row)
+                if par[cc] < most_pays: par[cc] += 1; out.append(row)
             return out[:most]
-        ecrire('%s/pays/%s.json' % (SORTIE, {'EU': 'europe'}[zone]), {'balades': melange('w', 100), 'ski': melange('s', 60)})
-    ecrire(SORTIE + '/index.json', {'at': JOUR, 'case': CASE, 'cases': sorted(tiles), 'pays': {c: compte[c] for c in sorted(compte)}, 'grands': grands})
+        ecrire('%s/pays/%s.json' % (SORTIE, zone), {'balades': melange('w', 100), 'ski': melange('s', 60)})
+    ecrire(SORTIE + '/index.json', {'at': JOUR, 'case': CASE, 'cases': sorted(tiles), 'pays': {c: compte[c] for c in sorted(compte)},
+           'zones': {z: sorted(c for c in compte if terres.get(c) == z) for z in PAR_PAYS}, 'grands': grands})
     print(dict(compte), sum(len(r) for r in tiles.values()), 'gardés', len(tiles), 'cases', dict(gone), len(fond), 'domaines de fond', len(grands), 'traversées')
 
 

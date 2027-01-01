@@ -29,7 +29,7 @@ export function NordicScreen() {
   const country = area?.country ?? (/^[a-z]{2}-/.test(id) ? '' : 'FR');
   const plan = { kind: 'nordic', name, stages: [], sleeping: 'inside' } as const;
   return (
-    <TrailShell kind="nordic" title={name || t('trails.kinds.nordic')} subtitle={[t('trails.kinds.nordic'), area && country !== 'FR' ? zoneName(country) : ''].filter(Boolean).join(' · ')} page={page} testID="nordic-screen">
+    <TrailShell kind="nordic" title={name || t('trails.kinds.nordic')} subtitle={[t('trails.kinds.nordic'), area && country !== 'FR' ? zoneName(country) : ''].filter(Boolean).join(' · ')} page={page} countries={country ? [country] : undefined} testID="nordic-screen">
       {page.data ? (
         <>
           <TrailMap name={name} lines={lines} pins={NO_PINS} france={country === 'FR'} />

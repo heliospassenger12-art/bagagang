@@ -5,7 +5,7 @@ import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 import { useCurrentUser } from '@/data/hooks';
 import { haversineMeters, type GeoPoint } from '@/domain/itinerary';
 import { pairs } from '@/domain/pairs';
-import { isTrailContinent, isTrailKind, isTrailZone, TRAIL_CONTINENTS, type Trail, type TrailKind, type TrailZone } from '@/domain/trails';
+import { isTrailContinent, isTrailKind, isTrailZone, mixCountries, TRAIL_CONTINENTS, type Trail, type TrailContinent, type TrailKind, type TrailZone } from '@/domain/trails';
 import { ChipScroller } from '@/features/discover/ChipScroller';
 import { KindPill } from '@/features/discover/KindPill';
 import { useMyPosition } from '@/features/discover/phoneMemory';
@@ -67,19 +67,24 @@ function List({ kind, zone, place, tripId }: { kind: TrailKind; zone: TrailZone;
   const entries = useMemo<TrailEntry[] | null>(() => {
     if (detailed && place) return around.data && around.data.filter(({ trail }) => trail.kind === kind).map(({ trail, away }) => ({ kind: 'trail', item: trail, away }));
     if (detailed) return tops.data && (kind === 'walk' ? tops.data.walks : tops.data.skitours).map((item) => ({ kind: 'trail', item }));
-    const near = <T,>(items: readonly T[], at: (item: T) => GeoPoint, inside: (item: T) => boolean) =>
+    const lands = isTrailContinent(zone) ? (index.data?.zones.get(zone) ?? []) : [zone];
+    const near = <T,>(items: readonly T[], at: (item: T) => GeoPoint, countriesOf: (item: T) => readonly string[]) =>
       place
         ? items.map((item) => ({ item, away: haversineMeters(place.point, at(item)) })).filter(({ away }) => away <= reach * 1000).sort((a, b) => a.away - b.away)
-        : items.filter((item) => isTrailContinent(zone) || inside(item)).map((item) => ({ item, away: undefined }));
-    if (kind === 'trek') return index.data && near(index.data.treks, (item) => item.start, (item) => item.countries.includes(zone)).map((one) => ({ kind: 'trek', ...one }));
-    return nordic.data && near(nordic.data, (item) => item.point, (item) => item.country === zone).map((one) => ({ kind: 'nordic', ...one }));
+        : items.filter((item) => countriesOf(item).some((one) => lands.includes(one))).map((item) => ({ item, away: undefined }));
+    if (kind === 'trek') return index.data && near(isTrailContinent(zone) ? mixCountries(index.data.treks) : index.data.treks, (item) => item.start, (item) => item.countries).map((one) => ({ kind: 'trek', ...one }));
+    return index.data && nordic.data && near(nordic.data, (item) => item.point, (item) => [item.country]).map((one) => ({ kind: 'nordic', ...one }));
   }, [around.data, detailed, index.data, kind, nordic.data, place, reach, tops.data, zone]);
 
-  // La France, l'Europe, puis les pays où il y a de quoi faire, par ordre alphabétique.
-  const zones = useMemo<TrailZone[]>(() => {
-    const lands = [...(index.data?.countries ?? [])].filter(([code, count]) => code !== 'FR' && count[kind] > 0).map(([code]) => code);
-    return ['FR', ...TRAIL_CONTINENTS, ...lands.sort((a, b) => zoneName(a).localeCompare(zoneName(b), 'fr'))];
-  }, [index.data, kind]);
+  // Par continent, les pays où il y a de quoi faire : la France d'abord, puis par ordre alphabétique.
+  const zones = useMemo<ZoneList>(
+    () =>
+      TRAIL_CONTINENTS.map((continent): ZoneList[number] => {
+        const lands = (index.data?.zones.get(continent) ?? []).filter((code) => code !== 'FR' && (index.data?.countries.get(code)?.[kind] ?? 0) > 0);
+        return [continent, [...(continent === 'europe' ? ['FR'] : []), ...lands.sort((a, b) => zoneName(a).localeCompare(zoneName(b), 'fr'))]];
+      }).filter(([, lands]) => lands.length > 0),
+    [index.data, kind],
+  );
   const choices = kind === 'walk' ? WALKS : CLIMBS;
   const keep = choices.find(({ key }) => key === filter)?.keep ?? choices[0].keep;
   const list = entries?.filter((entry) => entry.kind !== 'trail' || keep(entry.item)) ?? null;
@@ -99,7 +104,7 @@ function List({ kind, zone, place, tripId }: { kind: TrailKind; zone: TrailZone;
           colors={look.colors}
           sticker={look.sticker}
           title={t(`trails.kinds.${kind}`)}
-          subtitle={list ? (!place && detailed ? t('trails.famous') : tn(kind === 'nordic' ? 'trails.areas' : 'trails.count', list.length)) : undefined}
+          subtitle={list ? (!place && detailed && list[0]?.kind === 'trail' && list[0].item.fame > 0 ? t('trails.famous') : tn(kind === 'nordic' ? 'trails.areas' : 'trails.count', list.length)) : undefined}
           back
           right={<InfoButton title={t(`trails.kinds.${kind}`)} lines={[t(`trails.info.${kind}`), t('trails.info.data'), ...(kind === 'walk' ? [t('trails.info.fame')] : []), t('trails.info.help')]} testID="trails-list-info" />}
         />
@@ -182,6 +187,7 @@ function List({ kind, zone, place, tripId }: { kind: TrailKind; zone: TrailZone;
         visible={choosing}
         onClose={() => setChoosing(false)}
         zones={zones}
+        colors={look.colors}
         chosen={place ? null : zone}
         onChoose={(next, land) => {
           setChoosing(false);
@@ -192,17 +198,23 @@ function List({ kind, zone, place, tripId }: { kind: TrailKind; zone: TrailZone;
   );
 }
 
-/** « Où ? » : une ville, ma position, ou un pays entier. */
-function PlaceSheet({ visible, onClose, zones, chosen, onChoose }: { visible: boolean; onClose: () => void; zones: readonly TrailZone[]; chosen: TrailZone | null; onChoose: (place: TrailPlace | null, zone?: TrailZone) => void }) {
+type ZoneList = [continent: TrailContinent, lands: TrailZone[]][];
+
+/** « Où ? » : une ville, ma position, ou un pays entier, rangé par continent. */
+function PlaceSheet({ visible, onClose, zones, colors, chosen, onChoose }: { visible: boolean; onClose: () => void; zones: ZoneList; colors: { fill: string; ink: string }; chosen: TrailZone | null; onChoose: (place: TrailPlace | null, zone?: TrailZone) => void }) {
   const { spacing } = useTheme();
   const me = useCurrentUser();
   const [asked, setAsked] = useState(false);
   const [typed, setTyped] = useState('');
+  const [looked, setLooked] = useState<TrailContinent | null>(null);
+  const shown = zones.find(([continent, lands]) => (looked ? continent === looked : continent === chosen || (!!chosen && lands.includes(chosen)))) ?? zones[0];
+  const every = useMemo(() => zones.flatMap(([continent, lands]) => [continent, ...lands]), [zones]);
   const mine = useMyPosition(me?.id ?? '');
   const position = useAroundMe(me?.id ?? '', () => setAsked(true));
   const go = (place: TrailPlace | null, zone?: TrailZone) => {
     setTyped('');
     setAsked(false);
+    setLooked(null);
     onChoose(place, zone);
   };
   return (
@@ -210,7 +222,7 @@ function PlaceSheet({ visible, onClose, zones, chosen, onChoose }: { visible: bo
       <View style={{ gap: spacing.md }}>
         <TrailSearchField value={typed} onChange={setTyped} />
         {typed.trim().length > 1 ? (
-          <TrailResults text={typed} zones={zones} onTown={go} onZone={(zone) => go(null, zone)} />
+          <TrailResults text={typed} zones={every} onTown={go} onZone={(zone) => go(null, zone)} />
         ) : (
           <>
             {asked && mine ? (
@@ -225,11 +237,20 @@ function PlaceSheet({ visible, onClose, zones, chosen, onChoose }: { visible: bo
             ) : null}
             <View>
               <SectionHeader title={t('trails.zoneList')} />
-              <Card padding="none" elevated={false}>
-                {zones.map((zone) => (
-                  <SelectRow key={zone} title={zoneName(zone)} selected={chosen === zone} onPress={() => go(null, zone)} testID={`trails-zone-${zone}`} />
-                ))}
-              </Card>
+              <View style={{ paddingBottom: spacing.md }}>
+                <ChipScroller accessibilityLabel={t('trails.continents')} selectedIndex={zones.findIndex((one) => one === shown)} testID="trails-continents">
+                  {zones.map(([continent]) => (
+                    <KindPill key={continent} label={zoneName(continent)} icon="globe-outline" colors={colors} selected={continent === shown?.[0]} onPress={() => setLooked(continent)} testID={`trails-continent-${continent}`} />
+                  ))}
+                </ChipScroller>
+              </View>
+              {shown ? (
+                <Card padding="none" elevated={false}>
+                  {[shown[0], ...shown[1]].map((zone) => (
+                    <SelectRow key={zone} title={isTrailContinent(zone) ? t(`trails.wholes.${zone}`) : zoneName(zone)} selected={chosen === zone} onPress={() => go(null, zone)} testID={`trails-zone-${zone}`} />
+                  ))}
+                </Card>
+              ) : null}
             </View>
           </>
         )}

@@ -2,6 +2,7 @@
 
     g++ -O2 -std=c++17 -o planete planete.cpp -lz        (avec les en-têtes de protozero)
     mkdir out && python3 -I lire.py                      (une demi-heure ; relançable, un morceau fini n'est pas relu)
+    mkdir out && CHEMINS=1 python3 -I lire.py            (dans un AUTRE dossier : les chemins à pied qui portent un nom ; puis `lignes.py`)
 
 Les repères valent pour UNE édition de la planète : les changer ensemble.
 """
@@ -48,9 +49,10 @@ def bits(files,pick,size,out):
         n+=len(a);np.bitwise_or.at(B,a>>3,(1<<(a&7)).astype(np.uint8))
     B.tofile(out);print(out,n,'numéros',flush=True)
 import glob
-phase('r',REL,END,250_000_000,'',False)
-if not os.path.exists('w.bits'): bits(sorted(glob.glob('out/r????')),lambda l:[m[1:].split(':')[0] for m in l.split('\t',2)[1].split(',') if m[:1]=='w'],2_000_000_000,'w.bits')
-phase('w',WAY,REL+40_000_000,300_000_000,'w.bits',False)
+CHEMINS=os.environ.get('CHEMINS')
+if not CHEMINS: phase('r',REL,END,250_000_000,'',False)
+if not CHEMINS and not os.path.exists('w.bits'): bits(sorted(glob.glob('out/r????')),lambda l:[m[1:].split(':')[0] for m in l.split('\t',2)[1].split(',') if m[:1]=='w'],2_000_000_000,'w.bits')
+phase('w',WAY,REL+40_000_000,300_000_000,'' if CHEMINS else 'w.bits',False)
 if not os.path.exists('n.bits'): bits(sorted(glob.glob('out/w????')),lambda l:[r for r in l.split('\t',3)[2].split(',') if r.isdigit()],16_000_000_000,'n.bits')
 phase('n',0,WAYEND,400_000_000,'n.bits',True,6)
 print('FINI',flush=True)
