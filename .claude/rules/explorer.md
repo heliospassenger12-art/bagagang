@@ -177,6 +177,7 @@ paths:
   Hors des villes du catalogue (Amérique), la ligne d'`events.json` porte `place {nom, pays, lat, lon}` : la fête se montre à tout séjour à moins de
   40 km (`eventsNear`, `EVENT_KM`), et s'affiche même si la ville n'est pas au catalogue (`EventsList` : ne jamais remettre la condition `city ?`).
   Une tour est un monument (« À voir »), jamais de la nature. Le genre écrit dans `docs/villes/connus.json` l'emporte sur celui de Wikidata.
+  « Sorties à vos dates » (2/01, `StayHappenings`, même page) : concerts, spectacles, marchés… de l'agenda des offices de tourisme, France seulement, à 25 km ; les matchs restent dans « Matchs ».
   Compétition où le public peut s'inscrire : `join` (« À regarder ou à faire »). Ce qui change chaque semaine
   (boutiques éphémères, matchs, courses) n'a pas de source libre : grandes images d'`EventsList` =
   recherches web neutres (sujet, lieu, mois ; rien sur la personne), jamais une boutique ou un match inventé.
@@ -190,7 +191,7 @@ paths:
 
 - **« Matchs à voir »** (`MatchesScreen`, `/trip/<id>/discover/matches`, `src/domain/sports.ts`) : 25 sports, une grande image chacun
   (même page que « Excursions » : `PicturePage`, `PictureTile`, 28/12), qui ouvre une recherche web neutre (sport, lieu, mois du séjour, « billets » ; rien sur la personne). « Pendant votre séjour »
-  (28/12, `StayFixtures`, `src/domain/fixtures.ts`, `docs/matchs/README.md`) montre d'abord les vrais matchs et tournois à moins de 50 km, le nom du sport en gras sur chaque ligne malgré l'image (demande du propriétaire), sources gratuites seulement (pas d'abonnement, choix du propriétaire) ; jamais un match inventé, jamais Flashscore (conditions). « Stades et salles » vient d'OpenStreetMap (stade ; salle ou
+  (28/12, `StayHappenings matches`, `src/domain/agenda.ts`, `docs/matchs/README.md`, et les compétitions de `docs/agenda/README.md`) montre d'abord les vrais matchs et tournois à moins de 50 km, le nom du sport en gras sur chaque ligne malgré l'image (demande du propriétaire), sources gratuites seulement (pas d'abonnement, choix du propriétaire) ; jamais un match inventé, jamais Flashscore (conditions). « Stades et salles » vient d'OpenStreetMap (stade ; salle ou
   patinoire seulement avec au moins 1 000 places écrites), du plus grand au plus petit, avec le site officiel s'il
   y est écrit. « Avec billets » = événements Ticketmaster de catégorie sport, par la fonction `evenements` (mêmes
   conditions que les événements locaux : compte, voyage en ligne, clé posée par la propriétaire).

@@ -1,4 +1,5 @@
 import { account } from './account';
+import { agenda } from './agenda';
 import { airport } from './airport';
 import { albums } from './albums';
 import { arrival } from './arrival';
@@ -52,6 +53,7 @@ import { weather } from './weather';
 /** Dictionnaire français : une section par fonctionnalité. */
 export const fr = {
   common,
+  agenda,
   onboarding,
   home,
   trip,

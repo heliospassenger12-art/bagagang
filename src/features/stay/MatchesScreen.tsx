@@ -11,6 +11,7 @@ import { tripDayList } from '@/domain/places';
 import { MAIN_SPORTS_COUNT, SPECTATOR_SPORTS, type SpectatorSport } from '@/domain/sports';
 import { areaVenues, type Venue } from '@/domain/tripCatalog';
 import { errorMessage } from '@/features/common/errorMessage';
+import { StayHappenings } from '@/features/agenda/StayHappenings';
 import { placePath } from '@/features/discover/discoverDisplay';
 import { drawing, familyMapPath } from '@/features/discover/explore';
 import { PictureGrid, PicturePage } from '@/features/discover/PicturePage';
@@ -26,7 +27,6 @@ import { Button, Card, Divider, Icon, IconButton, ListRow, RoundIcon, Text, useT
 import { outingColors, roundColor } from '@/ui/familyColors';
 
 import { CatalogStatus } from './CatalogStatus';
-import { StayFixtures } from './StayFixtures';
 import { capacityLabel, matchSearchQuery, sportLabel, sportsLabel, sportTileLabel } from './stayDisplay';
 import { useStayCatalog } from './useStayCatalog';
 
@@ -37,7 +37,7 @@ const FIRST = 6;
 const sportArt = (sport: SpectatorSport) => (sport === 'football' ? drawing('stadium') : drawing(`sport${sport[0]!.toUpperCase()}${sport.slice(1)}`));
 
 /**
- * « Matchs à voir » : d'abord les matchs relevés aux dates du voyage (`StayFixtures`). Aucune source libre ne donne tous les
+ * « Matchs à voir » : d'abord les matchs relevés aux dates du voyage (`StayHappenings`). Aucune source libre ne donne tous les
  * sports, et l'app n'invente rien. Elle propose aussi une recherche web par sport (sport, lieu, mois), les matchs vendus par
  * Ticketmaster avec leur page officielle (compte connecté), et les stades et salles d'OpenStreetMap.
  */
@@ -100,7 +100,7 @@ function MatchesContent({ ctx }: { ctx: TripContext }) {
       <StopSwitcher trip={ctx.trip} />
 
       {/* --- Les vrais matchs, aux dates du voyage ------------------------------------ */}
-      {dates && center ? <StayFixtures center={center} start={dates.start} end={dates.end} timezone={ctx.trip.timezone} /> : null}
+      {dates && center ? <StayHappenings matches tripId={tripId} center={center} start={dates.start} end={dates.end} timezone={ctx.trip.timezone} /> : null}
 
       {/* --- Un sport = une recherche web neutre (sport, lieu, mois) ------------------- */}
       <View style={{ gap: spacing.sm }}>

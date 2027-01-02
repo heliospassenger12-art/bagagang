@@ -174,7 +174,7 @@ réseau lui-même.
 
 ### Refaire un plan
 
-**Tout seul** (27/12/2026) : `renouveler.py`, lancé par `.github/workflows/web.yml` à chaque mise en ligne et deux fois par semaine, refait
+**Tout seul** (27/12/2026) : `renouveler.py`, lancé par `.github/workflows/web.yml` à chaque mise en ligne et chaque nuit, refait
 les plans qui finissent dans moins de trois semaines, depuis les adresses de `plans.json`. Le plan refait part avec le SITE, pas dans le dépôt
 (GitHub n'a pas le droit d'y écrire) : les dates du tableau sont donc celles du dépôt, le site peut être en avance. Un nouveau plan n'est pris
 que s'il finit plus tard, garde au moins la moitié des lignes et des arrêts, reste au même endroit, roule déjà et passe les essais ; sinon

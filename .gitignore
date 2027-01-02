@@ -43,3 +43,6 @@ example
 /ios
 /android
 __pycache__/
+
+# Agenda des sorties : refait à chaque mise en ligne (docs/agenda/relever.py)
+/public/agenda/

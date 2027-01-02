@@ -17,6 +17,7 @@ export const globe = {
   filtersLabel: 'Ce que montre le globe',
   filters: {
     all: 'Tout',
+    agenda: 'Ça se passe',
     ideas: 'Idées',
     planes: 'Avions',
     trains: 'Trains',

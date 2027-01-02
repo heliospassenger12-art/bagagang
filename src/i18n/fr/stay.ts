@@ -162,8 +162,6 @@ export const stay = {
     unsure: 'Vers le {day}',
     range: '{first} – {last}',
     either: '{first} ou {last}',
-    fixtureA11y: '{title}, {sport}. {when}. {where}. Chercher des billets sur le web',
-    fixturesCredit: 'Vérifiez la date avant d’acheter. Calendriers : Wikipédia (CC BY-SA), openfootball, OpenLigaDB (ODbL)',
     hint: 'Une image ouvre une recherche web pour vos dates.',
     credit: 'Données © les contributeurs d’OpenStreetMap, et Wikidata',
     more: 'Plus de sports',

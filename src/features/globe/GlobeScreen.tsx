@@ -1,10 +1,11 @@
 import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
-import { useCallback, useMemo, useRef, useState } from 'react';
-import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 
 import { catalogPlacesOf } from '@/data/catalog';
 import { useCurrentUser } from '@/data/hooks';
 import { useSession } from '@/data/session';
+import { HAPPENING_KINDS, type DatedHappening, type StayPeriod } from '@/domain/agenda';
 import { angularDistance, FAMILY_OF_KIND, type PlaceFamily } from '@/domain/globe';
 import { viewOfPlace, type WorldPlaceKind } from '@/domain/worldPlaces';
 import type { EarthPadding } from '@/earth/protocol';
@@ -14,16 +15,19 @@ import { MapButtons, type MapButton } from '@/features/earth/MapButtons';
 import { isRadarKind } from '@/features/radar/radar';
 import { RadarCard } from '@/features/radar/RadarCard';
 import { useGlobeRadar } from '@/features/radar/useGlobeRadar';
+import { findStopPoint } from '@/features/roadtrip/routePoints';
 import { formatCount, t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { setInspirationLiked } from '@/services/inspiration';
 import { CategoryTiles, elevation, IconButton, InfoButton, useBackCloses, useSafeInsets, useTheme, useToast, type CategoryTileOption, type IconName } from '@/ui';
 
+import { AgendaCard } from './AgendaCard';
 import { GlobeCard } from './GlobeCard';
 import { familyCounts, farMarkers, FILTER_ICONS, FILTER_TONES, GLOBE_FILTERS, isFamilyFilter, nearMarkers, type GlobeFilter, type GlobeMarker } from './globeData';
 import { GlobeEarth, HOME, type GlobeEarthHandle, type GlobeSight } from './GlobeEarth';
 import { givePick } from './globePick';
 import { GlobeSearch } from './GlobeSearch';
+import { AGENDA_ZOOM, useGlobeAgenda } from './useGlobeAgenda';
 import { useGlobeFill } from './useGlobeFill';
 
 /** Filtres du haut : l'icône au trait, pleine quand le filtre est choisi. */
@@ -59,8 +63,10 @@ export function GlobeScreen() {
   const me = useCurrentUser();
   const focused = useIsFocused();
   const liked = useSession((state) => (me ? state.inspirationLikedByUser?.[me.id] : undefined)) ?? NONE;
+  const { width, height } = useWindowDimensions();
+  const asked = useLocalSearchParams<{ pick?: string; trip?: string; show?: string }>();
   const globe = useRef<GlobeEarthHandle>(null);
-  const [filter, setFilter] = useState<GlobeFilter>('all');
+  const [filter, setFilter] = useState<GlobeFilter>(asked.trip ? 'agenda' : 'all');
   const [selected, setSelected] = useState<GlobeMarker | null>(null);
   const [near, setNear] = useState(false);
   const [nearCity, setNearCity] = useState<GlobeMarker | null>(null);
@@ -82,12 +88,19 @@ export function GlobeScreen() {
     if (shown) setFilter((current) => (isRadarKind(current) ? 'all' : current));
   }, []);
 
+  const isAgenda = filter === 'agenda';
+  const seenHeight = height - topHeight - cardHeight - spacing.lg - insets.bottom;
+  const agenda = useGlobeAgenda(isAgenda, Math.max(0.3, seenHeight / Math.max(1, width)), { tripId: asked.trip, kind: HAPPENING_KINDS.find((one) => one === asked.show) });
+  const { onSight: agendaSight, pickPeriod, periods, period } = agenda;
+  /** D'où l'on regardait avant de s'approcher d'un événement. */
+  const before = useRef<GlobeSight | null>(null);
+
   const fill = useGlobeFill(filter, plain);
   const shown = plain ? null : fill;
   const base = useMemo(() => farMarkers(filter), [filter]);
   const drawnNear = useMemo(() => (plain ? nearMarkers(filter) : NO_MARKERS), [filter, plain]);
-  const nearList = shown?.near ?? drawnNear;
-  const around = shown?.far ?? base;
+  const nearList = isAgenda ? NO_MARKERS : (shown?.near ?? drawnNear);
+  const around = isAgenda ? agenda.markers : (shown?.far ?? base);
   // Ce que l'on a touché reste à l'écran, même quand la vue d'après ne l'aurait pas gardé.
   const far = useMemo(
     () => (selected && !around.some(({ id }) => id === selected.id) ? [{ ...selected, range: nearList.some(({ id }) => id === selected.id) ? ('far' as const) : ('always' as const) }, ...around] : around),
@@ -99,8 +112,9 @@ export function GlobeScreen() {
     (sight: GlobeSight, news: EarthMapNews) => {
       flightSight(sight, news);
       fillSight(sight, news);
+      agendaSight(sight, news.settled);
     },
-    [flightSight, fillSight],
+    [flightSight, fillSight, agendaSight],
   );
   const padding = useMemo<EarthPadding>(
     () => ({ top: topHeight + flight.headroom, right: 0, bottom: cardHeight + spacing.lg + insets.bottom, left: 0 }),
@@ -115,7 +129,7 @@ export function GlobeScreen() {
       if (isRadarKind(next)) startRadar(next);
       // Une fiche ouverte qui ne correspond plus au tri se referme.
       setSelected((current) => {
-        if (!current || isRadarKind(next)) return null;
+        if (!current || isRadarKind(next) || next === 'agenda' || current.kind === 'event') return null;
         // Les stations de ski ne se voient qu'avec la pastille « Ski ».
         if (current.kind === 'resort') return next === 'ski' ? current : null;
         if (next === 'all' || current.kind === 'spot') return current;
@@ -128,10 +142,11 @@ export function GlobeScreen() {
   );
 
   const pressMarker = useCallback((marker: GlobeMarker) => {
+    if (marker.kind === 'event' && !marker.events) return globe.current?.fly({ lon: marker.lon, lat: marker.lat, zoom: AGENDA_ZOOM }, { ms: 1400 });
     setSelected(marker);
     const zoom = globe.current?.zoom() ?? 0;
     // Un lieu : on le voit déjà. De loin, on s'approche un peu pour détacher l'épingle de ses voisines.
-    if (marker.kind !== 'place') globe.current?.fly({ lon: marker.lon, lat: marker.lat, zoom: Math.max(zoom, 4.2) }, { ms: 900 });
+    if (marker.kind !== 'place' && marker.kind !== 'event') globe.current?.fly({ lon: marker.lon, lat: marker.lat, zoom: Math.max(zoom, 4.2) }, { ms: 900 });
   }, []);
 
   /** Le grand voyage : l'espace, les nuages, puis la ville et son nom en grand. */
@@ -165,6 +180,13 @@ export function GlobeScreen() {
 
   const pickPlace = useCallback(
     (marker: GlobeMarker, kind: WorldPlaceKind) => {
+      if (isAgenda) {
+        // On cherche une ville pour savoir ce qui s'y passe : les deux prochaines semaines, vues d'assez haut.
+        pickPeriod('soon');
+        setSelected(null);
+        const { zoom } = viewOfPlace(kind);
+        return flyTo(marker, { zoom: Math.min(zoom, AGENDA_ZOOM), pitch: 0 });
+      }
       if (marker.kind === 'resort') setFilter('ski');
       else if (marker.kind === 'city' || marker.kind === 'idea') setFilter('all');
       // On cherchait un endroit : le radar se range.
@@ -173,7 +195,61 @@ export function GlobeScreen() {
       setSelected(marker);
       flyTo(marker, viewOfPlace(kind));
     },
-    [flyTo, stopRadar],
+    [flyTo, isAgenda, pickPeriod, stopRadar],
+  );
+
+  const goToStay = useCallback(
+    (stay: StayPeriod, opening = false) => {
+      void findStopPoint(stay.place).then(
+        (point) => {
+          if (point) globe.current?.fly({ lon: point.longitude, lat: point.latitude, zoom: AGENDA_ZOOM, pitch: 0 }, opening ? { voyage: true, name: stay.place } : { ms: 1600 });
+          else toast.show(t('globe.searchNone'));
+        },
+        () => undefined,
+      );
+    },
+    [toast],
+  );
+  const showPeriod = useCallback(
+    (stay: StayPeriod | null) => {
+      setSelected(null);
+      pickPeriod(stay?.id ?? 'soon');
+      if (stay) goToStay(stay);
+    },
+    [goToStay, pickPeriod],
+  );
+  // Ouvert depuis un voyage : on y va tout de suite, à ses dates.
+  const arrived = useRef(false);
+  useEffect(() => {
+    const stay = isAgenda && asked.trip ? periods.find(({ id }) => id === period) : undefined;
+    if (arrived.current || !stay) return;
+    arrived.current = true;
+    goToStay(stay, true);
+  }, [asked.trip, goToStay, isAgenda, period, periods]);
+
+  const seeEvent = useCallback(
+    (item: DatedHappening) => {
+      const { latitude: lat, longitude: lon } = item.point;
+      const sight = globe.current?.sight() ?? null;
+      before.current ??= sight;
+      setSelected((current) => current ?? agenda.markers.find((marker) => marker.events?.some(({ id }) => id === item.id)) ?? null);
+      globe.current?.fly({ lon, lat, zoom: Math.max(sight?.zoom ?? 0, 14), pitch: 0 }, { ms: 900 });
+    },
+    [agenda.markers],
+  );
+  const seeAllEvents = useCallback(() => {
+    setSelected(null);
+    const from = before.current;
+    before.current = null;
+    if (from) globe.current?.fly({ lon: from.lon, lat: from.lat, zoom: from.zoom }, { ms: 900 });
+  }, []);
+  const seeAgendaHere = useCallback(
+    (marker: GlobeMarker) => {
+      pickPeriod('soon');
+      pickFilter('agenda');
+      globe.current?.fly({ lon: marker.lon, lat: marker.lat, zoom: AGENDA_ZOOM, pitch: 0 }, { ms: 1400 });
+    },
+    [pickFilter, pickPeriod],
   );
 
   const surprise = useCallback(() => {
@@ -183,7 +259,7 @@ export function GlobeScreen() {
   }, [pickPlace, selected]);
 
   // Ouvert depuis « Où et quand ? » : l'endroit choisi y revient, sans ouvrir un deuxième voyage.
-  const picking = useLocalSearchParams<{ pick?: string }>().pick === '1';
+  const picking = asked.pick === '1';
   const createTrip = useCallback(
     (destination: string) => {
       if (picking && router.canGoBack() && givePick(destination)) return router.back();
@@ -269,7 +345,7 @@ export function GlobeScreen() {
         look={photo ? 'photo' : 'drawn'}
         padding={padding}
         onPressMarker={pressMarker}
-        onPressBackground={() => (kind === null ? setSelected(null) : aboard ? undefined : radar.choose(null))}
+        onPressBackground={() => (isAgenda ? seeAllEvents() : kind === null ? setSelected(null) : aboard ? undefined : radar.choose(null))}
         onNearChange={setNear}
         onCityChange={setNearCity}
         onArrived={haptics.success}
@@ -288,7 +364,17 @@ export function GlobeScreen() {
         <MapButtons buttons={aboard ? [] : looks} />
       </View>
       <View style={[styles.card, { left: spacing.md, right: spacing.md, bottom: spacing.sm + insets.bottom }]} pointerEvents="box-none">
-        {kind === null ? (
+        {isAgenda ? (
+          <AgendaCard
+            agenda={agenda}
+            venue={selected?.events ? selected : null}
+            info={<InfoButton title={t('globe.filters.agenda')} lines={[t('agenda.help'), t('agenda.helpSource'), t('agenda.helpCheck')]} testID="globe-agenda-info" />}
+            onPeriod={showPeriod}
+            onPick={seeEvent}
+            onAll={seeAllEvents}
+            onLayout={onCardLayout}
+          />
+        ) : kind === null ? (
           <GlobeCard
             marker={selected}
             summary={summary}
@@ -302,6 +388,7 @@ export function GlobeScreen() {
             createLabel={t(picking ? 'globe.pick' : 'globe.createTrip')}
             onToggleLike={toggleLike}
             onPickFamily={(family: PlaceFamily) => pickFilter(filter === family ? 'all' : family)}
+            onAgenda={seeAgendaHere}
             onLive={(network) => router.push(`/live/${network}`)}
             onLayout={onCardLayout}
           />

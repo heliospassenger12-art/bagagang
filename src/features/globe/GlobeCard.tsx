@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { catalogPlacesOf } from '@/data/catalog';
@@ -6,10 +6,13 @@ import { ALL_COUNTRIES, DESTINATIONS, placeInCountry, writtenPlace } from '@/dat
 import type { LiveNetwork } from '@/data/transport/liveNetworks';
 import { cityNetworkAt, cityNetworkOf, isLive, type PlanNetwork } from '@/data/transport/planNetworks';
 import { findDestination, normalizeDestination } from '@/domain/destinations';
+import { soonWindow, viewAround } from '@/domain/agenda';
+import { todayISO } from '@/domain/dates';
 import { PLACE_FAMILIES, type PlaceFamily } from '@/domain/globe';
 import { TOWN_KM, type FillTown } from '@/domain/globeFill';
 import { shortPlaceName } from '@/domain/placeNames';
 import { regionBeside } from '@/domain/towns';
+import { useHappenings } from '@/features/agenda/useHappenings';
 import { skiAltitudeLabel } from '@/features/discover/skiDisplay';
 import { formatCount, t, tn } from '@/i18n';
 import { townBeside } from '@/services/globeFill';
@@ -38,6 +41,8 @@ interface GlobeCardProps {
   onPickFamily: (family: PlaceFamily) => void;
   /** Ses bus et ses trams, là où ils roulent, ou le plan de ses lignes. */
   onLive: (networkId: string) => void;
+  /** Ce qui s'y passe dans les deux prochaines semaines. */
+  onAgenda: (marker: GlobeMarker) => void;
   onLayout: (event: LayoutChangeEvent) => void;
 }
 
@@ -70,8 +75,19 @@ function useTownOf(marker: GlobeMarker | null): GlobeMarker | null {
   return spot && found?.id === spot.id ? { ...spot, kind: 'town', town: found.town } : marker;
 }
 
+/** Pas plus que ce que le globe montrera en arrivant (`AGENDA_ZOOM`). */
+const AGENDA_KM = 12;
+
+/** « 42 événements d'ici 2 semaines » : on touche, le globe les montre tous. Rien à montrer, rien d'écrit. */
+function AgendaEntry({ marker: { lat, lon, label }, onPress }: { marker: GlobeMarker; onPress: () => void }) {
+  const view = useMemo(() => viewAround({ latitude: lat, longitude: lon }, AGENDA_KM), [lat, lon]);
+  const { list } = useHappenings(view, soonWindow(todayISO()));
+  if (list.length === 0) return null;
+  return <Button title={tn('agenda.entryCount', list.length, { count: formatCount(list.length) })} icon="calendar" size="sm" variant="tonal" onPress={onPress} accessibilityLabel={t('agenda.entryA11y', { name: label })} testID="globe-agenda-here" />;
+}
+
 /** Fiche du bas : la ville, l'idée ou le lieu choisi sur le globe (ou une simple invitation à toucher). */
-export function GlobeCard({ marker: touched, summary, info, filter, liked, onClose, onSeePlaces, onCreateTrip, createLabel, picking, onToggleLike, onPickFamily, onLive, onLayout }: GlobeCardProps) {
+export function GlobeCard({ marker: touched, summary, info, filter, liked, onClose, onSeePlaces, onCreateTrip, createLabel, picking, onToggleLike, onPickFamily, onLive, onAgenda, onLayout }: GlobeCardProps) {
   const { colors, spacing, radius } = useTheme();
   const marker = useTownOf(touched);
   const frame = [
@@ -96,6 +112,7 @@ export function GlobeCard({ marker: touched, summary, info, filter, liked, onClo
     );
   }
 
+  const happening = marker.kind === 'city' || marker.kind === 'town' || marker.kind === 'spot' ? <AgendaEntry marker={marker} onPress={() => onAgenda(marker)} /> : null;
   /** Le grand voyage vers cet endroit : l'espace, les nuages, puis son nom en grand. */
   const fly = <IconButton icon="airplane" tone="primary" filled onPress={() => onSeePlaces(marker)} accessibilityLabel={t('globe.flyTo', { name: marker.label })} testID="globe-fly" />;
   const close = <IconButton icon="close" size="sm" onPress={onClose} accessibilityLabel={t('globe.close')} testID="globe-card-close" />;
@@ -153,6 +170,7 @@ export function GlobeCard({ marker: touched, summary, info, filter, liked, onClo
             />
           ))}
         </ScrollView>
+        {happening}
         <View style={[styles.row, { gap: spacing.sm }]}>
           <Button title={t('globe.seePlaces')} size="sm" variant={picking ? 'secondary' : 'primary'} onPress={() => onSeePlaces(marker)} style={styles.flex} testID="globe-see-places" />
           <Button
@@ -266,6 +284,7 @@ export function GlobeCard({ marker: touched, summary, info, filter, liked, onClo
           {fly}
           {close}
         </View>
+        {happening}
         <Button title={createLabel} size="sm" onPress={() => onCreateTrip(placeInCountry(marker.label, marker.detail?.split(', ').at(-1) ?? ''))} testID="globe-create-trip" />
       </View>
     );

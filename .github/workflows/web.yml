@@ -11,9 +11,9 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
-  # Deux fois par semaine, pour refaire les plans de bus qui vont finir (étape « Renouveler les plans de lignes »).
+  # Chaque nuit : l'agenda des sorties change tous les jours, et les plans de bus qui vont finir sont refaits.
   schedule:
-    - cron: '17 3 * * 1,4'
+    - cron: '17 3 * * *'
 
 # Par défaut, lecture seule. Seule l'étape de mise en ligne reçoit le droit de publier : le code
 # téléchargé pendant la construction (dépendances) ne peut donc rien publier lui-même.
@@ -68,6 +68,17 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: npx jest src/domain/fixtures --silent || (git clean -fdq public/matchs; git checkout -- public/matchs)
+      # Concerts, spectacles, fêtes… des offices de tourisme. Source en panne : ce que le site montrait déjà.
+      - name: Relever l'agenda
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          SITE: https://${{ steps.pages.outputs.host }}${{ steps.pages.outputs.base_path }}
+        run: python3 -I docs/agenda/relever.py --site "$SITE"
+      - name: Vérifier l'agenda
+        continue-on-error: true
+        timeout-minutes: 3
+        run: npx jest src/domain/agenda --silent || rm -rf public/agenda
       - name: Construire la version web
         env:
           EXPO_BASE_URL: ${{ steps.pages.outputs.base_path }}

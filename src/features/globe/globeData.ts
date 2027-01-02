@@ -1,6 +1,7 @@
 import { ALL_CATALOG_PLACES, CATALOG_CITIES, catalogPlacesOf } from '@/data/catalog';
 import { INSPIRATION } from '@/data/inspirationThemes';
 import { skiResorts } from '@/data/ski';
+import type { DatedHappening } from '@/domain/agenda';
 import { FAMILY_OF_KIND, PLACE_FAMILIES, type GlobePin, type PlaceFamily } from '@/domain/globe';
 import { closeWeight, townWeight, type FillFile, type FillTown } from '@/domain/globeFill';
 import type { InspirationDestination } from '@/domain/inspiration';
@@ -13,10 +14,10 @@ import { FAMILY_ICONS } from '@/features/earth/placePin';
 import { isRadarKind, RADAR_KINDS, type RadarKind } from '@/features/radar/radar';
 import type { GlobePinColor, IconName, Tone } from '@/ui';
 
-/** Ce que le globe montre : tout, les idées de voyage, ce qui vole ou roule en ce moment, les stations de ski, ou une seule famille de lieux. */
-export type GlobeFilter = 'all' | 'ideas' | RadarKind | 'ski' | PlaceFamily;
+/** Ce que le globe montre : tout, ce qui se passe à des dates, les idées de voyage, ce qui vole ou roule en ce moment, les stations de ski, ou une seule famille de lieux. */
+export type GlobeFilter = 'all' | 'agenda' | 'ideas' | RadarKind | 'ski' | PlaceFamily;
 
-export const GLOBE_FILTERS: readonly GlobeFilter[] = ['all', 'ideas', ...RADAR_KINDS, 'ski', ...PLACE_FAMILIES];
+export const GLOBE_FILTERS: readonly GlobeFilter[] = ['all', 'agenda', 'ideas', ...RADAR_KINDS, 'ski', ...PLACE_FAMILIES];
 
 /** Vrai pour une famille de lieux (monuments, musées…), faux pour « Tout », « Idées », « Avions », « Trains » et « Ski ». */
 export function isFamilyFilter(filter: GlobeFilter): filter is PlaceFamily {
@@ -25,6 +26,7 @@ export function isFamilyFilter(filter: GlobeFilter): filter is PlaceFamily {
 
 export const FILTER_ICONS: Record<GlobeFilter, IconName> = {
   all: 'earth',
+  agenda: 'calendar',
   ideas: 'heart',
   planes: 'airplane',
   trains: 'train',
@@ -35,6 +37,7 @@ export const FILTER_ICONS: Record<GlobeFilter, IconName> = {
 /** Couleur de l'icône de chaque filtre. */
 export const FILTER_TONES: Record<GlobeFilter, Tone> = {
   all: 'primary',
+  agenda: 'accent',
   ideas: 'accent',
   planes: 'primary',
   trains: 'primary',
@@ -50,8 +53,8 @@ export const FILTER_TONES: Record<GlobeFilter, Tone> = {
 
 /** Une épingle prête à dessiner. */
 export interface GlobeMarker extends GlobePin {
-  /** `stop` : étape d'un road trip (son numéro est dans `count`). `resort` : station de ski. `spot` : endroit cherché. `town` : ville sans guide. */
-  kind: 'city' | 'town' | 'idea' | 'place' | 'stop' | 'resort' | 'spot';
+  /** `stop` : étape d'un road trip (son numéro est dans `count`). `resort` : station de ski. `spot` : endroit cherché. `town` : ville sans guide. `event` : ce qui se passe là. */
+  kind: 'city' | 'event' | 'town' | 'idea' | 'place' | 'stop' | 'resort' | 'spot';
   label: string;
   /** `spot` : sa région et son pays. */
   detail?: string;
@@ -65,6 +68,8 @@ export interface GlobeMarker extends GlobePin {
   resort?: SkiResort | null;
   /** Une ville du globe et ce qu'elle a autour d'elle (`city` : aussi quand nos guides la connaissent). */
   town?: FillTown;
+  /** `event` : ce qui s'y passe aux dates choisies ; absent vu de loin. */
+  events?: readonly DatedHappening[];
   /** D'où on la voit ; par défaut, une ville de loin et le reste toujours. */
   range?: 'far' | 'near' | 'always';
 }
@@ -120,8 +125,8 @@ const GUIDE_WEIGHT = 48;
 /** Épingles vues de loin : les villes du catalogue et les idées de « Où partir ? », ou les stations de ski. */
 export function farMarkers(filter: GlobeFilter): GlobeMarker[] {
   if (filter === 'ski') return skiMarkers();
-  // Le radar a la carte pour lui seul.
-  if (isRadarKind(filter)) return [];
+  // Le radar et l'agenda ont la carte pour eux seuls.
+  if (isRadarKind(filter) || filter === 'agenda') return [];
   const out: GlobeMarker[] = [];
   if (filter !== 'ideas') {
     for (const city of CATALOG_CITIES) {
@@ -170,7 +175,7 @@ export function farMarkers(filter: GlobeFilter): GlobeMarker[] {
 
 /** Épingles vues de près : les lieux du catalogue (d'une famille, ou tous). */
 export function nearMarkers(filter: GlobeFilter): GlobeMarker[] {
-  if (filter === 'ideas' || filter === 'ski' || isRadarKind(filter)) return [];
+  if (filter === 'ideas' || filter === 'ski' || filter === 'agenda' || isRadarKind(filter)) return [];
   const out: GlobeMarker[] = [];
   for (const place of ALL_CATALOG_PLACES) {
     const family = FAMILY_OF_KIND[place.kind];

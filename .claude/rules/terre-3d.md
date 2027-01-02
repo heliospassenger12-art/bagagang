@@ -51,7 +51,12 @@ paths:
   les fichiers des voyages. De loin, restos et sorties = le nombre qu'en a chaque ville à moins de 10 km ; le reste = des épingles. Une épingle `soft` sans place devient un petit point
   que l'on peut toucher (`pinDots`), jamais un compte. Un lieu lu dans un étage n'a pas de renommée avant `fillDetails`. Étage 0 : jamais un pays de `NOT_PUSHED` ni un volcan.
   La fiche d'un lieu montre l'auteur et la licence de sa photo (`GlobePlaceCard`).
-  Aucune donnée personnelle sur le globe ; « Ça me tente » range l'idée comme « Où partir ? » (sur le téléphone).
+- **« Ça se passe » sur le globe** (2/01, demandé : « coordonne les événements… avec les dates sur le globe ») : filtre `agenda` (`useGlobeAgenda.ts`, `AgendaCard.tsx`, `src/domain/agenda.ts`).
+  Dates : « 2 semaines » (ville cherchée sans voyage), ou chaque séjour, chaque étape de road trip avec SES dates (`stayPeriods`). `/globe?trip=<id>[&show=match]` y vole tout de suite.
+  La liste est EXACTEMENT ce que la carte montre (`seenView`), dès le zoom 7,5 ; plus haut, `public/agenda/loin.json` dit seulement où il se passe quelque chose.
+  Sources réunies (`mergeHappenings`, jamais deux fois le même match) : `public/matchs`, `public/agenda` (France, `docs/agenda/README.md`), fêtes de l'année (sans jour inventé). À l'étranger sans source : le dire.
+  Les voyages et leurs dates restent sur le téléphone : seules les cases de la carte sont lues. L'entrée de la fiche d'une ville (`globe-agenda-here`) ne compte pas plus que ce que le globe montrera.
+  Aucune autre donnée personnelle sur le globe ; « Ça me tente » range l'idée comme « Où partir ? » (sur le téléphone).
   Le point d'une idée vient de sa fiche Wikidata (`point`, ou `pointFrom` dans `inspiration.json`).
 
   « Placer sur la carte » (`PointChooser`, le même partout) ouvre la Terre en 3D vue du dessus (`PointPickerMap` ; les cartes ne voient que
