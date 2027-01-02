@@ -99,7 +99,7 @@ export interface GlobeAgenda {
 }
 
 /**
- * « Ça se passe » sur le globe : aux dates d'un voyage, de chaque étape, ou des deux prochaines semaines. La liste est exactement ce que la carte
+ * « En ce moment » sur le globe : aux dates d'un voyage, de chaque étape, ou des deux prochaines semaines. La liste est exactement ce que la carte
  * montre. Les voyages et leurs dates restent sur le téléphone : seules les cases de la carte sont lues.
  */
 export function useGlobeAgenda(active: boolean, tall: number, asked: { tripId?: ID; kind?: HappeningKind }): GlobeAgenda {

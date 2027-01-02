@@ -27,13 +27,13 @@ paths:
 
 - **Explorer = une question et de grandes images** (29/12, choix du propriétaire ; « Activités » / « Découvrir » dans ce document = cet onglet) :
   « Envie de quoi à Annecy ? » (`DiscoverScreen`), une recherche, « Surprends-moi ! » (les idées une par une), puis une image par FAMILLE (`src/domain/families.ts` :
-  À voir, Bien manger, Nature, S'amuser, Sortir, Se détendre, Shopping, « Ça se passe » ; Neige, « Pour le gang » et « Avec un enfant » seulement s'il y a lieu).
+  À voir, Bien manger, Nature, S'amuser, Sortir, Se détendre, Shopping, « En ce moment » ; Neige, « Pour le gang » et « Avec un enfant » seulement s'il y a lieu).
   Des couleurs franches (demande du 28/12, « trop fade ») : haut de page Lagon, « Surprends-moi ! » Soleil, une couleur par famille (`src/ui/familyColors.ts`, contraste testé).
   Les anciens volets (Idées, Agenda, Pratique, Envies) perdaient les gens : ne pas les remettre, ni rien ajouter à cette page. Une image ouvre SA page
   (`FamilyScreen`, `/discover/family?f=see&around=…`) : pastilles par genre, liste, « Filtres » derrière une icône. En haut à droite : la CARTE (`ExplorerMap`, dans
   l'onglet : la ville en 3D, une famille à la fois, une carte par épingle en bas ; le lieu regardé est corail des deux côtés, bord de sa carte et épingle, demande du 28/12 : faire défiler la bande
   allume l'épingle et y amène la ville, toucher l'épingle amène sa carte ; la carte ne se recadre JAMAIS toute seule une fois déplacée au doigt, `useHeldFrame`) et le CŒUR (`/wishes`, avec l'accord du gang). `useExplorer` donne les lieux aux trois.
-  LA CARTE EST DANS CHAQUE ONGLET (demande du 1er janvier 2027) : « Que faire à… », chaque famille, « Ça se passe » (théâtres, cinémas, salles, stades), matchs et excursions ont le
+  LA CARTE EST DANS CHAQUE ONGLET (demande du 1er janvier 2027) : « Que faire à… », chaque famille, « En ce moment » (théâtres, cinémas, salles, stades), matchs et excursions ont le
   même bouton rond (`familyMapPath`, `&map=`) ; elle montre exactement les lieux de la liste, triés et filtrés pareil (`listed`), et le retour ramène à la liste.
   Les pages de famille (31/12, « refais la DA de ce menu ») : de grandes images encadrées d'une couleur franche, le premier lieu en grand s'il a sa photo, puis deux par ligne
   (`PlaceTiles` / `PlaceTile`, aussi pour la recherche et les goûts du gang) ; genres en grosses pastilles à icône de couleur (`KindPill`). JAMAIS revenir aux cartes blanches en liste.
@@ -167,7 +167,7 @@ paths:
 
 - **Rendez-vous éphémères** (`src/domain/seasonalEvents.ts`, `SeasonalEventsBlock`, `SeasonalEventCard`) : fêtes,
   festivals, marchés de Noël, compétitions… rangés À PART des lieux « Toute l'année », avec l'étiquette
-  « Éphémère » : « Pendant votre séjour » (ceux qui croisent les dates ; Explorer › « Ça se passe ») et « Dans l'année »
+  « Éphémère » : « Pendant votre séjour » (ceux qui croisent les dates ; Explorer › « En ce moment ») et « Dans l'année »
   (bloc rangé). `src/data/catalog/seasonalEvents.ts` est GÉNÉRÉ par `docs/destinations/events.py` depuis
   `events.json` : chaque ligne cite MOT POUR MOT la phrase de l'article Wikipédia (fr) qui donne la période, et
   le programme refuse la ligne si la phrase n'y est pas. Ne jamais l'éditer à la main ni écrire une période de
@@ -177,7 +177,7 @@ paths:
   Hors des villes du catalogue (Amérique), la ligne d'`events.json` porte `place {nom, pays, lat, lon}` : la fête se montre à tout séjour à moins de
   40 km (`eventsNear`, `EVENT_KM`), et s'affiche même si la ville n'est pas au catalogue (`EventsList` : ne jamais remettre la condition `city ?`).
   Une tour est un monument (« À voir »), jamais de la nature. Le genre écrit dans `docs/villes/connus.json` l'emporte sur celui de Wikidata.
-  « Sorties à vos dates » (2/01, `StayHappenings`, même page) : concerts, spectacles, marchés… de l'agenda des offices de tourisme, France seulement, à 25 km ; les matchs restent dans « Matchs ».
+  « Sorties à vos dates » (2/01, `StayHappenings`, même page) : concerts, spectacles, marchés… de l'agenda des offices de tourisme (France, et quatre agendas officiels d'Europe), à 25 km ; les matchs restent dans « Matchs ».
   Compétition où le public peut s'inscrire : `join` (« À regarder ou à faire »). Ce qui change chaque semaine
   (boutiques éphémères, matchs, courses) n'a pas de source libre : grandes images d'`EventsList` =
   recherches web neutres (sujet, lieu, mois ; rien sur la personne), jamais une boutique ou un match inventé.
@@ -205,9 +205,9 @@ paths:
   Rendez-vous → retour est toujours réservé (jamais « en fond », même au-delà de 12 h ; plusieurs jours : chaque jour). Billet relié par
   `attachTicketToEvent` (`/tickets/new?event=<id>`) : il garde son propre partage. « À emporter » → sa valise (`addToPackingList`, sans
   doublon). Prix : `/expense/new?event=<id>`. Itinéraire : ouvert seulement au toucher. « Trouver une excursion »
-  (`/trip/<id>/discover/excursions` ; entrées : Programme, Explorer › « Ça se passe », thèmes « Dehors » et « Sensations ») : recherches web
+  (`/trip/<id>/discover/excursions` ; entrées : Programme, Explorer › « En ce moment », thèmes « Dehors » et « Sensations ») : recherches web
   neutres, et `office=guide` / `shop=travel_agency` d'OpenStreetMap (part `guide` du catalogue du séjour), jamais déduit d'un nom.
-  **« Ça se passe » et « Excursions » ont l'allure d'Explorer** (demande du 28/12, « autant que « envies » ») : `PicturePage` (haut en couleur, grand titre), `PictureGrid`
+  **« En ce moment » et « Excursions » ont l'allure d'Explorer** (demande du 28/12, « autant que « envies » ») : `PicturePage` (haut en couleur, grand titre), `PictureGrid`
   et `PictureTile` (dessin, nom sur une couleur franche de `outingColors`, petite flèche = page web). Jamais revenir aux listes de pastilles grises, ni montrer deux fois
   « Matchs ». Les sorties suivent le lieu et la saison (`excursionKindsFor` : neige en hiver dans le Grand Nord ou à moins de
   25 km d'une station, safari en Afrique (en tête) et en Asie du Sud seulement ; 31/12 : Lyon proposait des chiens de traîneau).

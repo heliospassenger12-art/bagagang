@@ -431,7 +431,7 @@ export const discover = {
   explore: {
     question: 'Envie de quoi {at} ?',
     questionHere: 'Envie de quoi ?',
-    eventsAt: 'Ça se passe {at}',
+    eventsAt: 'En ce moment {at}',
     surprise: 'Surprends-moi !',
     surpriseHint: 'Des idées une par une',
     search: 'Un lieu, une idée…',
@@ -457,7 +457,7 @@ export const discover = {
     relax: 'Se détendre',
     shop: 'Shopping',
     snow: 'Neige',
-    events: 'Ça se passe',
+    events: 'En ce moment',
     gang: 'Pour le gang',
     all: 'Toutes les idées',
     access: 'Accessible en fauteuil',

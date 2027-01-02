@@ -1,5 +1,5 @@
 /**
- * « Ça se passe » : matchs, concerts, spectacles, fêtes… à un endroit, pendant des dates. Logique PURE, testée dans agenda.test.ts.
+ * « En ce moment » : matchs, concerts, spectacles, fêtes… à un endroit, pendant des dates. Logique PURE, testée dans agenda.test.ts.
  *
  * Trois sources réunies : les matchs (`fixtures.ts`), l'agenda des offices de tourisme français (`docs/agenda/relever.py`, rangé dans
  * `public/agenda/`) et les grands rendez-vous de chaque année (`seasonalEvents.ts`). Rien n'est inventé : une date pas encore sûre, ou

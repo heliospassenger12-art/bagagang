@@ -44,7 +44,7 @@ export interface ExplorerMapProps {
   answer: SearchAnswer | null;
   onQuery: (text: string) => void;
   onTiles: () => void;
-  /** Ouverte depuis une liste (« À voir », « Ça se passe »…) : ses lieux à elle, tels qu'elle les a triés. */
+  /** Ouverte depuis une liste (« À voir », « En ce moment »…) : ses lieux à elle, tels qu'elle les a triés. */
   listed?: { key: ExploreKey; places: RankedPlace[]; name?: string };
   /** Plein écran, sans la barre d'onglets en dessous. */
   bottom?: number;

@@ -16,7 +16,7 @@ import type { DiscoverData } from './useDiscoverData';
 
 /**
  * Suite de « Ça vous tente ? » pour les envies d'événements : ce qui a une DATE n'est pas une carte à glisser.
- * Une ligne par envie, vers ce que l'app sait vraiment : « Matchs à voir », « Ça se passe » dans Explorer, ou une
+ * Une ligne par envie, vers ce que l'app sait vraiment : « Matchs à voir », « En ce moment » dans Explorer, ou une
  * recherche web neutre pour les concerts. (Théâtres et cinémas sont des lieux : ils sont déjà dans les cartes.)
  */
 export function EventTastesCard({ tripId, tastes, data }: { tripId: ID; tastes: readonly EventTaste[]; data: DiscoverData }) {

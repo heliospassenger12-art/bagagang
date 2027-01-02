@@ -1,4 +1,4 @@
-/** « Ça se passe » : matchs, concerts, fêtes… pendant des dates, sur le globe et dans le voyage. */
+/** « En ce moment » : matchs, concerts, fêtes… pendant des dates, sur le globe et dans le voyage. */
 export const agenda = {
   kind: {
     match: 'Sport',
@@ -34,7 +34,7 @@ export const agenda = {
   stayA11y: '{place}, {dates}',
   count: { one: '{count} événement', other: '{count} événements' },
   closer: 'Approchez-vous d’une ville, ou cherchez la vôtre.',
-  noneFar: 'Rien de relevé ici à ces dates. Hors de France, le globe connaît les matchs et les grandes fêtes.',
+  noneFar: 'Rien de relevé ici à ces dates. Hors de France, le globe connaît surtout les matchs et les grandes fêtes.',
   offline: 'Pas de réponse. Vérifiez votre connexion.',
   loading: 'Recherche…',
   all: 'Tout voir',
@@ -42,12 +42,12 @@ export const agenda = {
   fold: 'Réduire la liste',
   unfold: 'Ouvrir la liste',
   help: 'Le globe montre ce qui se passe à vos dates : celles de chaque voyage et de chaque étape, ou les deux prochaines semaines. La liste suit la carte.',
-  helpSource: 'Sorties en France : offices de tourisme (DATAtourisme, Licence Ouverte), relues chaque jour. Matchs : Wikipédia (CC BY-SA), openfootball, OpenLigaDB (ODbL). Grandes fêtes : Wikipédia. Hors de France, les concerts manquent encore.',
+  helpSource: 'Sorties en France : offices de tourisme (DATAtourisme, Licence Ouverte), relues chaque jour. Ailleurs, seulement Helsinki (Linked Events, CC BY), Madrid (mairie de Madrid, datos.madrid.es), Berlin (Kulturdaten.Berlin) et le Tyrol du Sud (Open Data Hub). Matchs : Wikipédia (CC BY-SA), openfootball, OpenLigaDB (ODbL). Grandes fêtes : Wikipédia.',
   helpCheck: 'Vérifiez toujours la date sur la page de l’événement. Vos voyages restent sur votre téléphone.',
   entryCount: { one: '{count} événement d’ici 2 semaines', other: '{count} événements d’ici 2 semaines' },
   entryA11y: 'Voir ce qui se passe à {name} dans les deux prochaines semaines',
   during: 'Sorties à vos dates',
   onGlobe: 'Voir sur le globe, à vos dates',
   creditMatches: 'Vérifiez la date avant d’acheter. Calendriers : Wikipédia (CC BY-SA), openfootball, OpenLigaDB (ODbL), offices de tourisme (DATAtourisme, Licence Ouverte)',
-  credit: 'Vérifiez la date avant d’y aller. Offices de tourisme : DATAtourisme, Licence Ouverte',
+  credit: 'Vérifiez la date avant d’y aller. Sources : DATAtourisme (Licence Ouverte), Linked Events (CC BY), mairie de Madrid, Kulturdaten.Berlin, Open Data Hub',
 };

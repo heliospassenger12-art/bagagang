@@ -41,7 +41,7 @@ interface Idea extends Rule {
   outside?: true;
   /** Une urgence : les numéros sont dans l'app. */
   emergency?: true;
-  /** Ce qui a une date se trouve sous « Ça se passe ». */
+  /** Ce qui a une date se trouve sous « En ce moment ». */
   dated?: true;
 }
 

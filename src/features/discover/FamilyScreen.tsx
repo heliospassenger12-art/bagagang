@@ -57,7 +57,7 @@ const STICKERS: Readonly<Record<ExploreKey, PictureStickerId>> = {
   snow: 'chalet', gang: 'crew', all: 'beacon', access: 'crew', baby: 'parasol', child: 'cones', pet: 'campfire',
 };
 
-/** « Ça se passe » sur la carte : là où il se passe quelque chose. Les rendez-vous d'une ville, eux, n'ont pas d'adresse. */
+/** « En ce moment » sur la carte : là où il se passe quelque chose. Les rendez-vous d'une ville, eux, n'ont pas d'adresse. */
 const STAGES: readonly PlaceKind[] = ['theatre', 'opera', 'cinema', 'artsCentre'];
 const bare = ({ place, distanceMeters }: { place: Place; distanceMeters: number }): RankedPlace => ({ place, distanceMeters, score: 0, likedBy: [], matchedThemes: [], wishedBy: [], mustBy: [], maybeBy: [] });
 /** En dessous, l'autocollant laisse sa place au nom de la page. */

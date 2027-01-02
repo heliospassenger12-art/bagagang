@@ -1,7 +1,20 @@
-# L'agenda des sorties (« Ça se passe »)
+# L'agenda des sorties (« En ce moment »)
 
 `relever.py` lit les « fêtes et manifestations » de **DATAtourisme** (ADN Tourisme et les offices de tourisme, [data.gouv.fr](https://www.data.gouv.fr/datasets/5b598be088ee387c0c353714/),
-**Licence Ouverte**, gratuit, sans clé ni compte, refait chaque jour) et range `public/agenda/`. FRANCE seulement.
+**Licence Ouverte**, gratuit, sans clé ni compte, refait chaque jour) et range `public/agenda/`.
+
+Hors de France (`ailleurs.py`, 2/01/2027), les agendas OFFICIELS ouverts, sans clé :
+
+| Où | Source | Licence |
+| --- | --- | --- |
+| Helsinki, Espoo, Vantaa | [Linked Events](https://api.hel.fi/linkedevents/v1/), par mots-clés (concerts, spectacles, expositions…) | CC BY 4.0 |
+| Madrid | [datos.madrid.es](https://datos.madrid.es/), agenda de la mairie | réutilisation libre, source citée |
+| Berlin | [Kulturdaten.Berlin](https://kulturdaten.berlin/) ; points des adresses dans `berlin.json` (`berlin.py`, OpenStreetMap, ODbL) | CC0 |
+| Tyrol du Sud | [Open Data Hub](https://opendatahub.com/), fiches marquées CC0 seulement ; genre lu dans le titre | CC0 |
+
+Les titres restent dans la langue de la source (français, sinon anglais, sinon la langue du lieu). Ateliers, cours et clubs d'habitués : écartés. Chaque
+source est lue une fois par jour au plus (`index.json › ailleurs`), et reprise du site si elle est en panne. Le Luxembourg (data.public.lu) ne répondait
+pas. Ajouter un pays : une fonction et une ligne dans `ELSEWHERE`, l'hôte autorisé, le crédit dans `src/i18n/fr/agenda.ts`.
 
     python3 -I docs/agenda/relever.py [--site https://…] [--fichier chemin.csv]
 

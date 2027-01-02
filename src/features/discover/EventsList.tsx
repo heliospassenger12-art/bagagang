@@ -21,7 +21,7 @@ import { useWishShare } from './useWishShare';
 const ART: Record<LiveSearch, string> = { concerts: 'concert', matches: 'stadium', popup: 'popupShop', races: 'cityRun' };
 
 /**
- * « Ça se passe » : les rendez-vous du séjour, l'agenda des offices de tourisme (France), puis de grandes images. Cet agenda ne dit pas tout, et
+ * « En ce moment » : les rendez-vous du séjour, l'agenda des offices de tourisme (France), puis de grandes images. Cet agenda ne dit pas tout, et
  * rien ailleurs : l'app n'invente rien, chaque image ouvre une recherche web neutre (sujet, lieu, mois du séjour ; rien sur la personne).
  */
 export function EventsList({ ctx, explorer }: { ctx: TripContext; explorer: Explorer }) {

@@ -37,7 +37,7 @@ const ROUND: readonly { fill: string; ink: string }[] = [
 ];
 export const roundColor = (index: number) => ROUND[index % ROUND.length]!;
 
-/** Les images de « Ça se passe » et des excursions. */
+/** Les images de « En ce moment » et des excursions. */
 export const outingColors = {
   concerts: { fill: '#7B4FC9', ink: LIGHT },
   matches: { fill: '#3A964A', ink: LIGHT },

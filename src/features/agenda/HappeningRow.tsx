@@ -14,7 +14,7 @@ import { HAPPENING_ICONS, happeningArt, happeningKind, happeningWhen } from './a
 /** Sa page, ou, quand la source n'en donne pas, une recherche web neutre (son titre, l'année, sa ville). */
 const pageOf = ({ url, title, town, venue, span }: DatedHappening): string => url ?? webSearchUrl(`${title} ${town || venue} ${span[0].slice(0, 4)}`);
 
-/** Une ligne de « Ça se passe » : le genre en gras, le titre, quand et où. `onPress` : la montrer sur la carte ; le bouton ouvre sa page. */
+/** Une ligne de « En ce moment » : le genre en gras, le titre, quand et où. `onPress` : la montrer sur la carte ; le bouton ouvre sa page. */
 export function HappeningRow({ item, start, near, onPress, testID }: { item: DatedHappening; start: ISODate; /** Dire à quelle distance d'ici. */ near?: GeoPoint; onPress?: () => void; testID?: string }) {
   const { radius } = useTheme();
   const toast = useToast();

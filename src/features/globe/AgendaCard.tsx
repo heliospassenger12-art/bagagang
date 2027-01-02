@@ -25,7 +25,7 @@ interface AgendaCardProps {
   onLayout: (event: LayoutChangeEvent) => void;
 }
 
-/** La fiche de « Ça se passe » : les dates, les genres, puis la liste de ce que la carte montre. */
+/** La fiche de « En ce moment » : les dates, les genres, puis la liste de ce que la carte montre. */
 export function AgendaCard({ agenda, venue, info, onPeriod, onPick, onAll, onLayout }: AgendaCardProps) {
   const { colors, spacing, radius } = useTheme();
   const { height } = useWindowDimensions();

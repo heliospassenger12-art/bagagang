@@ -1,4 +1,4 @@
-"""Relève ce qui se passe en France (concerts, spectacles, fêtes, expositions, sport…) et le range par case de 1° dans public/agenda/.
+"""Relève ce qui se passe (concerts, spectacles, fêtes, expositions, sport…) en France et dans quelques villes d'Europe (ailleurs.py), et le range par case de 1° dans public/agenda/.
 Lancé par GitHub à chaque mise en ligne, jamais par l'app.
 
   python3 -I docs/agenda/relever.py [--site https://…] [--fichier chemin.csv]
@@ -7,10 +7,15 @@ Source (docs/agenda/README.md) : DATAtourisme, la base nationale des offices de 
 jour (Licence Ouverte). Rien n'est inventé : sans point, sans date ou sans jour précis (« toute l'année »), une fiche n'est pas gardée.
 En panne, ou soudain presque vide, le site garde ce qu'il montrait.
 """
-import csv, gzip, json, math, re, sys, tempfile, time, unicodedata, urllib.request
+import csv, gzip, html, json, math, re, sys, tempfile, time, unicodedata, urllib.request
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.dont_write_bytecode = True
+from ailleurs import ELSEWHERE
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / 'public' / 'agenda'
@@ -40,12 +45,12 @@ SPORTS = [('rugby', r'rugby'), ('basketball', r'basket\w*|betclic elite|euroleag
           ('winterSports', r'ski|biathlon|snowboard|patinage|luge'), ('gymnastics', r'gymnastique|gym'), ('athletics', r'marathon|trail|foulees|course|courir|cross|athletisme|10 ?km|semi')]
 # Organisé par un club ou dans une salle de sport, mais pas un match.
 NOT_SPORT = re.compile(r'\b(loto|lotos|super loto|soiree|diner|repas|raclette|crepes|stages?|cours|baby|eveil|initiations?|salon|cancer|chalet|bourse|mini-? ?golf|galettes|afterwork|concours de belote|belote|seances?|ateliers?|seniors?|concert)\b')
-GONE = re.compile(r'\b(annulee?s?|annulation|reportee?s?|complet)\b(?!\s+\w)')
+GONE = re.compile(r'\b(annulee?s?|annulation|reportee?s?|complet|abgesagt|ausverkauft|cancelado|cancelada|aplazado|peruttu|annullato|cancelled|sold out)\b(?!\s+\w)')
 ADULT = re.compile(r'libertin|echangist|erotiq|sexe')
 
 
 def plain(value): return ''.join(c for c in unicodedata.normalize('NFD', value.lower()) if not unicodedata.combining(c))
-def text(value, most): return re.sub(r'\s+', ' ', re.sub(r'[<>\x00-\x1f\u200b-\u200f\u2028-\u202e\ufeff]', ' ', value or '')).strip()[:most].strip()
+def text(value, most): return re.sub(r'\s+', ' ', re.sub(r'<[^>]{0,80}>|[<>\x00-\x1f\u200b-\u200f\u2028-\u202e\ufeff]', ' ', html.unescape(value or ''))).strip()[:most].strip()
 
 
 def link(value):
@@ -106,6 +111,34 @@ def read(path):
     return [[*e[:7], tidy(e[7]), e[8]] for e in events.values()]
 
 
+def elsewhere(old, now):
+    """Hors de France, source par source : en panne ou presque vide, ce que le site montrait dans cette zone. Rend les lignes et l'heure de chaque lecture."""
+    def one(source):
+        name, reader, box, least = source
+        there = lambda: old.rows(lambda lat, lon: inside(box, lat, lon), box)
+        if at := old.read_today(name):
+            found = there()
+            if len(found) >= least: return name, at, found
+        found = []
+        try:
+            for title, kind, sport, venue, town, lat, lon, spans, url in reader(FIRST, LAST):
+                title, lat, lon = text(re.sub(r'\s*[.…]{4,}\s*', ' · ', title), 100).rstrip(' ·'), round(float(lat), 4), round(float(lon), 4)
+                if len(title) < 3 or GONE.search(plain(title)) or ADULT.search(plain(title)) or not inside(box, lat, lon): continue
+                days = days_of('|'.join(f'{a}<->{b}' for a, b in spans), kind)
+                if days: found.append([title, kind, sport, text(venue, 90), text(town, 60), lat, lon, tidy(days), link(url)])
+            if len(found) < least: raise RuntimeError(f'presque vide ({len(found)})')
+            return name, now, found
+        except Exception as error:
+            print(name, 'en panne :', type(error).__name__, str(error)[:60])
+            return name, None, there()
+    with ThreadPoolExecutor(4) as pool: done = list(pool.map(one, ELSEWHERE))
+    for name, at, found in done: print(name, len(found), at or 'repris du site')
+    return [r for _, _, found in done for r in found], {name: at for name, at, _ in done if at}
+
+
+def inside(box, lat, lon): return box[0] <= lat <= box[2] and box[1] <= lon <= box[3]
+
+
 def tidy(days):
     """Les jours qui se suivent ou se recouvrent deviennent une seule période."""
     out = []
@@ -132,13 +165,34 @@ def fetch():
             time.sleep(8)
 
 
-def before():
-    """Ce que le site montre aujourd'hui (pour ne jamais le vider sur une panne)."""
-    def load(name):
+class Before:
+    """Ce que le site montre aujourd'hui (pour ne jamais le vider sur une panne). Sans ancien site : rien, jamais une erreur."""
+    def __init__(self):
+        self.cells = {}
+        try: self.index = self.load('index') if SITE else {}
+        except Exception: self.index = {}
+
+    def load(self, name):
         with urllib.request.urlopen(urllib.request.Request(f'{SITE}/agenda/{name}.json', headers={'User-Agent': 'catalog-builder'}), timeout=25) as answer: body = answer.read(30_000_000)
         return json.loads(gzip.decompress(body) if body[:2] == b'\x1f\x8b' else body)
-    cases = [c for c in load('index')['cases'] if re.fullmatch(r'-?\d+_-?\d+', c)]
-    return [r for c in cases for r in load(c)]
+
+    def rows(self, keep, box=(-90, -180, 90, 180)):
+        found = []
+        for name in self.index.get('cases', []):
+            if not re.fullmatch(r'-?\d+_-?\d+', name): continue
+            lat, lon = map(int, name.split('_'))
+            if lat + 1 < box[0] or lat > box[2] or lon + 1 < box[1] or lon > box[3]: continue
+            try:
+                if name not in self.cells: self.cells[name] = self.load(name)
+            except Exception: continue
+            found += [[*r[:7], [d for d in r[7] if d[1] >= FIRST], r[8]] for r in self.cells[name] if keep(r[5], r[6])]
+        return [r for r in found if r[7]]
+
+    def read_today(self, name):
+        """Relue il y a moins de 20 heures : ces services publics ne sont pas relus à chaque mise en ligne."""
+        at = (self.index.get('ailleurs') or {}).get(name)
+        try: return at if at and datetime.now(timezone.utc) - datetime.strptime(at, '%Y-%m-%dT%H:%MZ').replace(tzinfo=timezone.utc) < timedelta(hours=20) else None
+        except ValueError: return None
 
 
 def mask(spans):
@@ -168,21 +222,23 @@ def far(rows):
 
 
 def main():
+    old, now = Before(), datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
     try:
         rows = read(fetch())
         if len(rows) < LEAST: raise RuntimeError(f'presque vide ({len(rows)})')
     except Exception as error:
         print('agenda en panne :', type(error).__name__, str(error)[:60])
-        if not SITE: raise SystemExit(1)
-        rows = [[*r[:7], [d for d in r[7] if d[1] >= FIRST], r[8]] for r in before()]
-        rows = [r for r in rows if r[7]]
+        rows = old.rows(lambda lat, lon: not any(inside(box, lat, lon) for _, _, box, _ in ELSEWHERE))
+        if not rows: raise SystemExit(1)
+    more, at = elsewhere(old, now)
+    rows += more
     tiles = defaultdict(list)
     for r in sorted(rows, key=lambda r: (r[7][0], r[0])): tiles[f'{math.floor(r[5])}_{math.floor(r[6])}'].append(r)
     OUT.mkdir(parents=True, exist_ok=True)
     for path in OUT.glob('*.json'): path.unlink()
     dump = lambda name, value: (OUT / (name + '.json')).write_text(json.dumps(value, ensure_ascii=False, separators=(',', ':')))
     for name, group in tiles.items(): dump(name, group)
-    dump('index', {'at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'cases': sorted(tiles)})
+    dump('index', {'at': now, 'ailleurs': at, 'cases': sorted(tiles)})
     dump('loin', far(rows))
     print(len(rows), 'événements,', len(tiles), 'cases ;', dict(Counter(r[1] for r in rows)), dict(Counter(r[2] for r in rows if r[1] == 'sport')))
 
