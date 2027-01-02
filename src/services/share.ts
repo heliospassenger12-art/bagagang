@@ -3,7 +3,8 @@
  *
  * Déroulé prévu côté écran :
  * 1. `prepareForShare` fabrique un fichier propre dans le cache (recadré au
- *    format choisi pour les photos, nom lisible `bagagang-1.jpg`) ;
+ *    format choisi pour les photos, nom lisible `bagagang-1.jpg`), SANS la
+ *    position cachée (adresse de la maison, de l'hôtel…) ;
  * 2. `copyCaption` copie la légende dans le presse-papiers : la plupart des
  *    réseaux IGNORENT le texte envoyé avec un fichier ;
  * 3. `shareFile` ouvre la feuille de partage du système, UN fichier par appel
@@ -17,10 +18,12 @@ import { ImageManipulator, SaveFormat, type ImageRef } from 'expo-image-manipula
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
 
+import { eraseHiddenLocation } from '@/domain/hiddenLocation';
 import { getSocialFormat, type SocialFormatId } from '@/domain/social';
 import type { MediaKind } from '@/domain/types';
 
 import { localUri } from './files';
+import { eraseLocationInCopy } from './locationFreeCopy';
 import {
   SHARE_JPEG_QUALITY,
   errorMessage,
@@ -152,7 +155,10 @@ async function cropPhoto(
   }
 }
 
-/** Copie le fichier d'origine dans le cache sous un nom lisible, sans le modifier. */
+/**
+ * Copie le fichier d'origine dans le cache sous un nom lisible, puis efface la position cachée de la copie.
+ * Copie impossible (place manquante…) : erreur. On ne se rabat JAMAIS sur le fichier de l'app, qui dit où la photo a été prise.
+ */
 async function copyOriginal(
   sourceUri: string,
   media: { kind: MediaKind; file: string },
@@ -167,17 +173,12 @@ async function copyOriginal(
     cropped: false,
     fileName,
   };
-  // Dans un navigateur il n'y a pas de fichiers : on partage l'adresse d'origine.
+  // Dans un navigateur il n'y a pas de fichiers : on part de l'adresse d'origine, et `shareOnWeb` efface la position.
   if (Platform.OS === 'web') return prepared;
-  try {
-    const destination = new FsFile(newSlot(), fileName);
-    await new FsFile(sourceUri).copy(destination);
-    return { ...prepared, uri: destination.uri };
-  } catch {
-    // Copie impossible (place manquante…) : on partage directement le fichier
-    // de l'app, qui garde alors son nom technique.
-    return prepared;
-  }
+  const destination = new FsFile(newSlot(), fileName);
+  await new FsFile(sourceUri).copy(destination);
+  await eraseLocationInCopy(destination);
+  return { ...prepared, uri: destination.uri };
 }
 
 /**
@@ -185,12 +186,12 @@ async function copyOriginal(
  *
  * - Photo + format `1:1`, `4:5` ou `9:16` : recadrage centré puis mise à la
  *   taille du format (sans jamais agrandir), en JPEG → `cropped: true`.
- * - Format `original` : copie fidèle du fichier → `cropped: false`.
- * - Vidéo : jamais ré-encodée ni recadrée, simple copie → `cropped: false`.
+ * - Format `original` : même image, sans sa position cachée → `cropped: false`.
+ * - Vidéo : jamais ré-encodée ni recadrée, même traitement → `cropped: false`.
  *
  * `index` commence à 0 et numérote le fichier : 0 → `bagagang-1.jpg`.
  * Si le recadrage échoue, on revient à la copie d'origine (`cropped: false`).
- * Seul cas d'erreur levée : le fichier du média est introuvable.
+ * Erreurs levées : fichier du média introuvable (`share/file-missing`), ou copie sans position impossible à faire.
  */
 export async function prepareForShare(
   media: { kind: MediaKind; file: string; width: number; height: number },
@@ -215,6 +216,14 @@ export async function prepareForShare(
 // Feuille de partage
 // ---------------------------------------------------------------------------
 
+/** Photo ou vidéo : la même, sans sa position cachée. Tout autre fichier (PDF…) : rendu tel quel. */
+async function withoutLocation(blob: Blob, type: string): Promise<Blob> {
+  if (!/^(image|video)\//.test(type)) return blob;
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  eraseHiddenLocation(bytes);
+  return new Blob([bytes], { type });
+}
+
 /** Partage dans un navigateur, quand il sait partager des fichiers (surtout sur mobile). */
 async function shareOnWeb(
   prepared: { uri: string; mimeType: string; fileName?: string },
@@ -229,7 +238,8 @@ async function shareOnWeb(
     const name =
       prepared.fileName ??
       shareFileName(0, extensionFromMime(prepared.mimeType) ?? extensionFromName(prepared.uri) ?? 'jpg');
-    const file = new File([blob], name, { type: prepared.mimeType || blob.type });
+    const type = prepared.mimeType || blob.type;
+    const file = new File([await withoutLocation(blob, type)], name, { type });
     const data: ShareData = { files: [file] };
     if (dialogTitle) data.title = dialogTitle;
     if (typeof navigator.canShare !== 'function' || !navigator.canShare(data)) {

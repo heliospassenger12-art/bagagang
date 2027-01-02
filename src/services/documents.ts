@@ -16,6 +16,7 @@ import type { TicketBarcode, TicketFileKind } from '@/domain/types';
 import { copyToCache, fileSize, importFile, uriFor } from '@/services/files';
 
 import { readImageBarcodes } from './imageBarcode';
+import { eraseLocationInCopy } from './locationFreeCopy';
 import { readPdfBarcodes } from './pdfBarcode';
 import {
   PDF_MIME,
@@ -338,6 +339,8 @@ export async function shareDocument(relativePath: string, fileName: string): Pro
     if (!(await Sharing.isAvailableAsync())) return false;
     const uri = await copyToCache(relativePath, shareFileName(fileName, relativePath));
     const kind = detectFileKind(relativePath);
+    // Billet pris en photo : la position cachée (souvent la maison) ne part pas avec lui. Le code-barres ne change pas.
+    if (kind === 'image') await eraseLocationInCopy(new File(uri));
     const options: Sharing.SharingOptions = {};
     if (Platform.OS === 'android') {
       const mimeType = mimeTypeForTicketFile(kind, relativePath);

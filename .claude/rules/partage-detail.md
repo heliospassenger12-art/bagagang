@@ -91,4 +91,6 @@ paths:
 - Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).
 
 - Rappels : seuls les événements visibles par l'identité affichée sont programmés (`src/services/reminderSync.ts`,
-  relancé par `useBackgroundTasks` au démarrage, au retour dans l'app et au changement d'identité).
+  relancé par `useBackgroundTasks` au démarrage, au retour dans l'app et au changement d'identité). Texte DISCRET d'office (2/01/2027) : le titre
+  dit quoi faire (« Embarquement »), jamais le lieu, l'heure ni le vol, qui se liraient téléphone verrouillé. `session.reminderDetails`
+  (Réglages › Sécurité › « Détails dans les rappels ») les remet.

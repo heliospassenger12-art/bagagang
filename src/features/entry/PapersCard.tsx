@@ -9,7 +9,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { pickTicketDocument, pickTicketImage, type DocumentResult } from '@/services/documents';
 import { deleteFile, uriFor } from '@/services/files';
-import { isSealedPaper, paperImageUri, previewPaper } from '@/services/paperVault';
+import { isExposedPaper, isSealedPaper, paperImageUri, previewPaper } from '@/services/paperVault';
 import { haptics } from '@/services/haptics';
 import { addPaper, removePaper } from '@/services/papers';
 import { ActionSheet, Button, Card, Icon, IconButton, IconTile, PressableScale, Sheet, Text, confirm, useTheme, useToast, type IconName } from '@/ui';
@@ -41,9 +41,15 @@ export function PapersCard({ rule, userId, titled = true }: { rule: EntryRule | 
   // Photos des papiers cachées tant que Face ID (ou le code) n'a pas été donné.
   const lock = usePapersLock();
 
-  /** Face ID avant de montrer ou retirer un papier ; vrai si l'on peut continuer. */
-  const unlock = async (): Promise<boolean> => {
+  /** Face ID avant de montrer ou retirer un papier ; vrai si l'on peut continuer. Téléphone sans code : on prévient avant de MONTRER. */
+  const unlock = async (toShow: boolean): Promise<boolean> => {
     const result = await lock.ensureUnlocked();
+    if (result === 'no-lock') {
+      if (!toShow) return true;
+      const ok = await confirm({ title: t('entry.papers.noLockTitle'), message: t('entry.papers.noLockMessage'), confirmLabel: t('entry.papers.openAnyway') });
+      if (ok) lock.openAnyway();
+      return ok;
+    }
     if (result === 'failed') toast.show(t('entry.papers.unlockFailed'), { tone: 'danger' });
     return result === 'ok';
   };
@@ -64,7 +70,12 @@ export function PapersCard({ rule, userId, titled = true }: { rule: EntryRule | 
         await deleteFile(result.document.file);
         return void toast.show(t('entry.papers.unsupported'), { tone: 'danger' });
       }
-      await addPaper(userId, { kind: slot.kind, name: slot.name, file: result.document.file, fileKind: result.document.fileKind }, userId);
+      const added = await addPaper(userId, { kind: slot.kind, name: slot.name, file: result.document.file, fileKind: result.document.fileKind }, userId);
+      // Rangé mais pas chiffré (coffre du téléphone muet, place manquante…) : on le dit, on ne fait pas semblant.
+      if (isExposedPaper(added.file)) {
+        haptics.warning();
+        return void toast.show(t('entry.papers.addedPlain'), { tone: 'danger' });
+      }
       haptics.success();
       toast.show(t('entry.papers.added'), { tone: 'success' });
     } catch (error) {
@@ -75,7 +86,7 @@ export function PapersCard({ rule, userId, titled = true }: { rule: EntryRule | 
   };
 
   const view = async (paper: TravelPaper, label: string) => {
-    if (!(await unlock())) return;
+    if (!(await unlock(true))) return;
     // Aperçu du téléphone (plein écran, zoom) ; sinon l'image dans une feuille.
     if (await previewPaper(paper.file, label)) return;
     const image = paper.fileKind === 'image' ? await paperImageUri(paper.file) : null;
@@ -84,7 +95,7 @@ export function PapersCard({ rule, userId, titled = true }: { rule: EntryRule | 
   };
 
   const remove = async (paper: TravelPaper, label: string) => {
-    if (!(await unlock())) return;
+    if (!(await unlock(false))) return;
     const ok = await confirm({
       title: t('entry.papers.removeConfirm', { label }),
       message: t('entry.papers.removeMessage'),
@@ -132,6 +143,11 @@ export function PapersCard({ rule, userId, titled = true }: { rule: EntryRule | 
                     {t('entry.papers.missing')}
                   </Text>
                 ) : null}
+                {paper && isExposedPaper(paper.file) ? (
+                  <Text variant="footnote" tone="danger" weight="semibold" testID={`paper-${key}-plain`}>
+                    {t('entry.papers.plain')}
+                  </Text>
+                ) : null}
               </View>
               {paper ? (
                 <>
@@ -171,6 +187,14 @@ export function PapersCard({ rule, userId, titled = true }: { rule: EntryRule | 
             </View>
           );
         })}
+        {lock.noLock ? (
+          <View style={[styles.row, { gap: spacing.sm }]} testID="papers-no-lock">
+            <Icon name="warning" size={18} tone="danger" />
+            <Text variant="footnote" tone="danger" weight="semibold" style={styles.flex}>
+              {t('entry.papers.noLock')}
+            </Text>
+          </View>
+        ) : null}
         <Text variant="caption" tone="tertiary">
           {t('entry.papers.note')}
         </Text>

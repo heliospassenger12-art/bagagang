@@ -8,7 +8,7 @@ import { webcrypto } from 'node:crypto';
 import { session } from '@/data/session';
 import { utf8Encode } from '@/domain/bytes';
 
-import { clearOpenedPapers, isSealedPaper, paperImageUri, previewPaper, sealPaperFile, sealStoredPapers } from './paperVault';
+import { clearOpenedPapers, isExposedPaper, isSealedPaper, paperImageUri, previewPaper, sealPaperFile, sealStoredPapers } from './paperVault';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -109,6 +109,7 @@ describe('papiers chiffrés', () => {
     const sealed = await sealPaperFile('papers/a.jpg');
     expect(sealed).toBe('papers/a.jpg.bgc');
     expect(isSealedPaper(sealed)).toBe(true);
+    expect(isExposedPaper(sealed)).toBe(false);
     expect(mockDisk.has(at('papers/a.jpg'))).toBe(false);
     const stored = Buffer.from(mockDisk.get(at(sealed)) ?? []).toString('latin1');
     expect(stored).not.toContain('DUPONT');
@@ -124,6 +125,8 @@ describe('papiers chiffrés', () => {
     mockState.vault = 'off';
     expect(await sealPaperFile('papers/a.jpg')).toBe('papers/a.jpg');
     expect(mockDisk.get(at('papers/a.jpg'))).toBe(PASSPORT);
+    // L'écran le dit : « Pas chiffré ».
+    expect(isExposedPaper('papers/a.jpg')).toBe(true);
   });
 
   it('écriture ratée : l’original est gardé, aucune copie à moitié faite', async () => {

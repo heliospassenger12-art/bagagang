@@ -5,6 +5,7 @@ import * as Clipboard from 'expo-clipboard';
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
 
+import { eraseLocationInCopy } from './locationFreeCopy';
 import {
   clearShareCache,
   copyCaption,
@@ -81,6 +82,10 @@ jest.mock('expo-file-system', () => {
   }
   return { Directory, File, Paths: { cache: new Directory('file:///cache') } };
 });
+
+jest.mock('./locationFreeCopy', () => ({
+  eraseLocationInCopy: jest.fn(async (copy: { uri: string }) => void mockFsLog.push(`sans position ${copy.uri}`)),
+}));
 
 jest.mock(
   './files',
@@ -161,7 +166,7 @@ describe('prepareForShare', () => {
     expect(first.uri).not.toBe(second.uri);
   });
 
-  it('format original : copie fidèle, sans retouche', async () => {
+  it('format original : même image, mais sans sa position cachée', async () => {
     const prepared = await prepareForShare({ ...photo, file: 'media/abc.png' }, 'original');
     expect(mockManipulate).not.toHaveBeenCalled();
     expect(prepared).toEqual({
@@ -174,6 +179,9 @@ describe('prepareForShare', () => {
     expect(mockFsLog).toContainEqual(
       expect.stringMatching(/^copy file:\/\/\/documents\/escale\/media\/abc\.png -> .*\/bagagang-1\.png$/),
     );
+    // La COPIE est nettoyée, jamais le fichier rangé dans l'app.
+    expect(mockFsLog.at(-1)).toBe(`sans position ${prepared.uri}`);
+    expect(mockFsLog.join()).not.toContain('sans position file:///documents');
   });
 
   it('vidéo : jamais recadrée ni ré-encodée, même avec un format', async () => {
@@ -190,6 +198,7 @@ describe('prepareForShare', () => {
       fileName: 'bagagang-2.mov',
     });
     expect(prepared.uri).toMatch(/\/bagagang-2\.mov$/);
+    expect(mockFsLog.at(-1)).toBe(`sans position ${prepared.uri}`);
   });
 
   it('revient à la copie d’origine si le recadrage échoue', async () => {
@@ -199,13 +208,12 @@ describe('prepareForShare', () => {
     expect(prepared.uri).toMatch(/\/bagagang-1\.jpg$/);
   });
 
-  it('partage directement le fichier de l’app si la copie échoue', async () => {
+  it('copie ou nettoyage impossible : erreur, jamais le fichier de l’app avec sa position', async () => {
     mockFsState.copyFails = true;
-    const prepared = await prepareForShare(photo, 'original');
-    expect(prepared).toMatchObject({
-      uri: 'file:///documents/escale/media/abc.jpg',
-      cropped: false,
-    });
+    await expect(prepareForShare(photo, 'original')).rejects.toThrow('disque plein');
+    mockFsState.copyFails = false;
+    jest.mocked(eraseLocationInCopy).mockRejectedValueOnce(new Error('vidéo lue en partie'));
+    await expect(prepareForShare({ ...photo, kind: 'video', file: 'media/clip.mov' }, 'original')).rejects.toThrow('vidéo lue en partie');
   });
 
   it('lève une erreur si le média n’a pas de fichier', async () => {
@@ -288,6 +296,38 @@ describe('shareFile', () => {
     } finally {
       platform.restore();
     }
+  });
+});
+
+describe('partage depuis un navigateur : la position cachée ne part pas', () => {
+  const PLACE = 'exif:GPSLatitude="45,46.07N"';
+  const share = jest.fn(async (_data: { files: File[] }) => undefined);
+  const before = { fetch: global.fetch, navigator: Object.getOwnPropertyDescriptor(globalThis, 'navigator') };
+
+  beforeEach(() => {
+    jest.replaceProperty(Platform, 'OS', 'web');
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { share, canShare: () => true } });
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
+    global.fetch = before.fetch;
+    if (before.navigator) Object.defineProperty(globalThis, 'navigator', before.navigator);
+  });
+
+  async function sentFor(start: string, type: string): Promise<{ text: string; type: string; name: string }> {
+    global.fetch = jest.fn(async () => ({ blob: async () => new Blob([Buffer.from(`${start}${PLACE}`, 'latin1')], { type }) })) as never;
+    await expect(shareFile({ uri: 'blob:x', mimeType: type, fileName: 'fichier' })).resolves.toEqual({ status: 'shared' });
+    const [file] = share.mock.lastCall![0].files;
+    return { text: Buffer.from(await file.arrayBuffer()).toString('latin1'), type: file.type, name: file.name };
+  }
+
+  it('photo : position effacée, image inchangée', async () => {
+    const sent = await sentFor('\xff\xd8', 'image/jpeg');
+    expect(sent).toEqual({ text: '\xff\xd8exif:GPSLatitude="00,00.00N"', type: 'image/jpeg', name: 'fichier' });
+  });
+
+  it('PDF : rendu tel quel', async () => {
+    expect((await sentFor('%PDF-1.4 ', 'application/pdf')).text).toBe(`%PDF-1.4 ${PLACE}`);
   });
 });
 

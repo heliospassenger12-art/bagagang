@@ -10,7 +10,8 @@
  * Confidentialité : on ne programme que les rappels des événements que
  * l'identité affichée a le droit de voir, et seulement si elle Y VA
  * (« Qui y va ? », voir src/domain/subgroups.ts) : l'escape game des uns ne
- * sonne pas chez ceux qui font le marché.
+ * sonne pas chez ceux qui font le marché. Le texte est discret (ni lieu, ni
+ * heure, ni vol), sauf réglage contraire : il se lit téléphone verrouillé.
  */
 import { db } from '@/data/db';
 import { session } from '@/data/session';
@@ -40,13 +41,19 @@ export function collectRemindersFor(userId: ID, now: Date = new Date()): Reminde
     );
   });
   const tripByEvent = new Map(events.map((event) => [event.id, event.tripId]));
-  return upcomingReminders(events, now).map((reminder) => ({
+  return upcomingReminders(events, now, session.get().reminderDetails === true).map((reminder) => ({
     key: reminder.key,
     fireAt: reminder.fireAt,
     title: reminder.title,
     body: reminder.body,
     data: { tripId: tripByEvent.get(reminder.eventId) ?? '', eventId: reminder.eventId },
   }));
+}
+
+/** Réglages › Sécurité : montrer le lieu et l'heure dans les rappels (éteint d'office). Les rappels déjà programmés sont refaits. */
+export async function setReminderDetails(on: boolean): Promise<void> {
+  session.set({ reminderDetails: on });
+  await syncRemindersForCurrentUser();
 }
 
 /**

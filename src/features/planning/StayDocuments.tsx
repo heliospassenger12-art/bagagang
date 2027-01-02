@@ -12,6 +12,8 @@ import { haptics } from '@/services/haptics';
 import { deleteTicket, setTicketShare } from '@/services/tickets';
 import { Button, Card, confirm, Icon, Text, useTheme, useToast, VisibilityControl } from '@/ui';
 
+import { ReferenceRow } from './ReferenceRow';
+
 export interface StayDocumentsProps {
   ctx: TripContext;
   event: PlanEvent;
@@ -30,7 +32,7 @@ export function StayDocuments({ ctx, event, tickets, mine }: StayDocumentsProps)
   const { spacing } = useTheme();
   const toast = useToast();
   // Saisie à la main, sans fichier ni code : la fiche du logement dit déjà tout.
-  const shown = tickets.filter((ticket) => ticket.file || ticket.barcode || ownWords(ticket, event));
+  const shown = tickets.filter((ticket) => ticket.file || ticket.barcode || ownReference(ticket, event) || ownWords(ticket, event));
 
   const remove = async (ticket: Ticket) => {
     const confirmed = await confirm({
@@ -65,6 +67,7 @@ export function StayDocuments({ ctx, event, tickets, mine }: StayDocumentsProps)
     const own = canManage(ticket, me.id);
     const ownerName = usersById[ticket.ownerId]?.name ?? '?';
     const words = ownWords(ticket, event);
+    const reference = ownReference(ticket, event);
     return (
       <Card key={ticket.id} elevated={false} padding="md" style={{ gap: spacing.md }} testID="stay-document">
         <View style={[styles.head, { gap: spacing.sm }]}>
@@ -82,6 +85,7 @@ export function StayDocuments({ ctx, event, tickets, mine }: StayDocumentsProps)
             testID={`stay-document-visibility-${ticket.visibility}`}
           />
         </View>
+        {reference ? <ReferenceRow label={t('tickets.detail.reference')} value={reference} testID="stay-document-reference" /> : null}
         {words ? (
           <Text variant="subhead" selectable testID="stay-document-words">
             {words}
@@ -97,11 +101,15 @@ export function StayDocuments({ ctx, event, tickets, mine }: StayDocumentsProps)
   });
 }
 
+/** Numéro que le document est seul à porter : sur sa ligne à lui, masqué si c'est un numéro de dossier. */
+function ownReference(ticket: Ticket, event: PlanEvent): string {
+  return ticket.reference !== event.reference ? ticket.reference.trim() : '';
+}
+
 /** Ce que le document est seul à dire (avant, deux fiches pouvaient porter chacune leur note : le code de la porte dans l'une). */
 function ownWords(ticket: Ticket, event: PlanEvent): string {
-  const reference = ticket.reference && ticket.reference !== event.reference ? `${t('tickets.detail.reference')} : ${ticket.reference}` : '';
   const notes = event.notes.includes(ticket.notes.trim()) ? '' : ticket.notes.trim();
-  return [reference, ticket.passengerName, ticket.seat, notes].filter((line) => line.trim()).join('\n');
+  return [ticket.passengerName, ticket.seat, notes].filter((line) => line.trim()).join('\n');
 }
 
 const styles = StyleSheet.create({

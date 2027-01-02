@@ -21,7 +21,7 @@ import { deleteFile } from './files';
 import { syncScheduledReminders } from './notifications';
 import * as planning from './planning';
 import { setPlanEventAttendance } from './planningGroups';
-import { collectRemindersFor } from './reminderSync';
+import { collectRemindersFor, setReminderDetails } from './reminderSync';
 import * as tickets from './tickets';
 import * as trips from './trips';
 
@@ -704,7 +704,12 @@ describe('planning et rappels', () => {
     const forLea = collectRemindersFor('lea', before);
     expect(forLea).toHaveLength(3);
     expect(forLea[0]).toMatchObject({ title: 'Enregistrement en ligne', data: { tripId: TRIP, eventId: event.id } });
-    expect(forLea[0].body).toContain('08:30');
+    // D'office, rien de l'étape ne se lit sur l'écran verrouillé ; le réglage de CE téléphone montre le lieu et l'heure.
+    expect(JSON.stringify(forLea.map(({ title, body }) => [title, body]))).not.toMatch(/08:30|Rome|Paris/);
+    await setReminderDetails(true);
+    expect(collectRemindersFor('lea', before)[0].body).toContain('08:30');
+    expect(syncScheduledReminders).toHaveBeenLastCalledWith(collectRemindersFor('me'));
+    await setReminderDetails(false);
     expect(collectRemindersFor('intrus', before)).toHaveLength(0);
     await planning.setPlanEventShare(event.id, PRIVATE, 'me');
     expect(collectRemindersFor('lea', before)).toHaveLength(0);

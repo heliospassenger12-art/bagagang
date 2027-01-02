@@ -6,6 +6,9 @@
 const GPS_POINTER = 0x8825;
 const TYPE_SIZES = [0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8, 4, 8];
 const MAX_ENTRIES = 512;
+/** Premiers blocs possibles d'un fichier HEIC, MOV ou MP4, et marques des photos. */
+const BOXES = ['ftyp', 'moov', 'mdat', 'wide', 'free', 'skip'];
+const PHOTO_BRAND = /^(hei|hev|mif|msf|avi)/;
 
 function ascii(text: string): number[] {
   return [...text].map((char) => char.charCodeAt(0));
@@ -117,20 +120,46 @@ function clearPng(bytes: Uint8Array): void {
   }
 }
 
-/** Vidéo : ses blocs de description, sans les images et le son (« mdat »), bien trop lourds à parcourir. */
+/** Octets à lire au début d'un bloc de vidéo pour connaître sa taille et son genre. */
+export const VIDEO_BLOCK_HEADER = 16;
+
+/**
+ * Début d'un bloc de vidéo : sa taille, et s'il porte les images et le son (« mdat », bien trop lourd à parcourir et sans position).
+ * `left` = ce qu'il reste du fichier à partir de ce bloc. `null` : bloc inhabituel, à traiter comme « tout le reste ».
+ */
+export function readVideoBlock(header: Uint8Array, left: number): { size: number; heavy: boolean } | null {
+  if (header.length < 8) return null;
+  const view = new DataView(header.buffer, header.byteOffset, header.byteLength);
+  let size = view.getUint32(0);
+  if (size === 1 && header.length >= 16) size = view.getUint32(8) * 2 ** 32 + view.getUint32(12);
+  if (size === 0) size = left;
+  if (size < 8 || size > left) return null;
+  return { size, heavy: String.fromCharCode(...header.subarray(4, 8)) === 'mdat' };
+}
+
+/** Vidéo : ses blocs de description, sans les images et le son. */
 function videoNotes(bytes: Uint8Array): Uint8Array[] {
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const parts: Uint8Array[] = [];
   for (let at = 0; at + 8 <= bytes.length; ) {
-    let size = view.getUint32(at);
-    if (size === 1 && at + 16 <= bytes.length) size = view.getUint32(at + 8) * 2 ** 32 + view.getUint32(at + 12);
-    if (size === 0) size = bytes.length - at;
+    const block = readVideoBlock(bytes.subarray(at, at + VIDEO_BLOCK_HEADER), bytes.length - at);
     // Fichier inhabituel : on parcourt tout le reste, par prudence.
-    if (size < 8 || at + size > bytes.length) return [...parts, bytes.subarray(at)];
-    if (String.fromCharCode(...bytes.subarray(at + 4, at + 8)) !== 'mdat') parts.push(bytes.subarray(at, at + size));
-    at += size;
+    if (!block) return [...parts, bytes.subarray(at)];
+    if (!block.heavy) parts.push(bytes.subarray(at, at + block.size));
+    at += block.size;
   }
   return parts;
+}
+
+/** Un bloc de description de vidéo, lu seul (gros fichiers, voir `services/locationFreeCopy.ts`). Modifié sur place. */
+export function eraseVideoNotes(part: Uint8Array): void {
+  clearXmp(part);
+  clearVideo(part);
+}
+
+/** Vidéo (MOV, MP4) d'après ses 12 premiers octets. Une photo HEIC a la même enveloppe, mais pas la même marque. */
+export function looksLikeVideo(start: Uint8Array): boolean {
+  const text = (at: number, length: number) => String.fromCharCode(...start.subarray(at, at + length));
+  return BOXES.includes(text(4, 4)) && !PHOTO_BRAND.test(text(8, 4));
 }
 
 /** Modifie `bytes` sur place. Un fichier qui n'est ni une photo ni une vidéo (PDF…) n'est pas touché. */
@@ -139,12 +168,15 @@ export function eraseHiddenLocation(bytes: Uint8Array): void {
   if (text(1, 3) === 'PNG') return clearPng(bytes);
   const jpeg = bytes[0] === 0xff && bytes[1] === 0xd8;
   const webp = text(0, 4) === 'RIFF' && text(8, 4) === 'WEBP';
-  const boxed = ['ftyp', 'moov', 'mdat', 'wide', 'free', 'skip'].includes(text(4, 4)); // HEIC, MOV, MP4
-  if (boxed && !/^(hei|hev|mif|msf|avi)/.test(text(8, 4))) {
-    for (const part of videoNotes(bytes)) {
-      clearXmp(part);
-      clearVideo(part);
-    }
+  const boxed = BOXES.includes(text(4, 4)); // HEIC, MOV, MP4
+  if (looksLikeVideo(bytes)) {
+    for (const part of videoNotes(bytes)) eraseVideoNotes(part);
+    return;
+  }
+  // Photo brute (DNG, TIFF) : le fichier entier est un bloc EXIF.
+  if (['II*\0', 'MM\0*'].includes(text(0, 4))) {
+    clearGps(bytes, 0);
+    clearXmp(bytes);
     return;
   }
   if (!jpeg && !webp && !boxed) return;

@@ -16,6 +16,8 @@ import {
 } from './documents';
 
 // Faux système de fichiers : on note ce qui est prévisualisé ou supprimé.
+import { eraseLocationInCopy } from './locationFreeCopy';
+
 const mockFs: {
   existing: Set<string>;
   canPreview: boolean;
@@ -55,6 +57,11 @@ jest.mock('expo-image-picker', () => ({
 jest.mock('expo-camera', () => ({ scanFromURLAsync: jest.fn() }));
 jest.mock('expo-sharing', () => ({ isAvailableAsync: jest.fn(), shareAsync: jest.fn() }));
 
+const mockErased: string[] = [];
+jest.mock('./locationFreeCopy', () => ({
+  eraseLocationInCopy: jest.fn(async (copy: { uri: string }) => void mockErased.push(copy.uri)),
+}));
+
 jest.mock('@/services/files', () => ({
   importFile: jest.fn(async (_uri: string, folder: string, options?: { extension?: string }) => `${folder}/uuid.${options?.extension}`),
   uriFor: jest.fn((relativePath: string | null | undefined) => (relativePath ? `file:///app/escale/${relativePath}` : null)),
@@ -91,6 +98,7 @@ beforeEach(() => {
   mockFs.canPreview = true;
   mockFs.previewed = [];
   mockFs.deleted = [];
+  mockErased.length = 0;
   setPlatform(originalOS);
   jest.spyOn(console, 'warn').mockImplementation(() => {});
 });
@@ -310,6 +318,25 @@ describe('shareDocument', () => {
     expect(sharing.shareAsync).toHaveBeenLastCalledWith('file:///cache/escale-partage/Billet.pdf', {
       mimeType: 'application/pdf',
     });
+  });
+
+  it('billet en image : la copie perd sa position cachée avant de partir ; un PDF n’est pas touché', async () => {
+    sharing.isAvailableAsync.mockResolvedValue(true);
+    sharing.shareAsync.mockImplementationOnce(async () => {
+      // Effacée AVANT l'ouverture de la feuille de partage.
+      expect(mockErased).toEqual(['file:///cache/escale-partage/Billet.jpg']);
+    });
+    expect(await shareDocument('tickets/a.jpg', 'Billet.jpg')).toBe(true);
+    await shareDocument('tickets/a.pdf', 'Billet.pdf');
+    expect(mockErased).toHaveLength(1);
+  });
+
+  it('position impossible à effacer : rien ne part', async () => {
+    sharing.isAvailableAsync.mockResolvedValue(true);
+    sharing.shareAsync.mockClear();
+    jest.mocked(eraseLocationInCopy).mockRejectedValueOnce(new Error('disque plein'));
+    expect(await shareDocument('tickets/a.jpg', 'Billet.jpg')).toBe(false);
+    expect(sharing.shareAsync).not.toHaveBeenCalled();
   });
 
   it('renvoie false quand le partage est indisponible, échoue, ou sur le web', async () => {

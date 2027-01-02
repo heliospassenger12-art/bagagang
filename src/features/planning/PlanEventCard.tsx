@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTripContext } from '@/data/hooks';
+import { isBookingCode } from '@/domain/bookingCode';
 import type { Place } from '@/domain/places';
 import type { ISODate, PlanEvent, TimeZone } from '@/domain/types';
 import { PlaceThumb } from '@/features/discover/PlaceThumb';
@@ -103,7 +104,8 @@ export function PlanEventCard({ event, deviceTz, ownerName, shownOn, past = fals
               {route}
             </Text>
           ) : null}
-          {event.reference ? (
+          {/* Un numéro de vol ou de train aide ; un numéro de dossier, lui, ne s'affiche que dans la fiche, d'un toucher. */}
+          {event.reference && !isBookingCode(event.reference) ? (
             <Text variant="footnote" tone="tertiary" numberOfLines={1}>
               {event.reference}
             </Text>

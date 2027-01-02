@@ -22,6 +22,8 @@ paths:
   - "src/domain/keyBoxes.ts"
   - "src/domain/remoteShape.ts"
   - "src/domain/hiddenLocation.ts"
+  - "src/services/locationFreeCopy.ts"
+  - "src/services/share.ts"
   - "src/domain/devices.ts"
   - "src/features/account/**"
   - "docs/SECURITE.md"
@@ -112,6 +114,8 @@ paths:
 - **Position cachée** des photos et vidéos : effacée avant tout envoi (`src/domain/hiddenLocation.ts`, appelée par
   `outgoingCopyOf`, seul passage des fichiers vers le serveur). L'original du téléphone n'est pas touché. Sur le site, une photo est redessinée
   dès l'ajout (appareil et date disparaissent aussi) ; un billet en image part tel quel, sans sa position, pour que son code-barres reste lisible.
+  Partage vers une AUTRE APP (2/01/2027) : `eraseLocationInCopy` (`src/services/locationFreeCopy.ts`) sur une copie, `shareOnWeb` sur le site. Échec =
+  rien ne part : ne jamais remettre le repli « on partage le fichier de l'app ». Tout nouveau partage de photo, vidéo ou billet passe par là.
 - **Contenu piégé** : tout ce qui arrive (ligne, contenu déchiffré, valise) et dépasse `MOST_LEVELS` niveaux d'imbrication (`src/domain/depth.ts`)
   est ignoré AVANT d'être parcouru : quelques milliers de tableaux l'un dans l'autre bloquaient l'app de tout le gang à chaque ouverture. Une nouvelle
   lecture de JSON venu d'ailleurs passe par `tooDeep` ; un parcours récursif a une limite.
