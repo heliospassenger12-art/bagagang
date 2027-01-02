@@ -3,7 +3,7 @@
 `relever.py` lit les « fêtes et manifestations » de **DATAtourisme** (ADN Tourisme et les offices de tourisme, [data.gouv.fr](https://www.data.gouv.fr/datasets/5b598be088ee387c0c353714/),
 **Licence Ouverte**, gratuit, sans clé ni compte, refait chaque jour) et range `public/agenda/`.
 
-## Hors de France : pays par pays (`ailleurs.py`, `europe.py`, 2/01/2027)
+## Hors de France : pays par pays (`ailleurs.py`, `europe.py`, `asie.py`, 2/01/2027)
 
 Seulement les agendas OUVERTS, sans clé ni compte, publiés par le pays, la région ou la ville :
 
@@ -45,14 +45,33 @@ Slovénie, Croatie, Roumanie, Bulgarie, Serbie et reste des Balkans, Lettonie, L
 **Demandent une clé** (donc un compte) : UiTdatabank (Flandre), DZT et ThüCAT (Allemagne), GuideDanmark, Visit Finland, Aarhus, Varsovie, festivals d'Édimbourg. **En panne ou refusés** :
 Göteborg, Prague, Vysočina, Galice, Málaga, Bilbao, Turku, Poznań, Florence. **Écartés** : Zurich (sans dates), Canaries et Valence (presque vides), Espoo seul (ateliers de bibliothèque).
 
+### Asie (`asie.py`, 2/01/2027)
+
+| Pays | Où | Source | Licence |
+| --- | --- | --- | --- |
+| Taïwan | tout le pays | [ministère de la Culture](https://cloud.culture.tw/) : concerts, théâtre, expositions | Open Government Data License 1.0 |
+| | tout le pays | office du tourisme, media.taiwan.net.tw : fêtes, lanternes, floraisons, marathons | Open Government Data License 1.0 |
+| Hong Kong | salles et stades publics | LCSD, [data.gov.hk](https://data.gov.hk/) | conditions de data.gov.hk, source citée |
+| Corée du Sud | Séoul | [data.seoul.go.kr](https://data.seoul.go.kr/) OA-15486 | KOGL type 1 |
+| | fêtes de tout le pays (une dizaine en janvier) | data.go.kr 15013104 ; le portail coupe parfois : reprise du site | KOGL |
+| Japon | Kawasaki, entre Tokyo et Yokohama | appli d'événements de la ville | conditions de la ville, source citée |
+| | Tokyo Big Sight, salons ouverts au public | portail ouvert de Tokyo | CC BY 4.0 |
+| Istanbul, Hangzhou, Nankin, Manille | une poignée d'expositions | OpenAgenda (Opendatasoft) | Licence Ouverte |
+
+**Rien d'ouvert trouvé** : Chine, Inde, Malaisie, Philippines, Viêt Nam, Indonésie, Sri Lanka, Géorgie, Arménie, Kazakhstan, Israël, Qatar, Émirats, Arabie saoudite. **Demandent une clé** :
+Singapour, API du tourisme de Corée, Tel Aviv, Dubaï. **Refusés ou en panne, non contournés** : spectacles de Corée (15013106, lecture coupée), Thaïlande (403), Istanbul, Macao (portail),
+Kyoto, Ishikawa. **Écartés** : arrondissements de Tokyo (cours et consultations de santé), BODIK (sans points).
+Séoul : une ligne dont le point sert surtout à un autre arrondissement est sautée (le point est faux). Une pièce ou une fête de plusieurs semaines est gardée entière (`a_run`).
+En chinois, japonais et coréen, chercher les mots dans le titre BRUT : `plain()` d'europe.py casse ces écritures.
+
 Les titres restent dans la langue de la source (français, sinon anglais, sinon la langue du lieu). Ateliers, cours, messes, réunions, clubs d'habitués, abonnements : écartés (`NOT_OUT`).
 Le genre vient de la base, sinon des MOTS du titre (`WORDS`). Une règle de répétition trop compliquée : pas de ligne, jamais une date devinée.
 Chaque source est lue une fois par jour au plus (`index.json › ailleurs`), et reprise du site si elle est en panne : la 10e colonne dit de quelle source vient la ligne.
 La même sortie dans deux bases voisines n'est gardée qu'une fois (`once`).
 
-`lieux.json` (`lieux.py`, OpenStreetMap, ODbL) : les points des salles de Luxembourg, Linz, Neuss, Bâle, Estonie, Pays basque, musées d'Italie et Héraklion, dont la source n'écrit que le
+`lieux.json` (`lieux.py`, OpenStreetMap, ODbL) : les points des salles de Luxembourg, Linz, Neuss, Bâle, Estonie, Pays basque, musées d'Italie, Héraklion, Hong Kong et Taïwan, dont la source n'écrit que le
 nom ou l'adresse. Même adresse exacte, ou même nom dans la même commune, et un seul endroit ; sinon la sortie n'est pas montrée. À relancer de temps en temps (les nouvelles salles manquent).
-Ajouter un pays : une fonction et une ligne dans `EUROPE`, l'hôte autorisé, le crédit dans `src/i18n/fr/agenda.ts`.
+Ajouter un pays : une fonction et une ligne dans `EUROPE` ou `ASIA`, l'hôte autorisé, le crédit dans `src/i18n/fr/agenda.ts`.
 
     python3 -I docs/agenda/relever.py [--site https://…] [--fichier chemin.csv]
 

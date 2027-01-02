@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
+import asie
 import europe
 from ailleurs import get, raw
 from europe import clean, plain, split_street
@@ -69,7 +70,7 @@ def halls_of(box, names):
 def pick(halls, name, near, alone=False):
     """Le nom exact ; sinon « Rockhal Main Hall » → « Rockhal », si un seul lieu de la commune commence ainsi."""
     name = bare(name)
-    good = lambda points: [p for p in points if near(p)] if near else points if alone and ' ' in name else []
+    good = lambda points: [p for p in points if near(p)] if near else points if alone and (' ' in name or len(name) >= 5 and not name.isascii()) else []
     there = good(halls.get(name, []))
     if one_spot(there): return there
     if near and len(name) >= 7:
@@ -175,9 +176,30 @@ def from_heraklion():
     return (35.2, 24.9, 35.4, 25.3), {clean(w): {'names': [clean(w), *(b.strip() for b in re.split(r' [-–] ', clean(w)))], 'alone': True} for w in re.findall(r'<mec:location>([^<]+)', raw('https://www.heraklion.gr/events/feed/').decode('utf-8', 'replace'))}
 
 
+def from_taiwan():
+    # Ce que la base du ministère ne place nulle part. Un nom chinois d'au moins cinq signes, unique dans tout le pays, suffit.
+    placed, out = set(), {}
+    events = list(asie.culture_events())
+    for _, _, e in events: placed |= {clean(s['locationName']) for s in e['showInfo'] if s.get('latitude')}
+    for _, _, e in events:
+        for s in e['showInfo']:
+            hall = clean(s['locationName'])
+            if hall and hall not in placed: out[hall] = {'names': [*dict.fromkeys([hall, re.split(r'[ （(－-]', hall)[0]])], 'alone': True}
+    return asie.TAIWAN_BOX, out
+
+
+def from_hongkong():
+    # OpenStreetMap y écrit les deux langues à la suite : « 香港體育館 Hong Kong Coliseum ».
+    return (22.1, 113.8, 22.6, 114.5), {asie.bare_hall(n): {'names': [f'{asie.bare_hall(zh)} {asie.bare_hall(n)}', asie.bare_hall(n)], 'alone': True} for n, lat, _, zh in asie.hong_kong_venues().values() if not lat and not n.startswith('Venues in')}
+
+
+def from_bigsight():
+    return (35.6, 139.75, 35.66, 139.85), {'東京ビッグサイト': {'names': ['東京ビッグサイト'], 'alone': True}}
+
+
 if __name__ == '__main__':
     stored = json.loads(FILE.read_text()) if FILE.exists() else {}
-    for source in sys.argv[1:] or ['luxembourg', 'linz', 'neuss', 'euskadi', 'estonie', 'italie', 'basel', 'heraklion']:
+    for source in sys.argv[1:] or ['luxembourg', 'linz', 'neuss', 'euskadi', 'estonie', 'italie', 'basel', 'heraklion', 'taiwan', 'hongkong', 'bigsight']:
         box, asked = globals()['from_' + source]()
         print(source, len(asked), 'lieux', flush=True)
         for a in asked.values():

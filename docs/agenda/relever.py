@@ -1,4 +1,4 @@
-"""Relève ce qui se passe (concerts, spectacles, fêtes, expositions, sport…) en France et, pays par pays, en Europe (ailleurs.py, europe.py), et le range par case de 1° dans public/agenda/.
+"""Relève ce qui se passe (concerts, spectacles, fêtes, expositions, sport…) en France et, pays par pays, en Europe et en Asie (ailleurs.py, europe.py, asie.py), et le range par case de 1° dans public/agenda/.
 Lancé par GitHub à chaque mise en ligne, jamais par l'app.
 
   python3 -I docs/agenda/relever.py [--site https://…] [--fichier chemin.csv]
@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
 from ailleurs import ELSEWHERE
 from europe import EUROPE
+from asie import ASIA
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / 'public' / 'agenda'
@@ -133,7 +134,7 @@ def elsewhere(old, now):
         except Exception as error:
             print(name, 'en panne :', type(error).__name__, str(error)[:60])
             return name, None, there()
-    with ThreadPoolExecutor(4) as pool: done = list(pool.map(one, [*ELSEWHERE, *EUROPE]))
+    with ThreadPoolExecutor(4) as pool: done = list(pool.map(one, [*ELSEWHERE, *EUROPE, *ASIA]))
     for name, at, found in done: print(name, len(found), at or 'repris du site')
     return [r for _, _, found in done for r in found], {name: at for name, at, _ in done if at}
 
@@ -148,7 +149,7 @@ def once(rows):
     seen, out = defaultdict(list), []
     meet = lambda a, b: any(x <= d2 and y >= d1 for x, y in a[7] for d1, d2 in b[7])
     for r in rows:
-        title, spot = re.sub(r'[^a-z0-9]+', ' ', plain(r[0])).strip(), (round(r[5] / 0.02), round(r[6] / 0.03))
+        title, spot = re.sub(r'[\W_]+', ' ', plain(r[0])).strip(), (round(r[5] / 0.02), round(r[6] / 0.03))
         near = [o for a in (-1, 0, 1) for b in (-1, 0, 1) for o in seen[spot[0] + a, spot[1] + b] if of(o[1]) != of(r)] if of(r) else []
         # « Kula Shaker » ici, « Kula Shaker at den Atelier 2027 » là : le même concert, le même jour.
         if any((t == title or min(len(t), len(title)) >= 5 and (t.startswith(title + ' ') or title.startswith(t + ' '))) and meet(o, r) for t, o in near): continue

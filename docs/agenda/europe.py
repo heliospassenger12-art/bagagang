@@ -157,9 +157,9 @@ def ghent(first, last):
 AROUND = ['AT', 'BE', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'GB', 'GR', 'HR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MC', 'ME', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK']
 
 
-def openagenda(first, last):
+def openagenda(first, last, codes=AROUND):
     fields = 'title_fr,keywords_fr,timings,location_coordinates,location_name,location_city,canonicalurl,originagenda_title'
-    countries = ','.join(f"'{c}'" for c in AROUND)
+    countries = ','.join(f"'{c}'" for c in codes)
     rows = []
     for e in ods('public.opendatasoft.com', 'evenements-publics-openagenda', f"lastdate_end>='{first}' and location_countrycode in ({countries})", fields):
         name, point, words = clean(e['title_fr']), e['location_coordinates'], ' '.join(e['keywords_fr'] or []) if isinstance(e['keywords_fr'], list) else e['keywords_fr'] or ''

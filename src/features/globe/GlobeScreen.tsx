@@ -368,7 +368,7 @@ export function GlobeScreen() {
           <AgendaCard
             agenda={agenda}
             venue={selected?.events ? selected : null}
-            info={<InfoButton title={t('globe.filters.agenda')} lines={[t('agenda.help'), t('agenda.helpCheck'), t('agenda.helpSource'), t('agenda.helpNorth'), t('agenda.helpSouth')]} testID="globe-agenda-info" />}
+            info={<InfoButton title={t('globe.filters.agenda')} lines={[t('agenda.help'), t('agenda.helpCheck'), t('agenda.helpSource'), t('agenda.helpNorth'), t('agenda.helpSouth'), t('agenda.helpAsia')]} testID="globe-agenda-info" />}
             onPeriod={showPeriod}
             onPick={seeEvent}
             onAll={seeAllEvents}
