@@ -192,18 +192,25 @@ describe('rappels', () => {
       ],
     });
     const now = new Date('2027-05-11T12:00:00.000Z'); // le rappel de la veille (06:30) est déjà passé
-    const reminders = upcomingReminders([event], now);
+    const reminders = upcomingReminders([event], now, true);
     expect(reminders.map((reminder) => reminder.key)).toEqual(['event-1:r-leave', 'event-1:r-boarding']);
     expect(reminders[0].fireAt.toISOString()).toBe('2027-05-12T03:30:00.000Z');
     expect(reminders[0].title).toBe('Départ pour l’aéroport');
     // 06:30 UTC = 08:30 à Paris en mai.
     expect(reminders[0].body).toBe('Vol Paris → Rome — mer. 12 mai · 08:30 · Paris CDG');
+    // Discret : le titre dit quoi faire, le reste ne se lit pas sur l'écran verrouillé.
+    const discreet = upcomingReminders([event], now, false);
+    expect(discreet.map(({ title, body }) => ({ title, body }))).toEqual([
+      { title: 'Départ pour l’aéroport', body: 'Ouvrez BagaGang pour le détail.' },
+      { title: 'Embarquement', body: 'Ouvrez BagaGang pour le détail.' },
+    ]);
+    expect(discreet.map((reminder) => reminder.fireAt)).toEqual(reminders.map((reminder) => reminder.fireAt));
   });
 
   it('ignore les rappels passés et les dates illisibles', () => {
     const past = makeEvent({ id: 'old', startsAt: '2020-01-01T10:00:00.000Z', reminders: [{ id: 'r', offsetMinutes: 30, label: 'x' }] });
     const broken = makeEvent({ id: 'bad', startsAt: 'pas une date', reminders: [{ id: 'r', offsetMinutes: 30, label: 'x' }] });
-    expect(upcomingReminders([past, broken], new Date('2027-01-01T00:00:00.000Z'))).toEqual([]);
+    expect(upcomingReminders([past, broken], new Date('2027-01-01T00:00:00.000Z'), true)).toEqual([]);
   });
 });
 

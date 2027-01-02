@@ -49,6 +49,7 @@ import type { ID, Montage, MontageFormat, Trip } from '@/domain/types';
 import { ServiceError } from './errors';
 import { copyToCache, deleteFile, extensionOf, importFile, isFleeting, uriFor, type FileFolder } from './files';
 import { applyShare, requireCanManage, requireCanView, requireRow, requireText, requireTripMember } from './guards';
+import { eraseLocationInCopy } from './locationFreeCopy';
 import { saveToPhotoLibrary, type SaveResult } from './media';
 import {
   THUMBNAIL_JPEG_QUALITY,
@@ -750,14 +751,15 @@ export async function shareMontageVideo(
 ): Promise<ShareOutcome> {
   const montage = requireResultForBroadcast(montageId, actorId, options.authorConsent);
   const fileName = resultFileName(montage);
-  let uri: string | null = null;
+  let uri: string;
   try {
     uri = await copyToCache(montage.resultFile, fileName);
-  } catch {
-    // Copie impossible (place manquante…) : on partage le fichier de l'app, avec son nom technique.
-    uri = uriFor(montage.resultFile);
+    // Sur le site, c'est `shareFile` qui efface la position cachée : il n'y a pas de fichier à modifier.
+    if (Platform.OS !== 'web') await eraseLocationInCopy(new FsFile(uri));
+  } catch (error) {
+    // Jamais le fichier de l'app à la place : il peut dire où la vidéo a été prise.
+    return { status: 'error', message: error instanceof Error ? error.message : 'copy-failed' };
   }
-  if (!uri) return { status: 'error', message: 'file-missing' };
   const mimeType = mimeFromExtension(extensionOf(montage.resultFile, 'mp4')) ?? 'video/mp4';
   return shareFile({ uri, mimeType, fileName }, { dialogTitle: montage.title });
 }

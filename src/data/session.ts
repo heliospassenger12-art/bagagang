@@ -131,6 +131,8 @@ export interface SessionState {
   pinnedTripIds: ID[];
   /** Verrou de l'app : Face ID ou code du téléphone demandé à chaque ouverture (réglé sur ce téléphone). */
   appLock: boolean;
+  /** Rappels : montrer le lieu et l'heure, même téléphone verrouillé (réglé sur ce téléphone). Éteint d'office. */
+  reminderDetails: boolean;
   /** Code d'ouverture sur le site (`null` : pas de code). */
   webLock: WebLock | null;
 }
@@ -165,6 +167,7 @@ const initialState: SessionState = {
   tripOrder: [],
   pinnedTripIds: [],
   appLock: false,
+  reminderDetails: false,
   webLock: null,
 };
 

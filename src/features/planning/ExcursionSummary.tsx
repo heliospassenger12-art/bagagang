@@ -22,6 +22,7 @@ import { DetailRow } from './DetailRow';
 import { EventTickets } from './EventTickets';
 import { capitalize } from './planDisplay';
 import { dateTimeWithZone, zoneSuffix } from './planModel';
+import { ReferenceRow } from './ReferenceRow';
 import { SameTimeLine } from './SameTimeLine';
 import { useEventTickets } from './useEventTickets';
 import { useMyTime } from './useGangTime';
@@ -112,7 +113,7 @@ export function ExcursionSummary({ ctx, event, details, mine }: { ctx: TripConte
         {event.reference ? (
           <>
             <Divider />
-            <DetailRow icon="pricetag-outline" label={t('planning.detail.reference')} value={event.reference} />
+            <ReferenceRow label={t('planning.detail.reference')} value={event.reference} />
           </>
         ) : null}
         {mine && !event.ticketId ? (

@@ -36,7 +36,9 @@ paths:
   demandée (ESTA…), rangés dans `session.papersByUser` et le dossier `papers` : SUR CE TÉLÉPHONE SEULEMENT, jamais
   synchronisés ni partagés, chacun ne range et ne retire que les siens (`forbidden`). Photos cachées derrière Face ID
   ou le code du téléphone (`usePapersLock`, `src/services/deviceLock.ts`), refermé quand l'app passe en arrière-plan ;
-  si le téléphone ne sait pas dire s'il a un verrou, on fait comme s'il en avait un (une panne n'ouvre jamais). Pastille rouge « ! »
+  si le téléphone ne sait pas dire s'il a un verrou, on fait comme s'il en avait un (une panne n'ouvre jamais). Téléphone SANS code
+  (2/01/2027) : papiers fermés aussi, avertissement sur la carte, et « Ouvrir quand même » à confirmer ; `isExposedPaper` = « Pas chiffré ».
+  Numéro de dossier d'un billet ou d'une étape : `ReferenceRow` (masqué, « Voir »), jamais un `DetailRow` nu ; `isBookingCode` laisse un n° de vol visible. Pastille rouge « ! »
   (`AlertDot`, `usePapersAlert`) sur la ligne du menu et sur cette carte tant qu'il manque un papier demandé par le pays (`missingPapers` ; sans relevé, aucune alerte). Pays sans relevé ou ville
   inconnue : rien d'inventé (choix du pays proposé). Ne jamais compléter de mémoire.
   « Déjà réservé ? » (sous les dates de « Nouveau voyage » ; `ImportBookingBlock`, `src/domain/bookingImport.ts`,

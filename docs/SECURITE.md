@@ -157,12 +157,24 @@ Limite acceptée : le relais des avions du site (`supabase/functions/avions`) r�
 donne que des avions publics, douze demandes par minute au plus ; quelqu'un qui voudrait nuire peut user les 500 demandes du
 jour, et le radar des avions du site se tait jusqu'au lendemain. Un compteur plus sûr demanderait une table dans la base.
 
+## Ajouts du 2 janvier 2027 : ce qui se voit ou sort du téléphone
+
+- **Partage vers une autre app** : la position cachée est effacée de la copie qui part (photo, photo brute, vidéo même très
+  longue, billet en image, film). Le fichier rangé dans l'app n'est pas touché (`src/services/locationFreeCopy.ts`).
+- **« Mes papiers » sur un téléphone sans code** : ils restent fermés, l'écran prévient, et il faut confirmer pour ouvrir.
+  Un papier que le téléphone n'a pas pu chiffrer est marqué « Pas chiffré ». La clé ne se lit plus que téléphone déverrouillé.
+- **Rappels** : ni lieu, ni heure, ni vol sur l'écran verrouillé. Réglages › Sécurité › « Détails dans les rappels » les remet.
+- **Numéro de dossier** : masqué sur un billet et une étape, montré d'un toucher. Un numéro de vol ou de train reste visible.
+  Le carnet de voyage en PDF, lui, les écrit en entier : c'est son rôle, il sert sans réseau.
+
+Vérifié par des tests simulés seulement : à essayer sur un vrai iPhone.
+
 ## Ce qui reste (limites honnêtes)
 
 - Le chiffrement **de bout en bout** est actif depuis le 25 décembre 2026 (`docs/CHIFFREMENT-BOUT-EN-BOUT.md`).
   Restent visibles du serveur : prénoms, qui participe à quel voyage, dates et heures d'envoi.
-- La position GPS cachée dans les photos et vidéos est effacée avant l'envoi au groupe (25 décembre 2026).
-  Pas encore pour un partage lancé soi-même vers une autre app.
+- La position GPS cachée dans les photos et vidéos est effacée avant l'envoi au groupe (25 décembre 2026) et avant tout
+  partage vers une autre app (2 janvier 2027). Si elle n'a pas pu être effacée, rien ne part.
 - Un album ou un billet partagé depuis le site puis repassé en privé : son fichier chiffré reste en ligne, mais plus personne
   d'autre ne peut le lire. Il s'efface avec la photo ou le billet (ménage une fois par jour).
 - Sur le web, la session est gardée par le navigateur (chiffrée, mais sans vrai coffre). Sur un

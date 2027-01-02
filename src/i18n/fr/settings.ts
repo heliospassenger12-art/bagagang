@@ -19,6 +19,8 @@ export const settings = {
     appLock: 'Verrouiller l’app',
     appLockHint: 'Face ID ou le code du téléphone à chaque ouverture.',
     needsDeviceLock: 'Réglez d’abord un code sur votre téléphone.',
+    reminderDetails: 'Détails dans les rappels',
+    reminderDetailsHint: 'Lieu et heure, lisibles même téléphone verrouillé.',
     unlockPrompt: 'Ouvrir BagaGang',
     unlock: 'Déverrouiller',
     webLock: 'Code d’ouverture',

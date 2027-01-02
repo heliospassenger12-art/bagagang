@@ -56,6 +56,17 @@ describe('position cachée dans une photo ou une vidéo', () => {
     expect(block(cleaned(MP4).after)).not.toContain(latitude);
   });
 
+  it('photo brute (DNG, TIFF) : la position disparaît aussi', () => {
+    // Le bloc EXIF du JPEG ci-dessus, seul : c'est déjà un fichier TIFF.
+    const jpeg = read(JPG);
+    const raw = jpeg.slice(latin(jpeg).indexOf('Exif\0\0') + 6, latin(jpeg).indexOf('http://ns.adobe'));
+    expect(latin(raw).startsWith('MM\0*')).toBe(true);
+    expect(latin(raw)).toContain('2026:12:25\0');
+    eraseHiddenLocation(raw);
+    expect(latin(raw)).not.toContain('2026:12:25\0');
+    expect(latin(raw)).toContain('2026:12:25 09:00:00');
+  });
+
   it('un deuxième passage ne change plus rien', () => {
     const { after } = cleaned(JPG);
     const again = new Uint8Array(after);

@@ -7,7 +7,7 @@
  * - Ranger : le fichier est chiffré, relu pour vérification, puis l'original est effacé.
  * - Regarder : une copie en clair est écrite dans le dossier TEMPORAIRE, montrée, puis effacée dès que
  *   l'app passe en arrière-plan (et au démarrage suivant).
- * - Si le téléphone ne sait pas chiffrer, le papier reste rangé comme avant (jamais perdu).
+ * - Si le téléphone ne sait pas chiffrer, le papier reste rangé comme avant (jamais perdu), et l'écran le dit (`isExposedPaper`).
  * Dans un navigateur, il n'y a pas de fichier d'app : rien n'est fait ici.
  */
 import { Directory, File, Paths } from 'expo-file-system';
@@ -29,6 +29,11 @@ const IMAGE_TYPES: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jp
 
 export function isSealedPaper(relativePath: string): boolean {
   return relativePath.endsWith(SEALED_EXTENSION);
+}
+
+/** Papier rangé sur ce téléphone SANS avoir pu être chiffré : l'écran le dit, et l'app réessaie à chaque démarrage. */
+export function isExposedPaper(relativePath: string): boolean {
+  return !isWeb && relativePath.startsWith('papers/') && !isSealedPaper(relativePath);
 }
 
 /** Nom d'origine d'un papier chiffré (`papers/a.jpg.bgc` → `a.jpg`). */

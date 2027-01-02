@@ -56,6 +56,9 @@ export function reminderFireDate(startsAt: ISODateTime, offsetMinutes: number): 
   return new Date(new Date(startsAt).getTime() - offsetMinutes * 60_000);
 }
 
+/** Texte d'un rappel discret : ce qu'il faut faire est dans le titre (« Embarquement ») ; le vol, le lieu et l'heure restent dans l'app. */
+export const DISCREET_REMINDER = 'Ouvrez BagaGang pour le détail.';
+
 export interface UpcomingReminder {
   /** Identifiant stable `eventId:reminderId`, utilisé pour ne pas programmer deux fois le même rappel. */
   key: string;
@@ -70,8 +73,11 @@ export interface UpcomingReminder {
  * Tous les rappels encore à venir pour une liste d'événements, du plus proche
  * au plus lointain. Le texte indique l'heure LOCALE de l'événement (dans son
  * fuseau), pas celle du téléphone.
+ *
+ * `details` faux : texte discret. Une notification se lit sur l'écran VERROUILLÉ, par n'importe qui : elle ne dit alors ni où
+ * l'on va, ni quand, ni avec quel vol.
  */
-export function upcomingReminders(events: readonly PlanEvent[], now: Date): UpcomingReminder[] {
+export function upcomingReminders(events: readonly PlanEvent[], now: Date, details: boolean): UpcomingReminder[] {
   const result: UpcomingReminder[] = [];
   for (const event of events) {
     for (const reminder of event.reminders) {
@@ -85,7 +91,7 @@ export function upcomingReminders(events: readonly PlanEvent[], now: Date): Upco
         reminderId: reminder.id,
         fireAt,
         title: reminder.label,
-        body: `${event.title} — ${when}${place}`,
+        body: details ? `${event.title} — ${when}${place}` : DISCREET_REMINDER,
       });
     }
   }

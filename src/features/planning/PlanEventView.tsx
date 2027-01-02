@@ -56,6 +56,7 @@ import { coversTrip, isHomeStay, planEventIcon, planEventLabel } from './excursi
 import { ExcursionSummary } from './ExcursionSummary';
 import { goBackOr, planningPath } from './planDisplay';
 import { dayWithTime, isPastEvent, isTransport, reminderLine } from './planModel';
+import { ReferenceRow } from './ReferenceRow';
 import { StayDocuments } from './StayDocuments';
 import { StepTimeChange } from './StepTimeChange';
 import { joinNames, peopleNames, useSubgroups } from './subgroupDisplay';
@@ -245,7 +246,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
           {event.reference ? (
             <>
               <Divider />
-              <DetailRow icon="pricetag-outline" label={t('planning.detail.reference')} value={event.reference} />
+              <ReferenceRow label={t('planning.detail.reference')} value={event.reference} />
             </>
           ) : null}
           {event.notes ? (

@@ -18,6 +18,7 @@ import { OwnJourneyCard } from '@/features/journey/OwnJourneyCard';
 import { DetailRow } from '@/features/planning/DetailRow';
 import { goBackOr, planEventPath, ticketsPath } from '@/features/planning/planDisplay';
 import { dayWithTime } from '@/features/planning/planModel';
+import { ReferenceRow } from '@/features/planning/ReferenceRow';
 import { t, tn } from '@/i18n';
 import { useNeedsAccess } from '@/services/companions';
 import { haptics } from '@/services/haptics';
@@ -137,7 +138,7 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
     }
   };
 
-  const rows: { icon: Parameters<typeof DetailRow>[0]['icon']; label: string; value: string; testID?: string }[] = [];
+  const rows: { icon: Parameters<typeof DetailRow>[0]['icon']; label: string; value: string; testID?: string; code?: boolean }[] = [];
   if (ticket.startsAt) {
     rows.push({
       icon: 'time-outline',
@@ -147,7 +148,7 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
     });
   }
   if (ticket.location) rows.push({ icon: 'location-outline', label: t('tickets.detail.location'), value: ticket.location });
-  if (ticket.reference) rows.push({ icon: 'pricetag-outline', label: t('tickets.detail.reference'), value: ticket.reference });
+  if (ticket.reference) rows.push({ icon: 'pricetag-outline', label: t('tickets.detail.reference'), value: ticket.reference, testID: 'ticket-reference', code: true });
   if (ticket.seat) rows.push({ icon: 'grid-outline', label: t('tickets.detail.seat'), value: ticket.seat });
   if (ticket.passengerName) {
     rows.push({ icon: 'person-outline', label: t('tickets.detail.passenger'), value: ticket.passengerName });
@@ -225,7 +226,11 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
             {rows.map((row, index) => (
               <View key={row.label}>
                 {index > 0 ? <Divider /> : null}
-                <DetailRow icon={row.icon} label={row.label} value={row.value} testID={row.testID} />
+                {row.code ? (
+                  <ReferenceRow label={row.label} value={row.value} testID={row.testID} />
+                ) : (
+                  <DetailRow icon={row.icon} label={row.label} value={row.value} testID={row.testID} />
+                )}
               </View>
             ))}
           </Card>

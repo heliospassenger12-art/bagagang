@@ -63,6 +63,14 @@ export const common = {
     elsewhereMine: 'Encore sur l’appareil où vous l’avez ajouté.',
     lost: 'Fichier introuvable sur cet appareil.',
   },
+  /** Numéro de dossier masqué (`ReferenceRow`). */
+  code: {
+    show: 'Voir',
+    hide: 'Masquer',
+    showA11y: 'Voir le numéro de dossier',
+    hideA11y: 'Masquer le numéro de dossier',
+    hiddenA11y: 'Numéro masqué',
+  },
   ok: 'OK',
   cancel: 'Annuler',
   save: 'Enregistrer',

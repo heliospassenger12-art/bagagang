@@ -18,6 +18,7 @@ import type { ID, MediaItem, Montage, User } from '@/domain/types';
 import { ServiceError } from './errors';
 import { copyToCache, deleteFile, importFile } from './files';
 import { saveToPhotoLibrary } from './media';
+import { eraseLocationInCopy } from './locationFreeCopy';
 import * as montages from './montage';
 import { canUseSheet, openPhotosSheet, readForSheet } from './photosSheet';
 import { shareFile } from './share';
@@ -55,6 +56,7 @@ jest.mock('./files', () => {
 jest.mock('./media', () => ({
   saveToPhotoLibrary: jest.fn(async (paths: string[]) => ({ status: 'ok', saved: paths.length, failed: 0 })),
 }));
+jest.mock('./locationFreeCopy', () => ({ eraseLocationInCopy: jest.fn(async () => undefined) }));
 jest.mock('./share', () => ({
   shareFile: jest.fn(async () => ({ status: 'shared' })),
 }));
@@ -509,6 +511,14 @@ describe('vidéo terminée', () => {
     );
     await expect(montages.saveMontageVideoToPhotos(created.id, 'me')).resolves.toMatchObject({ status: 'ok', saved: 1 });
     expect(saveMock).toHaveBeenLastCalledWith(['montages/v.mov']);
+
+    // Position cachée impossible à effacer, ou copie impossible : rien ne part, jamais le fichier de l'app à la place.
+    shareFileMock.mockClear();
+    jest.mocked(eraseLocationInCopy).mockRejectedValueOnce(new Error('disque plein'));
+    await expect(montages.shareMontageVideo(created.id, 'me')).resolves.toEqual({ status: 'error', message: 'disque plein' });
+    copyToCacheMock.mockRejectedValueOnce(new Error('plus de place'));
+    await expect(montages.shareMontageVideo(created.id, 'me')).resolves.toEqual({ status: 'error', message: 'plus de place' });
+    expect(shareFileMock).not.toHaveBeenCalled();
 
     // Partagé au groupe : Léa doit déclarer avoir mon accord.
     await montages.setMontageShare(created.id, GROUP, 'me');

@@ -13,8 +13,10 @@ const KEY_NAME: Record<CipherName, string> = { data: 'escale.cle.donnees.v1', pa
 
 function options(name: CipherName): SecureStore.SecureStoreOptions {
   // Données : la clé suit un transfert chiffré vers un nouveau téléphone (sinon les voyages jamais mis en
-  // ligne seraient perdus). Papiers : « cet appareil seulement », ni sauvegarde ni autre téléphone.
-  return { keychainAccessible: name === 'papers' ? SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY : SecureStore.AFTER_FIRST_UNLOCK };
+  // ligne seraient perdus). Papiers : « cet appareil seulement », ni sauvegarde ni autre téléphone, et seulement
+  // téléphone DÉVERROUILLÉ. Pas `requireAuthentication` : impossible dans Expo Go, et la clé serait perdue (donc les
+  // papiers illisibles) dès qu'on ajoute un visage ou un doigt. À revoir avec un « development build ».
+  return { keychainAccessible: name === 'papers' ? SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY : SecureStore.AFTER_FIRST_UNLOCK };
 }
 
 function cipherFor(key: AESEncryptionKey): Cipher {
