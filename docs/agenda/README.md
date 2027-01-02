@@ -3,7 +3,7 @@
 `relever.py` lit les « fêtes et manifestations » de **DATAtourisme** (ADN Tourisme et les offices de tourisme, [data.gouv.fr](https://www.data.gouv.fr/datasets/5b598be088ee387c0c353714/),
 **Licence Ouverte**, gratuit, sans clé ni compte, refait chaque jour) et range `public/agenda/`.
 
-## Hors de France : pays par pays (`ailleurs.py`, `europe.py`, `asie.py`, 2/01/2027)
+## Hors de France : pays par pays (`ailleurs.py`, `europe.py`, `asie.py`, `amerique.py`, 2/01/2027)
 
 Seulement les agendas OUVERTS, sans clé ni compte, publiés par le pays, la région ou la ville :
 
@@ -64,14 +64,35 @@ Kyoto, Ishikawa. **Écartés** : arrondissements de Tokyo (cours et consultation
 Séoul : une ligne dont le point sert surtout à un autre arrondissement est sautée (le point est faux). Une pièce ou une fête de plusieurs semaines est gardée entière (`a_run`).
 En chinois, japonais et coréen, chercher les mots dans le titre BRUT : `plain()` d'europe.py casse ces écritures.
 
+### Amérique (`amerique.py`, 2/01/2027)
+
+| Pays | Où | Source | Licence |
+| --- | --- | --- | --- |
+| Canada | Québec, toute la province | [SIT Québec, événements](https://www.donneesquebec.ca/), ministère du Tourisme | CC BY 4.0 |
+| | Toronto | [Festivals & Events](https://open.toronto.ca/), un fichier de 270 Mo lu au fil de l'eau (`stream`) | Open Government Licence – Toronto |
+| | Edmonton | data.edmonton.ca, « Events » | conditions de la ville, source citée |
+| | Red Deer | data.reddeer.ca, calendrier (une poignée de lignes) | conditions de la ville, source citée |
+| États-Unis | Austin | datahub.austintexas.gov, halles de la ville | domaine public |
+| | San Francisco | data.sf.gov, « Our415 » : spectacles des bibliothèques, rien d'autre | domaine public (PDDL) |
+| Brésil | Ceará (Fortaleza surtout) | [Mapa Cultural do Ceará](https://mapacultural.secult.ce.gov.br/) | non écrite : faits seulement, source citée |
+| Tout le continent | finales, grands prix, combats, festivals | Wikidata : date AU JOUR (précision 11), une seule salle avec son point, jamais une ville | CC0 |
+| Austin, Montréal, Buenos Aires, Cayenne… | une poignée d'expositions | OpenAgenda (Opendatasoft) | Licence Ouverte |
+
+Québec : le ministère dit quelles dates sont ESTIMÉES (`PeriodeOuvertureDatesEstimees`) : ces fiches sont sautées, environ 200. Les saisons entières (Canadiens, Rocket) aussi : pas de jour.
+Toronto : le jour se lit dans `sdate` ; `date` est en temps universel et fait passer un concert de 20 h au lendemain.
+
+**Rien d'ouvert trouvé, ou des dates passées** : Mexique (festivals du SIC sans dates), Guatemala, Costa Rica, Panama, Cuba, République dominicaine et Caraïbes, Colombie, Équateur, Pérou, Chili, Uruguay (base vide
+pour 2027), Chicago, Los Angeles, Santa Monica, Boston (occupations de trottoirs), Calgary (réunions). **Refusés ou en panne, non contournés** : Montréal, New York, portail culturel national du Brésil (test
+anti-robot), Buenos Aires, Mexico, datos.gob.ar, Niagara. **Demande une clé** : Ticketmaster, qui couvrirait les États-Unis, le Canada et le Mexique (après la création de la société).
+
 Les titres restent dans la langue de la source (français, sinon anglais, sinon la langue du lieu). Ateliers, cours, messes, réunions, clubs d'habitués, abonnements : écartés (`NOT_OUT`).
 Le genre vient de la base, sinon des MOTS du titre (`WORDS`). Une règle de répétition trop compliquée : pas de ligne, jamais une date devinée.
 Chaque source est lue une fois par jour au plus (`index.json › ailleurs`), et reprise du site si elle est en panne : la 10e colonne dit de quelle source vient la ligne.
 La même sortie dans deux bases voisines n'est gardée qu'une fois (`once`).
 
-`lieux.json` (`lieux.py`, OpenStreetMap, ODbL) : les points des salles de Luxembourg, Linz, Neuss, Bâle, Estonie, Pays basque, musées d'Italie, Héraklion, Hong Kong et Taïwan, dont la source n'écrit que le
+`lieux.json` (`lieux.py`, OpenStreetMap, ODbL) : les points des salles de Luxembourg, Linz, Neuss, Bâle, Estonie, Pays basque, musées d'Italie, Héraklion, Hong Kong, Taïwan, Red Deer et Austin, dont la source n'écrit que le
 nom ou l'adresse. Même adresse exacte, ou même nom dans la même commune, et un seul endroit ; sinon la sortie n'est pas montrée. À relancer de temps en temps (les nouvelles salles manquent).
-Ajouter un pays : une fonction et une ligne dans `EUROPE` ou `ASIA`, l'hôte autorisé, le crédit dans `src/i18n/fr/agenda.ts`.
+Ajouter un pays : une fonction et une ligne dans `EUROPE`, `ASIA` ou `AMERICA`, l'hôte autorisé, le crédit dans `src/i18n/fr/agenda.ts`.
 
     python3 -I docs/agenda/relever.py [--site https://…] [--fichier chemin.csv]
 

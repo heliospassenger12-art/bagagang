@@ -177,7 +177,7 @@ paths:
   Hors des villes du catalogue (Amérique), la ligne d'`events.json` porte `place {nom, pays, lat, lon}` : la fête se montre à tout séjour à moins de
   40 km (`eventsNear`, `EVENT_KM`), et s'affiche même si la ville n'est pas au catalogue (`EventsList` : ne jamais remettre la condition `city ?`).
   Une tour est un monument (« À voir »), jamais de la nature. Le genre écrit dans `docs/villes/connus.json` l'emporte sur celui de Wikidata.
-  « Sorties à vos dates » (2/01, `StayHappenings`, même page) : concerts, spectacles, marchés… de l'agenda des offices de tourisme (France, et les agendas ouverts d'Europe et d'Asie : `docs/agenda/README.md`), à 25 km ; les matchs restent dans « Matchs ».
+  « Sorties à vos dates » (2/01, `StayHappenings`, même page) : concerts, spectacles, marchés… de l'agenda des offices de tourisme (France, et les agendas ouverts d'Europe, d'Asie et d'Amérique : `docs/agenda/README.md`), à 25 km ; les matchs restent dans « Matchs ».
   Compétition où le public peut s'inscrire : `join` (« À regarder ou à faire »). Ce qui change chaque semaine
   (boutiques éphémères, matchs, courses) n'a pas de source libre : grandes images d'`EventsList` =
   recherches web neutres (sujet, lieu, mois ; rien sur la personne), jamais une boutique ou un match inventé.

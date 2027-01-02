@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
+import amerique
 import asie
 import europe
 from ailleurs import get, raw
@@ -197,9 +198,17 @@ def from_bigsight():
     return (35.6, 139.75, 35.66, 139.85), {'東京ビッグサイト': {'names': ['東京ビッグサイト'], 'alone': True}}
 
 
+def from_reddeer():
+    return (52.2, -113.95, 52.35, -113.7), {clean(e['venue']): {'names': [*dict.fromkeys([clean(e['venue']), *clean(e['venue']).split('/'), clean(e['venue']).replace(' Arts Centre', '').replace('&', 'and')])], 'alone': True} for e in amerique.reddeer_events() if e['venue'] and (e['startTime'] or '')[:10] >= TODAY}
+
+
+def from_austin():
+    return (30.1, -98.0, 30.55, -97.5), {n: {'names': [n], 'alone': True} for n in ('Palmer Events Center', 'Austin Convention Center')}
+
+
 if __name__ == '__main__':
     stored = json.loads(FILE.read_text()) if FILE.exists() else {}
-    for source in sys.argv[1:] or ['luxembourg', 'linz', 'neuss', 'euskadi', 'estonie', 'italie', 'basel', 'heraklion', 'taiwan', 'hongkong', 'bigsight']:
+    for source in sys.argv[1:] or ['luxembourg', 'linz', 'neuss', 'euskadi', 'estonie', 'italie', 'basel', 'heraklion', 'taiwan', 'hongkong', 'bigsight', 'reddeer', 'austin']:
         box, asked = globals()['from_' + source]()
         print(source, len(asked), 'lieux', flush=True)
         for a in asked.values():

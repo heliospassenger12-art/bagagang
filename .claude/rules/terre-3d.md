@@ -54,7 +54,7 @@ paths:
 - **« En ce moment » sur le globe** (2/01, demandé : « coordonne les événements… avec les dates sur le globe ») : filtre `agenda` (`useGlobeAgenda.ts`, `AgendaCard.tsx`, `src/domain/agenda.ts`).
   Dates : « 2 semaines » (ville cherchée sans voyage), ou chaque séjour, chaque étape de road trip avec SES dates (`stayPeriods`). `/globe?trip=<id>[&show=match]` y vole tout de suite.
   La liste est EXACTEMENT ce que la carte montre (`seenView`), dès le zoom 7,5 ; plus haut, `public/agenda/loin.json` dit seulement où il se passe quelque chose.
-  Sources réunies (`mergeHappenings`, jamais deux fois le même match) : `public/matchs`, `public/agenda` (France et les agendas ouverts d'Europe et d'Asie : `docs/agenda/README.md`), fêtes de l'année (sans jour inventé). À l'étranger sans source : le dire.
+  Sources réunies (`mergeHappenings`, jamais deux fois le même match) : `public/matchs`, `public/agenda` (France et les agendas ouverts d'Europe, d'Asie et d'Amérique : `docs/agenda/README.md`), fêtes de l'année (sans jour inventé). À l'étranger sans source : le dire.
   Les voyages et leurs dates restent sur le téléphone : seules les cases de la carte sont lues. L'entrée de la fiche d'une ville (`globe-agenda-here`) ne compte pas plus que ce que le globe montrera.
   Aucune autre donnée personnelle sur le globe ; « Ça me tente » range l'idée comme « Où partir ? » (sur le téléphone).
   Le point d'une idée vient de sa fiche Wikidata (`point`, ou `pointFrom` dans `inspiration.json`).

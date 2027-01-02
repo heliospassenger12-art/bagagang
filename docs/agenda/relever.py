@@ -1,4 +1,4 @@
-"""Relève ce qui se passe (concerts, spectacles, fêtes, expositions, sport…) en France et, pays par pays, en Europe et en Asie (ailleurs.py, europe.py, asie.py), et le range par case de 1° dans public/agenda/.
+"""Relève ce qui se passe (concerts, spectacles, fêtes, expositions, sport…) en France et, pays par pays, en Europe, en Asie et en Amérique (ailleurs.py, europe.py, asie.py, amerique.py), et le range par case de 1° dans public/agenda/.
 Lancé par GitHub à chaque mise en ligne, jamais par l'app.
 
   python3 -I docs/agenda/relever.py [--site https://…] [--fichier chemin.csv]
@@ -18,6 +18,7 @@ sys.dont_write_bytecode = True
 from ailleurs import ELSEWHERE
 from europe import EUROPE
 from asie import ASIA
+from amerique import AMERICA
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / 'public' / 'agenda'
@@ -134,7 +135,7 @@ def elsewhere(old, now):
         except Exception as error:
             print(name, 'en panne :', type(error).__name__, str(error)[:60])
             return name, None, there()
-    with ThreadPoolExecutor(4) as pool: done = list(pool.map(one, [*ELSEWHERE, *EUROPE, *ASIA]))
+    with ThreadPoolExecutor(4) as pool: done = list(pool.map(one, [*ELSEWHERE, *EUROPE, *ASIA, *AMERICA]))
     for name, at, found in done: print(name, len(found), at or 'repris du site')
     return [r for _, _, found in done for r in found], {name: at for name, at, _ in done if at}
 
