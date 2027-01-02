@@ -3,7 +3,7 @@
 Chaque lecteur rend des lignes [titre, genre, sport, lieu, ville, lat, lon, [(début, fin)…], adresse] ; relever.py les nettoie comme les autres.
 Une ville = une fonction, sa zone (pour reprendre ce que le site montrait si sa source est en panne) et le minimum sous lequel on n'y croit pas.
 """
-import json, re, time, urllib.parse, urllib.request
+import gzip, json, re, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -13,13 +13,17 @@ HERE = Path(__file__).resolve().parent
 MOST_PAGES = 130
 
 
-def get(url, tries=3):
+def raw(url, most=60_000_000, timeout=45, tries=3):
     for left in range(tries - 1, -1, -1):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'catalog-builder'}), timeout=45) as answer: return json.loads(answer.read(60_000_000), strict=False)
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'catalog-builder'}), timeout=timeout) as answer: body = answer.read(most)
+            return gzip.decompress(body) if body[:2] == b'\x1f\x8b' else body
         except Exception:
             if not left: raise
             time.sleep(4)
+
+
+def get(url, tries=3): return json.loads(raw(url, tries=tries), strict=False)
 
 
 def pages(make, count):

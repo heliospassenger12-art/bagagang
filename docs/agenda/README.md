@@ -3,25 +3,63 @@
 `relever.py` lit les « fêtes et manifestations » de **DATAtourisme** (ADN Tourisme et les offices de tourisme, [data.gouv.fr](https://www.data.gouv.fr/datasets/5b598be088ee387c0c353714/),
 **Licence Ouverte**, gratuit, sans clé ni compte, refait chaque jour) et range `public/agenda/`.
 
-Hors de France (`ailleurs.py`, 2/01/2027), les agendas OFFICIELS ouverts, sans clé :
+## Hors de France : pays par pays (`ailleurs.py`, `europe.py`, 2/01/2027)
 
-| Où | Source | Licence |
-| --- | --- | --- |
-| Helsinki, Espoo, Vantaa | [Linked Events](https://api.hel.fi/linkedevents/v1/), par mots-clés (concerts, spectacles, expositions…) | CC BY 4.0 |
-| Madrid | [datos.madrid.es](https://datos.madrid.es/), agenda de la mairie | réutilisation libre, source citée |
-| Berlin | [Kulturdaten.Berlin](https://kulturdaten.berlin/) ; points des adresses dans `berlin.json` (`berlin.py`, OpenStreetMap, ODbL) | CC0 |
-| Tyrol du Sud | [Open Data Hub](https://opendatahub.com/), fiches marquées CC0 seulement ; genre lu dans le titre | CC0 |
+Seulement les agendas OUVERTS, sans clé ni compte, publiés par le pays, la région ou la ville :
 
-Les titres restent dans la langue de la source (français, sinon anglais, sinon la langue du lieu). Ateliers, cours et clubs d'habitués : écartés. Chaque
-source est lue une fois par jour au plus (`index.json › ailleurs`), et reprise du site si elle est en panne. Le Luxembourg (data.public.lu) ne répondait
-pas. Ajouter un pays : une fonction et une ligne dans `ELSEWHERE`, l'hôte autorisé, le crédit dans `src/i18n/fr/agenda.ts`.
+| Pays | Où | Source | Licence |
+| --- | --- | --- | --- |
+| Allemagne | Berlin | [Kulturdaten.Berlin](https://kulturdaten.berlin/) ; points dans `berlin.json` (`berlin.py`) | CC0 |
+| | Bavière | BayernCloud Tourismus | CC BY, CC BY-SA ou CC0, fiche par fiche |
+| | Schleswig-Holstein | TA.SH, opendata.schleswig-holstein.de | CC BY, CC BY-SA ou CC0 |
+| | Cologne | mairie de Cologne | dl-de/zero |
+| | Neuss | [Rhein-Kreis Neuss](https://opendata.rhein-kreis-neuss.de/) | CC BY 4.0 |
+| Autriche | Linz | Linz Termine, data.linz.gv.at | CC BY 4.0 |
+| Belgique | Wallonie | [ODWB](https://www.odwb.be/), iMio (agendas des communes) | non écrite : faits seulement, source citée |
+| | Gand | data.stad.gent, grands rendez-vous | Modellicentie Gratis Hergebruik |
+| Espagne | Madrid | [datos.madrid.es](https://datos.madrid.es/) | réutilisation libre, source citée |
+| | Catalogne | Generalitat, agenda culturel | conditions de la Generalitat, source citée |
+| | Pays basque, Navarre | [Euskadi](https://opendata.euskadi.eus/), Kulturklik | CC BY 4.0 |
+| | Saragosse | zaragoza.es | conditions de la mairie, source citée |
+| | Castille-et-León | datosabiertos.jcyl.es | CC BY 4.0 |
+| Estonie | tout le pays (théâtres surtout) | Piletimaailm | CC BY-SA 3.0 |
+| | Pärnu | portail des événements de la ville | source citée |
+| Finlande | Helsinki, Espoo, Vantaa | [Linked Events](https://api.hel.fi/linkedevents/v1/) | CC BY 4.0 |
+| Grèce | Héraklion | fil de la ville (une poignée de lignes) | CC BY 4.0 |
+| Irlande | tout le pays | Fáilte Ireland | CC BY 4.0 |
+| Italie | Tyrol du Sud | [Open Data Hub](https://opendatahub.com/), fiches CC0 seulement | CC0 |
+| | Bologne | Comune di Bologna | CC BY 4.0 |
+| | Lombardie | fêtes et foires, dati.lombardia.it | CC0 |
+| | musées nationaux | ministère de la Culture | CC BY 4.0 |
+| Luxembourg | le pays, et Trèves, Sarrebruck, Metz, Arlon | sitraka.lu | CC BY 4.0 |
+| Portugal | Lisbonne | Agenda Cultural de Lisboa | CC BY 4.0 |
+| Suède | Malmö | opendata-api.malmo.se | CC0 |
+| Suisse | Bâle (quartier St. Jakob) | data.bs.ch | CC BY 4.0 |
+| Tchéquie | Brno | GO TO BRNO, data.brno.cz | CC BY 4.0 |
+| Genève, Nyon, Courtrai, Budapest… | ce que les organisateurs y mettent | OpenAgenda (Opendatasoft) | Licence Ouverte |
+
+Relevé du 2/01/2027 : environ 45 000 sorties, dont 12 000 hors de France.
+
+**Cherchés sans rien trouver d'ouvert** (catalogue européen data.europa.eu, 2/01/2027) : Royaume-Uni, Pays-Bas, Danemark, Norvège, Islande, Pologne, Slovaquie, Hongrie,
+Slovénie, Croatie, Roumanie, Bulgarie, Serbie et reste des Balkans, Lettonie, Lituanie, Malte, Chypre. Là, l'app montre les matchs et les grandes fêtes, et le dit.
+**Demandent une clé** (donc un compte) : UiTdatabank (Flandre), DZT et ThüCAT (Allemagne), GuideDanmark, Visit Finland, Aarhus, Varsovie, festivals d'Édimbourg. **En panne ou refusés** :
+Göteborg, Prague, Vysočina, Galice, Málaga, Bilbao, Turku, Poznań, Florence. **Écartés** : Zurich (sans dates), Canaries et Valence (presque vides), Espoo seul (ateliers de bibliothèque).
+
+Les titres restent dans la langue de la source (français, sinon anglais, sinon la langue du lieu). Ateliers, cours, messes, réunions, clubs d'habitués, abonnements : écartés (`NOT_OUT`).
+Le genre vient de la base, sinon des MOTS du titre (`WORDS`). Une règle de répétition trop compliquée : pas de ligne, jamais une date devinée.
+Chaque source est lue une fois par jour au plus (`index.json › ailleurs`), et reprise du site si elle est en panne : la 10e colonne dit de quelle source vient la ligne.
+La même sortie dans deux bases voisines n'est gardée qu'une fois (`once`).
+
+`lieux.json` (`lieux.py`, OpenStreetMap, ODbL) : les points des salles de Luxembourg, Linz, Neuss, Bâle, Estonie, Pays basque, musées d'Italie et Héraklion, dont la source n'écrit que le
+nom ou l'adresse. Même adresse exacte, ou même nom dans la même commune, et un seul endroit ; sinon la sortie n'est pas montrée. À relancer de temps en temps (les nouvelles salles manquent).
+Ajouter un pays : une fonction et une ligne dans `EUROPE`, l'hôte autorisé, le crédit dans `src/i18n/fr/agenda.ts`.
 
     python3 -I docs/agenda/relever.py [--site https://…] [--fichier chemin.csv]
 
 Rien n'est gardé dans le dépôt : le dossier est refait à chaque mise en ligne (`web.yml`, et chaque nuit). Source en panne : `--site` reprend ce que
 le site montrait ; rien du tout : l'app montre les matchs et les grands rendez-vous, sans erreur.
 
-- `<lat>_<lon>.json` (cases d'un degré) : `[titre, genre, sport, lieu, commune, lat, lon, [[début, fin]…], adresse web]`.
+- `<lat>_<lon>.json` (cases d'un degré) : `[titre, genre, sport, lieu, commune, lat, lon, [[début, fin]…], adresse web, source si hors de France]`.
 - `loin.json` : villes et stades (ceux de `public/matchs/`) avec un bit par jour ; c'est ce que le globe montre de haut.
 - `index.json` : les cases qui existent.
 

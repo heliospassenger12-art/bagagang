@@ -1,4 +1,4 @@
-"""Relève ce qui se passe (concerts, spectacles, fêtes, expositions, sport…) en France et dans quelques villes d'Europe (ailleurs.py), et le range par case de 1° dans public/agenda/.
+"""Relève ce qui se passe (concerts, spectacles, fêtes, expositions, sport…) en France et, pays par pays, en Europe (ailleurs.py, europe.py), et le range par case de 1° dans public/agenda/.
 Lancé par GitHub à chaque mise en ligne, jamais par l'app.
 
   python3 -I docs/agenda/relever.py [--site https://…] [--fichier chemin.csv]
@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
 from ailleurs import ELSEWHERE
+from europe import EUROPE
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / 'public' / 'agenda'
@@ -45,7 +46,7 @@ SPORTS = [('rugby', r'rugby'), ('basketball', r'basket\w*|betclic elite|euroleag
           ('winterSports', r'ski|biathlon|snowboard|patinage|luge'), ('gymnastics', r'gymnastique|gym'), ('athletics', r'marathon|trail|foulees|course|courir|cross|athletisme|10 ?km|semi')]
 # Organisé par un club ou dans une salle de sport, mais pas un match.
 NOT_SPORT = re.compile(r'\b(loto|lotos|super loto|soiree|diner|repas|raclette|crepes|stages?|cours|baby|eveil|initiations?|salon|cancer|chalet|bourse|mini-? ?golf|galettes|afterwork|concours de belote|belote|seances?|ateliers?|seniors?|concert)\b')
-GONE = re.compile(r'\b(annulee?s?|annulation|reportee?s?|complet|abgesagt|ausverkauft|cancelado|cancelada|aplazado|peruttu|annullato|cancelled|sold out)\b(?!\s+\w)')
+GONE = re.compile(r'\b(annulee?s?|annulation|reportee?s?|complet|abgesagt|ausverkauft|cancelado|cancelada|aplazado|peruttu|annullat[oa]|cancelled|postponed|sold out|entfallt|entfallen|verschoben|afgelast|uitverkocht|installd|installt|zruseno|vyprodano|tuhistatud|jaab ara|ajornat|cancel lat|suspendido|adiado|esgotado|rinviat[oa])\b(?!\s+\w)')
 ADULT = re.compile(r'libertin|echangist|erotiq|sexe')
 
 
@@ -115,25 +116,45 @@ def elsewhere(old, now):
     """Hors de France, source par source : en panne ou presque vide, ce que le site montrait dans cette zone. Rend les lignes et l'heure de chaque lecture."""
     def one(source):
         name, reader, box, least = source
-        there = lambda: old.rows(lambda lat, lon: inside(box, lat, lon), box)
+        there = lambda: old.rows(lambda r: of(r) == name and inside(box, r[5], r[6]), box)
         if at := old.read_today(name):
             found = there()
             if len(found) >= least: return name, at, found
         found = []
         try:
             for title, kind, sport, venue, town, lat, lon, spans, url in reader(FIRST, LAST):
+                if title.count('"') == 1: title = title.replace('"', '')
                 title, lat, lon = text(re.sub(r'\s*[.…]{4,}\s*', ' · ', title), 100).rstrip(' ·'), round(float(lat), 4), round(float(lon), 4)
                 if len(title) < 3 or GONE.search(plain(title)) or ADULT.search(plain(title)) or not inside(box, lat, lon): continue
                 days = days_of('|'.join(f'{a}<->{b}' for a, b in spans), kind)
-                if days: found.append([title, kind, sport, text(venue, 90), text(town, 60), lat, lon, tidy(days), link(url)])
+                if days: found.append([title, kind, sport, text(venue, 90), text(town, 60), lat, lon, tidy(days), link(url), name])
             if len(found) < least: raise RuntimeError(f'presque vide ({len(found)})')
             return name, now, found
         except Exception as error:
             print(name, 'en panne :', type(error).__name__, str(error)[:60])
             return name, None, there()
-    with ThreadPoolExecutor(4) as pool: done = list(pool.map(one, ELSEWHERE))
+    with ThreadPoolExecutor(4) as pool: done = list(pool.map(one, [*ELSEWHERE, *EUROPE]))
     for name, at, found in done: print(name, len(found), at or 'repris du site')
     return [r for _, _, found in done for r in found], {name: at for name, at, _ in done if at}
+
+
+def of(row):
+    """La source d'une ligne ; les lignes de DATAtourisme n'en portent pas."""
+    return row[9] if len(row) > 9 else ''
+
+
+def once(rows):
+    """La même sortie dans deux bases voisines (Luxembourg et Lorraine, Genève et l'Ain…) : la première source la garde."""
+    seen, out = defaultdict(list), []
+    meet = lambda a, b: any(x <= d2 and y >= d1 for x, y in a[7] for d1, d2 in b[7])
+    for r in rows:
+        title, spot = re.sub(r'[^a-z0-9]+', ' ', plain(r[0])).strip(), (round(r[5] / 0.02), round(r[6] / 0.03))
+        near = [o for a in (-1, 0, 1) for b in (-1, 0, 1) for o in seen[spot[0] + a, spot[1] + b] if of(o[1]) != of(r)] if of(r) else []
+        # « Kula Shaker » ici, « Kula Shaker at den Atelier 2027 » là : le même concert, le même jour.
+        if any((t == title or min(len(t), len(title)) >= 5 and (t.startswith(title + ' ') or title.startswith(t + ' '))) and meet(o, r) for t, o in near): continue
+        seen[spot].append((title, r))
+        out.append(r)
+    return out
 
 
 def inside(box, lat, lon): return box[0] <= lat <= box[2] and box[1] <= lon <= box[3]
@@ -177,6 +198,7 @@ class Before:
         return json.loads(gzip.decompress(body) if body[:2] == b'\x1f\x8b' else body)
 
     def rows(self, keep, box=(-90, -180, 90, 180)):
+        """Les lignes que `keep` garde, avec leurs jours encore à venir."""
         found = []
         for name in self.index.get('cases', []):
             if not re.fullmatch(r'-?\d+_-?\d+', name): continue
@@ -185,7 +207,7 @@ class Before:
             try:
                 if name not in self.cells: self.cells[name] = self.load(name)
             except Exception: continue
-            found += [[*r[:7], [d for d in r[7] if d[1] >= FIRST], r[8]] for r in self.cells[name] if keep(r[5], r[6])]
+            found += [[*r[:7], [d for d in r[7] if d[1] >= FIRST], *r[8:]] for r in self.cells[name] if keep(r)]
         return [r for r in found if r[7]]
 
     def read_today(self, name):
@@ -210,10 +232,12 @@ def far(rows):
     for r in rows: cells[(math.floor(r[5] * 4), math.floor(r[6] * 4))].append(r)
     towns = []
     for group in cells.values():
-        name, _ = Counter(r[4] for r in group).most_common(1)[0]
+        # Une commune que la source n'écrit pas : on ne la nomme que s'il n'y a rien de mieux, par la salle.
+        name = Counter(r[4] for r in group).most_common(2)
+        name = next((n for n, _ in name if n), '')
         there = [r for r in group if r[4] == name]
         middle = lambda n: round(sorted(r[n] for r in there)[len(there) // 2], 3)
-        towns.append([name, middle(5), middle(6), len(group), mask([s for r in group if r[1] != 'expo' for s in r[7]])])
+        towns.append([name or there[0][3], middle(5), middle(6), len(group), mask([s for r in group if r[1] != 'expo' for s in r[7]])])
     grounds = defaultdict(list)
     for path in MATCHS.glob('*_*.json'):
         for m in json.loads(path.read_text()): grounds[(m[5], m[6], m[7], m[2])].append((m[0], m[10] if len(m) > 10 else m[0]))
@@ -228,10 +252,10 @@ def main():
         if len(rows) < LEAST: raise RuntimeError(f'presque vide ({len(rows)})')
     except Exception as error:
         print('agenda en panne :', type(error).__name__, str(error)[:60])
-        rows = old.rows(lambda lat, lon: not any(inside(box, lat, lon) for _, _, box, _ in ELSEWHERE))
+        rows = old.rows(lambda r: not of(r))
         if not rows: raise SystemExit(1)
     more, at = elsewhere(old, now)
-    rows += more
+    rows = once(rows + more)
     tiles = defaultdict(list)
     for r in sorted(rows, key=lambda r: (r[7][0], r[0])): tiles[f'{math.floor(r[5])}_{math.floor(r[6])}'].append(r)
     OUT.mkdir(parents=True, exist_ok=True)

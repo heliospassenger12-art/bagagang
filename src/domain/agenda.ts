@@ -1,9 +1,9 @@
 /**
  * « En ce moment » : matchs, concerts, spectacles, fêtes… à un endroit, pendant des dates. Logique PURE, testée dans agenda.test.ts.
  *
- * Trois sources réunies : les matchs (`fixtures.ts`), l'agenda des offices de tourisme français (`docs/agenda/relever.py`, rangé dans
- * `public/agenda/`) et les grands rendez-vous de chaque année (`seasonalEvents.ts`). Rien n'est inventé : une date pas encore sûre, ou
- * seulement habituelle, le dit.
+ * Trois sources réunies : les matchs (`fixtures.ts`), l'agenda des offices de tourisme français et des villes et régions d'Europe qui
+ * ouvrent le leur (`docs/agenda/relever.py`, rangé dans `public/agenda/`) et les grands rendez-vous de chaque année (`seasonalEvents.ts`).
+ * Rien n'est inventé : une date pas encore sûre, ou seulement habituelle, le dit.
  */
 import { addDays, diffDays, lastTripDay } from './dates';
 import type { Fixture } from './fixtures';
